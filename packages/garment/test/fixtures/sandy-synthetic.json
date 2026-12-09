@@ -1,0 +1,12 @@
+{
+  "profile": "sandy-straight-v1",
+  "unit": "mm",
+  "seam_allowance_mm": 10,
+  "waistband_overlap_ratio": 0.03,
+  "measurements": {
+    "waist": 760,
+    "hips": 1000,
+    "waistToFloor": 1030,
+    "waistToHips": 210
+  }
+}

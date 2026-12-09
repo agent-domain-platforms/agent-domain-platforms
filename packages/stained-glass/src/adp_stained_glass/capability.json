@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "package": "agent-domain-stained-glass",
+  "version": "0.1.0a1",
+  "license": "Apache-2.0",
+  "status": "alpha",
+  "intent": "Compose local operations on versioned stained-glass piece, panel, material and shared-seam objects.",
+  "entrypoint": "adp-stained-glass",
+  "runtime": {"python": ">=3.11", "requires_account": false, "requires_api_key": false, "needs_network_after_install": false, "resource_limits_measured": false},
+  "profile": {
+    "id": "two-rectilinear-pieces-mm-v1",
+    "accepted_input": "Structured JSON with explicit mm, two same-height axis-aligned rectangular pieces, material IDs and one full-height vertical shared seam; no voids or holes.",
+    "input_fields": ["units", "panel_size", "pieces[].id", "pieces[].outer", "pieces[].material_id", "shared_seams[].id", "shared_seams[].points_mm", "shared_seams[].left_piece", "shared_seams[].right_piece"],
+    "outputs": ["JSON receipts, geometry and material area", "verified profile-specific SVG", "verified profile-specific DXF"],
+    "coordinates": "Scale is relative to panel origin. Move x is an absolute mm coordinate in the selected base revision.",
+    "unsupported": ["native PDF and original SVG or DXF import", "curves", "holes and voids", "general seam editing and split/merge", "kerf/allowance", "sheet yield", "physical fabrication or safety judgement"]
+  },
+  "commands": {
+    "capabilities": {"effect": "Read installed card", "store_required": false},
+    "init": {"input": ["model", "operation-id"], "output": ["revision", "model_hash"], "effect": "Create initial head from a validated model"},
+    "inspect": {"input": ["ref (optional; default head)"], "output": ["kind", "head", "object fields", "availability or freshness"], "effect": "Read local state"},
+    "scale": {"input": ["base", "factor", "operation-id"], "output": ["candidate", "base_revision", "model_hash"], "effect": "Create candidate, preserve model identities"},
+    "move-seam": {"input": ["base", "seam", "x", "operation-id"], "output": ["candidate", "base_revision", "model_hash"], "effect": "Create candidate, preserve outer panel and materials"},
+    "validate": {"input": ["candidate", "material-max (optional, repeatable MATERIAL=MM2)", "operation-id"], "output": ["validation", "candidate", "model_hash", "valid", "violations", "metrics"], "effect": "Record evidence tied to the exact candidate"},
+    "commit": {"input": ["candidate", "validation", "operation-id"], "output": ["revision", "previous_revision", "model_hash"], "effect": "Advance head atomically only on valid matching evidence and current base"},
+    "area": {"input": ["ref"], "output": ["revision", "current", "material_areas_mm2", "piece_areas_mm2"], "effect": "Read projected areas from a committed revision"},
+    "export": {"input": ["ref", "format", "operation-id"], "output": ["artifact", "revision", "path", "sha256", "verified"], "effect": "Store independently reread artifact for the current committed revision"},
+    "status": {"input": ["operation-id (optional)"], "output": ["head", "receipt or artifacts"], "effect": "Read durable receipt or artifact freshness"}
+  },
+  "errors": {
+    "OPERATION_ID_CONFLICT": "Use the original semantic request for replay or a fresh operation ID for a changed request.",
+    "STALE_BASE": "Read head and recompute a candidate against the new revision.",
+    "STALE_REVISION": "Request a new export from the current revision.",
+    "VALIDATION_MISMATCH": "Validate the exact candidate before commit.",
+    "VALIDATION_FAILED": "Inspect violations, create another candidate from the current revision, and validate it.",
+    "UNSUPPORTED_PROFILE": "Choose an appropriate input adapter or a different tool."
+  },
+  "examples": ["examples/two-rectangles.json"],
+  "verification": {"reproduction": "python -m unittest discover -s tests -v", "coverage": "Local CLI workflows and independent output readers", "agent_discovery_and_choice": "unmeasured", "physical_fabrication": "unmeasured"}
+}

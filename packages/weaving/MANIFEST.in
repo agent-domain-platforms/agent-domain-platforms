@@ -1,0 +1,3 @@
+include README.md LICENSE THIRD_PARTY_NOTICES.md
+recursive-include examples *.wif
+recursive-include tests *.py

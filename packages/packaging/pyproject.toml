@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-domain-packaging"
+version = "0.1.0a1"
+description = "Local composable label editing, PDF evidence and revision state for agents"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "pypdf==6.21.4",
+    "pypdfium2==5.13.0",
+    "Pillow==13.0.0",
+    "reportlab==4.4.9",
+    "svglib==1.5.1",
+    "zxing-cpp==3.2.1",
+]
+
+[project.scripts]
+adp-packaging = "agent_domain_packaging.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_domain_packaging = ["capability.json"]

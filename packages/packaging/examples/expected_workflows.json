@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "synthetic": true,
+  "input": "label.svg",
+  "approval": "approval.json",
+  "basis": "Authored independently of the product validator. Expected copy, coordinates, and geometry are fixed; do not regenerate them from output verdicts.",
+  "units": "mm",
+  "coordinates": "top-left; SVG user unit equals one millimetre",
+  "cut_bbox_mm": [10, 10, 90, 110],
+  "safe_bbox_mm": [13, 13, 87, 107],
+  "barcode_payload": "1234567890128",
+  "font_metric_basis": {
+    "font": "Helvetica",
+    "font_size_mm": 5,
+    "unshaped_base14_advance_units_per_1000_em": {"SOAP": 2779, "SYNTHETIC SOAP BAR": 11058},
+    "meaning": "Horizontal advance values are a separately recorded geometric expectation, not an OCR or pixel-accurate ink bounding box. The 3.29 mm unsafe margin exceeds ordinary glyph sidebearing differences."
+  },
+  "workflow_1": {
+    "name": "correct_copy_then_repair_position",
+    "steps": [
+      {"state": "initial", "product_text": "SOAP", "product_x_mm": 35, "product_advance_width_mm": 13.895, "product_right_advance_mm": 48.895, "expected_status": "fail", "expected_primary_code": "COPY_MISMATCH", "expected_unsafe": false, "quantity": "100 g"},
+      {"state": "copy_corrected", "change": {"id": "product", "text": "SYNTHETIC SOAP BAR"}, "product_x_mm": 35, "product_advance_width_mm": 55.29, "product_right_advance_mm": 90.29, "right_safe_edge_mm": 87, "right_overrun_mm": 3.29, "expected_status": "fail", "expected_primary_code": "TEXT_UNSAFE", "expected_unsafe": true, "inside_page_and_copy_region": true},
+      {"state": "position_repaired", "change": {"id": "product", "x": 20}, "product_text": "SYNTHETIC SOAP BAR", "product_right_advance_mm": 75.29, "expected_status": "pass", "expected_primary_code": null, "expected_unsafe": false}
+    ],
+    "commit_expectation": "Do not commit the failed copy-only candidate. Re-export/revalidate after moving; then commit that exact candidate with current evidence."
+  },
+  "workflow_2": {
+    "name": "quantity_regression_then_restore",
+    "starting_state": "workflow_1.position_repaired",
+    "steps": [
+      {"state": "quantity_regressed", "change": {"id": "quantity", "text": "90 g"}, "expected_status": "fail", "expected_primary_code": "COPY_MISMATCH"},
+      {"state": "quantity_restored", "change": {"id": "quantity", "text": "100 g"}, "expected_status": "pass", "expected_primary_code": null}
+    ],
+    "commit_expectation": "Keep the prior committed label intact while a candidate fails. Require a new export/validation after restoring quantity; old evidence must not authorize another revision."
+  },
+  "not_claimed": ["real customer work", "physical print quality", "barcode grade", "GS1 allocation", "independent production approval", "arbitrary-font layout", "general PDF or SVG compatibility"]
+}

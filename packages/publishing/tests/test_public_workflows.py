@@ -1,0 +1,253 @@
+"""Two composable public-CLI workflows; these are deterministic tests, not LLM trials.
+
+Run after installing the package and test dependencies:
+  python -B -m unittest discover -s tests -v
+
+The default public entry point is ``python -m agent_domain_publishing``.
+ADP_PUBLISHING_TEST_COMMAND may contain a JSON array such as ["adp-publishing"]
+to exercise the installed console script instead. Typst/font configuration is
+inherited from the environment; no machine-specific dependency path is embedded.
+All requests, logs, states and exports stay inside this package's .scratch/.
+Set ADP_KEEP_TEST_ARTIFACTS=1 to retain them after a run.
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+from importlib import resources
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+try:
+    from .pdf_oracle import assert_card_preserved, assert_pdf_matches, exact_json
+except ImportError:  # unittest discover -s tests imports this file as a top-level module.
+    from pdf_oracle import assert_card_preserved, assert_pdf_matches, exact_json
+
+sys.dont_write_bytecode = True
+PACKAGE = Path(__file__).resolve().parents[1]
+CORRECTED_DESCRIPTION = "A comfortable sample cup for everyday use."
+ALTERNATE_IMAGE = "sku-a-alt.png"
+
+
+def file_sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+class PublicCliWorkflows(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Fail visibly if required independent checks cannot run; do not count
+        # skipped PDF/image checks as successful workflow validation.
+        import pdfplumber  # noqa: F401
+        from PIL import Image  # noqa: F401
+
+        cls.resources = resources.files("agent_domain_publishing").joinpath("resources")
+        cls.example = json.loads(cls.resources.joinpath("example.json").read_text(encoding="utf-8"))
+        cls.layout = json.loads(cls.resources.joinpath("layout_contract.json").read_text(encoding="utf-8"))
+        configured = os.environ.get("ADP_PUBLISHING_TEST_COMMAND")
+        cls.command = json.loads(configured) if configured else [sys.executable, "-m", "agent_domain_publishing"]
+        if not isinstance(cls.command, list) or not cls.command or not all(isinstance(value, str) and value for value in cls.command):
+            raise ValueError("ADP_PUBLISHING_TEST_COMMAND must be a nonempty JSON array of command arguments")
+
+    def setUp(self):
+        self.scratch = (PACKAGE / ".scratch").resolve()
+        if not self.scratch.is_relative_to(PACKAGE.resolve()):
+            raise AssertionError("scratch directory resolved outside the publishing package")
+        self.scratch.mkdir(parents=True, exist_ok=True)
+        self.work = Path(tempfile.mkdtemp(prefix="public-cli-", dir=self.scratch)).resolve()
+        self.sequence = 0
+        self.addCleanup(self._cleanup)
+
+    def _cleanup(self):
+        if os.environ.get("ADP_KEEP_TEST_ARTIFACTS") == "1":
+            print(f"Retained CLI test artifacts: {self.work}", file=sys.stderr)
+            return
+        # Check the final absolute path before recursive cleanup on Windows.
+        target = self.work.resolve()
+        if target == self.scratch or not target.is_relative_to(self.scratch):
+            raise AssertionError("refusing to clean a path outside this test's scratch directory")
+        shutil.rmtree(target)
+
+    def cli(self, state, command, request=None, *, example=False, expected_error=None,
+            via_stdin=False, discard_response=False):
+        self.sequence += 1
+        command_dir = self.work / "commands"
+        command_dir.mkdir(exist_ok=True)
+        stem = f"{self.sequence:03d}-{command}"
+        args = [*self.command, "--state", str(state), command]
+        if example:
+            args.append("--example")
+        input_text = ""
+        if request is not None:
+            request_text = json.dumps(request, ensure_ascii=False, indent=2) + "\n"
+            request_path = command_dir / (stem + ".request.json")
+            request_path.write_text(request_text, encoding="utf-8")
+            if via_stdin:
+                input_text = request_text
+            else:
+                args.extend(["--request", str(request_path)])
+        environment = os.environ.copy()
+        environment["PYTHONDONTWRITEBYTECODE"] = "1"
+        completed = subprocess.run(args, input=input_text, text=True, encoding="utf-8",
+                                   stdout=subprocess.DEVNULL if discard_response else subprocess.PIPE,
+                                   stderr=subprocess.PIPE, cwd=PACKAGE, env=environment, timeout=120, check=False)
+        log = {"command": args, "exit_code": completed.returncode, "stderr": completed.stderr,
+               "response_discarded": discard_response,
+               "stdout": None if discard_response else completed.stdout}
+        (command_dir / (stem + ".execution.json")).write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        wanted_exit = 1 if expected_error else 0
+        self.assertEqual(completed.returncode, wanted_exit, json.dumps(log, ensure_ascii=False))
+        if discard_response:
+            self.assertIsNone(expected_error)
+            return None
+        try:
+            response = json.loads(completed.stdout)
+        except (TypeError, json.JSONDecodeError) as error:
+            self.fail(f"public CLI did not emit one JSON response: {error}; log={log}")
+        self.assertIsInstance(response, dict)
+        if expected_error:
+            self.assertIs(response.get("ok"), False, response)
+            self.assertEqual(response.get("error", {}).get("code"), expected_error, response)
+        else:
+            self.assertIs(response.get("ok"), True, response)
+        return response
+
+    def head(self, state):
+        return self.cli(state, "inspect")
+
+    def export(self, state, revision_id, operation_id):
+        result = self.cli(state, "export", {"operation_id": operation_id, "revision_id": revision_id})
+        path = Path(result["path"]).resolve()
+        self.assertTrue(path.is_relative_to((state / "exports").resolve()), result)
+        self.assertTrue(path.is_file(), result)
+        self.assertEqual(file_sha256(path), result["sha256"])
+        return result, path
+
+    def initialize(self, state):
+        self.cli(state, "init", example=True)
+        head = self.head(state)
+        self.assertEqual(head["revision"], 0)
+        self.assertTrue(exact_json(head["data"], self.example), "example data does not match the independent fixture")
+        exported, path = self.export(state, head["revision_id"], "export-initial")
+        self.assertEqual(exported["artifact_id"], head["artifact_id"])
+        observed = assert_pdf_matches(self, path, self.example, self.layout, self.resources)
+        return head, exported, observed
+
+    def patch(self, state, operation_id, base, field, value, *, candidate=False, via_stdin=False):
+        request = {"operation_id": operation_id,
+                   "base_candidate_id" if candidate else "base_revision_id": base,
+                   "changes": [{"sku": "SKU-A", "field": field, "value": value}]}
+        return self.cli(state, "patch", request, via_stdin=via_stdin)
+
+    def validate(self, state, operation_id, candidate):
+        result = self.cli(state, "validate", {"operation_id": operation_id, "candidate_id": candidate["candidate_id"]})
+        self.assertEqual(result["candidate_id"], candidate["candidate_id"])
+        self.assertEqual(result["candidate_sha256"], candidate["candidate_sha256"])
+        return result
+
+    def test_overflow_rejection_preserves_head_then_correction_exports_exact_pdf(self):
+        state = self.work / "correction-state"
+        initial, initial_export, initial_pdf = self.initialize(state)
+        rejected_candidate = self.patch(state, "patch-overflow", initial["revision_id"], "description", "W" * 100)
+        validation = self.validate(state, "validate-overflow", rejected_candidate)
+        self.assertIs(validation["passed"], False, validation)
+        self.assertTrue(any(item.get("code") in {"TEXT_OVERFLOW", "DESCRIPTION_OVERFLOW"}
+                            for item in validation["diagnostics"]), validation)
+        self.assertEqual(self.head(state), initial, "failed validation changed the committed public head")
+        self.cli(state, "commit", {"operation_id": "commit-overflow", "candidate_id": rejected_candidate["candidate_id"],
+                                   "validation_id": validation["validation_id"]}, expected_error="VALIDATION_FAILED")
+        self.assertEqual(self.head(state), initial, "failed commit changed the committed public head")
+        preserved, _ = self.export(state, initial["revision_id"], "export-after-rejection")
+        self.assertEqual(preserved["sha256"], initial_export["sha256"])
+
+        correction = self.patch(state, "patch-correction", rejected_candidate["candidate_id"], "description",
+                                CORRECTED_DESCRIPTION, candidate=True, via_stdin=True)
+        self.assertNotEqual(correction["candidate_sha256"], rejected_candidate["candidate_sha256"])
+        approved = self.validate(state, "validate-correction", correction)
+        self.assertIs(approved["passed"], True, approved)
+        committed = self.cli(state, "commit", {"operation_id": "commit-correction", "candidate_id": correction["candidate_id"],
+                                               "validation_id": approved["validation_id"]})
+        self.assertEqual(committed["status"], "committed")
+        self.assertEqual(committed["revision"], 1)
+        expected = copy.deepcopy(self.example)
+        next(record for record in expected["products"] if record["sku"] == "SKU-A")["description"] = CORRECTED_DESCRIPTION
+        final_head = self.head(state)
+        self.assertEqual(final_head["revision_id"], committed["revision_id"])
+        self.assertTrue(exact_json(final_head["data"], expected))
+        final_export, final_path = self.export(state, committed["revision_id"], "export-corrected")
+        self.assertEqual(final_export["artifact_id"], committed["artifact_id"])
+        final_pdf = assert_pdf_matches(self, final_path, expected, self.layout, self.resources)
+        assert_card_preserved(self, initial_pdf, final_pdf, self.layout)
+
+    def test_text_and_image_compose_in_both_orders_with_stale_evidence_and_retry(self):
+        final_hashes = []
+        for order in (("description", "image"), ("image", "description")):
+            with self.subTest(order=order):
+                state = self.work / ("compose-" + "-".join(order))
+                initial, _, initial_pdf = self.initialize(state)
+                values = {"description": CORRECTED_DESCRIPTION, "image": ALTERNATE_IMAGE}
+                first = self.patch(state, "first-change", initial["revision_id"], order[0], values[order[0]], via_stdin=True)
+                intermediate = self.validate(state, "validate-intermediate", first)
+                self.assertIs(intermediate["passed"], True, intermediate)
+                observed_candidate = self.cli(state, "inspect", {"candidate_id": first["candidate_id"]})
+                expected_intermediate = copy.deepcopy(self.example)
+                next(record for record in expected_intermediate["products"] if record["sku"] == "SKU-A")[order[0]] = values[order[0]]
+                self.assertEqual(observed_candidate["candidate_id"], first["candidate_id"])
+                self.assertEqual(observed_candidate["candidate_sha256"], first["candidate_sha256"])
+                self.assertEqual(observed_candidate["base_revision_id"], initial["revision_id"])
+                self.assertEqual(observed_candidate["head_revision_id"], initial["revision_id"])
+                self.assertTrue(exact_json(observed_candidate["data"], expected_intermediate))
+                self.assertEqual(self.head(state), initial, "intermediate re-observation must not publish the candidate")
+                second = self.patch(state, "second-change", first["candidate_id"], order[1], values[order[1]], candidate=True)
+                self.assertNotEqual(first["candidate_id"], second["candidate_id"])
+                self.assertNotEqual(first["candidate_sha256"], second["candidate_sha256"])
+                self.cli(state, "commit", {"operation_id": "commit-stale-evidence", "candidate_id": second["candidate_id"],
+                                           "validation_id": intermediate["validation_id"]}, expected_error="VALIDATION_STALE")
+                self.assertEqual(self.head(state), initial, "stale validation changed the head")
+                final_validation = self.validate(state, "validate-composed", second)
+                self.assertIs(final_validation["passed"], True, final_validation)
+                self.assertNotEqual(final_validation["validation_id"], intermediate["validation_id"])
+                commit_request = {"operation_id": "commit-with-lost-response", "candidate_id": second["candidate_id"],
+                                  "validation_id": final_validation["validation_id"]}
+                # The response is really discarded; this is a delivery-loss
+                # simulation after success, not a hard-exit test mid-commit.
+                self.cli(state, "commit", commit_request, discard_response=True)
+                published = self.head(state)
+                self.assertEqual(published["revision"], 1)
+                status = self.cli(state, "status", {"operation_id": commit_request["operation_id"]})
+                receipt = status["receipt"]
+                self.assertEqual(receipt["status"], "committed")
+                self.assertEqual(receipt["revision"], 1)
+                retried = self.cli(state, "commit", commit_request)
+                self.assertEqual(retried, receipt, "identical retry must return the original public receipt")
+                self.assertEqual(self.head(state), published, "retry created another revision or changed data")
+                different_payload = {**commit_request, "candidate_id": first["candidate_id"],
+                                     "validation_id": intermediate["validation_id"]}
+                self.cli(state, "commit", different_payload, expected_error="OPERATION_ID_CONFLICT")
+                self.assertEqual(self.head(state), published)
+                self.assertEqual(self.cli(state, "status", {"operation_id": commit_request["operation_id"]})["receipt"], receipt)
+                self.cli(state, "commit", {**commit_request, "operation_id": "new-operation-old-base"}, expected_error="STALE_REVISION")
+                self.assertEqual(self.head(state), published)
+
+                expected = copy.deepcopy(self.example)
+                target = next(record for record in expected["products"] if record["sku"] == "SKU-A")
+                target.update(values)
+                self.assertTrue(exact_json(published["data"], expected))
+                exported, path = self.export(state, published["revision_id"], "export-composed")
+                self.assertEqual(exported["artifact_id"], published["artifact_id"])
+                pdf = assert_pdf_matches(self, path, expected, self.layout, self.resources)
+                assert_card_preserved(self, initial_pdf, pdf, self.layout)
+                final_hashes.append(exported["sha256"])
+        self.assertEqual(len(final_hashes), 2)
+        self.assertEqual(final_hashes[0], final_hashes[1], "composition order changed the final deterministic PDF")
+
+
+if __name__ == "__main__":
+    unittest.main()

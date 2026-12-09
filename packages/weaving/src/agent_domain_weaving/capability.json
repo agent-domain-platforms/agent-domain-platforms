@@ -1,0 +1,84 @@
+{
+  "$schema_version": 1,
+  "name": "agent-domain-weaving",
+  "version": "0.1.0a1",
+  "maturity": "alpha",
+  "license": "Apache-2.0",
+  "task_intents": [
+    "check whether a WIF file supports preservation-aware editing",
+    "change specified treadling values and verify the result before committing",
+    "derive and compare finite and repeating float reports for a fixed revision"
+  ],
+  "interface": {
+    "command": "adp-weaving",
+    "workspace_option": "--state",
+    "response_media_type": "application/json",
+    "success": {"ok": true, "result": "operation-specific object"},
+    "command_error": {"ok": false, "error": {"code": "string", "message": "string", "details": "object"}}
+  },
+  "environment": {
+    "python": ">=3.10",
+    "execution": "local",
+    "state": "SQLite workspace",
+    "export_filesystem": "local filesystem with hard-link support and an existing output directory",
+    "runtime_third_party_dependencies": [],
+    "network_or_credentials_required_at_runtime": false,
+    "permissions": ["read approved input files", "write workspace state", "write approved new output paths"],
+    "unmeasured": ["cold install time", "peak memory", "runtime", "agent costs", "discovery and selection rates"]
+  },
+  "inputs": {
+    "format": "WIF 1.1",
+    "encodings": ["ASCII", "UTF-8", "UTF-8 with BOM"],
+    "profile": "preserving-4shaft-v0.1",
+    "limits": {"shafts": 4, "max_treadles": 8, "max_ends": 400, "max_picks": 400, "max_input_bytes": 1048576},
+    "requires": ["explicit shed direction", "consistent CONTENTS", "dense single assignments", "RGB range 0,255"],
+    "unsupported": [
+      "liftplan or dual encoding",
+      "translations",
+      "sparse or zero structural assignments",
+      "multiple shafts per end or treadles per pick",
+      "other shaft counts",
+      "inconsistent declarations and duplicates",
+      "other color ranges and encodings"
+    ]
+  },
+  "outputs": {
+    "edit_coordinate_base": 1,
+    "float_coordinate_base": 0,
+    "draft_refs": ["draft_id", "ref", "kind", "sha256", "parent_revision"],
+    "artifact_refs": ["artifact_id", "kind", "ref", "sha256", "data"],
+    "artifact_sha256_meaning": "input snapshot digest",
+    "export_receipt_sha256_meaning": "exported bytes digest",
+    "export_formats": ["WIF", "JSON artifact"],
+    "preservation": ["only requested TREADLING numeric tokens change", "no-op preserves all bytes", "source files stay unchanged", "existing outputs are not overwritten"]
+  },
+  "commands": {
+    "capabilities": {"flags": [], "effects": "describe the versioned CLI without opening a workspace"},
+    "inspect": {"one_of": ["--input PATH", "--ref REF", "--draft DRAFT_ID"], "effects": "read input support without state, a stored revision or candidate, or current head"},
+    "import": {"required": ["--input PATH"], "optional": ["--sha256 SHA256"], "operation_id_required": true, "effects": "store a source revision"},
+    "patch": {"required": ["--ref REVISION", "--edits JSON"], "operation_id_required": true, "effects": "store a candidate from the current committed revision without updating the head"},
+    "derive": {"required": ["--ref REF"], "operation_id_required": true, "effects": "store a drawdown artifact for a revision or candidate"},
+    "artifact": {"required": ["--artifact ARTIFACT_ID"], "effects": "read an existing artifact"},
+    "verify": {"required": ["--ref REF"], "optional": ["--drawdown ARTIFACT_ID", "--periodic-ends", "--periodic-picks", "--max-float N"], "operation_id_required": true, "effects": "store validation tied to the exact reference and input hash; inspect data.passed"},
+    "commit": {"required": ["--ref CANDIDATE", "--evidence ARTIFACT_ID"], "operation_id_required": true, "effects": "update the head if evidence matches, passes an explicit positive max_float and the parent is current"},
+    "export": {"required": ["--out PATH"], "one_of": ["--ref REVISION", "--artifact ARTIFACT_ID"], "operation_id_required": true, "effects": "write a new output path"},
+    "status": {"required": ["--operation-id ID"], "effects": "read an operation outcome"}
+  },
+  "recovery": {
+    "lookup": "status --operation-id ID",
+    "same_id_and_request": "replay the recorded result or attempt to resume a pending export",
+    "same_id_different_request": "reject with a conflict",
+    "failed_validation": "record data.passed=false and preserve the last committed revision"
+  },
+  "examples": {
+    "source": "examples/repeat-boundary.wif",
+    "origin": "synthetic",
+    "recovery": "patch pick 2 to treadle 1; check limit 2 with both axes repeated; retry from the source with pick 4 to treadle 4",
+    "audit": "derive the source drawdown and reuse it for finite and periodic policies"
+  },
+  "verification": {
+    "release_checks": ["independent expected bytes", "hand-checkable drawdowns and floats", "candidate-bound evidence", "failure preservation", "operation replay"],
+    "test_command": "python -m unittest discover -s tests -v",
+    "unverified": ["production use", "physical weaving", "commercial editor compatibility", "tool discovery or selection rates"]
+  }
+}

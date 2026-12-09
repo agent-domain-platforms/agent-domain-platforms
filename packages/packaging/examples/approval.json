@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "synthetic": true,
+  "provenance_note": "Independently authored synthetic approval specification. Not customer approval, regulatory approval, or a printer's production standard. EAN-13 payload is synthetic and makes no GS1 allocation claim.",
+  "units": "mm",
+  "canvas_mm": [100, 120],
+  "cut": {
+    "svg_id": "cut_outline",
+    "pdf_rgb": [0.831372549, 0, 0],
+    "expected_bbox_mm": [10, 10, 90, 110],
+    "tolerance_mm": 0.2,
+    "corner_radius_mm": 3
+  },
+  "safe_inset_mm": 3,
+  "copy": [
+    {"id": "product", "expected": "SYNTHETIC SOAP BAR", "region_mm": [0, 20, 100, 35]},
+    {"id": "quantity", "expected": "100 g", "region_mm": [0, 38, 100, 50]}
+  ],
+  "barcode": {
+    "id": "barcode",
+    "expected": "1234567890128",
+    "symbology": "EAN-13",
+    "region_mm": [20, 65, 80, 105]
+  },
+  "render_dpi": 600
+}

@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: Apache-2.0
+import { createHash } from 'node:crypto';
+
+export const STATE_VERSION = 1;
+export const RULESET = 'sandy-straight-geometry-v1';
+export const PROFILE = 'sandy-straight-v1';
+export const PIECE_IDS = ['sandy.skirt', 'sandy.waistband'];
+
+export class DomainError extends Error {
+  constructor(code, message, details = {}) {
+    super(message);
+    this.code = code;
+    this.details = details;
+  }
+}
+
+export function requireThat(condition, code, message, details) {
+  if (!condition) throw new DomainError(code, message, details);
+}
+
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+  }
+  return value;
+}
+
+export const sha256 = (text) => createHash('sha256').update(text).digest('hex');
+export const digest = (value) => sha256(JSON.stringify(canonical(value)));
+export const identifier = (type, value) => `${type}_${digest(value)}`;
+export const jsonText = (value) => JSON.stringify(value, null, 2) + '\n';
+
+const limits = { waist: [400, 1600], hips: [400, 2000], waistToFloor: [900, 1200], waistToHips: [100, 400] };
+
+function requireKeys(object, keys, field) {
+  requireThat(
+    object && typeof object === 'object' && !Array.isArray(object) &&
+      Object.keys(object).length === keys.length && keys.every(key => Object.hasOwn(object, key)),
+    'INVALID_INPUT', `Expected exact fields for ${field}.`, { field, required: keys },
+  );
+}
+
+export function checkSettings(settings) {
+  requireKeys(settings, ['profile', 'unit', 'measurements', 'seam_allowance_mm', 'waistband_overlap_ratio'], 'settings');
+  requireThat(settings.profile === PROFILE, 'UNSUPPORTED_PROFILE', 'The declared pattern profile is unsupported.', {
+    supported: PROFILE, received: settings.profile,
+  });
+  requireThat(settings.unit === 'mm', 'INVALID_INPUT', 'Explicit millimetre units are required.', { field: 'unit' });
+  requireKeys(settings.measurements, Object.keys(limits), 'measurements');
+  for (const [field, [min, max]] of Object.entries(limits)) {
+    const number = settings.measurements[field];
+    requireThat(Number.isFinite(number) && number >= min && number <= max,
+      'INVALID_INPUT', 'Measurement is outside the supported range in mm.', { field, min, max });
+  }
+  requireThat([0, 10].includes(settings.seam_allowance_mm), 'UNSUPPORTED_PROFILE', 'Supported seam allowances are 0 and 10 mm.');
+  requireThat([0, 0.03].includes(settings.waistband_overlap_ratio), 'UNSUPPORTED_PROFILE', 'Supported overlap ratios are 0 and 0.03.');
+  return settings;
+}
+
+export function settingsAfterEdit(settings, field, suppliedValue) {
+  const result = structuredClone(settings);
+  requireThat(['waist', 'seam_allowance_mm'].includes(field), 'INVALID_INPUT', 'The requested field is not editable.', { field });
+  const value = typeof suppliedValue === 'number' ? suppliedValue : NaN;
+  requireThat(Number.isFinite(value), 'INVALID_INPUT', 'A finite number in mm is required.', { field });
+  if (field === 'waist') result.measurements.waist = value;
+  else result.seam_allowance_mm = value;
+  return checkSettings(result);
+}
+
+export function failure(command, error) {
+  const expected = error instanceof DomainError;
+  return {
+    ok: false,
+    command,
+    error: {
+      code: expected ? error.code : 'IO_ERROR',
+      message: error.message,
+      details: expected ? error.details : {},
+    },
+  };
+}

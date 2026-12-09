@@ -1,0 +1,285 @@
+// SPDX-License-Identifier: Apache-2.0
+import fs from 'node:fs';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import {
+  checkSettings, digest, DomainError, identifier, jsonText, PIECE_IDS, requireThat,
+  RULESET, settingsAfterEdit, sha256, STATE_VERSION,
+} from './contracts.mjs';
+import { ENGINE_VERSION, generate, verify } from './sandy.mjs';
+
+function objectById(collection, id, type) {
+  requireThat(Object.hasOwn(collection, id), `${type}_NOT_FOUND`, 'Unknown object reference.', { id });
+  return collection[id];
+}
+
+function createCandidate(projectId, baseRevision, settings, operationId) {
+  const candidateHash = digest({ project_id: projectId, base_revision: baseRevision, settings });
+  return {
+    candidate_id: identifier('candidate', { candidateHash, operationId }),
+    candidate_hash: candidateHash,
+    base_revision: baseRevision,
+    settings,
+    artifact_id: null,
+    validation_id: null,
+    committed_revision: null,
+  };
+}
+
+function assertCandidate(state, candidate) {
+  const hash = digest({ project_id: state.project_id, base_revision: candidate.base_revision, settings: candidate.settings });
+  requireThat(candidate.candidate_hash === hash, 'INVALID_STATE', 'Candidate settings no longer match the recorded hash.');
+}
+
+function createArtifact(candidate) {
+  let output;
+  try {
+    output = generate(candidate.settings);
+  } catch (error) {
+    throw new DomainError('ENGINE_FAILED', 'The pinned Sandy engine did not produce a pattern.', { reason: error.message });
+  }
+  const { pattern, svg } = output;
+  const binding = {
+    candidate_id: candidate.candidate_id,
+    candidate_hash: candidate.candidate_hash,
+    engine_version: ENGINE_VERSION,
+    pattern_sha256: sha256(jsonText(pattern)),
+    svg_sha256: sha256(svg),
+  };
+  return { artifact_id: identifier('artifact', binding), ...binding, pattern, svg };
+}
+
+function assertArtifact(candidate, artifact) {
+  const { artifact_id: id, pattern, svg, ...binding } = artifact;
+  requireThat(
+    id === identifier('artifact', binding) && artifact.candidate_id === candidate.candidate_id &&
+      artifact.candidate_hash === candidate.candidate_hash && artifact.engine_version === ENGINE_VERSION &&
+      artifact.pattern_sha256 === sha256(jsonText(pattern)) && artifact.svg_sha256 === sha256(svg),
+    'ARTIFACT_STALE', 'Artifact content or binding does not match this candidate.',
+    { candidate_id: candidate.candidate_id, artifact_id: id, next: 'regenerate' },
+  );
+}
+
+function createValidation(candidate, artifact) {
+  let evaluated;
+  try {
+    evaluated = verify(candidate.settings, artifact.pattern, artifact.svg);
+  } catch (error) {
+    evaluated = { passed: false, checks: [{ id: 'read_geometry', passed: false, message: error.message }] };
+  }
+  const evidence = {
+    candidate_id: candidate.candidate_id,
+    candidate_hash: candidate.candidate_hash,
+    artifact_id: artifact.artifact_id,
+    ruleset: RULESET,
+    passed: evaluated.passed === true && evaluated.checks.length > 0 && evaluated.checks.every(check => check.passed === true),
+    checks: evaluated.checks,
+  };
+  return { validation_id: identifier('validation', evidence), ...evidence };
+}
+
+function assertPassed(validation) {
+  requireThat(validation.passed, 'VALIDATION_FAILED', 'Independent geometry checks did not pass.', {
+    validation_id: validation.validation_id, checks: validation.checks, next: 'inspect',
+  });
+}
+
+function makeRevision(candidate, artifact, validation) {
+  const fields = {
+    parent_revision: candidate.base_revision,
+    candidate_id: candidate.candidate_id,
+    candidate_hash: candidate.candidate_hash,
+    artifact_id: artifact.artifact_id,
+    validation_id: validation.validation_id,
+    settings: candidate.settings,
+  };
+  return { revision_id: identifier('revision', fields), ...fields };
+}
+
+function summarizeRevision(state, revision) {
+  return { project_id: state.project_id, head_revision: state.head_revision, ...revision, piece_ids: PIECE_IDS };
+}
+
+export function initialize(settings, operationId) {
+  checkSettings(settings);
+  const projectId = `project_${randomUUID()}`;
+  const candidate = createCandidate(projectId, null, settings, operationId);
+  const artifact = createArtifact(candidate);
+  const validation = createValidation(candidate, artifact);
+  assertPassed(validation);
+  const revision = makeRevision(candidate, artifact, validation);
+  candidate.artifact_id = artifact.artifact_id;
+  candidate.validation_id = validation.validation_id;
+  candidate.committed_revision = revision.revision_id;
+
+  const state = {
+    schema_version: STATE_VERSION,
+    project_id: projectId,
+    head_revision: revision.revision_id,
+    revisions: { [revision.revision_id]: revision },
+    candidates: { [candidate.candidate_id]: candidate },
+    artifacts: { [artifact.artifact_id]: artifact },
+    validations: { [validation.validation_id]: validation },
+    operations: {},
+  };
+  return { state, result: summarizeRevision(state, revision) };
+}
+
+export function inspect(state, { candidate, revision }) {
+  if (candidate !== undefined) {
+    const value = objectById(state.candidates, candidate, 'CANDIDATE');
+    const validation = state.validations[value.validation_id];
+    let phase = 'needs_regeneration';
+    if (value.committed_revision) phase = 'committed';
+    else if (validation) phase = validation.passed ? 'validated' : 'validation_failed';
+    else if (value.artifact_id) phase = 'needs_validation';
+    return { project_id: state.project_id, head_revision: state.head_revision, ...value, phase, piece_ids: PIECE_IDS };
+  }
+  return summarizeRevision(state, objectById(state.revisions, revision ?? state.head_revision, 'REVISION'));
+}
+
+function assertOpen(candidate) {
+  requireThat(!candidate.committed_revision, 'CANDIDATE_COMMITTED', 'This candidate has already been committed.', {
+    revision_id: candidate.committed_revision, next: 'edit',
+  });
+}
+
+function edit(state, { base, field, value }, operationId) {
+  const revision = objectById(state.revisions, base, 'REVISION');
+  requireThat(base === state.head_revision, 'REVISION_CONFLICT', 'Editing requires the current committed revision.', {
+    requested: base, head_revision: state.head_revision, next: 'inspect',
+  });
+  const settings = settingsAfterEdit(revision.settings, field, value);
+  const candidate = createCandidate(state.project_id, base, settings, operationId);
+  state.candidates[candidate.candidate_id] = candidate;
+  return inspect(state, { candidate: candidate.candidate_id });
+}
+
+function regenerate(state, candidate) {
+  assertOpen(candidate);
+  assertCandidate(state, candidate);
+  const artifact = createArtifact(candidate);
+  state.artifacts[artifact.artifact_id] = artifact;
+  candidate.artifact_id = artifact.artifact_id;
+  candidate.validation_id = null;
+  return { candidate_id: candidate.candidate_id, candidate_hash: candidate.candidate_hash, artifact_id: artifact.artifact_id };
+}
+
+function validate(state, candidate, requestedArtifact) {
+  assertOpen(candidate);
+  assertCandidate(state, candidate);
+  const artifactId = requestedArtifact ?? candidate.artifact_id;
+  requireThat(artifactId && artifactId === candidate.artifact_id, 'ARTIFACT_STALE',
+    'Regenerate this candidate before validating it with its current artifact.',
+    { requested: artifactId, current: candidate.artifact_id, next: 'regenerate' });
+  const artifact = objectById(state.artifacts, artifactId, 'ARTIFACT');
+  assertArtifact(candidate, artifact);
+  const evidence = createValidation(candidate, artifact);
+  state.validations[evidence.validation_id] = evidence;
+  candidate.validation_id = evidence.validation_id;
+  assertPassed(evidence);
+  return evidence;
+}
+
+function assertValidation(candidate, artifact, validation) {
+  const { validation_id: id, ...evidence } = validation;
+  requireThat(
+    id === identifier('validation', evidence) && id === candidate.validation_id &&
+      validation.candidate_id === candidate.candidate_id && validation.candidate_hash === candidate.candidate_hash &&
+      validation.artifact_id === artifact.artifact_id && validation.ruleset === RULESET,
+    'VALIDATION_MISMATCH', 'Validation does not bind the current candidate and artifact.', { next: 'validate' },
+  );
+  assertPassed(validation);
+}
+
+function commit(state, candidate, validationId) {
+  assertOpen(candidate);
+  assertCandidate(state, candidate);
+  requireThat(candidate.base_revision === state.head_revision, 'REVISION_CONFLICT',
+    'The committed head changed after this candidate was created.',
+    { base_revision: candidate.base_revision, head_revision: state.head_revision, next: 'inspect' });
+  requireThat(validationId === candidate.validation_id, 'VALIDATION_MISMATCH',
+    'Commit requires the current validation for this candidate.', { next: 'validate' });
+  const artifact = objectById(state.artifacts, candidate.artifact_id, 'ARTIFACT');
+  const validation = objectById(state.validations, validationId, 'VALIDATION');
+  assertArtifact(candidate, artifact);
+  assertValidation(candidate, artifact, validation);
+  const revision = makeRevision(candidate, artifact, validation);
+  state.revisions[revision.revision_id] = revision;
+  candidate.committed_revision = revision.revision_id;
+  state.head_revision = revision.revision_id;
+  return summarizeRevision(state, revision);
+}
+
+function matchesBundle(outDir, files) {
+  if (!fs.lstatSync(outDir).isDirectory()) return false;
+  const actualNames = fs.readdirSync(outDir).sort();
+  const expectedNames = Object.keys(files).sort();
+  return digest(actualNames) === digest(expectedNames) && expectedNames.every(name => {
+    const file = path.join(outDir, name);
+    return fs.lstatSync(file).isFile() && fs.readFileSync(file).equals(Buffer.from(files[name]));
+  });
+}
+
+function exists(entry) {
+  try {
+    fs.lstatSync(entry);
+    return true;
+  } catch (error) {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  }
+}
+
+function writeBundle(outDir, files) {
+  if (exists(outDir)) {
+    requireThat(matchesBundle(outDir, files), 'EXPORT_DESTINATION_EXISTS',
+      'The destination already exists with different contents.', { out: outDir });
+    return;
+  }
+  const staging = fs.mkdtempSync(path.join(path.dirname(outDir), '.adp-garment-export-'));
+  try {
+    for (const [name, content] of Object.entries(files)) {
+      fs.writeFileSync(path.join(staging, name), content, { flag: 'wx' });
+    }
+    fs.renameSync(staging, outDir);
+  } catch (error) {
+    if (exists(staging)) {
+      for (const name of Object.keys(files)) fs.rmSync(path.join(staging, name), { force: true });
+      fs.rmdirSync(staging);
+    }
+    throw error;
+  }
+}
+
+function exportRevision(state, { revision: requestedRevision, out }) {
+  const revision = objectById(state.revisions, requestedRevision ?? state.head_revision, 'REVISION');
+  const candidate = objectById(state.candidates, revision.candidate_id, 'CANDIDATE');
+  const artifact = objectById(state.artifacts, revision.artifact_id, 'ARTIFACT');
+  const validation = objectById(state.validations, revision.validation_id, 'VALIDATION');
+  assertCandidate(state, candidate);
+  assertArtifact(candidate, artifact);
+  assertValidation(candidate, artifact, validation);
+  const manifest = {
+    project_id: state.project_id,
+    revision_id: revision.revision_id,
+    candidate_hash: candidate.candidate_hash,
+    artifact_id: artifact.artifact_id,
+    validation_id: validation.validation_id,
+    engine_version: ENGINE_VERSION,
+    ruleset: RULESET,
+    settings: revision.settings,
+    files: { 'pattern.json': artifact.pattern_sha256, 'pattern.svg': artifact.svg_sha256 },
+  };
+  writeBundle(out, { 'pattern.json': jsonText(artifact.pattern), 'pattern.svg': artifact.svg, 'manifest.json': jsonText(manifest) });
+  return { ...manifest, out };
+}
+
+export function runOperation(state, command, args, operationId) {
+  if (command === 'edit') return edit(state, args, operationId);
+  if (command === 'export') return exportRevision(state, args);
+  const candidate = objectById(state.candidates, args.candidate, 'CANDIDATE');
+  if (command === 'regenerate') return regenerate(state, candidate);
+  if (command === 'validate') return validate(state, candidate, args.artifact);
+  return commit(state, candidate, args.validation);
+}

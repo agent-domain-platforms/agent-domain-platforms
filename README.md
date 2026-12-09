@@ -1,0 +1,77 @@
+# Agent Domain Platforms
+
+Open-source domain platforms that let an external agent inspect shared state, choose operations, compose a workflow, check its result, and recover from failures.
+
+[Machine-readable platform index](capabilities.json) · [한국어 통합 계획](docs/plan.ko.md)
+
+This is an experimental alpha. The **platform architecture is broader than the first supported profiles**. A profile limits what is currently implemented and verified; it does not turn the platform into a single-purpose tool. An API, MCP wrapper, or a single end-to-end automation is not the definition of this project.
+
+## Platforms and first profiles
+
+| Platform | Shared domain model and intended scope | First supported profile |
+| --- | --- | --- |
+| [Publishing](packages/publishing/) | Sources, documents, records, assets, layouts, templates, editions and output | Fixed A4 cards: text/image changes, rendering, overflow checks, commit and PDF export |
+| [Weaving](packages/weaving/) | Drafts, threading, tie-up, treadling, drawdown, yarn and loom policies | Explicit four-shaft WIF: preserving edits, drawdown and finite/repeating float checks |
+| [Garment](packages/garment/) | Measurements, patterns, pieces, seams, notches, allowances and output | FreeSewing Sandy: constrained waist/allowance edits, recalculation, seam geometry and SVG/JSON |
+| [Packaging](packages/packaging/) | Packages, labels, panels, dielines, copy, barcodes, approval specs and output | One simple label: approved copy, position, safety margins, EAN-13 and rendered PDF checks |
+| [Stained glass](packages/stained-glass/) | Panels, pieces, shared seams, materials, constraints and output | Two rectangular pieces in mm: scale, shared-seam edits, geometry, material area and SVG/DXF |
+
+The shared model column describes the long-term domain boundary, not a claim that every object or operation is implemented. Read each package's supported/unsupported profile before choosing it.
+
+## How an agent uses a platform
+
+1. Discover a platform through this repository and its machine-readable capability card.
+2. Check whether the task fits its current profile, dependencies and limits.
+3. Inspect a domain object and its revision; choose an operation rather than invoking a mandatory fixed workflow.
+4. Create a candidate, calculate or render dependent artifacts, and inspect validation evidence.
+5. Change the candidate or choose another operation when evidence fails.
+6. Commit only the validated candidate; export and independently inspect the result.
+7. Query a request receipt after a lost response and retry without duplicating a change.
+
+```mermaid
+flowchart LR
+  Agent[External agent] --> Discover[Capabilities and supported profiles]
+  Agent --> Inspect[Inspect state and receipts]
+  Inspect --> Edit[Candidate operations]
+  Edit --> Derive[Calculate or render]
+  Derive --> Check[Validate exact candidate and artifacts]
+  Check -->|failure evidence| Agent
+  Check --> Commit[Commit revision]
+  Commit --> Export[Export and independent reread]
+  Inspect <--> Store[(Domain objects, revisions and artifacts)]
+  Edit <--> Store
+  Derive <--> Store
+  Commit <--> Store
+```
+
+The agent supplies the plan and decides the next operation. There is no required internal language model, hosted account, GUI, or MCP server. CLI JSON is the first access path; other adapters can reuse the same contracts later. The five domains have separate implementations and stores. Cross-domain orchestration and a common runtime are not part of this release.
+
+## Install and try
+
+Python 3.12+ is the initial baseline for publishing, weaving, packaging and stained glass. Node.js 24 is the initial baseline for garment. Follow the installation and workflow examples in the package READMEs; additional rendering dependencies vary by domain.
+
+From a source checkout, install only the package you need:
+
+```sh
+python -m venv .venv
+# Activate the virtual environment for your shell.
+python -m pip install ./packages/weaving
+```
+
+Garment is a separate Node package; follow [its instructions](packages/garment/README.md). The initial distribution contains Python wheels/source distributions, a Node package archive and complete source. GitHub publication is pending account authentication. This project does not claim publication on PyPI or npm.
+
+## Verification and boundaries
+
+The initial release gate is two composable workflows per domain, explicit unsupported cases, stale-evidence rejection, last-committed-state preservation, retry behavior, and artifact checks that do not merely trust the writer's success flag. Package READMEs record exact commands and evidence. [Verification results](docs/verification.md) record 26 passing Windows tests. [Architecture and first validation scope](docs/architecture.md) explains the distinction between the final platform and this gate.
+
+These tests do **not** establish that agents will discover or prefer these platforms in the open market. [The agent evaluation plan](docs/agent-evaluation.md) separates discovery, selection, composition and output quality. Manufacturing readiness, garment fit, printing certification, general file interoperability and concurrent writers are not implied by narrow synthetic-profile tests.
+
+## Build and contribute
+
+```sh
+python -m pip install build
+python tools/release.py check
+python tools/release.py build
+```
+
+Build outputs are written under `artifacts/`. See [contribution guidance](CONTRIBUTING.md). Original project code is licensed under [Apache-2.0](LICENSE); each package lists dependencies and included third-party material in `THIRD_PARTY_NOTICES.md`.

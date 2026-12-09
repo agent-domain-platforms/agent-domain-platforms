@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "package": {
+    "name": "agent-domain-garment",
+    "version": "0.1.0-alpha.1",
+    "license": "Apache-2.0",
+    "maturity": "alpha"
+  },
+  "description": "Local candidate edits, regeneration, geometry validation, revision commits and JSON/SVG export for one restricted FreeSewing Sandy profile.",
+  "platform_direction": {
+    "future_domain_objects": ["Measurements", "Pattern", "Piece", "Seam", "Notch", "Allowance", "GradingRule"],
+    "future_capabilities": ["material constraints", "general layout/export adapters", "general seam graph", "grading"],
+    "alpha_scope": "one measurement schema, two generated piece IDs, profile-specific checks and local candidate/revision lifecycle"
+  },
+  "runtime": { "node": ">=22", "python_required": false, "execution": "local-headless", "model_provider_required": false },
+  "interface": {
+    "kind": "cli",
+    "executable": "adp-garment",
+    "state_argument": "--state <state.json>",
+    "success_envelope": { "ok": true, "command": "<command>", "result": {} },
+    "failure_envelope": { "ok": false, "command": "<command>", "error": { "code": "<code>", "message": "<message>", "details": {} } },
+    "failure_exit_status": "nonzero",
+    "sdk": false,
+    "mcp": false
+  },
+  "profile": {
+    "id": "sandy-straight-v1",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "unit", "measurements", "seam_allowance_mm", "waistband_overlap_ratio"],
+      "properties": {
+        "profile": { "const": "sandy-straight-v1" },
+        "unit": { "const": "mm" },
+        "measurements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["waist", "hips", "waistToFloor", "waistToHips"],
+          "properties": {
+            "waist": { "type": "number", "minimum": 400, "maximum": 1600 },
+            "hips": { "type": "number", "minimum": 400, "maximum": 2000 },
+            "waistToFloor": { "type": "number", "minimum": 900, "maximum": 1200 },
+            "waistToHips": { "type": "number", "minimum": 100, "maximum": 400 }
+          }
+        },
+        "seam_allowance_mm": { "type": "number", "enum": [0, 10] },
+        "waistband_overlap_ratio": { "type": "number", "enum": [0, 0.03] }
+      }
+    },
+    "fixed_recipe": {
+      "waistbandShape": "straight",
+      "waistbandPosition": 0,
+      "gathering": 0,
+      "circleRatio": 0.5,
+      "panels": 1,
+      "seamlessFullCircle": false,
+      "waistbandWidth": 0.04,
+      "lengthBonus": 0.5,
+      "hemWidth": 0.02,
+      "expand": true,
+      "complete": true,
+      "paperless": false
+    },
+    "editable_fields": {
+      "waist": { "settings_path": "measurements.waist", "type": "number", "unit": "mm", "minimum": 400, "maximum": 1600 },
+      "seam_allowance_mm": { "settings_path": "seam_allowance_mm", "type": "number", "unit": "mm", "enum": [0, 10] }
+    },
+    "regeneration": "full FreeSewing draft from candidate settings; no incremental geometry mutation",
+    "example": "examples/sandy.json"
+  },
+  "commands": {
+    "capability": { "state_required": false, "effect": "read this machine card" },
+    "version": { "state_required": false, "effect": "read package version" },
+    "init": { "state_required": true, "required_arguments": ["--input", "--operation-id"], "effect": "create a new state with validated committed baseline", "result_fields": ["revision_id"] },
+    "inspect": { "state_required": true, "optional_arguments": ["--candidate", "--revision"], "default": "head revision", "effect": "read state summary or selected object" },
+    "edit": { "state_required": true, "required_arguments": ["--base", "--field", "--value", "--operation-id"], "result_fields": ["candidate_id", "candidate_hash", "base_revision"] },
+    "regenerate": { "state_required": true, "required_arguments": ["--candidate", "--operation-id"], "result_fields": ["artifact_id", "candidate_hash"] },
+    "validate": { "state_required": true, "required_arguments": ["--candidate", "--operation-id"], "optional_arguments": ["--artifact"], "default_artifact": "candidate current artifact", "result_fields": ["validation_id", "passed", "checks"] },
+    "commit": { "state_required": true, "required_arguments": ["--candidate", "--validation", "--operation-id"], "result_fields": ["revision_id"] },
+    "export": { "state_required": true, "required_arguments": ["--out", "--operation-id"], "optional_arguments": ["--revision"], "default_revision": "head", "files": ["pattern.json", "pattern.svg", "manifest.json"], "existing_directory": "accepted only for the identical saved bundle" },
+    "status": { "state_required": true, "required_arguments": ["--operation-id"], "effect": "read a stored operation receipt, including recorded failures" }
+  },
+  "objects": {
+    "piece": { "references": ["sandy.skirt", "sandy.waistband"], "role": "stable part IDs in generated pattern geometry" },
+    "revision": { "reference": "revision_id", "role": "committed settings and generated state" },
+    "candidate": { "reference": "candidate_id", "binding": ["candidate_hash", "base_revision"], "role": "uncommitted requested change" },
+    "artifact": { "reference": "artifact_id", "binding": ["candidate_hash"], "role": "regenerated geometry" },
+    "validation": { "reference": "validation_id", "role": "evidence for the candidate and its artifact" },
+    "operation": { "reference": "operation_id", "role": "retry receipt bound to the original command payload" }
+  },
+  "state_rules": {
+    "init_requires_new_state": true,
+    "validation_failure_preserves_committed_head": true,
+    "commit_requires_matching_passing_validation": true,
+    "stale_base_commit_rejected": true,
+    "same_operation_and_payload": "return the saved receipt without duplicating effects",
+    "same_operation_different_payload": "reject with OPERATION_ID_CONFLICT",
+    "lost_stdout_after_saved_receipt": "retry the original operation ID and payload",
+    "receipt_limits": "I/O failures before receipt persistence may leave no receipt; failed first initialization before a state write leaves no state to read",
+    "lock_recovery": "a terminated writer may leave <state.json>.lock; remove only after confirming its owner is inactive; no automatic recovery",
+    "recovery": "inspect/status, create or regenerate the correct candidate, validate, then commit; no automatic input repair",
+    "measurement_storage": "local state and exports; no built-in telemetry or hosted measurement service"
+  },
+  "errors": {
+    "INVALID_INPUT": "Correct the input using the declared schema; use a new operation ID for a changed payload.",
+    "UNSUPPORTED_PROFILE": "Select sandy-straight-v1 and its supported fields/options.",
+    "INVALID_COMMAND": "Call capability for the supported command list.",
+    "INVALID_ARGUMENT": "Supply the required flags exactly once with values.",
+    "ARTIFACT_STALE": "Regenerate the requested candidate, then validate its returned artifact.",
+    "VALIDATION_MISMATCH": "Validate the candidate/artifact that will be committed.",
+    "VALIDATION_FAILED": "Inspect checks and correct the candidate; do not commit failed evidence.",
+    "REVISION_CONFLICT": "Inspect head and create a new candidate from the current revision.",
+    "OPERATION_ID_CONFLICT": "Keep the original payload for retries or allocate a new operation ID.",
+    "STATE_BUSY": "Wait for the active state operation, inspect status, and retry unchanged input.",
+    "CANDIDATE_COMMITTED": "Inspect the committed revision and create a new candidate; replay the original operation ID for a retry.",
+    "EXPORT_DESTINATION_EXISTS": "Use a new output directory or the exact previously saved bundle destination.",
+    "INVALID_STATE": "Stop mutation and inspect the state integrity error; do not repair hashes manually.",
+    "ENGINE_FAILED": "Inspect engine error details; generation did not produce a committable artifact.",
+    "IO_ERROR": "Inspect filesystem access and the operation receipt before retrying."
+  },
+  "evidence": {
+    "fixture_kind": "synthetic measurements",
+    "reference_edits": ["waist 760 -> 780 mm", "seam allowance 10 -> 0 mm"],
+    "allowance_regression": "The direct verifier accepts the actual eight-vertex bevel outline and rejects a four-corner square replacement with the same bounding box via waistband.sa_outline; this is distinct from CLI stale-evidence tests.",
+    "range_statement": "accepted numeric bounds are a contract, not exhaustive empirical coverage",
+    "physical_sewing_validation": "unverified",
+    "fit_guarantee": false,
+    "valentina_val": "prior static inspection only; no .val runtime/import/export support",
+    "agent_discovery": "unverified",
+    "agent_selection_or_performance_evaluation": "unverified"
+  },
+  "limits": [
+    "No arbitrary pattern import, PDF/DXF/.val conversion or garment-family generalization.",
+    "No 3D cloth simulation, stretch-fabric model, automatic fit guarantee or physical sewing certification.",
+    "No generalized seam/notch matching, plugin runtime, GUI or hosted service.",
+    "No public SDK or MCP transport in this release."
+  ],
+  "dependencies": {
+    "@freesewing/config": "4.10.2",
+    "@freesewing/core": "4.10.2",
+    "@freesewing/plugin-bin-pack": "4.10.2",
+    "@freesewing/plugin-ringsector": "4.10.2",
+    "@freesewing/plugin-theme": "4.10.2",
+    "@freesewing/plugin-transform": "4.10.2",
+    "@freesewing/sandy": "4.10.2",
+    "@freesewing/snapseries": "4.10.2"
+  }
+}

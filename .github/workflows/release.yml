@@ -1,0 +1,59 @@
+name: Package checks and release archives
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: '0.15.1'
+      - name: Prepare publishing font
+        shell: pwsh
+        run: |
+          $fontDirectory = Join-Path $env:RUNNER_TEMP 'adp-publishing-font'
+          New-Item -ItemType Directory -Path $fontDirectory -Force | Out-Null
+          $fontSource = 'https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr'
+          $font = Join-Path $fontDirectory 'NotoSansKR.ttf'
+          Invoke-WebRequest "$fontSource/NotoSansKR%5Bwght%5D.ttf" -OutFile $font
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $font).Hash -ne '194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252') {
+            throw 'Noto Sans KR font digest does not match the publishing profile.'
+          }
+          Invoke-WebRequest "$fontSource/OFL.txt" -OutFile (Join-Path $fontDirectory 'OFL.txt')
+          "ADP_FONT_DIR=$fontDirectory" >> $env:GITHUB_ENV
+      - name: Run package tests
+        run: python tools/release.py check
+      - name: Build package archives
+        run: |
+          python -m pip install build
+          python tools/release.py build
+      - name: Upload release archives
+        if: runner.os == 'Linux' && (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v'))
+        uses: actions/upload-artifact@v7
+        with:
+          name: agent-domain-platforms
+          path: artifacts/
+          if-no-files-found: error

@@ -1,0 +1,23 @@
+{
+  "name": "agent-domain-garment",
+  "version": "0.1.0-alpha.1",
+  "description": "Composable garment pattern operations with local revisions, independent geometry checks, and export",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "packageManager": "pnpm@11.25.0",
+  "bin": { "adp-garment": "./bin/adp-garment.mjs" },
+  "keywords": ["garment-pattern", "sewing-pattern", "seam-validation", "freesewing", "agent", "revision"],
+  "files": ["bin", "src", "test/*.mjs", "test/fixtures/*.json", "examples/sandy.json", "capability.json", "THIRD_PARTY_NOTICES.md"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dependencies": {
+    "@freesewing/config": "4.10.2",
+    "@freesewing/core": "4.10.2",
+    "@freesewing/plugin-bin-pack": "4.10.2",
+    "@freesewing/plugin-ringsector": "4.10.2",
+    "@freesewing/plugin-theme": "4.10.2",
+    "@freesewing/plugin-transform": "4.10.2",
+    "@freesewing/sandy": "4.10.2",
+    "@freesewing/snapseries": "4.10.2"
+  }
+}

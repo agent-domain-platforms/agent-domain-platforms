@@ -1,0 +1,87 @@
+# Agent Domain Packaging
+
+Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. The `0.1.0a1` release implements the first end-to-end label profile.
+
+| Platform layer | First release | Extension boundary |
+|---|---|---|
+| Domain | One `Label` with a declared `Dieline`, `Copy` fields, one `Barcode`, and an external `ApprovalSpec` | `Package` and `Panel`, SKU variants, multiple `PrintProfile`s, and shared artwork |
+| Workflow | Inspect source objects, edit allowed copy, export a PDF, validate that exact source/output pair, confirm or discard a revision | Packaging creation, layout calculations, reusable transformations, additional converters and rules |
+| State | Stable object, revision, artifact, and validation references. Local receipts and recovery | More production profiles and independently verified adapters |
+
+## Installation and scope
+
+Build from a checkout or install its wheel in a compatible Python environment. Python 3.12 on Windows x64 is the initial verification environment. Compatible versions of the native PDF and barcode dependencies are required. Runtime reads local files and uses no account, API key, or network service.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install build
+.\.venv\Scripts\python.exe -m build
+.\.venv\Scripts\python.exe -m pip install .\dist\agent_domain_packaging-0.1.0a1-py3-none-any.whl
+.\.venv\Scripts\adp-packaging.exe describe
+```
+
+For installation on a disconnected machine, bring the wheel and compatible dependency wheels in an offline wheelhouse and install with `pip install --no-index --find-links WHEELHOUSE WHEEL`. `describe` returns the same [capability descriptor](capability.json) that ships in the installed wheel. Public discovery, autonomous selection, and task-level costs have not been measured.
+
+The first profile accepts one local SVG in explicit millimetres with a one-to-one viewBox, one declared axis-aligned rounded rectangular cut path, simple editable Helvetica copy, and one declared EAN-13 region. The separate [approval specification](examples/approval.json) identifies the cut, required wording, safe inset, and expected barcode. ApprovalSpec schema version `"1"` is required. Unknown keys are rejected, including in cut, copy, and barcode objects. Coordinates are top-left millimetres. Only PDFs generated from supported SVG inputs by this package can bind to this job's validation. Ordinary SVG stylesheets, hidden or transparent content, external resources, imported PDF editing, outlined or rasterized copy, multiple panels, SKU batches, spot colors, ICC, and production or legal approval are outside this profile. A renderer failure, unsupported visibility, or unreadable barcode cannot authorize confirmation. Barcode data is read from rendered pixels. The check does not measure print grade or GS1 allocation.
+
+## JSON commands
+
+Pass `--state DIRECTORY` before the command. Each mutation takes `--operation-id ID`. The response has `ok` and either `result` or an `error` with a code and explanation. A completed validation returns `ok: true` and a separate `result.status` of `pass`, `fail`, or `unknown`. A rejected operation returns `ok: false` and exit status 2. CLI help is human-readable.
+
+| Command | Input and output |
+|---|---|
+| `describe` | Returns capabilities. No state directory needed. |
+| `init --svg PATH --spec PATH` | Imports one label and returns the label ID and baseline revision. An imported baseline has no passing evidence yet. |
+| `inspect [--revision REV]` | Returns source objects, approval spec, active and committed revisions. A historical revision remains inspectable. |
+| `patch --base-revision REV --field ID [--text TEXT] [--x MM] [--y MM]` | Changes one declared copy field in the active revision and returns a candidate revision. |
+| `export --revision REV` | Renders the active candidate, or the committed revision when no candidate is active. Returns an artifact ID, SHA-256 and PDF path. |
+| `validate --revision REV --artifact PDF_ID` | Returns status, issues, and a validation reference bound to the exact source, PDF, and approval spec hashes. |
+| `commit --revision REV --validation CHECK_ID` | Promotes the active revision only if matching evidence passes and the PDF bytes still match. |
+| `discard --revision REV` | Discards the active candidate and keeps its history. The old committed revision becomes active. |
+| `status [--operation-id ID]` | Returns local state or an operation receipt including its original result or error. |
+
+An edit produces a new revision, so existing PDFs and validation results still refer to the prior revision. An abandoned or failed candidate cannot advance the committed revision. Repeating an operation with the same ID and normalized arguments returns its original result. Reusing an ID for different arguments returns `OPERATION_CONFLICT`. `STALE_REVISION`, `STALE_ARTIFACT`, and `STALE_VALIDATION` call for a fresh inspection and evidence tied to the current revision. If the export response or its materialized file is lost, replay the same export to redeliver the recorded bytes. `status` itself only reads the receipt. Keep the same state directory at the same path across runs. The SQLite state and PDF artifacts form one local job.
+
+## Two composable workflows
+
+The example uses independently authored synthetic wording, dimensions, and barcode data. Use a fresh directory and operation IDs per job. In PowerShell, define a helper from the package directory.
+
+```powershell
+$cli = (Resolve-Path .\.venv\Scripts\adp-packaging.exe).Path
+function Invoke-Label { & $cli --state .\runtime-state\demo @args | ConvertFrom-Json }
+$r0 = (Invoke-Label init --svg examples/label.svg --spec examples/approval.json --operation-id import).result.revision
+Invoke-Label inspect
+```
+
+**1. Change approved copy, observe the failure, and correct the position.** At the original x-coordinate the longer approved string crosses the safety boundary. Inspect the first result and then choose a permitted position change.
+
+```powershell
+$r1 = (Invoke-Label patch --base-revision $r0 --field product --text 'SYNTHETIC SOAP BAR' --operation-id copy).result.revision
+$a1 = (Invoke-Label export --revision $r1 --operation-id export-1).result.artifact
+$failed = (Invoke-Label validate --revision $r1 --artifact $a1 --operation-id check-1).result
+$failed.status
+$failed.issues
+$r2 = (Invoke-Label patch --base-revision $r1 --field product --x 20 --operation-id move).result.revision
+$a2 = (Invoke-Label export --revision $r2 --operation-id export-2).result.artifact
+$checked = (Invoke-Label validate --revision $r2 --artifact $a2 --operation-id check-2).result
+Invoke-Label commit --revision $r2 --validation $checked.validation --operation-id confirm-2
+```
+
+**2. Recover a lost export response after the candidate changes.** Temporarily change quantity, run export without retaining the response, then restore the approved quantity in a newer candidate. Recover the earlier receipt and inspect the current job before using evidence. The old PDF remains tied to the old revision.
+
+```powershell
+$r3 = (Invoke-Label patch --base-revision $r2 --field quantity --text '90 g' --operation-id trial-quantity).result.revision
+Invoke-Label export --revision $r3 --operation-id output-lost | Out-Null
+$r4 = (Invoke-Label patch --base-revision $r3 --field quantity --text '100 g' --operation-id restore-quantity).result.revision
+Invoke-Label status --operation-id output-lost
+Invoke-Label export --revision $r3 --operation-id output-lost
+Invoke-Label inspect
+$a4 = (Invoke-Label export --revision $r4 --operation-id export-4).result.artifact
+$v4 = (Invoke-Label validate --revision $r4 --artifact $a4 --operation-id check-4).result.validation
+Invoke-Label commit --revision $r4 --validation $v4 --operation-id confirm-4
+Invoke-Label commit --revision $r4 --validation $v4 --operation-id confirm-4
+```
+
+## Verification
+
+From the package directory with the built wheel installed, run `python -m unittest discover -s tests -v` using that environment's Python. The workflow checks use independently defined expectations in [expected_workflows.json](examples/expected_workflows.json) and reopen the exported PDF to inspect text, positioning, and barcode pixels. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the source and dependency licensing boundaries.

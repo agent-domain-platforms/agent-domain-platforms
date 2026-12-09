@@ -1,0 +1,27 @@
+{
+  "units": "mm",
+  "panel_size": [100, 60],
+  "panel_voids": [],
+  "pieces": [
+    {
+      "id": "left",
+      "material_id": "amber",
+      "outer": [[0, 0], [60, 0], [60, 60], [0, 60]],
+      "holes": []
+    },
+    {
+      "id": "right",
+      "material_id": "blue",
+      "outer": [[60, 0], [100, 0], [100, 60], [60, 60]],
+      "holes": []
+    }
+  ],
+  "shared_seams": [
+    {
+      "id": "seam-1",
+      "left_piece": "left",
+      "right_piece": "right",
+      "points_mm": [[60, 0], [60, 60]]
+    }
+  ]
+}

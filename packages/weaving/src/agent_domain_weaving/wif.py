@@ -1,0 +1,435 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Lossless editing for the declared four-shaft WIF 1.1 profile.
+
+The byte-span parser and run validator reuse the project's earlier validation
+implementation. All external indices are one-based except float records, whose
+thread and start fields are zero-based. No third-party runtime is required.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
+import hashlib
+import re
+
+
+PROFILE_VERSION = 'preserving-4shaft-v0.1'
+MAX_INPUT_BYTES = 1024 * 1024
+TRUE = {'true', 'on', 'yes', '1'}
+FALSE = {'false', 'off', 'no', '0'}
+DECIMAL = re.compile(r'[0-9]+')
+STRUCTURAL = {
+    'WEAVING', 'WARP', 'WEFT', 'COLOR PALETTE', 'COLOR TABLE', 'THREADING',
+    'TIEUP', 'TREADLING', 'WARP COLORS', 'WEFT COLORS',
+}
+INDEXED = {
+    'THREADING', 'TIEUP', 'TREADLING', 'COLOR TABLE', 'WARP COLORS',
+    'WEFT COLORS', 'WARP SPACING', 'WEFT SPACING', 'WARP THICKNESS',
+    'WEFT THICKNESS', 'NOTES',
+}
+KEY_VALUE = STRUCTURAL | INDEXED | {'WIF', 'CONTENTS', 'TEXT', 'LIFTPLAN', 'TRANSLATIONS'}
+NUMERIC_SECTIONS = INDEXED - {'NOTES'}
+NUMERIC_FIELDS = {
+    'WEAVING': {'shafts', 'treadles', 'rising shed'},
+    'WARP': {'threads', 'color', 'spacing', 'thickness'},
+    'WEFT': {'threads', 'color', 'spacing', 'thickness'},
+    'COLOR PALETTE': {'entries', 'range'},
+}
+INTERPRETED = {
+    'WIF': {'version', 'date', 'developers', 'source program', 'source version'},
+    'WEAVING': {'shafts', 'treadles', 'rising shed'},
+    'WARP': {'threads', 'color'},
+    'WEFT': {'threads', 'color'},
+    'COLOR PALETTE': {'form', 'range', 'entries'},
+}
+
+
+def sha(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+class Rejected(ValueError):
+    def __init__(self, code: str, kind: str = 'invalid', **details):
+        self.code = code
+        self.kind = kind
+        self.details = details
+        super().__init__(code)
+
+    def as_dict(self) -> dict:
+        return {'code': self.code, 'kind': self.kind, 'details': self.details}
+
+
+@dataclass(frozen=True)
+class Entry:
+    section: str
+    key: str
+    value: str
+    start: int
+    end: int
+    line: int
+
+
+@dataclass(frozen=True)
+class Document:
+    raw: bytes
+    sections: tuple[str, ...]
+    entries: tuple[Entry, ...]
+    opaque_lines: tuple[int, ...]
+
+    def fields(self) -> dict[str, dict[str, str]]:
+        fields = {section: {} for section in self.sections}
+        for entry in self.entries:
+            fields[entry.section][entry.key] = entry.value
+        return fields
+
+
+@dataclass(frozen=True)
+class Domain:
+    shafts: int
+    treadles: int
+    ends: int
+    picks: int
+    rising: bool
+    threading: tuple[int, ...]
+    tieup: tuple[tuple[int, ...], ...]
+    treadling: tuple[int, ...]
+    palette: tuple[tuple[int, int, int], ...]
+    warp_colors: tuple[int, ...]
+    weft_colors: tuple[int, ...]
+
+
+@dataclass(frozen=True)
+class Loaded:
+    document: Document
+    domain: Domain
+    diagnostics: tuple[dict, ...]
+
+
+def parse_document(raw: bytes) -> Document:
+    if not isinstance(raw, bytes):
+        raise Rejected('BYTES_REQUIRED')
+    if len(raw) > MAX_INPUT_BYTES:
+        raise Rejected('INPUT_SIZE_LIMIT', kind='unsupported', maximum_bytes=MAX_INPUT_BYTES)
+    try:
+        raw.decode('utf-8-sig')
+    except UnicodeDecodeError as error:
+        raise Rejected('UNSUPPORTED_ENCODING', kind='unsupported', accepted=['ASCII', 'UTF-8', 'UTF-8 BOM']) from error
+    if any(octet < 32 and octet not in (9, 10, 13) for octet in raw):
+        raise Rejected('CONTROL_CHARACTER')
+
+    offset = 3 if raw.startswith(b'\xef\xbb\xbf') else 0
+    section = None
+    sections = {}
+    entries = []
+    seen = set()
+    opaque = []
+    aliases = []
+    for number, line in enumerate(raw[offset:].splitlines(keepends=True), 1):
+        line_offset = offset
+        offset += len(line)
+        content = line.rstrip(b'\r\n')
+        stripped = content.strip(b' \t')
+        if not stripped or stripped.startswith(b';'):
+            continue
+        if stripped.startswith(b'['):
+            if not stripped.endswith(b']') or stripped.count(b'[') != 1 or stripped.count(b']') != 1:
+                raise Rejected('MALFORMED_SECTION', line=number)
+            section = stripped[1:-1].decode('utf-8').strip().upper()
+            if not section:
+                raise Rejected('EMPTY_SECTION', line=number)
+            if section in sections:
+                raise Rejected('DUPLICATE_SECTION', section=section, line=number)
+            sections[section] = number
+            continue
+        if section is None:
+            raise Rejected('ENTRY_OUTSIDE_SECTION', line=number)
+        if b'=' not in content:
+            if section in KEY_VALUE:
+                raise Rejected('MALFORMED_ENTRY', section=section, line=number)
+            opaque.append(number)
+            continue
+
+        left, right = content.split(b'=', 1)
+        key = left.decode('utf-8').strip().lower()
+        if not key:
+            raise Rejected('EMPTY_KEY', line=number)
+        normalized = key
+        if section in INDEXED and DECIMAL.fullmatch(key):
+            normalized = key.lstrip('0') or '0'
+        elif section == 'CONTENTS':
+            normalized = key.upper()
+        identity = (section, normalized)
+        if identity in seen:
+            raise Rejected('DUPLICATE_KEY', section=section, key=key, line=number)
+        seen.add(identity)
+        if section in INDEXED and normalized != key:
+            aliases.append((section, key))
+
+        numeric = (
+            section in NUMERIC_SECTIONS or section == 'CONTENTS'
+            or key in NUMERIC_FIELDS.get(section, ())
+        )
+        semantic_right = right.split(b';', 1)[0] if numeric else right
+        token = semantic_right.strip(b' \t')
+        indent = len(semantic_right) - len(semantic_right.lstrip(b' \t'))
+        start = line_offset + len(left) + 1 + indent
+        entries.append(Entry(section, key, token.decode('utf-8'), start, start + len(token), number))
+
+    if next(iter(sections), None) != 'WIF':
+        raise Rejected('WIF_HEADER_REQUIRED')
+    if aliases:
+        raise Rejected('NONCANONICAL_INDEX', kind='unsupported', aliases=aliases)
+    return Document(raw, tuple(sections), tuple(entries), tuple(opaque))
+
+
+def _boolean(value: str, section: str, key: str) -> bool:
+    if value.lower() in TRUE:
+        return True
+    if value.lower() in FALSE:
+        return False
+    raise Rejected('INVALID_BOOLEAN', section=section, key=key, value=value)
+
+
+def _integer(value: str, section: str, key: str, low: int = 1, high: int = 400) -> int:
+    if not DECIMAL.fullmatch(value):
+        raise Rejected('INVALID_INTEGER', section=section, key=key, value=value)
+    normalized = value.lstrip('0') or '0'
+    # Compare the digit count before conversion to avoid Python's large-int
+    # conversion limit for fields that will never be valid in this profile.
+    if len(normalized) > len(str(high)):
+        raise Rejected('VALUE_OUT_OF_RANGE', section=section, key=key, allowed=[low, high])
+    result = int(normalized)
+    if not low <= result <= high:
+        raise Rejected('VALUE_OUT_OF_RANGE', section=section, key=key, value=result, allowed=[low, high])
+    return result
+
+
+def _dense_assignments(fields, section: str, count: int, upper: int, single: bool) -> tuple:
+    values = fields.get(section, {})
+    if set(values) != {str(index) for index in range(1, count + 1)}:
+        raise Rejected('UNSUPPORTED_SPARSE_OR_EXTRA', kind='unsupported', section=section)
+    assignments = []
+    for index in range(1, count + 1):
+        parts = values[str(index)].split(',')
+        if single and len(parts) != 1:
+            raise Rejected('UNSUPPORTED_MULTI_ASSIGNMENT', kind='unsupported', section=section, index=index)
+        numbers = tuple(_integer(part.strip(), section, str(index), 1, upper) for part in parts)
+        if len(set(numbers)) != len(numbers):
+            raise Rejected('DUPLICATE_ASSIGNMENT', section=section, index=index)
+        assignments.append(numbers[0] if single else numbers)
+    return tuple(assignments)
+
+
+def load(raw: bytes) -> Loaded:
+    """Read a supported byte-preserving WIF document into an immutable draft."""
+    document = parse_document(raw)
+    fields = document.fields()
+    diagnostics = []
+
+    def required(section: str, key: str) -> str:
+        if key not in fields.get(section, {}):
+            raise Rejected('MISSING_FIELD', section=section, key=key)
+        return fields[section][key]
+
+    if required('WIF', 'version') != '1.1':
+        raise Rejected('UNSUPPORTED_VERSION', kind='unsupported')
+    for key in ('date', 'developers', 'source program'):
+        required('WIF', key)
+    if 'TRANSLATIONS' in fields:
+        raise Rejected('UNSUPPORTED_TRANSLATIONS', kind='unsupported')
+    if 'LIFTPLAN' in fields:
+        raise Rejected('UNSUPPORTED_LIFTPLAN_OR_DUAL', kind='unsupported')
+
+    shafts = _integer(required('WEAVING', 'shafts'), 'WEAVING', 'shafts', 1, 32)
+    if shafts != 4:
+        raise Rejected('UNSUPPORTED_SHAFT_COUNT', kind='unsupported', actual=shafts, allowed=[4])
+    treadles = _integer(required('WEAVING', 'treadles'), 'WEAVING', 'treadles', 1, 8)
+    ends = _integer(required('WARP', 'threads'), 'WARP', 'threads')
+    picks = _integer(required('WEFT', 'threads'), 'WEFT', 'threads')
+    rising = _boolean(required('WEAVING', 'rising shed'), 'WEAVING', 'rising shed')
+
+    if 'CONTENTS' not in fields:
+        raise Rejected('MISSING_CONTENTS')
+    declarations = {key.upper(): _boolean(value, 'CONTENTS', key) for key, value in fields['CONTENTS'].items()}
+    actual = set(fields) - {'WIF', 'CONTENTS'}
+    conflicts = [
+        {'section': section, 'declared': declarations.get(section), 'present': section in actual}
+        for section in sorted(actual | declarations.keys())
+        if declarations.get(section, False) != (section in actual)
+    ]
+    if conflicts:
+        raise Rejected('CONTENTS_MISMATCH', conflicts=conflicts)
+
+    form = fields.get('COLOR PALETTE', {}).get('form')
+    if form is not None and form.upper() != 'RGB':
+        raise Rejected('UNSUPPORTED_LEGACY_COLOR_FORM', kind='unsupported')
+    if required('COLOR PALETTE', 'range').replace(' ', '') != '0,255':
+        raise Rejected('UNSUPPORTED_COLOR_RANGE', kind='unsupported')
+    entries = _integer(required('COLOR PALETTE', 'entries'), 'COLOR PALETTE', 'entries', 1, 256)
+    table = fields.get('COLOR TABLE', {})
+    if set(table) != {str(index) for index in range(1, entries + 1)}:
+        raise Rejected('UNSUPPORTED_COLOR_TABLE', kind='unsupported')
+    palette = []
+    for index in range(1, entries + 1):
+        key = str(index)
+        parts = table[key].split(',')
+        if len(parts) != 3:
+            raise Rejected('INVALID_RGB', index=index)
+        palette.append(tuple(_integer(part.strip(), 'COLOR TABLE', key, 0, 255) for part in parts))
+
+    def colors(section: str, count: int) -> tuple[int, ...]:
+        default = _integer(required(section, 'color'), section, 'color', 1, entries)
+        name = section + ' COLORS'
+        mapping = fields.get(name, {})
+        if not set(mapping) <= {str(index) for index in range(1, count + 1)}:
+            raise Rejected('INVALID_COLOR_INDEX', section=section)
+        if len(mapping) < count:
+            diagnostics.append({'code': 'DEFAULT_COLOR_USED', 'section': section, 'default': default})
+        return tuple(
+            _integer(mapping.get(str(index), str(default)), name, str(index), 1, entries)
+            for index in range(1, count + 1)
+        )
+
+    domain = Domain(
+        shafts, treadles, ends, picks, rising,
+        _dense_assignments(fields, 'THREADING', ends, shafts, True),
+        _dense_assignments(fields, 'TIEUP', treadles, shafts, False),
+        _dense_assignments(fields, 'TREADLING', picks, treadles, True),
+        tuple(palette), colors('WARP', ends), colors('WEFT', picks),
+    )
+    opaque_sections = [section for section in fields if section not in STRUCTURAL | {'WIF', 'CONTENTS'}]
+    opaque_fields = [
+        {'section': section, 'key': key}
+        for section, values in fields.items() for key in values
+        if section in opaque_sections or (section in INTERPRETED and key not in INTERPRETED[section])
+    ]
+    diagnostics.append({
+        'code': 'OPAQUE_DATA_PRESERVED', 'sections': opaque_sections, 'fields': opaque_fields,
+        'opaque_lines': list(document.opaque_lines),
+        'meaning': 'Non-edited fields are retained without asserting manufacturing validity.',
+    })
+    if form is None:
+        diagnostics.append({'code': 'OBSOLETE_FORM_OMITTED', 'basis': 'WIF 1.1 does not require obsolete Form'})
+    return Loaded(document, domain, tuple(diagnostics))
+
+
+def drawdown(domain: Domain) -> list[list[int]]:
+    """Return picks × ends; 1 is warp on the face and 0 is weft on the face.
+
+    This restricted, single-assignment formula implements the interlacement
+    semantics exercised against Weave Generator 1.0.0 (CC0-1.0, source commit
+    391fd1e962642045432e129e28a665b62355117f) in the earlier validation. Its
+    general NumPy engine and serializer are not included.
+    """
+    shafts_per_treadle = [set(shafts) for shafts in domain.tieup]
+    rows = []
+    for treadle in domain.treadling:
+        moved_shafts = shafts_per_treadle[treadle - 1]
+        rows.append([int((shaft in moved_shafts) == domain.rising) for shaft in domain.threading])
+    return rows
+
+
+def float_runs(matrix, periodic_ends: bool = False, periodic_picks: bool = False) -> list[dict]:
+    """List face/back runs for each warp and weft using zero-based coordinates."""
+    if type(periodic_ends) is not bool or type(periodic_picks) is not bool:
+        raise Rejected('INVALID_REPEAT_POLICY')
+    if not matrix or not matrix[0] or any(len(row) != len(matrix[0]) for row in matrix):
+        raise Rejected('INVALID_DRAWDOWN', reason='nonempty rectangular matrix required')
+    if any(type(value) not in (int, bool) or value not in (0, 1) for row in matrix for value in row):
+        raise Rejected('INVALID_DRAWDOWN', reason='binary cells required')
+
+    output = []
+    directions = (('warp', zip(*matrix), periodic_picks), ('weft', matrix, periodic_ends))
+    for kind, lines, periodic in directions:
+        face_value = 1 if kind == 'warp' else 0
+        for thread, line in enumerate(lines):
+            size = len(line)
+            if periodic and all(value == line[0] for value in line):
+                output.append({
+                    'kind': kind, 'side': 'face' if line[0] == face_value else 'back',
+                    'thread': thread, 'start': 0, 'length': None, 'wraps': True, 'unbound': True,
+                })
+                continue
+            for start, value in enumerate(line):
+                if (periodic or start > 0) and value == line[start - 1]:
+                    continue
+                length = 1
+                while length < size and (periodic or start + length < size):
+                    if line[(start + length) % size] != value:
+                        break
+                    length += 1
+                output.append({
+                    'kind': kind, 'side': 'face' if value == face_value else 'back',
+                    'thread': thread, 'start': start, 'length': length,
+                    'wraps': start + length > size, 'unbound': False,
+                })
+    return output
+
+
+def edit(
+    loaded: Loaded,
+    edits: dict[int, int],
+    *,
+    expected_sha256: str,
+    max_float: int | None = None,
+    periodic_ends: bool = False,
+    periodic_picks: bool = False,
+) -> tuple[bytes, dict]:
+    """Replace only genuinely changed treadling tokens and return a candidate."""
+    original_bytes = loaded.document.raw
+    original_hash = sha(original_bytes)
+    if expected_sha256 != original_hash:
+        raise Rejected('STALE_REVISION')
+    if not isinstance(edits, dict):
+        raise Rejected('INVALID_EDIT_OBJECT')
+    if max_float is not None and (type(max_float) is not int or max_float < 1):
+        raise Rejected('INVALID_FLOAT_LIMIT')
+    if type(periodic_ends) is not bool or type(periodic_picks) is not bool:
+        raise Rejected('INVALID_REPEAT_POLICY')
+
+    original = loaded.domain
+    treadling = list(original.treadling)
+    for pick, treadle in edits.items():
+        if type(pick) is not int or not 1 <= pick <= original.picks:
+            raise Rejected('INVALID_PICK', pick=pick)
+        if type(treadle) is not int or not 1 <= treadle <= original.treadles:
+            raise Rejected('INVALID_TREADLE', pick=pick, treadle=treadle)
+        treadling[pick - 1] = treadle
+    changed = {pick: value for pick, value in edits.items() if value != original.treadling[pick - 1]}
+    expected_domain = replace(original, treadling=tuple(treadling))
+
+    chunks = []
+    previous = 0
+    for entry in loaded.document.entries:
+        if entry.section != 'TREADLING' or int(entry.key) not in changed:
+            continue
+        chunks.append(original_bytes[previous:entry.start])
+        chunks.append(str(changed[int(entry.key)]).encode('ascii'))
+        previous = entry.end
+    chunks.append(original_bytes[previous:])
+    candidate_bytes = b''.join(chunks)
+    candidate = load(candidate_bytes)
+    if candidate.domain != expected_domain:
+        raise Rejected('EXPORT_DOMAIN_MISMATCH')
+
+    before = drawdown(original)
+    after = drawdown(candidate.domain)
+    runs = float_runs(after, periodic_ends, periodic_picks)
+    policy = {'max_float': max_float, 'periodic_ends': periodic_ends, 'periodic_picks': periodic_picks}
+    if max_float is not None:
+        violations = [run for run in runs if run['unbound'] or run['length'] > max_float]
+        if violations:
+            raise Rejected('FLOAT_LIMIT_EXCEEDED', violations=violations, index_base=0, policy=policy)
+
+    changed_cells = [
+        {'pick': pick + 1, 'end': end + 1, 'before': old, 'after': new}
+        for pick, (before_row, after_row) in enumerate(zip(before, after))
+        for end, (old, new) in enumerate(zip(before_row, after_row))
+        if old != new
+    ]
+    return candidate_bytes, {
+        'status': 'EDITED' if changed else 'NO_OP', 'profile': PROFILE_VERSION,
+        'before_sha256': original_hash, 'after_sha256': sha(candidate_bytes),
+        'edits': changed, 'changed_cells': changed_cells, 'float_runs': runs,
+        'float_coordinates': '0-based', 'policy': policy, 'manufacturing_validation': 'NOT_PERFORMED',
+    }

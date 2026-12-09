@@ -1,0 +1,255 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Black-box checks using a synthetic draft and hand-traced expected outputs."""
+
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+PACKAGE = Path(__file__).resolve().parents[1]
+FIXTURE = PACKAGE / "examples" / "repeat-boundary.wif"
+ORIGINAL_DRAWDOWN = [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1], [1, 0, 0, 1]]
+EDITED_DRAWDOWN = [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]]
+
+
+class WeavingCliTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        entrypoint = Path(sys.executable).with_name(
+            "adp-weaving.exe" if sys.platform == "win32" else "adp-weaving"
+        )
+        cls.entrypoint = str(entrypoint) if entrypoint.is_file() else shutil.which("adp-weaving")
+        if cls.entrypoint is None:
+            raise RuntimeError("Install the weaving package in the test environment first")
+
+    def setUp(self):
+        sandbox = tempfile.TemporaryDirectory(dir=PACKAGE / "tests", prefix=".test-run-")
+        self.addCleanup(sandbox.cleanup)
+        self.sandbox = Path(sandbox.name)
+        self.state = self.sandbox / "state"
+        self.source_path = self.sandbox / "input.wif"
+        self.source = FIXTURE.read_bytes()
+        self.source_path.write_bytes(self.source)
+
+    def cli(self, *args, error=None):
+        process = subprocess.run(
+            [self.entrypoint, "--state", str(self.state), *map(str, args)],
+            cwd=self.sandbox,
+            capture_output=True,
+            encoding="utf-8",
+            timeout=30,
+        )
+        try:
+            response = json.loads(process.stdout)
+        except json.JSONDecodeError as exc:
+            self.fail(f"{args!r} did not return JSON ({exc}): {process.stdout!r} {process.stderr!r}")
+        if error is None:
+            self.assertEqual(process.returncode, 0, f"{args!r}: {response!r} {process.stderr!r}")
+            self.assertIs(response["ok"], True)
+        else:
+            self.assertNotEqual(process.returncode, 0, f"unexpected success: {args!r} {response!r}")
+            self.assertIs(response["ok"], False)
+            self.assertEqual(response["error"]["code"], error, f"{args!r}: {response!r}")
+        return response
+
+    def operation(self, command, identifier, *args, error=None):
+        return self.cli(command, "--operation-id", identifier, *args, error=error)
+
+    def import_source(self):
+        expected_hash = hashlib.sha256(self.source).hexdigest()
+        self.cli("inspect", "--input", self.source_path)
+        result = self.operation("import", "source", "--input", self.source_path,
+                                "--sha256", expected_hash)["result"]
+        self.assertEqual(result["sha256"], expected_hash)
+        inspected = self.cli("inspect", "--ref", result["ref"])["result"]
+        self.assertEqual(inspected["sha256"], expected_hash)
+        return result
+
+    def verify(self, identifier, reference, *flags):
+        return self.operation("verify", identifier, "--ref", reference, *flags)["result"]
+
+    def test_failed_candidate_then_alternate_commit_and_byte_exact_export(self):
+        # Retain BOM, metadata, free-form lines, inline comments and mixed newlines.
+        lines = self.source.replace(b"\r\n", b"\n").splitlines()
+        self.source = b"\xef\xbb\xbf" + b"".join(
+            line.replace(b"Repeat boundary", "Répétition".encode()) + (b"\r\n" if index % 2 else b"\n")
+            for index, line in enumerate(lines)
+        )
+        self.source_path.write_bytes(self.source)
+        original = self.import_source()
+        base = original["ref"]
+        repeat_policy = ("--periodic-ends", "--periodic-picks", "--max-float", "2")
+
+        bad = self.operation("patch", "bad-patch", "--ref", base, "--edits", '{"2":1}')["result"]
+        failed_evidence = self.verify("bad-check", bad["ref"], *repeat_policy)
+        self.assertIs(failed_evidence["data"]["passed"], False)
+        # Treadle 1 ties shaft 4. With this change every pick raises warp 4.
+        self.assertIn({"kind": "warp", "side": "face", "thread": 3, "start": 0, "length": None,
+                       "wraps": True, "unbound": True}, failed_evidence["data"]["violations"])
+        self.operation("commit", "bad-commit", "--ref", bad["ref"], "--evidence",
+                       failed_evidence["artifact_id"], error="VALIDATION_FAILED")
+        still_committed = self.cli("inspect", "--draft", original["draft_id"])["result"]
+        self.assertEqual(still_committed["ref"], base)
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
+        stale = self.operation("patch", "stale-patch", "--ref", base, "--edits", '{"4":3}')["result"]
+        stale_evidence = self.verify("stale-check", stale["ref"], "--max-float", "4")
+        self.assertTrue(stale_evidence["data"]["passed"])
+
+        patch_args = ("--ref", base, "--edits", '{"4":4}')
+        alternate = self.operation("patch", "alternate", *patch_args)
+        candidate = alternate["result"]
+        self.assertEqual(candidate["parent_revision"], base)
+        replay = self.operation("patch", "alternate", *patch_args)
+        self.assertTrue(replay["replayed"])
+        self.assertEqual(replay["result"]["ref"], candidate["ref"])
+        self.operation("patch", "alternate", "--ref", base, "--edits", '{"4":2}',
+                       error="OPERATION_ID_CONFLICT")
+
+        original_draft = self.operation("derive", "derive-old", "--ref", base)["result"]
+        self.operation("verify", "wrong-drawdown", "--ref", candidate["ref"], "--drawdown",
+                       original_draft["artifact_id"], error="ARTIFACT_MISMATCH")
+        self.operation("commit", "wrong-evidence", "--ref", candidate["ref"], "--evidence",
+                       stale_evidence["artifact_id"], error="EVIDENCE_MISMATCH")
+
+        drawdown = self.operation("derive", "derive-new", "--ref", candidate["ref"])["result"]
+        self.assertEqual(drawdown["data"]["matrix"], EDITED_DRAWDOWN)
+        evidence = self.verify("good-check", candidate["ref"], "--drawdown", drawdown["artifact_id"],
+                               *repeat_policy)
+        self.assertTrue(evidence["data"]["passed"])
+        commit_args = ("--ref", candidate["ref"], "--evidence", evidence["artifact_id"])
+        committed = self.operation("commit", "commit", *commit_args)["result"]
+        retried = self.operation("commit", "commit", *commit_args)
+        self.assertTrue(retried["replayed"])
+        self.assertEqual(retried["result"]["ref"], committed["ref"])
+        self.operation("commit", "stale-commit", "--ref", stale["ref"], "--evidence",
+                       stale_evidence["artifact_id"], error="STALE_REVISION")
+        self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"],
+                         committed["ref"])
+
+        output = self.sandbox / "edited.wif"
+        export_args = ("--ref", committed["ref"], "--out", output)
+        exported = self.operation("export", "export", *export_args)["result"]
+        token = b"4 = 1  ; keep the spacing and this comment"
+        self.assertEqual(self.source.count(token), 1)
+        expected = self.source.replace(token, b"4 = 4  ; keep the spacing and this comment")
+        self.assertEqual(output.read_bytes(), expected)
+        self.assertTrue(self.operation("export", "export", *export_args)["replayed"])
+        self.operation("export", "second-export", *export_args, error="OUTPUT_EXISTS")
+        receipt = self.cli("status", "--operation-id", "export")["result"]
+        self.assertEqual(receipt["state"], "succeeded")
+        self.assertEqual(receipt["receipt"]["result"], exported)
+        self.assertEqual(output.read_bytes(), expected)
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_finite_and_periodic_audit_with_same_drawdown_artifact(self):
+        original = self.import_source()
+        base = original["ref"]
+        drawdown = self.operation("derive", "derive", "--ref", base)["result"]
+        artifact_id = drawdown["artifact_id"]
+        artifact = self.cli("artifact", "--artifact", artifact_id)["result"]
+        self.assertEqual(artifact["artifact_id"], artifact_id)
+        self.assertEqual(artifact["data"]["matrix"], ORIGINAL_DRAWDOWN)
+
+        common = ("--drawdown", artifact_id, "--max-float", "2")
+        finite = self.verify("finite", base, *common)
+        periodic = self.verify("periodic", base, *common, "--periodic-ends", "--periodic-picks")
+        self.assertIs(finite["data"]["passed"], True)
+        self.assertEqual(finite["data"]["violations"], [])
+        self.assertIs(periodic["data"]["passed"], False)
+        # Warp 3 at the back and warp 4 on the face both cross the boundary
+        # from picks 3 and 4 to pick 1. The diagnostic coordinates are zero-based.
+        run = {"kind": "warp", "start": 2, "length": 3, "wraps": True, "unbound": False}
+        self.assertCountEqual(
+            periodic["data"]["violations"],
+            [dict(run, side="back", thread=2), dict(run, side="face", thread=3)],
+        )
+
+        report = self.sandbox / "periodic-report.json"
+        self.operation("export", "report", "--artifact", periodic["artifact_id"], "--out", report)
+        exported_report = json.loads(report.read_text(encoding="utf-8"))
+        self.assertEqual(exported_report, periodic)
+        self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], base)
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_noop_keeps_original_bytes_and_unsupported_input_is_rejected(self):
+        original = self.import_source()
+        candidate = self.operation("patch", "noop", "--ref", original["ref"], "--edits", '{"4":1}')["result"]
+        self.assertEqual(candidate["sha256"], hashlib.sha256(self.source).hexdigest())
+        evidence = self.verify("noop-check", candidate["ref"], "--max-float", "2")
+        committed = self.operation("commit", "noop-commit", "--ref", candidate["ref"], "--evidence",
+                                   evidence["artifact_id"])["result"]
+        output = self.sandbox / "noop.wif"
+        self.operation("export", "noop-export", "--ref", committed["ref"], "--out", output)
+        self.assertEqual(output.read_bytes(), self.source)
+
+        unsupported = self.sandbox / "liftplan.wif"
+        payload = self.source.replace(b"LIFTPLAN=false", b"LIFTPLAN=true") + b"\n[LIFTPLAN]\n1=1\n"
+        unsupported.write_bytes(payload)
+        self.operation("import", "unsupported", "--input", unsupported, error="UNSUPPORTED_LIFTPLAN_OR_DUAL")
+        status = self.cli("status", "--operation-id", "unsupported")["result"]
+        self.assertEqual(status["state"], "failed")
+        self.assertEqual(unsupported.read_bytes(), payload)
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_retry_recovers_when_process_exits_after_publishing(self):
+        original = self.import_source()
+        revision = original["ref"]
+        for index, internal_name in enumerate(("workspace.sqlite3", "WORKSPACE.SQLITE3-JOURNAL")):
+            self.operation("export", f"private-file-{index}", "--ref", revision, "--out",
+                           self.state / internal_name, error="RESERVED_OUTPUT_PATH")
+
+        output = self.sandbox / "response-lost.wif"
+        export_args = ("--ref", revision, "--out", output)
+        # Inject only in the child process. Production exposes no failure switch.
+        after_link_exit = """
+import os
+import sys
+from agent_domain_weaving.cli import main
+from agent_domain_weaving.state import Workspace
+
+publish = Workspace._publish
+
+def publish_then_exit(stage, destination, payload):
+    publish(stage, destination, payload)
+    os._exit(85)
+
+Workspace._publish = staticmethod(publish_then_exit)
+raise SystemExit(main(sys.argv[1:]))
+"""
+        child = subprocess.run(
+            [sys.executable, "-B", "-c", after_link_exit, "--state", str(self.state),
+             "export", "--operation-id", "lost-response", *map(str, export_args)],
+            cwd=self.sandbox,
+            capture_output=True,
+            encoding="utf-8",
+            timeout=30,
+        )
+        self.assertEqual(child.returncode, 85, f"{child.stdout!r} {child.stderr!r}")
+        pending = self.cli("status", "--operation-id", "lost-response")["result"]
+        self.assertEqual(pending["state"], "pending")
+        self.assertIsNone(pending["receipt"])
+        self.assertEqual(output.read_bytes(), self.source)
+        before_retry = output.stat()
+        staged = list(self.sandbox.glob(".adp-weaving-*.stage"))
+        self.assertEqual(len(staged), 1)
+        self.assertTrue(staged[0].samefile(output))
+
+        retried = self.operation("export", "lost-response", *export_args)
+        self.assertTrue(retried["replayed"])
+        completed = self.cli("status", "--operation-id", "lost-response")["result"]
+        self.assertEqual(completed["state"], "succeeded")
+        self.assertEqual(completed["receipt"]["result"], retried["result"])
+        self.assertFalse(staged[0].exists())
+        self.assertEqual(output.stat().st_ino, before_retry.st_ino)
+        self.assertEqual(output.stat().st_mtime_ns, before_retry.st_mtime_ns)
+        self.assertEqual(output.read_bytes(), self.source)
+
+
+if __name__ == "__main__":
+    unittest.main()

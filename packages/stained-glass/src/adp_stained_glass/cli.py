@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Machine-readable command entry points for the local domain store."""
+import argparse
+from importlib.resources import files
+import json
+from pathlib import Path
+import sqlite3
+import sys
+
+from . import __version__
+from .contract import ContractError, canonical, finite, identifier
+from .store import Store
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ContractError("INVALID_REQUEST", message)
+
+
+def parser():
+    cli = Parser(prog="adp-stained-glass")
+    cli.add_argument("--store", type=Path, help="path to a reusable local project directory")
+    cli.add_argument("--version", action="version", version=canonical({"name": "agent-domain-stained-glass", "version": __version__}))
+    commands = cli.add_subparsers(dest="command", required=True)
+    commands.add_parser("capabilities", help="show this installed version's capability card")
+    init = commands.add_parser("init", help="store an initial structured pattern and establish its revision")
+    init.add_argument("--model", type=Path, required=True)
+    inspect = commands.add_parser("inspect", help="read the head or a specific object reference")
+    inspect.add_argument("--ref")
+    scale = commands.add_parser("scale", help="create a uniform-scale candidate at the specified base revision")
+    scale.add_argument("--base", required=True)
+    scale.add_argument("--factor", type=float, required=True)
+    move = commands.add_parser("move-seam", help="create a seam-move candidate using an absolute x in current model millimeters")
+    move.add_argument("--base", required=True)
+    move.add_argument("--seam", required=True)
+    move.add_argument("--x", type=float, required=True)
+    validate = commands.add_parser("validate", help="validate an exact candidate and issue a receipt")
+    validate.add_argument("--candidate", required=True)
+    validate.add_argument("--material-max", action="append", default=[], metavar="MATERIAL=MM2")
+    commit = commands.add_parser("commit", help="commit a candidate with matching passing validation and current base")
+    commit.add_argument("--candidate", required=True)
+    commit.add_argument("--validation", required=True)
+    area = commands.add_parser("area", help="compute projected piece/material areas for a committed revision")
+    area.add_argument("--ref", required=True)
+    export = commands.add_parser("export", help="export and independently reread the current revision")
+    export.add_argument("--ref", required=True)
+    export.add_argument("--format", choices=("svg", "dxf"), required=True)
+    for command in (init, scale, move, validate, commit, export):
+        command.add_argument("--operation-id", required=True)
+    status = commands.add_parser("status", help="read current head/artifact freshness or an immutable request receipt")
+    status.add_argument("--operation-id")
+    return cli
+
+
+def read_model(path):
+    def unique_pairs(pairs):
+        output = {}
+        for key, value in pairs:
+            if key in output:
+                raise ValueError(f"Duplicate JSON key {key!r}.")
+            output[key] = value
+        return output
+
+    def reject_constant(token):
+        raise ValueError(f"Invalid JSON number {token!r}.")
+
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_pairs,
+                          parse_constant=reject_constant)
+        canonical(data)  # Reject nonfinite values produced by exponent overflow.
+        return data
+    except OSError as exc:
+        raise ContractError("INPUT_READ_FAILED", "Could not read the JSON input file.", path=str(path), reason=str(exc)) from exc
+    except (ValueError, RecursionError) as exc:
+        raise ContractError("INVALID_JSON", "Input is not a valid finite JSON document.", path=str(path), reason=str(exc)) from exc
+
+
+def limits(values):
+    result = {}
+    for raw in values:
+        key, separator, value = raw.partition("=")
+        try:
+            maximum = float(value)
+        except ValueError:
+            maximum = None
+        if not separator or not identifier(key) or key in result or not finite(maximum) or maximum < 0:
+            raise ContractError("INVALID_REQUEST", "Enter unique material limits as MATERIAL=nonnegative_finite_mm2.", value=raw)
+        result[key] = maximum
+    return result
+
+
+def execute(args):
+    values = vars(args).copy()
+    command = values.pop("command").replace("-", "_")
+    path = values.pop("store")
+    if command == "capabilities":
+        card = files("adp_stained_glass").joinpath("capability.json").read_text(encoding="utf-8")
+        return {"ok": True, "result": json.loads(card)}
+    if path is None:
+        raise ContractError("INVALID_REQUEST", "Set --store to a local project directory before the command.")
+    store = Store(path)
+    if command in ("inspect", "area", "status"):
+        return {"ok": True, "result": store.read(command, **values)}
+    operation_id = values.pop("operation_id")
+    if command == "init":
+        values["model"] = read_model(values["model"])
+    if command == "validate":
+        values["material_max"] = limits(values["material_max"])
+    for field in ("x", "factor"):
+        if field in values and not finite(values[field]):
+            raise ContractError("INVALID_REQUEST", f"{field} must be finite.")
+    return store.write(command, operation_id, **values)
+
+
+def main(argv=None):
+    try:
+        response = execute(parser().parse_args(argv))
+    except ContractError as exc:
+        response = {"ok": False, "error": exc.error}
+    except (OSError, sqlite3.Error) as exc:
+        response = {"ok": False, "error": {"code": "LOCAL_IO_ERROR", "message": str(exc), "details": {"retryable": True}}}
+    print(canonical(response))
+    return 0 if response["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

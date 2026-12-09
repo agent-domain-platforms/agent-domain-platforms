@@ -1,0 +1,74 @@
+# Agent Domain Publishing
+
+An open-source local publishing core that lets external agents compose operations on shared source records, documents, assets, layouts, and editions. Version **0.1.0a1** implements a two-card A4 profile as the first end-to-end path.
+
+## Platform and first release
+
+| Layer | Available in this alpha | Planned extension |
+|---|---|---|
+| Source and document | Two stable record IDs, structured fields, approved PNG bindings, JSON import | Source adapters, richer record/block models |
+| Layout and checks | Fixed Typst layout, field measurements, PDF glyph bounds, asset integrity | Flowing tables, image folios, profile-specific validation and preservation rules |
+| State and output | Immutable candidates, candidate-bound validation, revisions, receipts, PDF exports | Additional output formats and explicit conversion-loss reports |
+
+The CLI exposes individual operations. An agent can inspect a candidate, change one field, reuse its candidate reference in another edit, validate it, and decide whether to commit. The public JSON contract is available through `adp-publishing capabilities` and the [repository capability card](src/agent_domain_publishing/capability.json). SDK and MCP adapters are planned access paths for the same core.
+
+## Install locally
+
+1. Install Python 3.11 or later and [Typst CLI 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1). Put Typst on PATH or set `ADP_TYPST` to its executable.
+2. Place the pinned [Noto Sans KR TTF](https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf) in a dedicated directory as `NotoSansKR.ttf` and set `ADP_FONT_DIR` to that directory. The file SHA-256 is `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. The renderer excludes system fonts.
+3. From this package directory, create a virtual environment and install locally.
+
+```text
+python -m venv .venv
+# Activate .venv for your shell, then:
+python -m pip install .
+adp-publishing --version
+adp-publishing capabilities
+adp-publishing --state demo init --example
+adp-publishing --state demo inspect
+```
+
+For example, set the runtime location in PowerShell with `$env:ADP_TYPST = 'C:\tools\typst.exe'` and `$env:ADP_FONT_DIR = 'C:\tools\adp-fonts'`, replaced with paths on your machine. On POSIX shells, export the same environment variables.
+
+The core runs offline once dependencies are available. It needs no browser, model key, service account, or network endpoint. The package is prepared for initial release as a wheel and source distribution.
+
+## Compose the JSON commands
+
+Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request.json`. The same requests can go through stdin. Bare `inspect` reads the current head. Each command returns one JSON response. A completed `validate` command has `passed: false` when the candidate fails. Command errors return `ok: false`, an error code, and exit status 1.
+
+| Command | Input fields beyond `operation_id` | Result |
+|---|---|---|
+| `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, approved assets |
+| `patch` | `base_revision_id` or `base_candidate_id`, plus `changes: [{sku, field, value}]` | New candidate ID and SHA-256 |
+| `validate` | `candidate_id` | Validation ID, candidate SHA-256, pass/fail, diagnostics and the checked artifact reference on pass |
+| `commit` | `candidate_id`, `validation_id` | Revision ID, revision number and artifact ID |
+| `export` | `revision_id` | PDF path in `exports/`, artifact ID and SHA-256 |
+| `status` | `operation_id` only | Original operation receipt |
+
+For example, write this to `patch.json`, replacing `<head>` with the revision ID returned by `inspect`, and run `adp-publishing --state demo patch --request patch.json`.
+
+```json
+{"operation_id":"change-spec","base_revision_id":"<head>","changes":[{"sku":"SKU-A","field":"spec","value":"300 ml"}]}
+```
+
+Use the returned ID in the next request, e.g. `{"operation_id":"check-spec","candidate_id":"<candidate>"}` with `validate`.
+
+For custom input, call `init` with `operation_id`, `data`, `assets`, and `approved_assets`. Use `data: {"schema_version":1,"products":[... ]}` in SKU-A, SKU-B order. Each object has `sku`, `name`, `price`, `spec`, `description`, and `image`. Price is an ASCII digit string. Image IDs are lowercase PNG basenames. Map image IDs to `{"base64":"...","sha256":"..."}` in `assets`. Map each SKU to a list of approved image IDs in `approved_assets`. Each used image must be RGB PNG, 700×300. The input assets and their approval list become part of the workspace. Approvals are fixed at initialization in this profile.
+
+**Workflow 1 · Correct an overflowing field.** Read the head, patch SKU-A's `spec` to an overlong value, and validate that candidate. The response identifies the overflowing field. A commit using that evidence fails. Patch an approved replacement value from the original head or candidate, validate the new ID, commit with its new validation ID, then export the committed revision.
+
+**Workflow 2 · Reorder edits and recover a receipt.** Start two fresh example workspaces. In one, set SKU-A's `image` to `sku-a-alt.png` and then change `description`. In the other, reverse the order. Each second patch receives the preceding candidate ID. Inspect and validate the intermediate candidate, then validate the final one. Using the intermediate validation ID with the final candidate gives `VALIDATION_STALE`. Send the final commit, discard its response, then run the same request again or query `status`. The PDF and final data should agree in both workspaces, with one committed revision in each.
+
+Revision, artifact, and operation receipts are persisted together in a local SQLite database. A repeated operation ID with identical JSON returns the stored receipt. Using the ID for a different command or payload returns `OPERATION_ID_CONFLICT`. After a validation failure, give the corrective request a new operation ID. If example initialization failed because a dependency was missing, fix the dependency and send `{"operation_id":"init-corrected","example":true}` to `init`. After a response is lost, reuse the exact original request and ID. An export is a derived file and can be regenerated with a new operation ID if it was deleted. The database retains the authoritative PDF bytes.
+
+## Build and verify
+
+```text
+python -m pip install build
+python -m build
+# In a fresh virtual environment, install the built wheel:
+python -m pip install dist/agent_domain_publishing-0.1.0a1-py3-none-any.whl
+python -m unittest discover -s tests -v
+```
+
+The tests launch CLI processes and independently examine the PDF text, placement and image pixels, the non-target card, stale evidence, unchanged state after rejection, and committed receipt replay. This profile supports two fixed cards only. Table reflow and folio reach a later phase. Arbitrary Typst input, PDF reverse editing, INDD/IDML exchange, PDF/X, physical printing, network filesystems and power-loss behavior are outside the verified scope. Agent discovery, selection, and reuse rates are unmeasured. [License and third-party notices](THIRD_PARTY_NOTICES.md).
