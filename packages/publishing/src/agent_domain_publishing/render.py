@@ -36,8 +36,26 @@ def _sha(value):
     return hashlib.sha256(value).hexdigest()
 
 
-def _issue(code, sku=None, field=None, observed=None, expected=None):
-    return {"code": code, "sku": sku, "field": field, "observed": observed, "expected": expected}
+def _issue(code, sku=None, field=None, observed=None, expected=None, *, slot_id=None):
+    issue = {"code": code, "sku": sku, "field": field, "observed": observed, "expected": expected}
+    if slot_id is not None:
+        issue["slot_id"] = slot_id
+    return issue
+
+
+def _resolve_slots(slot_assignments, layout):
+    """Resolve a complete bijection without changing the fixed coordinate contract."""
+    defaults = {placement["id"]: placement["sku"] for placement in layout["placements"]}
+    assignments = defaults if slot_assignments is None else slot_assignments
+    if (not isinstance(assignments, dict) or set(assignments) != set(defaults)
+            or any(not isinstance(sku, str) for sku in assignments.values())
+            or set(assignments.values()) != set(defaults.values())):
+        return None, None, [_issue("SLOT_ASSIGNMENT", field="slot_assignments", observed=assignments,
+                                  expected={"slots": list(defaults), "skus": list(defaults.values()), "rule": "complete one-to-one mapping"})]
+    assignments = {slot: assignments[slot] for slot in defaults}
+    effective = {**layout, "placements": [{**placement, "sku": assignments[placement["id"]]}
+                                         for placement in layout["placements"]]}
+    return assignments, effective, []
 
 
 def load_example():
@@ -120,31 +138,35 @@ def _validate_metrics(rows, layout):
     expected = {(p["sku"], field): (p, region) for p in layout["placements"] for field, region in layout["text_regions"].items()}
     errors, seen = [], set()
     for row in rows:
-        if not isinstance(row, dict) or not isinstance(row.get("sku"), str) or not isinstance(row.get("field"), str):
+        if not isinstance(row, dict) or not isinstance(row.get("sku"), str) or not isinstance(row.get("field"), str) or not isinstance(row.get("slot_id"), str):
             errors.append(_issue("MEASUREMENT_UNAVAILABLE", observed=row, expected="recognized field measurement object"))
             continue
         key = row["sku"], row["field"]
         if key not in expected or key in seen:
-            errors.append(_issue("MEASUREMENT_UNAVAILABLE", *key, expected="unique recognized SKU/field"))
+            errors.append(_issue("MEASUREMENT_UNAVAILABLE", *key, expected="unique recognized SKU/field", slot_id=row["slot_id"]))
             continue
         seen.add(key)
-        if set(row) != METRIC_NUMBERS | {"sku", "field"} or any(not _finite(row.get(k)) or row[k] < 0 for k in METRIC_NUMBERS):
-            errors.append(_issue("MEASUREMENT_UNAVAILABLE", *key, expected="complete finite nonnegative numeric metrics"))
-            continue
         placement, region = expected[key]
+        slot_id = placement["id"]
+        if row["slot_id"] != slot_id:
+            errors.append(_issue("MEASUREMENT_UNAVAILABLE", *key, observed=row["slot_id"], expected=slot_id, slot_id=slot_id))
+            continue
+        if set(row) != METRIC_NUMBERS | {"sku", "field", "slot_id"} or any(not _finite(row.get(k)) or row[k] < 0 for k in METRIC_NUMBERS):
+            errors.append(_issue("MEASUREMENT_UNAVAILABLE", *key, expected="complete finite nonnegative numeric metrics", slot_id=slot_id))
+            continue
         bounds = {"allowed_width_pt": region["width_mm"] * PT, "allowed_height_pt": region["height_mm"] * PT,
                   "origin_x_pt": (placement["x_mm"] + region["x_mm"]) * PT,
                   "origin_y_pt": (placement["y_mm"] + region["y_mm"]) * PT}
         if any(abs(row[k] - v) > .1 for k, v in bounds.items()):
-            errors.append(_issue("MEASUREMENT_UNAVAILABLE", *key, observed={k: row[k] for k in bounds}, expected=bounds))
+            errors.append(_issue("MEASUREMENT_UNAVAILABLE", *key, observed={k: row[k] for k in bounds}, expected=bounds, slot_id=slot_id))
             continue
         width = max(row["width_pt"], row["max_unbreakable_width_pt"])
         if width > bounds["allowed_width_pt"] + .1 or row["height_pt"] > bounds["allowed_height_pt"] + .1:
             errors.append(_issue("DESCRIPTION_OVERFLOW" if key[1] == "description" else "TEXT_OVERFLOW", *key,
                                  observed={"width_pt": width, "height_pt": row["height_pt"]},
-                                 expected={"width_pt": bounds["allowed_width_pt"], "height_pt": bounds["allowed_height_pt"]}))
+                                 expected={"width_pt": bounds["allowed_width_pt"], "height_pt": bounds["allowed_height_pt"]}, slot_id=slot_id))
     for key in sorted(set(expected) - seen):
-        errors.append(_issue("MEASUREMENT_UNAVAILABLE", *key, expected="one measurement for this SKU/field"))
+        errors.append(_issue("MEASUREMENT_UNAVAILABLE", *key, expected="one measurement for this SKU/field", slot_id=expected[key][0]["id"]))
     return errors
 
 
@@ -156,7 +178,7 @@ def _inspect_pdf(pdf, data, image_info, layout):
     import pdfplumber
     from pypdf import PdfReader
     errors, evidence = [], {"text": [], "images": []}
-    origins = {p["sku"]: (p["x_mm"], p["y_mm"]) for p in layout["placements"]}
+    placements = {p["sku"]: p for p in layout["placements"]}
     with pdfplumber.open(io.BytesIO(pdf)) as document:
         if len(document.pages) != 1:
             return [_issue("PDF_PAGE_CONTRACT", observed=len(document.pages), expected=1)], evidence
@@ -170,7 +192,8 @@ def _inspect_pdf(pdf, data, image_info, layout):
                 glyphs.append(glyph)
         for product in data["products"]:
             sku = product["sku"]
-            ox, oy = origins[sku]
+            placement = placements[sku]
+            slot_id, ox, oy = placement["id"], placement["x_mm"], placement["y_mm"]
             for field, region in layout["text_regions"].items():
                 allowed = [(ox + region["x_mm"]) * PT, (oy + region["y_mm"]) * PT,
                            (ox + region["x_mm"] + region["width_mm"]) * PT,
@@ -183,47 +206,60 @@ def _inspect_pdf(pdf, data, image_info, layout):
                         found.append(glyphs[position:position + len(wanted)])
                     start = position + 1
                 if len(found) != 1:
-                    errors.append(_issue("PDF_TEXT_UNOBSERVABLE", sku, field, len(found), "one complete source-matched glyph span anchored in its field"))
+                    errors.append(_issue("PDF_TEXT_UNOBSERVABLE", sku, field, len(found), "one complete source-matched glyph span anchored in its field", slot_id=slot_id))
                     continue
                 box = [min(g["x0"] for g in found[0]), min(g["top"] for g in found[0]), max(g["x1"] for g in found[0]), max(g["bottom"] for g in found[0])]
-                evidence["text"].append({"sku": sku, "field": field, "bounds_pt": box, "allowed_bounds_pt": allowed})
+                evidence["text"].append({"slot_id": slot_id, "sku": sku, "field": field, "bounds_pt": box, "allowed_bounds_pt": allowed})
                 if box[0] < allowed[0] - .25 or box[1] < allowed[1] - 2.5 or box[2] > allowed[2] + .25 or box[3] > allowed[3] + .25:
-                    errors.append(_issue("DESCRIPTION_OVERFLOW" if field == "description" else "TEXT_OVERFLOW", sku, field, box, allowed))
+                    errors.append(_issue("DESCRIPTION_OVERFLOW" if field == "description" else "TEXT_OVERFLOW", sku, field, box, allowed, slot_id=slot_id))
         decoded = {Path(image.name).stem: image.image.convert("RGB") for image in PdfReader(io.BytesIO(pdf)).pages[0].images}
         if len(page.images) != 2:
             errors.append(_issue("PDF_IMAGE_COUNT", observed=len(page.images), expected=2))
         for product in data["products"]:
             sku = product["sku"]
-            ox, oy = origins[sku]
-            expected = [(ox + 5) * PT, (oy + 21) * PT, (ox + 75) * PT, (oy + 51) * PT]
+            placement = placements[sku]
+            slot_id, ox, oy = placement["id"], placement["x_mm"], placement["y_mm"]
+            region = layout["image_region"]
+            expected = [(ox + region["x_mm"]) * PT, (oy + region["y_mm"]) * PT,
+                        (ox + region["x_mm"] + region["width_mm"]) * PT,
+                        (oy + region["y_mm"] + region["height_mm"]) * PT]
             placed = [item for item in page.images if all(abs(v - e) < .25 for v, e in zip([item["x0"], item["top"], item["x1"], item["bottom"]], expected))]
             if len(placed) != 1 or placed[0]["name"] not in decoded:
-                errors.append(_issue("PDF_IMAGE_UNOBSERVABLE", sku, "image", len(placed), "one decoded source image in its fixed frame"))
+                errors.append(_issue("PDF_IMAGE_UNOBSERVABLE", sku, "image", len(placed), "one decoded source image in its assigned fixed frame", slot_id=slot_id))
                 continue
             image = decoded[placed[0]["name"]]
             actual = {"rgb_sha256": _sha(image.tobytes()), "width": image.width, "height": image.height}
             wanted = {key: image_info[product["image"]][key] for key in actual}
-            evidence["images"].append({"sku": sku, "asset": product["image"], "actual": actual, "expected": wanted})
+            evidence["images"].append({"slot_id": slot_id, "sku": sku, "asset": product["image"], "actual": actual, "expected": wanted,
+                                       "bounds_pt": [placed[0]["x0"], placed[0]["top"], placed[0]["x1"], placed[0]["bottom"]], "allowed_bounds_pt": expected})
             if actual != wanted:
-                errors.append(_issue("PDF_IMAGE_MISMATCH", sku, "image", actual, wanted))
+                errors.append(_issue("PDF_IMAGE_MISMATCH", sku, "image", actual, wanted, slot_id=slot_id))
     return errors, evidence
 
 
-def render(data: dict, assets: dict[str, bytes], work: Path):
+def render(data: dict, assets: dict[str, bytes], work: Path, *, slot_assignments=None):
     """Return (candidate PDF bytes or None, diagnostics, evidence dictionary).
 
     Nonempty diagnostics always mean rejection. Compiled invalid candidates are
     returned for review only. Work must be a new path or an existing empty folder.
     ADP_TYPST selects an executable (not a shell command); otherwise PATH is used.
     ADP_FONT_DIR must contain only the pinned Noto Sans KR font, recursively.
+    slot_assignments is a complete card-A/card-B to SKU-A/SKU-B bijection; None
+    uses the original assignment. The source data and assets are never mutated.
     """
-    metrics = {"profile": "fixed-card-a4@1", "runtime": {}, "measurements": [], "pdf": {}}
+    metrics = {"profile": "fixed-card-a4@2", "runtime": {}, "measurements": [], "pdf": {}}
     try:
         errors, image_info = _validate_input(data, assets)
     except ImportError as error:
         return None, [_issue("DEPENDENCY_MISSING", observed=str(error), expected="Pillow, pdfplumber, pypdf installed")], metrics
     if errors:
         return None, errors, metrics
+    layout = _json_resource("layout_contract.json")
+    assignments, layout, errors = _resolve_slots(slot_assignments, layout)
+    if errors:
+        return None, errors, metrics
+    metrics["slot_assignments"] = assignments
+    metrics["slot_assignments_sha256"] = _sha(json.dumps(assignments, sort_keys=True, separators=(",", ":")).encode("utf-8"))
     try:
         work = Path(work)
         if work.is_symlink() or (work.exists() and (not work.is_dir() or any(work.iterdir()))):
@@ -255,9 +291,11 @@ def render(data: dict, assets: dict[str, bytes], work: Path):
         (work / "assets").mkdir()
         (work / "card.typ").write_bytes(RESOURCE.joinpath("card.typ").read_bytes())
         (work / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        render_data = {**data, "slots": layout["placements"]}
+        (work / "render.json").write_text(json.dumps(render_data, ensure_ascii=False), encoding="utf-8")
         for name, raw in assets.items():
             (work / "assets" / name).write_bytes(raw)
-        common = ["--root", str(work), "--font-path", str(Path(font_directory).resolve()), "--ignore-system-fonts", "--ignore-embedded-fonts", "--creation-timestamp", "0", "--input", "data=/data.json", "--input", "assets=/assets"]
+        common = ["--root", str(work), "--font-path", str(Path(font_directory).resolve()), "--ignore-system-fonts", "--ignore-embedded-fonts", "--creation-timestamp", "0", "--input", "data=/render.json", "--input", "assets=/assets"]
         commands = [("compile", [str(executable), "compile", str(work / "card.typ"), str(work / "artifact.pdf"), *common]),
                     ("measure", [str(executable), "eval", "--in", str(work / "card.typ"), "query(metadata).map(x => x.value)", *common])]
         logs = {}
@@ -269,7 +307,6 @@ def render(data: dict, assets: dict[str, bytes], work: Path):
                 return None, [_issue("COMPILE_ERROR" if name == "compile" else "MEASUREMENT_UNAVAILABLE", observed=run.stderr)], metrics
             if run.stderr.strip():
                 errors.append(_issue("TYPST_WARNING", observed=run.stderr, expected="warning-free pinned-font rendering"))
-        layout = _json_resource("layout_contract.json")
         rows = json.loads(logs["measure"]["stdout"])
         metrics["measurements"] = rows
         errors.extend(_validate_metrics(rows, layout))

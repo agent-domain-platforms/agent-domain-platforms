@@ -1,0 +1,31 @@
+# Choose a domain platform
+
+These Apache-2.0 packages let an external agent compose domain operations over persistent local state. Each package exposes capabilities, stable object and revision references, candidate-bound checks, failure receipts and exports. The caller chooses the next operation. No embedded language model, hosted account or interactive application is required.
+
+The intended platforms cover whole domains. The current alpha supports the explicit profiles below; match the actual input and acceptance criteria before installing. A CLI or future MCP adapter is an access path, not the whole architecture.
+
+| Task that fits the current profile | Choose | Decline or use another tool when |
+| --- | --- | --- |
+| Revise text and approved RGB PNGs in two fixed A4 product cards, exchange their positions and recover from overflow | [Publishing](platforms/publishing.md) | The task needs arbitrary templates, page flow, tables or print certification |
+| Change threading and treadling in an accepted four-shaft WIF, check repeating floats and preserve untouched bytes | [Weaving](platforms/weaving.md) | The draft requires liftplan, another shaft count, structural conversion or physical loom control |
+| Revise waist, waist-to-floor and allowed seam allowance in a constrained Sandy pattern, regenerate and check SVG/JSON | [Garment patterns](platforms/garment.md) | The task needs another pattern, arbitrary CAD import, unsupported allowances, sewing or fit approval |
+| Change approved text, position or Helvetica size in a simple label and validate the rendered PDF and synthetic EAN-13 | [Packaging labels](platforms/packaging.md) | The task needs general artwork, multiple panels, PDF/X, physical barcode grading or production approval |
+| Move the shared seam of two rectangular pieces, reassign an existing material and check SVG/DXF plus material-area caps | [Stained glass](platforms/stained-glass.md) | The task needs curves, general import, new material registration or fabrication approval |
+
+## Inspect before selecting
+
+Start with the [machine-readable index](../capabilities.json), then the chosen capability card and package README. They specify accepted inputs, operations, dependencies, evidence, error behavior and unsupported cases. The five packages have separate state stores and implementations; this release does not provide a cross-domain runtime.
+
+Each package has a public outcome-based task linked from its introduction. Those tasks supply input and constraints without prescribing a CLI sequence. The package walkthroughs provide executable examples. Reusing a published task tests documented use; it is not a hidden benchmark.
+
+## Compose and recover
+
+Inspect the current revision, make an edit candidate, derive or render its dependent artifacts, and read the validation result. An unsuccessful candidate must not replace the last committed revision. Correct the candidate or choose another operation, obtain current evidence, then commit and export. Query an operation receipt after a lost response; an exact retry must not duplicate the change. Read each package's contract because candidate chaining, historical export and command names differ.
+
+The alpha 2 additions connect card placement, warp threading, waist-to-floor measurement, label font size and material assignment to that existing workflow. They are extensions of a domain model rather than independent stateless transformations.
+
+## Evidence and distribution
+
+The current candidate versions are Python `0.1.0a2` and Node `0.1.0-alpha.2`. Install only the package needed, following its README. GitHub source and Release publication are pending authentication; registry publication is not claimed.
+
+[Verification](verification.md), [consumer trial results](alpha2-consumer-results.md) and the [evaluation protocol](alpha2-evaluation-protocol.md) separate internal checks, installed-package usability and public discovery. Named-package consumer trials do not show that an agent can find or prefer the project on the open web. Manufacturing suitability and general interchange require separate evidence.

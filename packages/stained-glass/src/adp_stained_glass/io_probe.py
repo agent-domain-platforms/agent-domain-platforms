@@ -59,7 +59,7 @@ def export_svg(model, path):
     ET.register_namespace("", SVG_NS)
     width, height = repr(float(w)), repr(float(h))
     root = ET.Element(f"{{{SVG_NS}}}svg", {"width": f"{width}mm", "height": f"{height}mm", "viewBox": f"0 0 {width} {height}", "data-sg-probe": "1"})
-    ET.SubElement(root, f"{{{SVG_NS}}}desc").text = "Local analysis derivative. See provenance sidecar. Not a fabrication approval."
+    ET.SubElement(root, f"{{{SVG_NS}}}desc").text = "Stained glass panel geometry in millimeters. Fabrication suitability requires separate assessment."
     meta = {"schema": "sg-probe-1", "panel_voids": model.get("panel_voids", []), "shared_seams": model.get("shared_seams", [])}
     ET.SubElement(root, f"{{{SVG_NS}}}metadata").text = json.dumps(meta, ensure_ascii=True)
     for p in model["pieces"]:

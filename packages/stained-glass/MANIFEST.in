@@ -1,3 +1,5 @@
 include capability.json
+include release-notes.md
 recursive-include examples *.json
+recursive-include examples *.md
 recursive-include tests *.py

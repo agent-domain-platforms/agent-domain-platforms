@@ -153,12 +153,13 @@ class Store:
                     "spec_sha256": job["spec_sha"], "objects": profile.admit(row["svg"], spec),
                     "approval_spec": spec}
 
-    def patch(self, db, base_revision, field, text=None, x=None, y=None):
+    def patch(self, db, base_revision, field, text=None, x=None, y=None, font_size_mm=None):
         job = self.job(db)
         self.require_active(job, base_revision)
         row = self.revision(db, base_revision)
         try:
-            svg = profile.patch_svg(row["svg"], json.loads(job["spec"]), field, text=text, x=x, y=y)
+            svg = profile.patch_svg(row["svg"], json.loads(job["spec"]), field, text=text, x=x, y=y,
+                                    font_size_mm=font_size_mm)
         except ValueError as exc:
             raise Rejected("INVALID_PATCH", str(exc)) from exc
         svg_sha = digest(svg)

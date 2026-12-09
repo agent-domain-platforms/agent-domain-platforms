@@ -1,6 +1,8 @@
 {
   "schema_version": 2,
-  "scope": "Fixed synthetic two-card layout; literal text, explicit LF, no clipping, shortening, font shrinking, or position changes.",
+  "scope": "Fixed synthetic two-card layout; literal text, explicit LF, no clipping, shortening, font shrinking, or arbitrary coordinates. A complete SKU-to-fixed-slot permutation is supported.",
+  "slot_assignment_policy": "placements.sku specifies the backwards-compatible default only. Runtime assignments must be a complete one-to-one mapping of card-A/card-B to SKU-A/SKU-B. Coordinates and region sizes remain fixed.",
+  "image_region": {"x_mm": 5, "y_mm": 21, "width_mm": 70, "height_mm": 30},
   "measurement_tolerance_pt": 0.1,
   "text_regions": {
     "name": {"x_mm": 5, "y_mm": 5, "width_mm": 70, "height_mm": 8, "font_size_pt": 13, "font_weight": "bold", "prefix": ""},

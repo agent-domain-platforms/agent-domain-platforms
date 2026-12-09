@@ -11,8 +11,8 @@ The intended platform lets external agents reuse domain objects and compose obse
 | Layer | Current alpha | Planned extension; not implemented |
 | --- | --- | --- |
 | Input adapters | Explicit JSON for the declared profile | PDF and source SVG/DXF adapters with unit, topology and conversion-loss diagnostics |
-| Common domain objects | Panel, pieces, shared seam, material IDs, and revision/candidate references | Rich materials and a general `ShapeConstraint`/`Profile` model; today constraints are the fixed profile and caller-supplied area maxima |
-| Edit, validate, material, export operations | Uniform scale, one vertical seam move, geometry checks, projected material area and checked SVG/DXF output | Curved boundaries, general local edits, piece split/merge, and maker-validated process profiles |
+| Common domain objects | Panel, pieces, shared seam, a stable registry of material IDs, and revision/candidate references | Rich materials and a general `ShapeConstraint`/`Profile` model; today constraints are the fixed profile and caller-supplied area maxima |
+| Edit, validate, material, export operations | Uniform scale, one vertical seam move, material reassignment, geometry checks, projected material area and checked SVG/DXF output | Curved boundaries, general local edits, piece split/merge, and maker-validated process profiles |
 | State and receipts | Candidate-bound validation, optimistic commit, durable retry receipts and artifact freshness | Broader adapter and operation composition; no distributed collaboration promise |
 
 Adding adapters or operations must preserve these shared objects, expose unsupported cases, and carry conversion/provenance information. An API or MCP wrapper alone is not the product goal. Agent discovery and autonomous tool selection have not been evaluated in this release.
@@ -20,6 +20,8 @@ Adding adapters or operations must preserve these shared objects, expose unsuppo
 ## Current alpha profile
 
 `two-rectilinear-pieces-mm-v1` accepts exactly two axis-aligned rectangles tiling one rectangular panel, one full-height vertical shared seam, and explicit millimeter units. General polygons, curves, holes, original PDF import, split/merge and physical process constraints are not supported. This small profile exercises the reusable state and validation contract; it is not evidence of general stained-glass file compatibility.
+
+Version `0.1.0a2` adds material reassignment from a committed revision or an existing candidate. It can retain an uncommitted seam edit, change one piece's assignment, obtain fresh validation, and commit the combined result once. Supported materials are registered from the initial piece assignments; creating new materials is outside this version's scope.
 
 ## Install and inspect capabilities
 
@@ -42,6 +44,7 @@ init --model FILE --operation-id ID
 inspect [--ref REV_OR_CAND]
 scale --base REV --factor FLOAT --operation-id ID
 move-seam --base REV --seam ID --x FLOAT --operation-id ID
+reassign-material --base REV_OR_CAND --piece ID --material ID --operation-id ID
 validate --candidate ID [--material-max MATERIAL=AREA] --operation-id ID
 commit --candidate ID --validation ID --operation-id ID
 area --ref REV
@@ -49,7 +52,9 @@ export --ref REV --format svg|dxf --operation-id ID
 status [--operation-id ID]
 ```
 
-`--store` is required for stateful commands; `capabilities`, `--help` and `--version` do not require it. Use separate store directories for separate workflows. A revision is committed state; a candidate is a proposed model; validation is evidence bound to that candidate. IDs returned by `init`/`commit`, `scale`/`move-seam`, and `validate` are `.result.revision`, `.result.candidate`, and `.result.validation`, respectively. Export returns `.result.artifact` and `.result.path`.
+`--store` is required for stateful commands; `capabilities`, `--help` and `--version` do not require it. Use separate store directories for separate workflows. A revision is committed state; a candidate is a proposed model; validation is evidence bound to that candidate. IDs returned by `init`/`commit`, candidate-producing edits, and `validate` are `.result.revision`, `.result.candidate`, and `.result.validation`, respectively. Export returns `.result.artifact` and `.result.path`.
+
+`reassign-material` returns `candidate`, `base_revision`, `model_hash`, `changed_pieces`, `operation`, and `source_candidate` under `.result`. Its operation record contains `command: reassign-material`, `piece`, `from_material`, and `to_material`. `source_candidate` is null when based on a revision and is the supplied candidate ID when composing with an earlier edit. `changed_pieces` describes this operation relative to its immediate source, not every prior change in the candidate chain. In both cases `base_revision` identifies the committed parent used for the eventual compare-and-swap. Inspect a reference to discover `objects.material_ids` and its `available_operations`; registered material IDs remain available even after their assigned area becomes zero. Only `reassign-material` accepts a candidate as `--base` in this version; `scale` and `move-seam` still require a current revision.
 
 ## Two composable workflows
 
@@ -92,7 +97,7 @@ for fmt in ("svg", "dxf"):
     print(artifact["artifact"], artifact["path"])
 ```
 
-**Reject a material overrun, then create a corrected candidate.** Start from the original model in a separate store. Moving the seam to x=80 mm makes amber area 4,800 mm², exceeding a caller-supplied maximum of 4,200 mm². Moving it to x=68 mm gives amber 4,080 mm² and blue 1,920 mm². The maximum is a synthetic acceptance condition, not a manufacturing standard or a stock-nesting calculation.
+**Keep the seam edit and change the material before one commit.** Start from the original model in a separate store. The required seam at x=80 mm makes amber area 4,800 mm², exceeding its maximum of 4,200 mm². Reassigning `left` to the already registered `blue` material retains that seam location and gives amber area 0 mm² and blue area 6,000 mm². Both original caps are supplied unchanged for validation. They are synthetic acceptance conditions, not manufacturing standards or stock-nesting calculations.
 
 ```python
 store = "runtime-state/demo-material"
@@ -101,38 +106,53 @@ base = call(store, "init", "--model", "examples/two-rectangles.json",
 bad = call(store, "move-seam", "--base", base, "--seam", "seam-1",
            "--x", "80", "--operation-id", "material-edit-80")["candidate"]
 failed = call(store, "validate", "--candidate", bad,
-              "--material-max", "amber=4200",
+              "--material-max", "amber=4200", "--material-max", "blue=6000",
               "--operation-id", "material-check-80")
 assert not failed["valid"]
 assert any(v["code"] == "MATERIAL_AREA_LIMIT" for v in failed["violations"])
 
-# Failed validation leaves the committed base intact. Make a new candidate;
-# do not reuse an operation ID for a changed request.
-good = call(store, "move-seam", "--base", base, "--seam", "seam-1",
-            "--x", "68", "--operation-id", "material-edit-68")["candidate"]
+# Compose from the uncommitted candidate, retaining x=80 and the same parent.
+reassigned = call(store, "reassign-material", "--base", bad, "--piece", "left",
+                  "--material", "blue", "--operation-id", "material-reassign")
+good = reassigned["candidate"]
+assert reassigned["source_candidate"] == bad
+assert reassigned["base_revision"] == base
+assert reassigned["changed_pieces"] == ["left"]
+assert reassigned["operation"] == {
+    "command": "reassign-material", "piece": "left",
+    "from_material": "amber", "to_material": "blue",
+}
 passed = call(store, "validate", "--candidate", good,
-              "--material-max", "amber=4200",
-              "--operation-id", "material-check-68")
+              "--material-max", "amber=4200", "--material-max", "blue=6000",
+              "--operation-id", "material-check-reassigned")
 assert passed["valid"]
 revision = call(store, "commit", "--candidate", good,
                 "--validation", passed["validation"],
                 "--operation-id", "material-commit")["revision"]
 assert call(store, "area", "--ref", revision)["material_areas_mm2"] == {
-    "amber": 4080.0, "blue": 1920.0,
+    "amber": 0.0, "blue": 6000.0,
 }
-print(call(store, "export", "--ref", revision, "--format", "svg",
-           "--operation-id", "material-export")["path"])
+for fmt in ("svg", "dxf"):
+    print(call(store, "export", "--ref", revision, "--format", fmt,
+               "--operation-id", "material-export-" + fmt)["path"])
 ```
+
+The public [material recovery task](examples/material-recovery-task.md) contains the synthetic maker request and acceptance constraints without CLI commands, a prescribed order, or a suggested solution. It is a separate consumer task fixture; the walkthrough above is documentation, not a blinded agent evaluation. This README does not claim a new agent evaluation or fabrication result.
 
 ## State, retries, and stale results
 
 Commit uses optimistic compare-and-swap: the candidate's base must still be the current committed revision. A competing successful commit makes that base stale. Read the current state and create and validate a new candidate; the engine does not merge edits automatically.
+
+A candidate derived from another candidate retains the original committed parent. The parent candidate and its validation remain immutable; their validation does not authorize the new candidate. A material change requires fresh validation with the intended limits, even when geometry is unchanged. Limits are optional caller input for each `validate` call and are recorded with that validation; they are not silently inherited from an earlier validation or stored as an enforced global policy. Material area reports include registered but unused materials with zero area.
 
 | Condition | Behavior |
 | --- | --- |
 | Same operation ID and same payload | Replays its recorded receipt without duplicating effects. |
 | Same operation ID and changed payload | `OPERATION_ID_CONFLICT`; choose a new ID for a genuinely new request. |
 | Validation belongs to another candidate | `VALIDATION_MISMATCH`. |
+| Target material was not registered by the initial assignments | `UNKNOWN_MATERIAL`. |
+| Referenced object or piece does not exist | `REFERENCE_NOT_FOUND`. |
+| Reassignment requests the piece's current material | `EDIT_REJECTED`; this is a no-op, not a new candidate. |
 | Validation rejects the candidate | Commit returns `VALIDATION_FAILED`; the committed model remains intact. |
 | Candidate base is no longer current | `STALE_BASE`; rebase by making a new candidate from the current revision. |
 | New export request names an old committed revision | `STALE_REVISION`; existing artifacts are retained. |
@@ -143,10 +163,11 @@ Commit uses optimistic compare-and-swap: the candidate's base must still be the 
 ## Supported scope and limitations
 
 - Input: the explicit two-rectangle JSON model illustrated by `examples/two-rectangles.json`; millimeter coordinates, piece/material identities, and one declared full-height vertical seam. Each ring has four vertices with implicit straight closure. Panel dimensions must be positive and at most 1,000,000 mm. Extra fields, holes, panel voids, general polygon layouts and arbitrary PDF/SVG/DXF artwork are outside this release's input profile.
-- Edits: positive uniform scale, and relocation of the single shared vertical seam between exactly two axis-aligned rectangles with matching full side extents. Other seam topology or orientation is unsupported.
+- Edits: positive uniform scale, relocation of the single shared vertical seam between exactly two axis-aligned rectangles with matching full side extents, and reassignment of one piece to a registered material. Reassignment preserves geometry and IDs and can extend a candidate while its committed parent is current. Other seam topology or orientation, new material registration, and generic candidate chaining are unsupported.
 - Validation: the declared geometry, panel coverage, overlap, shared-boundary consistency, and optional per-material area maxima. No silent repair, inferred physical units, curve flattening, or physical cutting approval.
 - Output: explicit-mm SVG straight closed paths, or millimeter DXF straight polylines, with the package's piece/material/seam metadata. A separate reader compares exported coordinates, dimensions, areas and declared metadata against the model. This is a serialization check, not compatibility certification for every CAD/CAM application.
 - Exported labels are model semantics. Process instructions, fabrication tolerances, glass strength, kerf, foil allowance, stock nesting, costs, physical cutting results and material provenance are outside this scope. Material names in the example are synthetic labels.
+- The persistent material registry and receipt history belong to the local store. A geometry export is not a complete portable copy of that store; an unassigned material may have no piece label in the exported geometry.
 - Storage is local. Stable references and retry receipts support agent composition; they do not provide distributed collaboration, automatic conflict merging, a general plugin runtime, or an agent benchmark result.
 
 ## Reproducible checks

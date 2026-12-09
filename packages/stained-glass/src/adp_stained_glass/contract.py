@@ -83,13 +83,17 @@ def require_profile(model):
         _shape({tuple(point) for point in ring} == {(x0,0), (x1,0), (x1,height), (x0,height)}, "The pieces must tile the panel on either side of the seam.", piece_id=pid)
 
 
-def geometry_report(model, material_max):
+def geometry_report(model, material_max, *, material_ids=None):
     require_profile(model)
     report = geometry.validate_model(model, {"coverage_mode": "panel"})
     violations = list(report["errors"])
     measured = report["metrics"]["material_areas_mm2"]
+    assigned = {piece["material_id"] for piece in model["pieces"]}
+    known = set(material_ids) if material_ids is not None else assigned
+    for material in sorted(known - assigned):
+        measured[material] = 0.0
     for material, maximum in sorted(material_max.items()):
-        if material not in {piece["material_id"] for piece in model["pieces"]}:
+        if material not in known:
             raise ContractError("UNKNOWN_MATERIAL", "The model does not contain the specified material.", material_id=material)
         if material in measured and measured[material] > maximum + AREA_TOL:
             violations.append({"code": "MATERIAL_AREA_LIMIT", "material_id": material,

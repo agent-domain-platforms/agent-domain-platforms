@@ -16,7 +16,17 @@ The physical output is one A4 page. Field rectangles, fonts, prefixes, and origi
 coordinates are fixed in `layout_contract.json`. Text is literal (not Typst
 markup), LF is explicit, and no clipping, abbreviation, or font shrinking is
 applied. Other Unicode control/format characters are unsupported. Price is an
-unsigned ASCII integer KRW string. The SKU and product order are fixed.
+unsigned ASCII integer KRW string. Source SKU values and product order stay fixed.
+
+The `fixed-card-a4@2` renderer accepts an optional keyword-only `slot_assignments`
+mapping. It must contain exactly `card-A` and `card-B`, assigned once each to
+`SKU-A` and `SKU-B`. Omitting it preserves the v1 default assignment recorded by
+`placements[].sku`. Swapping assignments moves the entire product, including its
+SKU-bound approved image, between the two fixed rectangles. Arbitrary coordinates,
+partial assignments, and repeated products are unsupported. Source `data.json`
+is preserved; the private `render.json` adapter adds validated effective `slots`
+without mutating caller data. The template also accepts plain v1 data using the
+default placement. Direct template compilation alone is never validation.
 
 Runtime requirements are Typst **0.15.1** and a dedicated `ADP_FONT_DIR` containing
 only the pinned **Noto Sans KR** variable TrueType font (the filename may vary).
@@ -32,6 +42,8 @@ The font is SIL OFL-1.1 and must be installed separately, retaining its license.
 `ADP_TYPST` is an executable path, never a shell command. If unset, `typst` is
 resolved on PATH. Each render requires a fresh or empty isolated work directory.
 Its evidence records the compiler version, pinned font hash, template/layout
-hashes, measurements, source pixels, and actual PDF glyph/image inspection.
+hashes, the complete slot assignment and its hash, measurements, source pixels,
+and actual PDF glyph/image inspection. Geometry evidence includes both `slot_id`
+and `sku`; expected bounds come from the effective slot assignment.
 Compiled invalid candidates may be returned for review; any diagnostic blocks
 commit. This profile does not certify arbitrary templates or print standards.

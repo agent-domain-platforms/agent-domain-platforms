@@ -10,6 +10,8 @@ The package's original code, including inspection logic previously developed by 
 
 The external approval JSON is independently authored synthetic input. It is not a commercial approval, regulatory approval, production standard, or output inferred from the validator. Examples are a bounded file/workflow demonstration, not physical-print certification.
 
+The separate alpha.2 consumer task and inputs under `examples/consumer/` are original synthetic material under Apache-2.0. Its [provenance](examples/consumer/PROVENANCE.md) records how the label and EAN-13 vector were generated.
+
 ## Direct dependencies: actual versions inspected
 
 The versions below identify the distributions whose metadata and installed license text were read. They are provenance for this review, not a replacement for the package's dependency declarations. Recheck the license files when changing dependency versions or distributing a different native build.

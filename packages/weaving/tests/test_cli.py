@@ -3,6 +3,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -72,6 +73,19 @@ class WeavingCliTests(unittest.TestCase):
 
     def verify(self, identifier, reference, *flags):
         return self.operation("verify", identifier, "--ref", reference, *flags)["result"]
+
+    def test_rethread_help_with_redirected_cp949_output(self):
+        process = subprocess.run(
+            [self.entrypoint, "rethread", "--help"],
+            capture_output=True,
+            encoding="cp949",
+            env={**os.environ, "PYTHONUTF8": "0", "PYTHONIOENCODING": "cp949"},
+            timeout=30,
+        )
+        self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertIn("--end", process.stdout)
+        self.assertIn("--shaft", process.stdout)
+        self.assertEqual(process.stderr, "")
 
     def test_failed_candidate_then_alternate_commit_and_byte_exact_export(self):
         # Retain BOM, metadata, free-form lines, inline comments and mixed newlines.
@@ -176,6 +190,97 @@ class WeavingCliTests(unittest.TestCase):
         self.assertEqual(exported_report, periodic)
         self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], base)
         self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_rethread_composes_with_treadling_and_recovers_without_losing_bytes(self):
+        # Annotate both target rows so the expected edits can use unique literal bytes.
+        source = self.source.replace(b"\r\n", b"\n")
+        thread_token = b"3 = 3  ; keep threading comment"
+        pick_token = b"2 = 2  ; keep treadling comment"
+        source = source.replace(b"[THREADING]\n1=1\n2=2\n3=3", b"[THREADING]\n1=1\n2=2\n" + thread_token)
+        source = source.replace(b"[TREADLING]\n1=1\n2=2", b"[TREADLING]\n1=1\n" + pick_token)
+        self.source = b"\xef\xbb\xbf" + b"".join(
+            line.replace(b"Repeat boundary", "Répétition".encode()) + (b"\r\n" if index % 2 else b"\n")
+            for index, line in enumerate(source.splitlines())
+        )
+        self.source_path.write_bytes(self.source)
+        self.assertEqual(self.source.count(thread_token), 1)
+        self.assertEqual(self.source.count(pick_token), 1)
+        expected = self.source.replace(thread_token, b"3 = 1  ; keep threading comment")
+        expected = expected.replace(pick_token, b"2 = 4  ; keep treadling comment")
+
+        original = self.import_source()
+        base = original["ref"]
+        self.operation("rethread", "bad-end", "--ref", base, "--end", "0", "--shaft", "1",
+                       error="INVALID_END")
+        self.operation("rethread", "bad-shaft", "--ref", base, "--end", "3", "--shaft", "5",
+                       error="INVALID_SHAFT")
+        noop = self.operation("rethread", "noop-end", "--ref", base, "--end", "3", "--shaft", "3")["result"]
+        self.assertTrue(noop["no_op"])
+        self.assertEqual(noop["sha256"], original["sha256"])
+        self.assertEqual(noop["changes"], [])
+        self.assertEqual(noop["changed_cells"], [])
+
+        rethread_args = ("--ref", base, "--end", "3", "--shaft", "1")
+        threaded = self.operation("rethread", "rethread", *rethread_args)["result"]
+        self.assertEqual(threaded["input_ref"], base)
+        self.assertEqual(threaded["parent_revision"], base)
+        self.assertEqual(threaded["changes"], [{"section": "THREADING", "index": 3, "before": 3, "after": 1}])
+        self.assertEqual(threaded["changed_cells"], [
+            {"pick": 1, "end": 3, "before": 0, "after": 1},
+            {"pick": 2, "end": 3, "before": 1, "after": 0},
+            {"pick": 4, "end": 3, "before": 0, "after": 1},
+        ])
+
+        policy = ("--periodic-ends", "--periodic-picks", "--max-float", "3")
+        bad = self.operation("patch", "preferred", "--ref", threaded["ref"], "--edits", '{"2":1}')["result"]
+        failed = self.verify("preferred-check", bad["ref"], *policy)
+        failed_matrix = self.cli("artifact", "--artifact", failed["data"]["drawdown_artifact"])["result"]
+        self.assertEqual(failed_matrix["data"]["matrix"], [[1, 0, 1, 1], [1, 0, 1, 1], [0, 1, 0, 1], [1, 0, 1, 1]])
+        self.assertFalse(failed["data"]["passed"])
+        # End 4 has four warp-face cells and stays up across every repetition.
+        self.assertEqual(failed["data"]["violations"], [
+            {"kind": "warp", "side": "face", "thread": 3, "start": 0, "length": None,
+             "wraps": True, "unbound": True}
+        ])
+        self.operation("commit", "reject-preferred", "--ref", bad["ref"], "--evidence",
+                       failed["artifact_id"], error="VALIDATION_FAILED")
+        current = self.cli("inspect", "--draft", original["draft_id"])["result"]
+        self.assertEqual(current["ref"], base)
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
+        alternate = self.operation("patch", "alternate", "--ref", threaded["ref"], "--edits", '{"2":4}')["result"]
+        self.assertEqual(alternate["input_ref"], threaded["ref"])
+        self.assertEqual(alternate["parent_revision"], base)
+        self.assertEqual(alternate["changes"], [{"section": "TREADLING", "index": 2, "before": 2, "after": 4}])
+        self.assertEqual(alternate["changed_cells"], [
+            {"pick": 2, "end": 1, "before": 0, "after": 1},
+            {"pick": 2, "end": 2, "before": 1, "after": 0},
+            {"pick": 2, "end": 3, "before": 0, "after": 1},
+        ])
+        drawdown = self.operation("derive", "alternate-drawdown", "--ref", alternate["ref"])["result"]
+        self.assertEqual(drawdown["data"]["matrix"], [[1, 0, 1, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 1]])
+        self.operation("verify", "wrong-artifact", "--ref", alternate["ref"], "--drawdown",
+                       failed_matrix["artifact_id"], *policy, error="ARTIFACT_MISMATCH")
+        evidence = self.verify("alternate-check", alternate["ref"], "--drawdown", drawdown["artifact_id"], *policy)
+        self.assertTrue(evidence["data"]["passed"])
+        self.assertEqual(evidence["sha256"], hashlib.sha256(expected).hexdigest())
+        self.operation("commit", "wrong-proof", "--ref", alternate["ref"], "--evidence",
+                       failed["artifact_id"], error="EVIDENCE_MISMATCH")
+        committed = self.operation("commit", "commit-alternate", "--ref", alternate["ref"], "--evidence",
+                                   evidence["artifact_id"])["result"]
+
+        replay = self.operation("rethread", "rethread", *rethread_args)
+        self.assertTrue(replay["replayed"])
+        self.assertEqual(replay["result"], threaded)
+        self.operation("rethread", "rethread", "--ref", base, "--end", "3", "--shaft", "2",
+                       error="OPERATION_ID_CONFLICT")
+        self.operation("patch", "stale-extension", "--ref", threaded["ref"], "--edits", '{"2":2}',
+                       error="STALE_REVISION")
+        output = self.sandbox / "composed.wif"
+        self.operation("export", "export-composed", "--ref", committed["ref"], "--out", output)
+        self.assertEqual(output.read_bytes(), expected)
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+        self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], committed["ref"])
 
     def test_noop_keeps_original_bytes_and_unsupported_input_is_rejected(self):
         original = self.import_source()

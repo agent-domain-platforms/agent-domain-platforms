@@ -46,6 +46,22 @@ class Store:
     def set_head(connection, revision):
         connection.execute("INSERT OR REPLACE INTO meta VALUES ('head', ?)", (revision,))
 
+    def material_ids(self, connection):
+        row = connection.execute("SELECT value FROM meta WHERE key = 'material_ids'").fetchone()
+        if row is not None:
+            return json.loads(row[0])
+        # Alpha 1 stored only assignments. Its edits never change material IDs,
+        # so its current revision still carries the complete original list.
+        head = self.head(connection)
+        if head is None:
+            return []
+        _, body, _ = self.get(connection, head, "rev")
+        return sorted({piece["material_id"] for piece in body["model"]["pieces"]})
+
+    @staticmethod
+    def save_material_ids(connection, material_ids):
+        connection.execute("INSERT OR IGNORE INTO meta VALUES ('material_ids', ?)", (canonical(material_ids),))
+
     @staticmethod
     def put(connection, kind, body, payload=None):
         ref = f"{kind}_{digest(body)}"
@@ -117,10 +133,11 @@ class Store:
         result = {"ref": ref, "kind": kind, "head": head, **body}
         if kind in ("rev", "cand"):
             result["objects"] = {"panel": "panel", "piece_ids": [p["id"] for p in body["model"]["pieces"]],
-                                 "material_ids": sorted({p["material_id"] for p in body["model"]["pieces"]}),
+                                 "material_ids": self.material_ids(connection),
                                  "seam_ids": [s["id"] for s in body["model"]["shared_seams"]]}
         if kind == "rev":
-            result.update(current=ref == head, available_operations=["scale", "move-seam", "area", "export"] if ref == head else ["area"])
+            operations = ["scale", "move-seam", "reassign-material", "area", "export"] if ref == head else ["area"]
+            result.update(current=ref == head, available_operations=operations)
         elif kind == "cand":
             valid_refs = []
             for validation, raw in connection.execute("SELECT id, body FROM records WHERE kind = 'val' ORDER BY id"):
@@ -128,8 +145,13 @@ class Store:
                 if evidence["candidate"] == ref and evidence["valid"]:
                     valid_refs.append(validation)
             current_base = body["base_revision"] == head
+            operations = ["validate"]
+            if current_base:
+                operations.append("reassign-material")
+                if valid_refs:
+                    operations.append("commit")
             result.update(current_base=current_base, passing_validations=valid_refs,
-                          available_operations=["validate", "commit"] if current_base and valid_refs else ["validate"])
+                          available_operations=operations)
         elif kind == "art":
             result.update(current=body["revision"] == head, path=str(self.artifact_path(ref, body["format"])))
         return result
@@ -144,6 +166,7 @@ class Store:
         revision = self.put(connection, "rev", {"model": model, "model_hash": model_hash,
                                                   "parent_revision": None, "profile": PROFILE})
         self.set_head(connection, revision)
+        self.save_material_ids(connection, self.material_ids(connection))
         return {"revision": revision, "model_hash": model_hash, "profile": PROFILE}
 
     def _current_base(self, connection, base):
@@ -153,13 +176,13 @@ class Store:
             raise ContractError("STALE_BASE", "The requested base is no longer current.", base_revision=base, head=current)
         return body["model"]
 
-    def _candidate(self, connection, base, operation, model, changed_pieces):
+    def _candidate(self, connection, base, operation, model, changed_pieces, **lineage):
         require_profile(model)
         model_hash = digest(model)
-        candidate = self.put(connection, "cand", {"base_revision": base, "model": model, "model_hash": model_hash,
-                                                    "profile": PROFILE, "operation": operation, "changed_pieces": changed_pieces})
-        return {"candidate": candidate, "base_revision": base, "model_hash": model_hash,
-                "changed_pieces": changed_pieces, "operation": operation}
+        result = {"base_revision": base, "model_hash": model_hash, "changed_pieces": changed_pieces,
+                  "operation": operation, **lineage}
+        candidate = self.put(connection, "cand", {"model": model, "profile": PROFILE, **result})
+        return {"candidate": candidate, **result}
 
     def write_scale(self, connection, base, factor):
         model = self._current_base(connection, base)
@@ -182,9 +205,30 @@ class Store:
         return self._candidate(connection, base, {"command": "move-seam", "seam": seam, "x_mm": x}, moved,
                                [source["left_piece"], source["right_piece"]])
 
+    def write_reassign_material(self, connection, base, piece, material):
+        kind, source, _ = self.get(connection, base, "rev", "cand")
+        revision = source["base_revision"] if kind == "cand" else base
+        self._current_base(connection, revision)
+        model = source["model"]  # get() decodes a private copy; the source record is immutable.
+        target = next((item for item in model["pieces"] if item["id"] == piece), None)
+        if target is None:
+            raise ContractError("REFERENCE_NOT_FOUND", "No matching piece exists in this model.", ref=piece)
+        known = self.material_ids(connection)
+        if material not in known:
+            raise ContractError("UNKNOWN_MATERIAL", "Choose an existing material ID.", material_id=material,
+                                available_material_ids=known)
+        previous = target["material_id"]
+        if previous == material:
+            raise ContractError("EDIT_REJECTED", "The piece already uses this material.", piece=piece, material_id=material)
+        target["material_id"] = material
+        operation = {"command": "reassign-material", "piece": piece,
+                     "from_material": previous, "to_material": material}
+        return self._candidate(connection, revision, operation, model, [piece],
+                               source_candidate=base if kind == "cand" else None)
+
     def write_validate(self, connection, candidate, material_max):
         _, body, _ = self.get(connection, candidate, "cand")
-        report = geometry_report(body["model"], material_max)
+        report = geometry_report(body["model"], material_max, material_ids=self.material_ids(connection))
         evidence = {"candidate": candidate, "base_revision": body["base_revision"],
                     "model_hash": body["model_hash"], **report}
         ref = self.put(connection, "val", evidence)
@@ -203,12 +247,14 @@ class Store:
         model_hash = body["model_hash"]
         revision = self.put(connection, "rev", {"model": body["model"], "model_hash": model_hash, "profile": PROFILE,
                                                  "parent_revision": body["base_revision"], "candidate": candidate, "validation": validation})
+        # Persist the catalog before advancing an Alpha 1 head that has no catalog.
+        self.save_material_ids(connection, self.material_ids(connection))
         self.set_head(connection, revision)
         return {"revision": revision, "previous_revision": body["base_revision"], "model_hash": model_hash}
 
     def read_area(self, connection, ref):
         _, body, _ = self.get(connection, ref, "rev")
-        report = geometry_report(body["model"], {})
+        report = geometry_report(body["model"], {}, material_ids=self.material_ids(connection))
         return {"revision": ref, "model_hash": body["model_hash"], "units": "mm2", "current": self.head(connection) == ref,
                 "material_areas_mm2": report["metrics"]["material_areas_mm2"],
                 "piece_areas_mm2": report["metrics"]["piece_areas_mm2"]}

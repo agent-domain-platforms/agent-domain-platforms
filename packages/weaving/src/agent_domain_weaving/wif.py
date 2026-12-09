@@ -376,6 +376,29 @@ def edit(
     periodic_picks: bool = False,
 ) -> tuple[bytes, dict]:
     """Replace only genuinely changed treadling tokens and return a candidate."""
+    return _edit_assignments(
+        loaded, 'TREADLING', edits, expected_sha256=expected_sha256,
+        max_float=max_float, periodic_ends=periodic_ends, periodic_picks=periodic_picks,
+    )
+
+
+def rethread(loaded: Loaded, end: int, shaft: int, *, expected_sha256: str) -> tuple[bytes, dict]:
+    """Reassign one existing warp end to a shaft, preserving all other bytes."""
+    if type(end) is not int:
+        raise Rejected('INVALID_END', end=end, allowed=[1, loaded.domain.ends])
+    return _edit_assignments(loaded, 'THREADING', {end: shaft}, expected_sha256=expected_sha256)
+
+
+def _edit_assignments(
+    loaded: Loaded,
+    section: str,
+    edits: dict[int, int],
+    *,
+    expected_sha256: str,
+    max_float: int | None = None,
+    periodic_ends: bool = False,
+    periodic_picks: bool = False,
+) -> tuple[bytes, dict]:
     original_bytes = loaded.document.raw
     original_hash = sha(original_bytes)
     if expected_sha256 != original_hash:
@@ -388,20 +411,34 @@ def edit(
         raise Rejected('INVALID_REPEAT_POLICY')
 
     original = loaded.domain
-    treadling = list(original.treadling)
-    for pick, treadle in edits.items():
-        if type(pick) is not int or not 1 <= pick <= original.picks:
-            raise Rejected('INVALID_PICK', pick=pick)
-        if type(treadle) is not int or not 1 <= treadle <= original.treadles:
-            raise Rejected('INVALID_TREADLE', pick=pick, treadle=treadle)
-        treadling[pick - 1] = treadle
-    changed = {pick: value for pick, value in edits.items() if value != original.treadling[pick - 1]}
-    expected_domain = replace(original, treadling=tuple(treadling))
+    if section == 'THREADING':
+        field = 'threading'
+        index_name, value_name = 'end', 'shaft'
+        index_limit, value_limit = original.ends, original.shafts
+    else:
+        field = 'treadling'
+        index_name, value_name = 'pick', 'treadle'
+        index_limit, value_limit = original.picks, original.treadles
+
+    before_assignments = getattr(original, field)
+    assignments = list(before_assignments)
+    for index, value in edits.items():
+        if type(index) is not int or not 1 <= index <= index_limit:
+            raise Rejected('INVALID_' + index_name.upper(), allowed=[1, index_limit], **{index_name: index})
+        if type(value) is not int or not 1 <= value <= value_limit:
+            raise Rejected('INVALID_' + value_name.upper(), allowed=[1, value_limit], **{index_name: index, value_name: value})
+        assignments[index - 1] = value
+    changed = {index: value for index, value in edits.items() if value != before_assignments[index - 1]}
+    expected_domain = replace(original, **{field: tuple(assignments)})
+    changes = [
+        {'section': section, 'index': index, 'before': before_assignments[index - 1], 'after': changed[index]}
+        for index in sorted(changed)
+    ]
 
     chunks = []
     previous = 0
     for entry in loaded.document.entries:
-        if entry.section != 'TREADLING' or int(entry.key) not in changed:
+        if entry.section != section or int(entry.key) not in changed:
             continue
         chunks.append(original_bytes[previous:entry.start])
         chunks.append(str(changed[int(entry.key)]).encode('ascii'))
@@ -430,6 +467,6 @@ def edit(
     return candidate_bytes, {
         'status': 'EDITED' if changed else 'NO_OP', 'profile': PROFILE_VERSION,
         'before_sha256': original_hash, 'after_sha256': sha(candidate_bytes),
-        'edits': changed, 'changed_cells': changed_cells, 'float_runs': runs,
+        'edits': changed, 'changes': changes, 'changed_cells': changed_cells, 'float_runs': runs,
         'float_coordinates': '0-based', 'policy': policy, 'manufacturing_validation': 'NOT_PERFORMED',
     }

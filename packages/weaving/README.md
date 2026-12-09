@@ -4,16 +4,16 @@ A local, composable weaving platform for external agents. An agent chooses which
 
 The platform design connects draft input and generation, editing and conversion, derived drawdown and float analysis, loom and production checks, and export with provenance. A Draft groups threading, tie-up, treadling, yarn and color information with a loom profile. Derived artifacts belong to a particular revision and policy. Individual operations can share this state across workflows.
 
-**Alpha scope.** This release implements a vertical slice for WIF input, treadling candidates, drawdown and float checks, commit, and export. Generation, conversion, additional loom profiles and production rules are expansion areas. The public discovery, agent tool selection and reuse rates remain unmeasured.
+**Alpha 2 scope (Python package `0.1.0a2`).** The current profile supports WIF input, reassigning one warp end to an existing shaft, editing treadling, and composing those operations on a shared candidate. Drawdown, float checks, commit and export use the resulting snapshot. Generation, conversion, additional loom profiles and production rules are expansion areas. Public discovery, tool selection and reuse rates remain unmeasured. See the [release notes](release-notes.md).
 
 ## Supported profile
 
 - WIF 1.1 encoded as ASCII or UTF-8, with an optional UTF-8 BOM. The supported profile uses 4 shafts, 1–8 treadles, up to 400 ends and 400 picks, and files up to 1 MiB.
 - Explicit rising or sinking shed, consistent `CONTENTS`, dense threading, tie-up and treadling, one shaft per end and one treadle per pick. The palette uses RGB in range `0,255`. A missing obsolete `Form` is accepted. Per-end or per-pick colors can use the declared default.
-- Edits replace numeric tokens on existing `TREADLING` entries. Other bytes, including original line endings, whitespace, comments and accepted opaque metadata, are preserved. A no-op preserves all bytes. Opaque metadata has no manufacturing interpretation in this profile.
+- Edits replace numeric tokens on existing `THREADING` or `TREADLING` entries. Other bytes, including original line endings, whitespace, comments and accepted opaque metadata, are preserved. A no-op preserves all bytes. Opaque metadata has no manufacturing interpretation in this profile.
 - Liftplan, dual encoding, translations, sparse or zero loom assignments, multiple shafts or treadles per assignment, other shaft counts, contradictory declarations, duplicate or non-canonical structural keys, and unsupported encoding or colors produce explicit errors.
 
-The float report covers both faces and finite or repeated boundaries. The caller sets the policy. Pick and treadle numbers in edits start at 1. Float record coordinates start at 0. Physical weaving, material performance, commercial editor compatibility and loom control remain unverified. An earlier test found that Weave Generator opened two preserved WIF outputs and dropped production metadata when it saved them. Export through this package preserves those bytes on the supported profile.
+The float report covers both faces and finite or repeated boundaries. The caller sets the policy. End, shaft, pick and treadle numbers in edits start at 1. Float record coordinates start at 0, and `unbound: true` marks a run that repeats without a break. Physical weaving, material performance, commercial editor compatibility and loom control remain unverified. An earlier test found that Weave Generator opened two preserved WIF outputs and dropped production metadata when it saved them. Export through this package preserves those bytes on the supported profile.
 
 ## Install and build
 
@@ -31,7 +31,7 @@ Build the source archive and wheel locally, then install the wheel into a fresh 
 .\.venv\Scripts\python -m pip install build
 .\.venv\Scripts\python -m build
 python -m venv .release-validation/wheel
-.\.release-validation\wheel\Scripts\python -m pip install --no-deps .\dist\agent_domain_weaving-0.1.0a1-py3-none-any.whl
+.\.release-validation\wheel\Scripts\python -m pip install --no-index --no-deps .\dist\agent_domain_weaving-0.1.0a2-py3-none-any.whl
 .\.release-validation\wheel\Scripts\adp-weaving capabilities
 ```
 
@@ -43,14 +43,25 @@ Read the [capability card](src/agent_domain_weaving/capability.json) or run `adp
 | --- | --- |
 | `inspect` | Check a WIF path without a workspace, read a stored revision or candidate by `--ref`, or resolve the current head by `--draft`. |
 | `import` | Store a supported source WIF as a committed revision. Optionally pin the source SHA-256. |
-| `patch` | Create a candidate from the current committed revision and a JSON mapping of 1-based picks to treadles. |
+| `rethread` | Create a candidate with `--ref REF --end N --shaft N`. The end must already exist and the shaft must be in the draft. |
+| `patch` | Create a candidate with `--ref REF --edits JSON`. The JSON object maps 1-based picks to treadles. |
 | `derive` · `artifact` | Store a drawdown for a revision or candidate, then read the artifact by ID. |
 | `verify` | Check a revision or candidate under a float policy and store evidence tied to the input bytes. An optional drawdown artifact must refer to the same input revision. |
-| `commit` | Make a candidate current using passing evidence for that exact candidate and an explicit `--max-float` policy. A stale or invalid commit preserves the current head. |
+| `commit` | Make a candidate current with `--evidence ARTIFACT_ID`. The evidence must come from a passing `verify --max-float N` for that exact candidate. A stale or invalid commit preserves the current head. |
 | `export` | Write a committed revision as WIF, or an artifact as JSON, to a new path. |
 | `status` | Query the recorded outcome by operation ID. |
 
 State lives in a local SQLite workspace selected by `--state`. Operations that store or export data require an `--operation-id`. Repeating the same arguments returns the recorded result or attempts to resume a pending export. Reusing an ID for a different request produces a conflict. Operation IDs have workspace scope. If source bytes may change, pass the inspected hash to `import --sha256`.
+
+`rethread` and `patch` accept the current head revision or any candidate based on that head. Each returns a candidate `ref` that the next command can use. The result and its operation receipt identify the exact predecessor as `input_ref` and the committed base as `parent_revision`. Candidate creation leaves the head unchanged. In a result, `changes` lists the edited tokens as `{section, index, before, after}` and `changed_cells` describes drawdown differences from that command's input. Alpha 1 workspaces open with the same references. Replayed Alpha 1 receipts keep their original fields, which omit `input_ref` and `changes`.
+
+| Result or error | Recovery |
+| --- | --- |
+| `INVALID_END` or `INVALID_SHAFT` | Inspect the draft dimensions and use an existing end and shaft. |
+| `data.passed: false` or `VALIDATION_FAILED` | Inspect `data.violations` on the verification result, then branch from an earlier candidate or the current head. Use a fresh operation ID for the amended request. |
+| `ARTIFACT_MISMATCH` or `EVIDENCE_MISMATCH` | Derive and verify against the exact candidate `ref` and digest. Earlier reports remain readable for their own snapshots. |
+| `STALE_REVISION` | Inspect the current head by draft ID, review the requested edits, and build a new candidate from that head. |
+| `OPERATION_ID_CONFLICT` | Query the original operation with `status` and use a separate ID for the changed request. |
 
 Use a local filesystem that supports hard links and an existing parent directory for output. Original source files and existing output files remain intact. An interrupted export can be retried with its original arguments. A damaged staging file requires a fresh operation ID. Concurrent external changes and power-loss durability remain unverified. In a drawdown or verification artifact, `sha256` identifies the input snapshot. In an export receipt, it identifies the exported bytes.
 
@@ -61,28 +72,29 @@ Start a fresh local workspace. The bundled WIF is synthetic and small enough to 
 ```powershell
 $adp = (Resolve-Path .\.venv\Scripts\adp-weaving.exe).Path
 $demo = Join-Path $PWD ('runtime-state/demo-' + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $demo | Out-Null
+New-Item -ItemType Directory -Force -Path $demo | Out-Null
 function Invoke-Weave {
     $response = & $adp --state "$demo/state" @args | ConvertFrom-Json
     if (-not $response.ok) { throw ($response.error | ConvertTo-Json -Compress) }
     $response.result
 }
 $source = 'examples/repeat-boundary.wif'
-Invoke-Weave inspect --input $source
-$origin = Invoke-Weave import --operation-id import-demo --input $source
+$sourceInfo = Invoke-Weave inspect --input $source
+$origin = Invoke-Weave import --operation-id import-demo --input $source --sha256 $sourceInfo.sha256
 ```
 
-**Recover from a failed edit.** A candidate changes pick 2 to treadle 1. Its repeated drawdown exceeds the float policy. The agent then chooses a different pick and builds the alternate candidate from the original revision.
+**Combine a shaft reassignment with a treadling edit.** Reassigning end 2 to shaft 3 exceeds the repeated float limit in this draft. Preserve that candidate and pass its reference into a treadling edit that changes pick 3 to treadle 2. Verify the combined candidate before committing and exporting it.
 
 ```powershell
-$bad = Invoke-Weave patch --operation-id patch-bad --ref $origin.ref --edits '{"2":1}'
-$failed = Invoke-Weave verify --operation-id check-bad --ref $bad.ref --periodic-ends --periodic-picks --max-float 2
-if ($failed.data.passed) { throw 'Expected the first candidate to fail' }
+$threaded = Invoke-Weave rethread --operation-id reassign-demo --ref $origin.ref --end 2 --shaft 3
+$failed = Invoke-Weave verify --operation-id check-reassign --ref $threaded.ref --periodic-ends --periodic-picks --max-float 2
+if ($failed.data.passed) { throw 'Expected the shaft reassignment alone to fail the float limit' }
 $failed.data.violations
 
-$good = Invoke-Weave patch --operation-id patch-good --ref $origin.ref --edits '{"4":4}'
-$proof = Invoke-Weave verify --operation-id check-good --ref $good.ref --periodic-ends --periodic-picks --max-float 2
-if (-not $proof.data.passed) { throw 'The alternate candidate failed' }
+$good = Invoke-Weave patch --operation-id patch-good --ref $threaded.ref --edits '{"3":2}'
+$editedDrawdown = Invoke-Weave derive --operation-id derive-good --ref $good.ref
+$proof = Invoke-Weave verify --operation-id check-good --ref $good.ref --drawdown $editedDrawdown.artifact_id --periodic-ends --periodic-picks --max-float 2
+if (-not $proof.data.passed) { throw 'The combined candidate failed' }
 $saved = Invoke-Weave commit --operation-id commit-good --ref $good.ref --evidence $proof.artifact_id
 Invoke-Weave export --operation-id export-good --ref $saved.ref --out "$demo/edited.wif"
 Invoke-Weave status --operation-id export-good
@@ -106,4 +118,6 @@ Invoke-Weave export --operation-id export-audit --artifact $repeat.artifact_id -
 .\.venv\Scripts\python -B -m unittest discover -s tests -v
 ```
 
-The CLI tests compare output bytes and small hand-checkable drawdowns and floats, and cover failed candidates, proof binding and operation replay. The sample and tests contain synthetic material. See [third-party notices](THIRD_PARTY_NOTICES.md) for prior art and material provenance.
+The CLI tests compare output bytes and small hand-checkable drawdowns and floats, and cover failed candidates, proof binding and operation replay. A separate [consumer task](examples/shaft-reassignment-task.md) gives an agent the input, constraints and expected deliverables. The sample and tests contain synthetic material. See [third-party notices](THIRD_PARTY_NOTICES.md) for prior art and material provenance.
+
+The [opt-in upgrade check](tests/check_upgrade.py) takes the two installed console paths, the Alpha 1 interpreter and a scratch directory. Run `python tests/check_upgrade.py --help` for the arguments. It exercises old receipts and evidence and resumes an export interrupted under Alpha 1.

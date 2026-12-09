@@ -1,11 +1,11 @@
 # Agent Domain Packaging
 
-Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. The `0.1.0a1` release implements the first end-to-end label profile.
+Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. The `0.1.0a2` release candidate adds font-size editing to the first end-to-end label profile.
 
 | Platform layer | First release | Extension boundary |
 |---|---|---|
 | Domain | One `Label` with a declared `Dieline`, `Copy` fields, one `Barcode`, and an external `ApprovalSpec` | `Package` and `Panel`, SKU variants, multiple `PrintProfile`s, and shared artwork |
-| Workflow | Inspect source objects, edit allowed copy, export a PDF, validate that exact source/output pair, confirm or discard a revision | Packaging creation, layout calculations, reusable transformations, additional converters and rules |
+| Workflow | Inspect source objects, edit text, anchor position or font size in declared copy fields, export a PDF, validate that exact source/output pair, confirm or discard a revision | Packaging creation, layout calculations, reusable transformations, additional converters and rules |
 | State | Stable object, revision, artifact, and validation references. Local receipts and recovery | More production profiles and independently verified adapters |
 
 ## Installation and scope
@@ -16,7 +16,7 @@ Build from a checkout or install its wheel in a compatible Python environment. P
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install build
 .\.venv\Scripts\python.exe -m build
-.\.venv\Scripts\python.exe -m pip install .\dist\agent_domain_packaging-0.1.0a1-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install .\dist\agent_domain_packaging-0.1.0a2-py3-none-any.whl
 .\.venv\Scripts\adp-packaging.exe describe
 ```
 
@@ -32,8 +32,8 @@ Pass `--state DIRECTORY` before the command. Each mutation takes `--operation-id
 |---|---|
 | `describe` | Returns capabilities. No state directory needed. |
 | `init --svg PATH --spec PATH` | Imports one label and returns the label ID and baseline revision. An imported baseline has no passing evidence yet. |
-| `inspect [--revision REV]` | Returns source objects, approval spec, active and committed revisions. A historical revision remains inspectable. |
-| `patch --base-revision REV --field ID [--text TEXT] [--x MM] [--y MM]` | Changes one declared copy field in the active revision and returns a candidate revision. |
+| `inspect [--revision REV]` | Returns source objects, approval spec, active and committed revisions. Declared semantic fields include anchor position and effective `font_size_mm`. A historical revision remains inspectable. |
+| `patch --base-revision REV --field ID [--text TEXT] [--x MM] [--y MM] [--font-size-mm MM]` | Changes one declared copy field in the active revision and returns a candidate revision. Size is a finite, positive number in page millimetres after transforms. A size-only patch preserves the anchor and other objects. |
 | `export --revision REV` | Renders the active candidate, or the committed revision when no candidate is active. Returns an artifact ID, SHA-256 and PDF path. |
 | `validate --revision REV --artifact PDF_ID` | Returns status, issues, and a validation reference bound to the exact source, PDF, and approval spec hashes. |
 | `commit --revision REV --validation CHECK_ID` | Promotes the active revision only if matching evidence passes and the PDF bytes still match. |
@@ -41,6 +41,8 @@ Pass `--state DIRECTORY` before the command. Each mutation takes `--operation-id
 | `status [--operation-id ID]` | Returns local state or an operation receipt including its original result or error. |
 
 An edit produces a new revision, so existing PDFs and validation results still refer to the prior revision. An abandoned or failed candidate cannot advance the committed revision. Repeating an operation with the same ID and normalized arguments returns its original result. Reusing an ID for different arguments returns `OPERATION_CONFLICT`. `STALE_REVISION`, `STALE_ARTIFACT`, and `STALE_VALIDATION` call for a fresh inspection and evidence tied to the current revision. If the export response or its materialized file is lost, replay the same export to redeliver the recorded bytes. `status` itself only reads the receipt. Keep the same state directory at the same path across runs. The SQLite state and PDF artifacts form one local job.
+
+Alpha.1 source revisions and receipts remain readable. Replaying a previous patch with the same arguments and no size option preserves its request fingerprint. Before a new commit in alpha.2, run validation with a new operation ID to get evidence from the current validator.
 
 ## Two composable workflows
 
@@ -53,7 +55,7 @@ $r0 = (Invoke-Label init --svg examples/label.svg --spec examples/approval.json 
 Invoke-Label inspect
 ```
 
-**1. Change approved copy, observe the failure, and correct the position.** At the original x-coordinate the longer approved string crosses the safety boundary. Inspect the first result and then choose a permitted position change.
+**1. Change approved copy, observe the failure, and reduce its font size.** At the original size the longer approved string crosses the safety boundary. Inspect the issue's field, observed bounding box and expected safe rectangle. Use a size-only patch to keep the anchor fixed.
 
 ```powershell
 $r1 = (Invoke-Label patch --base-revision $r0 --field product --text 'SYNTHETIC SOAP BAR' --operation-id copy).result.revision
@@ -61,7 +63,7 @@ $a1 = (Invoke-Label export --revision $r1 --operation-id export-1).result.artifa
 $failed = (Invoke-Label validate --revision $r1 --artifact $a1 --operation-id check-1).result
 $failed.status
 $failed.issues
-$r2 = (Invoke-Label patch --base-revision $r1 --field product --x 20 --operation-id move).result.revision
+$r2 = (Invoke-Label patch --base-revision $r1 --field product --font-size-mm 4.5 --operation-id resize).result.revision
 $a2 = (Invoke-Label export --revision $r2 --operation-id export-2).result.artifact
 $checked = (Invoke-Label validate --revision $r2 --artifact $a2 --operation-id check-2).result
 Invoke-Label commit --revision $r2 --validation $checked.validation --operation-id confirm-2
@@ -85,3 +87,5 @@ Invoke-Label commit --revision $r4 --validation $v4 --operation-id confirm-4
 ## Verification
 
 From the package directory with the built wheel installed, run `python -m unittest discover -s tests -v` using that environment's Python. The workflow checks use independently defined expectations in [expected_workflows.json](examples/expected_workflows.json) and reopen the exported PDF to inspect text, positioning, and barcode pixels. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the source and dependency licensing boundaries.
+
+The separately authored [consumer task](examples/consumer/task.md) provides synthetic inputs and constraints for an independent run. It can be handed to an agent without the worked example or regression expectations. See [release notes](release-notes.md) for this candidate's validation and limitations.

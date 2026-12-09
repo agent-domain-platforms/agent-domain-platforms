@@ -29,6 +29,20 @@ The invariant is shared state **within a domain**. Identical command names, a si
 
 Passing a first workflow authorizes a claim only about that profile and those observed invariants. Passing it does not establish general domain support or real-world agent adoption. Failed workflows lead to fixing the state/operation contract before expanding profiles.
 
+## Alpha 2 increment
+
+The second alpha extends each existing domain model and exercises the extension with another operation. It retains the same final platform boundary.
+
+| Domain | Added operation | Composition and recovery case |
+| --- | --- | --- |
+| Publishing | Exchange the complete products occupying two fixed slots | Carry text and image edits through the exchange; reject overflow and pre-exchange evidence, correct the text and commit once |
+| Weaving | Reassign one existing warp end to a shaft | Chain threading and treadling candidates, reject a repeating-float violation, branch to another treadle and preserve all unedited WIF bytes |
+| Garment | Edit the constrained waist-to-floor measurement | Recalculate length, waist and allowance in successive revisions; reject artifacts and validation from another candidate |
+| Packaging | Change a declared Helvetica field's effective page font size | Keep the required copy and anchor, recover from a safe-area violation and check the delivered PDF and barcode |
+| Stained glass | Reassign one piece to a registered material | Retain the seam location from a failed candidate, preserve the original material caps and validate the combined edit before one commit |
+
+Composition does not imply every operation accepts an uncommitted candidate. Garment composes successive committed revisions; other packages expose candidate chaining only where their capability cards declare it. These differences are part of the contract an agent must inspect.
+
 ## Release form
 
 One public source repository contains five independently installable packages. Python packages produce wheels and source distributions; the Node package produces a tarball. GitHub prerelease assets, versioned capability cards, reproducible examples and build checks form the initial distribution. Registry publication and hosted services are later decisions.

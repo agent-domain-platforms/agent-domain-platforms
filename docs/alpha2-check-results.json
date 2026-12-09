@@ -1,0 +1,53 @@
+{
+  "date_kst": "2026-12-10",
+  "condition": "local Windows integrated source check; Python packages installed editable by tools/release.py, garment tested from source with frozen dependency lockfile",
+  "command": "python tools/release.py check",
+  "exit_code": 0,
+  "runtimes": {
+    "python": "3.12.0",
+    "node": "24.22.3",
+    "typst": "0.15.1"
+  },
+  "suites": [
+    {
+      "domain": "publishing",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "weaving",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "garment",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "packaging",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "stained-glass",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "totals": {
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0
+  },
+  "retained_log": ".release-validation/alpha2-integrated-check.log",
+  "log_sha256": "626b5c46b8c9e03ace7c98932aed3ef35be087ed7f4139a80eec9578e61d4464",
+  "hosted_ci_observed": false,
+  "public_archive_install_observed": false,
+  "consumer_evidence": "docs/alpha2-consumer-results.json"
+}

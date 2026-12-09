@@ -1,13 +1,13 @@
 # Agent Domain Publishing
 
-An open-source local publishing core that lets external agents compose operations on shared source records, documents, assets, layouts, and editions. Version **0.1.0a1** implements a two-card A4 profile as the first end-to-end path.
+An open-source local publishing core that lets external agents compose operations on shared source records, documents, assets, layouts, and editions. Version **0.1.0a2** implements the two-card A4 profile `fixed-card-a4@2`.
 
 ## Platform and first release
 
 | Layer | Available in this alpha | Planned extension |
 |---|---|---|
 | Source and document | Two stable record IDs, structured fields, approved PNG bindings, JSON import | Source adapters, richer record/block models |
-| Layout and checks | Fixed Typst layout, field measurements, PDF glyph bounds, asset integrity | Flowing tables, image folios, profile-specific validation and preservation rules |
+| Layout and checks | Two fixed Typst slots with editable assignment, field measurements, PDF glyph bounds, image placement and source pixels | Flowing tables, image folios, additional profile-specific rules |
 | State and output | Immutable candidates, candidate-bound validation, revisions, receipts, PDF exports | Additional output formats and explicit conversion-loss reports |
 
 The CLI exposes individual operations. An agent can inspect a candidate, change one field, reuse its candidate reference in another edit, validate it, and decide whether to commit. The public JSON contract is available through `adp-publishing capabilities` and the [repository capability card](src/agent_domain_publishing/capability.json). SDK and MCP adapters are planned access paths for the same core.
@@ -38,9 +38,10 @@ Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request
 
 | Command | Input fields beyond `operation_id` | Result |
 |---|---|---|
-| `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, approved assets |
-| `patch` | `base_revision_id` or `base_candidate_id`, plus `changes: [{sku, field, value}]` | New candidate ID and SHA-256 |
-| `validate` | `candidate_id` | Validation ID, candidate SHA-256, pass/fail, diagnostics and the checked artifact reference on pass |
+| `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, approved assets and `slot_assignments` |
+| `patch` | `base_revision_id` or `base_candidate_id`, plus `changes: [{sku, field, value}]` | New candidate ID and SHA-256, with placement retained |
+| `swap-slots` | `base_revision_id` or `base_candidate_id`, plus `slot_ids: ["card-A", "card-B"]` | New candidate ID, SHA-256 and exchanged placement |
+| `validate` | `candidate_id` | Validation ID, candidate SHA-256, placement, pass/fail, diagnostics and the checked artifact reference on pass |
 | `commit` | `candidate_id`, `validation_id` | Revision ID, revision number and artifact ID |
 | `export` | `revision_id` | PDF path in `exports/`, artifact ID and SHA-256 |
 | `status` | `operation_id` only | Original operation receipt |
@@ -53,13 +54,25 @@ For example, write this to `patch.json`, replacing `<head>` with the revision ID
 
 Use the returned ID in the next request, e.g. `{"operation_id":"check-spec","candidate_id":"<candidate>"}` with `validate`.
 
+Within this profile, `card-A` is the left slot and `card-B` the right slot. Each holds one SKU. Use the previous candidate's ID to compose a swap with field edits.
+
+```json
+{"operation_id":"exchange-placement","base_candidate_id":"<candidate>","slot_ids":["card-A","card-B"]}
+```
+
+A swap changes the candidate hash and keeps its product-data hash. It moves the complete cards, including their approved images. The product order in source JSON and each SKU's asset approvals stay the same. An invalid slot pair returns `INVALID_SLOT_PAIR`. A validation from before the swap returns `VALIDATION_STALE` if supplied for the new candidate.
+
 For custom input, call `init` with `operation_id`, `data`, `assets`, and `approved_assets`. Use `data: {"schema_version":1,"products":[... ]}` in SKU-A, SKU-B order. Each object has `sku`, `name`, `price`, `spec`, `description`, and `image`. Price is an ASCII digit string. Image IDs are lowercase PNG basenames. Map image IDs to `{"base64":"...","sha256":"..."}` in `assets`. Map each SKU to a list of approved image IDs in `approved_assets`. Each used image must be RGB PNG, 700×300. The input assets and their approval list become part of the workspace. Approvals are fixed at initialization in this profile.
 
 **Workflow 1 · Correct an overflowing field.** Read the head, patch SKU-A's `spec` to an overlong value, and validate that candidate. The response identifies the overflowing field. A commit using that evidence fails. Patch an approved replacement value from the original head or candidate, validate the new ID, commit with its new validation ID, then export the committed revision.
 
 **Workflow 2 · Reorder edits and recover a receipt.** Start two fresh example workspaces. In one, set SKU-A's `image` to `sku-a-alt.png` and then change `description`. In the other, reverse the order. Each second patch receives the preceding candidate ID. Inspect and validate the intermediate candidate, then validate the final one. Using the intermediate validation ID with the final candidate gives `VALIDATION_STALE`. Send the final commit, discard its response, then run the same request again or query `status`. The PDF and final data should agree in both workspaces, with one committed revision in each.
 
+**Workflow 3 · Compose placement and content edits.** A caller can edit a SKU, exchange the two slots, then apply a correction to that candidate. A text overflow diagnostic identifies its `sku`, `field` and `slot_id`. Use a new operation ID for the corrected candidate. The [public task fixture](examples/slot-swap-task.json) provides authorized values and outcome criteria for a consumer to choose its own command sequence.
+
 Revision, artifact, and operation receipts are persisted together in a local SQLite database. A repeated operation ID with identical JSON returns the stored receipt. Using the ID for a different command or payload returns `OPERATION_ID_CONFLICT`. After a validation failure, give the corrective request a new operation ID. If example initialization failed because a dependency was missing, fix the dependency and send `{"operation_id":"init-corrected","example":true}` to `init`. After a response is lost, reuse the exact original request and ID. An export is a derived file and can be regenerated with a new operation ID if it was deleted. The database retains the authoritative PDF bytes.
+
+Existing α1 revisions and candidates without a placement use the original assignment. Saved receipts replay as recorded. A legacy validation can commit its exact, current legacy candidate. It cannot authorize an α2 candidate. The α2 CLI can open an existing α1 workspace. Continue writing with α2 after the upgrade.
 
 ## Build and verify
 
@@ -67,8 +80,8 @@ Revision, artifact, and operation receipts are persisted together in a local SQL
 python -m pip install build
 python -m build
 # In a fresh virtual environment, install the built wheel:
-python -m pip install dist/agent_domain_publishing-0.1.0a1-py3-none-any.whl
+python -m pip install dist/agent_domain_publishing-0.1.0a2-py3-none-any.whl
 python -m unittest discover -s tests -v
 ```
 
-The tests launch CLI processes and independently examine the PDF text, placement and image pixels, the non-target card, stale evidence, unchanged state after rejection, and committed receipt replay. This profile supports two fixed cards only. Table reflow and folio reach a later phase. Arbitrary Typst input, PDF reverse editing, INDD/IDML exchange, PDF/X, physical printing, network filesystems and power-loss behavior are outside the verified scope. Agent discovery, selection, and reuse rates are unmeasured. [License and third-party notices](THIRD_PARTY_NOTICES.md).
+The tests launch CLI processes and independently examine the PDF text, slot placement and image pixels, stale evidence, unchanged state after rejection, and committed receipt replay. Plain field edits protect the other card's position. A swap instead preserves its contents at its new position. This profile supports exactly two fixed slots. Table reflow and folio are planned. Arbitrary Typst input, PDF reverse editing, INDD/IDML exchange, PDF/X, physical printing, network filesystems and power-loss behavior are outside the verified scope. Agent discovery, selection, and reuse rates are unmeasured. See the [release notes](release-notes.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

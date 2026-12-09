@@ -26,7 +26,7 @@ def parser():
     cli.add_argument("--version", action="version", version=json.dumps({"version": __version__}))
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities", help="print the machine-readable capability contract")
-    for name in ("init", "inspect", "patch", "validate", "commit", "status", "export"):
+    for name in ("init", "inspect", "patch", "swap-slots", "validate", "commit", "status", "export"):
         command = commands.add_parser(name)
         command.add_argument("--request", metavar="FILE", help="JSON request file or - for stdin")
         if name == "init":

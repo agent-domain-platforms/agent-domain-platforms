@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "synthetic": true,
+  "provenance_note": "Independently authored synthetic label requirements, licensed Apache-2.0. Not customer, regulatory, or printer approval. The EAN-13 value is synthetic and makes no GS1 allocation claim. Business preservation constraints are supplied in task.md.",
+  "units": "mm",
+  "canvas_mm": [120, 100],
+  "cut": {
+    "svg_id": "cut_outline",
+    "pdf_rgb": [0.831372549, 0, 0],
+    "expected_bbox_mm": [10, 8, 110, 92],
+    "tolerance_mm": 0.2,
+    "corner_radius_mm": 3
+  },
+  "safe_inset_mm": 4,
+  "copy": [
+    {"id": "product", "expected": "BOTANICAL HAND SOAP REFILL", "region_mm": [0, 18, 120, 36]},
+    {"id": "quantity", "expected": "250 ml", "region_mm": [0, 37, 120, 49]}
+  ],
+  "barcode": {
+    "id": "barcode",
+    "expected": "2345678901234",
+    "symbology": "EAN-13",
+    "region_mm": [25, 52, 95, 88]
+  },
+  "render_dpi": 600
+}

@@ -36,6 +36,7 @@ class PackagingCLIWorkflows(unittest.TestCase):
         self.spec_path = EXAMPLES / "approval.json"
         self.spec = json.loads(self.spec_path.read_text(encoding="utf-8"))
         self.gold = json.loads((EXAMPLES / "expected_workflows.json").read_text(encoding="utf-8"))
+        self.size_gold = json.loads((TESTS / "font_size_expectations.json").read_text(encoding="utf-8"))
         self.env = os.environ.copy()
         self.env.update(PYTHONDONTWRITEBYTECODE="1", TMP=str(self.temp), TEMP=str(self.temp))
         # The caller chooses source development or an installed wheel. Do not
@@ -131,9 +132,10 @@ class PackagingCLIWorkflows(unittest.TestCase):
         )
         return imported, revision
 
-    def assert_final_pdf(self, artifact):
+    def assert_final_pdf(self, artifact, require_safe=True):
         """Observe delivered bytes independently using public PDF/barcode libraries."""
         from pypdf import PdfReader
+        from PIL import ImageDraw
         import pypdfium2 as pdfium
         import zxingcpp
 
@@ -154,26 +156,33 @@ class PackagingCLIWorkflows(unittest.TestCase):
         try:
             # Actual glyph bounds, not SVG x/font metadata or the engine's report.
             height_mm = self.spec["canvas_mm"][1]
-            region = self.spec["copy"][0]["region_mm"]
-            glyphs = []
+            copy_glyphs = {field["id"]: [] for field in self.spec["copy"]}
             for index in range(textpage.count_chars()):
-                if not textpage.get_text_range(index, 1).strip():
+                character = textpage.get_text_range(index, 1)
+                if not character.strip():
                     continue
                 left, bottom, right, top = textpage.get_charbox(index)
                 observed = [left * 25.4 / 72, height_mm - top * 25.4 / 72,
                             right * 25.4 / 72, height_mm - bottom * 25.4 / 72]
                 cx, cy = (observed[0] + observed[2]) / 2, (observed[1] + observed[3]) / 2
-                if region[0] <= cx <= region[2] and region[1] <= cy <= region[3]:
-                    glyphs.append(observed)
+                for field in self.spec["copy"]:
+                    region = field["region_mm"]
+                    if region[0] <= cx <= region[2] and region[1] <= cy <= region[3]:
+                        copy_glyphs[field["id"]].append((character, observed))
+            for field in self.spec["copy"]:
+                self.assertEqual("".join(char for char, _ in copy_glyphs[field["id"]]),
+                                 "".join(field["expected"].split()))
+            glyphs = [box for _, box in copy_glyphs["product"]]
             self.assertTrue(glyphs, "No actual product glyphs in the final PDF")
             ink = [min(b[0] for b in glyphs), min(b[1] for b in glyphs),
                    max(b[2] for b in glyphs), max(b[3] for b in glyphs)]
             safe = self.gold["safe_bbox_mm"]
             tolerance = self.spec["cut"]["tolerance_mm"]
-            self.assertGreaterEqual(ink[0], safe[0] - tolerance)
-            self.assertGreaterEqual(ink[1], safe[1] - tolerance)
-            self.assertLessEqual(ink[2], safe[2] + tolerance)
-            self.assertLessEqual(ink[3], safe[3] + tolerance)
+            if require_safe:
+                self.assertGreaterEqual(ink[0], safe[0] - tolerance)
+                self.assertGreaterEqual(ink[1], safe[1] - tolerance)
+                self.assertLessEqual(ink[2], safe[2] + tolerance)
+                self.assertLessEqual(ink[3], safe[3] + tolerance)
 
             dpi = self.spec["render_dpi"]
             bitmap = rendered_page.render(scale=dpi / 72)
@@ -182,6 +191,17 @@ class PackagingCLIWorkflows(unittest.TestCase):
             crop = image.crop(tuple(round(value * dpi / 25.4) for value in region))
             decoded = zxingcpp.read_barcodes(crop, formats=zxingcpp.BarcodeFormat.EAN13)
             self.assertEqual([symbol.text for symbol in decoded if symbol.valid], [self.gold["barcode_payload"]])
+            crop.close()
+            # Exact pixels outside the edited field must remain unchanged.
+            # This observes quantity, barcode, dieline, and background together.
+            product_region = next(field["region_mm"] for field in self.spec["copy"] if field["id"] == "product")
+            ImageDraw.Draw(image).rectangle(
+                tuple(round(value * dpi / 25.4) for value in product_region), fill="white"
+            )
+            unedited_pixels_sha256 = hashlib.sha256(image.tobytes()).hexdigest()
+            image.close()
+            return {"copy_glyphs": copy_glyphs, "product_ink_bbox_mm": ink,
+                    "unedited_pixels_sha256": unedited_pixels_sha256}
         finally:
             if bitmap is not None:
                 bitmap.close()
@@ -189,11 +209,11 @@ class PackagingCLIWorkflows(unittest.TestCase):
             rendered_page.close()
             doc.close()
 
-    def test_copy_fix_requires_position_repair_and_new_validation(self):
+    def test_copy_fix_requires_font_size_repair_and_new_validation(self):
         imported = self.init()
         self.assertEqual(self.success("inspect", "--revision", imported)["revision"], imported)
         corrected = self.patch(imported, "product", "--text", self.spec["copy"][0]["expected"])
-        _, failed = self.export_validate(corrected)
+        old_artifact, failed = self.export_validate(corrected)
         self.assertEqual(failed["status"], self.gold["workflow_1"]["steps"][1]["expected_status"])
         codes = {item["code"] for item in failed["issues"]}
         self.assertIn("TEXT_UNSAFE", codes)
@@ -202,14 +222,74 @@ class PackagingCLIWorkflows(unittest.TestCase):
                     "--validation", failed["validation"], "--operation-id", self.operation_id("blocked-commit"))
         self.assertEqual(self.success("status")["committed_revision"], imported)
 
-        repaired = self.patch(corrected, "product", "--x", 20)
+        before = self.assert_final_pdf(old_artifact, require_safe=False)
+        self.assertGreater(before["product_ink_bbox_mm"][2], self.gold["safe_bbox_mm"][2])
+        old_fields = self.success("inspect", "--revision", corrected)["objects"]["copy_fields"]
+        counts = self.state_counts()
+        invalid_sizes = (("0", "product", "INVALID_PATCH"),
+                         ("-1", "product", "INVALID_PATCH"),
+                         ("NaN", "product", "INVALID_ARGUMENT"),
+                         ("Infinity", "product", "INVALID_ARGUMENT"),
+                         ("4.5", "barcode", "INVALID_PATCH"))
+        for size, field, code in invalid_sizes:
+            with self.subTest(font_size_mm=size, field=field):
+                self.reject(code, "patch", "--base-revision", corrected, "--field", field,
+                            "--font-size-mm", size, "--operation-id", self.operation_id("invalid-size"))
+                state = self.success("status")
+                self.assertEqual(state["committed_revision"], imported)
+                self.assertEqual(state["current_candidate"], corrected)
+                self.assertEqual(self.state_counts(), counts)
+
+        size_gold = self.size_gold
+        op = self.operation_id("lost-font-size")
+        args = ("patch", "--base-revision", corrected, "--field", "product",
+                "--font-size-mm", size_gold["repaired_font_size_mm"], "--operation-id", op)
+        self.invoke(*args, lose_response=True)
+        receipt = self.success("status", "--operation-id", op)
+        self.assertEqual(receipt["status"], "succeeded")
+        self.assertEqual(receipt["command"], "patch")
+        repaired = receipt["result"]["revision"]
+        counts = self.state_counts()
+        self.assertEqual(self.success(*args), receipt["result"])
+        self.assertEqual(self.state_counts(), counts)
+        self.reject("OPERATION_CONFLICT", "patch", "--base-revision", corrected, "--field", "product",
+                    "--font-size-mm", 4, "--operation-id", op)
+        self.assertEqual(self.success("status", "--operation-id", op)["result"], receipt["result"])
+        self.assertEqual(self.state_counts(), counts)
+
+        new_fields = self.success("inspect", "--revision", repaired)["objects"]["copy_fields"]
+        self.assertEqual({field["id"] for field in old_fields}, {field["id"] for field in new_fields})
+        for old_field in old_fields:
+            new_field = next(field for field in new_fields if field["id"] == old_field["id"])
+            if old_field["id"] == "product":
+                self.assertEqual(old_field["font_size_mm"], size_gold["initial_font_size_mm"])
+                self.assertEqual(new_field["font_size_mm"], size_gold["repaired_font_size_mm"])
+                self.assertEqual([new_field["x_mm"], new_field["y_mm"]], size_gold["product_anchor_mm"])
+                self.assertEqual({key: value for key, value in old_field.items() if key != "font_size_mm"},
+                                 {key: value for key, value in new_field.items() if key != "font_size_mm"})
+            else:
+                self.assertEqual(new_field, old_field)
+        self.reject("STALE_ARTIFACT", "validate", "--revision", repaired,
+                    "--artifact", old_artifact["artifact"], "--operation-id", self.operation_id("stale-output"))
         self.reject("STALE_VALIDATION", "commit", "--revision", repaired,
                     "--validation", failed["validation"], "--operation-id", self.operation_id("stale-commit"))
+        self.assertEqual(self.success("status")["committed_revision"], imported)
         artifact, passed = self.export_validate(repaired)
         self.assertEqual(passed["status"], "pass", passed)
+        self.assertNotEqual(artifact["artifact"], old_artifact["artifact"])
         self.assertEqual(self.commit(repaired, passed["validation"])["revision"], repaired)
         self.assertEqual(self.success("status")["committed_revision"], repaired)
-        self.assert_final_pdf(artifact)
+        after = self.assert_final_pdf(artifact)
+        self.assertEqual(after["unedited_pixels_sha256"], before["unedited_pixels_sha256"])
+        self.assertEqual(after["copy_glyphs"]["quantity"], before["copy_glyphs"]["quantity"])
+        old_glyphs, new_glyphs = before["copy_glyphs"]["product"], after["copy_glyphs"]["product"]
+        self.assertEqual(len(old_glyphs), len(new_glyphs))
+        anchor = size_gold["product_anchor_mm"] * 2
+        for (old_char, old_box), (new_char, new_box) in zip(old_glyphs, new_glyphs):
+            self.assertEqual(new_char, old_char)
+            for origin, old_value, new_value in zip(anchor, old_box, new_box):
+                self.assertAlmostEqual(new_value, origin + (old_value - origin) * size_gold["expected_scale"],
+                                       delta=0.03, msg="Actual PDF glyphs must scale about the preserved anchor")
 
     def test_lost_receipt_retry_conflict_and_stale_evidence_recovery(self):
         _, approved = self.approved_candidate()

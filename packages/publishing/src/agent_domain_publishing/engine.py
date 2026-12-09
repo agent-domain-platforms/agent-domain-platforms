@@ -15,7 +15,9 @@ import tempfile
 from .render import load_example, render
 from .store import request_hash, sha256
 
-PROFILE = "fixed-card-a4@1"
+PROFILE = "fixed-card-a4@2"
+LEGACY_PROFILE = "fixed-card-a4@1"
+DEFAULT_SLOTS = {"card-A": "SKU-A", "card-B": "SKU-B"}
 SKUS = {"SKU-A", "SKU-B"}
 EDITABLE = {"name", "price", "spec", "description", "image"}
 ASSET_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,59}\.png")
@@ -59,6 +61,20 @@ def operation_id(value):
     return value
 
 
+def effective_slots(record):
+    """Read α1 default placement without changing its stored payload or receipt."""
+    if record.get("profile") not in (LEGACY_PROFILE, PROFILE):
+        raise DomainError("UNSUPPORTED_PROFILE", "This workspace uses an unsupported placement profile.")
+    mapping = record.get("slot_assignments")
+    if "slot_assignments" not in record and record.get("profile") == LEGACY_PROFILE:
+        return dict(DEFAULT_SLOTS)
+    if (not isinstance(mapping, dict) or mapping.keys() != DEFAULT_SLOTS.keys()
+            or not all(isinstance(sku, str) for sku in mapping.values())
+            or set(mapping.values()) != SKUS):
+        raise DomainError("PLACEMENT_INVALID", "Expected each fixed slot and SKU exactly once.")
+    return dict(mapping)
+
+
 class Engine:
     def __init__(self, store, workspace):
         self.store = store
@@ -79,6 +95,7 @@ class Engine:
         handler = {
             "init": self.initialize,
             "patch": self.patch,
+            "swap-slots": self.swap_slots,
             "validate": self.validate,
             "commit": self.commit,
             "export": self.export,
@@ -120,8 +137,9 @@ class Engine:
             current = self.fetch("revision", request["revision_id"])
         else:
             current = head
-        return {"ok": True, "profile": PROFILE, "head_revision_id": head["revision_id"],
-                "approved_assets": registry["approved"], **current}
+        return {"ok": True, "active_profile": PROFILE, "head_revision_id": head["revision_id"],
+                "approved_assets": registry["approved"], **current,
+                "slot_assignments": effective_slots(current)}
 
     def initialize(self, request):
         shape(request, ("operation_id",), ("example", "data", "assets", "approved_assets"))
@@ -139,12 +157,12 @@ class Engine:
         digests = {name: self.store.put_blob(content) for name, content in asset_bytes.items()}
         normalized = self.approvals(approved, digests)
         registry = {"hashes": digests, "approved": normalized}
-        pdf, diagnostics, _ = self.check(data, registry)
+        pdf, diagnostics, _ = self.check(data, registry, DEFAULT_SLOTS)
         if diagnostics or pdf is None:
             raise DomainError("INITIAL_VALIDATION_FAILED", "Initial document did not validate.",
                               diagnostics=diagnostics)
         self.store.put("meta", "assets", registry)
-        return self.save_revision(data, registry, self.save_artifact(pdf), revision=0)
+        return self.save_revision(data, registry, self.save_artifact(pdf), 0, DEFAULT_SLOTS)
 
     @staticmethod
     def decode_assets(values):
@@ -181,8 +199,7 @@ class Engine:
             normalized[sku] = refs
         return normalized
 
-    def patch(self, request):
-        shape(request, ("operation_id", "changes"), ("base_revision_id", "base_candidate_id"))
+    def edit_base(self, request):
         head = self.head()
         if ("base_revision_id" in request) == ("base_candidate_id" in request):
             raise DomainError("INVALID_REQUEST", "Supply exactly one base revision or candidate.")
@@ -195,6 +212,13 @@ class Engine:
         if base != head["revision_id"]:
             raise DomainError("STALE_REVISION", "Re-read head before applying the change.",
                               head_revision_id=head["revision_id"])
+        if parent["profile"] == LEGACY_PROFILE and head["profile"] != LEGACY_PROFILE:
+            raise DomainError("UNSUPPORTED_PROFILE", "A legacy candidate cannot edit an upgraded head.")
+        return parent, parent_id, base
+
+    def patch(self, request):
+        shape(request, ("operation_id", "changes"), ("base_revision_id", "base_candidate_id"))
+        parent, parent_id, base = self.edit_base(request)
         data = copy.deepcopy(parent["data"])
         products = {item["sku"]: item for item in data["products"]}
         changes = request["changes"]
@@ -214,8 +238,27 @@ class Engine:
                                   sku=sku, field=field)
             seen.add((sku, field))
             products[sku][field] = value
+        candidate = self.save_candidate(data, effective_slots(parent), parent_id, base)
+        return {**candidate, "changed": [{"sku": sku, "field": field} for sku, field in sorted(seen)]}
+
+    def swap_slots(self, request):
+        shape(request, ("operation_id", "slot_ids"), ("base_revision_id", "base_candidate_id"))
+        slots = request["slot_ids"]
+        if (not isinstance(slots, list) or len(slots) != 2
+                or not all(isinstance(slot, str) for slot in slots)
+                or set(slots) != DEFAULT_SLOTS.keys()):
+            raise DomainError("INVALID_SLOT_PAIR", "Supply card-A and card-B exactly once.",
+                              allowed_slot_ids=sorted(DEFAULT_SLOTS))
+        parent, parent_id, base = self.edit_base(request)
+        mapping = effective_slots(parent)
+        first, second = slots
+        mapping[first], mapping[second] = mapping[second], mapping[first]
+        return self.save_candidate(parent["data"], mapping, parent_id, base)
+
+    def save_candidate(self, data, mapping, parent_id, base):
         registry = self.store.get("meta", "assets")
         payload = {"profile": PROFILE, "base_revision_id": base, "parent_id": parent_id, "data": data,
+                   "slot_assignments": mapping,
                    "data_sha256": request_hash(data), "asset_registry_sha256": request_hash(registry)}
         checksum = request_hash(payload)
         candidate_id = f"cand-{checksum}"
@@ -223,10 +266,10 @@ class Engine:
         self.store.put("candidate", candidate_id, payload)
         return {"candidate_id": candidate_id, "candidate_sha256": checksum, "base_revision_id": base,
                 "parent_id": parent_id, "data_sha256": payload["data_sha256"],
-                "changed": [{"sku": sku, "field": field} for sku, field in sorted(seen)],
+                "slot_assignments": mapping,
                 "required_action": "validate"}
 
-    def check(self, data, registry):
+    def check(self, data, registry, mapping):
         products = data.get("products")
         if (set(data) != {"schema_version", "products"} or type(data.get("schema_version")) is not int
                 or data["schema_version"] != 1 or not isinstance(products, list)
@@ -235,23 +278,26 @@ class Engine:
             return None, [{"code": "UNSUPPORTED_DOCUMENT", "expected": "v1 data with ordered SKU-A and SKU-B"}], {}
         available = {}
         diagnostics = []
+        slot_by_sku = {sku: slot_id for slot_id, sku in mapping.items()}
         for record in products:
             sku, name = record["sku"], record["image"]
             asset = registry["approved"][sku].get(name) if isinstance(name, str) else None
             if not asset:
                 diagnostics.append({"code": "IMAGE_BINDING_MISMATCH", "sku": sku, "field": "image",
+                                    "slot_id": slot_by_sku[sku],
                                     "observed": name, "expected": sorted(registry["approved"][sku]),
                                     "next_action": "select_approved_asset"})
                 continue
             content = self.store.get_blob(asset)
             if content is None or sha256(content) != asset:
-                diagnostics.append({"code": "IMAGE_INTEGRITY", "sku": sku, "field": "image"})
+                diagnostics.append({"code": "IMAGE_INTEGRITY", "sku": sku, "field": "image",
+                                    "slot_id": slot_by_sku[sku]})
             else:
                 available[name] = content
         if diagnostics:
             return None, diagnostics, {}
         with tempfile.TemporaryDirectory(prefix="render-", dir=self.workspace) as directory:
-            return render(data, available, Path(directory) / "job")
+            return render(data, available, Path(directory) / "job", slot_assignments=mapping)
 
     def validate(self, request):
         shape(request, ("operation_id", "candidate_id"))
@@ -259,14 +305,15 @@ class Engine:
         registry = self.store.get("meta", "assets")
         if request_hash(registry) != candidate["asset_registry_sha256"]:
             raise DomainError("VALIDATION_STALE", "The candidate asset registry does not match.")
-        pdf, diagnostics, metrics = self.check(candidate["data"], registry)
+        mapping = effective_slots(candidate)
+        pdf, diagnostics, metrics = self.check(candidate["data"], registry, mapping)
         for diagnostic in diagnostics:
             if diagnostic["code"] in {"TEXT_OVERFLOW", "DESCRIPTION_OVERFLOW"}:
                 diagnostic.setdefault("next_action", "use_an_approved_value_and_validate_new_candidate")
         passed = not diagnostics and pdf is not None
         artifact = self.save_artifact(pdf) if passed else None
         validation = {"candidate_id": candidate["candidate_id"], "candidate_sha256": candidate["candidate_sha256"],
-                      "profile": PROFILE, "passed": passed, "artifact_id": artifact,
+                      "profile": PROFILE, "slot_assignments": mapping, "passed": passed, "artifact_id": artifact,
                       "diagnostics": diagnostics, "metrics": metrics}
         validation_id = f"val-{request_hash(validation)}"
         validation["validation_id"] = validation_id
@@ -280,6 +327,11 @@ class Engine:
         if (evidence["candidate_id"] != candidate["candidate_id"]
                 or evidence["candidate_sha256"] != candidate["candidate_sha256"]):
             raise DomainError("VALIDATION_STALE", "Validate this exact candidate before committing.")
+        mapping = effective_slots(candidate)
+        lacks_current_placement = "slot_assignments" not in evidence and candidate["profile"] != LEGACY_PROFILE
+        if (lacks_current_placement
+                or effective_slots(evidence) != mapping):
+            raise DomainError("VALIDATION_STALE", "Validation does not cover the candidate placement.")
         if not evidence["passed"]:
             raise DomainError("VALIDATION_FAILED", "This candidate has blocking diagnostics.",
                               diagnostics=evidence["diagnostics"])
@@ -287,17 +339,20 @@ class Engine:
         if candidate["base_revision_id"] != head["revision_id"]:
             raise DomainError("STALE_REVISION", "The candidate is based on a different head.",
                               head_revision_id=head["revision_id"])
+        if candidate["profile"] == LEGACY_PROFILE and head["profile"] != LEGACY_PROFILE:
+            raise DomainError("UNSUPPORTED_PROFILE", "Legacy validation cannot publish over an upgraded head.")
         registry = self.store.get("meta", "assets")
         if request_hash(registry) != candidate["asset_registry_sha256"]:
             raise DomainError("VALIDATION_STALE", "The candidate asset registry does not match.")
         self.artifact_bytes(evidence["artifact_id"])
         revision = self.save_revision(candidate["data"], registry, evidence["artifact_id"],
-                                      revision=head["revision"] + 1, parent_id=head["revision_id"],
+                                      head["revision"] + 1, mapping, parent_id=head["revision_id"],
                                       validation_id=evidence["validation_id"], candidate_id=candidate["candidate_id"])
         return {"status": "committed", **revision}
 
-    def save_revision(self, data, registry, artifact_id, revision, **links):
+    def save_revision(self, data, registry, artifact_id, revision, mapping, **links):
         payload = {"revision": revision, "artifact_id": artifact_id, "data": data, "profile": PROFILE,
+                   "slot_assignments": mapping,
                    "data_sha256": request_hash(data), "asset_registry_sha256": request_hash(registry), **links}
         revision_id = f"rev-{request_hash(payload)}"
         payload["revision_id"] = revision_id

@@ -34,6 +34,10 @@ def parser():
     move.add_argument("--base", required=True)
     move.add_argument("--seam", required=True)
     move.add_argument("--x", type=float, required=True)
+    reassign = commands.add_parser("reassign-material", help="create a candidate changing one piece to an existing material")
+    reassign.add_argument("--base", metavar="REV_OR_CAND", required=True)
+    reassign.add_argument("--piece", required=True)
+    reassign.add_argument("--material", required=True)
     validate = commands.add_parser("validate", help="validate an exact candidate and issue a receipt")
     validate.add_argument("--candidate", required=True)
     validate.add_argument("--material-max", action="append", default=[], metavar="MATERIAL=MM2")
@@ -45,7 +49,7 @@ def parser():
     export = commands.add_parser("export", help="export and independently reread the current revision")
     export.add_argument("--ref", required=True)
     export.add_argument("--format", choices=("svg", "dxf"), required=True)
-    for command in (init, scale, move, validate, commit, export):
+    for command in (init, scale, move, reassign, validate, commit, export):
         command.add_argument("--operation-id", required=True)
     status = commands.add_parser("status", help="read current head/artifact freshness or an immutable request receipt")
     status.add_argument("--operation-id")

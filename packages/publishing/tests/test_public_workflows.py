@@ -1,4 +1,4 @@
-"""Two composable public-CLI workflows; these are deterministic tests, not LLM trials.
+"""Composable public-CLI workflows; these are deterministic tests, not LLM trials.
 
 Run after installing the package and test dependencies:
   python -B -m unittest discover -s tests -v
@@ -26,14 +26,18 @@ import tempfile
 import unittest
 
 try:
-    from .pdf_oracle import assert_card_preserved, assert_pdf_matches, exact_json
+    from .pdf_oracle import assert_card_preserved, assert_card_translated, assert_pdf_matches, exact_json
 except ImportError:  # unittest discover -s tests imports this file as a top-level module.
-    from pdf_oracle import assert_card_preserved, assert_pdf_matches, exact_json
+    from pdf_oracle import assert_card_preserved, assert_card_translated, assert_pdf_matches, exact_json
 
 sys.dont_write_bytecode = True
 PACKAGE = Path(__file__).resolve().parents[1]
 CORRECTED_DESCRIPTION = "A comfortable sample cup for everyday use."
 ALTERNATE_IMAGE = "sku-a-alt.png"
+# Independent expectations for the alpha2 swap; never taken from engine output.
+DEFAULT_SLOTS = {"card-A": "SKU-A", "card-B": "SKU-B"}
+SWAPPED_SLOTS = {"card-A": "SKU-B", "card-B": "SKU-A"}
+SLOT_ORIGINS_MM = {"card-A": (15, 40), "card-B": (110, 40)}
 
 
 def file_sha256(path):
@@ -247,6 +251,89 @@ class PublicCliWorkflows(unittest.TestCase):
                 final_hashes.append(exported["sha256"])
         self.assertEqual(len(final_hashes), 2)
         self.assertEqual(final_hashes[0], final_hashes[1], "composition order changed the final deterministic PDF")
+
+    def test_slot_swap_composes_with_edits_overflow_repair_and_commit_retry(self):
+        state = self.work / "swap-repair-state"
+        initial, initial_export, initial_pdf = self.initialize(state)
+        self.assertEqual(initial["slot_assignments"], DEFAULT_SLOTS)
+        text_candidate = self.patch(state, "swap-prepare-text", initial["revision_id"], "description", CORRECTED_DESCRIPTION)
+        prepared = self.patch(state, "swap-prepare-image", text_candidate["candidate_id"], "image", ALTERNATE_IMAGE, candidate=True)
+        expected_data = copy.deepcopy(self.example)
+        target = next(record for record in expected_data["products"] if record["sku"] == "SKU-A")
+        target.update(description=CORRECTED_DESCRIPTION, image=ALTERNATE_IMAGE)
+        pre_swap_validation = self.validate(state, "validate-before-swap", prepared)
+        self.assertIs(pre_swap_validation["passed"], True, pre_swap_validation)
+        observed_before = self.cli(state, "inspect", {"candidate_id": prepared["candidate_id"]})
+        self.assertTrue(exact_json(observed_before["data"], expected_data))
+        self.assertEqual(observed_before["slot_assignments"], DEFAULT_SLOTS)
+
+        swap_request = {"operation_id": "swap-layout", "base_candidate_id": prepared["candidate_id"],
+                        "slot_ids": ["card-A", "card-B"]}
+        swapped = self.cli(state, "swap-slots", swap_request)
+        self.assertEqual(swapped["slot_assignments"], SWAPPED_SLOTS)
+        self.assertNotEqual(swapped["candidate_sha256"], prepared["candidate_sha256"])
+        observed_swap = self.cli(state, "inspect", {"candidate_id": swapped["candidate_id"]})
+        self.assertEqual(observed_swap["candidate_id"], swapped["candidate_id"])
+        self.assertEqual(observed_swap["candidate_sha256"], swapped["candidate_sha256"])
+        self.assertEqual(observed_swap["base_revision_id"], initial["revision_id"])
+        self.assertEqual(observed_swap["head_revision_id"], initial["revision_id"])
+        self.assertEqual(observed_swap["slot_assignments"], SWAPPED_SLOTS)
+        self.assertTrue(exact_json(observed_swap["data"], expected_data), "slot exchange must not rewrite product data")
+        self.assertEqual(observed_before["data_sha256"], observed_swap["data_sha256"])
+        self.assertEqual(self.cli(state, "swap-slots", swap_request), swapped, "same request must not swap a second time")
+        self.cli(state, "swap-slots", {**swap_request, "base_candidate_id": text_candidate["candidate_id"]},
+                 expected_error="OPERATION_ID_CONFLICT")
+        self.assertEqual(self.cli(state, "inspect", {"candidate_id": swapped["candidate_id"]}), observed_swap)
+        self.assertEqual(self.head(state), initial)
+        self.cli(state, "commit", {"operation_id": "commit-old-slot-evidence", "candidate_id": swapped["candidate_id"],
+                                   "validation_id": pre_swap_validation["validation_id"]}, expected_error="VALIDATION_STALE")
+        self.assertEqual(self.head(state), initial)
+
+        overflow = self.patch(state, "swapped-overflow", swapped["candidate_id"], "description", "W" * 100, candidate=True)
+        invalid_observation = self.cli(state, "inspect", {"candidate_id": overflow["candidate_id"]})
+        self.assertEqual(invalid_observation["slot_assignments"], SWAPPED_SLOTS)
+        invalid_target = next(record for record in invalid_observation["data"]["products"] if record["sku"] == "SKU-A")
+        self.assertEqual(invalid_target["image"], ALTERNATE_IMAGE)
+        failed = self.validate(state, "validate-swapped-overflow", overflow)
+        self.assertIs(failed["passed"], False, failed)
+        overflow_diagnostics = [item for item in failed["diagnostics"]
+                                if item.get("code") in {"TEXT_OVERFLOW", "DESCRIPTION_OVERFLOW"}
+                                and item.get("sku") == "SKU-A" and item.get("field") == "description"]
+        self.assertTrue(overflow_diagnostics, failed)
+        self.assertTrue(all(item.get("slot_id") == "card-B" for item in overflow_diagnostics),
+                        "overflow feedback must identify SKU-A's new physical slot")
+        self.assertEqual(self.head(state), initial)
+        self.cli(state, "commit", {"operation_id": "commit-swapped-overflow", "candidate_id": overflow["candidate_id"],
+                                   "validation_id": failed["validation_id"]}, expected_error="VALIDATION_FAILED")
+        self.assertEqual(self.head(state), initial)
+        preserved, _ = self.export(state, initial["revision_id"], "export-after-swap-failure")
+        self.assertEqual(preserved["sha256"], initial_export["sha256"], "rejected swapped candidate changed the old committed PDF")
+
+        corrected = self.patch(state, "repair-swapped-description", overflow["candidate_id"], "description", CORRECTED_DESCRIPTION, candidate=True)
+        corrected_observation = self.cli(state, "inspect", {"candidate_id": corrected["candidate_id"]})
+        self.assertEqual(corrected_observation["slot_assignments"], SWAPPED_SLOTS)
+        self.assertTrue(exact_json(corrected_observation["data"], expected_data), "repair lost the approved image or changed another field")
+        approved = self.validate(state, "validate-repaired-swap", corrected)
+        self.assertIs(approved["passed"], True, approved)
+        commit_request = {"operation_id": "commit-swap-response-lost", "candidate_id": corrected["candidate_id"],
+                          "validation_id": approved["validation_id"]}
+        self.cli(state, "commit", commit_request, discard_response=True)
+        published = self.head(state)
+        self.assertEqual(published["revision"], 1)
+        self.assertEqual(published["slot_assignments"], SWAPPED_SLOTS)
+        self.assertTrue(exact_json(published["data"], expected_data))
+        receipt = self.cli(state, "status", {"operation_id": commit_request["operation_id"]})["receipt"]
+        self.assertEqual(receipt["status"], "committed")
+        self.assertEqual(receipt["revision"], 1)
+        self.assertEqual(self.cli(state, "commit", commit_request), receipt)
+        self.assertEqual(self.head(state), published, "lost-response retry must not commit or swap again")
+        self.assertEqual(self.cli(state, "inspect", {"revision_id": published["revision_id"]})["slot_assignments"], SWAPPED_SLOTS)
+        exported, final_path = self.export(state, published["revision_id"], "export-repaired-swap")
+        self.assertEqual(exported["artifact_id"], published["artifact_id"])
+        final_pdf = assert_pdf_matches(self, final_path, expected_data, self.layout, self.resources,
+                                       slot_assignments=SWAPPED_SLOTS, slot_origins_mm=SLOT_ORIGINS_MM)
+        assert_card_translated(self, initial_pdf, final_pdf,
+                               before_origin_mm=SLOT_ORIGINS_MM["card-B"], after_origin_mm=SLOT_ORIGINS_MM["card-A"], sku="SKU-B")
 
 
 if __name__ == "__main__":

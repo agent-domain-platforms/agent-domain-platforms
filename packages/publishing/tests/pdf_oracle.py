@@ -103,7 +103,8 @@ def _literal_span(page, text, region):
     return found
 
 
-def assert_pdf_matches(testcase, path, expected_data, layout, resources_root):
+def assert_pdf_matches(testcase, path, expected_data, layout, resources_root, *,
+                       slot_assignments=None, slot_origins_mm=None):
     """Assert complete text, positions and source-bound RGB images; return PDF facts."""
     from PIL import Image
 
@@ -115,7 +116,16 @@ def assert_pdf_matches(testcase, path, expected_data, layout, resources_root):
     records = expected_data["products"]
     testcase.assertEqual(len(records), 2)
     testcase.assertEqual(len(page["images"]), 2)
-    placements = {item["sku"]: item for item in layout["placements"]}
+    slots = {item["id"]: item for item in layout["placements"]}
+    assignments = slot_assignments if slot_assignments is not None else {key: item["sku"] for key, item in slots.items()}
+    testcase.assertEqual(set(assignments), set(slots), "expected slot inventory must be complete")
+    testcase.assertEqual(sorted(assignments.values()), sorted(record["sku"] for record in records),
+                         "expected assignment must contain every SKU exactly once")
+    placements = {}
+    for slot_id, sku in assignments.items():
+        origin = (slot_origins_mm[slot_id] if slot_origins_mm is not None
+                  else (slots[slot_id]["x_mm"], slots[slot_id]["y_mm"]))
+        placements[sku] = {"x_mm": origin[0], "y_mm": origin[1]}
     for record in records:
         sku = record["sku"]
         placement = placements[sku]
@@ -169,3 +179,27 @@ def assert_card_preserved(testcase, before_pdf, after_pdf, layout, sku="SKU-B"):
             testcase.assertEqual(old[0], new[0], f"{sku}: glyph/image content changed")
             for first, second in zip(old[1], new[1]):
                 testcase.assertAlmostEqual(first, second, delta=0.02, msg=f"{sku}: position changed")
+
+
+def assert_card_translated(testcase, before_pdf, after_pdf, *, before_origin_mm,
+                           after_origin_mm, card_size_mm=(80, 110), sku="SKU-B"):
+    """Check a moved, otherwise untouched card against independently fixed origins."""
+    def snapshot(pdf, origin):
+        placement = {"x_mm": origin[0], "y_mm": origin[1]}
+        bounds = _region(placement, (0, 0, *card_size_mm))
+        ox, oy = origin[0] * PT_PER_MM, origin[1] * PT_PER_MM
+
+        def local(box):
+            return [box[0] - ox, box[1] - oy, box[2] - ox, box[3] - oy]
+
+        page = pdf["pages"][0]
+        chars = [(char["text"], local(char["box"])) for char in page["chars"] if _center_inside(char["box"], bounds)]
+        images = [(image["sha256"], local(image["box"])) for image in page["images"] if _center_inside(image["box"], bounds)]
+        return chars, images
+
+    for old_items, new_items in zip(snapshot(before_pdf, before_origin_mm), snapshot(after_pdf, after_origin_mm)):
+        testcase.assertEqual(len(old_items), len(new_items), f"{sku}: moved card lost or gained glyphs/images")
+        for old, new in zip(old_items, new_items):
+            testcase.assertEqual(old[0], new[0], f"{sku}: moved card changed content")
+            for first, second in zip(old[1], new[1]):
+                testcase.assertAlmostEqual(first, second, delta=0.02, msg=f"{sku}: movement was not the declared translation")

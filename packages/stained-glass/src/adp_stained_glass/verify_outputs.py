@@ -63,6 +63,7 @@ def _match_rows(actual,expected,errors):
     unmatched=list(range(len(expected)))
     actual_net=0.0
     piece_areas={}
+    material_areas={}
     for row in actual:
         matches=[i for i in unmatched if _same_ring(row['points'],expected[i]['points'])]
         if len(matches)!=1:
@@ -72,6 +73,9 @@ def _match_rows(actual,expected,errors):
         signed=_area(row['points'])*(1 if exp['role']=='outer' else -1)
         actual_net+=signed
         piece_areas[exp['piece_id']]=piece_areas.get(exp['piece_id'],0.0)+signed
+        material=row.get('material')
+        if isinstance(material,str):
+            material_areas[material]=material_areas.get(material,0.0)+signed
         if row.get('piece_id') is not None and str(row['piece_id'])!=exp['piece_id']:
             errors.append('piece ID does not agree with its contour coordinates')
         if row.get('role') is not None and row['role']!=exp['role']:
@@ -86,7 +90,7 @@ def _match_rows(actual,expected,errors):
     expected_box=_bbox([r['points'] for r in expected])
     if actual_box is None or not all(_near(a,b) for a,b in zip(actual_box,expected_box)):
         errors.append('geometry bounding box differs')
-    return {'contour_count':len(actual),'expected_contour_count':len(expected),'net_area_mm2':actual_net,'expected_net_area_mm2':exp_net,'piece_areas_mm2':piece_areas,'bbox_mm':actual_box,'expected_bbox_mm':expected_box,'coordinate_tolerance_mm':TOL}
+    return {'contour_count':len(actual),'expected_contour_count':len(expected),'net_area_mm2':actual_net,'expected_net_area_mm2':exp_net,'piece_areas_mm2':piece_areas,'material_areas_mm2':material_areas,'bbox_mm':actual_box,'expected_bbox_mm':expected_box,'coordinate_tolerance_mm':TOL}
 
 def _parse_path(text):
     tokens=[]; pos=0

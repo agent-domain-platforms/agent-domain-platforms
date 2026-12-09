@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "package": "agent-domain-packaging",
-  "version": "0.1.0a1",
+  "version": "0.1.0a2",
   "license": "Apache-2.0",
   "cli": "adp-packaging",
   "task_intent": "Inspect, edit, export and verify one label against an external approval specification; compose the operations using revision and artifact references.",
@@ -19,19 +19,27 @@
     "approval_binding": ["revision SHA-256", "PDF SHA-256", "approval specification SHA-256", "validator version"],
     "initial_state": "Imported original forms the fallback revision; this alone does not constitute a passing validation",
     "failure_preservation": "An unvalidated or failed candidate cannot replace the committed revision",
-    "replay": "Same operation ID and normalized request return the original receipt. Different request under the same ID returns OPERATION_CONFLICT. Replay an export to redeliver its recorded PDF."
+    "replay": "Same operation ID and normalized request return the original receipt. Different request under the same ID returns OPERATION_CONFLICT. Replay an export to redeliver its recorded PDF. Alpha.1 receipts remain readable and requests without a font-size option preserve their fingerprint.",
+    "evidence_upgrade": "Use a new validation operation ID after upgrading to alpha.2 before committing; old validator versions do not authorize a new commit."
   },
   "commands": [
     {"name": "describe", "input": [], "output": ["capabilities"], "effect": "read only"},
     {"name": "init", "input": ["--svg", "--spec", "--operation-id"], "output": ["label", "revision", "spec_sha256"], "effect": "import an original into a new job"},
-    {"name": "inspect", "input": ["--revision (optional)"], "output": ["revision", "objects", "approval_spec", "committed_revision", "current_candidate"], "effect": "read only"},
-    {"name": "patch", "input": ["--base-revision", "--field", "--text and/or --x and/or --y", "--operation-id"], "output": ["revision", "parent_revision", "changed_objects"], "effect": "create an unconfirmed SVG candidate"},
+    {"name": "inspect", "input": ["--revision (optional)"], "output": ["revision", "objects.copy_fields[].font_size_mm", "objects.copy_fields[].x_mm/y_mm", "objects.safe_bbox_mm", "approval_spec", "committed_revision", "current_candidate"], "effect": "read only"},
+    {"name": "patch", "input": ["--base-revision", "--field", "at least one of --text, --x, --y, --font-size-mm", "--operation-id"], "output": ["revision", "parent_revision", "changed_objects"], "effect": "create an unconfirmed SVG candidate and invalidate current PDF/validation; font size is finite, positive and measured after transforms in page millimetres; only the declared field is edited"},
     {"name": "export", "input": ["--revision", "--operation-id"], "output": ["artifact", "artifact_sha256", "path"], "effect": "persist an immutable PDF and materialize the file in the state directory"},
     {"name": "validate", "input": ["--revision", "--artifact", "--operation-id"], "output": ["validation", "status", "issues", "artifact_sha256"], "effect": "store evidence for exactly that SVG revision and PDF; decode the PDF from rendered pixels"},
     {"name": "commit", "input": ["--revision", "--validation", "--operation-id"], "output": ["committed_revision", "validation", "artifact"], "effect": "confirm the active revision when exact passing evidence is present"},
     {"name": "discard", "input": ["--revision", "--operation-id"], "output": ["discarded_revision", "committed_revision"], "effect": "return to the last committed revision and preserve historical records"},
     {"name": "status", "input": ["--operation-id (optional)"], "output": ["job summary or operation receipt"], "effect": "read only"}
   ],
+  "recovery": {
+    "TEXT_UNSAFE": "Use the issue's element, observed bbox and safe rectangle. Choose a permitted size or position change, export the new candidate and validate its own artifact.",
+    "STALE_REVISION": "Inspect the active revision and prepare a new request with it and a new operation ID.",
+    "STALE_ARTIFACT": "Export the active revision and use that new artifact in validation.",
+    "STALE_VALIDATION": "Validate the active revision and its exact artifact, then commit with the returned validation ID.",
+    "OPERATION_CONFLICT": "Read the original receipt. Use a new operation ID for a different payload."
+  },
   "response": {"encoding": "JSON", "success": "ok:true with result", "error": "ok:false with error.code and error.message", "validation_outcomes": ["pass", "fail", "unknown"]},
   "availability": {"runtime": "Python 3.12 or 3.13 with compatible dependency artifacts", "runtime_network": false, "account_or_key": false, "public_discovery_or_agent_selection": "unmeasured", "representative_resource_cost": "unmeasured"}
 }

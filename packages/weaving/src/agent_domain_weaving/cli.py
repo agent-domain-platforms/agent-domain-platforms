@@ -36,9 +36,14 @@ def _parser():
     import_command.add_argument("--input", type=Path, required=True)
     import_command.add_argument("--sha256", help="optional expected source digest")
 
-    patch = commands.add_parser("patch", help="create a treadling candidate from a committed head")
+    patch = commands.add_parser("patch", help="edit treadling from the head or a current candidate")
     patch.add_argument("--ref", required=True)
     patch.add_argument("--edits", required=True, help='JSON object such as {"4":4} (one-based picks and treadles)')
+
+    rethread = commands.add_parser("rethread", help="change the shaft of one warp end from the head or a current candidate")
+    rethread.add_argument("--ref", required=True)
+    rethread.add_argument("--end", type=int, required=True, help="existing warp end (one-based)")
+    rethread.add_argument("--shaft", type=int, required=True, help="target shaft (1-4)")
 
     derive = commands.add_parser("derive", help="persist the drawdown of an exact revision or candidate")
     derive.add_argument("--ref", required=True)
@@ -64,7 +69,7 @@ def _parser():
     export.add_argument("--out", type=Path, required=True)
 
     status = commands.add_parser("status", help="read the receipt of an operation ID")
-    for command in (import_command, patch, derive, verify, commit, export, status):
+    for command in (import_command, patch, rethread, derive, verify, commit, export, status):
         command.add_argument("--operation-id", required=True)
     return parser
 

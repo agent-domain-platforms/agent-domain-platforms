@@ -196,19 +196,33 @@ class Workspace:
         return {**self.snapshot_result(self.snapshot(ref)), "head_revision": self.head(draft), "source_name": Path(input_path).name}
 
     def _patch(self, ref: str, edits: dict) -> dict:
-        base = self.snapshot(ref)
-        if base["kind"] != "revision":
-            raise RequestError("REVISION_REQUIRED", "Patch from a committed revision, not a candidate.", ref=ref)
-        if self.head(base["draft"]) != ref:
-            raise RequestError("STALE_REVISION", "Patch from the current head revision.", current_head=self.head(base["draft"]))
         patch = {int(pick): treadle for pick, treadle in edits.items()}
-        raw, report = wif.edit(wif.load(base["raw"]), patch, expected_sha256=base["sha256"])
+        return self._make_candidate(ref, wif.edit, patch)
+
+    def _rethread(self, ref: str, end: int, shaft: int) -> dict:
+        return self._make_candidate(ref, wif.rethread, end, shaft)
+
+    def _make_candidate(self, input_ref: str, edit, *edit_args) -> dict:
+        source = self.snapshot(input_ref)
+        draft = source["draft"]
+        parent = input_ref if source["kind"] == "revision" else source["parent"]
+        head = self.head(draft)
+        if parent != head:
+            raise RequestError(
+                "STALE_REVISION", "Read the current head and prepare a fresh candidate.",
+                input_ref=input_ref, parent_revision=parent, current_head=head,
+            )
+
+        raw, report = edit(wif.load(source["raw"]), *edit_args, expected_sha256=source["sha256"])
         digest = wif.sha(raw)
-        candidate = identifier("candidate", base["draft"], ref, digest)
+        # Identity binds the content to its committed base. Record the chain's immediate
+        # input in the operation receipt so the same content can have multiple derivations.
+        candidate = identifier("candidate", draft, parent, digest)
         self.db.execute("INSERT OR IGNORE INTO snapshots VALUES (?, ?, 'candidate', ?, ?, ?)",
-                        (candidate, base["draft"], ref, digest, raw))
-        return {**self.snapshot_result(self.snapshot(candidate)), "changed_cells": report["changed_cells"],
-                "no_op": raw == base["raw"]}
+                        (candidate, draft, parent, digest, raw))
+        return {**self.snapshot_result(self.snapshot(candidate)), "input_ref": input_ref,
+                "changes": report["changes"], "changed_cells": report["changed_cells"],
+                "no_op": raw == source["raw"]}
 
     def _derive(self, ref: str) -> dict:
         snapshot = self.snapshot(ref)

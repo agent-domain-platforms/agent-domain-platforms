@@ -1,31 +1,42 @@
-# Alpha release verification
+# Alpha 2 verification
 
-Verification date: 2026-12-10 (Asia/Seoul). Release: `0.1.0-alpha.1` (Python distributions use `0.1.0a1`).
+Verification date: 2026-12-10, Asia/Seoul. Candidate: `0.1.0-alpha.2`; Python packages use `0.1.0a2`.
 
-## Observed results
+## Integrated source checks
 
-Final source checks on Windows, Python 3.12.0 and Node 24.22.3 passed **26 tests with no skips**. Each package also underwent an isolated wheel or tarball installation check. Archives were rebuilt after the reported fixes; their contents are compared with final source before upload.
+The repository command `python tools/release.py check` completed with exit code 0 on Windows, Python 3.12.0 and Node.js 24.22.3. It ran **33 tests with no failures or skips** after the consumer-reported help and SVG-description fixes. Python packages used separate environments; garment used the checked-in dependency lockfile. Publishing used Typst 0.15.1 and the digest-pinned Noto Sans KR font.
 
-| Package | Final suite | Observed workflow evidence |
+The [check summary](alpha2-check-results.json) records the condition and retained log digest. The [build comparison](alpha2-build-equivalence.json) records all nine consolidated package archives: each has the same file names and member bytes as its final package-level candidate. Container metadata can change an archive's outer digest. This does not replace the pending public download and install check.
+
+| Package | Tests | Added behavior and checked invariants |
 | --- | --- | --- |
-| Publishing | 2/2 | Overflow recovery preserves head; text/image edit orders reach equal PDF hashes; stale evidence and duplicate commit rejected; independent PDF text, geometry and pixels checked |
-| Weaving | 4/4 | Failed float candidate then alternative commit; finite/repeat audit; byte-preserving WIF export; no-op, unsupported input, stale evidence and interrupted-export retry |
-| Garment | 4/4 | Waist and allowance revisions; independent SVG/JSON geometry; eight-vertex bevel regression; stale artifacts/evidence, unchanged head and retries |
-| Packaging | 5/5 | Approved copy replacement then safe-area correction; actual PDF text and pixel-decoded EAN-13; response-loss replay; stale/tampered artifacts and unsupported specifications |
-| Stained glass | 11/11 | Scale and shared-seam/material-limit workflows; SVG/DXF reread; stale evidence and retries; large-coordinate, thin-vertex and false-overlap regressions |
+| Publishing | 3 | Complete-card slot exchange composes with text/image changes; overflow preserves HEAD; candidate-specific PDF text, placement and pixels; stale evidence and exact commit retry |
+| Weaving | 6 | Warp threading and treadling candidates compose; repeat-float failure and alternative recovery; exact WIF token edits; stale evidence, export retry and redirected CP949 help |
+| Garment | 4 | Waist-to-floor, waist and allowance edits preserve state linkage; independent SVG/JSON geometry; bounds, stale artifacts/evidence and receipts |
+| Packaging | 5 | Approved Helvetica size change recovers a copy overflow while preserving anchor; PDF glyph bounds, unchanged non-target pixels and pixel-decoded EAN-13; stale evidence and retry |
+| Stained glass | 15 | Seam move and existing-material reassignment compose; zero-area registered material survives; SVG/DXF coordinates and material labels; failed HEAD preservation and receipts |
 
-An additional garment geometry sweep covered 216 supported settings and passed after correcting the bevelled allowance check. This is software geometry evidence, not physical fit evidence.
+## Installed-package consumer checks
 
-## Corrections during review
+Fresh gpt-6.2-sol consumer contexts received public documentation, synthetic task inputs and a named candidate archive. They did not receive implementation source or internal tests. The [consumer report](alpha2-consumer-results.md) and [machine-readable record](alpha2-consumer-results.json) retain archive and output hashes, trial conditions, failures and rechecks.
 
-- Publishing: promoted `pypdf` to a runtime dependency so a plain wheel install can render and inspect output.
-- Garment: corrected the rectangular allowance assumption to the actual bevelled outline and corrected the workflow fixture's required settings.
-- Packaging: rejected unsupported approval-specification versions/unknown constraints; distinguished fonts used to draw text from unused PDF resources.
-- Stained glass: preserved float coordinates in SVG, retained distinct nearby vertices in the independent reader, and measured intersection area directly to avoid large-coordinate overlap cancellation.
+Six original task attempts are reported: one per domain, plus a separately requested garment attempt after an unsupported 5 mm allowance request. The supported garment attempt used 0 mm. These are different conditions, not a silently corrected single success.
+
+The original weaving consumer needed UTF-8 help as a workaround for a CP949 encoding failure. The original stained-glass output described a nonexistent provenance sidecar. Both defects were corrected, and the same consumers installed rebuilt wheels into new environments and reran their tasks. Those are two rechecks, not two fresh blind trials. The weaving output remained byte-identical; stained-glass geometry and material assignments remained equivalent after correcting the SVG description.
+
+Consumer validation-script errors are retained separately from product failures. These trials establish named-package use under the recorded conditions. They do not establish internet discovery or competitive preference.
+
+## Compatibility and review
+
+Each package's release notes describe a local handoff from an actual alpha 1 archive to alpha 2, including receipt replay and its applicable evidence policy. Packaging requires a fresh validation under its new validator version; it does not silently accept old validator evidence. A separate code review inspected candidate identity, committed-parent checks, artifact freshness and operation-ID conflict handling across all five diffs and found no release-blocking contract regression. The review did not independently rerun every upgrade experiment.
+
+The garment and packaging handoffs used alpha 2 source after reading alpha 1 archive-generated state. Their separate non-editable alpha 2 archive suites are installation checks, not archive-to-archive upgrade experiments. Package-owner full-suite results, the integrated source check and independent consumer tasks are separate evidence conditions.
+
+The [alpha 1 report](verification-alpha1.md) retains the baseline's 26-test history. Alpha 2 adds operations inside the same declared domain profiles; it does not imply support for arbitrary external files.
 
 ## Reproduce
 
-Install Python 3.12 and Node 24 with npm, then follow the publishing README for Typst 0.15.1 and the digest-pinned Noto Sans KR font. From the repository root:
+Install Python 3.12 and Node.js 24 with npm. Follow the publishing README to install Typst and the specified font separately, then run:
 
 ```sh
 python -m pip install build
@@ -33,12 +44,12 @@ python tools/release.py check
 python tools/release.py build
 ```
 
-The checker creates separate Python environments and uses the checked-in Node dependency lockfile. Package READMEs provide individual commands and public CLI workflows. Download hashes are recorded in the distribution's `releases.json` and `downloads/SHA256SUMS`.
+Package READMEs describe individual workflows, non-editable archive installation and runtime constraints. Only synthetic fixtures and declared redistributable material belong to the release. Research corpora, restricted PDFs, fonts, runtimes, caches and dependency trees are excluded.
 
-## Evidence limits
+## Outstanding public release evidence
 
-The suites verify supported synthetic profiles, composition, state/evidence linkage, retries and exported files. No public agent-discovery or voluntary selection experiment has been completed. General file compatibility, physical weaving, garment fit, glass fabrication and print certification are not established. Single-writer limits remain documented; no general power-loss or distributed transaction guarantee is claimed.
+GitHub source upload, Windows/Ubuntu hosted CI and GitHub Release archives are pending authentication. Candidate archive installation is not a public-download check. Publication requires downloading the actual release assets, checking their digests and installing them in fresh environments.
 
-GitHub Actions is configured for Windows and Ubuntu and passed workflow syntax checks. Hosted CI and Ubuntu execution have not yet been observed. GitHub publication needs account authentication. The separate public distribution's availability must be verified after deployment.
+The [evaluation protocol](alpha2-evaluation-protocol.md) requires a separate public, name-free discovery and selection trial for each domain after publication. Those trials have not run. External directory submission, acceptance, indexing, discovery, selection and successful execution will be reported separately.
 
-Only synthetic fixtures and declared original/redistributable material are included. Research corpora, actual pattern PDFs, fonts, upstream runtimes and dependency trees are excluded; separately installed dependencies retain their own licenses.
+Manufacturing suitability, physical weaving, garment fit, glass fabrication, print certification, general interoperability, concurrent writers and general power-loss durability remain outside these results.

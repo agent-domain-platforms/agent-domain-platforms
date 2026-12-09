@@ -214,6 +214,7 @@ def inspect_svg(svg_bytes: bytes, spec: dict) -> dict:
             x -= advance/2 if anchor == "middle" else advance if anchor == "end" else 0
             box = transformed_box(matrix,[x,y-ascent,x+advance,y-descent])
             result["observations"].setdefault("text",[]).append({"id":identifier,"text":value,"bbox_mm":box,
+                "font_size_mm":size*matrix[3],
                 "geometry_basis":"Helvetica advance/ascent/descent, not optical glyph outlines"})
             if value != field["expected"]:
                 issue("COPY_MISMATCH",identifier,box,field["expected"],value)

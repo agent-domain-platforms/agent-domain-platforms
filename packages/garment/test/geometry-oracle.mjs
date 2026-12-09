@@ -211,7 +211,7 @@ function findPartPaths(root) {
   return found;
 }
 
-export function verifyGeometry(pattern, svgText, { waist, sa, radialLength = 475, bandWidth = 40, overlapRatio = 0.03, hemAllowance = 10.3 }) {
+export function verifyGeometry(pattern, svgText, { waist, sa, radialLength = 475, bandWidth = 40, nominalLength = radialLength + bandWidth, overlapRatio = 0.03, hemAllowance = 10.3 }) {
   const checks = [];
   const check = (label, actual, expected, tolerance) => {
     near(actual, expected, tolerance, label);
@@ -252,7 +252,10 @@ export function verifyGeometry(pattern, svgText, { waist, sa, radialLength = 475
   check('finished_band_width_mm', distance(b.topLeft, b.bottomLeft) / 2, bandWidth, 1e-7);
   const radial = skirtSegments.filter(s => s.type === 'line' && segmentLength(s) > 1e-7);
   assert.equal(radial.length, 2);
-  radial.forEach((s, i) => check(`finished_length_${i}_mm`, segmentLength(s) + bandWidth, radialLength + bandWidth, 1e-7));
+  radial.forEach((s, i) => {
+    check(`radial_length_${i}_mm`, segmentLength(s), radialLength, 1e-7);
+    check(`finished_length_${i}_mm`, segmentLength(s) + bandWidth, nominalLength, 1e-7);
+  });
   check('attachment_notch_on_band_edge_mm', Math.abs(b.buttonNotch.y - b.bottomLeft.y), 0, 1e-7);
   for (const name of Object.keys(svgParts)) {
     const jsonPaths = parts[name].paths, svgPaths = svgParts[name];
@@ -266,6 +269,9 @@ export function verifyGeometry(pattern, svgText, { waist, sa, radialLength = 475
   const svgWaistLength = 2 * svgWaist.reduce((sum, s) => sum + segmentLength(s), 0);
   check('svg_assembled_waist_mm', svgWaistLength, waist, Math.max(0.2, waist * 0.0005));
   check('svg_object_waist_difference_mm', svgWaistLength, waistLength, 0.05);
+  const svgRadial = segments(svgParts['sandy.skirt'].seam).filter(s => s.type === 'line' && segmentLength(s) > 1e-7);
+  assert.equal(svgRadial.length, 2);
+  svgRadial.forEach((s, i) => check(`svg_radial_length_${i}_mm`, segmentLength(s), radialLength, 0.02));
   for (const [kind, ops] of Object.entries(svgParts['sandy.waistband'])) {
     const bbox = box(ops), allowance = kind === 'sa' ? sa : 0;
     check(`svg_band_${kind}_width_mm`, bbox[0], waist * (1 + overlapRatio) + 2 * allowance, 0.02);
@@ -285,18 +291,32 @@ export function verifyGeometry(pattern, svgText, { waist, sa, radialLength = 475
   }
   return { oracle: 'Independent XML subset reader, cubic derivative Simpson integration, circle and rectangle algebra',
     limitations: ['Synthetic fixed profile only', 'Numerical budgets are not physical sewing tolerances', 'No fit or fabric verification', 'XML parser is profile-specific, not a general XML validator'],
-    expected: { waist_mm: waist, allowance_mm: sa, radial_length_mm: radialLength, band_width_mm: bandWidth, overlap_ratio: overlapRatio, hem_allowance_mm: hemAllowance }, svg_dimensions_mm: dims,
+    expected: { waist_mm: waist, allowance_mm: sa, radial_length_mm: radialLength, band_width_mm: bandWidth, nominal_length_mm: nominalLength, overlap_ratio: overlapRatio, hem_allowance_mm: hemAllowance }, svg_dimensions_mm: dims,
     measurements: { waist_arc_mm: waistLength, svg_waist_arc_mm: svgWaistLength, hem_arc_mm: hemLength,
-      band_attachment_mm: distance(b.bottomLeft, b.buttonNotch), band_full_length_mm: distance(b.bottomLeft, b.bottomRight) }, checks };
+      band_attachment_mm: distance(b.bottomLeft, b.buttonNotch), band_full_length_mm: distance(b.bottomLeft, b.bottomRight),
+      band_finished_width_mm: distance(b.topLeft, b.bottomLeft) / 2, radial_length_mm: segmentLength(radial[0]),
+      nominal_length_mm: segmentLength(radial[0]) + distance(b.topLeft, b.bottomLeft) / 2 }, checks };
 }
 
-export function verifyExport(directory, expected) {
+export function verifyExport(directory, expected, { revisionId, settings } = {}) {
   const files = ['pattern.json', 'pattern.svg', 'manifest.json'];
   const bytes = Object.fromEntries(files.map(name => [name, readFileSync(join(directory, name))]));
   const pattern = JSON.parse(bytes['pattern.json']);
   const manifest = JSON.parse(bytes['manifest.json']);
   assert.ok(manifest && typeof manifest === 'object', 'Manifest must contain JSON');
+  assert.equal(typeof manifest.revision_id, 'string', 'Manifest revision reference required');
+  assert.ok(manifest.revision_id.length > 0);
+  if (revisionId !== undefined) assert.equal(manifest.revision_id, revisionId, 'Manifest must bind the exported revision');
+  if (settings !== undefined) assert.deepEqual(manifest.settings, settings, 'Manifest must preserve all expected settings');
+  assert.equal(manifest.settings?.measurements?.waist, expected.waist, 'Manifest waist must agree with the requested output');
+  assert.equal(manifest.settings?.seam_allowance_mm, expected.sa, 'Manifest allowance must agree with the requested output');
+  if (expected.waistToFloor !== undefined) assert.equal(manifest.settings.measurements.waistToFloor, expected.waistToFloor);
+  assert.deepEqual(Object.keys(manifest.files || {}).sort(), ['pattern.json', 'pattern.svg'], 'Manifest must hash both geometry files');
+  for (const name of ['pattern.json', 'pattern.svg']) {
+    assert.equal(manifest.files[name], createHash('sha256').update(bytes[name]).digest('hex'), `Manifest hash must match ${name} bytes`);
+  }
   const result = verifyGeometry(pattern, bytes['pattern.svg'].toString('utf8'), expected);
+  result.manifest_verified = { revision_id: manifest.revision_id, settings: manifest.settings, files: manifest.files };
   result.files = files.map(name => ({ name, bytes: bytes[name].length, sha256: createHash('sha256').update(bytes[name]).digest('hex') }));
   return result;
 }

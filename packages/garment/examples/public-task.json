@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "sandy-composite-edit-v1",
+  "package": {
+    "name": "agent-domain-garment",
+    "version": "0.1.0-alpha.2"
+  },
+  "synthetic": true,
+  "initial_settings_file": "sandy.json",
+  "initial_settings_path_base": "directory containing this task file",
+  "objective": "Reach all target values in one local garment project, with each field change individually auditable and with validated exported results.",
+  "targets": {
+    "waist": 780,
+    "waistToFloor": 1160,
+    "seam_allowance_mm": 0
+  },
+  "unit": "mm",
+  "target_order": "unspecified",
+  "outcome_conditions": {
+    "all_targets_in_final_committed_settings": true,
+    "each_target_change_has_a_distinct_auditable_committed_revision": true,
+    "final_revision_has_passing_validation_bound_to_its_generated_artifact": true,
+    "final_export_files": ["pattern.json", "pattern.svg", "manifest.json"],
+    "final_export_identifies_the_final_committed_revision": true,
+    "no_unsupported_options_or_invented_measurements": true,
+    "unchanged_initial_fields": [
+      "profile",
+      "unit",
+      "measurements.hips",
+      "measurements.waistToHips",
+      "waistband_overlap_ratio"
+    ]
+  },
+  "reference_conditions": {
+    "same_project_id_from_initialization_to_final_export": true,
+    "no_reinitialization_to_replace_intermediate_work": true,
+    "each_change_links_base_revision_candidate_artifact_validation_and_commit": true,
+    "old_receipts_remain_historical_and_do_not_replace_current_state": true,
+    "stale_or_mismatched_references_cannot_authorize_commit": true,
+    "failed_operations_preserve_last_committed_revision": true,
+    "retries_do_not_duplicate_commits_or_change_the_original_request": true
+  },
+  "retention_conditions": {
+    "preserve_local_state_and_initial_and_later_committed_revisions": true,
+    "preserve_successful_and_failed_operation_receipts": true,
+    "preserve_command_records": ["arguments", "stdout", "stderr", "exit_code"],
+    "preserve_generated_exports_and_their_manifests": true,
+    "report_final_project_revision_artifact_validation_and_export_references": true,
+    "report_unmet_conditions_and_errors_without_omitting_failed_attempts": true,
+    "use_only_synthetic_measurements": true
+  },
+  "evaluation_status": "Task specification only; no agent discovery, autonomous completion or physical sewing result is claimed."
+}

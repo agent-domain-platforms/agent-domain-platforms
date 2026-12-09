@@ -20,7 +20,7 @@ class JsonParser(argparse.ArgumentParser):
 def finite(value):
     number = float(value)
     if not math.isfinite(number):
-        raise argparse.ArgumentTypeError("Coordinates must be finite")
+        raise argparse.ArgumentTypeError("Use a finite numeric value")
     return number
 
 
@@ -36,12 +36,13 @@ def parser():
     init = commands.add_parser("init", help="Import one editable SVG plus approval specification")
     init.add_argument("--svg", type=Path, required=True)
     init.add_argument("--spec", type=Path, required=True)
-    patch = commands.add_parser("patch", help="Change text and/or position in one named copy field")
+    patch = commands.add_parser("patch", help="Change text, position, or font size in one named copy field")
     patch.add_argument("--base-revision", required=True)
     patch.add_argument("--field", required=True)
     patch.add_argument("--text")
     patch.add_argument("--x", type=finite)
     patch.add_argument("--y", type=finite)
+    patch.add_argument("--font-size-mm", type=finite, help="Effective font size in page millimetres")
     export = commands.add_parser("export", help="Render the current revision to an immutable PDF artifact")
     validate = commands.add_parser("validate", help="Compare source and exported PDF with the approval specification")
     validate.add_argument("--artifact", required=True)
@@ -97,6 +98,9 @@ def dispatch(args):
     elif args.command == "patch":
         request = {"base_revision": args.base_revision, "field": args.field,
                    "text": args.text, "x": args.x, "y": args.y}
+        # Preserve the alpha.1 fingerprint and receipts when no size was requested.
+        if args.font_size_mm is not None:
+            request["font_size_mm"] = args.font_size_mm
         action = lambda db: store.patch(db, **request)
     elif args.command == "validate":
         request = {"revision": args.revision, "artifact_id": args.artifact}

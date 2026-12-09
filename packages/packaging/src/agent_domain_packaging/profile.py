@@ -274,7 +274,8 @@ def admit(svg_bytes: bytes, spec: dict) -> dict:
         anchor_x=scalar(element.get("x","0"))*transform[0]+transform[4]
         anchor_y=scalar(element.get("y","0"))*transform[3]+transform[5]
         observed_copy.append({"id":identifier,"content_kind":"text","text":element.text or "",
-                              "x_mm":anchor_x,"y_mm":anchor_y,"anchor":inherited.get("text-anchor","start")})
+                              "x_mm":anchor_x,"y_mm":anchor_y,"anchor":inherited.get("text-anchor","start"),
+                              "font_size_mm":scalar(inherited["font-size"])*transform[3]})
     inset=spec["safe_inset_mm"]
     return {"profile":"basic-label-v1","canvas_mm":[width,height],"object_ids":sorted(nodes),
             "copy_fields":observed_copy,"safe_bbox_mm":[cb[0]+inset,cb[1]+inset,cb[2]-inset,cb[3]-inset],
@@ -283,17 +284,31 @@ def admit(svg_bytes: bytes, spec: dict) -> dict:
             "cut_bbox_mm":cb,"cut_corner_radius_mm":radius,"source_sha256":hashlib.sha256(svg_bytes).hexdigest()}
 
 
-def patch_svg(svg_bytes: bytes, spec: dict, field: str, text=None, x=None, y=None) -> bytes:
-    """Edit one declared semantic field; x/y are anchor coordinates in page mm."""
+def patch_svg(svg_bytes: bytes, spec: dict, field: str, text=None, x=None, y=None,
+              font_size_mm=None) -> bytes:
+    """Edit one declared semantic field in page millimetres."""
     admit(svg_bytes,spec)
     if field not in {item["id"] for item in spec["copy"]}:
         raise ValueError("Only declared approved-copy fields may be patched")
     root,_,_,nodes = _parse(svg_bytes)
     if field not in nodes or nodes[field][0].tag!=NS+"text":
         raise ValueError("Target is missing or not simple semantic text; no implicit reconstruction")
-    node,matrix,_ = nodes[field]
-    if text is None and x is None and y is None:
-        raise ValueError("Patch must change text or an anchor coordinate")
+    node,matrix,attrs = nodes[field]
+    if all(value is None for value in (text, x, y, font_size_mm)):
+        raise ValueError("Patch must change text, an anchor coordinate, or font size")
+    if font_size_mm is not None:
+        size = _number(font_size_mm, "font_size_mm")
+        if size <= 0:
+            raise ValueError("font_size_mm must be greater than zero")
+        value = format(size / matrix[3], ".12g")
+        local_size = scalar(value)
+        if local_size <= 0:
+            raise ValueError("font_size_mm is outside the supported SVG numeric range")
+        # Override the target only, including when the previous size was inherited.
+        if local_size != scalar(attrs["font-size"]):
+            node.set("font-size", value)
+        elif text is None and x is None and y is None:
+            return svg_bytes
     if text is not None:
         node.text = _ascii(text,"Replacement text")
     if x is not None:

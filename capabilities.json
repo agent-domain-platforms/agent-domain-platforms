@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "name": "agent-domain-platforms",
-  "release": "0.1.0-alpha.1",
+  "release": "0.1.0-alpha.2",
   "status": "experimental-alpha",
   "description": "Independent domain platforms for external agents composing operations over shared domain state.",
   "selection_instructions": "Read the exact profile, unsupported cases, runtime dependencies and command contract in each capability document before choosing a platform. Discovery and voluntary selection rates have not been established.",
@@ -10,67 +10,75 @@
     {
       "domain": "publishing",
       "name": "agent-domain-publishing",
-      "version": "0.1.0a1",
+      "version": "0.1.0a2",
       "runtime": "python>=3.11",
       "cli": "adp-publishing",
       "capability": "packages/publishing/src/agent_domain_publishing/capability.json",
-      "intent": "Compose record and asset edits, render fixed cards, diagnose overflow, validate, commit and export PDF.",
+      "intent": "Compose record, asset and complete-card placement edits, render fixed cards, diagnose overflow, validate, commit and export PDF.",
       "readme": "packages/publishing/README.md",
       "source": "packages/publishing",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "introduction": "docs/platforms/publishing.md"
     },
     {
       "domain": "weaving",
       "name": "agent-domain-weaving",
-      "version": "0.1.0a1",
+      "version": "0.1.0a2",
       "runtime": "python>=3.10",
       "cli": "adp-weaving",
       "capability": "packages/weaving/src/agent_domain_weaving/capability.json",
-      "intent": "Compose metadata-preserving WIF edits, derive drawdown, compare float policies, validate, commit and export.",
+      "intent": "Compose metadata-preserving WIF threading and treadling edits, derive drawdown, compare float policies, validate, commit and export.",
       "readme": "packages/weaving/README.md",
       "source": "packages/weaving",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "introduction": "docs/platforms/weaving.md"
     },
     {
       "domain": "garment",
       "name": "agent-domain-garment",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0-alpha.2",
       "runtime": "node>=22",
       "cli": "adp-garment",
       "capability": "packages/garment/capability.json",
-      "intent": "Compose constrained Sandy measurement and allowance edits, regenerate geometry, validate seams, commit and export.",
+      "intent": "Compose constrained Sandy waist, waist-to-floor and allowance edits, regenerate geometry, validate seams, commit and export.",
       "readme": "packages/garment/README.md",
       "source": "packages/garment",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "introduction": "docs/platforms/garment.md"
     },
     {
       "domain": "packaging",
       "name": "agent-domain-packaging",
-      "version": "0.1.0a1",
+      "version": "0.1.0a2",
       "runtime": "python>=3.12,<3.14",
       "cli": "adp-packaging",
       "capability": "packages/packaging/capability.json",
-      "intent": "Compose approved label copy and placement edits, render PDF, check safety margins and EAN-13, then commit.",
+      "intent": "Compose approved label copy, placement and font-size edits, render PDF, check safety margins and EAN-13, then commit.",
       "readme": "packages/packaging/README.md",
       "source": "packages/packaging",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "introduction": "docs/platforms/packaging.md"
     },
     {
       "domain": "stained-glass",
       "name": "agent-domain-stained-glass",
-      "version": "0.1.0a1",
+      "version": "0.1.0a2",
       "runtime": "python>=3.11",
       "cli": "adp-stained-glass",
       "capability": "packages/stained-glass/capability.json",
-      "intent": "Compose rectangular-panel scale and shared-seam edits, validate geometry and material areas, commit and export SVG/DXF.",
+      "intent": "Compose rectangular-panel scale, shared-seam and existing-material assignment edits, validate geometry and material areas, commit and export SVG/DXF.",
       "readme": "packages/stained-glass/README.md",
       "source": "packages/stained-glass",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "introduction": "docs/platforms/stained-glass.md"
     }
   ],
   "tested_runtimes": {
     "os": "Windows",
     "python": "3.12.0",
     "node": "24.22.3"
-  }
+  },
+  "publication_status": "candidate; GitHub source and release publication pending authentication",
+  "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+  "catalog": "docs/catalog.md"
 }

@@ -1,11 +1,12 @@
 {
   "$schema_version": 1,
   "name": "agent-domain-weaving",
-  "version": "0.1.0a1",
+  "version": "0.1.0a2",
   "maturity": "alpha",
   "license": "Apache-2.0",
   "task_intents": [
     "check whether a WIF file supports preservation-aware editing",
+    "reassign one warp end to an existing shaft and combine the candidate with a treadling edit",
     "change specified treadling values and verify the result before committing",
     "derive and compare finite and repeating float reports for a fixed revision"
   ],
@@ -46,17 +47,25 @@
     "edit_coordinate_base": 1,
     "float_coordinate_base": 0,
     "draft_refs": ["draft_id", "ref", "kind", "sha256", "parent_revision"],
+    "edit_result": {
+      "input_ref": "exact predecessor snapshot of this edit",
+      "parent_revision": "committed base revision of the candidate",
+      "changes": {"item_fields": ["section", "index", "before", "after"], "sections": ["THREADING", "TREADLING"], "index_base": 1},
+      "changed_cells": "drawdown differences relative to the exact input_ref",
+      "historical_receipts": "Alpha 1 receipts replay in their original shape without input_ref or changes"
+    },
     "artifact_refs": ["artifact_id", "kind", "ref", "sha256", "data"],
     "artifact_sha256_meaning": "input snapshot digest",
     "export_receipt_sha256_meaning": "exported bytes digest",
     "export_formats": ["WIF", "JSON artifact"],
-    "preservation": ["only requested TREADLING numeric tokens change", "no-op preserves all bytes", "source files stay unchanged", "existing outputs are not overwritten"]
+    "preservation": ["only requested THREADING or TREADLING numeric tokens change", "no-op preserves all bytes", "source files stay unchanged", "existing outputs are not overwritten"]
   },
   "commands": {
     "capabilities": {"flags": [], "effects": "describe the versioned CLI without opening a workspace"},
     "inspect": {"one_of": ["--input PATH", "--ref REF", "--draft DRAFT_ID"], "effects": "read input support without state, a stored revision or candidate, or current head"},
     "import": {"required": ["--input PATH"], "optional": ["--sha256 SHA256"], "operation_id_required": true, "effects": "store a source revision"},
-    "patch": {"required": ["--ref REVISION", "--edits JSON"], "operation_id_required": true, "effects": "store a candidate from the current committed revision without updating the head"},
+    "rethread": {"required": ["--ref REF", "--end N", "--shaft N"], "ref_accepts": ["current head revision", "candidate based on current head"], "operation_id_required": true, "effects": "store a candidate with one existing warp end reassigned; leave head unchanged"},
+    "patch": {"required": ["--ref REF", "--edits JSON"], "ref_accepts": ["current head revision", "candidate based on current head"], "operation_id_required": true, "effects": "store a candidate with the requested pick-to-treadle assignments; leave head unchanged"},
     "derive": {"required": ["--ref REF"], "operation_id_required": true, "effects": "store a drawdown artifact for a revision or candidate"},
     "artifact": {"required": ["--artifact ARTIFACT_ID"], "effects": "read an existing artifact"},
     "verify": {"required": ["--ref REF"], "optional": ["--drawdown ARTIFACT_ID", "--periodic-ends", "--periodic-picks", "--max-float N"], "operation_id_required": true, "effects": "store validation tied to the exact reference and input hash; inspect data.passed"},
@@ -68,12 +77,22 @@
     "lookup": "status --operation-id ID",
     "same_id_and_request": "replay the recorded result or attempt to resume a pending export",
     "same_id_different_request": "reject with a conflict",
-    "failed_validation": "record data.passed=false and preserve the last committed revision"
+    "failed_validation": "record data.passed=false and preserve the last committed revision",
+    "errors": {
+      "INVALID_END": "inspect draft dimensions and choose an existing 1-based end",
+      "INVALID_SHAFT": "choose an existing 1-based shaft",
+      "STALE_REVISION": "inspect the current head, review changes and build a candidate from the new head",
+      "ARTIFACT_MISMATCH": "derive for the exact candidate ref before verifying",
+      "EVIDENCE_MISMATCH": "verify the exact candidate ref and digest before committing",
+      "VALIDATION_FAILED": "inspect reported violations; branch from an earlier candidate or the current head",
+      "OPERATION_ID_CONFLICT": "query the stored receipt; use a new ID for a different request"
+    }
   },
   "examples": {
     "source": "examples/repeat-boundary.wif",
     "origin": "synthetic",
-    "recovery": "patch pick 2 to treadle 1; check limit 2 with both axes repeated; retry from the source with pick 4 to treadle 4",
+    "worked_example": "README.md",
+    "consumer_task": "examples/shaft-reassignment-task.md",
     "audit": "derive the source drawdown and reuse it for finite and periodic policies"
   },
   "verification": {

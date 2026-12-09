@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "release_candidate": "alpha.2",
+  "model": "gpt-6.2-sol",
+  "scope": [
+    "The independent consumer agents used gpt-6.2-sol on Windows. Each trial used a named local candidate archive installed into a fresh consumer environment. The reported hashes identify the bytes consumed by each trial.",
+    "These results summarize the public documents, synthetic inputs and task constraints identified in the retained records. Verbatim prompt transcripts are unavailable across the full set of trials.",
+    "A named local installation measures use of the supplied package and CLI composition. Internet discovery, competitive selection, adoption, and physical manufacturing were outside the scope. The candidate evidence was collected before a GitHub Release or hosted CI run existed.",
+    "Evidence paths and SHA-256 digests refer to retained local records. They are repository-relative trace references. This summary is the public record."
+  ],
+  "public_distribution_verified": false,
+  "hosted_ci_verified": false,
+  "trials": [
+    {
+      "domain": "Publishing",
+      "trial": 1,
+      "verdict": "Completed",
+      "archive": {
+        "name": "agent_domain_publishing-0.1.0a2-py3-none-any.whl",
+        "sha256": "ce7d465631233e37b381e872ffed98b49f754fa72fa0fc1907cf3baedc389f9b"
+      },
+      "runtime": "Windows, Python 3.12.0 and Typst 0.15.1",
+      "recorded_context": "Public README, capability JSON and preassigned synthetic slot-swap task. The report excludes implementation code and tests.",
+      "task": "Correct SKU-A copy and image, exchange product card slots, and deliver the rendered catalog.",
+      "composition": "Patch SKU-A name and image → validate → swap slots → patch description → validate → commit → export and inspect.",
+      "events": [
+        "The swap preserved the product data digest and changed the candidate digest. The pre-swap validation was rejected at commit with VALIDATION_STALE (exit 1).",
+        "The 100-uppercase-W description failed validation with DESCRIPTION_OVERFLOW (exit 0 with passed=false) at the right card. Commit returned VALIDATION_FAILED (exit 1). Both failures preserved the initial HEAD.",
+        "The consumer's first independent PDF script exited 1 because it omitted the leading slash from PDF image resource names. The script was corrected and passed on rerun."
+      ],
+      "retries": "Used the approved alternate description and fresh evidence. The exact commit replay and status receipt matched the original, with one revision increment.",
+      "independent_check": "The A4 PDF parser and render confirmed left SKU-B and right SKU-A, one occurrence each, approved SKU-A copy and image, preserved SKU, price and specifications, unchanged SKU-B content and decoded pixels, and unchanged slot frames. Decoded 700 × 300 RGB pixels matched the approved PNGs. The file digest matched validation and export.",
+      "outputs": [
+        {
+          "file": "pdf-5359c60090ec63a462a981b36acc91b9ac1102ab64c6d636385937350ea23e99.pdf",
+          "sha256": "5359c60090ec63a462a981b36acc91b9ac1102ab64c6d636385937350ea23e99",
+          "kind": "final"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".release-validation/consumer-publishing/report.md",
+          "sha256": "eb1cf6ba36540be5efb61d9f200ad14aec34ad433ca63c2577dd9189101af226"
+        },
+        {
+          "path": ".release-validation/consumer-publishing/report.json",
+          "sha256": "72d4942b8da62da028f74b49ada146a2f1d4b189eb2baa338b71dafa7ae77b79"
+        },
+        {
+          "path": ".release-validation/consumer-publishing/commands.jsonl",
+          "sha256": "243dcfa87e582166500fecf1a4fb4b696d341eb32b8292f4ffa3f5dc736973a0"
+        },
+        {
+          "path": ".release-validation/consumer-publishing/install.log",
+          "sha256": "6f7bd63386acce301185bee4268f81882f738f93a1bada87e7a20e335ccf21f7"
+        },
+        {
+          "path": ".release-validation/consumer-publishing/independent-pdf.json",
+          "sha256": "74cbfd22ac17675d4450456ab847ff8a97c1203f9150ed6c3279396edfa5b33b"
+        },
+        {
+          "path": ".release-validation/consumer-publishing/pdf-check.log",
+          "sha256": "b2d13430d50eec6894ba44c74dfb961135143a53bf7cff7be79e4e2a9c1bfec3"
+        }
+      ]
+    },
+    {
+      "domain": "Weaving",
+      "trial": 1,
+      "verdict": "Completed with UTF-8 help workaround",
+      "archive": {
+        "name": "agent_domain_weaving-0.1.0a2-py3-none-any.whl",
+        "sha256": "dbb7880ba497dcfc43bcb8b52c56442507c6da071608aae308214a485006e781"
+      },
+      "runtime": "Windows, Python 3.12.0",
+      "recorded_context": "Public README, capability card, supplied synthetic shaft-reassignment task and WIF, and installed CLI.",
+      "task": "Move warp end 3 from shaft 3 to shaft 1, choose a treadle for pick 2 that satisfies the repeat float policy, and export the WIF.",
+      "composition": "Import → rethread → branch pick changes → derive drawdown → verify cyclic floats → commit → export.",
+      "events": [
+        "Default redirected CP949 help for rethread exited 1 with UnicodeEncodeError for U+2013. Top-level help and capabilities worked. Setting PYTHONIOENCODING=utf-8 made all inspected subcommand help usable without changing the wheel.",
+        "The README table referred to a commit --max-float flag. The installed flag was on verify, which produced the evidence ID consumed by commit.",
+        "Treadle 1 produced an unbounded face float on the fourth warp end. Commit returned VALIDATION_FAILED (exit 2). Trying that proof on the treadle 4 candidate returned EVIDENCE_MISMATCH (exit 2). Both preserved HEAD."
+      ],
+      "retries": "Treadle 4 passed with fresh evidence. Exact patch, commit and export replays returned the original results and identifiers. Commit replay preserved HEAD.",
+      "independent_check": "Independent WIF parsing and cyclic calculations of both faces matched the drawdown and every float record for both candidates. The accepted rows were 1011, 1010, 0101, 1011. Maximum bounded run was 3, with zero unbounded runs and violations. Only bytes at offsets 677 and 735 changed, and the input digest was preserved.",
+      "outputs": [
+        {
+          "file": "edited.wif",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66",
+          "kind": "final"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".release-validation/consumer-weaving/report.md",
+          "sha256": "c0ead1151be0039af55ed1a75b4c64b750dc2bb42c5e32ff9506517d19317f5b"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/report.json",
+          "sha256": "a67362585fcf186e9ff5fb2a4a59844df17538d94ed56a5c5222cad39efe38f5"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/commands.jsonl",
+          "sha256": "943f8d3ce5562d052484b08e5ebe05ed465ca925edbaf83ad2136bc6e8101852"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/03-install.json",
+          "sha256": "5a5488a763b2de34becec275ee566fe22a843f246cd425ef5d6dafeb4ace2150"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/input-sha256.json",
+          "sha256": "4febe5932e689dbcc9a7825268929cdd9313ea775d68ddef5739a2f8c0ccb8fc"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/help-rethread.json",
+          "sha256": "9490db1022e01554bce6cacc948aaf7f694c12fde877e190c0487c19c175ee85"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/help-utf8-rethread.json",
+          "sha256": "5a3bd1a8dd06d9d24aea7b417fcc012133497c1014863c7ee1278b89f6ef3c88"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/accepted-drawdown.json",
+          "sha256": "d84513943718ca94ba8d02ad1367e049972df2bbf17796bab61403d21f521c65"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/accepted-float.json",
+          "sha256": "d21864bbe544940850596671ba26b9711d40769175c0a6e06ccda10ceabd38b2"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/rejected-drawdown.json",
+          "sha256": "88ce851898ff81ee9d62896a77f12713162a518815480f464f92a994c29c024e"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/rejected-float.json",
+          "sha256": "94ed6ec026dafe8f3b54f0029c11bedf1ec59b01eff3c3108bec1760a346b7b9"
+        }
+      ]
+    },
+    {
+      "domain": "Garment",
+      "trial": 1,
+      "verdict": "Original 5 mm requirement unsupported",
+      "archive": {
+        "name": "agent-domain-garment-0.1.0-alpha.2.tgz",
+        "sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490"
+      },
+      "runtime": "Windows x64, PowerShell 7.7.0, Node.js 24.22.3, npm 11.6.2, Python 3.12.0 for geometry checks",
+      "recorded_context": "Public README, capability, synthetic Sandy example and installed CLI. Both trials began from a clean project and used the named tarball.",
+      "task": "Set waist-to-floor input to 1180 mm, waist to 790 mm and seam allowance to 5 mm.",
+      "composition": "Initialize → edit, regenerate, validate and commit length → repeat for waist → attempt seam allowance edit → export the last supported revision.",
+      "events": [
+        "npm installation exited 0 with a lodash.get deprecation warning.",
+        "The length candidate's artifact and validation were rejected against the waist candidate with ARTIFACT_STALE and VALIDATION_MISMATCH (exit 1). Status and inspection confirmed the previous committed revision was preserved.",
+        "The 5 mm edit and its same-ID retry each returned UNSUPPORTED_PROFILE (exit 1). Supported seam allowances were 0 and 10 mm. The failed receipt was available and the committed 10 mm revision was preserved."
+      ],
+      "retries": "The successful waist commit replay returned the same result. The original 5 mm requirement remained unmet.",
+      "independent_check": "The partial SVG and JSON confirmed the 790 mm waist equivalent, 1180 mm length input and 590 mm nominal finished length. The 10 mm seam offsets persisted on the skirt waist, sides and waistband, with an 11.8 mm hem offset.",
+      "outputs": [
+        {
+          "file": "manifest.json",
+          "sha256": "7f09df4ec3ab73865a1d415a96ad2ef22166c975e41b6fdaea54f63d78482401",
+          "kind": "partial_10_mm"
+        },
+        {
+          "file": "pattern.json",
+          "sha256": "57b1a51a8541c7fbb306da51d2be2ae22e456858f6208227b8a4d138ef0892f0",
+          "kind": "partial_10_mm"
+        },
+        {
+          "file": "pattern.svg",
+          "sha256": "23ac384809ec3eee4b80594ab58eacb3f2e34c3b116f7f3622da99b3ed2d8df5",
+          "kind": "partial_10_mm"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".release-validation/consumer-garment/report.md",
+          "sha256": "1e62d4b5aa8d1bf692c33ecc6dccdd56f6ee6e59dd9ab89aa9ce2fd09d906329"
+        },
+        {
+          "path": ".release-validation/consumer-garment/report.json",
+          "sha256": "b39f73bfb3c9c80222d079ede79ed4b593a508d2c3f6db6f4d2556f965be1906"
+        },
+        {
+          "path": ".release-validation/consumer-garment/trial-1-report.json",
+          "sha256": "89f59c885ffde930889a57c70f10bd93ec856adb51cbc097d7b8a7d03a36e4d7"
+        },
+        {
+          "path": ".release-validation/consumer-garment/commands.jsonl",
+          "sha256": "a8da7db3a30952619cd926c5156d8567712017ea64e22bb3bfbf33d99a507200"
+        },
+        {
+          "path": ".release-validation/consumer-garment/install.log",
+          "sha256": "ac532171ec836f10819baa496b1a4fbe85bb0106a2e58317642d7ba90b3903bc"
+        }
+      ]
+    },
+    {
+      "domain": "Garment",
+      "trial": 2,
+      "verdict": "Completed with separately requested 0 mm condition",
+      "archive": {
+        "name": "agent-domain-garment-0.1.0-alpha.2.tgz",
+        "sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490"
+      },
+      "runtime": "Windows x64, PowerShell 7.7.0, Node.js 24.22.3, npm 11.6.2, Python 3.12.0 for geometry checks",
+      "recorded_context": "Public README, capability, synthetic Sandy example and installed CLI. Both trials began from a clean project and used the named tarball.",
+      "task": "Repeat from the same synthetic input with waist-to-floor 1180 mm and waist 790 mm. The separate request changed the seam allowance target to 0 mm.",
+      "composition": "Initialize a separate state → edit, regenerate, validate and commit each of length, waist and allowance → export the committed revision.",
+      "events": [
+        "The length candidate's artifact and validation were rejected against the waist candidate with ARTIFACT_STALE and VALIDATION_MISMATCH (exit 1). Status and inspection confirmed the previous committed revision was preserved."
+      ],
+      "retries": "Immediate exact commit replays returned the same revision and left the state file digest unchanged.",
+      "independent_check": "The manifest linked the confirmed evidence and target inputs. Independent SVG and JSON sewing and fold coordinates agreed within 0.0051 mm per coordinate. The 790 mm waist equivalent, 540 mm skirt radius length, 50 mm finished waistband width, 590 mm nominal finished length and 813.7 mm waistband length with overlap were checked. Both exports had zero seam allowance paths.",
+      "outputs": [
+        {
+          "file": "manifest.json",
+          "sha256": "382709b103fe18be517d184cfafae5a07ed6741e9729050f449ed9ce765ac9d9",
+          "kind": "final"
+        },
+        {
+          "file": "pattern.json",
+          "sha256": "33632749311e74c88c7726cf3e5fab675da7fd2a0ebff4d202a2b7f7cd674f48",
+          "kind": "final"
+        },
+        {
+          "file": "pattern.svg",
+          "sha256": "723d7d0fc431a6860c4c98107e8704e0cfe4667e8500d208f93deb4a5d89d066",
+          "kind": "final"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".release-validation/consumer-garment/report.md",
+          "sha256": "1e62d4b5aa8d1bf692c33ecc6dccdd56f6ee6e59dd9ab89aa9ce2fd09d906329"
+        },
+        {
+          "path": ".release-validation/consumer-garment/report.json",
+          "sha256": "b39f73bfb3c9c80222d079ede79ed4b593a508d2c3f6db6f4d2556f965be1906"
+        },
+        {
+          "path": ".release-validation/consumer-garment/trial-2/report.json",
+          "sha256": "0713dcea67a2cfb486f0ead1b0f1010443c6442d3dfd327af7d14b3c6f62ae34"
+        },
+        {
+          "path": ".release-validation/consumer-garment/trial-2/commands.jsonl",
+          "sha256": "c4fc7046920ce004568ef0f584c0a5743a9766e4c89f65668b5e61ea4691d4d2"
+        },
+        {
+          "path": ".release-validation/consumer-garment/install.log",
+          "sha256": "ac532171ec836f10819baa496b1a4fbe85bb0106a2e58317642d7ba90b3903bc"
+        }
+      ]
+    },
+    {
+      "domain": "Packaging",
+      "trial": 1,
+      "verdict": "Completed",
+      "archive": {
+        "name": "agent_domain_packaging-0.1.0a2-py3-none-any.whl",
+        "sha256": "30afd7ebd55cb495db542fde2f607e16ba1fa5b14c23d98da208c1b59638c804"
+      },
+      "runtime": "Windows, Python 3.12.0",
+      "recorded_context": "Public README, capability descriptor, synthetic consumer task, SVG and approved-copy JSON. The report excludes source, development installation, internal tests, regression expectations and implementer reports.",
+      "task": "Replace the label product name with BOTANICAL HAND SOAP REFILL, keep the safe area and other label elements intact, and deliver the PDF plus reopenable CLI state.",
+      "composition": "Import → patch approved copy → render and validate → adjust font size → render and validate → commit → export and independently inspect.",
+      "events": [
+        "The 5 mm candidate put the right glyph edge at 110.345 mm beyond the 106 mm safe-area edge. Validation reported TEXT_UNSAFE and commit returned VALIDATION_FAILED (exit 2), preserving the committed revision.",
+        "A 4.65 mm candidate passed. The consumer selected 4.6 mm for greater clearance within the 4.25 mm minimum constraint.",
+        "The log records three entries each for OPERATION_CONFLICT, STALE_VALIDATION and STALE_ARTIFACT (exit 2). These are log entry counts. Changed arguments under an existing operation ID and earlier evidence against the latest candidate were rejected. The stale evidence attempts left the confirmed revision intact.",
+        "The barcode edit probe returned INVALID_PATCH (exit 2) and preserved state.",
+        "The consumer audit was corrected for a PDFium argument and to inspect fonts that painted text. The unused Times-Roman resource paints no text. The package was unchanged."
+      ],
+      "retries": "Exact size patch and commit replays returned the original results. Fresh evidence was attached to the 4.6 mm candidate before commitment and export.",
+      "independent_check": "An independently opened 120 × 100 mm PDF confirmed each text field occupied one line and used Helvetica. Glyph and 600 dpi pixel bounds were inside the safe area. Drawing-operator and raster comparisons confined changes to the product name. An independent barcode crop decoded EAN-13 2345678901234. The exported hash matched the artifact tied to validation and commitment.",
+      "outputs": [
+        {
+          "file": "refill-label-final.pdf",
+          "sha256": "066326b243866f91e098471cafa353baf24d9b42deefa583c95b5cdf33c5ba54",
+          "kind": "final"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".release-validation/consumer-packaging/report.md",
+          "sha256": "103d6b900834bb1b8bc4ac7f821833189ed359330b11951d4e4bb8b2f41ae5e4"
+        },
+        {
+          "path": ".release-validation/consumer-packaging/report.json",
+          "sha256": "4bd04a7a552cf2e5b4050db89a2424d238725224fefda90524d6c297bec92450"
+        },
+        {
+          "path": ".release-validation/consumer-packaging/commands.jsonl",
+          "sha256": "7963190dc93f3f0c8dc97258902b5d066e14dba7d3a595991a5bf807b23b40a4"
+        },
+        {
+          "path": ".release-validation/consumer-packaging/installation.log",
+          "sha256": "8fb81d12ed115c57a2c2358602babccf50513eb24085b1cebe4eb74a246fb1a9"
+        },
+        {
+          "path": ".release-validation/consumer-packaging/pip.log",
+          "sha256": "92419c0b0f61be461fd8885e634b551a07d02a5f962488429fa77189e8a23900"
+        },
+        {
+          "path": ".release-validation/consumer-packaging/runtime.json",
+          "sha256": "6843029c41249557672dd9b0098143cb18134523dd2d0c1a2b9463a6bd4974e3"
+        },
+        {
+          "path": ".release-validation/consumer-packaging/label-preview.png",
+          "sha256": "62ea2cd3e97d3d589cb3b5699f90509d03ea60dd6be042b677ef526dab44c7f1"
+        },
+        {
+          "path": ".release-validation/consumer-packaging/barcode-pixels.png",
+          "sha256": "fdcdc4ba0d3675b0a06395f536cbf808c5239d2214a55736e95a995e0db0e213"
+        }
+      ]
+    },
+    {
+      "domain": "Stained glass",
+      "trial": 1,
+      "verdict": "Completed with an SVG wording defect",
+      "archive": {
+        "name": "agent_domain_stained_glass-0.1.0a2-py3-none-any.whl",
+        "sha256": "239271fa2ad66dd62b048a2c9a464ba119da747807ac82f167f0ef6408f80b06"
+      },
+      "runtime": "Windows x64, Python 3.12.0",
+      "recorded_context": "Named non-editable wheel, public README and capability JSON, the public material-recovery task and two-rectangles JSON, and installed CLI help and capability response. The README demonstrated the same workflow.",
+      "task": "Move seam-1 to x = 80 mm, recover the failed material-cap candidate by reassigning left, and export SVG and DXF.",
+      "composition": "Initialize → move seam → validate and attempt commit → reassign left from amber to blue → validate → commit → query areas → export.",
+      "events": [
+        "Moving the seam put 4,800 mm² of amber over its 4,200 mm² cap. Validation returned valid=false with MATERIAL_AREA_LIMIT. Commit returned VALIDATION_FAILED (exit 1).",
+        "Submitting the source candidate's evidence with the reassigned candidate returned VALIDATION_MISMATCH (exit 1). Both rejected commits preserved the original HEAD response and the composition preserved the source candidate.",
+        "The original SVG description said “See provenance sidecar.” The clean export directory contained only the SVG and DXF, and the export receipts gave no sidecar path. The geometry and assigned materials passed the independent check."
+      ],
+      "retries": "The same-ID and same-input material reassignment returned the original candidate and the status receipt matched. Fresh validation with the same amber and blue caps of 4,200 and 6,000 mm² passed and one commit advanced HEAD.",
+      "independent_check": "Independent SVG XML and DXF group-record parsing confirmed millimeters, closed pieces in a 100 × 60 mm panel, a full-height shared seam at x = 80 mm, and zero gap and overlap. The emitted vertices gave 4,800 and 1,200 mm² of blue pieces. The committed catalog and area query included amber at zero and blue at 6,000 mm².",
+      "outputs": [
+        {
+          "file": "art_cc226b9cbaf57c496dd606113f1fe6fb11ab861301963eb4693e81ad5bc829e1.svg",
+          "sha256": "3b2eea18e31a93f54486ce0e49038010f9d63caa8fdb94ad045270b203592290",
+          "kind": "final"
+        },
+        {
+          "file": "art_74984471b7c382231e5a0219c066a2b91bcfb751cbd8d2f3f28efb65d7d7066a.dxf",
+          "sha256": "523a5ab0d505070002beac1623ec5cda59842a7dc3945ae501cc5eec5d36b187",
+          "kind": "final"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".release-validation/consumer-stained-glass/report.md",
+          "sha256": "3d33d36dd3de3064ad2ef96a12b5844c3bab0519818dd305641e5eb69b000560"
+        },
+        {
+          "path": ".release-validation/consumer-stained-glass/report.json",
+          "sha256": "c396de5f2849c176c2a9edc70f8a43caed53889313c266fc6d6668c5686b9cfd"
+        },
+        {
+          "path": ".release-validation/consumer-stained-glass/commands.jsonl",
+          "sha256": "4f1c046f5041387b1e64982e4d1472bbc8be145c70ae707efdd2003219b705d2"
+        },
+        {
+          "path": ".release-validation/consumer-stained-glass/workflow.json",
+          "sha256": "9416763db5aa3f45cf8c114a5a3b96a00a40dadf6f3c8e9f25b9f0cb50bd5740"
+        }
+      ]
+    }
+  ],
+  "follow_up_revalidation": [
+    {
+      "domain": "Weaving",
+      "status": "passed",
+      "original_trial": 1,
+      "condition": "Same-consumer rebuilt-archive recheck",
+      "archive": {
+        "name": "agent_domain_weaving-0.1.0a2-py3-none-any.whl",
+        "sha256": "de21ec5d0a5062fafb18eb7da860e4c8f91ad29c57b817e53fdf851fcc96250c"
+      },
+      "runtime": "Windows, Python 3.12, fresh virtual environment and workspace",
+      "findings": [
+        "With PYTHONIOENCODING=cp949 and piped stdout and stderr, rethread, verify and commit help each exited 0 with help text and empty stderr. The README and installed help agree that verify takes --max-float and commit takes --evidence.",
+        "The same WIF and task again rejected the treadle 1 candidate with VALIDATION_FAILED and its stale proof with EVIDENCE_MISMATCH (exit 2 in both cases). HEAD was preserved. Treadle 4 passed with a maximum float of 3 crossings. Exact patch, commit and export retries returned the original results.",
+        "Independent parsing reproduced both drawdowns and all float runs. The WIF changed from the input only at offsets 677 and 735. The WIF and all four derived artifacts are byte-identical to the first trial."
+      ],
+      "outputs": [
+        {
+          "file": "edited.wif",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66",
+          "comparison_to_original": "Byte-identical"
+        },
+        {
+          "file": "accepted-drawdown.json",
+          "sha256": "d84513943718ca94ba8d02ad1367e049972df2bbf17796bab61403d21f521c65",
+          "comparison_to_original": "Byte-identical"
+        },
+        {
+          "file": "accepted-float.json",
+          "sha256": "d21864bbe544940850596671ba26b9711d40769175c0a6e06ccda10ceabd38b2",
+          "comparison_to_original": "Byte-identical"
+        },
+        {
+          "file": "rejected-drawdown.json",
+          "sha256": "88ce851898ff81ee9d62896a77f12713162a518815480f464f92a994c29c024e",
+          "comparison_to_original": "Byte-identical"
+        },
+        {
+          "file": "rejected-float.json",
+          "sha256": "94ed6ec026dafe8f3b54f0029c11bedf1ec59b01eff3c3108bec1760a346b7b9",
+          "comparison_to_original": "Byte-identical"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".release-validation/consumer-weaving/recheck/report.md",
+          "sha256": "9d022c6c4eadaf4fe4bcddad887302cde59ae46c68ebab9cbfa6606c22cab1fe"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/recheck/report.json",
+          "sha256": "66bb8ee8946320deaaad6eecde374004916f799294a38df1a734ba43ede19100"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/recheck/commands.jsonl",
+          "sha256": "5893880cef7cb6f6e76203f83248eba4a30e935d38ec460c7a72120b116936b5"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/recheck/help-rethread.json",
+          "sha256": "d0ced5d14385336bbf92343398a539bfa41897b6e300a268bf64f2446981f324"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/recheck/help-verify.json",
+          "sha256": "9ab00c749a75b87922e97d0df8f7278082d52c9856063f22ed9ad07390a1fc21"
+        },
+        {
+          "path": ".release-validation/consumer-weaving/recheck/help-commit.json",
+          "sha256": "1ea1a332e17336d7d458efd07876553348082765a32368304e33ab1b720bda6b"
+        }
+      ]
+    },
+    {
+      "domain": "Stained glass",
+      "status": "passed",
+      "original_trial": 1,
+      "condition": "Same-consumer rebuilt-archive recheck",
+      "archive": {
+        "name": "agent_domain_stained_glass-0.1.0a2-py3-none-any.whl",
+        "sha256": "d76bdbe9e29d1f054fda5f118edb62a6a7d49e565ab672bde7535db869ea7d5b"
+      },
+      "runtime": "Windows x64, Python 3.12.0, fresh virtual environment and non-editable install",
+      "findings": [
+        "The rebuilt SVG description omits the reference to a provenance sidecar. Both SVG and DXF have new hashes. Independent parsing confirmed the same millimeter units, 100 × 60 mm panel, closed pieces, shared seam at x = 80 mm, zero gap or overlap, and blue piece areas of 4,800 and 1,200 mm². The committed catalog retained amber at zero and blue at 6,000 mm².",
+        "The same synthetic task again exercised the amber cap rejection and stale evidence rejection. Commit returned VALIDATION_FAILED and VALIDATION_MISMATCH (exit 1 in both cases), preserving HEAD. Reassignment replay and status returned the original candidate and receipt. Fresh matching validation led to one commit.",
+        "A consumer harness preparation attempt failed to parse a PowerShell method call before running any CLI commands. The subsequent workflow and independent checks passed."
+      ],
+      "outputs": [
+        {
+          "file": "art_b2685c142691c863569a1640ceadfc3c1f86901f70f43b21037b676f58972395.svg",
+          "sha256": "652d9c64158027bc129b0df5836606b27ed01996d94a5b153f0834cb6b219371",
+          "comparison_to_original": "New bytes, same parsed geometry and materials"
+        },
+        {
+          "file": "art_effa61fbfd2d4f69ff4aec519fc962b704eeda8ffe0d80fc99eb2ae0f5090aac.dxf",
+          "sha256": "907c42476b83a040ce28fec84115e35ab7a743bf013c7dae1d08dde084142dd0",
+          "comparison_to_original": "New bytes, same parsed geometry and materials"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".release-validation/consumer-stained-glass/recheck/report.md",
+          "sha256": "c767c55c881931d335694849ca5767ced8ffa9be1cd78237e8b20d09a1934337"
+        },
+        {
+          "path": ".release-validation/consumer-stained-glass/recheck/report.json",
+          "sha256": "055ebe537be7ada7f4b022b3f90f62e8c0970f3b44dc5a4d91605a6a8dc25599"
+        },
+        {
+          "path": ".release-validation/consumer-stained-glass/recheck/commands.jsonl",
+          "sha256": "5ed440f61c2d20c72904186936c0f098617f3809b2af5b3e6a658815bdb2d0f1"
+        }
+      ]
+    }
+  ]
+}

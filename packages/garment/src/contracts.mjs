@@ -59,11 +59,14 @@ export function checkSettings(settings) {
 }
 
 export function settingsAfterEdit(settings, field, suppliedValue) {
-  const result = structuredClone(settings);
-  requireThat(['waist', 'seam_allowance_mm'].includes(field), 'INVALID_INPUT', 'The requested field is not editable.', { field });
+  const editableMeasurements = ['waist', 'waistToFloor'];
+  const isMeasurement = editableMeasurements.includes(field);
+  requireThat(isMeasurement || field === 'seam_allowance_mm',
+    'INVALID_INPUT', 'The requested field is not editable.', { field });
   const value = typeof suppliedValue === 'number' ? suppliedValue : NaN;
   requireThat(Number.isFinite(value), 'INVALID_INPUT', 'A finite number in mm is required.', { field });
-  if (field === 'waist') result.measurements.waist = value;
+  const result = structuredClone(settings);
+  if (isMeasurement) result.measurements[field] = value;
   else result.seam_allowance_mm = value;
   return checkSettings(result);
 }

@@ -7,9 +7,12 @@ SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
 import copy
+from contextlib import closing
+import hashlib
 import json
 import math
 import os
+import sqlite3
 from pathlib import Path
 import subprocess
 import sys
@@ -95,8 +98,14 @@ class CLIWorkflowTests(unittest.TestCase):
     def validate(self, candidate, maximum=None, operation_id=None):
         args = ["validate", "--candidate", candidate, "--operation-id", operation_id or self.operation("validate")]
         if maximum is not None:
-            args.extend(["--material-max", f"amber={maximum}"])
+            limits = maximum if isinstance(maximum, dict) else {"amber": maximum}
+            for material, area in sorted(limits.items()):
+                args.extend(["--material-max", f"{material}={area}"])
         return self.cli(*args)["result"]
+
+    def reassign(self, reference, piece="left", material="blue", operation_id=None, error=None):
+        return self.cli("reassign-material", "--base", reference, "--piece", piece, "--material", material,
+                        "--operation-id", operation_id or self.operation("reassign"), error=error)
 
     def commit(self, candidate, validation, operation_id=None, error=None):
         return self.cli("commit", "--candidate", candidate, "--validation", validation, "--operation-id", operation_id or self.operation("commit"), error=error)
@@ -159,6 +168,13 @@ class CLIWorkflowTests(unittest.TestCase):
                 self.assertEqual(check["metrics"]["contour_count"], 2)
                 self.assertAlmostEqual(check["metrics"]["net_area_mm2"], expected["panel_size"][0] * expected["panel_size"][1], places=6)
                 self.assertEqual(set(check["metrics"]["piece_areas_mm2"]), {"left", "right"})
+                material_areas = {}
+                for piece in expected["pieces"]:
+                    xs, ys = zip(*piece["outer"])
+                    area = (max(xs) - min(xs)) * (max(ys) - min(ys))
+                    material = piece["material_id"]
+                    material_areas[material] = material_areas.get(material, 0) + area
+                self.assertEqual(check["metrics"]["material_areas_mm2"], material_areas)
                 # Guard against treating an exporter's own metadata as geometry truth.
                 wrong = self.expected(expected["panel_size"][0], expected["panel_size"][1], expected["shared_seams"][0]["points_mm"][0][0] + 1)
                 self.assertIs(reader(path, wrong)["ok"], False)
@@ -346,6 +362,134 @@ class CLIWorkflowTests(unittest.TestCase):
                 check = reader(exported["result"]["path"], expected)
                 self.assertIs(check["ok"], True, check)
                 self.assertAlmostEqual(check["metrics"]["piece_areas_mm2"]["left"], 3e-5, delta=1e-14)
+
+    def test_reassign_material_only_preserves_geometry_and_refreshes_exports(self):
+        initial = self.initialize()
+        original = self.cli("inspect", "--ref", initial)["result"]["model"]
+        old_artifacts = self.assert_exports(initial, self.expected())
+        response = self.reassign(initial)["result"]
+        self.assertEqual(response["base_revision"], initial)
+        self.assertIsNone(response["source_candidate"])
+        self.assertEqual(response["changed_pieces"], ["left"])
+        self.assertEqual(response["operation"], {"command": "reassign-material", "piece": "left", "from_material": "amber", "to_material": "blue"})
+        expected = copy.deepcopy(original)
+        next(piece for piece in expected["pieces"] if piece["id"] == "left")["material_id"] = "blue"
+        inspected = self.cli("inspect", "--ref", response["candidate"])["result"]
+        self.assertEqual(inspected["model"], expected, "Only the selected material label may change")
+        self.assertEqual(inspected["model_hash"], response["model_hash"])
+        self.assertEqual(set(inspected["objects"]["material_ids"]), {"amber", "blue"})
+        self.assertEqual(self.head(), initial)
+        revision = self.checked_commit(response["candidate"], maximum={"amber": 4200, "blue": 6000})
+        report = self.assert_areas(revision, amber=0, blue=6000)
+        self.assertEqual(report["piece_areas_mm2"], {"left": 3600, "right": 2400})
+        self.assertEqual(self.cli("inspect", "--ref", initial)["result"]["model"], original)
+        new_artifacts = self.assert_exports(revision, expected)
+        statuses = {a["artifact"]: a for a in self.cli("status")["result"]["artifacts"]}
+        self.assertTrue(all(statuses[a["artifact"]]["current"] is False for a in old_artifacts))
+        self.assertTrue(all(statuses[a["artifact"]]["current"] is True for a in new_artifacts))
+        for artifact in new_artifacts:
+            with self.subTest(format=artifact["format"]):
+                # Deliberately relabel the serialized output: the independent
+                # aggregator must report actual labels, not expected-model labels.
+                path = Path(artifact["path"])
+                altered = self.directory / f"relabeled.{artifact['format']}"
+                text = path.read_text(encoding="utf-8")
+                self.assertIn("blue", text)
+                altered.write_text(text.replace("blue", "amber"), encoding="utf-8")
+                reader = verify_svg if artifact["format"] == "svg" else verify_dxf
+                check = reader(altered, expected)
+                self.assertIs(check["ok"], False)
+                self.assertEqual(check["metrics"]["material_areas_mm2"], {"amber": 6000})
+
+    def test_reassign_failed_seam_candidate_satisfies_the_same_material_limits(self):
+        initial = self.initialize()
+        source = self.move(initial, 80)
+        source_model = self.cli("inspect", "--ref", source)["result"]["model"]
+        caps = {"amber": 4200, "blue": 6000}
+        failed = self.validate(source, maximum=caps)
+        self.assertIs(failed["valid"], False)
+        self.assertIn("MATERIAL_AREA_LIMIT", [v["code"] for v in failed["violations"]])
+        self.commit(source, failed["validation"], error="VALIDATION_FAILED")
+        response = self.reassign(source)["result"]
+        self.assertEqual(response["source_candidate"], source)
+        self.assertEqual(response["base_revision"], initial)
+        self.assertEqual(response["changed_pieces"], ["left"])
+        expected = self.expected(seam=80)
+        expected["pieces"][0]["material_id"] = "blue"
+        self.assertEqual(self.cli("inspect", "--ref", response["candidate"])["result"]["model"], expected)
+        self.assertEqual(self.cli("inspect", "--ref", source)["result"]["model"], source_model)
+        self.assertEqual(self.head(), initial)
+        # Evidence binding must be checked before the old evidence's failure flag.
+        self.commit(response["candidate"], failed["validation"], error="VALIDATION_MISMATCH")
+        passed = self.validate(response["candidate"], maximum=caps)
+        self.assertIs(passed["valid"], True, passed)
+        self.assertEqual(passed["material_max_mm2"], caps)
+        self.assertEqual(passed["metrics"]["material_areas_mm2"].get("amber", 0), 0)
+        self.assertEqual(passed["metrics"]["material_areas_mm2"]["blue"], 6000)
+        committed = self.commit(response["candidate"], passed["validation"], operation_id="composed-commit")
+        self.assertEqual(committed["result"]["previous_revision"], initial)
+        self.assertEqual(self.commit(response["candidate"], passed["validation"], operation_id="composed-commit"), committed)
+        revision = committed["result"]["revision"]
+        self.assertEqual(self.head(), revision)
+        report = self.assert_areas(revision, amber=0, blue=6000)
+        self.assertEqual(report["piece_areas_mm2"], {"left": 4800, "right": 1200})
+        self.assertEqual(set(self.cli("inspect", "--ref", revision)["result"]["objects"]["material_ids"]), {"amber", "blue"})
+        self.assert_exports(revision, expected)
+
+    def test_reassign_rejections_replay_conflict_and_stale_sources_preserve_state(self):
+        initial = self.initialize()
+        for piece, material, error in (("missing-piece", "blue", "REFERENCE_NOT_FOUND"), ("left", "missing-material", "UNKNOWN_MATERIAL"), ("left", "amber", "EDIT_REJECTED")):
+            with self.subTest(error=error):
+                operation = self.operation("rejected-reassign")
+                rejected = self.reassign(initial, piece, material, operation_id=operation, error=error)
+                self.assertEqual(self.reassign(initial, piece, material, operation_id=operation, error=error), rejected)
+                self.assertEqual(self.cli("status", "--operation-id", operation)["result"]["receipt"], rejected)
+                self.assertEqual(self.head(), initial)
+        source = self.move(initial, 80)
+        response = self.reassign(source, operation_id="reassign-retry")
+        self.assertEqual(self.reassign(source, operation_id="reassign-retry"), response)
+        self.reassign(source, piece="right", material="amber", operation_id="reassign-retry", error="OPERATION_ID_CONFLICT")
+        self.assertEqual(self.cli("status", "--operation-id", "reassign-retry")["result"]["receipt"], response)
+        revision = self.checked_commit(response["result"]["candidate"], maximum={"amber": 4200, "blue": 6000})
+        self.assertEqual(self.reassign(source, operation_id="reassign-retry"), response, "Receipt replay precedes stale-base rejection")
+        self.reassign(source, operation_id="stale-candidate", error="STALE_BASE")
+        self.reassign(initial, operation_id="stale-revision", error="STALE_BASE")
+        self.assertEqual(self.head(), revision)
+        # A material with zero assigned pieces remains a known reassignment target.
+        restored = self.reassign(revision, material="amber")["result"]["candidate"]
+        self.assert_model(restored, self.expected(seam=80))
+        self.assertEqual(self.head(), revision)
+
+    def test_reassign_legacy_v1_store_preserves_original_revision_and_receipt(self):
+        # Construct the documented pre-catalog SQLite shape, independently of
+        # current Store/init code. This is a synthetic compatibility fixture.
+        encode = lambda value: json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        digest = lambda value: hashlib.sha256(encode(value).encode("ascii")).hexdigest()
+        profile = "two-rectilinear-pieces-mm-v1"
+        body = {"model": self.original, "model_hash": digest(self.original), "parent_revision": None, "profile": profile}
+        revision = "rev_" + digest(body)
+        receipt = {"ok": True, "operation_id": "legacy-init", "result": {"revision": revision, "model_hash": body["model_hash"], "profile": profile}}
+        self.store.mkdir()
+        database = self.store / "state.sqlite3"
+        with closing(sqlite3.connect(database)) as connection, connection:
+            connection.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+            connection.execute("CREATE TABLE records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, body TEXT NOT NULL, payload BLOB)")
+            connection.execute("CREATE TABLE receipts (operation_id TEXT PRIMARY KEY, request_hash TEXT NOT NULL, body TEXT NOT NULL)")
+            connection.execute("INSERT INTO meta VALUES ('head', ?)", (revision,))
+            connection.execute("INSERT INTO records VALUES (?, 'rev', ?, NULL)", (revision, encode(body)))
+            connection.execute("INSERT INTO receipts VALUES (?, ?, ?)", ("legacy-init", digest({"command": "init", "arguments": {"model": self.original}}), encode(receipt)))
+            connection.execute("PRAGMA user_version = 1")
+        self.assertEqual(self.head(), revision)
+        self.assertEqual(self.cli("status", "--operation-id", "legacy-init")["result"]["receipt"], receipt)
+        candidate = self.reassign(revision)["result"]["candidate"]
+        committed = self.checked_commit(candidate, maximum={"amber": 4200, "blue": 6000})
+        self.assert_areas(committed, amber=0, blue=6000)
+        self.assertEqual(self.cli("inspect", "--ref", revision)["result"]["model"], self.original)
+        self.assertEqual(self.cli("status", "--operation-id", "legacy-init")["result"]["receipt"], receipt)
+        with closing(sqlite3.connect(database)) as connection, connection:
+            self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], 1)
+            self.assertEqual(connection.execute("SELECT body FROM records WHERE id = ?", (revision,)).fetchone()[0], encode(body))
+            self.assertEqual(json.loads(connection.execute("SELECT value FROM meta WHERE key = 'material_ids'").fetchone()[0]), ["amber", "blue"])
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-domain-packaging"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Local composable label editing, PDF evidence and revision state for agents"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"

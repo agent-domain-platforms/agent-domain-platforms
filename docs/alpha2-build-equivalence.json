@@ -1,0 +1,78 @@
+{
+  "archives": [
+    {
+      "domain": "garment",
+      "name": "agent-domain-garment-0.1.0-alpha.2.tgz",
+      "consumer_candidate_sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490",
+      "consolidated_sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490",
+      "size": 41304,
+      "member_changes": []
+    },
+    {
+      "domain": "packaging",
+      "name": "agent_domain_packaging-0.1.0a2-py3-none-any.whl",
+      "consumer_candidate_sha256": "30afd7ebd55cb495db542fde2f607e16ba1fa5b14c23d98da208c1b59638c804",
+      "consolidated_sha256": "021d1793944cf931473f5312c93b5863a9d5f16244234ec6b1e6aa7136d1d030",
+      "size": 40680,
+      "member_changes": []
+    },
+    {
+      "domain": "packaging",
+      "name": "agent_domain_packaging-0.1.0a2.tar.gz",
+      "consumer_candidate_sha256": "24afc748c84daf76c0e32fc664bd00366986d28e36c263257393a2db32562cd9",
+      "consolidated_sha256": "0404fbb6483d799affad978f48ef587e4ebd1adf270c7b31f3ae0e8c4d57bcdd",
+      "size": 54162,
+      "member_changes": []
+    },
+    {
+      "domain": "publishing",
+      "name": "agent_domain_publishing-0.1.0a2-py3-none-any.whl",
+      "consumer_candidate_sha256": "ce7d465631233e37b381e872ffed98b49f754fa72fa0fc1907cf3baedc389f9b",
+      "consolidated_sha256": "bc7cbb91f87fac594b4cc4b7041854bf4c8d251e36569afb7be1bccf5ba1ae30",
+      "size": 40932,
+      "member_changes": []
+    },
+    {
+      "domain": "publishing",
+      "name": "agent_domain_publishing-0.1.0a2.tar.gz",
+      "consumer_candidate_sha256": "0d08ce5ab6f173a9c9f9d959b2a1f91ec193d16145e710cf6ebeea319fc3bd9a",
+      "consolidated_sha256": "7021ecd6f25c25dc01bf8113a3c539d84515828f9ba04e43eeeec2794b3e00d9",
+      "size": 50279,
+      "member_changes": []
+    },
+    {
+      "domain": "stained-glass",
+      "name": "agent_domain_stained_glass-0.1.0a2-py3-none-any.whl",
+      "consumer_candidate_sha256": "d76bdbe9e29d1f054fda5f118edb62a6a7d49e565ab672bde7535db869ea7d5b",
+      "consolidated_sha256": "7c8be695db52665a9916207be0187e380e638dea56391ca3082b5bfc28c32e39",
+      "size": 37366,
+      "member_changes": []
+    },
+    {
+      "domain": "stained-glass",
+      "name": "agent_domain_stained_glass-0.1.0a2.tar.gz",
+      "consumer_candidate_sha256": "fe2a4fc33797754ebaa09b4d62674142a109cf0006f59034917818bac720281a",
+      "consolidated_sha256": "fb53d19a2fec62d9d75c297f1f04978b64885d30975c61672bb01e92bbcf60f2",
+      "size": 47693,
+      "member_changes": []
+    },
+    {
+      "domain": "weaving",
+      "name": "agent_domain_weaving-0.1.0a2-py3-none-any.whl",
+      "consumer_candidate_sha256": "de21ec5d0a5062fafb18eb7da860e4c8f91ad29c57b817e53fdf851fcc96250c",
+      "consolidated_sha256": "4ceaf716bfd107658a8fc0fcf19a0056912d7c0b0b3501f9589ae8a7f283c01b",
+      "size": 28655,
+      "member_changes": []
+    },
+    {
+      "domain": "weaving",
+      "name": "agent_domain_weaving-0.1.0a2.tar.gz",
+      "consumer_candidate_sha256": "52e6a446c1f1d052cf513dde37fccbadc1b24a2c50646c791e6871c435011bfb",
+      "consolidated_sha256": "1eb1a9dbf9992504e6efa7ca79a96d7972c1cb5d349ada67ff85a1f1e9bbc979",
+      "size": 37377,
+      "member_changes": []
+    }
+  ],
+  "all_payloads_identical": true,
+  "condition": "Each consolidated local archive was compared with the final package-level candidate archive. File names and every member byte matched; archive container metadata can change the outer SHA-256. Consumer test hashes remain recorded separately."
+}

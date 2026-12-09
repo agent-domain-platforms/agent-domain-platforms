@@ -1,40 +1,227 @@
 {
   "schema_version": 1,
   "package": "agent-domain-stained-glass",
-  "version": "0.1.0a1",
+  "version": "0.1.0a2",
   "license": "Apache-2.0",
   "status": "alpha",
   "intent": "Compose local operations on versioned stained-glass piece, panel, material and shared-seam objects.",
   "entrypoint": "adp-stained-glass",
-  "runtime": {"python": ">=3.11", "requires_account": false, "requires_api_key": false, "needs_network_after_install": false, "resource_limits_measured": false},
+  "runtime": {
+    "python": ">=3.11",
+    "requires_account": false,
+    "requires_api_key": false,
+    "needs_network_after_install": false,
+    "resource_limits_measured": false
+  },
   "profile": {
     "id": "two-rectilinear-pieces-mm-v1",
     "accepted_input": "Structured JSON with explicit mm, two same-height axis-aligned rectangular pieces, material IDs and one full-height vertical shared seam; no voids or holes.",
-    "input_fields": ["units", "panel_size", "pieces[].id", "pieces[].outer", "pieces[].material_id", "shared_seams[].id", "shared_seams[].points_mm", "shared_seams[].left_piece", "shared_seams[].right_piece"],
-    "outputs": ["JSON receipts, geometry and material area", "verified profile-specific SVG", "verified profile-specific DXF"],
+    "input_fields": [
+      "units",
+      "panel_size",
+      "pieces[].id",
+      "pieces[].outer",
+      "pieces[].material_id",
+      "shared_seams[].id",
+      "shared_seams[].points_mm",
+      "shared_seams[].left_piece",
+      "shared_seams[].right_piece"
+    ],
+    "outputs": [
+      "JSON receipts, geometry and material area",
+      "verified profile-specific SVG",
+      "verified profile-specific DXF"
+    ],
     "coordinates": "Scale is relative to panel origin. Move x is an absolute mm coordinate in the selected base revision.",
-    "unsupported": ["native PDF and original SVG or DXF import", "curves", "holes and voids", "general seam editing and split/merge", "kerf/allowance", "sheet yield", "physical fabrication or safety judgement"]
+    "unsupported": [
+      "native PDF and original SVG or DXF import",
+      "curves",
+      "holes and voids",
+      "general seam editing and split/merge",
+      "kerf/allowance",
+      "sheet yield",
+      "physical fabrication or safety judgement",
+      "new material registration after initialization",
+      "generic candidate chaining for scale or move-seam"
+    ],
+    "materials": "Material IDs are registered from initial piece assignments. Registered IDs persist with zero assigned area; new material creation is unsupported.",
+    "candidate_composition": "reassign-material accepts a current committed revision or a candidate whose committed base is current. It preserves geometry and base_revision and records source_candidate; scale and move-seam accept revisions only."
   },
   "commands": {
-    "capabilities": {"effect": "Read installed card", "store_required": false},
-    "init": {"input": ["model", "operation-id"], "output": ["revision", "model_hash"], "effect": "Create initial head from a validated model"},
-    "inspect": {"input": ["ref (optional; default head)"], "output": ["kind", "head", "object fields", "availability or freshness"], "effect": "Read local state"},
-    "scale": {"input": ["base", "factor", "operation-id"], "output": ["candidate", "base_revision", "model_hash"], "effect": "Create candidate, preserve model identities"},
-    "move-seam": {"input": ["base", "seam", "x", "operation-id"], "output": ["candidate", "base_revision", "model_hash"], "effect": "Create candidate, preserve outer panel and materials"},
-    "validate": {"input": ["candidate", "material-max (optional, repeatable MATERIAL=MM2)", "operation-id"], "output": ["validation", "candidate", "model_hash", "valid", "violations", "metrics"], "effect": "Record evidence tied to the exact candidate"},
-    "commit": {"input": ["candidate", "validation", "operation-id"], "output": ["revision", "previous_revision", "model_hash"], "effect": "Advance head atomically only on valid matching evidence and current base"},
-    "area": {"input": ["ref"], "output": ["revision", "current", "material_areas_mm2", "piece_areas_mm2"], "effect": "Read projected areas from a committed revision"},
-    "export": {"input": ["ref", "format", "operation-id"], "output": ["artifact", "revision", "path", "sha256", "verified"], "effect": "Store independently reread artifact for the current committed revision"},
-    "status": {"input": ["operation-id (optional)"], "output": ["head", "receipt or artifacts"], "effect": "Read durable receipt or artifact freshness"}
+    "capabilities": {
+      "effect": "Read installed card",
+      "store_required": false
+    },
+    "init": {
+      "input": [
+        "model",
+        "operation-id"
+      ],
+      "output": [
+        "revision",
+        "model_hash"
+      ],
+      "effect": "Create initial head from a validated model"
+    },
+    "inspect": {
+      "input": [
+        "ref (optional; default head)"
+      ],
+      "output": [
+        "kind",
+        "head",
+        "object fields",
+        "objects.material_ids",
+        "available_operations",
+        "availability or freshness"
+      ],
+      "effect": "Read local state, stable registered material IDs including unassigned materials, and operations available on the selected reference."
+    },
+    "scale": {
+      "input": [
+        "base",
+        "factor",
+        "operation-id"
+      ],
+      "output": [
+        "candidate",
+        "base_revision",
+        "model_hash"
+      ],
+      "effect": "Create candidate, preserve model identities"
+    },
+    "move-seam": {
+      "input": [
+        "base",
+        "seam",
+        "x",
+        "operation-id"
+      ],
+      "output": [
+        "candidate",
+        "base_revision",
+        "model_hash"
+      ],
+      "effect": "Create candidate, preserve outer panel and materials"
+    },
+    "reassign-material": {
+      "input": [
+        "base (REV_OR_CAND)",
+        "piece",
+        "material (registered ID)",
+        "operation-id"
+      ],
+      "output": [
+        "candidate",
+        "base_revision",
+        "model_hash",
+        "changed_pieces",
+        "operation",
+        "source_candidate"
+      ],
+      "operation_fields": [
+        "command=reassign-material",
+        "piece",
+        "from_material",
+        "to_material"
+      ],
+      "source_candidate": "null for a revision base; supplied candidate ID for a candidate base",
+      "effect": "Create a candidate changing one material assignment while preserving geometry, stable IDs and the original committed base. Requires fresh validation before commit.",
+      "changed_pieces": "Piece IDs changed by this operation relative to its immediate source, not the accumulated candidate chain."
+    },
+    "validate": {
+      "input": [
+        "candidate",
+        "material-max (optional, repeatable MATERIAL=MM2)",
+        "operation-id"
+      ],
+      "output": [
+        "validation",
+        "candidate",
+        "model_hash",
+        "valid",
+        "violations",
+        "metrics"
+      ],
+      "effect": "Record evidence tied to the exact candidate, using caller-supplied limits and the stable material registry including zero-assignment materials. Limits are optional per-call input, recorded with evidence and not silently inherited from prior validations."
+    },
+    "commit": {
+      "input": [
+        "candidate",
+        "validation",
+        "operation-id"
+      ],
+      "output": [
+        "revision",
+        "previous_revision",
+        "model_hash"
+      ],
+      "effect": "Advance head atomically only on valid matching evidence and current base"
+    },
+    "area": {
+      "input": [
+        "ref"
+      ],
+      "output": [
+        "revision",
+        "current",
+        "material_areas_mm2",
+        "piece_areas_mm2"
+      ],
+      "effect": "Read projected areas from a committed revision, including registered materials with zero assigned area."
+    },
+    "export": {
+      "input": [
+        "ref",
+        "format",
+        "operation-id"
+      ],
+      "output": [
+        "artifact",
+        "revision",
+        "path",
+        "sha256",
+        "verified"
+      ],
+      "effect": "Store independently reread artifact for the current committed revision"
+    },
+    "status": {
+      "input": [
+        "operation-id (optional)"
+      ],
+      "output": [
+        "head",
+        "receipt or artifacts"
+      ],
+      "effect": "Read durable receipt or artifact freshness"
+    }
   },
   "errors": {
     "OPERATION_ID_CONFLICT": "Use the original semantic request for replay or a fresh operation ID for a changed request.",
-    "STALE_BASE": "Read head and recompute a candidate against the new revision.",
+    "STALE_BASE": "Read head and recompute the candidate chain against the new committed revision.",
     "STALE_REVISION": "Request a new export from the current revision.",
     "VALIDATION_MISMATCH": "Validate the exact candidate before commit.",
-    "VALIDATION_FAILED": "Inspect violations, create another candidate from the current revision, and validate it.",
-    "UNSUPPORTED_PROFILE": "Choose an appropriate input adapter or a different tool."
+    "VALIDATION_FAILED": "Inspect violations. If an authorized material change can preserve the proposed geometry, reassign from that candidate while its base is current and revalidate with the intended limits.",
+    "UNSUPPORTED_PROFILE": "Choose an appropriate input adapter or a different tool.",
+    "UNKNOWN_MATERIAL": "Choose a material ID listed in inspect objects.material_ids; this version cannot register new materials.",
+    "REFERENCE_NOT_FOUND": "Inspect available object and piece references; use an existing revision, candidate or piece as appropriate.",
+    "EDIT_REJECTED": "The requested edit is not applicable, including reassignment to the current material; no new candidate is created."
   },
-  "examples": ["examples/two-rectangles.json"],
-  "verification": {"reproduction": "python -m unittest discover -s tests -v", "coverage": "Local CLI workflows and independent output readers", "agent_discovery_and_choice": "unmeasured", "physical_fabrication": "unmeasured"}
+  "validation_violations": {
+    "MATERIAL_AREA_LIMIT": {
+      "fields": ["material_id", "area_mm2", "maximum_mm2"],
+      "next_action": "Inspect the candidate's piece and material IDs. If permitted, create a reassign-material candidate and validate it with the same applicable limits."
+    }
+  },
+  "examples": [
+    "examples/two-rectangles.json",
+    "examples/material-recovery-task.md"
+  ],
+  "verification": {
+    "reproduction": "python -m unittest discover -s tests -v",
+    "coverage": "Local CLI workflows and independent output readers",
+    "agent_discovery_and_choice": "unmeasured",
+    "physical_fabrication": "unmeasured",
+    "consumer_task": "Synthetic standalone maker constraints; no prescribed tool calls. Task fixture presence is not an agent-evaluation result."
+  }
 }

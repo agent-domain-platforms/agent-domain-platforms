@@ -50,7 +50,7 @@ test('lower-bound profile preserves an eight-vertex bevel then composes a zero-a
     const out10 = join(run, 'sa10');
     invoke('export', { revision: init.revision_id, out: out10, 'operation-id': 'bevel-export10' });
     const ideal = { waist: 400, sa: 10, radialLength: 410, bandWidth: 40, overlapRatio: 0, hemAllowance: 9 };
-    receipt.exports.push(verifyExport(out10, ideal));
+    receipt.exports.push(verifyExport(out10, ideal, { revisionId: init.revision_id, settings: fixture }));
     const pattern = JSON.parse(readFileSync(join(out10, 'pattern.json'), 'utf8'));
     receipt.bevel = assertBevel(pattern.parts['sandy.waistband'].paths.sa.ops);
     const rectangle = [{ type: 'move', to: { x: -210, y: -50 } }, ...[[210, -50], [210, 50], [-210, 50]].map(([x, y]) => ({ type: 'line', to: { x, y } })), { type: 'close' }];
@@ -79,7 +79,7 @@ test('lower-bound profile preserves an eight-vertex bevel then composes a zero-a
     const committed = invoke('commit', { candidate: candidate.candidate_id, validation: validation.validation_id, 'operation-id': 'bevel-commit0' });
     const out0 = join(run, 'sa0');
     invoke('export', { revision: committed.revision_id, out: out0, 'operation-id': 'bevel-export0' });
-    receipt.exports.push(verifyExport(out0, { ...ideal, sa: 0 }));
+    receipt.exports.push(verifyExport(out0, { ...ideal, sa: 0 }, { revisionId: committed.revision_id, settings: { ...fixture, seam_allowance_mm: 0 } }));
     assert.equal(receipt.exports[0].measurements.waist_arc_mm, receipt.exports[1].measurements.waist_arc_mm);
     receipt.passed = true;
   } finally {
