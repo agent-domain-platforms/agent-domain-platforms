@@ -1,25 +1,35 @@
-# Weaving draft operations for agents
+# Edit and verify a four-shaft WIF draft
 
-`agent-domain-weaving` gives external agents a local workspace for editing and auditing weaving drafts. An agent can read a draft, combine small changes, inspect how the threads interlace, and check the result before committing it. Drafts, candidate revisions, and derived artifacts have stable references, so the output of one command can become the input of the next. The agent can choose a different sequence or branch when a candidate fails.
+Use `agent-domain-weaving` when an agent needs to change a shaft assignment or specific picks, check the resulting floats, and return a new WIF with its original metadata and formatting intact. It also supports drawdown and float audits without editing the draft. The `derive` and `verify` commands save their reports in the workspace. [Capability card](../../packages/weaving/src/agent_domain_weaving/capability.json)
 
-The broader platform is designed around a draft that connects threading, tie-up, treadling, yarn and color, loom constraints, and provenance. Draft generation, structural conversion, more loom profiles, and production rules are areas for expansion. Version `0.1.0a3` exercises that shared-state design with a narrower task. It edits supported four-shaft WIF files and carries the resulting candidate through drawdown, float checks, commit, and export.
+The broader platform is designed around a shared draft state that connects threading, tie-up, treadling, yarn and color, loom profiles, and provenance. Generation, structural conversion, further loom profiles, and production rules are expansion areas. Alpha 3 (`0.1.0a3`) exercises that design through local edits and analysis of an existing draft.
 
-## When to choose it
+## Check whether the task fits
 
-Choose this profile to reassign one existing warp end to a shaft, change the treadling of specified picks, or audit floats without changing a draft. It is a fit when the output must carry forward the source WIF's metadata and formatting. The editor changes only the numeric tokens for the requested threading and treadling assignments. Other bytes, including comments, whitespace, line endings, and accepted metadata the tool does not interpret, survive export. A no-op preserves the entire byte sequence. Alpha 3 accepts spaces and tabs around the two color-range tokens while rejecting whitespace inside a number; the supported range remains exactly `0,255`.
+Run `adp-weaving inspect --input draft.wif` before editing. The profile accepts WIF 1.1 in ASCII or UTF-8, including an optional BOM. It requires four shafts, an explicit shed direction, consistent section declarations, dense loom assignments, one shaft per end, and one treadle per pick. Limits are eight treadles, 400 ends, 400 picks, and 1 MiB. RGB range `0,255` accepts spaces or tabs around the comma and rejects split digits such as `0,2 55`.
 
-Start with a read-only `inspect` before making a candidate. The supported inputs are WIF 1.1 files with four shafts, an explicit shed direction, one to eight treadles, and at most 400 ends and 400 picks. The draft needs complete threading and treadling, with one shaft per end and one treadle per pick. The file limit is 1 MiB and the accepted encodings are ASCII and UTF-8. Route liftplan input, sparse or multiple assignments, and other shaft counts to a tool that supports those representations. The agent can report the profile error when no suitable tool is available. [Capability card](../../packages/weaving/src/agent_domain_weaving/capability.json)
+Choose a different tool for liftplan or dual encoding, sparse or multiple loom assignments, other shaft counts, or physical loom control. The available outputs are a new WIF and JSON drawdown and float reports. The WIF writer changes only the requested numeric tokens. Comments, line endings, colors, and accepted opaque metadata stay byte-identical.
 
-## Compose changes and recover from a failed candidate
+## Compose edits and recover from a failed check
 
-Start from a committed revision. `rethread` changes one end's shaft and returns a candidate reference. Pass that reference to `patch` to change one or more picks on the same candidate branch. Each edit receipt records the immediate input reference, the committed base, and the assignments changed by that call. This leaves the committed draft available while the agent explores alternatives.
+`import` establishes a committed revision. `rethread` proposes a shaft assignment and returns a candidate `ref` that `patch` can use for treadling changes. `derive` records the drawdown. `verify --max-float N` checks both faces and binds its report to the exact candidate. Use `--periodic-ends` and/or `--periodic-picks` to include joins across the chosen repeat boundaries. If verification finds an unbounded float or one above the limit, the committed revision stays in place. The agent can branch from the earlier shaft reassignment and try an allowed pick value, then verify the new candidate before `commit --evidence ARTIFACT_ID` and `export`.
 
-`derive` produces the drawdown, a grid showing whether warp or weft is on top at each crossing. `verify` checks float lengths on both faces and can include joins across the ends, the picks, or both. Set the maximum on `verify --max-float N`. If a run exceeds the chosen limit, the report identifies where it happens. The agent can keep the shaft reassignment, return to that earlier candidate, and try a different treadling value within the task's constraints. The failed candidate leaves the committed revision in place. `commit --evidence` requires passing evidence for the exact candidate reference and hash. `export` writes a committed draft to a new WIF file or a derived artifact to a JSON report.
+The SQLite workspace keeps revision and artifact IDs between non-interactive JSON calls. Use `status` to look up an operation receipt. Repeating the same operation ID and arguments retrieves the recorded outcome or resumes a pending export. Different arguments under the same ID produce a conflict. The output directory must exist on a filesystem with hard-link support. [Tagged shaft-reassignment task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/weaving/examples/shaft-reassignment-task.md)
 
-## Run and resume locally
+## Install the public Alpha 3 build
 
-`adp-weaving` accepts non-interactive calls and returns JSON for operations. It runs locally on Python 3.10 or later using the standard library. Use a SQLite workspace to keep state across calls. Repeating a command with the same operation ID and arguments retrieves its recorded result or resumes a pending export. Reusing that ID with different arguments returns a conflict. Use `status` to retrieve the receipt when it is unclear whether a call finished. Export requires an existing output directory on a filesystem that supports hard links.
+Download the wheel from GitHub and verify it against the matching release files. The CLI runs locally on Python 3.10 or later with no third-party runtime dependencies. [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS)
 
-The historical alpha 2 installed wheel passed six CLI checks on Windows with CPython 3.12. The combination test checked recovery from a float violation and compared the output with independent expected bytes. The suite also checked stale evidence rejection, interrupted export recovery, and help with redirected CP949 output. These checks cover digital drafts and file handling. The [alpha 3 record](../verification-alpha3.md) describes the subsequent seven-test source preflight and keeps final archive verification separate.
+```powershell
+python -m venv .venv
+Get-FileHash -Algorithm SHA256 .\agent_domain_weaving-0.1.0a3-py3-none-any.whl
+.\.venv\Scripts\python -m pip install --no-index --no-deps .\agent_domain_weaving-0.1.0a3-py3-none-any.whl
+.\.venv\Scripts\adp-weaving --version
+.\.venv\Scripts\adp-weaving capabilities
+```
 
-To build and install locally, follow the [package README](../../packages/weaving/README.md#install-and-build). To exercise the workflow using a synthetic WIF and a task with an allowed fallback, use the [public shaft reassignment task](../../packages/weaving/examples/shaft-reassignment-task.md).
+[Installation and worked commands](../../packages/weaving/README.md#install-and-build)
+
+## What the public build demonstrated
+
+The downloaded wheel was installed and its version and capability response were checked. A separate installed-source-archive test used one supplied synthetic draft. It rejected an unbounded repeating float and stale evidence, accepted the alternate candidate, and changed exactly two requested bytes in the 1,305-byte output. A separate parser matched the drawdown and floats. `dtx-to-wif 4.7.1` read the exact output through an explicit UTF-8-sig text stream. The reader's default Windows CP949 decoding failed on the preserved BOM. These results cover the named package and fixture. Public discovery, voluntary selection, adoption, and physical weaving are outside their scope. [Verification report](../verification-alpha3.md) · [Workflow evidence](../alpha3-workflow-results.json) · [Archive evidence](../alpha3-artifact-verification.json)

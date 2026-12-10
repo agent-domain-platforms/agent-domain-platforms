@@ -63,7 +63,30 @@
           "instructions": "packages/publishing/README.md#install-locally"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/publishing/src/agent_domain_publishing/capability.json"
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/publishing/src/agent_domain_publishing/capability.json",
+      "selection_hints": {
+        "task_phrases": [
+          "Update approved copy and an image, then export a two-card catalog PDF",
+          "Swap two product cards while preserving SKU data and images",
+          "Check catalog text fit and apply approved fallback copy",
+          "Recover a lost catalog commit receipt without another revision"
+        ],
+        "accepted_inputs": [
+          "Version 1 product JSON with SKU-A followed by SKU-B",
+          "Registered single-frame 700 × 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs"
+        ],
+        "outputs": [
+          "Single-page A4 PDF with two fixed card regions",
+          "JSON diagnostics, revision and artifact references, and operation receipts"
+        ],
+        "choose_other_route_when": [
+          "An existing PDF, InDesign file, or arbitrary layout is the editable source",
+          "The task needs additional cards, flowing tables, page reflow, or template edits",
+          "A replacement image has the wrong format or lacks approval for its SKU",
+          "The deliverable requires print certification"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      }
     },
     {
       "domain": "weaving",
@@ -113,7 +136,30 @@
           "requirement": "Local export filesystem supporting hard links; output directory must exist"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json"
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json",
+      "selection_hints": {
+        "task_phrases": [
+          "Change one warp end's shaft and selected picks in an existing WIF.",
+          "Keep the original WIF metadata while editing a four-shaft draft.",
+          "Measure floats across the repeat boundary of a weaving draft.",
+          "Try an allowed treadling alternative after a float check fails."
+        ],
+        "accepted_inputs": [
+          "WIF 1.1 in ASCII or UTF-8 with an optional BOM, up to 1 MiB",
+          "Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255"
+        ],
+        "outputs": [
+          "New WIF 1.1 with bytes outside the edited numeric tokens preserved",
+          "JSON drawdown, float reports, and operation receipts"
+        ],
+        "choose_other_route_when": [
+          "Liftplan, dual encoding, or translations",
+          "Shaft counts other than four, sparse or zero loom assignments, or multiple assignments per end or pick",
+          "Inconsistent section declarations, missing or ambiguous shed direction, duplicate structural entries, unsupported encodings or color ranges",
+          "Tasks requiring new draft generation, structural conversion, or physical loom control"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      }
     },
     {
       "domain": "garment",
@@ -163,7 +209,36 @@
           "tested_node": "24.22.3"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/capability.json"
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/capability.json",
+      "selection_hints": {
+        "task_phrases": [
+          "Change a Sandy skirt's waist and keep a revision trail.",
+          "Adjust waist-to-floor length and recheck the waistband.",
+          "Switch seam allowance between 0 and 10 mm.",
+          "Resume a saved garment project and inspect an earlier operation.",
+          "Validate a candidate before exporting its pattern."
+        ],
+        "accepted_inputs": [
+          "Complete sandy-straight-v1 JSON settings in millimeters: natural waist, straight waistband and one half-circle skirt panel without gathering",
+          "Intact schema-1 JSON project state produced by agent-domain-garment, including saved revisions, candidates, artifacts, validations and receipts"
+        ],
+        "outputs": [
+          "JSON command results, validation checks and operation receipts",
+          "Schema-1 JSON project state",
+          "pattern.json",
+          "pattern.svg",
+          "manifest.json"
+        ],
+        "choose_other_route_when": [
+          "Non-mm units, missing or extra settings/measurement fields, or nonfinite numeric values.",
+          "Measurements outside inclusive mm ranges: waist 400-1600, hips 400-2000, waistToFloor 900-1200, waistToHips 100-400.",
+          "Seam allowance other than 0 or 10 mm, overlap ratio other than 0 or 0.03, or a profile other than sandy-straight-v1.",
+          "Edits to fields other than waist, waistToFloor or seam_allowance_mm.",
+          "Raw CAD, PDF, SVG or .val import/conversion; arbitrary garment fitting, cloth simulation or physical fit guarantees.",
+          "A manifest supplied as resumable state, damaged state, stale evidence, or mismatched revision/candidate references."
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      }
     },
     {
       "domain": "packaging",
@@ -209,7 +284,31 @@
           "requirement": "python>=3.12,<3.14"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/capability.json"
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/capability.json",
+      "selection_hints": {
+        "task_phrases": [
+          "Update approved wording on an editable SVG label",
+          "Fit Helvetica label text while keeping its anchor fixed",
+          "Check minimum text size in a label and its PDF export",
+          "Verify EAN-13 after exporting a label SVG",
+          "Recover a label revision after a validation failure"
+        ],
+        "accepted_inputs": [
+          "Single-label SVG in millimetres with an axis-aligned rounded rectangular dieline, editable Helvetica text and one EAN-13 region",
+          "External ApprovalSpec v1 JSON with approved wording, geometry and expected barcode"
+        ],
+        "outputs": [
+          "One-page PDF exported from the active label revision",
+          "JSON command responses with inspection data, verdicts, artifact references and receipts"
+        ],
+        "choose_other_route_when": [
+          "Missing external approval specification or expected barcode",
+          "PDF-only artwork, outlined or raster text, or SVG with external resources, clipping, hidden or transparent content, or stylesheets",
+          "Requests to edit the dieline or barcode, or handle multiple panels or SKU batches",
+          "Spot-colour or ICC workflows, physical barcode grading, or production approval"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      }
     },
     {
       "domain": "stained-glass",
@@ -255,7 +354,30 @@
           "requirement": "python>=3.11"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/capability.json"
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/capability.json",
+      "selection_hints": {
+        "task_phrases": [
+          "Move the vertical seam in a two-piece stained glass panel",
+          "Reassign existing glass material after an area-limit rejection",
+          "Scale a two-piece millimeter panel and export SVG or DXF",
+          "Restore a missing glass export with the original operation ID"
+        ],
+        "accepted_inputs": [
+          "Structured JSON with explicit mm units, two tiling rectangular pieces, one full-height vertical shared seam, and declared material IDs"
+        ],
+        "outputs": [
+          "JSON state, validation, and operation receipts",
+          "SVG in millimeters with piece and material IDs",
+          "DXF in millimeters with piece and material IDs"
+        ],
+        "choose_other_route_when": [
+          "Native PDF or generic SVG/DXF input",
+          "Implicit units, curves, holes, voids, or layouts outside the two-rectangle profile",
+          "New material registration, stock nesting, or cutting allowances",
+          "Physical fabrication or safety verification"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      }
     }
   ],
   "tested_runtimes": {

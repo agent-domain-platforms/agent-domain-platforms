@@ -14,7 +14,7 @@ The intended platforms cover whole domains. The current alpha supports the expli
 
 ## Inspect before selecting
 
-Start with the [machine-readable index](../capabilities.json), then the chosen capability card and package README. The index includes the exact public install asset, digest, installation arguments, capability query, response JSON Pointer and non-language prerequisites. The cards specify accepted inputs, operations, evidence, error behavior and unsupported cases. The five packages have separate state stores and implementations; this release does not provide a cross-domain runtime.
+Start with the [machine-readable index](../capabilities.json), then the chosen capability card and package README. The index's `selection_hints` let an agent compare task intents, accepted inputs, outputs and unsuitable tasks across all five profiles. Each entry also includes the exact public install asset, digest, installation arguments, capability query, response JSON Pointer and non-language prerequisites. Follow its `released_capability_url` to the contract for the selected version. The cards specify accepted inputs, operations, evidence, error behavior and unsupported cases. The five packages have separate state stores and implementations; this release does not provide a cross-domain runtime.
 
 Each package has a public outcome-based task linked from its introduction. Those tasks supply input and constraints without prescribing a CLI sequence. The package walkthroughs provide executable examples. Reusing a published task tests documented use; it is not a hidden benchmark.
 
