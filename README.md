@@ -22,6 +22,20 @@ Each domain also has its own source repository with the released code, tests, ex
 
 Each distribution's `source-manifest.json` identifies its canonical release commit and file hashes. [Generation tool](tools/build_domain_distributions.py) · [Organization navigation](https://agent-domain-platforms.github.io/)
 
+## Examples for existing toolchains
+
+These runnable integrations use the published release archives and preserve their limited profiles. Each guide links tested versions, outputs and interoperability limits. They are maintainer-authored examples; upstream inclusion and endorsement are separate.
+
+| Existing tool | Runnable integration |
+| --- | --- |
+| Typst | [Insert the checked catalog PDF through a native local Typst package](docs/integrations/typst-publishing.md) |
+| Weave Generator | [Exchange the supported WIF fixture and compare drawdowns](docs/integrations/wif-interoperability.md) |
+| FreeSewing Sandy | [Redraft committed settings with the native API and compare SVG](docs/integrations/freesewing-sandy.md) |
+| PyMuPDF and ZXing-C++ | [Read PDF text geometry and decode the rendered EAN-13](docs/integrations/pymupdf-zxing-label.md) |
+| ezdxf | [Read native DXF entities, identifiers and material areas](docs/integrations/ezdxf-stained-glass.md) |
+
+[Public integration guides](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/) · [Predeclared ecosystem discovery retest](docs/ecosystem-discovery-protocol-2026-12-10.json)
+
 ## Find a task and inspect its contract
 
 | Task keywords | Task guide | Agent Skill |

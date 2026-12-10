@@ -1,0 +1,57 @@
+{
+  "status": "pass",
+  "adp_weaving": "0.1.0a3",
+  "weave_generator": "1.0.0",
+  "numpy": "2.5.5",
+  "bundled_input_error": "line 74: expected key=value, got 'Opaque free-form payload'",
+  "inline_comment_error": "[TREADLING]: '1  ; keep the spacing and this comment' is not a whole number",
+  "compatible_fixture_reader_warnings": [],
+  "revision": "rev_fcee5e8d5fae62e0898877b419f05d0eadab4e990fbe0b8df0cc8582eb455d5f",
+  "verification": "artifact_e06c0b9fa945d8bcf8caf09f3cf57eac6daface3053ff699f30f7c80eff95b27",
+  "wif_sha256": "45bf18cf1b7579bc733f9250706de1179f4b435aac46ed8085025c58480e6ddd",
+  "rejected_trial_violations": [
+    {
+      "kind": "warp",
+      "length": null,
+      "side": "face",
+      "start": 0,
+      "thread": 3,
+      "unbound": true,
+      "wraps": true
+    }
+  ],
+  "external_writer_domain_matches": true,
+  "exact_changed_numeric_tokens": 2,
+  "accepted_drawdown_picks_by_ends": [
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ]
+  ],
+  "environment": {
+    "release_wheel": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+    "release_wheel_sha256": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a",
+    "python": "3.12.0",
+    "platform": "Windows"
+  }
+}

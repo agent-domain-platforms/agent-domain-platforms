@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "adp_stained_glass": "0.1.0a3",
+  "ezdxf": "1.4.3",
+  "revision": "rev_227b02e0904b49268ca2cd896672e8da35be5aa73e59258d271e18fe1751f9bb",
+  "validation": "val_6d7b10b3573ed94352128e65be496e0a3dcb1cf283fd1894d456c7231f5d3455",
+  "artifact": "art_c9449b07aba99ba57adc563da5b5686162e24d02c8df935edd3398feaf00be29",
+  "dxf_sha256": "ffc7db099997190072f7959a14760a2920abedba7ff01912d626dfe3a7e830b0",
+  "units": "mm",
+  "seam_x_mm": 80,
+  "entity_count": 4,
+  "piece_areas_mm2": {
+    "left": 4800.0,
+    "right": 1200.0
+  },
+  "material_areas_mm2": {
+    "amber": 0,
+    "blue": 6000.0
+  },
+  "seam_only_candidate_valid": false,
+  "environment": {
+    "platform": "Windows",
+    "release_wheel": "agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+    "release_wheel_sha256": "0f40cf18b8ad4cbfb23ef98e793c1a9499dba61955502fc02609b74d37daaa73",
+    "python": "3.12.0"
+  }
+}

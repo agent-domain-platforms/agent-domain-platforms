@@ -1,0 +1,50 @@
+{
+  "status": "pass",
+  "adp_packaging": "0.1.0a3",
+  "pymupdf": "2.2",
+  "zxing_cpp": "3.2.1",
+  "revision": "rev_f2285983a11a5d6037588499df14fe39c39fe843573d25631b39e1a9154036d0",
+  "validation": "check_812fdcb0704e37b225560e7c8071188c3a9818a8cb6dd1dd9715f1f753b51a64",
+  "artifact": "pdf_e8d5ce67a872c93725855ded629e8996da988656630b85d58486e7fba515a2ce",
+  "pdf_sha256": "cecb668d08166769eb77bea0ec9bee567f615d5546eec9d36b7c4230cc74454f",
+  "unresized_candidate_status": "fail",
+  "unresized_pdf_issue": "TEXT_UNSAFE",
+  "text_fields": {
+    "product": {
+      "text": "BOTANICAL HAND SOAP REFILL",
+      "size_mm": 4.25,
+      "origin_mm": [
+        33.0,
+        28.0
+      ],
+      "span_bbox_mm": [
+        33.0,
+        23.431,
+        98.892,
+        29.271
+      ]
+    },
+    "quantity": {
+      "text": "250 ml",
+      "size_mm": 4.75,
+      "origin_mm": [
+        20.0,
+        43.0
+      ],
+      "span_bbox_mm": [
+        20.0,
+        37.894,
+        34.255,
+        44.42
+      ]
+    }
+  },
+  "ean13": "2345678901234",
+  "dpi": 600,
+  "environment": {
+    "release_wheel_sha256": "c06c02e5081863d0fa012e6699a87fc69bbffcd65da59c43295b25a8002fb82e",
+    "platform": "Windows",
+    "release_wheel": "agent_domain_packaging-0.1.0a3-py3-none-any.whl",
+    "python": "3.12.0"
+  }
+}

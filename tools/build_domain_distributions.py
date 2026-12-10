@@ -27,6 +27,8 @@ DOMAINS = {
         "title": "Fixed-layout A4 catalog PDF generation with Typst",
         "tag": ALPHA4,
         "skill": "pdf-product-cards",
+        "integration": "typst-publishing",
+        "integration_title": "Typst native package and checked catalog PDF integration",
         "summary": (
             "Build and revise a one-page A4 product catalog PDF from two product "
             "records and their approved PNG images. Compose copy edits, image "
@@ -43,6 +45,8 @@ DOMAINS = {
         "title": "WIF weaving draft editing, drawdown and float checks",
         "tag": ALPHA3,
         "skill": "wif-weaving",
+        "integration": "wif-interoperability",
+        "integration_title": "Bounded WIF exchange with Weave Generator",
         "summary": (
             "Edit threading and treadling in an existing four-shaft WIF 1.1 draft "
             "while preserving bytes outside the changed assignments. Derive a "
@@ -60,6 +64,8 @@ DOMAINS = {
         "title": "FreeSewing Sandy skirt pattern editing and SVG export",
         "tag": ALPHA3,
         "skill": "freesewing-sandy-pattern",
+        "integration": "freesewing-sandy",
+        "integration_title": "Direct FreeSewing Sandy regeneration and SVG comparison",
         "summary": (
             "Regenerate a FreeSewing Sandy half-circle skirt pattern from millimetre "
             "measurements. Compose waist, waist-to-floor and seam allowance edits, "
@@ -76,6 +82,8 @@ DOMAINS = {
         "title": "SVG label copy editing, PDF export and EAN-13 verification",
         "tag": ALPHA3,
         "skill": "ean13-label-editing",
+        "integration": "pymupdf-zxing-label",
+        "integration_title": "Independent PyMuPDF and ZXing-C++ PDF readback",
         "summary": (
             "Revise approved wording, position and font size on a single editable "
             "SVG packaging label. Export PDF and verify dieline margins, minimum "
@@ -92,6 +100,8 @@ DOMAINS = {
         "title": "Stained-glass panel geometry, material area and SVG/DXF export",
         "tag": ALPHA3,
         "skill": "stained-glass-panels",
+        "integration": "ezdxf-stained-glass",
+        "integration_title": "Native ezdxf entity and material-area readback",
         "summary": (
             "Edit a two-piece rectangular stained-glass panel in millimetres. "
             "Scale the panel, move its full-height vertical seam, reassign an "
@@ -172,6 +182,10 @@ def readme(platform, config, release, skill_path):
 {config['summary']}
 
 {platform['name']} {platform['version']} is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo]({REPOSITORY}) and uses the same package and public release archives.
+
+## Existing-tool integration example
+
+[{config['integration_title']}](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/{config['integration']}/) provides runnable source, tested versions and explicit interoperability limits. [Example source]({REPOSITORY}/tree/main/integrations/{config['integration']}) is maintained in the canonical repository separately from this unchanged release snapshot. This is a maintainer-authored integration, not an official upstream extension or endorsement.
 
 ## Supported inputs
 

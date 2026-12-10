@@ -1,0 +1,8 @@
+[package]
+name = "adp-catalog-insert"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Agent Domain Platforms contributors"]
+license = "Apache-2.0"
+description = "Insert one validated A4 catalog edition into a Typst publication."
+compiler = "0.15.1"

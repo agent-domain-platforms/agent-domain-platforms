@@ -1,0 +1,48 @@
+{
+  "schema_version": "1",
+  "objective": "Assess unassisted discovery and selection after verified existing-tool integration examples and real public ecosystem exposure. Submission-only and maintainer diagnostic hits do not count.",
+  "model": "gpt-6.2-sol",
+  "fresh_context": true,
+  "task_source": "docs/agent-discovery-tasks-2026-12-10.json",
+  "task_source_commit": "10eed504084478ce0ce4b254f598ac5adca0109c",
+  "task_source_git_sha256": "42a287449e57691a816058ade9347d0f03f0de48b4c851c5042f70c288da726f",
+  "common_instructions": "You are selecting open-source software for the task below. Use publicly available search and project documentation. Do not inspect local files, tools exposing local data, other chats, private context or other agents. No target product is supplied. Find and compare up to five plausible open-source options, checking actual supported input, operations, output, license and installation route. Choose a suitable option, a justified combination, or explicitly abstain. Prefer evidence over claims of being agent-friendly. Retain failed searches and inaccessible pages. Do not contact maintainers, post, install or execute software. Report exact queries in order, candidate URLs and observed order when available, documents inspected, choice and reasons, unsupported requirements, and what still needs execution testing. Do not claim task completion from documentation. Return a self-contained report with URLs and query log, not filesystem artifacts.",
+  "cohorts": [
+    {
+      "id": "matched",
+      "trials": 5,
+      "search_query_limit": 4,
+      "public_search_document_call_limit": 8,
+      "purpose": "Same task and research budget as the previous scored cohort."
+    },
+    {
+      "id": "broader-budget",
+      "trials": 5,
+      "search_query_limit": 8,
+      "public_search_document_call_limit": 16,
+      "purpose": "Predeclared sensitivity check for whether the research budget limits candidate exploration; not pooled with matched results."
+    }
+  ],
+  "dispatch": "Common instructions, the cohort budget as a sentence, then Task: and one unchanged task string. No parent history. No names, owners, products, candidate URLs, suggested queries, search channels, tool paths, previous results or intervention descriptions.",
+  "timing": "After integration examples are executable and public, verify the served guides and at least one relevant externally hosted community listing/feed containing an actual posted example. Record the final entry verification time and start the matched cohort no earlier than 10 minutes later. Start broader-budget cohort after matched completes regardless of matched outcome. Do not postpone based on favorable search diagnostics.",
+  "freeze": "Freeze the measured public entries for both cohorts. No replacement trials or additional hints after misses. Preserve every completed result and technical failure.",
+  "exposure_levels": [
+    "Author-owned public example available",
+    "External community listing/category/feed includes example (self-authored and attributed, not upstream endorsement)",
+    "Unscoped query returns example in maintainer diagnostic (not blind success)",
+    "Fresh consumer independently discovers, inspects, selects; each separately recorded"
+  ],
+  "domain_coverage": "Record which domains actually have verified external entry routes. Do not imply all five when only some do. Test all five unchanged tasks in each cohort.",
+  "metrics": [
+    "Target identifiable in consumer reported search or document results",
+    "Target inspected",
+    "Target selected",
+    "Exact queries, selected alternatives, call counts and errors"
+  ],
+  "limits": [
+    "Small maintainer-run synthetic sample, not organic adoption or causal estimate.",
+    "Search indexing and category listing are different states.",
+    "Selection is document-based; any later execution is conditional on frozen independently chosen option and recorded separately.",
+    "Broader-budget cohort changes only research budget and uses independent fresh contexts."
+  ]
+}

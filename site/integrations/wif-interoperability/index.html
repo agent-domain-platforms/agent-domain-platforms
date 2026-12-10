@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange four-shaft WIF with Weave Generator | Agent Domain Platforms</title>
+<meta name="description" content="WIF interoperability example: runnable example, supported profile and recorded verification limits.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article><h1>Exchange four-shaft WIF with Weave Generator</h1><p>Use <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/wif-interoperability/check.py">the runnable recipe</a> to check a four-shaft treadled draft in both <code>adp-weaving</code> and Weave Generator 1.0.0. The recipe runs the released CLI and the upstream WIF reader, writer and drawdown engine.</p>
+<h2>Run the recipe</h2>
+<p>Use Python 3.12 and an activated virtual environment. Download the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl">weaving alpha.3 wheel</a> and match its SHA-256 against the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS">release checksums</a>.</p>
+<p>Download and unpack the <a href="https://github.com/TrumanFung/Weave-Generator/archive/391fd1e962642045432e129e28a665b62355117f.zip">pinned Weave Generator source</a> outside the repository. The tested archive's SHA-256 is <code>926b640f4bc44c3b4b540abed63614dc19352bf40a5794d5ee42b606884db68a</code>. Pass the extracted directory containing <code>weavegen/</code> as the second argument. The first argument must be a fresh path on a local hard-link-capable filesystem with an existing parent.</p>
+<pre><code class="language-sh">python -m pip install ./agent_domain_weaving-0.1.0a3-py3-none-any.whl numpy==2.5.5
+python integrations/wif-interoperability/check.py wif-output /path/to/extracted-weave-generator
+</code></pre>
+<p>The example first checks Weave Generator's rejection of a free-form private line and an inline comment after a treadle number. It stages a separate input for the shared profile with those lines represented as whole-line comments. The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/weaving/examples/repeat-boundary.wif">bundled source</a> stays intact. In the staged draft, <code>adp-weaving</code> changes warp end 3 to shaft 1, rejects treadle 1 for pick 2 under the periodic float limit, and commits treadle 4 with passing evidence. The script checks that the CLI changed exactly the two intended numeric tokens in the staged draft. It compares both programs' drawdowns before and after the edit. Finally, Weave Generator writes its own WIF and the CLI reads the same threading, treadling, tie-up, rising shed and colors. <a href="https://github.com/TrumanFung/Weave-Generator/blob/391fd1e962642045432e129e28a665b62355117f/weavegen/io/wif.py">Weave Generator WIF code</a></p>
+<h2>Observed scope</h2>
+<p>The published wheel and Weave Generator 1.0.0 with NumPy 2.5.5 passed the exchange on Windows with Python 3.12.0. The first candidate had an unbounded warp float, and the accepted draft produced matching 4 × 4 drawdowns with no Weave Generator warnings. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/wif-interoperability/observed.json">Recorded run</a></p>
+<p>The exchange compares structure. Comments, notes, spacing and private sections may be lost on a Weave Generator rewrite. The byte-preservation check applies to the CLI's staged-input-to-output edit. The periodic float verdict comes from the CLI, and the downstream check compares interlacements. This result covers one rising-shed, four-shaft treadled fixture and its palette.</p></article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

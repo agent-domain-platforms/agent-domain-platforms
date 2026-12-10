@@ -1,0 +1,89 @@
+{
+  "node": "24.22.3",
+  "garment_version": "0.1.0-alpha.3",
+  "freesewing_version": "4.10.2",
+  "task_id": "sandy-composite-edit-v1",
+  "initial_revision": "revision_067c3e9a5e4a7b152002eb6199a8700d37c93b9a64dc3cdf45fac6414a7d7f63",
+  "revisions": [
+    {
+      "field": "waist",
+      "value": 780,
+      "revision_id": "revision_52b22d1e3ebac440fe840f0240e982d27f3dbd39282051de7166e5c81ffef3d1"
+    },
+    {
+      "field": "waistToFloor",
+      "value": 1160,
+      "revision_id": "revision_fad35b26127bdc5593015bf931d2f5965453ab3250a9de13d97f552be7a3ace5"
+    },
+    {
+      "field": "seam_allowance_mm",
+      "value": 0,
+      "revision_id": "revision_2803d2cb9ea1c398176b1b49d2aff4d28bb77b91f84744a1b359d9e615f2f397"
+    }
+  ],
+  "final_bundle": {
+    "project_id": "project_df8b293e-586d-4303-bae7-39c28a50c97a",
+    "revision_id": "revision_2803d2cb9ea1c398176b1b49d2aff4d28bb77b91f84744a1b359d9e615f2f397",
+    "candidate_hash": "56b83972761cfa584dac9c77a17cb14741533e1c2915d5f84021ba2e576eb607",
+    "artifact_id": "artifact_ac5e0d2ae10cbedacc7b5c02a36baeaf1e5f584eddb613a541c049254701763f",
+    "validation_id": "validation_d145f463de03fffb6976b69aeefd8c6d0fadc9022d2de2b1665c2dbe2efa2e9c",
+    "engine_version": "4.10.2",
+    "ruleset": "sandy-straight-geometry-v1",
+    "settings": {
+      "profile": "sandy-straight-v1",
+      "unit": "mm",
+      "measurements": {
+        "waist": 780,
+        "hips": 1000,
+        "waistToFloor": 1160,
+        "waistToHips": 210
+      },
+      "seam_allowance_mm": 0,
+      "waistband_overlap_ratio": 0.03
+    },
+    "files": {
+      "pattern.json": "b58f055f7a6afd1fcd908ec07151a06bae07c76f64ea3d51b7d247b3136b85db",
+      "pattern.svg": "906baa23bd13309aefc4b5d4adf1a085ddc6cb063bf7d6e5206a53ee546488a5"
+    }
+  },
+  "seam_checks": [
+    {
+      "id": "skirt.assembled_waist_mm",
+      "passed": true,
+      "observed": 780.0017031694786,
+      "expected": 780,
+      "tolerance_mm": 0.39,
+      "absolute_error": 0.0017031694785600848
+    },
+    {
+      "id": "waistband.attachment_mm",
+      "passed": true,
+      "observed": 780,
+      "expected": 780,
+      "tolerance_mm": 0.000001,
+      "absolute_error": 0
+    },
+    {
+      "id": "seam_pair.residual_mm",
+      "passed": true,
+      "observed": 0.0017031694785600848,
+      "expected": 0,
+      "tolerance_mm": 0.39,
+      "absolute_error": 0.0017031694785600848
+    }
+  ],
+  "rejection": "ARTIFACT_STALE",
+  "rejection_preserved_head": true,
+  "exact_commit_retries_matched": true,
+  "native_sandy_redraft": {
+    "pieces": {
+      "sandy.skirt": {
+        "native_seam_outline_mm": 2672.525574
+      },
+      "sandy.waistband": {
+        "native_seam_outline_mm": 1806.8
+      }
+    },
+    "exact_svg_sha256": "906baa23bd13309aefc4b5d4adf1a085ddc6cb063bf7d6e5206a53ee546488a5"
+  }
+}

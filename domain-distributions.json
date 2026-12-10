@@ -6,14 +6,14 @@
     {
       "domain": "publishing",
       "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-      "commit": "3d957d1d331e66038d14bfc7e1039f75f8ab2d49",
-      "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/3d957d1d331e66038d14bfc7e1039f75f8ab2d49/source-manifest.json",
+      "commit": "e9743bb85f186f907f58da8e1e3aab58f9a2c8be",
+      "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/e9743bb85f186f907f58da8e1e3aab58f9a2c8be/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.4",
         "commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
         "path": "packages/publishing"
       },
-      "description": "Open-source PDF generation for fixed-layout A4 product catalogs. Edit approved text and images, swap two cards, and check text overflow before export.",
+      "description": "Typst-based PDF catalog CLI for fixed-layout A4 product cards. Edit approved copy and images, check overflow, and compose the accepted PDF in a native Typst publication example.",
       "topics": [
         "pdf",
         "pdf-generation",
@@ -23,20 +23,21 @@
         "python",
         "cli",
         "agent-skills",
-        "agent-domain-platforms"
+        "agent-domain-platforms",
+        "typst-template"
       ]
     },
     {
       "domain": "weaving",
       "url": "https://github.com/agent-domain-platforms/weaving-wif",
-      "commit": "2d5d49fcfdc3ad44c5f54fce7cd61b6145c93f0d",
-      "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/2d5d49fcfdc3ad44c5f54fce7cd61b6145c93f0d/source-manifest.json",
+      "commit": "5f5fe503838bdcf1a17f3cb147484ff355060507",
+      "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/5f5fe503838bdcf1a17f3cb147484ff355060507/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.3",
         "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
         "path": "packages/weaving"
       },
-      "description": "Python CLI for four-shaft WIF weaving drafts. Edit threading and treadling, preserve metadata, and check drawdown and float lengths across repeats.",
+      "description": "Python CLI for four-shaft WIF weaving drafts. Preserve metadata, edit threading and treadling, and check repeating floats. Includes a bounded Weave Generator interoperability example.",
       "topics": [
         "weaving",
         "wif",
@@ -45,20 +46,21 @@
         "python",
         "cli",
         "agent-skills",
-        "agent-domain-platforms"
+        "agent-domain-platforms",
+        "weaving-drafts"
       ]
     },
     {
       "domain": "garment",
       "url": "https://github.com/agent-domain-platforms/garment-patterns",
-      "commit": "f79de10314b2b0b01943580293030c6150d5b741",
-      "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/f79de10314b2b0b01943580293030c6150d5b741/source-manifest.json",
+      "commit": "f149bbbbe7703c54cc69bd692025c926b130540b",
+      "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/f149bbbbe7703c54cc69bd692025c926b130540b/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.3",
         "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
         "path": "packages/garment"
       },
-      "description": "Parametric sewing pattern CLI for a half-circle skirt with a straight waistband. Draft from measurements, check seam geometry, and export SVG and JSON.",
+      "description": "FreeSewing Sandy CLI for a half-circle skirt with straight waistband. Regenerate measurements, check seams, and export SVG/JSON; includes a native Sandy/pluginTheme redraft comparison.",
       "topics": [
         "sewing-pattern",
         "patternmaking",
@@ -69,20 +71,21 @@
         "nodejs",
         "cli",
         "agent-skills",
-        "agent-domain-platforms"
+        "agent-domain-platforms",
+        "freesewing-sandy"
       ]
     },
     {
       "domain": "packaging",
       "url": "https://github.com/agent-domain-platforms/packaging-labels",
-      "commit": "ceb88eae0d9956124d459160a363122132c89566",
-      "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/ceb88eae0d9956124d459160a363122132c89566/source-manifest.json",
+      "commit": "520b6bffaa8aaaaf602d054ff5579edbe141a21e",
+      "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/520b6bffaa8aaaaf602d054ff5579edbe141a21e/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.3",
         "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
         "path": "packages/packaging"
       },
-      "description": "Edit approved wording on single-panel SVG packaging labels, check rendered text bounds and EAN-13 barcodes, and export a one-page PDF.",
+      "description": "SVG label copy edits and checked PDF output with EAN-13. Includes a runnable independent PyMuPDF raster and ZXing-C++ barcode readback example for the limited label profile.",
       "topics": [
         "packaging",
         "svg",
@@ -93,20 +96,22 @@
         "python",
         "cli",
         "agent-skills",
-        "agent-domain-platforms"
+        "agent-domain-platforms",
+        "zxing-cpp",
+        "pymupdf"
       ]
     },
     {
       "domain": "stained-glass",
       "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-      "commit": "2817b8818af52d53ea55976801bcc47bc31e0f53",
-      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/2817b8818af52d53ea55976801bcc47bc31e0f53/source-manifest.json",
+      "commit": "65ef787c9a6c99609dcdcfe8220828d7959f8676",
+      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/65ef787c9a6c99609dcdcfe8220828d7959f8676/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.3",
         "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
         "path": "packages/stained-glass"
       },
-      "description": "Python CLI for two-rectangle stained glass panel design. Move a shared seam, check material areas, and export millimeter SVG and DXF.",
+      "description": "Python CLI for two-rectangle stained-glass panels. Edit shared seams and material areas, export SVG/DXF, and independently read native DXF entities with ezdxf.",
       "topics": [
         "stained-glass",
         "svg",
@@ -115,7 +120,8 @@
         "python",
         "cli",
         "agent-skills",
-        "agent-domain-platforms"
+        "agent-domain-platforms",
+        "ezdxf"
       ]
     }
   ]

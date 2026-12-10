@@ -27,6 +27,13 @@ SKILLS = {
     "packaging": ("ean13-label-editing", "ean13"),
     "stained-glass": ("stained-glass-panels", "stained-glass"),
 }
+INTEGRATIONS = {
+    "publishing": ("typst-publishing", "Typst product-card PDF workflow"),
+    "weaving": ("wif-interoperability", "WIF interoperability example"),
+    "garment": ("freesewing-sandy", "FreeSewing Sandy pattern workflow"),
+    "packaging": ("pymupdf-zxing-label", "PyMuPDF and ZXing label readback"),
+    "stained-glass": ("ezdxf-stained-glass", "ezdxf stained-glass readback"),
+}
 OUTPUTS = {}
 
 
@@ -57,7 +64,7 @@ def render_guide(source):
     title, body = (ROOT / source).read_text(encoding="utf-8-sig").split("\n", 1)
     if not title.startswith("# "):
         raise ValueError(f"{source} must start with a level-one heading")
-    renderer = Markdown(extensions=["fenced_code"])
+    renderer = Markdown(extensions=["fenced_code", "tables"])
     renderer.treeprocessors.register(RepositoryLinks(source), "repository_links", 5)
     return title[2:].strip(), renderer.convert(body)
 
@@ -98,6 +105,7 @@ def page(title, description, url, content, relative_root, app=None):
   <a href="{relative_root}">{NAME}</a>
   <a href="{relative_root}catalog.json">JSON catalog</a>
   <a href="{relative_root}discovery/">Find and install</a>
+  <a href="{relative_root}integrations/">Integration examples</a>
   <a href="{REPO}">GitHub</a>
 </nav></header>
 <main class="shell" id="main">
@@ -136,6 +144,7 @@ def skill_section(skill):
 
 
 def task_entry(platform, title, url, skill):
+    integration_slug, integration_title = INTEGRATIONS[platform["domain"]]
     package_tag = platform["release_assets"][0]["url"].split("/download/")[1].split("/")[0]
     prerequisites = []
     for item in platform["prerequisites"]:
@@ -162,6 +171,11 @@ def task_entry(platform, title, url, skill):
         "selection_hints": platform["selection_hints"],
         "optional_agent_skill": skill,
         "source_distribution": platform["source_distribution"],
+        "integration_example": {
+            "title": integration_title,
+            "url": f"{BASE}integrations/{integration_slug}/",
+            "source_url": f"{REPO}/tree/main/integrations/{integration_slug}",
+        },
     }
 
 
@@ -190,7 +204,14 @@ def write_task(platform, skill_ref):
         'Its original package name, version and release archives are unchanged. '
         'Contribute source changes to the canonical monorepo.</p></section>'
     )
-    content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{skill_section(skill)}\n</article>"
+    integration_slug, integration_title = INTEGRATIONS[domain]
+    integration_section = (
+        '<section><h2>Existing-tool integration example</h2>'
+        f'<p><a href="../../integrations/{integration_slug}/">{escape(integration_title)}</a>'
+        ' documents the runnable example, external-tool boundary and verification limits. '
+        'It does not expand the released input profile.</p></section>'
+    )
+    content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_section(skill)}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
     return task_entry(platform, title, url, skill)
 
@@ -215,7 +236,39 @@ def write_home(entries):
     write("index.html", page(NAME, description, BASE, body, "./"))
 
 
-def write_indexes(index, entries):
+def write_integrations():
+    guide_entries = []
+    for domain, (slug, label) in INTEGRATIONS.items():
+        title, body = render_guide(Path(f"docs/integrations/{slug}.md"))
+        url = f"{BASE}integrations/{slug}/"
+        write(f"integrations/{slug}/index.html", page(
+            f"{title} | {NAME}",
+            f"{label}: runnable example, supported profile and recorded verification limits.",
+            url, f"<article><h1>{escape(title)}</h1>{body}</article>", "../../",
+        ))
+        guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug})
+    items = "\n".join(
+        f'<li><a href="{entry["slug"]}/">{escape(entry["title"])}</a></li>'
+        for entry in guide_entries
+    )
+    content = (
+        '<h1>Existing-tool integration examples</h1>'
+        '<p>Runnable examples connect released domain operations with existing drafting, '
+        'rendering and file-reading tools. Each guide states what was executed, what the '
+        'external tool verifies, and what remains unsupported.</p>'
+        '<p>These are maintainer-authored integrations, not official upstream extensions '
+        'or endorsements. They use the current limited release profiles.</p>'
+        f'<ul>{items}</ul>'
+    )
+    write("integrations/index.html", page(
+        f"Integration examples | {NAME}",
+        "Runnable Typst, FreeSewing Sandy, WIF, PyMuPDF, ZXing and ezdxf integration examples.",
+        f"{BASE}integrations/", content, "../",
+    ))
+    return guide_entries
+
+
+def write_indexes(index, entries, integrations):
     write("catalog.json", json_text({
         "schema_version": "1",
         "name": index["name"],
@@ -223,6 +276,7 @@ def write_indexes(index, entries):
         "source_capability_index_url": INDEX,
         "selection_instructions": index["selection_instructions"],
         "tasks": entries,
+        "integration_examples": integrations,
     }) + "\n")
     lines = [
         f"# {NAME}",
@@ -233,6 +287,10 @@ def write_indexes(index, entries):
         "",
         *(f"- [{entry['title']}]({entry['url']})" for entry in entries),
         "",
+        "## Existing-tool examples",
+        "",
+        *(f"- [{entry['title']}]({entry['url']})" for entry in integrations),
+        "",
         "## Reference",
         "",
         f"- [Find, compare and install]({BASE}discovery/)",
@@ -242,7 +300,7 @@ def write_indexes(index, entries):
     ]
     write("llms.txt", "\n".join(lines) + "\n")
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for url in [BASE, f"{BASE}discovery/", *(entry["url"] for entry in entries)]:
+    for url in [BASE, f"{BASE}discovery/", f"{BASE}integrations/", *(entry["url"] for entry in entries), *(entry["url"] for entry in integrations)]:
         ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = url
     ElementTree.indent(sitemap)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n' + ElementTree.tostring(sitemap, encoding="unicode") + "\n")
@@ -291,7 +349,8 @@ def main():
         "Search by task, compare supported profiles, preview optional Skills and install verified domain packages.",
         f"{BASE}discovery/", f"<article><h1>{escape(title)}</h1>{body}</article>", "../",
     ))
-    write_indexes(index, entries)
+    integrations = write_integrations()
+    write_indexes(index, entries, integrations)
     write("site.css", STYLE)
     if args.check:
         actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}

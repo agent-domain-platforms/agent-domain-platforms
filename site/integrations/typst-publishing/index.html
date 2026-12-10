@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insert a validated A4 catalog edition into Typst | Agent Domain Platforms</title>
+<meta name="description" content="Typst product-card PDF workflow: runnable example, supported profile and recorded verification limits.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article><h1>Insert a validated A4 catalog edition into Typst</h1><p>Use this example when an agent needs to update two product cards from structured records and place the committed sheet in a larger Typst publication. The working integration includes a native local Typst package, <code>@local/adp-catalog-insert:0.1.0</code>, and a two-page publication that imports it.</p>
+<h2>Run the example</h2>
+<p>From a checkout of this repository, install Python 3.11 or later, Typst CLI <strong>0.15.1</strong>, the pinned Noto Sans KR font, and the public <code>agent-domain-publishing</code> <strong>0.1.0a4</strong> wheel in a virtual environment. Activate the environment so the <code>adp-publishing</code> console script is on PATH. Set <code>ADP_FONT_DIR</code> to the dedicated font directory and set <code>ADP_TYPST</code> if Typst is outside PATH. Verify the wheel and font against the documented SHA-256 values. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/README.md#install-locally">Tagged install instructions</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4">Release manifest and checksum assets</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/publishing/src/agent_domain_publishing/capability.json">Machine-readable capability</a></p>
+<p>Run this command from the repository root with a fresh output directory whose parent exists.</p>
+<pre><code class="language-sh">python integrations/typst-publishing/run.py catalog-demo
+</code></pre>
+<p>The script starts from the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/publishing/examples/slot-swap-task.json">synthetic slot-swap task</a>. The preferred SKU-A description fails fit validation in the swapped slot. The CLI rejects a commit with that validation and the head and original artifact stay intact. The script tries the approved fallback, validates it, commits using its validation ID, and confirms that status lookup and exact retry return the same commit. It exports the committed revision and checks the PDF hash before Typst reads it.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog.pdf</code> and <code>edition.json</code></td>
+<td>Original single-page PDF and its committed revision, artifact, validation and hash</td>
+</tr>
+<tr>
+<td><code>publication.typ</code> and <code>typst-packages/</code></td>
+<td>Editable outer publication and native local package installed under the example's package path</td>
+</tr>
+<tr>
+<td><code>publication.pdf</code></td>
+<td>Typst cover followed by the inserted catalog page</td>
+</tr>
+<tr>
+<td><code>state/</code> and <code>evidence.json</code></td>
+<td>Publishing workspace and the checks for this run</td>
+</tr>
+</tbody>
+</table>
+<p>The outer Typst compilation uses <code>image</code> to place PDF page 1 as an A4 page and reads the revision ID from <code>edition.json</code>. PDFium reads the ID back from the cover and compares a 144 dpi render of the inserted page to the original catalog page. Keep using the CLI and its SQLite state to edit product content. Typst treats the inserted page as a PDF image, and its documented PDF-image restrictions cover tags and PDF/A and PDF/UA output. <a href="https://typst.app/docs/reference/visualize/image/">Typst image reference</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/typst-publishing/evidence.json">Recorded run</a></p>
+<h2>Typst package integration</h2>
+<p>The package exposes <code>catalog-insert(pdf, alt: none)</code>. Pass the committed PDF bytes with <code>read("catalog.pdf", encoding: none)</code> from the calling document. The caller controls file access and the text used to describe the inserted page. The CLI produces the validated catalog before Typst compiles the outer document.</p>
+<p>The checked-in package works with <code>--package-path</code> and the <code>@local</code> namespace. Typst Universe has an Integration category for packages and a separate submission process for <code>@preview</code> packages. This recipe uses the local import. <a href="https://github.com/typst/packages/blob/main/docs/manifest.md">Package manifest and categories</a> · <a href="https://typst.app/universe/search/?category=integration">Typst Universe Integration category</a></p></article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

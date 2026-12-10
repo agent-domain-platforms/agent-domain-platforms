@@ -1,0 +1,32 @@
+{
+  "publishing_version": "0.1.0a4",
+  "typst_version": "typst 0.15.1 (9dfd3a08)",
+  "python": "3.12.0",
+  "pypdfium2": "5.15.2",
+  "pillow": "13.0.0",
+  "font_sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+  "rejected_commit": "VALIDATION_FAILED",
+  "rejection_preserved_head": true,
+  "exact_commit_retry_matched": true,
+  "slot_assignments": {
+    "card-A": "SKU-B",
+    "card-B": "SKU-A"
+  },
+  "edition": {
+    "revision_id": "rev-d4d2d09d3893df5645f4311e850bf5c81216ad85f8e0354668b622bbe49ea26e",
+    "artifact_id": "pdf-d5bb96af580e3f8e968b720d877a3ab301ca6341f1ed43a59c829cc52b48d0a7",
+    "validation_id": "val-03a0c854c88335270217faa1668f28512329f4145e5842770d29d16ac8f0c55d",
+    "sha256": "d5bb96af580e3f8e968b720d877a3ab301ca6341f1ed43a59c829cc52b48d0a7"
+  },
+  "typst_publication_sha256": "eb3e439618d65582275929516578470ac06a2f14312cb8b4933db0281b5a0ac7",
+  "readback": {
+    "pages": 2,
+    "insert_page": 2,
+    "insert_size_pt": [
+      595.2755737304688,
+      841.8897705078125
+    ],
+    "pdfium_render_scale": 2,
+    "max_rgb_channel_rmse": 0.025064
+  }
+}
