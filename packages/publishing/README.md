@@ -1,8 +1,8 @@
 # Agent Domain Publishing
 
-An open-source local publishing core that lets external agents compose operations on shared source records, documents, assets, layouts, and editions. Version **0.1.0a2** implements the two-card A4 profile `fixed-card-a4@2`.
+An open-source local publishing core that lets external agents compose operations on shared source records, documents, assets, layouts, and editions. Python package version **0.1.0a3** supports the two-card A4 profile `fixed-card-a4@2`. This version adds typed edit references and clearer import and retry diagnostics.
 
-## Platform and first release
+## Platform and supported profile
 
 | Layer | Available in this alpha | Planned extension |
 |---|---|---|
@@ -16,12 +16,13 @@ The CLI exposes individual operations. An agent can inspect a candidate, change 
 
 1. Install Python 3.11 or later and [Typst CLI 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1). Put Typst on PATH or set `ADP_TYPST` to its executable.
 2. Place the pinned [Noto Sans KR TTF](https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf) in a dedicated directory as `NotoSansKR.ttf` and set `ADP_FONT_DIR` to that directory. The file SHA-256 is `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. The renderer excludes system fonts.
-3. From this package directory, create a virtual environment and install locally.
+3. Find the publishing wheel or source archive on the [v0.1.0-alpha.3 release page](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Check the archive filename and SHA-256 against the external `release-manifest.json` and `SHA256SUMS` on that page.
+4. Create a virtual environment and install the verified archive. Use the path where you saved the download.
 
 ```text
 python -m venv .venv
 # Activate .venv for your shell, then:
-python -m pip install .
+python -m pip install ./agent_domain_publishing-0.1.0a3-py3-none-any.whl
 adp-publishing --version
 adp-publishing capabilities
 adp-publishing --state demo init --example
@@ -30,7 +31,7 @@ adp-publishing --state demo inspect
 
 For example, set the runtime location in PowerShell with `$env:ADP_TYPST = 'C:\tools\typst.exe'` and `$env:ADP_FONT_DIR = 'C:\tools\adp-fonts'`, replaced with paths on your machine. On POSIX shells, export the same environment variables.
 
-The core runs offline once dependencies are available. It needs no browser, model key, service account, or network endpoint. The package is prepared for initial release as a wheel and source distribution.
+To install from the source archive, pass `./agent_domain_publishing-0.1.0a3.tar.gz` to `pip install` instead. From a checkout, run `python -m pip install .` in this package directory. The core runs offline once dependencies are available and needs no browser, model key, service account, or network endpoint.
 
 ## Compose the JSON commands
 
@@ -38,11 +39,11 @@ Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request
 
 | Command | Input fields beyond `operation_id` | Result |
 |---|---|---|
-| `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, approved assets and `slot_assignments` |
-| `patch` | `base_revision_id` or `base_candidate_id`, plus `changes: [{sku, field, value}]` | New candidate ID and SHA-256, with placement retained |
-| `swap-slots` | `base_revision_id` or `base_candidate_id`, plus `slot_ids: ["card-A", "card-B"]` | New candidate ID, SHA-256 and exchanged placement |
+| `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, typed edit reference, approved assets and `slot_assignments` |
+| `patch` | `base_revision_id` or `base_candidate_id`, plus `changes: [{sku, field, value}]` | New candidate ID, SHA-256 and typed edit reference, with placement retained |
+| `swap-slots` | `base_revision_id` or `base_candidate_id`, plus `slot_ids: ["card-A", "card-B"]` | New candidate ID, SHA-256, typed edit reference and exchanged placement |
 | `validate` | `candidate_id` | Validation ID, candidate SHA-256, placement, pass/fail, diagnostics and the checked artifact reference on pass |
-| `commit` | `candidate_id`, `validation_id` | Revision ID, revision number and artifact ID |
+| `commit` | `candidate_id`, `validation_id` | Revision ID, revision number, typed edit reference and artifact ID |
 | `export` | `revision_id` | PDF path in `exports/`, artifact ID and SHA-256 |
 | `status` | `operation_id` only | Original operation receipt |
 
@@ -78,7 +79,7 @@ Revision, artifact, and operation receipts are persisted together in a local SQL
 
 After a response is lost, query `status` with the same workspace and operation ID. If `status` returns `NOT_INITIALIZED` after the first `init`, there is no database at the supplied workspace path. Check the path and repeat the exact original `init` and operation ID in that workspace. If it returns `OPERATION_UNKNOWN`, the database exists and has no completed receipt for that ID. Repeat the original command, payload and ID if they are known. An export is a derived file and can be regenerated with a new operation ID if it was deleted. The database retains the authoritative PDF bytes.
 
-Existing α1 revisions and candidates without a placement use the original assignment. Saved receipts replay as recorded. A legacy validation can commit its exact, current legacy candidate. It cannot authorize an α2 candidate. The α2 CLI can open an existing α1 workspace. Continue writing with α2 after the upgrade.
+α2 introduced explicit slot assignments and retained the original assignment for α1 records. A legacy validation can commit its exact, current legacy candidate. Saved receipts replay as recorded. For older receipts without a typed edit reference, use `inspect` to retrieve the current reference.
 
 ## Build and verify
 
@@ -86,8 +87,8 @@ Existing α1 revisions and candidates without a placement use the original assig
 python -m pip install build
 python -m build
 # In a fresh virtual environment, install the built wheel:
-python -m pip install dist/agent_domain_publishing-0.1.0a2-py3-none-any.whl
+python -m pip install dist/agent_domain_publishing-0.1.0a3-py3-none-any.whl
 python -m unittest discover -s tests -v
 ```
 
-The tests launch CLI processes and independently examine the PDF text, slot placement and image pixels, stale evidence, unchanged state after rejection, and committed receipt replay. Plain field edits protect the other card's position. A swap instead preserves its contents at its new position. This profile supports exactly two fixed slots. Table reflow and folio are planned. Arbitrary Typst input, PDF reverse editing, INDD/IDML exchange, PDF/X, physical printing, network filesystems and power-loss behavior are outside the verified scope. Agent discovery, selection, and reuse rates are unmeasured. See the [release notes](release-notes.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+The tests launch CLI processes and independently examine PDF text, slot placement and image pixels. They also check stale evidence, state preservation after rejection, and receipt replay. Plain field edits protect the other card's position. A swap preserves its contents at its new position. This profile supports exactly two fixed slots. Table reflow and folio are planned. Arbitrary Typst input, PDF reverse editing, INDD/IDML exchange, PDF/X, physical printing, network filesystems and power-loss behavior are outside the verified scope. A bounded discovery trial is documented. General agent selection, reuse and adoption rates remain unverified. [Release notes](release-notes.md) · [Trial record](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json) · [Third-party notices](THIRD_PARTY_NOTICES.md)

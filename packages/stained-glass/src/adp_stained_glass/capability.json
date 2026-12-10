@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "agent-domain-stained-glass",
-  "version": "0.1.0a2",
+  "version": "0.1.0a3",
   "license": "Apache-2.0",
   "status": "alpha",
   "intent": "Compose local operations on versioned stained-glass piece, panel, material and shared-seam objects.",
@@ -229,8 +229,20 @@
   "verification": {
     "reproduction": "python -m unittest discover -s tests -v",
     "coverage": "Local CLI workflows and independent output readers",
-    "agent_discovery_and_choice": "unmeasured",
+    "agent_discovery_and_choice": "General rates unmeasured; see discovery_evidence for a bounded alpha2 trial",
     "physical_fabrication": "unmeasured",
     "consumer_task": "Synthetic standalone maker constraints; no prescribed tool calls. Task fixture presence is not an agent-evaluation result."
+  },
+  "discovery_evidence": {
+    "date_kst": "2026-12-10",
+    "release_at_trial": "v0.1.0-alpha.2",
+    "report_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json",
+    "condition": "One fresh public web search trial per domain, with no target name or URL; no installation or execution.",
+    "domain": "stained-glass",
+    "domain_trials": 1,
+    "target_reported_exposures": 0,
+    "target_selections": 0,
+    "cross_domain_trials": 5,
+    "interpretation": "One bounded historical observation, not an alpha3 result, general rate, rejection after comparison or evidence of adoption."
   }
 }

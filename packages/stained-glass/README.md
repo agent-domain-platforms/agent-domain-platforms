@@ -21,16 +21,19 @@ Adding adapters or operations must preserve these shared objects, expose unsuppo
 
 `two-rectilinear-pieces-mm-v1` accepts exactly two axis-aligned rectangles tiling one rectangular panel, one full-height vertical shared seam, and explicit millimeter units. General polygons, curves, holes, original PDF import, split/merge and physical process constraints are not supported. This small profile exercises the reusable state and validation contract; it is not evidence of general stained-glass file compatibility.
 
-Version `0.1.0a2` adds material reassignment from a committed revision or an existing candidate. It can retain an uncommitted seam edit, change one piece's assignment, obtain fresh validation, and commit the combined result once. Supported materials are registered from the initial piece assignments; creating new materials is outside this version's scope.
+Alpha 2 introduced material reassignment from a committed revision or an existing candidate. An agent can retain an uncommitted seam edit, change one piece's assignment, obtain fresh validation, and commit the combined result once. The initial piece assignments register the available material IDs.
+
+Alpha 3 adds delivery status and recovery to the same profile. An agent can check whether the output file matches its stored digest, find its current path, and replay the original export after resolving a delivery failure. The receipt and revision references stay the same. [Release notes](release-notes.md)
 
 ## Install and inspect capabilities
 
-Use Python 3.11 or newer from this package directory. Install into a local environment:
+Use Python 3.11 or newer. Download the wheel for Python version `0.1.0a3` from the [GitHub release v0.1.0-alpha.3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Check its size and SHA-256 against the release's `release-manifest.json` and `SHA256SUMS` assets before installing. Run these commands from the download directory.
 
 ```sh
 python -m venv .venv
 # Activate .venv/bin/activate on POSIX, or .venv\Scripts\Activate.ps1 in PowerShell.
-python -m pip install -e .
+python -m pip install ./agent_domain_stained_glass-0.1.0a3-py3-none-any.whl
+adp-stained-glass --version
 adp-stained-glass capabilities
 ```
 
@@ -160,7 +163,7 @@ A candidate derived from another candidate retains the original committed parent
 
 `status --operation-id ID` returns the stored operation receipt at `.result.receipt`. An export saves its verified bytes and receipt before writing the output file. The receipt can therefore exist after an interrupted delivery. Export status also reports `.result.delivery.state`, and artifact inspection and listing report the same delivery state alongside revision freshness. `ready` means the file matched its recorded SHA-256 when checked. `missing`, `unavailable`, and `hash_mismatch` identify an output that needs attention. When an export returns `LOCAL_IO_ERROR` with `receipt_saved: true`, resolve the output-path issue and repeat the same request with the reported operation ID. Replay restores the stored bytes and returns the original receipt. An older artifact keeps `current: false` even if its file is ready, and historical `area` results remain separately marked as stale.
 
-Status checks the output file after the database lookup and reports a symlink or other non-regular output as `unavailable`. An exact export retry replaces a symlink at the output filename with the stored regular file, even when the link target has matching bytes. The link target stays untouched. If the store has been copied or moved, use `.result.delivery.path` from the operation status or artifact inspection for the current location. The immutable receipt keeps the absolute path from the original export.
+Status observes the file without changing it. It checks after the database transaction ends and uses nonblocking and no-follow open flags where the OS provides them. A symlink or other non-regular output reports `unavailable`. An exact export retry replaces a symlink at the output filename with the stored regular file, even when the link target has matching bytes. The link target stays untouched. If the store has been copied or moved, use `.result.delivery.path` from the operation status or artifact inspection for the current location. The immutable receipt keeps the absolute path from the original export.
 
 ## Supported scope and limitations
 
@@ -174,9 +177,10 @@ Status checks the output file after the database lookup and reports a symlink or
 
 ## Reproducible checks
 
-From this package directory in the activated local environment:
+For a source checkout, run these commands from this package directory in an activated local environment.
 
 ```sh
+python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 

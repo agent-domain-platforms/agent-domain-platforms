@@ -1,6 +1,6 @@
 # Agent Domain Packaging
 
-Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. The `0.1.0a2` release candidate adds font-size editing to the first end-to-end label profile.
+Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. In GitHub release `v0.1.0-alpha.3`, the Python package `0.1.0a3` adds an optional approved minimum font size to the single-label profile.
 
 | Platform layer | First release | Extension boundary |
 |---|---|---|
@@ -10,21 +10,21 @@ Agent Domain Packaging is a local platform for external agents to compose packag
 
 ## Installation and scope
 
-Build from a checkout or install its wheel in a compatible Python environment. Python 3.12 on Windows x64 is the initial verification environment. Compatible versions of the native PDF and barcode dependencies are required. Runtime reads local files and uses no account, API key, or network service.
+Use the [GitHub alpha.3 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3) to locate the packaging wheel or source distribution. Check the archive name, version, and SHA-256 against that release's `release-manifest.json` and `SHA256SUMS` before installing. From the directory containing the verified wheel, run:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install build
-.\.venv\Scripts\python.exe -m build
-.\.venv\Scripts\python.exe -m pip install .\dist\agent_domain_packaging-0.1.0a2-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install .\agent_domain_packaging-0.1.0a3-py3-none-any.whl
 .\.venv\Scripts\adp-packaging.exe describe
 ```
+
+To install from the verified source distribution, substitute `agent_domain_packaging-0.1.0a3.tar.gz` in the install command. To build from a checkout, install `build` and run `python -m build` from this package directory, then install the wheel under `dist`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
 
 For installation on a disconnected machine, bring the wheel and compatible dependency wheels in an offline wheelhouse and install with `pip install --no-index --find-links WHEELHOUSE WHEEL`. `describe` returns the capability descriptor bundled with the installed build. See this checkout's [capability card](capability.json) for the latest documentation. Local workflow checks do not establish public discovery, autonomous selection, or task-level costs.
 
 The first profile accepts one local SVG in explicit millimetres with a one-to-one viewBox, one declared axis-aligned rounded rectangular cut path, simple editable Helvetica copy, and one declared EAN-13 region. The separate [approval specification](examples/approval.json) identifies the cut, required wording, safe inset, and expected barcode. ApprovalSpec schema version `"1"` is required. Unknown keys are rejected, including in cut, copy, and barcode objects. Coordinates are top-left millimetres. Only PDFs generated from supported SVG inputs by this package can bind to this job's validation. Ordinary SVG stylesheets, hidden or transparent content, external resources, imported PDF editing, outlined or rasterized copy, multiple panels, SKU batches, spot colors, ICC, and production or legal approval are outside this profile. A renderer failure, unsupported visibility, or unreadable barcode cannot authorize confirmation. Barcode data is read from rendered pixels. The check does not measure print grade or GS1 allocation.
 
-A copy field in the current checkout can declare an optional `min_font_size_mm` in ApprovalSpec v1. Supply a finite positive number authorized by the work order. `validate` checks the effective size of the source field and the rendered PDF glyphs separately, including supported scaling. An under-sized field reports `FONT_TOO_SMALL`. An unmeasurable PDF size reports `FONT_SIZE_UNVERIFIABLE` and cannot authorize confirmation. A field with no minimum keeps its existing checks. A minimum written only in task prose still needs an independent task-level check. The immutable alpha.2 archive predates this optional key and rejects it.
+In alpha.3 a copy field can declare an optional `min_font_size_mm` in ApprovalSpec v1. Supply a finite positive number authorized by the work order. `validate` checks the effective size of the source field and the glyphs in the exported PDF separately, including supported scaling. An undersized field reports `FONT_TOO_SMALL`. An unmeasurable PDF size reports `FONT_SIZE_UNVERIFIABLE` and cannot authorize confirmation. A field with no minimum keeps its existing checks. A minimum written only in task prose still needs an independent task-level check. The alpha.2 archive predates this optional key and rejects it.
 
 ## JSON commands
 
@@ -46,11 +46,11 @@ On ordinary execution the exit status describes the command. `validate` can exit
 
 An edit produces a new revision, so existing PDFs and validation results still refer to the prior revision. An abandoned or failed candidate cannot advance the committed revision. Repeating an operation with the same ID and normalized arguments returns its original result. Reusing an ID for different arguments returns `OPERATION_CONFLICT`. `STALE_REVISION`, `STALE_ARTIFACT`, and `STALE_VALIDATION` call for a fresh inspection and evidence tied to the current revision. If the export response or its materialized file is lost, replay the same export to redeliver the recorded bytes. `status` itself only reads the receipt. Keep the same state directory at the same path across runs. The SQLite state and PDF artifacts form one local job.
 
-Existing source revisions and receipts remain readable. Replaying a previous patch with the same arguments preserves its request fingerprint. After upgrading the validator, use a new validation operation ID before attempting a new commit. Replaying an old validation only retrieves its historical result.
+Existing state, source revisions, and receipts remain readable. The alpha.3 validator is `basic-label-v1@0.1.0a3+font-floor.1`. To commit after upgrading, validate the current revision and its PDF with a new operation ID. Replaying an old validation retrieves its historical result, and a commit with that evidence returns `STALE_VALIDATION`.
 
 ## Two composable workflows
 
-The example uses independently authored synthetic wording, dimensions, and barcode data. Use a fresh directory and operation IDs per job. In PowerShell, define a helper from the package directory.
+The example uses independently authored synthetic wording, dimensions, and barcode data. Use a fresh directory and operation IDs per job. In PowerShell, define a helper from the package directory. If the virtual environment is elsewhere, set `$cli` to its installed executable.
 
 ```powershell
 $cli = (Resolve-Path .\.venv\Scripts\adp-packaging.exe).Path
@@ -92,4 +92,4 @@ Invoke-Label commit --revision $r4 --validation $v4 --operation-id confirm-4
 
 From the package directory with the built wheel installed, run `python -m unittest discover -s tests -v` using that environment's Python. The workflow checks use independently defined expectations in [expected_workflows.json](examples/expected_workflows.json) and reopen the exported PDF to inspect text, positioning, and barcode pixels. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the source and dependency licensing boundaries.
 
-The separately authored [consumer task](examples/consumer/task.md) provides synthetic inputs and constraints for an independent run. It can be handed to an agent without the worked example or regression expectations. See [release notes](release-notes.md) for this candidate's validation and limitations.
+The separately authored [consumer task](examples/consumer/task.md) provides synthetic inputs and constraints for an independent run. It can be handed to an agent without the worked example or regression expectations. See the [release notes](release-notes.md) for verification scope and historical results.

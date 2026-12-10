@@ -13,7 +13,7 @@ This is an experimental alpha. The **platform architecture is broader than the f
 | [Publishing](packages/publishing/) | Sources, documents, records, assets, layouts, templates, editions and output | Fixed A4 cards: text/image changes, complete-card slot exchange, rendering, overflow checks, commit and PDF export |
 | [Weaving](packages/weaving/) | Drafts, threading, tie-up, treadling, drawdown, yarn and loom policies | Explicit four-shaft WIF: byte-preserving threading/treadling edits, drawdown and finite/repeating float checks |
 | [Garment](packages/garment/) | Measurements, patterns, pieces, seams, notches, allowances and output | FreeSewing Sandy: constrained waist, waist-to-floor and allowance edits, recalculation, seam geometry and SVG/JSON |
-| [Packaging](packages/packaging/) | Packages, labels, panels, dielines, copy, barcodes, approval specs and output | One simple label: approved copy, position and Helvetica size edits, safety margins, EAN-13 and rendered PDF checks |
+| [Packaging](packages/packaging/) | Packages, labels, panels, dielines, copy, barcodes, approval specs and output | One simple label: approved copy, position and Helvetica size edits, explicit minimum size, safety margins, EAN-13 and rendered PDF checks |
 | [Stained glass](packages/stained-glass/) | Panels, pieces, shared seams, materials, constraints and output | Two rectangular pieces in mm: scale, shared-seam edits, existing-material reassignment, geometry, material area and SVG/DXF |
 
 The shared model column describes the long-term domain boundary, not a claim that every object or operation is implemented. Read each package's supported/unsupported profile before choosing it.
@@ -60,11 +60,11 @@ python -m venv .venv
 python -m pip install ./packages/weaving
 ```
 
-Garment is a separate Node package; follow [its instructions](packages/garment/README.md). The [immutable alpha 2 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2) contains Python wheels/source distributions, a Node package archive, complete source, a manifest and SHA256SUMS. Download the required archive and check its digest before installing. This project does not claim publication on PyPI or npm.
+Garment is a separate Node package; follow [its instructions](packages/garment/README.md). Use the [versioned alpha 3 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3) to check availability of Python wheels/source distributions, the Node package archive, complete source, a manifest and SHA256SUMS. Download the required archive and check its digest before installing. This project does not claim publication on PyPI or npm.
 
 ## Verification and boundaries
 
-The release gate is composable workflows per domain, explicit unsupported cases, stale-evidence rejection, last-committed-state preservation, retry behavior, and artifact checks that do not merely trust the writer's success flag. Package READMEs record exact commands and evidence. [Verification results](docs/verification.md) distinguish the baseline release from alpha 2 checks. [Independent consumer results](docs/alpha2-consumer-results.md) report named-package trials, including failures and changed task conditions. [Architecture and first validation scope](docs/architecture.md) explains the distinction between the final platform and this gate.
+The release gate is composable workflows per domain, explicit unsupported cases, stale-evidence rejection, last-committed-state preservation, retry behavior, and artifact checks that do not merely trust the writer's success flag. Package READMEs record exact commands and evidence. [Alpha 3 verification](docs/verification-alpha3.md) separates source preflight from exact release-archive checks; the [alpha 2 report](docs/verification.md) retains its historical results. [Independent consumer results](docs/alpha2-consumer-results.md) report named-package trials, including failures and changed task conditions. [Architecture and first validation scope](docs/architecture.md) explains the distinction between the final platform and this gate.
 
 These tests do **not** establish that agents will discover or prefer these platforms in the open market. [The agent evaluation plan](docs/agent-evaluation.md) separates discovery, selection, composition and output quality. Manufacturing readiness, garment fit, printing certification, general file interoperability and concurrent writers are not implied by narrow synthetic-profile tests.
 

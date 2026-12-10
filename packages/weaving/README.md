@@ -4,12 +4,12 @@ A local, composable weaving platform for external agents. An agent chooses which
 
 The platform design connects draft input and generation, editing and conversion, derived drawdown and float analysis, loom and production checks, and export with provenance. A Draft groups threading, tie-up, treadling, yarn and color information with a loom profile. Derived artifacts belong to a particular revision and policy. Individual operations can share this state across workflows.
 
-**Alpha 2 scope (Python package `0.1.0a2`).** The current profile supports WIF input, reassigning one warp end to an existing shaft, editing treadling, and composing those operations on a shared candidate. Drawdown, float checks, commit and export use the resulting snapshot. Generation, conversion, additional loom profiles and production rules are expansion areas. Public discovery, tool selection and reuse rates remain unmeasured. See the [release notes](release-notes.md).
+**Alpha 3 scope (Python package `0.1.0a3`).** The current profile supports WIF input, reassigning one warp end to an existing shaft, editing treadling, and composing those operations on a shared candidate. Drawdown, float checks, commit and export use the resulting snapshot. Alpha 3 corrects horizontal whitespace handling in the WIF RGB range. Generation, conversion, additional loom profiles and production rules are expansion areas. See the [release notes](release-notes.md) for the bounded public search trial and its limits.
 
 ## Supported profile
 
 - WIF 1.1 encoded as ASCII or UTF-8, with an optional UTF-8 BOM. The supported profile uses 4 shafts, 1–8 treadles, up to 400 ends and 400 picks, and files up to 1 MiB.
-- Explicit rising or sinking shed, consistent `CONTENTS`, dense threading, tie-up and treadling, one shaft per end and one treadle per pick. The palette uses RGB in range `0,255`. A missing obsolete `Form` is accepted. Per-end or per-pick colors can use the declared default.
+- Explicit rising or sinking shed, consistent `CONTENTS`, dense threading, tie-up and treadling, one shaft per end and one treadle per pick. The palette uses RGB in range `0,255`. Spaces and tabs may surround the range values and comma. Digits within each value must stay together. A missing obsolete `Form` is accepted. Per-end or per-pick colors can use the declared default.
 - Edits replace numeric tokens on existing `THREADING` or `TREADLING` entries. Other bytes, including original line endings, whitespace, comments and accepted opaque metadata, are preserved. A no-op preserves all bytes. Opaque metadata has no manufacturing interpretation in this profile.
 - Liftplan, dual encoding, translations, sparse or zero loom assignments, multiple shafts or treadles per assignment, other shaft counts, contradictory declarations, duplicate or non-canonical structural keys, and unsupported encoding or colors produce explicit errors.
 
@@ -18,6 +18,20 @@ The float report covers both faces and finite or repeated boundaries. The caller
 ## Install and build
 
 From `packages/weaving`, use CPython 3.10 or newer in a local virtual environment. The installed CLI uses the standard library only and runs offline. The examples use PowerShell 7.3 or newer. On POSIX, use `.venv/bin/python` and `.venv/bin/adp-weaving`.
+
+For a release install, use the `agent_domain_weaving-0.1.0a3-py3-none-any.whl` asset. Check the filename and version against the release manifest and compare the downloaded file's SHA-256 with the matching entry in `SHA256SUMS` before installing. [Alpha 3 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS)
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\agent_domain_weaving-0.1.0a3-py3-none-any.whl
+```
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install --no-index --no-deps .\agent_domain_weaving-0.1.0a3-py3-none-any.whl
+.\.venv\Scripts\adp-weaving --version
+```
+
+For a source checkout, install from `packages/weaving`.
 
 ```powershell
 python -m venv .venv
@@ -31,7 +45,7 @@ Build the source archive and wheel locally, then install the wheel into a fresh 
 .\.venv\Scripts\python -m pip install build
 .\.venv\Scripts\python -m build
 python -m venv .release-validation/wheel
-.\.release-validation\wheel\Scripts\python -m pip install --no-index --no-deps .\dist\agent_domain_weaving-0.1.0a2-py3-none-any.whl
+.\.release-validation\wheel\Scripts\python -m pip install --no-index --no-deps .\dist\agent_domain_weaving-0.1.0a3-py3-none-any.whl
 .\.release-validation\wheel\Scripts\adp-weaving capabilities
 ```
 
@@ -120,4 +134,4 @@ Invoke-Weave export --operation-id export-audit --artifact $repeat.artifact_id -
 
 The CLI tests compare output bytes and small hand-checkable drawdowns and floats, and cover failed candidates, proof binding and operation replay. A separate [consumer task](examples/shaft-reassignment-task.md) gives an agent the input, constraints and expected deliverables. The sample and tests contain synthetic material. See [third-party notices](THIRD_PARTY_NOTICES.md) for prior art and material provenance.
 
-The [opt-in upgrade check](tests/check_upgrade.py) takes the two installed console paths, the Alpha 1 interpreter and a scratch directory. Run `python tests/check_upgrade.py --help` for the arguments. It exercises old receipts and evidence and resumes an export interrupted under Alpha 1.
+The historical [Alpha 1 to Alpha 2 upgrade check](tests/check_upgrade.py) takes the two installed console paths, the Alpha 1 interpreter and a scratch directory. Run `python tests/check_upgrade.py --help` for the arguments. It exercises old receipts and evidence and resumes an export interrupted under Alpha 1.

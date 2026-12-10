@@ -1,6 +1,6 @@
 # agent-domain-garment
 
-`0.1.0-alpha.2` provides a local JSON CLI for editing a restricted FreeSewing Sandy profile. An external agent can inspect revisions, propose a waist, waist-to-floor or seam-allowance change, regenerate geometry, examine validation, and commit/export the result. Candidate edits preserve the committed head until matching validation passes. Regeneration currently performs a full draft. Alpha.2 adds `waistToFloor` editing while retaining the waist and seam-allowance operations and input bounds from alpha.1.
+`0.1.0-alpha.3` provides a local JSON CLI for editing a restricted FreeSewing Sandy profile. An external agent can inspect revisions, propose a waist, waist-to-floor or seam-allowance change, regenerate geometry, examine validation, and commit or export the result. Candidate edits preserve the committed head until matching validation passes. Regeneration runs a full draft. Alpha.2 introduced `waistToFloor` editing. Alpha.3 checks committed revision integrity so damaged settings or evidence links cannot authorize a fresh export.
 
 Node.js **22+** is required; Python, an AI provider, and a hosted service are not required. Eight direct FreeSewing dependencies are pinned to **4.10.2**. The public interface is the CLI; SDK and MCP adapters are future work. Read [capability.json](capability.json) for the machine-readable contract.
 
@@ -10,14 +10,14 @@ The platform direction is a reusable domain model for Measurements, Pattern, Pie
 
 ## Install and check
 
-For consumers, download the [public alpha.2 npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz) from the [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2). Its SHA-256 is `3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490`. In a consumer project with Node.js 22+ and npm:
+For consumers, use the [alpha.3 npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz) from the [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Check it against the external [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS) and [release-manifest.json](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json). In a consumer project with Node.js 22+ and npm:
 
 ```sh
-npm install ./agent-domain-garment-0.1.0-alpha.2.tgz
+npm install ./agent-domain-garment-0.1.0-alpha.3.tgz
 npm exec --offline -- adp-garment capability
 ```
 
-Dependency installation needs network access or a populated npm cache. The GitHub archive is immutable and its bundled capability card still has the older distribution description. The card in this source tree has the current download information.
+Dependency installation needs network access or a populated npm cache. The offline capability command queries the installed local CLI.
 
 For contributors, the checked-in lockfile uses [pnpm 11.25.0](https://registry.npmjs.org/pnpm/11.25.0), which requires **Node.js 22.13 or newer**. This source toolchain requirement is separate from the package's Node.js 22+ runtime declaration. From this package directory in a source checkout:
 
@@ -63,17 +63,17 @@ Every state command takes `--state <state.json>`. `capability` and `version` do 
 
 The state links `revision_id`, `candidate_id`/`candidate_hash`, `artifact_id`, `validation_id`, and operation receipts. Repeating an operation ID with the same payload returns its saved receipt. A different payload gives `OPERATION_ID_CONFLICT`. For `status`, the outer `ok` indicates that the lookup succeeded. Read `result.response.ok` for the outcome of the recorded request. Corrected requests need new operation IDs. Concurrent access may return `STATE_BUSY`. State and exports contain measurement data, so keep real-user files under your own access controls.
 
-To continue an alpha.1 project with alpha.2, retain a trusted copy of the original schema-1 state and outputs, then pass the existing file to `inspect --state <state.json>`. Continue with this same `--state` file. The export manifest describes one bundle and does not contain the candidate history or operation receipts needed to resume. Alpha.1's saved failure for a length edit still replays under its original ID. Use a new ID to attempt that edit with alpha.2.
+To continue a supported schema-1 project, retain a trusted copy of the original state and outputs, then pass the existing file to `inspect --state <state.json>`. Continue with this same `--state` file. The export manifest describes one bundle and does not contain the candidate history or operation receipts needed to resume. Alpha.1's saved failure for a length edit still replays under its original ID. Use a new ID to attempt the edit on a version that supports it. The public alpha.1-to-alpha.2 handoff is recorded in the [release notes](release-notes.md).
 
 A transcript or receipt records what happened at that operation. Replaying an old success returns its original references and leaves head in place. Replaying an export receipt does not recheck or restore the destination files. Use `inspect` to read the current committed revision, and `inspect --candidate` to check the candidate's current phase. After losing context, recover IDs from saved records or `status`, then check them against state. A stale base requires a new candidate from current head. An artifact or validation from a different candidate cannot authorize the new one. Preserve the state file, successful and failed receipts, and exported bundles so the same project remains auditable.
 
 If stdout is lost after a receipt was saved, retrying the same operation ID and payload safely returns that receipt. An I/O failure before receipt persistence may leave no receipt; an unsuccessful first initialization before the state write leaves no state to reread. Inspect state and output files before inferring whether an operation took effect. A terminated writer can leave `<state.json>.lock`; clear it only after confirming its owner is no longer active. This alpha has no automatic abandoned-lock recovery.
 
-For `ARTIFACT_STALE` on an open candidate, regenerate with a new operation ID, then request fresh validation. Regeneration may yield the same artifact ID when the bytes match. A committed revision cannot be regenerated in place. If a committed artifact is damaged, recover the state from a trusted backup. The current source also rejects a committed revision whose settings or links disagree with its ID or candidate. This additional guard is pending a release.
+For `ARTIFACT_STALE` on an open candidate, regenerate with a new operation ID, then request fresh validation. Regeneration may yield the same artifact ID when the bytes match. Alpha.3 checks committed revision contents and their links to candidates and evidence on fresh revision inspection, edit, commit, and export. An integrity mismatch returns `INVALID_STATE`. Recover damaged committed state from a trusted backup. Committed revisions cannot be regenerated in place.
 
 ## Workflow 1: edit, validate, commit, export
 
-Run this PowerShell example from the package directory after installation. All IDs come from `.result`; use a new state/output path for a new run.
+Run this PowerShell example from the package source directory after installing its dependencies. For an archive installed in a consumer project, invoke `npm exec --offline -- adp-garment` and use the synthetic input at `node_modules/agent-domain-garment/examples/sandy.json`. Read IDs from `.result` and use new state and output paths for a new run.
 
 ```powershell
 function Invoke-Garment {
@@ -118,7 +118,7 @@ For `VALIDATION_MISMATCH` or `VALIDATION_FAILED`, inspect the checks and obtain 
 
 [examples/public-task.json](examples/public-task.json) defines a synthetic, goal-based task: reach waist 780 mm, `waistToFloor` 1160 mm and seam allowance 0 in one project, retaining an auditable committed change for each field. It specifies outcomes, reference integrity and retention conditions, without prescribing command order or supplying expected geometry. It is a local task fixture, not evidence of an agent having discovered or completed the task.
 
-For example, using the helper above, the new edit syntax reads the current head before proposing a length change:
+For example, using the helper above, read the current head before proposing a length change:
 
 ```powershell
 $head = Invoke-Garment inspect --state $state
@@ -135,6 +135,6 @@ The synthetic scenarios include waist 760 to 780 mm, `waistToFloor` 1030 to 1160
 
 The allowance regression distinguishes a valid bevel from a rectangle with the same bounds. At waist 400 mm, overlap 0, resolved band width 40 mm and allowance 10 mm, the valid cut outline has eight vertices: `(-210,-40), (-210,40), (-200,50), (200,50), (210,40), (210,-40), (200,-50), (-200,-50)`. Replacing that outline with the four corners of the same 420 by 100 mm bounding box must make the direct verifier's `waistband.sa_outline` check fail. This is a direct geometry regression; the separate CLI workflow checks allowance 10 to 0, stale artifact/validation rejection, and preservation of the last committed revision. It does not imply an observed CLI error for the bevel mutation.
 
-Prior `.val` work was static inspection only. This package does not execute Valentina or import/export `.val`. The public GitHub archive is installable. The [exploratory unnamed discovery trial](../../docs/agent-discovery-2026-12-10.json) ran **once in each of five domains**, including one garment run. The target platform appeared among reported candidates in **0 of 5 runs** and was selected in **0 of 5 runs**. The garment result comes from one run. With no observed comparison involving the target, these results do not establish a general selection rate, agent adoption, or comparative performance. There is no arbitrary pattern/PDF/DXF import, general seam/notch inference, 3D simulation, stretch-fabric fitting, GUI, hosted service, or generalized plugin runtime.
+Prior `.val` work was static inspection only. This package does not execute Valentina or import/export `.val`. The [exploratory unnamed discovery trial](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json) ran **once in each of five domains**, including one garment run. The target platform appeared among reported candidates in **0 of 5 runs** and was selected in **0 of 5 runs**. The garment result comes from one run. With no observed comparison involving the target, these results do not establish a general selection rate, agent adoption, or comparative performance. There is no arbitrary pattern/PDF/DXF import, general seam/notch inference, 3D simulation, stretch-fabric fitting, GUI, hosted service, or generalized plugin runtime.
 
 Original package code and synthetic examples use [Apache-2.0](LICENSE). Dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Restricted research patterns, PDFs, images, and personal measurement datasets are not included.

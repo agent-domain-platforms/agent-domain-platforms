@@ -1,83 +1,124 @@
-# agent-domain-garment 0.1.0-alpha.2
+# agent-domain-garment 0.1.0-alpha.3
 
-The local JSON CLI now accepts `edit --field waistToFloor` for
-`sandy-straight-v1`. Supply a finite value in millimetres from 900 through
-1200. The edit updates the measurement in the candidate. Sandy recalculates
-the dependent pattern pieces from that candidate. The profile fixes nominal
-finished length at half the waist-to-floor measurement. Its waistband width
-snaps from 40 to 50 mm above a waist-to-floor measurement of 1125 mm.
+Alpha.3 checks committed revision contents and their binding to the candidate
+before fresh revision inspection, edits, commits and exports. Damaged revision
+metadata returns `INVALID_STATE`. This closes a reproduced alpha.2 defect in
+which a changed saved revision could produce a manifest claiming a 780 mm
+waist while the exported geometry still measured 760 mm.
 
-## Composing edits
+The fix preserves the schema-1 state format and the existing Sandy profile.
+It does not rewrite historical receipts: an exact retry still returns the
+recorded result. Continue supported alpha.1/alpha.2 projects with the same
+trusted state file, use fresh operation IDs for new checks, and keep prior
+exports and receipts. See [README.md](README.md) for recovery boundaries.
+
+## Installation
+
+Download the [alpha.3 npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz)
+from the [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3).
+Verify the downloaded archive against the external
+[release-manifest.json](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json)
+and [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS).
+This release manifest describes distribution archives; a garment export's
+`manifest.json` describes one pattern bundle and is not a resumable state file.
+
+In a consumer project:
+
+```sh
+npm install ./agent-domain-garment-0.1.0-alpha.3.tgz
+npm exec --offline -- adp-garment capability
+```
+
+The package runtime requires **Node.js 22+**. The source lockfile workflow uses
+**pnpm 11.25.0**, which requires **Node.js 22.13+**; this is a separate contributor
+toolchain requirement. Dependency installation needs registry access or an
+appropriate local cache. After installation, capability invocation above uses
+the installed CLI without fetching one from the registry.
+
+For source checks, run `pnpm install --frozen-lockfile` and `pnpm test` in this
+package directory. Build with `pnpm pack`, or create `dist` and run
+`npm pack --pack-destination dist`.
+
+## Verified preflight for the revision fix
+
+[GitHub Actions run 48456367237](https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48456367237)
+verified the source at [commit f02e1f1](https://github.com/agent-domain-platforms/agent-domain-platforms/commit/f02e1f1),
+before the alpha.3 version bump. Ubuntu and Windows each passed four
+garment tests and **41 tests total across all five packages**. These are source
+preflight results at that commit, not measurements of an alpha.3 downloaded
+archive or assertions about its final digest.
+
+The revision-integrity regression covers the reproduced metadata mismatch.
+Fresh operations reject damaged revision contents or candidate/evidence
+references with `INVALID_STATE`. Valid revisions produced by the earlier
+public archives also re-exported byte-identically from a copy of the handed-off
+state in the local source-fix check. Historical receipt replay remains separate
+from a fresh integrity check.
+
+## Retained alpha.1 and alpha.2 behavior
+
+The alpha.1 waist and seam-allowance operations remain supported. Alpha.2 added
+`edit --field waistToFloor` for `sandy-straight-v1`, accepting finite values
+from 900 through 1200 mm. Sandy recalculates the dependent pattern pieces.
+The profile fixes nominal finished length at half the waist-to-floor
+measurement; waistband width snaps from 40 to 50 mm above 1125 mm.
 
 Use the committed revision from one edit as the base for the next. Each
-candidate needs its own generated artifact and passing validation. A stale
-artifact returns `ARTIFACT_STALE`. A validation for another candidate returns
-`VALIDATION_MISMATCH`. The previous committed revision remains readable and
-exportable. Inspect the candidate and use a new operation ID for the corrected
-request. Exact retries of recorded requests return their original receipt.
+candidate needs its own generated artifact and passing validation. Stale
+artifacts return `ARTIFACT_STALE`; validation for another candidate returns
+`VALIDATION_MISMATCH`. Rejected edits preserve the previous committed head.
+Inspect state and use a new operation ID for a corrected request. Exact retries
+of recorded successes or failures return their original receipt.
 
 The [public synthetic task](examples/public-task.json) supplies the input,
 requested changes and submission criteria. The [capability card](capability.json)
-describes editable fields, what each command returns and recovery actions.
+describes editable fields, command results and recovery actions.
 
-## Verification
+## Historical alpha.2 verification and archive
 
-- The composed workflow tests waist 760 to 780 mm, waist-to-floor 1030 to
-  1160 mm and allowance 10 to 0 mm. The independent oracle reads the exported
-  JSON and SVG and verifies their geometry, revision references and file hashes.
-  At 1160 mm the expected finished length is 580 mm, the skirt radial length
-  is 530 mm and the finished waistband width is 50 mm. The waist attachment
-  remains 780 mm.
-- Local geometry checks passed at waist-to-floor values of 900, 1124.99, 1125,
+The following records concern alpha.2 and earlier archives, not the alpha.3
+download or its digest.
+
+- The composed workflow tested waist 760 to 780 mm, waist-to-floor 1030 to
+  1160 mm and allowance 10 to 0 mm. An independent oracle read exported JSON
+  and SVG and checked geometry, revision references and file hashes. At
+  1160 mm, nominal finished length was 580 mm, skirt radial length 530 mm,
+  finished band width 50 mm and waist attachment 780 mm.
+- Local geometry checks passed at waist-to-floor values 900, 1124.99, 1125,
   1125.01, 1160 and 1200 mm. Edits at 899.99 and 1200.01 mm were rejected.
+  The source suite passed all four tests on Windows with Node.js 24.22.3.
+- On 2026-12-10, Windows with Node.js 24.22.3 and npm 11.6.2 downloaded the
+  public alpha.1 and alpha.2 archives anonymously and matched their GitHub
+  asset digests. Each archive was installed in a separate new project using
+  `npm install <archive> --ignore-scripts --no-audit --no-fund`.
+- The installed alpha.1 CLI committed a synthetic revision. Installed alpha.2
+  continued that same schema-1 state with waist 768 to 812 mm, waist-to-floor
+  1090 to 1180 mm, and allowance 0 to 10 mm. Across 53 CLI invocations, stale
+  references and changed payloads under old IDs were rejected. Saved success
+  and failure receipts replayed unchanged; prior exports stayed byte-identical.
+- On open candidates, corrupting generated pattern JSON before validation
+  and SVG after validation both produced `ARTIFACT_STALE`. Regeneration and
+  fresh validation allowed continuation while preserving the previous head.
+  An independent file oracle read four actual export stages and passed
+  246 geometry, manifest and hash checks plus three cross-stage reference
+  checks. Final waist attachment was 812 mm and nominal length was 590 mm.
+- A separate test of published alpha.2 reproduced the revision-settings
+  corruption described above. The alpha.3 fix does not change the immutable
+  alpha.2 archive or retroactively validate its historical receipts.
 
-Run `pnpm install --frozen-lockfile` and `pnpm test` in the package directory.
-The source suite passed all four tests on Windows with Node.js 24.22.3.
-The package requires Node.js 22+.
+Historical [alpha.2 archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz),
+from its [release page](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2):
+SHA-256 `3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490`.
+The [alpha.1 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.1)
+is retained as the earlier handoff source.
 
-## Installation and scope
-
-Download the [immutable alpha.2 tarball](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz)
-from the [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2).
-The SHA-256 is `3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490`.
-In a consumer project, use `npm install ./agent-domain-garment-0.1.0-alpha.2.tgz`
-and then `npm exec --offline -- adp-garment capability`. Runtime requires
-Node.js 22+. Running the source lockfile workflow with pnpm 11.25.0 requires
-Node.js 22.13+.
+## Scope and discovery evidence
 
 This release covers one explicit-mm Sandy profile with a straight waistband
 and half-circle skirt. Arbitrary CAD import, complete notch pairing, printing
 scale, sewing and fit remain outside its verified scope. One exploratory
-unnamed search was run in each of five domains, including garment. The target
-was absent from the reported candidates and selections in all five runs.
-The trial gives no general selection rate, adoption or comparative performance.
-See the [trial record](../../docs/agent-discovery-2026-12-10.json) and
+unnamed search ran in each of five domains, including garment. The target was
+absent from the reported candidates and selections in all five runs. That
+trial gives no general selection rate, adoption or comparative performance.
+See the [trial record](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json) and
 [README.md](README.md).
-
-## Post-publication verification on 2026-12-10
-
-- On Windows with Node.js 24.22.3 and npm 11.6.2, the public [alpha.1
-  release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.1)
-  and alpha.2 npm archives were downloaded anonymously and matched their
-  GitHub asset digests. Each was installed in a separate new project with
-  `npm install <archive> --ignore-scripts --no-audit --no-fund`.
-- The installed alpha.1 CLI committed a synthetic revision. The installed
-  alpha.2 CLI continued the same schema-1 state with a 768-to-812 mm waist
-  edit, a 1090-to-1180 mm waist-to-floor edit, and a 0-to-10 mm allowance edit.
-  Across 53 CLI invocations, stale references and changed requests under old
-  IDs were rejected. The saved success and failure receipts replayed as
-  recorded, and prior exports remained byte-identical.
-- On the open candidates, changing generated pattern JSON before validation
-  and changing the SVG after validation both triggered `ARTIFACT_STALE`.
-  Regeneration and fresh validation let the work continue without changing
-  the previous head. An independent file oracle read four actual export
-  stages and passed 246 geometry, manifest and hash checks plus three
-  cross-stage reference checks. The final waist attachment was 812 mm and
-  nominal finished length was 590 mm.
-- A separate test of the published alpha.2 found that a corrupted saved
-  revision could produce a manifest with 780 mm waist settings while its
-  geometry still measured 760 mm. The current source rejects damaged revision
-  metadata before fresh revision inspection, edits, commits and export.
-  The source suite passed all four tests, and valid revisions from both public
-  archives still re-exported byte-identically from a copy of the handed-off
-  state. This source fix has not been released in the immutable alpha.2 archive.

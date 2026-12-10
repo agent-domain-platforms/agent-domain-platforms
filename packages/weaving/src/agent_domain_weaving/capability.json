@@ -1,7 +1,7 @@
 {
   "$schema_version": 1,
   "name": "agent-domain-weaving",
-  "version": "0.1.0a2",
+  "version": "0.1.0a3",
   "maturity": "alpha",
   "license": "Apache-2.0",
   "task_intents": [
@@ -99,5 +99,17 @@
     "release_checks": ["independent expected bytes", "hand-checkable drawdowns and floats", "candidate-bound evidence", "failure preservation", "operation replay"],
     "test_command": "python -m unittest discover -s tests -v",
     "unverified": ["production use", "physical weaving", "commercial editor compatibility", "tool discovery or selection rates"]
+  },
+  "discovery_evidence": {
+    "date_kst": "2026-12-10",
+    "release_at_trial": "v0.1.0-alpha.2",
+    "report_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json",
+    "condition": "One fresh public web search trial per domain, with no target name or URL; no installation or execution.",
+    "domain": "weaving",
+    "domain_trials": 1,
+    "target_reported_exposures": 0,
+    "target_selections": 0,
+    "cross_domain_trials": 5,
+    "interpretation": "One bounded historical observation, not an alpha3 result, general rate, rejection after comparison or evidence of adoption."
   }
 }

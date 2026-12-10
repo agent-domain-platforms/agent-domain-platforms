@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "package": "agent-domain-packaging",
-  "version": "0.1.0a2",
+  "version": "0.1.0a3",
   "license": "Apache-2.0",
   "cli": "adp-packaging",
   "task_intent": "Inspect, edit, export and verify one label against an external approval specification; compose the operations using revision and artifact references.",
@@ -59,5 +59,17 @@
     "human_output": "--help",
     "interrupted_process": "An externally interrupted process may have no JSON response and an OS-specific exit status. Inspect state, query status by operation ID, and replay the exact request if needed."
   },
-  "availability": {"runtime": "Python 3.12 or 3.13 with compatible dependency artifacts", "runtime_network": false, "account_or_key": false, "public_discovery_or_agent_selection": "unmeasured", "representative_resource_cost": "unmeasured"}
+  "availability": {"runtime": "Python 3.12 or 3.13 with compatible dependency artifacts", "runtime_network": false, "account_or_key": false, "public_discovery_or_agent_selection": "General rates unmeasured; see discovery_evidence for a bounded alpha2 trial", "representative_resource_cost": "unmeasured"},
+  "discovery_evidence": {
+    "date_kst": "2026-12-10",
+    "release_at_trial": "v0.1.0-alpha.2",
+    "report_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json",
+    "condition": "One fresh public web search trial per domain, with no target name or URL; no installation or execution.",
+    "domain": "packaging",
+    "domain_trials": 1,
+    "target_reported_exposures": 0,
+    "target_selections": 0,
+    "cross_domain_trials": 5,
+    "interpretation": "One bounded historical observation, not an alpha3 result, general rate, rejection after comparison or evidence of adoption."
+  }
 }

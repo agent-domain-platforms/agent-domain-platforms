@@ -3,7 +3,7 @@
   "task_id": "sandy-composite-edit-v1",
   "package": {
     "name": "agent-domain-garment",
-    "version": "0.1.0-alpha.2"
+    "version": "0.1.0-alpha.3"
   },
   "synthetic": true,
   "initial_settings_file": "sandy.json",

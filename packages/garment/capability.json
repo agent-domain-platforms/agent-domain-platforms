@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package": {
     "name": "agent-domain-garment",
-    "version": "0.1.0-alpha.2",
+    "version": "0.1.0-alpha.3",
     "license": "Apache-2.0",
     "maturity": "alpha"
   },
@@ -14,7 +14,7 @@
   },
   "runtime": { "node": ">=22", "python_required": false, "execution": "local-headless", "model_provider_required": false },
   "source_toolchain": { "package_manager": "pnpm@11.25.0", "node": ">=22.13" },
-  "compatibility": { "previous_release": "0.1.0-alpha.1", "retained": ["waist edits", "seam_allowance_mm edits", "input bounds", "CLI command shapes"], "added": ["waistToFloor edits within 900-1200 mm", "goal-based composite task fixture"] },
+  "compatibility": {"previous_release": "0.1.0-alpha.2", "retained": ["waist edits", "waistToFloor edits within 900-1200 mm", "seam_allowance_mm edits", "input bounds", "CLI command shapes", "schema-1 state and recorded receipts"], "added": ["committed revision content and candidate-reference integrity checks before inspection, editing, commit and export"]},
   "interface": {
     "kind": "cli",
     "executable": "adp-garment",
@@ -103,7 +103,7 @@
     "lost_stdout_after_saved_receipt": "retry the original operation ID and payload",
     "receipt_is_historical": true,
     "status_record_outcome": "Read result.response.ok for the recorded outcome. The outer ok reports the lookup.",
-    "upgrade": "Continue alpha.1 schema-1 projects in alpha.2 using the original state file. An export manifest cannot resume a project.",
+    "upgrade": "Continue schema-1 alpha.1 or alpha.2 projects using the original state file. Inspection checks committed-record integrity; recover damaged state from a trusted backup. An export manifest cannot resume a project.",
     "current_head_source": "inspect without --candidate or --revision",
     "old_receipt_replay": "return original references; do not roll back head or treat the receipt as current state",
     "context_recovery": "recover references from retained records/status, inspect current head/candidate phase, then obtain evidence for the candidate being committed",
@@ -139,18 +139,19 @@
     "physical_sewing_validation": "unverified",
     "fit_guarantee": false,
     "valentina_val": "prior static inspection only; no .val runtime/import/export support",
-    "agent_discovery": "unverified",
-    "agent_selection_or_performance_evaluation": "unverified"
+    "agent_discovery": "See discovery_evidence for the bounded alpha2 trial; general discovery rates remain unmeasured",
+    "agent_selection_or_performance_evaluation": "No selection after exposure or adoption demonstrated; bounded trial recorded separately"
   },
   "distribution": {
-    "public_url_status": "published_github_archive",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2",
-    "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz",
-    "archive_sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490",
-    "install_command": "npm install ./agent-domain-garment-0.1.0-alpha.2.tgz",
+    "channel": "github-releases",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
+    "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS",
+    "install_command": "npm install ./agent-domain-garment-0.1.0-alpha.3.tgz",
     "verify_command": "npm exec --offline -- adp-garment capability",
-    "live_discovery_url": null,
-    "evidence_scope": "GitHub download and local installation were verified. The published archive is immutable and carries the older card. Public installation does not demonstrate autonomous discovery."
+    "catalog_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/capabilities.json",
+    "availability": "Check the release URL and external manifest. This versioned package definition is not a publication or installation receipt."
   },
   "limits": [
     "No arbitrary pattern import, PDF/DXF/.val conversion or garment-family generalization.",
@@ -167,5 +168,17 @@
     "@freesewing/plugin-transform": "4.10.2",
     "@freesewing/sandy": "4.10.2",
     "@freesewing/snapseries": "4.10.2"
+  },
+  "discovery_evidence": {
+    "date_kst": "2026-12-10",
+    "release_at_trial": "v0.1.0-alpha.2",
+    "report_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json",
+    "condition": "One fresh public web search trial per domain, with no target name or URL; no installation or execution.",
+    "domain": "garment",
+    "domain_trials": 1,
+    "target_reported_exposures": 0,
+    "target_selections": 0,
+    "cross_domain_trials": 5,
+    "interpretation": "One bounded historical observation, not an alpha3 result, general rate, rejection after comparison or evidence of adoption."
   }
 }

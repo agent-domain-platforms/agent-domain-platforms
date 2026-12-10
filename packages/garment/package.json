@@ -1,6 +1,6 @@
 {
   "name": "agent-domain-garment",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "description": "Composable garment pattern operations with local revisions, independent geometry checks, and export",
   "type": "module",
   "license": "Apache-2.0",

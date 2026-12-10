@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.1.0a2",
+  "version": "0.1.0a3",
   "distribution": "agent-domain-publishing",
   "cli": "adp-publishing",
   "release_status": "alpha",
@@ -110,5 +110,17 @@
     },
     "general_agent_selection_rate_measured": false,
     "actual_agent_adoption_verified": false
+  },
+  "discovery_evidence": {
+    "date_kst": "2026-12-10",
+    "release_at_trial": "v0.1.0-alpha.2",
+    "report_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json",
+    "condition": "One fresh public web search trial per domain, with no target name or URL; no installation or execution.",
+    "domain": "publishing",
+    "domain_trials": 1,
+    "target_reported_exposures": 0,
+    "target_selections": 0,
+    "cross_domain_trials": 5,
+    "interpretation": "One bounded historical observation, not an alpha3 result, general rate, rejection after comparison or evidence of adoption."
   }
 }
