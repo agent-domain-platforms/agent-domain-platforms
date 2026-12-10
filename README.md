@@ -1,12 +1,24 @@
 # Agent Domain Platforms
 
-Open-source domain platforms that let an external agent inspect shared state, choose operations, compose a workflow, check its result, and recover from failures.
+Open-source domain platforms for WIF weaving edits and repeating-float checks, A4 product-card PDFs, FreeSewing Sandy patterns, SVG EAN-13 labels, and stained-glass SVG/DXF. External agents compose operations over revisioned domain state and recover from failed candidates.
 
 [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
 
 [Experimental feature roadmap (한국어)](docs/experimental-roadmap.ko.md) describes planned extensions; it does not add supported capabilities to the current release.
 
 This is an experimental alpha. The **platform architecture is broader than the first supported profiles**. A profile limits what is currently implemented and verified; it does not turn the platform into a single-purpose tool. An API, MCP wrapper, or a single end-to-end automation is not the definition of this project.
+
+## Find a task and inspect its contract
+
+| Task keywords | Task guide | Agent Skill |
+| --- | --- | --- |
+| WIF weaving, threading, treadling, repeating floats, metadata preservation | [Four-shaft WIF editing](docs/tasks/weaving.md) | [wif-weaving](skills/wif-weaving/SKILL.md) |
+| FreeSewing Sandy, skirt SVG, waistband seam length | [Pattern regeneration and checks](docs/tasks/garment.md) | [freesewing-sandy-pattern](skills/freesewing-sandy-pattern/SKILL.md) |
+| PDF product cards, approved images, text overflow, layout swap | [A4 catalog editing](docs/tasks/publishing.md) | [pdf-product-cards](skills/pdf-product-cards/SKILL.md) |
+| SVG label, Helvetica, safe area, EAN-13 PDF verification | [Label editing and checks](docs/tasks/packaging.md) | [ean13-label-editing](skills/ean13-label-editing/SKILL.md) |
+| Stained glass, shared seam, material area, SVG DXF | [Rectangular panel editing](docs/tasks/stained-glass.md) | [stained-glass-panels](skills/stained-glass-panels/SKILL.md) |
+
+The skills help an agent decide whether the current profile fits and operate the existing domain platform. They do not extend its supported inputs or require an internal LLM. Inspect the constraints before installing. GitHub CLI provides a public skill search, for example `gh skill search WIF --json repo,skillName,description,path`. Search visibility depends on indexing and relevance; publication alone does not establish discovery or adoption.
 
 ## Platforms and first profiles
 

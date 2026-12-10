@@ -1,0 +1,17 @@
+# Agent Domain Platforms
+
+> Task guides for open-source experimental alpha command-line tools.
+
+## Task guides
+
+- [Update two product cards in an A4 catalog PDF and check text overflow](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/)
+- [Edit a four-shaft WIF draft and check repeating floats without losing metadata](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/)
+- [Regenerate a FreeSewing Sandy skirt SVG and check waistband seam length](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/)
+- [Edit SVG label text and check the PDF safe area and EAN-13 barcode](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/)
+- [Move a stained-glass shared seam, check material area, and export SVG and DXF](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/)
+
+## Reference
+
+- [Discovery catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json)
+- [Capability index](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json)
+- [Source repository](https://github.com/agent-domain-platforms/agent-domain-platforms)

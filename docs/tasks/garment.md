@@ -1,0 +1,28 @@
+# Regenerate a FreeSewing Sandy skirt SVG and check waistband seam length
+
+Use `adp-garment` to resize a half-circle skirt with a straight waistband from body measurements. Change the waist or the waist-to-floor measurement, regenerate both pattern pieces, and compare the waistband-to-skirt seam relationship before exporting SVG and geometry JSON.
+
+## Inputs and limits
+
+The `sandy-straight-v1` profile accepts complete settings in millimetres and intact schema-1 project state from the CLI. It uses one half-circle skirt panel, a natural waist, and a straight waistband without gathering. Supported edits are waist from 400–1600 mm, `waistToFloor` from 900–1200 mm, and seam allowance of 0 or 10 mm. The settings also require hips, waist-to-hips, and an allowed waistband overlap ratio. Output includes `pattern.svg`, `pattern.json`, and a manifest with the committed revision and file hashes. Choose another route for existing PDF, SVG or CAD pattern import, other garment profiles, grading, or physical fit and print-scale certification.
+
+## Compose and check the edit
+
+Use `inspect` to obtain the base revision, `edit` to propose a change, `regenerate` to draft both pieces, and `validate` to check the generated geometry, including the waistband connection. Use the candidate’s own passing evidence to commit it and export by revision ID. If the artifact or evidence belongs to an older candidate, regenerate and validate the intended edit. Exact retries use the stored receipt.
+
+The CLI connects FreeSewing Sandy drafting, profile-specific seam checks, and local revision tracking. The caller can work with settings and validation references without directly assembling the FreeSewing rendering and geometry calls.
+
+## Install the public alpha.3 package
+
+Use Node.js 22 or later and npm in a consumer project. Installing dependencies requires network access or a populated npm cache. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS)
+
+```sh
+npm install ./agent-domain-garment-0.1.0-alpha.3.tgz
+npm exec --offline -- adp-garment capability
+```
+
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/garment/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/garment/examples/public-task.json) · [Platform overview](../platforms/garment.md)
+
+## Public consumer evidence
+
+A fresh consumer installed the alpha.3 npm archive and completed one supplied synthetic pattern task. It independently compared SVG seam geometry and JSON, checked the manifest, and confirmed rejection of stale references. [Alpha.3 results](../alpha3-consumer-results.md#results)

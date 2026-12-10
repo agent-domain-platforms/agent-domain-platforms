@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update two product cards in an A4 catalog PDF and check text overflow | Agent Domain Platforms</title>
+<meta name="description" content="Experimental alpha. Compose record, asset and complete-card placement edits, render fixed cards, diagnose overflow, validate, commit and export PDF.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/">
+<link rel="stylesheet" href="../../site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "agent-domain-publishing",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
+  "description": "Experimental alpha. Compose record, asset and complete-card placement edits, render fixed cards, diagnose overflow, validate, commit and export PDF.",
+  "softwareVersion": "0.1.0a4",
+  "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Update two product cards in an A4 catalog PDF and check text overflow</h1>
+<p>Use <code>adp-publishing</code> for a fixed-layout product sheet made from structured product data and approved images. Revise catalog copy or replace a SKU’s image, swap the complete cards, and check the resulting text and images before accepting a new PDF edition.</p>
+<h2>Inputs and limits</h2>
+<p>The <code>fixed-card-a4@2</code> profile takes version 1 JSON with exactly <code>SKU-A</code> followed by <code>SKU-B</code>, and approved single-frame 700 × 300 RGB PNGs up to 8 MiB each with safe lowercase filenames. Each replacement image must already be registered and approved for its SKU. Output is one A4 PDF with two fixed card slots plus JSON diagnostics and revision, artifact, and receipt references. Choose another route for PDF or InDesign source editing, custom templates, flowing content, more cards, or print certification.</p>
+<h2>Compose and check the edit</h2>
+<p>Use <code>inspect</code> to find the current edition and its approved images. Chain <code>patch</code> and <code>swap-slots</code> using each returned candidate reference. Each card keeps its product fields and image binding. Use <code>validate</code> to check text fit and actual PDF glyph boundaries for the candidate’s slot assignment. If a field overflows, apply a supplied approved fallback, then validate the revised candidate. Commit only with passing evidence for that candidate and export by committed revision. A failed check leaves the current edition available. Use <code>status</code> to recover a lost receipt.</p>
+<p>The CLI connects the fixed Typst template, glyph-boundary checks, and edition state, so the caller can use candidate and validation references without wiring those pieces together.</p>
+<h2>Install the public alpha.4 package</h2>
+<p>Use Python 3.11 or later in a local environment. Rendering also requires Typst 0.15.1 and the pinned Noto Sans KR font in a dedicated <code>ADP_FONT_DIR</code>. Follow the tagged README’s runtime setup. Download and verify the archive before installing. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl">Package archive</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/release-manifest.json">Release manifest</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/SHA256SUMS">SHA256SUMS</a></p>
+<pre><code class="language-sh">python -m pip install ./agent_domain_publishing-0.1.0a4-py3-none-any.whl
+adp-publishing capabilities
+</code></pre>
+<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/src/agent_domain_publishing/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/examples/slot-swap-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/publishing.md">Platform overview</a></p>
+<h2>Public consumer evidence</h2>
+<p>A fresh consumer installed the alpha.4 wheel and completed one supplied synthetic task. It independently checked approved image pixels, card placement, and measured ink within all ten final text fields. The earlier alpha.3 trial remains partial because description ink crossed a field boundary. These trials measure execution with a supplied package. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha4-consumer-results.md">Alpha.4 results and PDF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#publishing-accepted-output-failed-the-strict-boundary-condition">Alpha.3 results</a></p>
+<section aria-labelledby="skill">
+<h2 id="skill">Optional agent skill</h2>
+<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/pdf-product-cards/SKILL.md">skill guide</a> describes how to check fit and call the CLI. GitHub CLI skill search can surface other options. Preview the guide. If it fits your task, use the install command. The example targets Codex at project scope; choose the corresponding --agent value for another host.</p>
+<pre><code>gh skill search product-cards
+gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.0
+gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.0 --agent codex --scope project</code></pre>
+<p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
+</section>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+</footer>
+</body>
+</html>

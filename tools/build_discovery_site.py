@@ -1,0 +1,285 @@
+"""Build the static discovery pages for Agent Domain Platforms."""
+
+import argparse
+import json
+import posixpath
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
+from xml.etree import ElementTree
+
+from markdown import Markdown
+from markdown.treeprocessors import Treeprocessor
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+BASE = "https://agent-domain-platforms.github.io/agent-domain-platforms/"
+SKILL_REF = "skills-v0.1.0"
+OWNER_REPO = "agent-domain-platforms/agent-domain-platforms"
+REPO = f"https://github.com/{OWNER_REPO}"
+INDEX = f"https://raw.githubusercontent.com/{OWNER_REPO}/main/capabilities.json"
+LICENSE = f"{REPO}/blob/main/LICENSE"
+NAME = "Agent Domain Platforms"
+SKILLS = {
+    "publishing": ("pdf-product-cards", "product-cards"),
+    "weaving": ("wif-weaving", "wif"),
+    "garment": ("freesewing-sandy-pattern", "sandy"),
+    "packaging": ("ean13-label-editing", "ean13"),
+    "stained-glass": ("stained-glass-panels", "stained-glass"),
+}
+OUTPUTS = {}
+
+
+def github_file(path, ref="main"):
+    return f"{REPO}/blob/{ref}/{path}"
+
+
+class RepositoryLinks(Treeprocessor):
+    """Resolve Markdown links against each source guide's path."""
+
+    def __init__(self, source):
+        super().__init__()
+        self.source = source
+
+    def run(self, tree):
+        for link in tree.iter("a"):
+            destination = urlsplit(link.get("href", ""))
+            if destination.scheme or destination.netloc or not destination.path:
+                continue
+            relative = posixpath.normpath(posixpath.join(self.source.parent.as_posix(), destination.path))
+            if not (ROOT / relative).is_file():
+                raise ValueError(f"{self.source}: missing link target {relative}")
+            target = urlsplit(github_file(relative))
+            link.set("href", urlunsplit(target._replace(query=destination.query, fragment=destination.fragment)))
+
+
+def task_guide(domain):
+    source = Path(f"docs/tasks/{domain}.md")
+    title, body = (ROOT / source).read_text(encoding="utf-8-sig").split("\n", 1)
+    if not title.startswith("# "):
+        raise ValueError(f"{source} must start with a level-one heading")
+    renderer = Markdown(extensions=["fenced_code"])
+    renderer.treeprocessors.register(RepositoryLinks(source), "repository_links", 5)
+    return title[2:].strip(), renderer.convert(body)
+
+
+def write(path, content):
+    OUTPUTS[path] = content.encode("utf-8")
+
+
+def json_text(value):
+    return json.dumps(value, ensure_ascii=False, indent=2)
+
+
+def page(title, description, url, content, relative_root, app=None):
+    structured_data = ""
+    if app is not None:
+        structured_data = (
+            '<script type="application/ld+json">\n'
+            + json_text(app).replace("<", "\\u003c")
+            + "\n</script>\n"
+        )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(description)}">
+<link rel="canonical" href="{escape(url)}">
+<link rel="stylesheet" href="{relative_root}site.css">
+{structured_data}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="{relative_root}">{NAME}</a>
+  <a href="{relative_root}catalog.json">JSON catalog</a>
+  <a href="{REPO}">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+{content}
+</main>
+<footer class="shell">
+  <a href="{LICENSE}">Apache-2.0</a>
+  <a href="{relative_root}llms.txt">Plain-text index</a>
+</footer>
+</body>
+</html>
+"""
+
+
+def skill_data(domain, ref):
+    name, term = SKILLS[domain]
+    return {
+        "name": name,
+        "reference": ref,
+        "url": github_file(f"skills/{name}/SKILL.md", ref),
+        "search": f"gh skill search {term}",
+        "preview": f"gh skill preview {OWNER_REPO} {name}@{ref}",
+        "install": f"gh skill install {OWNER_REPO} {name}@{ref} --agent codex --scope project",
+    }
+
+
+def skill_section(skill):
+    commands = "\n".join([skill["search"], skill["preview"], skill["install"]])
+    return f"""<section aria-labelledby="skill">
+<h2 id="skill">Optional agent skill</h2>
+<p>The <a href="{escape(skill['url'])}">skill guide</a> describes how to check fit and call the CLI. GitHub CLI skill search can surface other options. Preview the guide. If it fits your task, use the install command. The example targets Codex at project scope; choose the corresponding --agent value for another host.</p>
+<pre><code>{escape(commands)}</code></pre>
+<p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
+</section>"""
+
+
+def task_entry(platform, title, url, skill):
+    package_tag = platform["release_assets"][0]["url"].split("/download/")[1].split("/")[0]
+    prerequisites = []
+    for item in platform["prerequisites"]:
+        entry = item.copy()
+        if "instructions" in entry:
+            entry["instructions"] = github_file(entry["instructions"], package_tag)
+        prerequisites.append(entry)
+    return {
+        "domain": platform["domain"],
+        "name": platform["name"],
+        "title": title,
+        "url": url,
+        "description": platform["intent"],
+        "version": platform["version"],
+        "license": platform["license"],
+        "cli": platform["cli"],
+        "readme_url": github_file(platform["readme"], package_tag),
+        "install_argv": platform["install_argv"],
+        "released_capability_url": platform["released_capability_url"],
+        "release_assets": platform["release_assets"],
+        "capability_argv": platform["capability_argv"],
+        "capability_response_pointer": platform["capability_response_pointer"],
+        "prerequisites": prerequisites,
+        "selection_hints": platform["selection_hints"],
+        "optional_agent_skill": skill,
+    }
+
+
+def write_task(platform, skill_ref):
+    domain = platform["domain"]
+    title, body = task_guide(domain)
+    url = f"{BASE}tasks/{domain}/"
+    skill = skill_data(domain, skill_ref)
+    app = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": platform["name"],
+        "url": url,
+        "description": f"Experimental alpha. {platform['intent']}",
+        "softwareVersion": platform["version"],
+        "license": LICENSE,
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
+    }
+    content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{skill_section(skill)}\n</article>"
+    write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
+    return task_entry(platform, title, url, skill)
+
+
+def write_home(entries):
+    description = (
+        "Open-source command-line tools for WIF weaving drafts, FreeSewing Sandy skirt patterns, "
+        "product-card PDFs, EAN-13 packaging labels and stained-glass panels."
+    )
+    items = "\n".join(
+        f'<li><h2><a href="tasks/{entry["domain"]}/">{escape(entry["title"])}</a></h2>'
+        f'<p>{escape(entry["description"])}</p></li>'
+        for entry in entries
+    )
+    body = f"""<h1>{NAME}</h1>
+<p class="intro">{escape(description)}</p>
+<p>Each experimental alpha supports a defined profile. Choose a task to see its accepted inputs, prerequisites, release archive, and validation evidence.</p>
+<ul class="tasks">
+{items}
+</ul>"""
+    write("index.html", page(NAME, description, BASE, body, "./"))
+
+
+def write_indexes(index, entries):
+    write("catalog.json", json_text({
+        "schema_version": "1",
+        "name": index["name"],
+        "status": index["status"],
+        "source_capability_index_url": INDEX,
+        "selection_instructions": index["selection_instructions"],
+        "tasks": entries,
+    }) + "\n")
+    lines = [
+        f"# {NAME}",
+        "",
+        "> Task guides for open-source experimental alpha command-line tools.",
+        "",
+        "## Task guides",
+        "",
+        *(f"- [{entry['title']}]({entry['url']})" for entry in entries),
+        "",
+        "## Reference",
+        "",
+        f"- [Discovery catalog]({BASE}catalog.json)",
+        f"- [Capability index]({INDEX})",
+        f"- [Source repository]({REPO})",
+    ]
+    write("llms.txt", "\n".join(lines) + "\n")
+    sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for url in [BASE, *(entry["url"] for entry in entries)]:
+        ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = url
+    ElementTree.indent(sitemap)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n' + ElementTree.tostring(sitemap, encoding="unicode") + "\n")
+    write(".nojekyll", "")
+
+
+STYLE = """html { color-scheme: light; }
+body { background: #f6f7f4; color: #232c27; font: 1rem/1.65 system-ui, sans-serif; margin: 0; }
+a { color: #155441; text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid #155441; outline-offset: 3px; }
+.shell { box-sizing: border-box; max-width: 52rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 3rem); }
+nav, footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.5rem; }
+nav { border-bottom: 1px solid #c9d4cc; }
+nav a:first-child { font-weight: 700; margin-right: auto; }
+main { padding-block: clamp(2rem, 7vw, 4rem); }
+h1, h2 { line-height: 1.2; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.045em; margin: 0 0 1.25rem; }
+h2 { font-size: 1.375rem; margin-top: 2rem; }
+.intro { font-size: 1.2rem; }
+.tasks { list-style: none; margin: 2rem 0 0; padding: 0; }
+.tasks li { border-top: 1px solid #c9d4cc; padding-block: 1rem; }
+.tasks h2 { margin: 0; }
+.tasks p { margin: .5rem 0 0; }
+pre { background: #e7ece8; border-radius: .375rem; overflow: auto; padding: 1rem; }
+code { font-size: .92em; }
+footer { border-top: 1px solid #c9d4cc; font-size: .9rem; }
+.skip { background: white; position: absolute; inset-inline-start: .5rem; top: .5rem; padding: .5rem; }
+.skip:not(:focus) { clip-path: inset(50%); }
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Check that the committed site matches the generated files")
+    parser.add_argument("--skill-ref", default=SKILL_REF, help="Public Git tag or full commit SHA for skill preview and optional installation")
+    args = parser.parse_args()
+    index = json.loads((ROOT / "capabilities.json").read_text(encoding="utf-8-sig"))
+    entries = [write_task(platform, args.skill_ref) for platform in index["platforms"]]
+    write_home(entries)
+    write_indexes(index, entries)
+    write("site.css", STYLE)
+    if args.check:
+        actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}
+        stale = [path for path, data in OUTPUTS.items() if path not in actual or (SITE / path).read_bytes() != data]
+        extra = sorted(actual.difference(OUTPUTS))
+        if stale or extra:
+            parser.exit(1, "Site is out of date. Missing or changed files: "
+                        + ", ".join(stale) + ". Unexpected files: " + ", ".join(extra) + "\n")
+        return
+    for path, data in OUTPUTS.items():
+        output = SITE / path
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(data)
+
+
+if __name__ == "__main__":
+    main()

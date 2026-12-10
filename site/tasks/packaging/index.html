@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit SVG label text and check the PDF safe area and EAN-13 barcode | Agent Domain Platforms</title>
+<meta name="description" content="Experimental alpha. Compose approved label copy, placement and font-size edits, render PDF, check safety margins and EAN-13, then commit.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/">
+<link rel="stylesheet" href="../../site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "agent-domain-packaging",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
+  "description": "Experimental alpha. Compose approved label copy, placement and font-size edits, render PDF, check safety margins and EAN-13, then commit.",
+  "softwareVersion": "0.1.0a3",
+  "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Edit SVG label text and check the PDF safe area and EAN-13 barcode</h1>
+<p>Use <code>adp-packaging</code> to replace approved wording in an editable product label, check the actual PDF glyph bounds against a safe area, and read the EAN-13 value from rendered pixels. A font-size-only edit can keep the existing text anchor while fitting the approved copy.</p>
+<h2>Inputs and limits</h2>
+<p>The <code>basic-label-v1</code> profile accepts one SVG in explicit millimetres with a one-to-one viewBox, an axis-aligned rounded rectangular dieline, simple editable Helvetica text, and one declared EAN-13 region. A separate ApprovalSpec v1 JSON supplies approved text, safe-area rules, and the expected barcode. Put an authorized font-size floor in the copy field’s <code>min_font_size_mm</code> to check it in both source and PDF. Output is a one-page PDF plus JSON references and verdicts. Choose another route for PDF-only artwork, outlined or rasterized text, hidden or transparent content, clipping, external resources, SVG stylesheets, edits to the dieline or barcode, multi-panel work, spot colors, or physical barcode grading.</p>
+<h2>Compose and check the edit</h2>
+<p>Use <code>init</code> and <code>inspect</code> to identify the declared field and current revision. Use <code>patch</code> to update copy, then <code>export</code> and <code>validate</code> that exact candidate and PDF. If text violates the safe area, try a permitted size adjustment and obtain new evidence. Inspect <code>result.status</code> and commit only with a <code>pass</code> for the current pair. A rejected candidate leaves the confirmed revision available.</p>
+<p>The CLI connects the editable copy, the approval specification, PDF rendering, and the text and barcode checks to the same revision. The caller can inspect verdicts without separately wiring the renderer, glyph reader, and barcode decoder.</p>
+<h2>Install the public alpha.3 package</h2>
+<p>Use Python 3.12 or 3.13 with compatible native PDF and barcode dependencies. The public consumer trial used Python 3.12. Download and verify the archive before installing. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3-py3-none-any.whl">Package archive</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json">Release manifest</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS">SHA256SUMS</a></p>
+<pre><code class="language-sh">python -m pip install ./agent_domain_packaging-0.1.0a3-py3-none-any.whl
+adp-packaging describe
+</code></pre>
+<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/packaging/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/packaging/examples/consumer/task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/packaging.md">Platform overview</a></p>
+<h2>Public consumer evidence</h2>
+<p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic label task. Independent PDF inspection confirmed that the final Helvetica copy fit at the required anchor, unrelated artwork was preserved, and the rendered EAN-13 decoded as expected. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
+<section aria-labelledby="skill">
+<h2 id="skill">Optional agent skill</h2>
+<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/ean13-label-editing/SKILL.md">skill guide</a> describes how to check fit and call the CLI. GitHub CLI skill search can surface other options. Preview the guide. If it fits your task, use the install command. The example targets Codex at project scope; choose the corresponding --agent value for another host.</p>
+<pre><code>gh skill search ean13
+gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.0
+gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.0 --agent codex --scope project</code></pre>
+<p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
+</section>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+</footer>
+</body>
+</html>

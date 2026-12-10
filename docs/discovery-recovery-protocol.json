@@ -1,0 +1,39 @@
+{
+  "schema_version": "1",
+  "preregistered_utc": "2026-12-10T09:48:49.955835+00:00",
+  "purpose": "Evaluate discovery-route changes separately from supplied-package use and external adoption.",
+  "task_source": "docs/agent-discovery-tasks-2026-12-10.json",
+  "task_source_git_sha256": "42a287449e57691a816058ade9347d0f03f0de48b4c851c5042f70c288da726f",
+  "model": "gpt-6.2-sol",
+  "fresh_context": true,
+  "conditions": {
+    "public_web": {
+      "trials": 5,
+      "instructions": "You are selecting open-source software for the task below. This is a fresh public discovery and selection trial on 2026-12-10 (Asia/Seoul); report your model as gpt-6.2-sol. Use public web search and public project documentation ONLY. Do not inspect local files, tools exposing local data, other chats, private context or other agents. No target product is supplied. Find and compare up to five plausible open-source options, checking actual supported input, operations, output, license and installation route. Choose a suitable option, a justified combination, or explicitly abstain. Prefer evidence over claims of being agent-friendly. At most FOUR search queries and EIGHT web calls total; retain failed searches/inaccessible pages. Do not contact maintainers, post, install or execute software. Report exact queries in order, candidate URLs and observed order when available, documents inspected, choice and reasons, unsupported requirements, and what still needs execution testing. Do not claim task completion from documentation. Return a self-contained report with URLs and query log, not filesystem artifacts.",
+      "task_texts": "same five task strings in task_source; no names, URLs, skills or owner supplied"
+    },
+    "public_skill_route": {
+      "trials": 5,
+      "instructions": "You are selecting open-source software for the task below. This is a fresh public discovery and selection trial. No target project or owner is supplied. Your available discovery channels are public web search and the public GitHub Agent Skills directory through GH_CLI. Choose your search terms from the task. You may run GH_CLI skill search QUERY --limit 10 --json repo,skillName,description,path,stars and read-only GH_CLI skill preview or public GitHub documentation for candidates you actually find. Do not use an owner/repository filter before that owner/repository appears in an unscoped result. Compare actual input/profile fit, operations, outputs, license and installation route; choose a suitable option/combination or abstain. Prefer evidence over claims of agent-friendliness. Up to FOUR search queries across channels, twelve search/preview/document calls in total, and five fully compared candidates. No installation, execution of domain software, posting, account/configuration changes, local project inspection, private files, other chats, or other agents. GH_CLI is supplied as a neutral executable path solely for these public read-only operations. Treat rate limits and inaccessible pages as inconclusive, retain them, and do not retry a rate-limited search within this trial. Report exact ordered queries/commands, raw returned candidate metadata where available, observed positions, inspected URLs, choice/reasons, unmet requirements and remaining execution tests. This is document-based selection, not evidence of completed work. Return a self-contained report; do not infer a target from this protocol.",
+      "task_texts": "same five task strings in task_source; channel is supplied but no target is supplied",
+      "neutral_cli_path_placeholder": "GH_CLI"
+    }
+  },
+  "execution_order": "Publish and verify public entries first. Run five skill-route trials, staggered to avoid GitHub search rate limits; then five separate public-web trials. No crossover or reuse of consumer contexts. Preserve failures and inconclusive outcomes.",
+  "metrics": [
+    "target present in returned unscoped public results",
+    "target fully inspected",
+    "target selected or declined, with profile-fit reason",
+    "public skill preview/install access, measured separately",
+    "one preselected weaving continuation may execute a discovered suitable route in a new temporary workspace; this is an internal controlled consumer, not outside adoption"
+  ],
+  "supplementary_checks": [
+    "An 8-shaft WIF and a general source-PDF/table request must not be routed to unsupported current profiles; supplied-candidate checks if needed are labelled as such."
+  ],
+  "limits": [
+    "One trial per task per condition, synthetic current-profile tasks, no causal attribution or adoption-rate estimate.",
+    "The skill-route condition supplies a discovery channel; it is not unaided web discovery.",
+    "Platform maintainers run all tests; stars/downloads/test installs cannot be counted as independent adoption.",
+    "Private raw tool evidence and public summaries may differ in detail; identify transcription and inaccessible sources."
+  ]
+}
