@@ -1,16 +1,22 @@
 # SPDX-License-Identifier: Apache-2.0
 """Local revision, candidate, validation and output storage."""
 from contextlib import contextmanager
-from hashlib import sha256
+from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
 import sqlite3
+import stat
 import tempfile
 
 from . import geometry_probe as geometry
 from . import io_probe, verify_outputs
 from .contract import PROFILE, ContractError, canonical, digest, geometry_report, identifier, require_profile
+
+
+def _is_regular_delivery_file(entry):
+    attributes = getattr(entry, "st_file_attributes", 0)
+    return stat.S_ISREG(entry.st_mode) and not (attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
 
 
 class Store:
@@ -78,7 +84,17 @@ class Store:
 
     def read(self, command, **options):
         with self.transaction() as connection:
-            return getattr(self, f"read_{command}")(connection, **options)
+            result = getattr(self, f"read_{command}")(connection, **options)
+        # Observe the filesystem after releasing the SQLite writer lock.
+        if command == "status":
+            info = result.get("receipt", {}).get("result", {})
+            if "artifact" in info:
+                result["delivery"] = self.artifact_delivery(info["artifact"], info)
+            for artifact in result.get("artifacts", ()):
+                artifact["delivery"] = self.artifact_delivery(artifact["artifact"], artifact)
+        elif command == "inspect" and result["kind"] == "art":
+            result["delivery"] = self.artifact_delivery(result["ref"], result)
+        return result
 
     def write(self, command, operation_id, **options):
         if not identifier(operation_id):
@@ -106,7 +122,15 @@ class Store:
                 _, info, payload = self.get(connection, ref, "art")
                 artifact_data = ref, info, payload
         if artifact_data is not None:
-            self.materialize(*artifact_data)
+            ref, info, payload = artifact_data
+            try:
+                self.materialize(ref, info, payload)
+            except OSError as exc:
+                raise ContractError(
+                    "LOCAL_IO_ERROR", "The artifact was saved, but the output file could not be delivered.",
+                    operation_id=operation_id, artifact=ref, receipt_saved=True, retryable=True,
+                    delivery=self.artifact_delivery(ref, info), reason=str(exc),
+                ) from exc
         return receipt
 
     def read_status(self, connection, operation_id):
@@ -262,6 +286,42 @@ class Store:
     def artifact_path(self, ref, format):
         return self.directory / "artifacts" / f"{ref}.{format}"
 
+    def artifact_delivery(self, ref, info):
+        path = self.artifact_path(ref, info["format"])
+        unavailable = {"state": "unavailable", "path": str(path)}
+        try:
+            original = path.lstat()
+        except (FileNotFoundError, NotADirectoryError):
+            return {"state": "missing", "path": str(path)}
+        except OSError:
+            return unavailable
+        if not _is_regular_delivery_file(original):
+            return unavailable
+
+        # In POSIX, a replacement FIFO must not block open, and a replacement
+        # symlink must not be followed. Also verify the opened descriptor.
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0)
+        flags |= getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
+        try:
+            descriptor = os.open(path, flags)
+            try:
+                opened = os.fstat(descriptor)
+                current = path.lstat()
+                if not all(_is_regular_delivery_file(entry) and os.path.samestat(entry, opened)
+                           for entry in (original, opened, current)):
+                    return unavailable
+                with os.fdopen(descriptor, "rb", closefd=False) as stream:
+                    actual_sha256 = file_digest(stream, "sha256").hexdigest()
+                current = path.lstat()
+                if not _is_regular_delivery_file(current) or not os.path.samestat(current, opened):
+                    return unavailable
+            finally:
+                os.close(descriptor)
+        except OSError:
+            return unavailable
+        state = "ready" if actual_sha256 == info["sha256"] else "hash_mismatch"
+        return {"state": state, "path": str(path), "sha256": actual_sha256}
+
     def write_export(self, connection, ref, format):
         _, body, _ = self.get(connection, ref, "rev")
         if ref != self.head(connection):
@@ -288,7 +348,7 @@ class Store:
 
     def materialize(self, ref, info, payload):
         path = self.artifact_path(ref, info["format"])
-        if path.is_file() and path.read_bytes() == payload:
+        if self.artifact_delivery(ref, info)["state"] == "ready":
             return
         path.parent.mkdir(exist_ok=True)
         # SQLite holds the authoritative bytes before delivery. Replaying an

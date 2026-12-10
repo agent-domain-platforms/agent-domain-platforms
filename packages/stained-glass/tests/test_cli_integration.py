@@ -8,16 +8,19 @@ from __future__ import annotations
 
 import copy
 from contextlib import closing
+import errno
 import hashlib
 import json
 import math
 import os
 import sqlite3
+import stat
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -29,6 +32,7 @@ if not INSTALLED_ONLY:
     sys.path.insert(0, str(PACKAGE / "src"))
 
 from adp_stained_glass.verify_outputs import verify_dxf, verify_svg
+from adp_stained_glass.store import Store
 
 if INSTALLED_ONLY:
     reader_file = Path(sys.modules[verify_svg.__module__].__file__).resolve()
@@ -295,6 +299,311 @@ class CLIWorkflowTests(unittest.TestCase):
         self.assertEqual(self.cli(*scale_args), scaled)
         self.assertEqual(self.cli(*export_args), exported)
         self.assertEqual(self.head(), later)
+
+    def test_export_delivery_failure_status_and_replay_preserve_committed_state(self):
+        initial = self.initialize()
+        readers = {"svg": verify_svg, "dxf": verify_dxf}
+        requests = {
+            fmt: ("export", "--ref", initial, "--format", fmt, "--operation-id", f"delivery-recovery-{fmt}")
+            for fmt in readers
+        }
+        database = (self.store / "state.sqlite3").as_uri() + "?mode=ro"
+
+        def stored_state():
+            with closing(sqlite3.connect(database, uri=True)) as connection:
+                return {
+                    "head": connection.execute("SELECT value FROM meta WHERE key='head'").fetchone()[0],
+                    "receipts": connection.execute("SELECT * FROM receipts ORDER BY operation_id").fetchall(),
+                    "records": connection.execute("SELECT * FROM records ORDER BY id").fetchall(),
+                }
+
+        # Let each export store its bytes, then fail file delivery at the same blocker.
+        blocker = self.store / "artifacts"
+        blocker_bytes = b"deliberately block the artifact directory"
+        blocker.write_bytes(blocker_bytes)
+        failures = {fmt: self.cli(*args, error="LOCAL_IO_ERROR")["error"]["details"] for fmt, args in requests.items()}
+        pending = stored_state()
+        self.assertEqual(pending["head"], initial)
+        payloads = {ref: payload for ref, kind, _, payload in pending["records"] if kind == "art"}
+        self.assertEqual(len(payloads), 2)
+        receipts = {}
+        for fmt, details in failures.items():
+            operation = requests[fmt][-1]
+            self.assertEqual(details["operation_id"], operation)
+            self.assertIs(details["receipt_saved"], True)
+            self.assertIs(details["retryable"], True)
+            status = self.cli("status", "--operation-id", operation)["result"]
+            receipt = status["receipt"]
+            receipts[fmt] = receipt
+            self.assertIs(receipt["ok"], True, "The durable receipt exists before the file")
+            self.assertEqual(receipt["result"]["artifact"], details["artifact"])
+            self.assertIn(status["delivery"]["state"], ("missing", "unavailable"))
+            self.assertEqual(status["delivery"], details["delivery"])
+            self.assertEqual(status["head"], initial)
+        self.assertEqual(blocker.read_bytes(), blocker_bytes)
+        self.assertEqual(stored_state(), pending, "Reading status must preserve the stored state")
+
+        blocker.unlink()
+        listing = self.cli("status")["result"]
+        self.assertEqual(listing["head"], initial)
+        self.assertEqual({item["artifact"] for item in listing["artifacts"]}, set(payloads))
+        self.assertTrue(all(item["current"] and item["delivery"]["state"] == "missing" for item in listing["artifacts"]))
+        self.assertFalse(blocker.exists(), "Status must not deliver files after the path becomes available")
+        self.assertEqual(stored_state(), pending)
+
+        for fmt, args in requests.items():
+            receipt = receipts[fmt]
+            self.assertEqual(self.cli(*args), receipt)
+            artifact = receipt["result"]
+            path = Path(artifact["path"])
+            self.assertEqual(path.read_bytes(), payloads[artifact["artifact"]])
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), artifact["sha256"])
+            check = readers[fmt](path, self.original)
+            self.assertIs(check["ok"], True, check)
+            ready = self.cli("status", "--operation-id", args[-1])["result"]
+            self.assertEqual(ready["receipt"], receipt)
+            self.assertEqual(ready["delivery"]["state"], "ready")
+        self.assertEqual(stored_state(), pending, "Delivery must not duplicate receipts, revisions, or artifacts")
+
+        # Check that the same recovery stays valid for historical exports.
+        later = self.checked_commit(self.move(initial, 68))
+        historical = stored_state()
+        self.assertEqual(historical["head"], later)
+        for fmt, args in requests.items():
+            receipt = receipts[fmt]
+            artifact = receipt["result"]
+            path = Path(artifact["path"])
+            tampered = b"deliberately tampered delivered file"
+            path.write_bytes(tampered)
+            damaged = self.cli("inspect", "--ref", artifact["artifact"])["result"]
+            self.assertIs(damaged["current"], False)
+            self.assertEqual(damaged["delivery"]["state"], "hash_mismatch")
+            self.assertEqual(path.read_bytes(), tampered, "Inspection must not repair altered bytes")
+            self.assertEqual(self.cli(*args), receipt)
+            self.assertEqual(path.read_bytes(), payloads[artifact["artifact"]])
+        listing = self.cli("status")["result"]
+        self.assertEqual(listing["head"], later)
+        self.assertEqual(len(listing["artifacts"]), 2)
+        self.assertTrue(all(not item["current"] and item["delivery"]["state"] == "ready" for item in listing["artifacts"]))
+        self.assertEqual(stored_state(), historical)
+
+    def test_delivery_observation_rejects_nonregular_paths_without_opening_or_mutation(self):
+        initial = self.initialize()
+        operation = "nonregular-delivery-svg"
+        receipt = self.cli("export", "--ref", initial, "--format", "svg", "--operation-id", operation)
+        info = receipt["result"]
+        artifact = info["artifact"]
+        path = Path(info["path"])
+        original_bytes = path.read_bytes()
+        database = self.store / "state.sqlite3"
+        original_database = database.read_bytes()
+        reader = Store(self.store)
+
+        for kind in ("directory", "fifo", "symlink_to_fifo"):
+            with self.subTest(blocker=kind):
+                if kind != "directory" and not hasattr(os, "mkfifo"):
+                    self.skipTest("POSIX FIFO creation is unavailable on this platform")
+                target = self.directory / "delivery-target.fifo"
+                path.unlink()
+                try:
+                    if kind == "directory":
+                        path.mkdir()
+                        (path / "keep.txt").write_bytes(b"directory must remain unchanged")
+                    elif kind == "fifo":
+                        os.mkfifo(path)
+                    else:
+                        os.mkfifo(target)
+                        path.symlink_to(target)
+                    before = path.lstat()
+                    if kind == "directory":
+                        self.assertTrue(stat.S_ISDIR(before.st_mode))
+                    elif kind == "fifo":
+                        self.assertTrue(stat.S_ISFIFO(before.st_mode))
+                    else:
+                        self.assertTrue(stat.S_ISLNK(before.st_mode))
+                        self.assertTrue(stat.S_ISFIFO(target.lstat().st_mode))
+
+                    # The CLI helper has a 30-second subprocess timeout: the old
+                    # FIFO read must fail the test rather than hang the suite.
+                    status = self.cli("status", "--operation-id", operation)["result"]
+                    listing = self.cli("status")["result"]
+                    inspected = self.cli("inspect", "--ref", artifact)["result"]
+                    self.assertEqual(status["receipt"], receipt)
+                    self.assertEqual(len(listing["artifacts"]), 1)
+                    listed = listing["artifacts"][0]
+                    self.assertEqual(listed["artifact"], artifact)
+                    self.assertIs(listed["current"], True)
+                    self.assertIs(inspected["current"], True)
+                    for observed in (status, listing, inspected):
+                        self.assertEqual(observed["head"], initial)
+                    for observed in (status, listed, inspected):
+                        self.assertEqual(observed["delivery"]["state"], "unavailable")
+
+                    # Unavailable alone is insufficient: opening a directory
+                    # could merely fail, while opening a FIFO could block.
+                    with patch.object(Path, "open", side_effect=AssertionError("nonregular path was opened")), \
+                            patch("adp_stained_glass.store.os.open", side_effect=AssertionError("nonregular descriptor was opened")):
+                        self.assertEqual(reader.artifact_delivery(artifact, info)["state"], "unavailable")
+                    after = path.lstat()
+                    self.assertEqual((after.st_mode, after.st_dev, after.st_ino),
+                                     (before.st_mode, before.st_dev, before.st_ino))
+                    if kind == "directory":
+                        self.assertEqual([entry.name for entry in path.iterdir()], ["keep.txt"])
+                        self.assertEqual((path / "keep.txt").read_bytes(), b"directory must remain unchanged")
+                    elif kind == "symlink_to_fifo":
+                        self.assertEqual(path.readlink(), target)
+                        self.assertTrue(stat.S_ISFIFO(target.lstat().st_mode))
+                    self.assertEqual(database.read_bytes(), original_database)
+                finally:
+                    if path.is_dir() and not path.is_symlink():
+                        (path / "keep.txt").unlink(missing_ok=True)
+                        path.rmdir()
+                    else:
+                        path.unlink(missing_ok=True)
+                    target.unlink(missing_ok=True)
+                    path.write_bytes(original_bytes)
+
+    def test_export_replay_replaces_matching_leaf_symlink_without_touching_target_or_state(self):
+        initial = self.initialize()
+        database = self.store / "state.sqlite3"
+        for fmt, verifier in (("svg", verify_svg), ("dxf", verify_dxf)):
+            with self.subTest(format=fmt):
+                operation = f"matching-leaf-symlink-{fmt}"
+                args = ("export", "--ref", initial, "--format", fmt, "--operation-id", operation)
+                receipt = self.cli(*args)
+                info = receipt["result"]
+                path = Path(info["path"])
+                payload = path.read_bytes()
+                original_database = database.read_bytes()
+                verified_before = verifier(path, self.expected())
+                self.assertIs(verified_before["ok"], True)
+                target = self.directory / f"original-{fmt}-target"
+                target.write_bytes(payload)
+                target_before = target.stat()
+                path.unlink()
+                try:
+                    try:
+                        os.symlink(target, path)
+                    except NotImplementedError as exc:
+                        if os.name == "nt":
+                            self.skipTest(f"Windows cannot create symbolic links: {exc}")
+                        raise
+                    except OSError as exc:
+                        unavailable = (errno.EPERM, errno.EACCES, errno.ENOSYS, errno.ENOTSUP)
+                        if os.name == "nt" and (getattr(exc, "winerror", None) == 1314 or exc.errno in unavailable):
+                            self.skipTest(f"Symbolic-link creation lacks permission or OS support: {exc}")
+                        raise
+                    self.assertTrue(stat.S_ISLNK(path.lstat().st_mode))
+                    self.assertEqual(path.readlink(), target)
+                    observed = self.cli("status", "--operation-id", operation)["result"]
+                    inspected = self.cli("inspect", "--ref", info["artifact"])["result"]
+                    self.assertEqual(observed["receipt"], receipt)
+                    for result in (observed, inspected):
+                        self.assertEqual(result["delivery"]["state"], "unavailable")
+                        self.assertEqual(result["head"], initial)
+                    self.assertTrue(path.is_symlink(), "Read-only observation must retain the link")
+                    self.assertEqual(target.read_bytes(), payload)
+                    self.assertEqual(database.read_bytes(), original_database)
+
+                    # Equal target bytes must not trigger the regular-file shortcut.
+                    self.assertEqual(self.cli(*args), receipt)
+                    self.assertFalse(path.is_symlink())
+                    self.assertTrue(stat.S_ISREG(path.lstat().st_mode))
+                    self.assertEqual(path.read_bytes(), payload)
+                    self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), info["sha256"])
+                    self.assertEqual(verifier(path, self.expected()), verified_before)
+                    self.assertEqual(target.read_bytes(), payload)
+                    target_after = target.stat()
+                    self.assertEqual((target_after.st_dev, target_after.st_ino, target_after.st_mtime_ns),
+                                     (target_before.st_dev, target_before.st_ino, target_before.st_mtime_ns))
+                    ready = self.cli("status", "--operation-id", operation)["result"]
+                    self.assertEqual(ready["receipt"], receipt)
+                    self.assertEqual(ready["delivery"]["state"], "ready")
+                    self.assertEqual(ready["head"], initial)
+                    self.assertEqual(database.read_bytes(), original_database)
+                finally:
+                    if path.is_symlink():
+                        path.unlink()
+                    if not path.exists():
+                        path.write_bytes(payload)
+
+    def test_delivery_observation_rejects_replacement_between_check_and_open(self):
+        initial = self.initialize()
+        operation = "delivery-replacement-svg"
+        receipt = self.cli("export", "--ref", initial, "--format", "svg", "--operation-id", operation)
+        path = Path(receipt["result"]["path"])
+        original_bytes = path.read_bytes()
+        database = self.store / "state.sqlite3"
+        original_database = database.read_bytes()
+        reader = Store(self.store)
+        actual_open = os.open
+
+        for kind in ("regular", "fifo"):
+            with self.subTest(replacement=kind):
+                if kind == "fifo" and not hasattr(os, "mkfifo"):
+                    self.skipTest("POSIX FIFO creation is unavailable on this platform")
+                alternate = self.directory / "delivery-replacement"
+                if kind == "fifo":
+                    os.mkfifo(alternate)
+                else:
+                    alternate.write_bytes(b"regular file substituted during observation")
+
+                def replace_before_open(name, flags):
+                    self.assertEqual(Path(name), path)
+                    if kind == "fifo":
+                        self.assertTrue(flags & os.O_NONBLOCK, "Opening the replacement FIFO must not block")
+                        self.assertTrue(flags & os.O_NOFOLLOW, "Do not follow a replacement symlink")
+                    alternate.replace(path)
+                    return actual_open(name, flags)
+
+                try:
+                    with patch("adp_stained_glass.store.os.open", side_effect=replace_before_open), \
+                            patch("adp_stained_glass.store.file_digest", side_effect=AssertionError("hashed the replacement")):
+                        status = reader.read("status", operation_id=operation)
+                    self.assertEqual(status["delivery"]["state"], "unavailable")
+                    self.assertEqual(status["head"], initial)
+                    self.assertEqual(status["receipt"], receipt)
+                    self.assertEqual(database.read_bytes(), original_database)
+                    if kind == "fifo":
+                        self.assertTrue(stat.S_ISFIFO(path.lstat().st_mode))
+                    else:
+                        self.assertEqual(path.read_bytes(), b"regular file substituted during observation")
+                finally:
+                    alternate.unlink(missing_ok=True)
+                    path.unlink()
+                    path.write_bytes(original_bytes)
+
+    def test_delivery_observation_runs_after_the_database_transaction(self):
+        initial = self.initialize()
+        operation = "delivery-lock-probe-svg"
+        receipt = self.cli("export", "--ref", initial, "--format", "svg", "--operation-id", operation)
+        artifact = receipt["result"]["artifact"]
+        database = self.store / "state.sqlite3"
+        original_database = database.read_bytes()
+        reader = Store(self.store)
+        observations = []
+
+        def lock_probe(ref, info):
+            # A separate connection cannot get this lock if observation still
+            # happens inside Store.read's BEGIN IMMEDIATE transaction.
+            with closing(sqlite3.connect(database, timeout=0)) as connection:
+                connection.execute("BEGIN IMMEDIATE")
+                connection.rollback()
+            observations.append(ref)
+            return {"state": "ready", "path": str(reader.artifact_path(ref, info["format"]))}
+
+        with patch.object(reader, "artifact_delivery", side_effect=lock_probe):
+            status = reader.read("status", operation_id=operation)
+            listing = reader.read("status", operation_id=None)
+            inspected = reader.read("inspect", ref=artifact)
+        self.assertEqual(observations, [artifact, artifact, artifact])
+        self.assertEqual(status["receipt"], receipt)
+        self.assertEqual(len(listing["artifacts"]), 1)
+        for observed in (status, listing, inspected):
+            self.assertEqual(observed["head"], initial)
+        for observed in (status, listing["artifacts"][0], inspected):
+            self.assertEqual(observed["delivery"]["state"], "ready")
+        self.assertEqual(database.read_bytes(), original_database)
 
     def test_scale_then_move_uses_scaled_coordinates_and_recomputes_outputs(self):
         initial = self.initialize()

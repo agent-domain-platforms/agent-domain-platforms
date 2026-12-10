@@ -19,7 +19,15 @@ An independent consumer completed the [public task](examples/shaft-reassignment-
 
 ## Supported scope
 
-The supported profile is local WIF 1.1 with four shafts, dense single assignments, and the limits in the [capability card](src/agent_domain_weaving/capability.json). Export requires an existing output directory on a filesystem with hard-link support. Unknown accepted metadata is preserved as bytes. Liftplan, other shaft counts, structural conversion, and physical loom operation are outside this release. Power-loss durability and Agent discovery, selection and reuse rates remain unverified.
+The supported profile is local WIF 1.1 with four shafts, dense single assignments, and the limits in the [capability card](src/agent_domain_weaving/capability.json). Export requires an existing output directory on a filesystem with hard-link support. Unknown accepted metadata is preserved as bytes. Liftplan, other shaft counts, structural conversion, and physical loom operation are outside this release. Power-loss durability remains unverified.
+
+On December 10, 2026, five bounded public-web search trials ran without giving the agents the project name or URL. The trials covered five domains, with one trial for weaving. The platform appeared in 0/5 reported candidate sets and was selected in 0/5 trials. With no reported exposure, the exercise provides no evidence about selection after comparison. General discovery and selection rates, reuse, and real-world adoption remain unmeasured. [Trial record](../../docs/agent-discovery-2026-12-10.json)
+
+## Follow-up compatibility check and pending correction
+
+The published Alpha 2 wheel was freshly downloaded, checked against the release SHA-256, and installed on Windows with CPython 3.12. A separate Apache-2.0 synthetic WIF used four shafts, a sinking shed, six warp ends, eight picks, a UTF-8 BOM, mixed CRLF/LF/CR, sparse color overrides, and a declared opaque section. On that input, combining a shaft reassignment with a pick change produced an unbounded warp float under repeated picks. The same lane counted as a bounded length 8 under finite boundaries. The alternate passed the repeated limit of 7. At the lower limit of 5, it passed finite and ends-only checks and failed with repeated picks on a bounded seam of length 7. Separate parsing and float calculations matched the CLI. The final 1,344-byte export changed exactly the two requested numeric bytes and preserved the source.
+
+A separate color-range check exposed two parser outcomes in the published wheel. It accepted `0,2 55` by joining split digits and rejected `0` and `255` when tabs surrounded the comma. The local correction trims spaces and tabs at the edges of the two tokens and still requires exactly `0,255`. Other color bounds and split digits return `UNSUPPORTED_COLOR_RANGE`. This correction is pending release. The compatibility check covers the stated profile using a synthetic input and has no physical fabrication component.
 
 ## Installation
 
@@ -30,4 +38,4 @@ python -m pip install --no-index --no-deps ./agent_domain_weaving-0.1.0a2-py3-no
 adp-weaving --version
 ```
 
-Planned download locations are the [Alpha 2 release page](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2), [wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_weaving-0.1.0a2-py3-none-any.whl) and [source archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_weaving-0.1.0a2.tar.gz).
+The published Alpha 2 archives are available from the [release page](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2), [wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_weaving-0.1.0a2-py3-none-any.whl) and [source archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_weaving-0.1.0a2.tar.gz).

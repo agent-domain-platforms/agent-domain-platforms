@@ -13,7 +13,8 @@ from pathlib import Path
 from . import __version__, profile
 
 
-VALIDATOR = f"basic-label-v1@{__version__}"
+# Require fresh evidence across the rule change, even before a package version bump.
+VALIDATOR = f"basic-label-v1@{__version__}+font-floor.1"
 SCHEMA = """
 CREATE TABLE job (label TEXT, spec TEXT, spec_sha TEXT, head TEXT, candidate TEXT);
 CREATE TABLE revision (id TEXT PRIMARY KEY, parent TEXT, sha TEXT, svg BLOB, confirmation TEXT);

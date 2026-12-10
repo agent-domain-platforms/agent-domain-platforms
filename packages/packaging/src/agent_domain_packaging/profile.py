@@ -37,9 +37,16 @@ def _ascii(value, label):
 
 
 def _number(value, label):
-    if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):
-        raise ValueError(f"{label} requires a finite number")
-    return float(value)
+    message = f"{label} requires a finite number"
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(message)
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise ValueError(message) from exc
+    if not math.isfinite(number):
+        raise ValueError(message)
+    return number
 
 
 def _box(value, label, canvas):
@@ -89,10 +96,14 @@ def _check_spec(spec):
         identifiers = [cut["svg_id"]]
         regions = []
         for field in fields:
-            _keys(field,{"id","expected","region_mm"},"copy field")
+            _keys(field,{"id","expected","region_mm","min_font_size_mm"},"copy field")
             identifiers.append(field["id"])
             if not _ascii(field["expected"],"Approved copy").strip():
                 raise ValueError("Approved copy cannot be empty")
+            if "min_font_size_mm" in field:
+                minimum = _number(field["min_font_size_mm"], "copy.min_font_size_mm")
+                if minimum <= 0:
+                    raise ValueError("copy.min_font_size_mm must be greater than zero")
             regions.append(_box(field["region_mm"],"Copy region",canvas))
         barcode = spec["barcode"]
         _keys(barcode,{"id","expected","symbology","region_mm"},"barcode")

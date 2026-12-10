@@ -209,6 +209,17 @@ class PackagingCLIWorkflows(unittest.TestCase):
             rendered_page.close()
             doc.close()
 
+    def assert_pdf_scale_about_anchor(self, before, after, anchor_mm, scale):
+        self.assertEqual(after["unedited_pixels_sha256"], before["unedited_pixels_sha256"])
+        self.assertEqual(after["copy_glyphs"]["quantity"], before["copy_glyphs"]["quantity"])
+        old_glyphs, new_glyphs = before["copy_glyphs"]["product"], after["copy_glyphs"]["product"]
+        self.assertEqual(len(old_glyphs), len(new_glyphs))
+        for (old_char, old_box), (new_char, new_box) in zip(old_glyphs, new_glyphs):
+            self.assertEqual(new_char, old_char)
+            for origin, old_value, new_value in zip(anchor_mm * 2, old_box, new_box):
+                self.assertAlmostEqual(new_value, origin + (old_value - origin) * scale,
+                                       delta=0.03, msg="Actual PDF glyphs must scale about the preserved anchor")
+
     def test_copy_fix_requires_font_size_repair_and_new_validation(self):
         imported = self.init()
         self.assertEqual(self.success("inspect", "--revision", imported)["revision"], imported)
@@ -280,16 +291,90 @@ class PackagingCLIWorkflows(unittest.TestCase):
         self.assertEqual(self.commit(repaired, passed["validation"])["revision"], repaired)
         self.assertEqual(self.success("status")["committed_revision"], repaired)
         after = self.assert_final_pdf(artifact)
-        self.assertEqual(after["unedited_pixels_sha256"], before["unedited_pixels_sha256"])
-        self.assertEqual(after["copy_glyphs"]["quantity"], before["copy_glyphs"]["quantity"])
-        old_glyphs, new_glyphs = before["copy_glyphs"]["product"], after["copy_glyphs"]["product"]
-        self.assertEqual(len(old_glyphs), len(new_glyphs))
-        anchor = size_gold["product_anchor_mm"] * 2
-        for (old_char, old_box), (new_char, new_box) in zip(old_glyphs, new_glyphs):
-            self.assertEqual(new_char, old_char)
-            for origin, old_value, new_value in zip(anchor, old_box, new_box):
-                self.assertAlmostEqual(new_value, origin + (old_value - origin) * size_gold["expected_scale"],
-                                       delta=0.03, msg="Actual PDF glyphs must scale about the preserved anchor")
+        self.assert_pdf_scale_about_anchor(before, after, size_gold["product_anchor_mm"], size_gold["expected_scale"])
+
+    def test_optional_minimum_font_size_requires_exact_floor_recovery(self):
+        # This work-order minimum is independent of the validator's reports.
+        # Existing workflows exercise the unchanged optional/no-minimum path.
+        minimum = self.size_gold["minimum_approval"]
+        original_spec = self.spec_path
+        invalid_minima = (("boolean", True), ("zero", 0), ("negative", -1), ("null", None),
+                         ("outside-float-range", 10**309))
+        for case, value in invalid_minima:
+            with self.subTest(invalid_minimum=case):
+                bad_spec = json.loads(original_spec.read_text(encoding="utf-8"))
+                bad_spec["copy"][0]["min_font_size_mm"] = value
+                path = self.work / f"invalid-min-{case}.json"
+                path.write_text(json.dumps(bad_spec), encoding="utf-8")
+                operation_id = self.operation_id("invalid-minimum")
+                request = ("init", "--svg", EXAMPLES / "label.svg", "--spec", path,
+                           "--operation-id", operation_id)
+                if case == "outside-float-range":
+                    oversized_request = request
+                error = self.reject("UNSUPPORTED_INPUT", *request)
+                if case == "outside-float-range":
+                    receipt = self.success("status", "--operation-id", operation_id)
+                    self.assertEqual(receipt["status"], "failed")
+                    self.assertFalse(receipt["ok"])
+                    self.assertEqual(receipt["error"], error)
+                    self.reject("NOT_INITIALIZED", "status")
+
+        self.spec["copy"][0]["min_font_size_mm"] = minimum["min_font_size_mm"]
+        self.spec_path = self.work / "approval-with-minimum.json"
+        self.spec_path.write_text(json.dumps(self.spec), encoding="utf-8")
+        imported = self.init()
+        baseline = self.patch(imported, "product", "--text", self.spec["copy"][0]["expected"],
+                              "--font-size-mm", minimum["baseline_font_size_mm"])
+        _, baseline_validation = self.export_validate(baseline)
+        self.assertEqual(baseline_validation["status"], "pass", baseline_validation)
+        self.commit(baseline, baseline_validation["validation"])
+        confirmed_state = self.success("status")
+        self.assertEqual(confirmed_state["committed_revision"], baseline)
+        self.reject("UNSUPPORTED_INPUT", *oversized_request)
+        self.assertEqual(self.success("status"), confirmed_state)
+
+        too_small = self.patch(baseline, "product", "--font-size-mm", minimum["rejected_font_size_mm"])
+        small_artifact, failed = self.export_validate(too_small)
+        self.assertEqual(failed["status"], "fail", failed)
+        for origin in ("svg", "pdf"):
+            with self.subTest(validation_origin=origin):
+                self.assertEqual(failed[origin]["status"], "fail", failed[origin])
+                issues = [issue for issue in failed[origin]["issues"] if issue["code"] == "FONT_TOO_SMALL"]
+                self.assertTrue(issues, failed[origin])
+                self.assertEqual({issue["element_id"] for issue in issues}, {"product"})
+                self.assertNotIn("TEXT_UNSAFE", {issue["code"] for issue in failed[origin]["issues"]})
+                for issue in issues:
+                    self.assertEqual(issue["expected"]["min_font_size_mm"], minimum["min_font_size_mm"])
+                    measured_key = "font_size_mm" if origin == "svg" else "min_font_size_mm"
+                    self.assertAlmostEqual(issue["observed"][measured_key], minimum["rejected_font_size_mm"], delta=0.001)
+        # Geometry fits and barcode decodes even though the approval minimum fails.
+        before = self.assert_final_pdf(small_artifact)
+        self.reject("VALIDATION_FAILED", "commit", "--revision", too_small,
+                    "--validation", failed["validation"], "--operation-id", self.operation_id("reject-small"))
+        state = self.success("status")
+        self.assertEqual(state["committed_revision"], baseline)
+        self.assertEqual(state["current_candidate"], too_small)
+
+        repaired = self.patch(too_small, "product", "--font-size-mm", minimum["repaired_font_size_mm"])
+        inspected = self.success("inspect", "--revision", repaired)
+        product = next(field for field in inspected["objects"]["copy_fields"] if field["id"] == "product")
+        self.assertEqual(product["font_size_mm"], minimum["min_font_size_mm"])
+        self.assertEqual([product["x_mm"], product["y_mm"]], self.size_gold["product_anchor_mm"])
+        self.assertEqual(inspected["approval_spec"]["copy"][0]["min_font_size_mm"], minimum["min_font_size_mm"])
+        self.reject("STALE_ARTIFACT", "validate", "--revision", repaired,
+                    "--artifact", small_artifact["artifact"], "--operation-id", self.operation_id("old-small-output"))
+        self.reject("STALE_VALIDATION", "commit", "--revision", repaired,
+                    "--validation", failed["validation"], "--operation-id", self.operation_id("old-small-evidence"))
+        self.assertEqual(self.success("status")["committed_revision"], baseline)
+        artifact, passed = self.export_validate(repaired)
+        self.assertNotEqual(artifact["artifact"], small_artifact["artifact"])
+        self.assertNotEqual(passed["validation"], failed["validation"])
+        self.assertEqual(passed["status"], "pass", passed)
+        self.assertEqual(self.commit(repaired, passed["validation"])["revision"], repaired)
+        self.assertEqual(self.success("status")["committed_revision"], repaired)
+        after = self.assert_final_pdf(artifact)
+        self.assert_pdf_scale_about_anchor(before, after, self.size_gold["product_anchor_mm"],
+                                          minimum["expected_repair_scale"])
 
     def test_lost_receipt_retry_conflict_and_stale_evidence_recovery(self):
         _, approved = self.approved_candidate()

@@ -8,13 +8,19 @@ from __future__ import annotations
 import hashlib
 import json
 import io
+import ctypes
+import math
 
 from pypdf import PdfReader
 from pypdf.generic import ContentStream
 import pypdfium2 as pdfium
+import pypdfium2.raw as pdfium_raw
 import zxingcpp
 
 PT_PER_MM=72/25.4
+# Only accommodates PDF decimal serialization / float32 matrix roundoff. This is
+# deliberately independent of the much larger cut geometry tolerance.
+FONT_SIZE_EPSILON_MM=0.0001
 IDENTITY=(1.,0.,0.,1.,0.,0.)
 def multiply(a,b):
     aa,ab,ac,ad,ae,af=a;ba,bb,bc,bd,be,bf=b
@@ -23,6 +29,63 @@ def point(m,x,y):return [m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]]
 def box(points):return [min(p[0] for p in points),min(p[1] for p in points),max(p[0] for p in points),max(p[1] for p in points)]
 def top_mm(b,height):return [b[0]/PT_PER_MM,(height-b[3])/PT_PER_MM,b[2]/PT_PER_MM,(height-b[1])/PT_PER_MM]
 def overlaps(a,b):return min(a[2],b[2])>max(a[0],b[0]) and min(a[3],b[3])>max(a[1],b[1])
+
+def effective_glyph_font_size(textpage, index):
+    """Read em size from the final PDF, including effective text/graphics scale.
+
+    PDFium GetFontSize is nominal typographic size; GetMatrix includes the text
+    matrix and CTM. The supported profile is positive, axis-aligned and uniformly
+    scaled. A nonuniform/rotated/skewed/reflected or missing matrix is not reduced
+    to a guessed size. Page UserUnit=1 is enforced before this helper is called.
+    """
+    nominal=float(pdfium_raw.FPDFText_GetFontSize(textpage.raw,index))
+    matrix=pdfium_raw.FS_MATRIX()
+    if not pdfium_raw.FPDFText_GetMatrix(textpage.raw,index,ctypes.byref(matrix)):
+        raise ValueError('PDFium could not retrieve the effective glyph matrix')
+    values=[float(getattr(matrix,key)) for key in ('a','b','c','d','e','f')]
+    if not math.isfinite(nominal) or nominal<=0 or not all(math.isfinite(v) for v in values):
+        raise ValueError('Missing, nonpositive or nonfinite glyph font size/matrix')
+    a,b,c,d,_,_=values
+    matrix_epsilon=1e-7*max(1.,abs(a),abs(d))
+    if a<=0 or d<=0 or abs(b)>matrix_epsilon or abs(c)>matrix_epsilon or abs(a-d)>matrix_epsilon:
+        raise ValueError('Glyph size requires positive axis-aligned uniform scale; transformed size is unverifiable for this profile')
+    effective=nominal*math.hypot(c,d)/PT_PER_MM
+    if not math.isfinite(effective) or effective<=0:
+        raise ValueError('Invalid effective glyph em size')
+    return {'font_size_mm':effective,'nominal_font_size_pt':nominal,'effective_matrix':values}
+
+
+def check_field_font_size(textpage, visible, field, field_bbox, issue):
+    """Evaluate an optional minimum using every non-whitespace field glyph."""
+    minimum=field['min_font_size_mm']
+    if isinstance(minimum,bool) or not isinstance(minimum,(int,float)) or not math.isfinite(minimum) or minimum<=0:
+        issue('FONT_SIZE_UNVERIFIABLE',field['id'],field_bbox,{'min_font_size_mm':minimum},
+              'Minimum font size must be a finite positive number','unknown','Final PDF glyph font-size contract')
+        return {'status':'unknown','reason':'Invalid minimum declaration'}
+    measured=[];unknown=[]
+    for char in visible:
+        try:
+            measurement=effective_glyph_font_size(textpage,char['index'])
+            measured.append({**measurement,'char_index':char['index'],'bbox_mm':char['bbox_mm']})
+        except Exception as exc:
+            unknown.append({'char_index':char['index'],'bbox_mm':char['bbox_mm'],'reason':str(exc)})
+    observed_min=min((item['font_size_mm'] for item in measured),default=None)
+    observed_max=max((item['font_size_mm'] for item in measured),default=None)
+    evidence={'min_font_size_mm':observed_min,'max_font_size_mm':observed_max,
+              'checked_glyph_count':len(measured),'unverifiable_glyph_count':len(unknown),
+              'comparison_epsilon_mm':FONT_SIZE_EPSILON_MM}
+    below=[item for item in measured if item['font_size_mm']+FONT_SIZE_EPSILON_MM<minimum]
+    if below:
+        offending_box=[min(item['bbox_mm'][0] for item in below),min(item['bbox_mm'][1] for item in below),
+                       max(item['bbox_mm'][2] for item in below),max(item['bbox_mm'][3] for item in below)]
+        issue('FONT_TOO_SMALL',field['id'],offending_box,{'min_font_size_mm':minimum},evidence,
+              basis='Final PDF glyph em size: PDFium GetFontSize multiplied by effective GetMatrix scale, converted to page mm')
+    if unknown or not measured:
+        issue('FONT_SIZE_UNVERIFIABLE',field['id'],field_bbox,{'min_font_size_mm':minimum},
+              {**evidence,'unverifiable_glyphs':unknown[:8]},'unknown',
+              'Cannot establish effective size for every non-whitespace field glyph in the final PDF')
+    return {**evidence,'status':'fail' if below else 'unknown' if unknown or not measured else 'pass',
+            'basis':'PDFium nominal em size times effective text/graphics matrix scale; not glyph ink height'}
 
 def read_painted_paths(reader,page):
     matrix=IDENTITY;stroke=(0,0,0);fill=(0,0,0);font_name=None;stack=[];points=[];records=[];images=[]
@@ -111,7 +174,7 @@ def inspect_pdf(data: bytes, spec: dict) -> dict:
         for i in range(textpage.count_chars()):
             value=textpage.get_text_range(i,1)
             charbox=textpage.get_charbox(i)
-            chars.append({'char':value,'bbox_mm':top_mm(charbox,height)})
+            chars.append({'index':i,'char':value,'bbox_mm':top_mm(charbox,height)})
         for field in spec['copy']:
             region=field['region_mm'];identifier=field['id']
             selected=[c for c in chars if region[0]<=(c['bbox_mm'][0]+c['bbox_mm'][2])/2<=region[2] and region[1]<=(c['bbox_mm'][1]+c['bbox_mm'][3])/2<=region[3]]
@@ -124,11 +187,16 @@ def inspect_pdf(data: bytes, spec: dict) -> dict:
                 if shapes or region_images:
                     issue('CONTENT_UNVERIFIABLE',identifier,region,field['expected'],{'semantic_text':None,'filled_paths_in_region':len(shapes),'images_in_region':len(region_images)},'unknown','No extracted PDF text but painted nontext content in field region')
                 else:issue('COPY_MISSING',identifier,region,field['expected'],None,basis='No PDF text or painted nontext content in declared copy region')
+                if 'min_font_size_mm' in field:
+                    check_field_font_size(textpage,[],field,region,issue)
                 continue
             textbox=[min(c['bbox_mm'][0] for c in visible),min(c['bbox_mm'][1] for c in visible),max(c['bbox_mm'][2] for c in visible),max(c['bbox_mm'][3] for c in visible)]
-            result['observations'].setdefault('text',[]).append({'id':identifier,'text':value,'bbox_mm':textbox,'geometry_basis':'PDFium character ink boxes from actual PDF'})
+            text_observation={'id':identifier,'text':value,'bbox_mm':textbox,'geometry_basis':'PDFium character ink boxes from actual PDF'}
+            result['observations'].setdefault('text',[]).append(text_observation)
             if value!=field['expected']:issue('COPY_MISMATCH',identifier,textbox,field['expected'],value)
             if textbox[0]<safe[0]-tol or textbox[1]<safe[1]-tol or textbox[2]>safe[2]+tol or textbox[3]>safe[3]+tol:issue('TEXT_UNSAFE',identifier,textbox,{'inside_bbox_mm':safe},{'text_bbox_mm':textbox})
+            if 'min_font_size_mm' in field:
+                text_observation['font_size_check']=check_field_font_size(textpage,visible,field,textbox,issue)
         dpi=spec.get('render_dpi',600);pixel_scale=dpi/25.4
         image=pdfpage.render(scale=dpi/72).to_pil().convert('RGB')
         barcode=spec['barcode'];region=barcode['region_mm'];crop=image.crop(tuple(round(x*pixel_scale) for x in region))

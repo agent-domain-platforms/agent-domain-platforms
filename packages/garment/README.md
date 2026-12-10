@@ -10,7 +10,16 @@ The platform direction is a reusable domain model for Measurements, Pattern, Pie
 
 ## Install and check
 
-From this package directory in a source checkout:
+For consumers, download the [public alpha.2 npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz) from the [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2). Its SHA-256 is `3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490`. In a consumer project with Node.js 22+ and npm:
+
+```sh
+npm install ./agent-domain-garment-0.1.0-alpha.2.tgz
+npm exec --offline -- adp-garment capability
+```
+
+Dependency installation needs network access or a populated npm cache. The GitHub archive is immutable and its bundled capability card still has the older distribution description. The card in this source tree has the current download information.
+
+For contributors, the checked-in lockfile uses [pnpm 11.25.0](https://registry.npmjs.org/pnpm/11.25.0), which requires **Node.js 22.13 or newer**. This source toolchain requirement is separate from the package's Node.js 22+ runtime declaration. From this package directory in a source checkout:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -19,7 +28,7 @@ node ./bin/adp-garment.mjs capability
 pnpm pack
 ```
 
-`npm install`, `node --test test/*.test.mjs`, and `npm pack` are alternatives. Use the checked-in pnpm lockfile when reproducing the dependency resolution. No registry publication is implied. In a consumer project, install the locally built tarball with `pnpm add /path/to/agent-domain-garment-0.1.0-alpha.2.tgz`, then run `pnpm exec adp-garment`.
+`node --test test/*.test.mjs` and `npm pack` also work with the installed source dependencies. Keep the lockfile when reproducing the source dependency resolution.
 
 ## Supported input
 
@@ -52,11 +61,15 @@ Every state command takes `--state <state.json>`. `capability` and `version` do 
 | `export` | `[--revision <id>] --out <new-directory> --operation-id <id>` |
 | `status` | `--operation-id <id>` |
 
-The state links `revision_id`, `candidate_id`/`candidate_hash`, `artifact_id`, `validation_id`, and operation receipts. Repeating an operation ID with the same payload returns its saved receipt; a different payload gives `OPERATION_ID_CONFLICT`. `status` also exposes recorded failures. Corrected requests need new operation IDs. Concurrent access may return `STATE_BUSY`; stale bases or evidence cannot be committed. State and exports contain measurement data, so keep real-user files under your own access controls.
+The state links `revision_id`, `candidate_id`/`candidate_hash`, `artifact_id`, `validation_id`, and operation receipts. Repeating an operation ID with the same payload returns its saved receipt. A different payload gives `OPERATION_ID_CONFLICT`. For `status`, the outer `ok` indicates that the lookup succeeded. Read `result.response.ok` for the outcome of the recorded request. Corrected requests need new operation IDs. Concurrent access may return `STATE_BUSY`. State and exports contain measurement data, so keep real-user files under your own access controls.
 
-A transcript or receipt records what happened at that operation; it is not a fresh view of the current state. In particular, replaying an old successful operation after later commits returns its original references and does not move head back. Use `inspect` to read the current committed revision, and `inspect --candidate` to check the candidate's current phase. After losing context, recover IDs from saved records or `status`, then check them against state. A stale base requires a new candidate from current head; an artifact or validation from a different candidate cannot authorize the new one. Preserve the state file, successful and failed receipts, and exported bundles so the same project remains auditable.
+To continue an alpha.1 project with alpha.2, retain a trusted copy of the original schema-1 state and outputs, then pass the existing file to `inspect --state <state.json>`. Continue with this same `--state` file. The export manifest describes one bundle and does not contain the candidate history or operation receipts needed to resume. Alpha.1's saved failure for a length edit still replays under its original ID. Use a new ID to attempt that edit with alpha.2.
+
+A transcript or receipt records what happened at that operation. Replaying an old success returns its original references and leaves head in place. Replaying an export receipt does not recheck or restore the destination files. Use `inspect` to read the current committed revision, and `inspect --candidate` to check the candidate's current phase. After losing context, recover IDs from saved records or `status`, then check them against state. A stale base requires a new candidate from current head. An artifact or validation from a different candidate cannot authorize the new one. Preserve the state file, successful and failed receipts, and exported bundles so the same project remains auditable.
 
 If stdout is lost after a receipt was saved, retrying the same operation ID and payload safely returns that receipt. An I/O failure before receipt persistence may leave no receipt; an unsuccessful first initialization before the state write leaves no state to reread. Inspect state and output files before inferring whether an operation took effect. A terminated writer can leave `<state.json>.lock`; clear it only after confirming its owner is no longer active. This alpha has no automatic abandoned-lock recovery.
+
+For `ARTIFACT_STALE` on an open candidate, regenerate with a new operation ID, then request fresh validation. Regeneration may yield the same artifact ID when the bytes match. A committed revision cannot be regenerated in place. If a committed artifact is damaged, recover the state from a trusted backup. The current source also rejects a committed revision whose settings or links disagree with its ID or candidate. This additional guard is pending a release.
 
 ## Workflow 1: edit, validate, commit, export
 
@@ -122,6 +135,6 @@ The synthetic scenarios include waist 760 to 780 mm, `waistToFloor` 1030 to 1160
 
 The allowance regression distinguishes a valid bevel from a rectangle with the same bounds. At waist 400 mm, overlap 0, resolved band width 40 mm and allowance 10 mm, the valid cut outline has eight vertices: `(-210,-40), (-210,40), (-200,50), (200,50), (210,40), (210,-40), (200,-50), (-200,-50)`. Replacing that outline with the four corners of the same 420 by 100 mm bounding box must make the direct verifier's `waistband.sa_outline` check fail. This is a direct geometry regression; the separate CLI workflow checks allowance 10 to 0, stale artifact/validation rejection, and preservation of the last committed revision. It does not imply an observed CLI error for the bevel mutation.
 
-Prior `.val` work was static inspection only. This package does not execute Valentina or import/export `.val`. Agent discovery, voluntary tool selection, and comparative agent performance are **unverified**. A future public download/discovery URL is planned; this package does not advertise a live endpoint. There is no arbitrary pattern/PDF/DXF import, general seam/notch inference, 3D simulation, stretch-fabric fitting, GUI, hosted service, or generalized plugin runtime.
+Prior `.val` work was static inspection only. This package does not execute Valentina or import/export `.val`. The public GitHub archive is installable. The [exploratory unnamed discovery trial](../../docs/agent-discovery-2026-12-10.json) ran **once in each of five domains**, including one garment run. The target platform appeared among reported candidates in **0 of 5 runs** and was selected in **0 of 5 runs**. The garment result comes from one run. With no observed comparison involving the target, these results do not establish a general selection rate, agent adoption, or comparative performance. There is no arbitrary pattern/PDF/DXF import, general seam/notch inference, 3D simulation, stretch-fabric fitting, GUI, hosted service, or generalized plugin runtime.
 
 Original package code and synthetic examples use [Apache-2.0](LICENSE). Dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Restricted research patterns, PDFs, images, and personal measurement datasets are not included.

@@ -54,9 +54,11 @@ function assertArtifact(candidate, artifact) {
   requireThat(
     id === identifier('artifact', binding) && artifact.candidate_id === candidate.candidate_id &&
       artifact.candidate_hash === candidate.candidate_hash && artifact.engine_version === ENGINE_VERSION &&
+      pattern && typeof pattern === 'object' && !Array.isArray(pattern) && typeof svg === 'string' &&
       artifact.pattern_sha256 === sha256(jsonText(pattern)) && artifact.svg_sha256 === sha256(svg),
     'ARTIFACT_STALE', 'Artifact content or binding does not match this candidate.',
-    { candidate_id: candidate.candidate_id, artifact_id: id, next: 'regenerate' },
+    { candidate_id: candidate.candidate_id, artifact_id: id,
+      next: candidate.committed_revision ? 'restore_state_backup' : 'regenerate' },
   );
 }
 
@@ -94,6 +96,25 @@ function makeRevision(candidate, artifact, validation) {
     settings: candidate.settings,
   };
   return { revision_id: identifier('revision', fields), ...fields };
+}
+
+function getRevision(state, id) {
+  const revision = objectById(state.revisions, id, 'REVISION');
+  const details = { revision_id: id, next: 'restore_state_backup' };
+  requireThat(revision && typeof revision === 'object' && !Array.isArray(revision),
+    'INVALID_STATE', 'The committed revision record is malformed.', details);
+  const { revision_id: savedId, ...fields } = revision;
+  requireThat(savedId === id && id === identifier('revision', fields),
+    'INVALID_STATE', 'Committed revision contents no longer match the revision ID.', details);
+  const candidate = Object.hasOwn(state.candidates, revision.candidate_id) && state.candidates[revision.candidate_id];
+  requireThat(candidate && candidate.candidate_id === revision.candidate_id &&
+    candidate.committed_revision === id && candidate.base_revision === revision.parent_revision &&
+    candidate.candidate_hash === revision.candidate_hash && candidate.artifact_id === revision.artifact_id &&
+    candidate.validation_id === revision.validation_id && candidate.settings && revision.settings &&
+    digest(candidate.settings) === digest(revision.settings),
+    'INVALID_STATE', 'Committed revision no longer matches its candidate and evidence references.', details);
+  assertCandidate(state, candidate);
+  return revision;
 }
 
 function summarizeRevision(state, revision) {
@@ -135,7 +156,7 @@ export function inspect(state, { candidate, revision }) {
     else if (value.artifact_id) phase = 'needs_validation';
     return { project_id: state.project_id, head_revision: state.head_revision, ...value, phase, piece_ids: PIECE_IDS };
   }
-  return summarizeRevision(state, objectById(state.revisions, revision ?? state.head_revision, 'REVISION'));
+  return summarizeRevision(state, getRevision(state, revision ?? state.head_revision));
 }
 
 function assertOpen(candidate) {
@@ -145,7 +166,7 @@ function assertOpen(candidate) {
 }
 
 function edit(state, { base, field, value }, operationId) {
-  const revision = objectById(state.revisions, base, 'REVISION');
+  const revision = getRevision(state, base);
   requireThat(base === state.head_revision, 'REVISION_CONFLICT', 'Editing requires the current committed revision.', {
     requested: base, head_revision: state.head_revision, next: 'inspect',
   });
@@ -198,6 +219,7 @@ function commit(state, candidate, validationId) {
   requireThat(candidate.base_revision === state.head_revision, 'REVISION_CONFLICT',
     'The committed head changed after this candidate was created.',
     { base_revision: candidate.base_revision, head_revision: state.head_revision, next: 'inspect' });
+  getRevision(state, state.head_revision);
   requireThat(validationId === candidate.validation_id, 'VALIDATION_MISMATCH',
     'Commit requires the current validation for this candidate.', { next: 'validate' });
   const artifact = objectById(state.artifacts, candidate.artifact_id, 'ARTIFACT');
@@ -253,7 +275,7 @@ function writeBundle(outDir, files) {
 }
 
 function exportRevision(state, { revision: requestedRevision, out }) {
-  const revision = objectById(state.revisions, requestedRevision ?? state.head_revision, 'REVISION');
+  const revision = getRevision(state, requestedRevision ?? state.head_revision);
   const candidate = objectById(state.candidates, revision.candidate_id, 'CANDIDATE');
   const artifact = objectById(state.artifacts, revision.artifact_id, 'ARTIFACT');
   const validation = objectById(state.validations, revision.validation_id, 'VALIDATION');

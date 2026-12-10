@@ -191,21 +191,30 @@
       ],
       "output": [
         "head",
-        "receipt or artifacts"
+        "receipt or artifacts",
+        "delivery for successful export receipts and listed artifacts"
       ],
-      "effect": "Read durable receipt or artifact freshness"
+      "effect": "Read durable receipts, revision freshness, and observed output-file delivery"
     }
   },
   "errors": {
     "OPERATION_ID_CONFLICT": "Use the original semantic request for replay or a fresh operation ID for a changed request.",
     "STALE_BASE": "Read head and recompute the candidate chain against the new committed revision.",
     "STALE_REVISION": "Request a new export from the current revision.",
+    "LOCAL_IO_ERROR": "If receipt_saved is true, resolve the output path problem and retry the same export arguments with the reported operation_id.",
     "VALIDATION_MISMATCH": "Validate the exact candidate before commit.",
     "VALIDATION_FAILED": "Inspect violations. If an authorized material change can preserve the proposed geometry, reassign from that candidate while its base is current and revalidate with the intended limits.",
     "UNSUPPORTED_PROFILE": "Choose an appropriate input adapter or a different tool.",
     "UNKNOWN_MATERIAL": "Choose a material ID listed in inspect objects.material_ids; this version cannot register new materials.",
     "REFERENCE_NOT_FOUND": "Inspect available object and piece references; use an existing revision, candidate or piece as appropriate.",
     "EDIT_REJECTED": "The requested edit is not applicable, including reassignment to the current material; no new candidate is created."
+  },
+  "export_delivery": {
+    "states": ["ready", "missing", "unavailable", "hash_mismatch"],
+    "ready": "The output file was readable and matched its stored SHA-256 when checked.",
+    "unavailable": "The output is unreadable, was replaced during observation, or is a symlink or other non-regular file.",
+    "receipt": "The export receipt records the stored artifact and is independent of file delivery.",
+    "recovery": "Replay the same export request and operation ID to restore the stored bytes."
   },
   "validation_violations": {
     "MATERIAL_AREA_LIMIT": {

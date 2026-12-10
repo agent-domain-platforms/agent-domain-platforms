@@ -13,6 +13,7 @@ Set ADP_KEEP_TEST_ARTIFACTS=1 to retain them after a run.
 
 from __future__ import annotations
 
+import base64
 import copy
 import hashlib
 from importlib import resources
@@ -94,6 +95,7 @@ class PublicCliWorkflows(unittest.TestCase):
             request_path = command_dir / (stem + ".request.json")
             request_path.write_text(request_text, encoding="utf-8")
             if via_stdin:
+                args.extend(["--request", "-"])
                 input_text = request_text
             else:
                 args.extend(["--request", str(request_path)])
@@ -155,6 +157,37 @@ class PublicCliWorkflows(unittest.TestCase):
         self.assertEqual(result["candidate_id"], candidate["candidate_id"])
         self.assertEqual(result["candidate_sha256"], candidate["candidate_sha256"])
         return result
+
+    def test_custom_init_diagnostic_identifies_missing_field_and_repair_receipt(self):
+        state = self.work / "custom-import-state"
+        self.cli(state, "status", {"operation_id": "custom-import"}, expected_error="NOT_INITIALIZED")
+        data = copy.deepcopy(self.example)
+        assets = {}
+        approved_assets = {}
+        for record in data["products"]:
+            name = record["image"]
+            raw = self.resources.joinpath("assets", name).read_bytes()
+            assets[name] = {"base64": base64.b64encode(raw).decode("ascii"), "sha256": hashlib.sha256(raw).hexdigest()}
+            approved_assets[record["sku"]] = [name]
+        request = {"operation_id": "custom-import", "data": data, "assets": assets, "approved_assets": approved_assets}
+        bad = copy.deepcopy(request)
+        del bad["data"]["products"][0]["spec"]
+        response = self.cli(state, "init", bad, expected_error="INITIAL_VALIDATION_FAILED")
+        self.assertTrue(response["error"]["correction_requires_new_operation_id"])
+        details = response["error"]["diagnostics"][0]
+        self.assertEqual((details["code"], details["path"], details["sku"], details["missing"]),
+                         ("UNSUPPORTED_DOCUMENT", "/products/0", "SKU-A", ["spec"]))
+        self.assertEqual(self.cli(state, "status", {"operation_id": "custom-import"})["receipt"], response)
+        unknown = self.cli(state, "status", {"operation_id": "unseen-init"}, expected_error="OPERATION_UNKNOWN")
+        self.assertEqual(unknown["error"]["next_action"], "retry_original_request_with_same_operation_id_if_known")
+        self.cli(state, "inspect", expected_error="NOT_INITIALIZED")
+        self.cli(state, "init", request, expected_error="OPERATION_ID_CONFLICT")
+        repaired = self.cli(state, "init", {**request, "operation_id": "custom-import-corrected"})
+        self.assertEqual(repaired["revision"], 0)
+        head = self.head(state)
+        self.assertEqual(head["reference"], {"kind": "revision", "id": repaired["revision_id"],
+                                             "request_field": "base_revision_id"})
+        self.assertTrue(exact_json(head["data"], self.example))
 
     def test_overflow_rejection_preserves_head_then_correction_exports_exact_pdf(self):
         state = self.work / "correction-state"
@@ -225,6 +258,9 @@ class PublicCliWorkflows(unittest.TestCase):
                 self.cli(state, "commit", commit_request, discard_response=True)
                 published = self.head(state)
                 self.assertEqual(published["revision"], 1)
+                self.assertEqual(published["reference"], {"kind": "revision", "id": published["revision_id"],
+                                                          "request_field": "base_revision_id"})
+                self.assertEqual(published["candidate_id"], second["candidate_id"])
                 status = self.cli(state, "status", {"operation_id": commit_request["operation_id"]})
                 receipt = status["receipt"]
                 self.assertEqual(receipt["status"], "committed")
@@ -328,6 +364,22 @@ class PublicCliWorkflows(unittest.TestCase):
         self.assertEqual(self.cli(state, "commit", commit_request), receipt)
         self.assertEqual(self.head(state), published, "lost-response retry must not commit or swap again")
         self.assertEqual(self.cli(state, "inspect", {"revision_id": published["revision_id"]})["slot_assignments"], SWAPPED_SLOTS)
+
+        reference = receipt["reference"]
+        self.assertEqual(reference, {"kind": "revision", "id": published["revision_id"],
+                                     "request_field": "base_revision_id"})
+        follow_up = self.cli(state, "patch", {"operation_id": "edit-from-commit-reference",
+                                             reference["request_field"]: reference["id"],
+                                             "changes": [{"sku": "SKU-A", "field": "spec", "value": "280 ml"}]})
+        follow_up_view = self.cli(state, "inspect", {"candidate_id": follow_up["candidate_id"]}, via_stdin=True)
+        self.assertEqual(follow_up_view["candidate_id"], follow_up["candidate_id"])
+        self.assertEqual(follow_up_view["base_revision_id"], published["revision_id"])
+        self.assertEqual(follow_up_view["slot_assignments"], SWAPPED_SLOTS)
+        follow_up_data = copy.deepcopy(expected_data)
+        next(record for record in follow_up_data["products"] if record["sku"] == "SKU-A")["spec"] = "280 ml"
+        self.assertTrue(exact_json(follow_up_view["data"], follow_up_data))
+        self.assertEqual(self.head(state), published)
+
         exported, final_path = self.export(state, published["revision_id"], "export-repaired-swap")
         self.assertEqual(exported["artifact_id"], published["artifact_id"])
         final_pdf = assert_pdf_matches(self, final_path, expected_data, self.layout, self.resources,

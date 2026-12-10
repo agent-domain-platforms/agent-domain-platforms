@@ -20,13 +20,17 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\adp-packaging.exe describe
 ```
 
-For installation on a disconnected machine, bring the wheel and compatible dependency wheels in an offline wheelhouse and install with `pip install --no-index --find-links WHEELHOUSE WHEEL`. `describe` returns the same [capability descriptor](capability.json) that ships in the installed wheel. Public discovery, autonomous selection, and task-level costs have not been measured.
+For installation on a disconnected machine, bring the wheel and compatible dependency wheels in an offline wheelhouse and install with `pip install --no-index --find-links WHEELHOUSE WHEEL`. `describe` returns the capability descriptor bundled with the installed build. See this checkout's [capability card](capability.json) for the latest documentation. Local workflow checks do not establish public discovery, autonomous selection, or task-level costs.
 
 The first profile accepts one local SVG in explicit millimetres with a one-to-one viewBox, one declared axis-aligned rounded rectangular cut path, simple editable Helvetica copy, and one declared EAN-13 region. The separate [approval specification](examples/approval.json) identifies the cut, required wording, safe inset, and expected barcode. ApprovalSpec schema version `"1"` is required. Unknown keys are rejected, including in cut, copy, and barcode objects. Coordinates are top-left millimetres. Only PDFs generated from supported SVG inputs by this package can bind to this job's validation. Ordinary SVG stylesheets, hidden or transparent content, external resources, imported PDF editing, outlined or rasterized copy, multiple panels, SKU batches, spot colors, ICC, and production or legal approval are outside this profile. A renderer failure, unsupported visibility, or unreadable barcode cannot authorize confirmation. Barcode data is read from rendered pixels. The check does not measure print grade or GS1 allocation.
+
+A copy field in the current checkout can declare an optional `min_font_size_mm` in ApprovalSpec v1. Supply a finite positive number authorized by the work order. `validate` checks the effective size of the source field and the rendered PDF glyphs separately, including supported scaling. An under-sized field reports `FONT_TOO_SMALL`. An unmeasurable PDF size reports `FONT_SIZE_UNVERIFIABLE` and cannot authorize confirmation. A field with no minimum keeps its existing checks. A minimum written only in task prose still needs an independent task-level check. The immutable alpha.2 archive predates this optional key and rejects it.
 
 ## JSON commands
 
 Pass `--state DIRECTORY` before the command. Each mutation takes `--operation-id ID`. The response has `ok` and either `result` or an `error` with a code and explanation. A completed validation returns `ok: true` and a separate `result.status` of `pass`, `fail`, or `unknown`. A rejected operation returns `ok: false` and exit status 2. CLI help is human-readable.
+
+On ordinary execution the exit status describes the command. `validate` can exit 0 with `result.status: "fail"` or `"unknown"`. `status --operation-id ID` can exit 0 after finding a receipt whose nested `result.ok` is false and whose `result.status` is `"failed"`. Read the nested verdict before taking the next action. An external process interruption can end the CLI without a JSON response or with an OS-specific exit status. Reopen the state, query the operation receipt, and retry the same request and operation ID if needed.
 
 | Command | Input and output |
 |---|---|
@@ -42,7 +46,7 @@ Pass `--state DIRECTORY` before the command. Each mutation takes `--operation-id
 
 An edit produces a new revision, so existing PDFs and validation results still refer to the prior revision. An abandoned or failed candidate cannot advance the committed revision. Repeating an operation with the same ID and normalized arguments returns its original result. Reusing an ID for different arguments returns `OPERATION_CONFLICT`. `STALE_REVISION`, `STALE_ARTIFACT`, and `STALE_VALIDATION` call for a fresh inspection and evidence tied to the current revision. If the export response or its materialized file is lost, replay the same export to redeliver the recorded bytes. `status` itself only reads the receipt. Keep the same state directory at the same path across runs. The SQLite state and PDF artifacts form one local job.
 
-Alpha.1 source revisions and receipts remain readable. Replaying a previous patch with the same arguments and no size option preserves its request fingerprint. Before a new commit in alpha.2, run validation with a new operation ID to get evidence from the current validator.
+Existing source revisions and receipts remain readable. Replaying a previous patch with the same arguments preserves its request fingerprint. After upgrading the validator, use a new validation operation ID before attempting a new commit. Replaying an old validation only retrieves its historical result.
 
 ## Two composable workflows
 

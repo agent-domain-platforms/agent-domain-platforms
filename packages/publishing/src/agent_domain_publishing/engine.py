@@ -18,8 +18,10 @@ from .store import request_hash, sha256
 PROFILE = "fixed-card-a4@2"
 LEGACY_PROFILE = "fixed-card-a4@1"
 DEFAULT_SLOTS = {"card-A": "SKU-A", "card-B": "SKU-B"}
-SKUS = {"SKU-A", "SKU-B"}
+SKU_ORDER = ("SKU-A", "SKU-B")
+SKUS = set(SKU_ORDER)
 EDITABLE = {"name", "price", "spec", "description", "image"}
+PRODUCT_FIELDS = EDITABLE | {"sku"}
 ASSET_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,59}\.png")
 OPERATION_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}")
 
@@ -61,6 +63,10 @@ def operation_id(value):
     return value
 
 
+def edit_reference(kind, identifier):
+    return {"kind": kind, "id": identifier, "request_field": f"base_{kind}_id"}
+
+
 def effective_slots(record):
     """Read α1 default placement without changing its stored payload or receipt."""
     if record.get("profile") not in (LEGACY_PROFILE, PROFILE):
@@ -73,6 +79,30 @@ def effective_slots(record):
             or set(mapping.values()) != SKUS):
         raise DomainError("PLACEMENT_INVALID", "Expected each fixed slot and SKU exactly once.")
     return dict(mapping)
+
+
+def document_problem(data):
+    """Explain an unsupported document shape with a pointer into request.data."""
+    if set(data) != {"schema_version", "products"}:
+        required = {"schema_version", "products"}
+        return {"path": "", "expected": "v1 document object",
+                "missing": sorted(required - data.keys()), "unknown": sorted(data.keys() - required)}
+    if type(data["schema_version"]) is not int or data["schema_version"] != 1:
+        return {"path": "/schema_version", "expected": 1, "observed": data["schema_version"]}
+    products = data["products"]
+    if not isinstance(products, list) or len(products) != len(SKU_ORDER):
+        return {"path": "/products", "expected": list(SKU_ORDER)}
+    for index, (record, sku) in enumerate(zip(products, SKU_ORDER)):
+        path = f"/products/{index}"
+        if not isinstance(record, dict):
+            return {"path": path, "sku": sku, "expected": "product object"}
+        if set(record) != PRODUCT_FIELDS:
+            return {"path": path, "sku": sku, "expected": "fixed product fields",
+                    "missing": sorted(PRODUCT_FIELDS - record.keys()),
+                    "unknown": sorted(record.keys() - PRODUCT_FIELDS)}
+        if record["sku"] != sku:
+            return {"path": f"{path}/sku", "expected": sku, "observed": record["sku"]}
+    return None
 
 
 class Engine:
@@ -88,7 +118,9 @@ class Engine:
             op = operation_id(request["operation_id"])
             receipt = self.store.lookup_receipt(op)
             if receipt is None:
-                raise DomainError("OPERATION_UNKNOWN", "No completed receipt for this operation.")
+                raise DomainError("OPERATION_UNKNOWN", "No completed receipt for this operation.",
+                                  operation_id=op,
+                                  next_action="retry_original_request_with_same_operation_id_if_known")
             return {"ok": True, "operation_id": op, "receipt": receipt}
 
         op = operation_id(request.get("operation_id"))
@@ -107,7 +139,8 @@ class Engine:
                     response = handler(request)
                 return {"ok": True, "operation_id": op, **response}
             except DomainError as exc:
-                return {"operation_id": op, **error_result(exc.code, str(exc), exc.details)}
+                details = {**exc.details, "correction_requires_new_operation_id": True}
+                return {"operation_id": op, **error_result(exc.code, str(exc), details)}
 
         result, _ = self.store.execute(op, {"command": command, "request": request}, perform)
         return result
@@ -132,13 +165,17 @@ class Engine:
         head = self.head()
         registry = self.store.get("meta", "assets")
         if "candidate_id" in request:
+            kind = "candidate"
             current = self.fetch("candidate", request["candidate_id"])
         elif "revision_id" in request:
+            kind = "revision"
             current = self.fetch("revision", request["revision_id"])
         else:
+            kind = "revision"
             current = head
         return {"ok": True, "active_profile": PROFILE, "head_revision_id": head["revision_id"],
                 "approved_assets": registry["approved"], **current,
+                "reference": edit_reference(kind, current[f"{kind}_id"]),
                 "slot_assignments": effective_slots(current)}
 
     def initialize(self, request):
@@ -162,7 +199,8 @@ class Engine:
             raise DomainError("INITIAL_VALIDATION_FAILED", "Initial document did not validate.",
                               diagnostics=diagnostics)
         self.store.put("meta", "assets", registry)
-        return self.save_revision(data, registry, self.save_artifact(pdf), 0, DEFAULT_SLOTS)
+        revision = self.save_revision(data, registry, self.save_artifact(pdf), 0, DEFAULT_SLOTS)
+        return {**revision, "reference": edit_reference("revision", revision["revision_id"])}
 
     @staticmethod
     def decode_assets(values):
@@ -232,7 +270,9 @@ class Engine:
             value = edit["value"]
             if sku not in products or field not in EDITABLE:
                 raise DomainError("UNSUPPORTED_PATCH", "The specified object or field is outside the profile.",
-                                  sku=sku, field=field)
+                                  sku=sku, field=field, allowed_skus=list(SKU_ORDER),
+                                  allowed_fields=sorted(EDITABLE),
+                                  next_action="inspect_document_and_choose_supported_field")
             if (sku, field) in seen or not isinstance(value, str) or len(value) > 4096:
                 raise DomainError("INVALID_PATCH_VALUE", "Use one string edit per field, up to 4096 characters.",
                                   sku=sku, field=field)
@@ -266,16 +306,15 @@ class Engine:
         self.store.put("candidate", candidate_id, payload)
         return {"candidate_id": candidate_id, "candidate_sha256": checksum, "base_revision_id": base,
                 "parent_id": parent_id, "data_sha256": payload["data_sha256"],
+                "reference": edit_reference("candidate", candidate_id),
                 "slot_assignments": mapping,
                 "required_action": "validate"}
 
     def check(self, data, registry, mapping):
-        products = data.get("products")
-        if (set(data) != {"schema_version", "products"} or type(data.get("schema_version")) is not int
-                or data["schema_version"] != 1 or not isinstance(products, list)
-                or not all(isinstance(record, dict) and set(record) == EDITABLE | {"sku"} for record in products)
-                or [record["sku"] for record in products] != ["SKU-A", "SKU-B"]):
-            return None, [{"code": "UNSUPPORTED_DOCUMENT", "expected": "v1 data with ordered SKU-A and SKU-B"}], {}
+        problem = document_problem(data)
+        if problem is not None:
+            return None, [{"code": "UNSUPPORTED_DOCUMENT", **problem}], {}
+        products = data["products"]
         available = {}
         diagnostics = []
         slot_by_sku = {sku: slot_id for slot_id, sku in mapping.items()}
@@ -326,12 +365,17 @@ class Engine:
         evidence = self.fetch("validation", request["validation_id"])
         if (evidence["candidate_id"] != candidate["candidate_id"]
                 or evidence["candidate_sha256"] != candidate["candidate_sha256"]):
-            raise DomainError("VALIDATION_STALE", "Validate this exact candidate before committing.")
+            raise DomainError("VALIDATION_STALE", "Validate this exact candidate before committing.",
+                              candidate_id=candidate["candidate_id"], validation_id=evidence["validation_id"],
+                              validated_candidate_id=evidence["candidate_id"],
+                              next_action="validate_current_candidate")
         mapping = effective_slots(candidate)
         lacks_current_placement = "slot_assignments" not in evidence and candidate["profile"] != LEGACY_PROFILE
         if (lacks_current_placement
                 or effective_slots(evidence) != mapping):
-            raise DomainError("VALIDATION_STALE", "Validation does not cover the candidate placement.")
+            raise DomainError("VALIDATION_STALE", "Validation does not cover the candidate placement.",
+                              candidate_id=candidate["candidate_id"], validation_id=evidence["validation_id"],
+                              next_action="validate_current_candidate")
         if not evidence["passed"]:
             raise DomainError("VALIDATION_FAILED", "This candidate has blocking diagnostics.",
                               diagnostics=evidence["diagnostics"])
@@ -348,7 +392,8 @@ class Engine:
         revision = self.save_revision(candidate["data"], registry, evidence["artifact_id"],
                                       head["revision"] + 1, mapping, parent_id=head["revision_id"],
                                       validation_id=evidence["validation_id"], candidate_id=candidate["candidate_id"])
-        return {"status": "committed", **revision}
+        return {"status": "committed", **revision,
+                "reference": edit_reference("revision", revision["revision_id"])}
 
     def save_revision(self, data, registry, artifact_id, revision, mapping, **links):
         payload = {"revision": revision, "artifact_id": artifact_id, "data": data, "profile": PROFILE,

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -27,12 +27,12 @@ test('installed CLI: three composable revisions, stale evidence, durable retry, 
     synthetic: true, input_sha256: hash(input), commands: [], independent_exports: [],
     limits: ['One Sandy fixed profile; no physical sewing or fit verification', 'No public discovery or npm Registry claim'],
   };
-  const call = (command, args = {}, expectedError = null) => {
+  const call = (command, args = {}, expectedError = null, statePath = state) => {
     const cliArgs = [cli, command];
-    if (command !== 'capability') cliArgs.push('--state', state);
+    if (command !== 'capability') cliArgs.push('--state', statePath);
     for (const [key, value] of Object.entries(args)) cliArgs.push(`--${key}`, String(value));
     const child = spawnSync(process.execPath, cliArgs, { encoding: 'utf8', cwd: run, env, timeout: 30_000, maxBuffer: 8 * 1024 * 1024, windowsHide: true });
-    const entry = { command, arguments: args, exit_code: child.status, stdout: child.stdout, stderr: child.stderr };
+    const entry = { command, arguments: args, state_path: statePath, exit_code: child.status, stdout: child.stdout, stderr: child.stderr };
     receipt.commands.push(entry);
     assert.ifError(child.error);
     let parsed;
@@ -234,6 +234,39 @@ test('installed CLI: three composable revisions, stale evidence, durable retry, 
     writeFileSync(join(manifestFaultDir, 'manifest.json'), JSON.stringify(badManifest));
     assert.throws(() => verifyExport(manifestFaultDir, lengthExpected, { revisionId: r2.revision_id, settings: expectedLengthSettings }), /Manifest hash must match pattern.svg/);
     receipt.manifest_fault_injections = ['wrong revision', 'stale settings', 'wrong SVG hash'];
+
+    // A corrupted saved revision cannot substitute its settings for the committed geometry.
+    const pending = ok('edit', { base: r3.revision_id, field: 'waist', value: 790, 'operation-id': 'edit-before-corruption' });
+    const pendingArtifact = ok('regenerate', { candidate: pending.candidate_id, 'operation-id': 'generate-before-corruption' });
+    const pendingEvidence = ok('validate', { candidate: pending.candidate_id, artifact: pendingArtifact.artifact_id,
+      'operation-id': 'validate-before-corruption' });
+    const sourceHash = hash(state);
+    const broken = JSON.parse(readFileSync(state, 'utf8'));
+    broken.revisions[r3.revision_id].settings.measurements.waist = 820;
+    const brokenPath = join(run, 'corrupted-revision-state.json');
+    writeFileSync(brokenPath, JSON.stringify(broken));
+    const refusedOut = join(run, 'corrupted-revision-export');
+    call('inspect', {}, 'INVALID_STATE', brokenPath);
+    call('edit', { base: r3.revision_id, field: 'waist', value: 805, 'operation-id': 'edit-corrupted-revision' }, 'INVALID_STATE', brokenPath);
+    call('commit', { candidate: pending.candidate_id, validation: pendingEvidence.validation_id,
+      'operation-id': 'commit-onto-corrupted-revision' }, 'INVALID_STATE', brokenPath);
+    call('export', { revision: r3.revision_id, out: refusedOut,
+      'operation-id': 'export-corrupted-revision' }, 'INVALID_STATE', brokenPath);
+    assert.equal(existsSync(refusedOut), false);
+    assert.equal(JSON.parse(readFileSync(brokenPath, 'utf8')).head_revision, r3.revision_id);
+    assert.equal(hash(state), sourceHash);
+
+    const brokenArtifactState = JSON.parse(readFileSync(state, 'utf8'));
+    brokenArtifactState.artifacts[r3.artifact_id].svg = null;
+    const brokenArtifactPath = join(run, 'corrupted-committed-artifact-state.json');
+    writeFileSync(brokenArtifactPath, JSON.stringify(brokenArtifactState));
+    const brokenArtifactOut = join(run, 'corrupted-artifact-export');
+    const refusal = call('export', { revision: r3.revision_id, out: brokenArtifactOut,
+      'operation-id': 'export-corrupted-committed-artifact' }, 'ARTIFACT_STALE', brokenArtifactPath);
+    assert.equal(refusal.error.details.next, 'restore_state_backup');
+    assert.equal(existsSync(brokenArtifactOut), false);
+    assert.equal(hash(state), sourceHash);
+    receipt.persisted_state_fault_injections = ['revision waist changed without changing ID', 'committed SVG replaced with null'];
     success = true;
   } finally {
     receipt.passed = success;

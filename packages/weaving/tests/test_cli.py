@@ -74,6 +74,19 @@ class WeavingCliTests(unittest.TestCase):
     def verify(self, identifier, reference, *flags):
         return self.operation("verify", identifier, "--ref", reference, *flags)["result"]
 
+    def test_color_range_allows_boundary_spacing_but_rejects_split_digits(self):
+        original = self.cli("inspect", "--input", self.source_path)["result"]["domain"]
+        good = self.source.replace(b"Range=0,255", b"Range=0\t, \t255\t; range comment")
+        self.assertNotEqual(good, self.source)
+        self.source_path.write_bytes(good)
+        self.assertEqual(self.cli("inspect", "--input", self.source_path)["result"]["domain"], original)
+        for value in (b"0,2 55", b"0,2\t55", b"0,999"):
+            with self.subTest(value=value):
+                invalid = self.source.replace(b"Range=0,255", b"Range=" + value)
+                self.source_path.write_bytes(invalid)
+                self.cli("inspect", "--input", self.source_path, error="UNSUPPORTED_COLOR_RANGE")
+                self.assertEqual(self.source_path.read_bytes(), invalid)
+
     def test_rethread_help_with_redirected_cp949_output(self):
         process = subprocess.run(
             [self.entrypoint, "rethread", "--help"],

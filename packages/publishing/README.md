@@ -34,7 +34,7 @@ The core runs offline once dependencies are available. It needs no browser, mode
 
 ## Compose the JSON commands
 
-Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request.json`. The same requests can go through stdin. Bare `inspect` reads the current head. Each command returns one JSON response. A completed `validate` command has `passed: false` when the candidate fails. Command errors return `ok: false`, an error code, and exit status 1.
+Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request.json`, or use `--request -` for stdin. Bare `inspect` reads the current head. To inspect a candidate over stdin, pass `--request -` explicitly with a `candidate_id` payload. Each command returns one JSON response. A completed `validate` command has `passed: false` when the candidate fails. Command errors return `ok: false`, an error code, and exit status 1.
 
 | Command | Input fields beyond `operation_id` | Result |
 |---|---|---|
@@ -54,6 +54,8 @@ For example, write this to `patch.json`, replacing `<head>` with the revision ID
 
 Use the returned ID in the next request, e.g. `{"operation_id":"check-spec","candidate_id":"<candidate>"}` with `validate`.
 
+For another edit, use the returned `reference.request_field` as the request key and `reference.id` as its value. A committed revision can still include its originating `candidate_id` for lineage. To edit that revision, use its `base_revision_id` reference. If another branch has already committed, inspect the new head and apply just the intended edits there, then obtain fresh validation before committing.
+
 Within this profile, `card-A` is the left slot and `card-B` the right slot. Each holds one SKU. Use the previous candidate's ID to compose a swap with field edits.
 
 ```json
@@ -64,13 +66,17 @@ A swap changes the candidate hash and keeps its product-data hash. It moves the 
 
 For custom input, call `init` with `operation_id`, `data`, `assets`, and `approved_assets`. Use `data: {"schema_version":1,"products":[... ]}` in SKU-A, SKU-B order. Each object has `sku`, `name`, `price`, `spec`, `description`, and `image`. Price is an ASCII digit string. Image IDs are lowercase PNG basenames. Map image IDs to `{"base64":"...","sha256":"..."}` in `assets`. Map each SKU to a list of approved image IDs in `approved_assets`. Each used image must be RGB PNG, 700×300. The input assets and their approval list become part of the workspace. Approvals are fixed at initialization in this profile.
 
+The capability card enumerates the custom input shape and limits. An `UNSUPPORTED_DOCUMENT` diagnostic provides a JSON Pointer relative to `init.data` and lists missing or unknown keys where relevant. For example, `/products/0` with `missing: ["spec"]` points to the first record. A non-object `data` returns `INVALID_DOCUMENT`. A non-string field such as a numeric `spec` is reported by the field validator using its SKU and field name.
+
 **Workflow 1 · Correct an overflowing field.** Read the head, patch SKU-A's `spec` to an overlong value, and validate that candidate. The response identifies the overflowing field. A commit using that evidence fails. Patch an approved replacement value from the original head or candidate, validate the new ID, commit with its new validation ID, then export the committed revision.
 
 **Workflow 2 · Reorder edits and recover a receipt.** Start two fresh example workspaces. In one, set SKU-A's `image` to `sku-a-alt.png` and then change `description`. In the other, reverse the order. Each second patch receives the preceding candidate ID. Inspect and validate the intermediate candidate, then validate the final one. Using the intermediate validation ID with the final candidate gives `VALIDATION_STALE`. Send the final commit, discard its response, then run the same request again or query `status`. The PDF and final data should agree in both workspaces, with one committed revision in each.
 
 **Workflow 3 · Compose placement and content edits.** A caller can edit a SKU, exchange the two slots, then apply a correction to that candidate. A text overflow diagnostic identifies its `sku`, `field` and `slot_id`. Use a new operation ID for the corrected candidate. The [public task fixture](examples/slot-swap-task.json) provides authorized values and outcome criteria for a consumer to choose its own command sequence.
 
-Revision, artifact, and operation receipts are persisted together in a local SQLite database. A repeated operation ID with identical JSON returns the stored receipt. Using the ID for a different command or payload returns `OPERATION_ID_CONFLICT`. After a validation failure, give the corrective request a new operation ID. If example initialization failed because a dependency was missing, fix the dependency and send `{"operation_id":"init-corrected","example":true}` to `init`. After a response is lost, reuse the exact original request and ID. An export is a derived file and can be regenerated with a new operation ID if it was deleted. The database retains the authoritative PDF bytes.
+Revision, artifact, and operation receipts are persisted together in a local SQLite database. A repeated operation ID with identical JSON returns the stored receipt. Using the ID for a different command or payload returns `OPERATION_ID_CONFLICT`. A recorded command error marks `correction_requires_new_operation_id`. Use a new operation ID when correcting that request or a failed validation. If example initialization failed because a dependency was missing, fix the dependency and send `{"operation_id":"init-corrected","example":true}` to `init`.
+
+After a response is lost, query `status` with the same workspace and operation ID. If `status` returns `NOT_INITIALIZED` after the first `init`, there is no database at the supplied workspace path. Check the path and repeat the exact original `init` and operation ID in that workspace. If it returns `OPERATION_UNKNOWN`, the database exists and has no completed receipt for that ID. Repeat the original command, payload and ID if they are known. An export is a derived file and can be regenerated with a new operation ID if it was deleted. The database retains the authoritative PDF bytes.
 
 Existing α1 revisions and candidates without a placement use the original assignment. Saved receipts replay as recorded. A legacy validation can commit its exact, current legacy candidate. It cannot authorize an α2 candidate. The α2 CLI can open an existing α1 workspace. Continue writing with α2 after the upgrade.
 

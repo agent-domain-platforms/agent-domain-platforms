@@ -207,6 +207,7 @@ def inspect_svg(svg_bytes: bytes, spec: dict) -> dict:
                 continue
             value = (node.text or "").strip()
             size = scalar(attrs["font-size"])
+            effective_font_size_mm = size * matrix[3]
             x,y = scalar(node.get("x","0")),scalar(node.get("y","0"))
             advance = pdfmetrics.stringWidth(value,"Helvetica",size)
             ascent,descent = pdfmetrics.getAscentDescent("Helvetica",size)
@@ -214,12 +215,16 @@ def inspect_svg(svg_bytes: bytes, spec: dict) -> dict:
             x -= advance/2 if anchor == "middle" else advance if anchor == "end" else 0
             box = transformed_box(matrix,[x,y-ascent,x+advance,y-descent])
             result["observations"].setdefault("text",[]).append({"id":identifier,"text":value,"bbox_mm":box,
-                "font_size_mm":size*matrix[3],
+                "font_size_mm":effective_font_size_mm,
                 "geometry_basis":"Helvetica advance/ascent/descent, not optical glyph outlines"})
             if value != field["expected"]:
                 issue("COPY_MISMATCH",identifier,box,field["expected"],value)
             if box[0]<safe[0]-tol or box[1]<safe[1]-tol or box[2]>safe[2]+tol or box[3]>safe[3]+tol:
                 issue("TEXT_UNSAFE",identifier,box,{"inside_bbox_mm":safe},box)
+            minimum = field.get("min_font_size_mm")
+            if minimum is not None and effective_font_size_mm + 1e-9 < minimum:
+                issue("FONT_TOO_SMALL", identifier, box, {"min_font_size_mm": minimum},
+                      {"font_size_mm": effective_font_size_mm})
     except Exception as exc:
         issue("UNSUPPORTED_INPUT",None,None,"Admitted bounded SVG",str(exc),"unknown")
     levels = {item["severity"] for item in result["issues"]}

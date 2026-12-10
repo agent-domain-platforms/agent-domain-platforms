@@ -7,5 +7,13 @@
   "expected_scale": 0.9,
   "advance_widths_mm": {"before": 55.29, "after": 49.761},
   "right_advance_mm": {"before": 90.29, "after": 84.761},
+  "minimum_approval": {
+    "basis": "Explicit synthetic approval fixed before exercising the minimum-size implementation; not inferred from its verdicts.",
+    "min_font_size_mm": 4.25,
+    "baseline_font_size_mm": 4.5,
+    "rejected_font_size_mm": 4.0,
+    "repaired_font_size_mm": 4.25,
+    "expected_repair_scale": 1.0625
+  },
   "not_claimed": "The advance metrics are not optical ink bounds. 4.5 mm is one explicit regression-test candidate, not the only admissible solution to an open-ended agent task."
 }

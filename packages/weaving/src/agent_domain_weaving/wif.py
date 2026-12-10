@@ -263,7 +263,8 @@ def load(raw: bytes) -> Loaded:
     form = fields.get('COLOR PALETTE', {}).get('form')
     if form is not None and form.upper() != 'RGB':
         raise Rejected('UNSUPPORTED_LEGACY_COLOR_FORM', kind='unsupported')
-    if required('COLOR PALETTE', 'range').replace(' ', '') != '0,255':
+    bounds = [token.strip(' \t') for token in required('COLOR PALETTE', 'range').split(',')]
+    if bounds != ['0', '255']:
         raise Rejected('UNSUPPORTED_COLOR_RANGE', kind='unsupported')
     entries = _integer(required('COLOR PALETTE', 'entries'), 'COLOR PALETTE', 'entries', 1, 256)
     table = fields.get('COLOR TABLE', {})

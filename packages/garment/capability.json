@@ -13,6 +13,7 @@
     "alpha_scope": "one measurement schema, two generated piece IDs, profile-specific checks and local candidate/revision lifecycle"
   },
   "runtime": { "node": ">=22", "python_required": false, "execution": "local-headless", "model_provider_required": false },
+  "source_toolchain": { "package_manager": "pnpm@11.25.0", "node": ">=22.13" },
   "compatibility": { "previous_release": "0.1.0-alpha.1", "retained": ["waist edits", "seam_allowance_mm edits", "input bounds", "CLI command shapes"], "added": ["waistToFloor edits within 900-1200 mm", "goal-based composite task fixture"] },
   "interface": {
     "kind": "cli",
@@ -101,6 +102,8 @@
     "same_operation_different_payload": "reject with OPERATION_ID_CONFLICT",
     "lost_stdout_after_saved_receipt": "retry the original operation ID and payload",
     "receipt_is_historical": true,
+    "status_record_outcome": "Read result.response.ok for the recorded outcome. The outer ok reports the lookup.",
+    "upgrade": "Continue alpha.1 schema-1 projects in alpha.2 using the original state file. An export manifest cannot resume a project.",
     "current_head_source": "inspect without --candidate or --revision",
     "old_receipt_replay": "return original references; do not roll back head or treat the receipt as current state",
     "context_recovery": "recover references from retained records/status, inspect current head/candidate phase, then obtain evidence for the candidate being committed",
@@ -115,7 +118,7 @@
     "UNSUPPORTED_PROFILE": "Select sandy-straight-v1 and its supported fields/options.",
     "INVALID_COMMAND": "Call capability for the supported command list.",
     "INVALID_ARGUMENT": "Supply the required flags exactly once with values.",
-    "ARTIFACT_STALE": "Regenerate the requested candidate, then validate its returned artifact.",
+    "ARTIFACT_STALE": "For an open candidate, regenerate and validate with fresh operation IDs. If a committed artifact is damaged, recover the state from a trusted backup.",
     "VALIDATION_MISMATCH": "Validate the candidate/artifact that will be committed.",
     "VALIDATION_FAILED": "Inspect checks and correct the candidate; do not commit failed evidence.",
     "REVISION_CONFLICT": "Inspect head and create a new candidate from the current revision.",
@@ -123,7 +126,7 @@
     "STATE_BUSY": "Wait for the active state operation, inspect status, and retry unchanged input.",
     "CANDIDATE_COMMITTED": "Inspect the committed revision and create a new candidate; replay the original operation ID for a retry.",
     "EXPORT_DESTINATION_EXISTS": "Use a new output directory or the exact previously saved bundle destination.",
-    "INVALID_STATE": "Stop mutation and inspect the state integrity error; do not repair hashes manually.",
+    "INVALID_STATE": "Stop mutation and inspect the state integrity error. Recover damaged committed state from a trusted backup.",
     "ENGINE_FAILED": "Inspect engine error details; generation did not produce a committable artifact.",
     "IO_ERROR": "Inspect filesystem access and the operation receipt before retrying."
   },
@@ -139,7 +142,16 @@
     "agent_discovery": "unverified",
     "agent_selection_or_performance_evaluation": "unverified"
   },
-  "distribution": { "public_url_status": "planned, not live", "live_discovery_url": null },
+  "distribution": {
+    "public_url_status": "published_github_archive",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2",
+    "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz",
+    "archive_sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490",
+    "install_command": "npm install ./agent-domain-garment-0.1.0-alpha.2.tgz",
+    "verify_command": "npm exec --offline -- adp-garment capability",
+    "live_discovery_url": null,
+    "evidence_scope": "GitHub download and local installation were verified. The published archive is immutable and carries the older card. Public installation does not demonstrate autonomous discovery."
+  },
   "limits": [
     "No arbitrary pattern import, PDF/DXF/.val conversion or garment-family generalization.",
     "No 3D cloth simulation, stretch-fabric model, automatic fit guarantee or physical sewing certification.",
