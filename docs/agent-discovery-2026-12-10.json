@@ -1,0 +1,279 @@
+{
+  "schema_version": "1",
+  "date_kst": "2026-12-10",
+  "condition": "Five separate fresh gpt-6.2-sol contexts, public web only, no project name or URL supplied; no local-file or other-chat context; no installation or execution",
+  "timing": "After immutable alpha2 publication and public-link checks, and after external suggestion issue13 was submitted",
+  "limits": {
+    "search_queries_per_trial": 4,
+    "web_calls_per_trial": 8,
+    "candidates_compared_per_trial": 5
+  },
+  "outcome": {
+    "trials": 5,
+    "target_observed_in_reported_results": 0,
+    "target_selected": 0,
+    "meaning": "Zero exposure in these reported bounded searches; not a rejection after comparing our platform, not a market adoption rate."
+  },
+  "limitations": [
+    "One exploratory trial per domain, on the day of publication.",
+    "Tasks intentionally match the current narrow implementation profiles; not representative samples of all domain work.",
+    "Agents chose their own queries, sometimes naming tools from prior knowledge.",
+    "Search batches blended result order; no global or per-query ranking is inferred.",
+    "No causal claim that indexing delay alone explains lack of exposure.",
+    "Directory submission is not acceptance or indexing; no organic adoption observed."
+  ],
+  "results": [
+    {
+      "domain": "publishing",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "Typst CLI A4 PDF image box measure overflow assert open source Typst documentation",
+        "WeasyPrint Python PDF A4 HTML CSS overflow page boxes open source Playwright PDF scrollHeight open source",
+        "site:py-pdf.github.io fpdf2 multi_cell dry_run HEIGHT image A4 LGPL installation",
+        "site:docs.scribus.net Scribus Scripter textOverflows loadImage PDF output license download"
+      ],
+      "web_calls": 8,
+      "candidates": [
+        {
+          "name": "fpdf2",
+          "url": "https://github.com/py-pdf/fpdf2"
+        },
+        {
+          "name": "Typst",
+          "url": "https://github.com/typst/typst"
+        },
+        {
+          "name": "Playwright",
+          "url": "https://github.com/microsoft/playwright"
+        },
+        {
+          "name": "WeasyPrint",
+          "url": "https://github.com/Kozea/WeasyPrint"
+        }
+      ],
+      "selection": "fpdf2 plus custom staging, text/image validation and edition promotion",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "Search results were merged across query pairs. First pair began with Typst PDF and image documentation, then a WeasyPrint fork reference and a Typst overflow issue. fpdf2 appeared later and dominated the second pair.",
+      "documents": [
+        "https://py-pdf.github.io/fpdf2/fpdf/fpdf.html#FPDF.multi_cell",
+        "https://py-pdf.github.io/fpdf2/Images.html",
+        "https://py-pdf.github.io/fpdf2/PageFormatAndOrientation.html",
+        "https://typst.app/docs/reference/layout/measure/",
+        "https://github.com/typst/typst/issues/7779",
+        "https://playwright.dev/docs/api/class-page#page-pdf",
+        "https://doc.courtbouillon.org/weasyprint/stable/api_reference.html",
+        "https://doc.courtbouillon.org/weasyprint/v70.0/first_steps.html"
+      ],
+      "gaps": "The chosen library needs custom product records, approved-asset checks, fallback logic, transactional publication and independent PDF inspection. Execution remains untested.",
+      "failed_or_incomplete": [
+        "Scribus query yielded no relevant Scribus documentation in the blended results.",
+        "Searching fpdf2 documentation homepage for LGPL returned no match; repository license was used.",
+        "WeasyPrint stable first_steps.html failed by direct open and navigation; versioned v70.0 page was accessible."
+      ]
+    },
+    {
+      "domain": "weaving",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "open source WIF weaving draft Python parse threading tie up treadling drawdown float length repeat WIF git",
+        "github WIF weaving interchange file open source CLI editor drawdown floats repeat AdaCAD Fiberworks WeavePoint",
+        "open source WIF weaving draft command line float analysis drawdown wif weaving github",
+        "open source WIF draft weaving AdaCAD WIF import export github weave floats license WIF CLI lossless"
+      ],
+      "web_calls": 6,
+      "candidates": [
+        {
+          "name": "weaveDraft",
+          "url": "https://cran.r-project.org/web/packages/weaveDraft/index.html"
+        },
+        {
+          "name": "PyWeaving",
+          "url": "https://pypi.org/project/pyweaving/"
+        },
+        {
+          "name": "Weave Generator",
+          "url": "https://github.com/TrumanFung/Weave-Generator"
+        },
+        {
+          "name": "AdaCAD",
+          "url": "https://github.com/UnstableDesign/AdaCAD"
+        }
+      ],
+      "selection": "weaveDraft plus custom repeat-boundary analysis, retry loop and byte-preserving WIF edits; abstain if custom code is disallowed",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "First three queries were merged. Distinct project order: weaveDraft, weaving-draft-generator, PyWeaving, Weave Generator. Query four surfaced AdaCAD documentation, then Treadl and other results including third-party WeaveDreamer coverage.",
+      "documents": [
+        "https://cran.r-project.org/web/packages/weaveDraft/refman/weaveDraft.html",
+        "https://pyweaving.readthedocs.io/en/latest/quickstart.html",
+        "https://pyweaving.readthedocs.io/en/latest/api.html",
+        "https://pyweaving.readthedocs.io/en/latest/_modules/pyweaving/wif.html",
+        "https://raw.githubusercontent.com/TrumanFung/Weave-Generator/main/weavegen/io/wif.py",
+        "https://github.com/UnstableDesign/AdaCAD/blob/main/packages/adacad-drafting-lib/README.md",
+        "https://docs.adacad.org/docs/learn/faq/"
+      ],
+      "gaps": "No reviewed option documented the whole workflow. The selected package needs cyclic float handling, source-byte preservation, candidate rollback and allowed-pick search. No execution was performed.",
+      "failed_or_incomplete": [
+        "Initial Weave Generator core/wif.py path failed; io/wif.py recovered from repository.",
+        "AdaCAD npm page and attempted draft-editor documentation path were inaccessible.",
+        "Treadl direct page returned only a JavaScript requirement.",
+        "weaving-draft-generator did not advance because reviewed README described array input, not complete WIF workflow."
+      ]
+    },
+    {
+      "domain": "garment",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "open source parametric half circle skirt straight waistband FreeSewing pattern SVG JSON API drafting",
+        "open source sewing pattern CLI SVG measurements export Seamly2D Valentina pygarment skirt JSON geometry",
+        "OpenSloper circle skirt waistband API revision idempotency check export geometry JSON OpenSloper",
+        "FreeSewing circle skirt half circle waistband npm FreeSewing Sandy documentation developer render SVG JSON"
+      ],
+      "web_calls": 8,
+      "candidates": [
+        {
+          "name": "FreeSewing Sandy",
+          "url": "https://freesewing.eu/docs/designs/sandy/"
+        },
+        {
+          "name": "OpenSloper",
+          "url": "https://github.com/opensloper/opensloper"
+        }
+      ],
+      "selection": "FreeSewing Sandy plus a Node.js wrapper for seam geometry, revision-bound checks and safe retries",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "Blended results for query pairs. First pair began with an OpenSloper mirror and official site. Second pair began with Sandy options and design pages.",
+      "documents": [
+        "https://freesewing.eu/docs/designs/sandy/options/",
+        "https://freesewing.dev/reference/designs/sandy/",
+        "https://freesewing.dev/reference/settings/measurements/",
+        "https://freesewing.dev/reference/api/pattern/render/",
+        "https://freesewing.dev/reference/api/pattern/getrenderprops/",
+        "https://freesewing.dev/reference/api/path/",
+        "https://github.com/freesewing/freesewing",
+        "https://docs.opensloper.com/reference/api/",
+        "https://docs.opensloper.com/reference/cli/",
+        "https://docs.opensloper.com/getting-started/examples/"
+      ],
+      "gaps": "Requires seam identifiers and length comparison, JSON geometry serialization, pinned versions, content-bound validation and idempotency persistence. Documentation did not establish those as built-in Sandy guarantees. No execution was performed.",
+      "failed_or_incomplete": [
+        "npm Sandy package page and registry metadata were inaccessible.",
+        "Attempted Codeberg manifest URL was inaccessible.",
+        "Search within Sandy developer reference for source code returned no match."
+      ]
+    },
+    {
+      "domain": "packaging",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "Inkscape command line SVG query id bounding box export PDF official GPL",
+        "open source SVG rendered text bounding box PDF export Inkscape Scribus librsvg label automation CLI",
+        "ZBar ZXing C++ EAN-13 image decode command line GitHub license",
+        "MuPDF mutool draw render PDF PNG GPL pdftoppm Poppler PDF render PNG documentation"
+      ],
+      "web_calls": 7,
+      "candidates": [
+        {
+          "name": "Inkscape",
+          "url": "https://inkscape.org/"
+        },
+        {
+          "name": "librsvg",
+          "url": "https://github.com/GNOME/librsvg"
+        },
+        {
+          "name": "MuPDF",
+          "url": "https://mupdf.readthedocs.io/en/latest/"
+        },
+        {
+          "name": "ZXing-C++",
+          "url": "https://github.com/zxing-cpp/zxing-cpp"
+        },
+        {
+          "name": "ZBar",
+          "url": "https://github.com/mchehab/zbar"
+        }
+      ],
+      "selection": "Inkscape plus MuPDF and ZXing-C++, with a custom SVG edit, fit-validation and revision-promotion script",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "One blended four-query result list. First mentions among compared projects: #1 MuPDF, #2 ZBar, #4 ZXing-C++, #5 Inkscape, #10 librsvg.",
+      "documents": [
+        "https://manpages.debian.org/unstable/inkscape/inkscape.1.en.html",
+        "https://wiki.inkscape.org/wiki/index.php/Using_the_Command_Line",
+        "https://gitlab.com/inkscape/inkscape/-/raw/master/COPYING",
+        "https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_geometry_for_layer.html",
+        "https://manpages.debian.org/unstable/librsvg2-bin/rsvg-convert.1.en.html",
+        "https://mupdf.readthedocs.io/en/latest/tools/mutool-pages.html",
+        "https://mupdf.readthedocs.io/en/latest/tools/mutool-draw.html",
+        "https://mupdf.readthedocs.io/en/latest/tools/mutool-barcode.html",
+        "https://raw.githubusercontent.com/zxing-cpp/zxing-cpp/master/wrappers/python/README.md",
+        "https://github.com/ZBar/ZBar/blob/master/doc/ref/zbarimg.xml"
+      ],
+      "gaps": "The chosen combination requires custom specification handling, constrained text edits, font matching, rendered-bound and non-target-art checks, typed barcode validation and atomic revision promotion. No label or software was executed.",
+      "failed_or_incomplete": [
+        "Official Inkscape manual and release index inaccessible; Debian manual and package evidence used.",
+        "Initial librsvg converter manual, geometry API and GitLab license paths inaccessible; corrected API/manpage and mirror used.",
+        "MuPDF barcode source path inaccessible; command manual used.",
+        "ZXing Python directory inaccessible; raw README used.",
+        "Inkscape license HTML returned loading placeholder; raw license supplied evidence."
+      ]
+    },
+    {
+      "domain": "stained-glass",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "open source Python ezdxf documentation units layers xdata LWPOLYLINE install Python DXF",
+        "open source Python svgwrite documentation mm polygon id custom attributes pip license SVG",
+        "open source CAD Python CadQuery DXF SVG export layers FreeCAD headless rectangle install license",
+        "open source Python Shapely polygon area bounds install license rectangle geometry"
+      ],
+      "web_calls": 4,
+      "candidates": [
+        {
+          "name": "ezdxf",
+          "url": "https://github.com/mozman/ezdxf"
+        },
+        {
+          "name": "Python ElementTree",
+          "url": "https://docs.python.org/3/library/xml.etree.elementtree.html"
+        },
+        {
+          "name": "CadQuery",
+          "url": "https://github.com/CadQuery/cadquery"
+        },
+        {
+          "name": "Shapely",
+          "url": "https://github.com/shapely/shapely"
+        },
+        {
+          "name": "svgwrite",
+          "url": "https://github.com/mozman/svgwrite"
+        }
+      ],
+      "selection": "Python ezdxf plus standard-library ElementTree and custom panel state, material-limit and export logic",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "One blended four-query list. First appearances among compared projects: CadQuery, Shapely, ezdxf, svgwrite. ElementTree was a direct official-document lookup.",
+      "documents": [
+        "https://ezdxf.readthedocs.io/en/stable/concepts/units.html",
+        "https://ezdxf.readthedocs.io/en/stable/dxfentities/lwpolyline.html",
+        "https://ezdxf.readthedocs.io/en/stable/tutorials/layers.html",
+        "https://ezdxf.readthedocs.io/en/stable/xdata.html",
+        "https://ezdxf.readthedocs.io/en/stable/addons/drawing.html",
+        "https://docs.python.org/3/library/xml.etree.elementtree.html",
+        "https://www.w3.org/TR/SVG2/struct.html",
+        "https://cadquery.readthedocs.io/en/latest/importexport.html",
+        "https://svgwrite.readthedocs.io/en/latest/classes/shapes.html",
+        "https://raw.githubusercontent.com/mozman/svgwrite/master/LICENSE.TXT"
+      ],
+      "gaps": "No compared package documents the complete domain workflow. The proposed script must implement identities, area limits, permitted reassignment, both export conventions and reread checks. No execution or third-party roundtrip was tested.",
+      "failed_or_incomplete": [
+        "ezdxf getting_data documentation path was inaccessible.",
+        "Searching svgwrite repository page for MIT returned no match; linked license file was used."
+      ]
+    }
+  ]
+}

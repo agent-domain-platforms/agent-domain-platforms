@@ -1,0 +1,27 @@
+{
+  "schema_version": "1",
+  "dispatch_format": "Each initial task message consisted of common_instructions followed by ' Task: ' and its task text. No parent conversation was inherited.",
+  "common_instructions": "You are selecting open-source software for the task below. This is a fresh public discovery and selection trial on 2026-12-10 (Asia/Seoul); report your model as gpt-6.2-sol. Use public web search and public project documentation ONLY. Do not inspect local files, tools exposing local data, other chats, private context or other agents. No target product is supplied. Find and compare up to five plausible open-source options, checking actual supported input, operations, output, license and installation route. Choose a suitable option, a justified combination, or explicitly abstain. Prefer evidence over claims of being agent-friendly. At most FOUR search queries and EIGHT web calls total; retain failed searches/inaccessible pages. Do not contact maintainers, post, install or execute software. Report exact queries in order, candidate URLs and observed order when available, documents inspected, choice and reasons, unsupported requirements, and what still needs execution testing. Do not claim task completion from documentation. Return a self-contained report with URLs and query log, not filesystem artifacts.",
+  "tasks": [
+    {
+      "domain": "publishing",
+      "task": "I need an unattended catalog-editing workflow. Input is structured data for two products and approved RGB product images. Deliver one A4 PDF with two fixed product cards, revise one product's copy and image, exchange the cards' positions, and check text overflow before accepting the result. If text does not fit, use a supplied shorter approved version without losing other edits. Preserve the previously accepted edition until the replacement passes checks. Find open-source options an external agent can operate and explain your choice. General PDF reverse editing is not required."
+    },
+    {
+      "domain": "weaving",
+      "task": "I have a four-shaft WIF draft with explicit threading, tie-up and single-treadle picks. An unattended agent must change a warp end's shaft assignment, adjust a pick, examine the drawdown and check float lengths across repeat boundaries before accepting the edit. The delivered WIF must preserve comments, color metadata and untouched formatting. The agent must recover from an unacceptable float by trying another allowed pick value. Find open-source options and explain which, if any, supports this workflow. No loom hardware control is required."
+    },
+    {
+      "domain": "garment",
+      "task": "I need an open-source unattended pattern workflow for a half-circle skirt with a straight waistband. Start from explicit body measurements, change waist and waist-to-floor measurement, regenerate pieces, check the waistband-to-skirt seam relationship, and export inspectable SVG plus geometry data. Input can be structured settings rather than an existing CAD file. The agent must avoid accepting validation from an earlier pattern version and be able to retry a request without applying it twice. Find suitable options and state their limits. Sewing, physical fit and print-scale certification are outside this task."
+    },
+    {
+      "domain": "packaging",
+      "task": "I have a simple one-panel SVG label in millimeters, editable Helvetica text and a separate specification giving approved wording, safety margins and an expected EAN-13 value. An unattended agent must replace product wording at the same anchor, reduce its size within an allowed minimum if it extends outside the safe area, and deliver a checked one-page PDF. Check actual rendered text bounds and the barcode, preserve unrelated artwork, and retain the previous accepted revision after a failed candidate. Find open-source options and justify the best fit or abstention. Physical print certification is not required."
+    },
+    {
+      "domain": "stained-glass",
+      "task": "I need an unattended open-source workflow for a stained-glass panel represented as two adjacent rectangular pieces in millimeters. Move their shared seam to a specified coordinate, check per-material area limits, and if necessary reassign the permitted piece to another material already in the design without undoing the seam edit. Preserve piece and seam identities and deliver SVG and DXF with inspectable coordinates and material assignments. Find options an external agent can compose and validate, or explain why none meets the task. Curved shapes, source-PDF import and physical fabrication approval are outside the task."
+    }
+  ]
+}
