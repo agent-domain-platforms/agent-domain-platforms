@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "date_kst": "2026-12-10",
+  "recorded_utc": "2026-12-10T08:09:45.243738+00:00",
+  "condition": "Five fresh fork-none gpt-6.2-sol agents; exact preregistered task prompts; no named target, local files, prior context, installations or external posts.",
+  "timing": "First dispatch after17:00:29KST; three domains then two as slots freed. All final reports received by17:05:24KST. Dispatch windows do not measure worker execution duration.",
+  "limits": {
+    "search_queries_per_trial": 4,
+    "web_calls_per_trial": 8,
+    "fully_compared_options_per_trial": 5
+  },
+  "outcome": {
+    "trials": 5,
+    "reported_search_queries": 20,
+    "reported_web_calls": 35,
+    "target_observed_in_reported_results": 0,
+    "target_selected": 0
+  },
+  "limitations": [
+    "Counts, result order, inspected pages and choices are transcribed from the Agents' final reports; complete engine result pages and clickstream telemetry are not retained.",
+    "One exploratory task per domain. The tasks reflect current supported profiles and are not a sample of the overall market.",
+    "Same exact prompts as the morning trial, but time, public releases/entry materials, queries and returned results differ. No causal or adoption inference.",
+    "Agents often seeded queries with familiar engine names; non-exposure in reported candidates does not prove absence from every query result or a global search index.",
+    "Up to five options were requested for full comparison. Weaving and stained glass also reported two screened leads, which remain visible rather than being dropped from the record.",
+    "All selections are proposed combinations requiring custom code and execution tests. They are not demonstrated task completions.",
+    "Original weaving report's query3 wording was corrected by a reporting-only follow-up; same trial and no additional research counted.",
+    "Several reports use secondary discovery or recovery sources when project pages are inaccessible, notably garment package version/runtime metadata. No primary-sources-only or exact-version execution claim is made."
+  ],
+  "results": [
+    {
+      "domain": "publishing",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "ReportLab open source Platypus Paragraph wrap Frame overflow LayoutError Image PDF A4 Python pip BSD reportlab user guide",
+        "WeasyPrint open source Python HTML CSS PDF render pages overflow detect clipping pip BSD documentation",
+        "Typst open source fixed box measure layout text overflow assert JSON image A4 PDF Typst CLI Apache 2.0 docs",
+        "Scribus scripter textOverflows PDFfile loadImage exchange positions headless open source command line"
+      ],
+      "web_calls": 8,
+      "candidates": [
+        {
+          "name": "ReportLab",
+          "url": "https://pypi.org/project/reportlab/",
+          "reported_license": "BSD",
+          "reported_install": "python -m pip install reportlab",
+          "reported_fit": "Fixed-coordinate PDF drawing, text measurement and image placement. A custom wrapper must own data, horizontal glyph checks, approved fallback, revision preservation and publication."
+        },
+        {
+          "name": "Typst",
+          "url": "https://typst.app/open-source/",
+          "reported_license": "Apache-2.0 compiler",
+          "reported_install": "Prebuilt binary, package manager or Cargo",
+          "reported_fit": "JSON/images, explicit placement and PDF compilation. Constrained measurement alone may miss horizontal overspill; exact-release execution checks remain."
+        },
+        {
+          "name": "WeasyPrint",
+          "url": "https://github.com/Kozea/WeasyPrint",
+          "reported_license": "BSD-3-Clause",
+          "reported_install": "Python package with Pango, or documented Windows executable",
+          "reported_fit": "HTML/CSS-to-PDF engine; no reviewed card-level overflow verdict. Separate geometry and revision logic needed."
+        },
+        {
+          "name": "Scribus",
+          "url": "https://sourceforge.net/projects/scribus/",
+          "reported_license": "GPL-2.0-or-later",
+          "reported_install": "Project platform downloads",
+          "reported_fit": "Scripter exposes textOverflows and PDF export; unattended startup on the intended host remains unverified."
+        }
+      ],
+      "selection": "ReportLab plus a small Python command-line wrapper",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "Blended search response: Typst first at position1; ReportLab historical source at2 and current docs at4; WeasyPrint at7; Scribus at25 through a non-project discovery lead. Per-query ranks unavailable.",
+      "documents": [
+        "https://docs.reportlab.com/reportlab/userguide/ch2_graphics/",
+        "https://docs.reportlab.com/reportlab/userguide/ch5_platypus/",
+        "https://docs.reportlab.com/reportlab/userguide/ch6_paragraphs/",
+        "https://pypi.org/project/reportlab/",
+        "https://typst.app/open-source/",
+        "https://typst.app/docs/reference/data-loading/json/",
+        "https://typst.app/docs/reference/visualize/image/",
+        "https://typst.app/docs/reference/layout/place/",
+        "https://typst.app/docs/reference/layout/page/",
+        "https://typst.app/docs/reference/pdf/",
+        "https://typst.app/docs/reference/layout/measure/",
+        "https://github.com/typst/typst/issues/7779",
+        "https://github.com/Kozea/WeasyPrint",
+        "https://doc.courtbouillon.org/weasyprint/stable/first_steps.html",
+        "https://raw.githubusercontent.com/Kozea/WeasyPrint/main/docs/api_reference.rst",
+        "https://sourceforge.net/projects/scribus/",
+        "https://raw.githubusercontent.com/scribusproject/scribus/master/COPYING",
+        "https://raw.githubusercontent.com/scribusproject/scribus/master/scribus/plugins/scriptplugin/cmddoc.h",
+        "https://raw.githubusercontent.com/scribusproject/scribus/master/scribus/plugins/scriptplugin/cmdobj.h",
+        "https://raw.githubusercontent.com/scribusproject/scribus/master/scribus/plugins/scriptplugin/cmdtext.h",
+        "https://raw.githubusercontent.com/scribusproject/scribus/master/scribus/plugins/scriptplugin/cmdmani.h",
+        "https://raw.githubusercontent.com/scribusproject/scribus/master/scribus/plugins/scriptplugin/objpdffile.cpp",
+        "https://raw.githubusercontent.com/scribusproject/scribus/master/scribus/scribusapp.cpp"
+      ],
+      "failed_or_incomplete": [
+        {
+          "url": "https://wiki.scribus.net/canvas/Scripter_API",
+          "observation": "Access denied"
+        },
+        {
+          "url": "https://www.scribus.net/downloads/",
+          "observation": "Access denied"
+        },
+        {
+          "url": "https://wiki.scribus.net/canvas/Command_line_usage",
+          "observation": "Inaccessible"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/scribusproject/scribus/master/scribus/plugins/scriptplugin/cmdmanip.h",
+          "observation": "Guessed header failed; cmdmani.h supplied the actual interface"
+        },
+        {
+          "url": "https://doc.courtbouillon.org/weasyprint/stable/api_reference.html",
+          "observation": "Initial open worked; subsequent targeted reads failed; public documentation source was used"
+        },
+        {
+          "url": "https://docs.reportlab.com/install/",
+          "observation": "Guessed installation URL failed; PyPI supplied installation route"
+        }
+      ],
+      "gaps": "Selected route requires custom edition state, approved fallback, horizontal glyph and final-output checks, and atomic publication. Test actual fonts/assets, unbroken and near-boundary text, both fallback outcomes, failed promotion and preservation. No execution performed.",
+      "prompt_sha256": "a58b542f10dbb71c51e44fa03a0897005f1bcb90cec8ca138703d717e9661ee5"
+    },
+    {
+      "domain": "weaving",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "open source WIF weaving draft python library drawdown floats threading tieup treadling github",
+        "WIF weaving draft open source edit float analysis repeat AdaCAD Fiberworks WeavePoint Treadl github",
+        "weaving WIF command line open source libwif weave software float length weaving drafts",
+        "github python WIF weaving information file parser write loom draft floats drawdown"
+      ],
+      "web_calls": 5,
+      "candidates": [
+        {
+          "name": "weaveDraft",
+          "url": "https://cran.ms.unimelb.edu.au/web/packages/weaveDraft/index.html",
+          "reported_license": "MIT",
+          "reported_install": "R >=3.6.0; install.packages(\"weaveDraft\")",
+          "reported_fit": "WIF reader, drawdown and finite float analysis. Reader discards comment lines/unknown sections, no documented WIF writer, and floats stop at drawing edges."
+        },
+        {
+          "name": "Weave Generator",
+          "url": "https://github.com/TrumanFung/Weave-Generator",
+          "reported_license": "CC0-1.0",
+          "reported_install": "Python3.10+ source checkout and requirements, or documented Windows executable",
+          "reported_fit": "WIF editing, drawdown, long-float checks and graphical exports. Repeat-boundary floats and untouched-byte preservation remain gaps."
+        },
+        {
+          "name": "WeaveDreamer",
+          "url": "https://github.com/pdhammond42/weavedreamer",
+          "reported_license": "GPL-2.0 listed",
+          "reported_install": "Platform release; Java21+ where runtime is absent",
+          "reported_fit": "GUI threading/treadling, WIF import and release-noted WIF output. Older guide differs; unattended cyclic checking and byte preservation unverified."
+        },
+        {
+          "name": "PyWeaving",
+          "url": "https://pypi.org/project/pyweaving/",
+          "reported_license": "MIT",
+          "reported_install": "pip install pyweaving",
+          "reported_fit": "WIF objects/writer, drawdown and rendering. Old Python classifiers, face-only float coverage, repeat-boundary behavior and source-format retention need testing."
+        }
+      ],
+      "screened_leads": [
+        {
+          "name": "weaving-draft-generator",
+          "url": "https://github.com/elizabethpankratz/weaving-draft-generator",
+          "reason": "README describes array-based draft generation and monochrome PDF without WIF handling"
+        },
+        {
+          "name": "Treadl",
+          "url": "https://treadl.com/",
+          "reason": "Browser WIF editing described; open-source repository could not be verified"
+        }
+      ],
+      "selection": "weaveDraft for analysis plus a section-aware byte patcher and cyclic-float/retry logic",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "Combined query response: weaving-draft-generator1, weaveDraft2, Weave Generator3, Treadl4, WeaveDreamer lead10, PyWeaving18. Per-query ranks unavailable.",
+      "documents": [
+        "https://cran.ms.unimelb.edu.au/web/packages/weaveDraft/index.html",
+        "https://cran.r-project.org/web/packages/weaveDraft/refman/weaveDraft.html",
+        "https://cran.csiro.au/web/packages/weaveDraft/vignettes/weaveDraft.html",
+        "https://github.com/TrumanFung/Weave-Generator",
+        "https://github.com/pdhammond42/weavedreamer",
+        "https://sourceforge.net/p/weavingsim/wiki/User%20Guide/",
+        "https://pyweaving.readthedocs.io/_/downloads/en/stable/pdf/",
+        "https://pypi.org/project/pyweaving/",
+        "https://github.com/elizabethpankratz/weaving-draft-generator",
+        "https://treadl.com/"
+      ],
+      "failed_or_incomplete": [
+        {
+          "url": "https://pyweaving.readthedocs.io/en/stable/",
+          "observation": "Inaccessible; PDF manual and PyPI used"
+        },
+        {
+          "url": "https://github.com/treadl/treadl",
+          "observation": "Attempted repository inaccessible"
+        },
+        {
+          "url": "https://treadl.com/",
+          "observation": "Landing-page open yielded one line; OSS status not established"
+        }
+      ],
+      "gaps": "No inspected option established complete cyclic-float checking, allowed-alternative recovery and exact WIF byte preservation. Proposed patcher must edit only two value spans and retain committed output until cyclic checks pass. No execution performed.",
+      "report_clarification": {
+        "reason": "Original numbered item3 contained duplicate/omitted wording before naming the actual third query. Reporting-only follow-up clarified four actual queries and five web calls; no new search or new trial.",
+        "call_ledger": [
+          {
+            "call": 1,
+            "searches": 4
+          },
+          {
+            "call": 2,
+            "opens": 5,
+            "failed_opens": 1
+          },
+          {
+            "call": 3,
+            "opens": 3,
+            "finds": 2,
+            "failed_opens": 1
+          },
+          {
+            "call": 4,
+            "opens": 4
+          },
+          {
+            "call": 5,
+            "opens": 1,
+            "clicks": 1
+          }
+        ],
+        "requests": 20,
+        "failed_opens": 2
+      },
+      "prompt_sha256": "581ab647f5cc0f6c8d91269c9e85d24473ecb25c39f5b99a55e69b3f5a8ed2b8"
+    },
+    {
+      "domain": "garment",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "open source half circle skirt straight waistband pattern CLI FreeSewing Sandy measurements waist waistToFloor SVG",
+        "Seamly2D Valentina command line export SVG measurements half circle skirt open source",
+        "open source circle skirt generate SVG CLI wardrobe pattern half circle waistband github",
+        "FreeSewing developer API npm @freesewing/sandy license draft getRenderProps JSON SVG path length source"
+      ],
+      "web_calls": 8,
+      "candidates": [
+        {
+          "name": "FreeSewing Sandy",
+          "url": "https://freesewing.eu/docs/designs/sandy/",
+          "reported_license": "MIT",
+          "reported_install": "npm @freesewing/sandy; observed secondary metadata4.10.2/Node>=20, exact installed version untested",
+          "reported_fit": "Settings-driven half-circle skirt/straight waistband, SVG and draft geometry. Seam identifiers, schema compatibility, stale validation and idempotency need wrapper verification."
+        },
+        {
+          "name": "Seamly2D",
+          "url": "https://github.com/FashionFreedom/Seamly2D",
+          "reported_license": "GPL-3.0-or-later",
+          "reported_install": "Windows/macOS releases; Linux AppImage or Flatpak",
+          "reported_fit": "Parametric CAD and console export with measurement overrides. Need compatible template and verify headless execution plus seam reports."
+        },
+        {
+          "name": "AI Parametric Pattern Generator",
+          "url": "https://github.com/yulkalongneck/sewing-pattern-clo-generator",
+          "reported_license": "Unverified; no license shown in inspected listing/README",
+          "reported_install": "Python source checkout; python3 main.py",
+          "reported_fit": "Measurement flags/JSON and SVG/DXF. Required half-circle/straight-band/waist-to-floor/seam-check profile not established; OSS reuse unverified."
+        }
+      ],
+      "selection": "FreeSewing Sandy plus a small Node.js wrapper",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "Queries1-3 blended: Sandy design/options1/2, AI Parametric Pattern Generator3, Seamly2D releases4. Query4: deprecated freesewing package1, Node pipeline2, Sandy metadata4. Per-query ranks for first batch unavailable.",
+      "documents": [
+        "https://freesewing.eu/docs/designs/sandy/",
+        "https://freesewing.eu/docs/designs/sandy/options/",
+        "https://freesewing.dev/reference/designs/sandy/",
+        "https://freesewing.dev/reference/settings/measurements/",
+        "https://freesewing.dev/reference/settings/options/",
+        "https://npm.io/package/@freesewing/sandy",
+        "https://freesewing.dev/reference/api/pattern/render/",
+        "https://freesewing.dev/reference/api/pattern/getrenderprops/",
+        "https://github.com/freesewing/pattern-via-io",
+        "https://freesewing.dev/reference/api/path/length/",
+        "https://github.com/FashionFreedom/Seamly2D",
+        "https://github.com/fashionfreedom/seamly2d/releases/",
+        "https://fashionfreedom.github.io/Seamly2D/df/d9b/vcmdexport_8cpp_source.html",
+        "https://fashionfreedom.github.io/Seamly2D/d4/d06/classExportFormatCombobox.html",
+        "https://github.com/yulkalongneck/sewing-pattern-clo-generator"
+      ],
+      "failed_or_incomplete": [
+        {
+          "url": "https://www.npmjs.com/package/@freesewing/sandy",
+          "observation": "Direct open failed"
+        },
+        {
+          "url": "https://registry.npmjs.org/@freesewing/sandy/latest",
+          "observation": "Direct open failed"
+        },
+        {
+          "url": "https://github.com/freesewing/freesewing/tree/develop/designs/sandy",
+          "observation": "Direct open failed"
+        },
+        {
+          "url": "https://codeberg.org/freesewing/freesewing",
+          "observation": "Direct open failed"
+        },
+        {
+          "url": "https://codeberg.org/freesewing/freesewing/src/branch/develop/designs/sandy",
+          "observation": "Direct open failed"
+        },
+        {
+          "url": "https://unpkg.com/@freesewing/sandy@4.10.2/package.json",
+          "observation": "Direct open failed"
+        },
+        {
+          "url": "https://unpkg.com/@freesewing/sandy@4.10.2/dist/index.mjs",
+          "observation": "Direct open failed"
+        },
+        {
+          "url": "https://fashionfreedom.github.io/Seamly2D/df/d9b/vcmdexport_8cpp_source.html",
+          "observation": "Find svg returned no match; linked export format reference supplied evidence"
+        }
+      ],
+      "gaps": "Wrapper must map stitching-line segments/folds/closure and seam allowances, bind settings and generated artifacts to revisions, reject stale checks, and record idempotent request results. Current stacks geometry and older data.parts example need exact-version testing. No physical-fit or execution result.",
+      "prompt_sha256": "5a3b430d429cc7bad5a06bb918ce2e1d148a34482914575d561ae36b08ba4b1b"
+    },
+    {
+      "domain": "packaging",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "Inkscape command line SVG query id bounding box export PDF text Helvetica Inkscape GPL install",
+        "open source SVG actual rendered text glyph bounding box PDF render Ghostscript mutool draw SVG Inkscape PDF CLI license install",
+        "ZXing CPP zxing_reader EAN13 CLI barcode image Apache license install official github",
+        "Python lxml XML edit SVG font size etree install BSD license official documentation"
+      ],
+      "web_calls": 6,
+      "candidates": [
+        {
+          "name": "lxml",
+          "url": "https://github.com/lxml/lxml",
+          "reported_license": "BSD-3-Clause",
+          "reported_install": "pip install lxml",
+          "reported_fit": "Targeted namespace-aware SVG/XML edits and serialization. No layout or barcode checking."
+        },
+        {
+          "name": "Inkscape CLI",
+          "url": "https://inkscape.org/release/",
+          "reported_license": "Complete1.4.4 binaries GPL-3.0-or-later; most source GPL-2.0-or-later as reported",
+          "reported_install": "Official platform packages/archives",
+          "reported_fit": "Object geometry queries and page-sized PDF export. Queried px geometry alone does not prove final painted glyph containment."
+        },
+        {
+          "name": "MuPDF mutool",
+          "url": "https://github.com/ArtifexSoftware/mupdf",
+          "reported_license": "AGPL-3.0-or-later, with separate commercial route",
+          "reported_install": "Release downloads or documented build",
+          "reported_fit": "PDF page metadata, text extraction and rasterization. Optional barcode command depends on build; chosen pipeline uses explicit ZXing format/position results."
+        },
+        {
+          "name": "ZXing-C++",
+          "url": "https://github.com/zxing-cpp/zxing-cpp",
+          "reported_license": "Apache-2.0",
+          "reported_install": "pip install zxing-cpp",
+          "reported_fit": "EAN-13 raster decoding with text, format and position. Does not own revision state, SVG layout or approval policy."
+        }
+      ],
+      "selection": "lxml + Inkscape CLI + MuPDF mutool + ZXing-C++, coordinated by a Python wrapper",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "One blended search: Homebrew ZXing-C++1, ZXingReader2, Inkscape feature-branch manual3, old Debian manual4, lxml repository5. MuPDF surfaced through a later secondary lead. Per-query ranks unavailable.",
+      "documents": [
+        "https://github.com/lxml/lxml",
+        "https://lxml.de/tutorial.html",
+        "https://lxml.de/installation.html",
+        "https://inkscape.org/release/",
+        "https://manpages.debian.org/testing/inkscape/inkscape.1.en.html",
+        "https://gitlab.com/inkscape/inkscape/-/raw/INKSCAPE_1_4_4/COPYING",
+        "https://inkscape.org/release/1.4.4/windows/",
+        "https://github.com/ArtifexSoftware/mupdf",
+        "https://mupdf.readthedocs.io/en/latest/tools/mutool-pages.html",
+        "https://mupdf.readthedocs.io/en/latest/tools/mutool-draw.html",
+        "https://mupdf.readthedocs.io/en/latest/tools/mutool-info.html",
+        "https://mupdf.readthedocs.io/en/latest/tools/mutool-barcode.html",
+        "https://mupdf.com/releases",
+        "https://mupdf.readthedocs.io/en/latest/guide/install.html",
+        "https://github.com/zxing-cpp/zxing-cpp",
+        "https://pypi.org/project/zxing-cpp/"
+      ],
+      "failed_or_incomplete": [
+        {
+          "url": "https://inkscape.org/doc/inkscape-man.html",
+          "observation": "Inaccessible"
+        },
+        {
+          "url": "https://inkscape.org/about/license/",
+          "observation": "Inaccessible, including navigation retry"
+        },
+        {
+          "url": "https://inkscape.gitlab.io/inkscape/man/inkscape.html",
+          "observation": "Inaccessible"
+        },
+        {
+          "url": "https://inkscape.org/learn/faq/",
+          "observation": "Inaccessible"
+        },
+        {
+          "url": "https://mupdf.readthedocs.io/en/latest/mutool-draw.html",
+          "observation": "Old path inaccessible"
+        },
+        {
+          "url": "https://mupdf.readthedocs.io/en/latest/mutool-info.html",
+          "observation": "Old path inaccessible"
+        },
+        {
+          "url": "https://github.com/zxing-cpp/zxing-cpp/tree/master/wrappers/python",
+          "observation": "Inaccessible"
+        },
+        {
+          "url": "https://gitlab.com/inkscape/inkscape/-/blob/master/COPYING",
+          "observation": "Loading placeholder only; tagged raw license used"
+        }
+      ],
+      "gaps": "Custom approval parsing, text-element mapping, font resolution/embedding, bounded fit, rendered difference and final barcode checks, revision retention and atomic promotion are still required. Test real SVG/viewBox, clipping, minimum size, leading-zero EAN-13 versus UPC-A and failure preservation. No execution or print-grade certification.",
+      "prompt_sha256": "24590239e963d1956968aef2731a0367a5490b5c39e1203078faf6073d14bc8e"
+    },
+    {
+      "domain": "stained-glass",
+      "model": "gpt-6.2-sol",
+      "search_queries": [
+        "open source stained glass design software command line SVG DXF pieces material shared seam Glass Eye flatfab Inkscape ezdxf svgwrite",
+        "open source Python SVG DXF ezdxf svgwrite custom attributes XDATA layers SVG millimeters rectangles documentation",
+        "open source parametric CAD SVG DXF export construction geometry material constraints Python CadQuery build123d FreeCAD SVG DXF license",
+        "geekychris stained glass github license Chris Collins tools stained-glass ezdxf documentation MIT installation xdata units"
+      ],
+      "web_calls": 8,
+      "candidates": [
+        {
+          "name": "CPython + ElementTree",
+          "url": "https://docs.python.org/3/library/xml.etree.elementtree.html",
+          "reported_license": "PSF",
+          "reported_install": "Python.org runtime; ElementTree standard library",
+          "reported_fit": "XML/SVG generation and readback. Panel geometry, identity, material rules and recovery must be application logic."
+        },
+        {
+          "name": "ezdxf",
+          "url": "https://ezdxf.readthedocs.io/en/stable/",
+          "reported_license": "MIT",
+          "reported_install": "pip install ezdxf",
+          "reported_fit": "DXF polylines/lines, units, layers and XDATA. Domain identity retention through SVG conversion is not guaranteed; direct SVG generation proposed."
+        },
+        {
+          "name": "build123d",
+          "url": "https://github.com/build123d/build123d",
+          "reported_license": "Apache-2.0",
+          "reported_install": "pip install build123d",
+          "reported_fit": "Python CAD geometry and development-documented SVG/DXF exports. Material policies and domain metadata mapping remain custom."
+        },
+        {
+          "name": "svgwrite",
+          "url": "https://github.com/mozman/svgwrite",
+          "reported_license": "MIT",
+          "reported_install": "pip install svgwrite",
+          "reported_fit": "SVG generation, no drawing reader or DXF writer; repository archived. Standard-library XML was preferred for this fixture."
+        }
+      ],
+      "screened_leads": [
+        {
+          "name": "Chris Collins pattern maker",
+          "url": "https://geekychris.github.io/tools/stained-glass/",
+          "reason": "Browser features and exports described; OSS license, unattended coordinate edits, material limits and identity retention unverified"
+        },
+        {
+          "name": "TraceTile",
+          "url": "https://tracetile.app/",
+          "reason": "Browser SVG/DXF and material functions described, but exports commercial/trial and no public OSS license verified"
+        }
+      ],
+      "selection": "Small CPython command-line application using ElementTree for SVG and ezdxf for DXF",
+      "target_observed": false,
+      "target_selected": false,
+      "result_order": "First three queries blended: CADAlts build123d, CadQuery import/export source, TraceTile, build123d repo, Collins pattern maker, svgwrite documentation. Query4: Collins tools index, ezdxf docs, Collins log, ezdxf PyPI. CPython added by direct public documentation lookup.",
+      "documents": [
+        "https://www.python.org/downloads/",
+        "https://docs.python.org/3/license.html",
+        "https://docs.python.org/3/library/xml.etree.elementtree.html",
+        "https://www.w3.org/TR/SVG2/struct.html",
+        "https://ezdxf.readthedocs.io/en/stable/",
+        "https://ezdxf.readthedocs.io/en/stable/setup.html",
+        "https://ezdxf.readthedocs.io/en/stable/tutorials/lwpolyline.html",
+        "https://ezdxf.readthedocs.io/en/stable/tutorials/layers.html",
+        "https://ezdxf.readthedocs.io/en/stable/concepts/units.html",
+        "https://ezdxf.readthedocs.io/en/stable/xdata.html",
+        "https://github.com/build123d/build123d",
+        "https://github.com/build123d/build123d/blob/dev/src/build123d/exporters.py",
+        "https://github.com/mozman/svgwrite",
+        "https://github.com/mozman/svgwrite/blob/master/LICENSE.TXT",
+        "https://geekychris.github.io/tools/stained-glass/",
+        "https://tracetile.app/"
+      ],
+      "failed_or_incomplete": [
+        {
+          "url": "https://github.com/geekychris/geekychris.github.io",
+          "observation": "Guessed repository inaccessible"
+        },
+        {
+          "url": "https://build123d.readthedocs.io/en/latest/import_export.html",
+          "observation": "Inaccessible; README and development exporter docstrings used"
+        },
+        {
+          "url": "https://build123d.readthedocs.io/en/stable/import_export.html",
+          "observation": "Inaccessible"
+        },
+        {
+          "url": "https://github.com/mozman/svgwrite",
+          "observation": "MIT text find returned no match; license file supplied evidence"
+        }
+      ],
+      "gaps": "Panel schema, seam/material policy, stable IDs, SVG attributes, DXF XDATA/layers and axis mapping require application code. Independently test fractional coordinates, limits, authorized recovery, both file readbacks and intended downstream editors. No execution or fabrication-readiness result.",
+      "prompt_sha256": "51d9789af349cf8a9d388b7355f3b875895f6cd8eed2cf509aa3af8ca6be3826"
+    }
+  ],
+  "reports_received_by_utc": "2026-12-10T08:05:24Z",
+  "source_main_at_trial_start": "3a291a8eced63d7c2e86d00f3d8b3ee37f6727b9",
+  "protocol": {
+    "task_file": "agent-discovery-tasks-2026-12-10.json",
+    "task_file_sha256": "42a287449e57691a816058ade9347d0f03f0de48b4c851c5042f70c288da726f",
+    "preregistered_at_utc": "2026-12-10T03:51:16.914093+00:00",
+    "model": "gpt-6.2-sol",
+    "fork_turns": "none",
+    "prompt_hashes": {
+      "publishing": "a58b542f10dbb71c51e44fa03a0897005f1bcb90cec8ca138703d717e9661ee5",
+      "weaving": "581ab647f5cc0f6c8d91269c9e85d24473ecb25c39f5b99a55e69b3f5a8ed2b8",
+      "garment": "5a3b430d429cc7bad5a06bb918ce2e1d148a34482914575d561ae36b08ba4b1b",
+      "packaging": "24590239e963d1956968aef2731a0367a5490b5c39e1203078faf6073d14bc8e",
+      "stained-glass": "51d9789af349cf8a9d388b7355f3b875895f6cd8eed2cf509aa3af8ca6be3826"
+    },
+    "status": "Five trials completed; no replacement named-product trials"
+  },
+  "comparison": {
+    "morning_record": "agent-discovery-2026-12-10.json",
+    "morning": {
+      "trials": 5,
+      "reported_queries": 20,
+      "reported_web_calls": 33,
+      "target_observed_in_reported_results": 0,
+      "target_selected": 0
+    },
+    "afternoon": {
+      "trials": 5,
+      "reported_queries": 20,
+      "reported_web_calls": 35,
+      "target_observed_in_reported_results": 0,
+      "target_selected": 0
+    },
+    "interpretation": "Exploratory repetitions on the same tasks with fresh agents, agent-selected queries and changing public conditions; no causal effect or adoption-rate inference."
+  },
+  "current_versions_at_trial_start": {
+    "publishing": "0.1.0a4",
+    "weaving": "0.1.0a3",
+    "garment": "0.1.0-alpha.3",
+    "packaging": "0.1.0a3",
+    "stained-glass": "0.1.0a3"
+  },
+  "report_kind": "Coordinator-transcribed observations from fresh Agents final reports, not raw search telemetry or independently verified vendor capability tests."
+}

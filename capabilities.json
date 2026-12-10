@@ -406,5 +406,6 @@
     "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
     "public_verification": "docs/alpha4-verification-results.json"
   },
-  "discovery_evidence": "docs/agent-discovery-2026-12-10.json"
+  "discovery_evidence": "docs/agent-discovery-2026-12-10.json",
+  "afternoon_discovery_evidence": "docs/agent-discovery-afternoon-2026-12-10.json"
 }
