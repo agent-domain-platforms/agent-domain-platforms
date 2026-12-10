@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.1.0a3",
+  "version": "0.1.0a4",
   "distribution": "agent-domain-publishing",
   "cli": "adp-publishing",
   "release_status": "alpha",
@@ -16,7 +16,8 @@
     "mutable_fields": ["name", "price", "spec", "description", "image"],
     "input": ["document JSON v1", "registered RGB PNG 700x300"],
     "output": ["versioned JSON receipts", "one-page PDF"],
-    "checks": ["required values", "price format", "asset approval and hash", "text measurement", "PDF glyph bounds in the assigned slot", "PDF image placement and source pixels"],
+    "checks": ["required values", "price format", "asset approval and hash", "text measurement", "all four PDF glyph boundaries in the assigned slot", "PDF image placement and source pixels"],
+    "validation_policy": "fixed-card-ink@1",
     "preservation": "Field patches leave placement unchanged. Slot swaps leave all product fields and SKU asset approvals unchanged. Both cards intentionally move after a swap."
   }],
   "preconditions": ["local writable workspace", "Python 3.11+", "Typst CLI 0.15.1", "pinned Noto Sans KR font"],
@@ -68,7 +69,7 @@
     "inspect": {"inputs": ["optional candidate_id or revision_id"], "outputs": ["profile", "active_profile", "document or candidate", "head_revision_id", "reference", "slot_assignments", "approved_assets"], "effect": "none"},
     "patch": {"inputs": ["operation_id", "base_revision_id or base_candidate_id", "changes"], "outputs": ["candidate_id", "candidate_sha256", "reference", "slot_assignments"], "effect": "store immutable candidate; retain assignment"},
     "swap-slots": {"inputs": ["operation_id", "base_revision_id or base_candidate_id", "slot_ids"], "outputs": ["candidate_id", "candidate_sha256", "reference", "slot_assignments", "required_action"], "effect": "exchange card-A and card-B in a new candidate; never publish; validate the new candidate"},
-    "validate": {"inputs": ["operation_id", "candidate_id"], "outputs": ["validation_id", "candidate_sha256", "slot_assignments", "passed", "diagnostics", "artifact_id"], "effect": "store evidence for the exact candidate and placement"},
+    "validate": {"inputs": ["operation_id", "candidate_id"], "outputs": ["validation_id", "validation_policy", "candidate_sha256", "slot_assignments", "passed", "diagnostics", "artifact_id"], "effect": "store evidence for the exact candidate and placement under the current policy"},
     "commit": {"inputs": ["operation_id", "candidate_id", "validation_id"], "outputs": ["revision_id", "revision", "artifact_id", "reference"], "effect": "atomically advance head and store receipt"},
     "export": {"inputs": ["operation_id", "revision_id"], "outputs": ["artifact_id", "sha256", "path"], "effect": "write committed PDF under workspace exports"},
     "status": {"inputs": ["operation_id"], "outputs": ["receipt"], "effect": "none"}
@@ -77,6 +78,7 @@
     "same_id_same_request": "returns the stored response",
     "same_id_different_request": "OPERATION_ID_CONFLICT",
     "different_candidate_old_validation": "VALIDATION_STALE",
+    "old_policy_new_commit": "VALIDATION_STALE. Use a new operation ID to validate the same candidate under the current policy, then commit with the fresh validation ID and a new operation ID.",
     "candidate_base_no_longer_head": "STALE_REVISION",
     "recorded_error_or_failed_validation": "Inspect the receipt and use a new operation ID for a corrected request.",
     "missing_receipt_or_lost_response": "If the original request is known, retry its exact command, operation ID, and payload.",
@@ -90,7 +92,7 @@
     "TEXT_OVERFLOW": "Read sku, slot_id and field; submit an authorized corrected value to a new candidate.",
     "DESCRIPTION_OVERFLOW": "Read sku, slot_id and field; submit an authorized corrected value to a new candidate.",
     "VALIDATION_FAILED": "The candidate is still uncommitted. Review reported diagnostics.",
-    "VALIDATION_STALE": "Compare candidate_id to validated_candidate_id when supplied, then validate the exact candidate and placement.",
+    "VALIDATION_STALE": "Review the candidate references or expected_validation_policy when supplied, then use a new operation ID to validate the exact candidate and placement.",
     "UNSUPPORTED_DOCUMENT": "Use the diagnostic path into init data and any missing or unknown field lists.",
     "UNSUPPORTED_PATCH": "Use allowed_skus and allowed_fields to find a supported target. Corrected payloads require a new operation ID.",
     "OPERATION_UNKNOWN": "No completed receipt was found."

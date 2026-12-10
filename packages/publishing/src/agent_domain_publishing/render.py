@@ -6,6 +6,7 @@ layout, and inspection of the actual PDF's glyphs and image pixels.
 """
 from __future__ import annotations
 
+from ctypes import c_double
 import hashlib
 from importlib.resources import files
 import io
@@ -19,9 +20,12 @@ import subprocess
 import unicodedata
 
 TYPST_VERSION = "0.15.1"
+VALIDATION_POLICY = "fixed-card-ink@1"
 FONT_SHA256 = "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252"
 FONT_URL = "https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
 PT = 72 / 25.4
+# PDFium supplies single-precision box coordinates. Allow for numeric rounding only.
+INK_ROUNDING_PT = .005
 TEXT_FIELDS = ("name", "sku", "description", "price", "spec")
 PRODUCT_FIELDS = set(TEXT_FIELDS) | {"image"}
 METRIC_NUMBERS = {"width_pt", "height_pt", "max_unbreakable_width_pt", "allowed_width_pt", "allowed_height_pt", "origin_x_pt", "origin_y_pt"}
@@ -174,6 +178,43 @@ def _compact(value):
     return "".join(ch for ch in unicodedata.normalize("NFKC", value) if not ch.isspace())
 
 
+def _pdf_outline_text(pdf):
+    """Map normalized text to conservative PDF glyph boxes in page-top coordinates."""
+    import pypdfium2 as pdfium
+    from pypdfium2 import raw
+
+    chars, glyphs = [], []
+    with pdfium.PdfDocument(pdf) as document:
+        page = document[0]
+        text = page.get_textpage()
+        try:
+            page_left, page_bottom, _, page_top = page.get_bbox()
+            if page.get_rotation() or page_left != 0 or page_bottom != 0:
+                raise RuntimeError("PDF glyph bounds require the fixed unrotated page origin")
+            for index in range(text.count_chars()):
+                codepoint = raw.FPDFText_GetUnicode(text, index)
+                if not 0 < codepoint <= 0x10FFFF or 0xD800 <= codepoint <= 0xDFFF:
+                    raise RuntimeError("PDF glyph Unicode mapping unavailable")
+                value = _compact(chr(codepoint))
+                if not value:
+                    continue
+                if raw.FPDFText_IsGenerated(text, index) != 0:
+                    raise RuntimeError("PDF glyph mapping contains generated non-whitespace")
+                left, bottom, right, top = text.get_charbox(index, loose=False)
+                x, y = c_double(), c_double()
+                if not raw.FPDFText_GetCharOrigin(text, index, x, y):
+                    raise RuntimeError("PDF glyph origin unavailable")
+                box = (left, page_top - top, right, page_top - bottom)
+                if not all(math.isfinite(value) for value in (*box, x.value, y.value)):
+                    raise RuntimeError("PDF glyph coordinates are not finite")
+                chars.append(value)
+                glyphs.extend([(x.value, page_top - y.value, box)] * len(value))
+        finally:
+            text.close()
+            page.close()
+    return "".join(chars), glyphs
+
+
 def _inspect_pdf(pdf, data, image_info, layout):
     import pdfplumber
     from pypdf import PdfReader
@@ -185,11 +226,7 @@ def _inspect_pdf(pdf, data, image_info, layout):
         page = document.pages[0]
         if abs(page.width - 210 * PT) > .1 or abs(page.height - 297 * PT) > .1:
             errors.append(_issue("PDF_PAGE_CONTRACT", observed=[page.width, page.height], expected=[210 * PT, 297 * PT]))
-        stream, glyphs = "", []
-        for glyph in page.chars:
-            for char in _compact(glyph["text"]):
-                stream += char
-                glyphs.append(glyph)
+        stream, glyphs = _pdf_outline_text(pdf)
         for product in data["products"]:
             sku = product["sku"]
             placement = placements[sku]
@@ -201,16 +238,20 @@ def _inspect_pdf(pdf, data, image_info, layout):
                 wanted = _compact(region["prefix"] + product[field])
                 found, start = [], 0
                 while wanted and (position := stream.find(wanted, start)) >= 0:
-                    anchor = glyphs[position]
-                    if allowed[0] - .25 <= anchor["x0"] <= allowed[2] + .25 and allowed[1] - 2.5 <= anchor["top"] <= allowed[3]:
+                    x, baseline, _ = glyphs[position]
+                    if (allowed[0] - INK_ROUNDING_PT <= x <= allowed[2] + INK_ROUNDING_PT
+                            and allowed[1] <= baseline <= allowed[3]):
                         found.append(glyphs[position:position + len(wanted)])
                     start = position + 1
                 if len(found) != 1:
                     errors.append(_issue("PDF_TEXT_UNOBSERVABLE", sku, field, len(found), "one complete source-matched glyph span anchored in its field", slot_id=slot_id))
                     continue
-                box = [min(g["x0"] for g in found[0]), min(g["top"] for g in found[0]), max(g["x1"] for g in found[0]), max(g["bottom"] for g in found[0])]
+                boxes = [glyph[2] for glyph in found[0]]
+                box = [min(b[0] for b in boxes), min(b[1] for b in boxes),
+                       max(b[2] for b in boxes), max(b[3] for b in boxes)]
                 evidence["text"].append({"slot_id": slot_id, "sku": sku, "field": field, "bounds_pt": box, "allowed_bounds_pt": allowed})
-                if box[0] < allowed[0] - .25 or box[1] < allowed[1] - 2.5 or box[2] > allowed[2] + .25 or box[3] > allowed[3] + .25:
+                if (box[0] < allowed[0] - INK_ROUNDING_PT or box[1] < allowed[1] - INK_ROUNDING_PT
+                        or box[2] > allowed[2] + INK_ROUNDING_PT or box[3] > allowed[3] + INK_ROUNDING_PT):
                     errors.append(_issue("DESCRIPTION_OVERFLOW" if field == "description" else "TEXT_OVERFLOW", sku, field, box, allowed, slot_id=slot_id))
         decoded = {Path(image.name).stem: image.image.convert("RGB") for image in PdfReader(io.BytesIO(pdf)).pages[0].images}
         if len(page.images) != 2:
@@ -251,7 +292,7 @@ def render(data: dict, assets: dict[str, bytes], work: Path, *, slot_assignments
     try:
         errors, image_info = _validate_input(data, assets)
     except ImportError as error:
-        return None, [_issue("DEPENDENCY_MISSING", observed=str(error), expected="Pillow, pdfplumber, pypdf installed")], metrics
+        return None, [_issue("DEPENDENCY_MISSING", observed=str(error), expected="Pillow, pdfplumber, pypdf and pypdfium2 installed")], metrics
     if errors:
         return None, errors, metrics
     layout = _json_resource("layout_contract.json")
@@ -313,9 +354,11 @@ def render(data: dict, assets: dict[str, bytes], work: Path, *, slot_assignments
         pdf = (work / "artifact.pdf").read_bytes()
         from pypdf.errors import PyPdfError
         from pdfminer.psparser import PSException
+        from pypdfium2 import PDFIUM_INFO, PYPDFIUM_INFO
+        metrics["runtime"].update(pdfium_version=str(PDFIUM_INFO), pypdfium2_version=str(PYPDFIUM_INFO))
         try:
             pdf_errors, evidence = _inspect_pdf(pdf, data, image_info, layout)
-        except (PyPdfError, PSException) as error:
+        except (PyPdfError, PSException, RuntimeError) as error:
             return pdf, errors + [_issue("PDF_INSPECTION_ERROR", observed=str(error), expected="readable PDF with complete observable text and images")], metrics
         errors.extend(pdf_errors)
         metrics["pdf"] = evidence
@@ -326,6 +369,6 @@ def render(data: dict, assets: dict[str, bytes], work: Path, *, slot_assignments
     except subprocess.TimeoutExpired:
         return None, [_issue("RENDER_TIMEOUT", expected="version within 10s; compile and measurement each within 60s")], metrics
     except ImportError as error:
-        return None, [_issue("DEPENDENCY_MISSING", observed=str(error), expected="Pillow, pdfplumber, pypdf installed")], metrics
+        return None, [_issue("DEPENDENCY_MISSING", observed=str(error), expected="Pillow, pdfplumber, pypdf and pypdfium2 installed")], metrics
     except (OSError, ValueError, KeyError, TypeError) as error:
         return None, [_issue("RENDER_ERROR", observed=str(error))], metrics

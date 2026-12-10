@@ -1,6 +1,28 @@
-# Publishing 0.1.0a3
+# Publishing 0.1.0a4
 
-Find the Python wheel and source archive on the [v0.1.0-alpha.3 GitHub release page](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Verify the archive against the external `release-manifest.json` and `SHA256SUMS` linked there.
+## PDF text bounds correction
+
+The public alpha 3 example could return passing validation while Korean glyph ink crossed a declared text-field boundary. This version uses matching ascender/descender placement for measurement and rendering, keeps the font sizes and field rectangles, and checks conservative PDF glyph boxes against all four edges. The coordinate-rounding allowance is 0.005 pt. [Original defect](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/1)
+
+New commits require fresh evidence under `fixed-card-ink@1`. Earlier validation returns `VALIDATION_STALE` when used for a new commit. Validate the candidate with a new operation ID, then commit using the new validation ID and another new operation ID. Historical PDFs and receipts keep their original bytes and responses; upgrading does not retroactively repair old PDFs.
+
+PDFium geometry is accessed through `pypdfium2>=5.15.2,<6`, now a declared direct dependency. The package continues to use local Typst 0.15.1 and the pinned Noto Sans KR font. See [dependency notices](THIRD_PARTY_NOTICES.md).
+
+## Install alpha 4
+
+Use the [v0.1.0-alpha.4 GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4) and its external manifest/checksums to establish availability and verify the archive. With the [documented runtime](README.md#install-locally), install inside an activated virtual environment:
+
+```text
+python -m pip install ./agent_domain_publishing-0.1.0a4-py3-none-any.whl
+adp-publishing --version
+adp-publishing capabilities
+```
+
+For a source installation, use `agent_domain_publishing-0.1.0a4.tar.gz`. The repository's [alpha 4 verification record](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha4.md) separates source checks, public archive installation and independent output checks. The original alpha 3 partial consumer outcome is retained separately.
+
+## Earlier release history
+
+The following sections describe earlier versions. The alpha 3 boundary defect limits their text-containment claims; use current-policy evidence for new work.
 
 ## α3 changes
 
@@ -8,7 +30,7 @@ Find the Python wheel and source archive on the [v0.1.0-alpha.3 GitHub release p
 - Unsupported document diagnostics identify the relevant JSON Pointer and missing or unknown fields where applicable. Wrong-SKU and stale-validation errors expose supported targets or the conflicting references.
 - Retry guidance distinguishes a recorded failure requiring a fresh operation ID from a lost response that can be retried with the original command, request, and ID. Earlier receipts replay as recorded. The fixed A4 profile is unchanged.
 
-## Install α3
+## Historical α3 installation
 
 Install Python 3.11+, Typst 0.15.1 and the pinned Noto Sans KR font as described in the [README](README.md#install-locally). From the directory containing the verified wheel, run the following commands.
 
@@ -20,7 +42,7 @@ adp-publishing capabilities
 
 For a source installation from the release, use `python -m pip install ./agent_domain_publishing-0.1.0a3.tar.gz`.
 
-## α3 source verification
+## Historical α3 source verification
 
 The [pre-version source preflight](https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48456367237) ran on commit `f02e1f1bd95112ddc2a5d426d53de28bee1cf516`. It passed 41 repository tests and built packages on Ubuntu and Windows, with four publishing tests on each OS. Those checks preceded the version bump and describe the source preflight. To check a specific release archive, use that release's external manifest, checksums, and archive verification record.
 

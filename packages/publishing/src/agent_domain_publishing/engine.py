@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import tempfile
 
-from .render import load_example, render
+from .render import VALIDATION_POLICY, load_example, render
 from .store import request_hash, sha256
 
 PROFILE = "fixed-card-a4@2"
@@ -352,6 +352,7 @@ class Engine:
         passed = not diagnostics and pdf is not None
         artifact = self.save_artifact(pdf) if passed else None
         validation = {"candidate_id": candidate["candidate_id"], "candidate_sha256": candidate["candidate_sha256"],
+                      "validation_policy": VALIDATION_POLICY,
                       "profile": PROFILE, "slot_assignments": mapping, "passed": passed, "artifact_id": artifact,
                       "diagnostics": diagnostics, "metrics": metrics}
         validation_id = f"val-{request_hash(validation)}"
@@ -368,6 +369,12 @@ class Engine:
             raise DomainError("VALIDATION_STALE", "Validate this exact candidate before committing.",
                               candidate_id=candidate["candidate_id"], validation_id=evidence["validation_id"],
                               validated_candidate_id=evidence["candidate_id"],
+                              next_action="validate_current_candidate")
+        if evidence.get("validation_policy") != VALIDATION_POLICY:
+            raise DomainError("VALIDATION_STALE", "Validate this candidate under the current PDF text bounds policy.",
+                              candidate_id=candidate["candidate_id"], validation_id=evidence["validation_id"],
+                              observed_validation_policy=evidence.get("validation_policy"),
+                              expected_validation_policy=VALIDATION_POLICY,
                               next_action="validate_current_candidate")
         mapping = effective_slots(candidate)
         lacks_current_placement = "slot_assignments" not in evidence and candidate["profile"] != LEGACY_PROFILE

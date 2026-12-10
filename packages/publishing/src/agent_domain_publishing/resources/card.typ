@@ -15,7 +15,10 @@
 // Values are literal text, never evaluated as Typst markup. Explicit linebreaks
 // preserve LF rather than treating a newline embedded in a string as whitespace.
 #let literal-lines(value) = value.split("\n").map(line => text(line)).join(linebreak())
-#let field-body(value, size, weight, fill) = text(size: size, weight: weight, fill: fill, hyphenate: false, literal-lines(value))
+#let field-body(value, size, weight, fill) = text(
+  size: size, weight: weight, fill: fill, hyphenate: false,
+  top-edge: "ascender", bottom-edge: "descender", literal-lines(value),
+)
 #let field-at(slot-id, sku, field, value, x, y, height, size, weight: "regular", fill: black) = {
   place(top + left, dx: x, dy: y, context {
     let body = field-body(value, size, weight, fill)

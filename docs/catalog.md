@@ -26,6 +26,6 @@ The operations introduced in alpha 2 connect card placement, warp threading, wai
 
 ## Evidence and distribution
 
-The alpha 3 prerelease versions are Python `0.1.0a3` and Node `0.1.0-alpha.3`. Install only the package needed, following its README. [Check the versioned GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3) and verify the archive against its SHA256SUMS. Source is public in this repository; registry publication is not claimed.
+Publishing uses Python `0.1.0a4` from the targeted [alpha 4 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4). The other three Python packages retain `0.1.0a3` and garment retains `0.1.0-alpha.3` from [alpha 3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Install only the package needed. Use its exact index entry and verify its archive against the manifest and SHA256SUMS belonging to that archive’s release. Source is public in this repository; registry publication is not claimed.
 
 [Alpha 3 verification](verification-alpha3.md), [historical alpha 2 consumer trial results](alpha2-consumer-results.md) and the [evaluation protocol](alpha2-evaluation-protocol.md) separate internal checks, installed-package usability and public discovery. Named-package consumer trials do not show that an agent can find or prefer the project on the open web. Manufacturing suitability and general interchange require separate evidence.

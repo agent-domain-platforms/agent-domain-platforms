@@ -17,6 +17,9 @@ coordinates are fixed in `layout_contract.json`. Text is literal (not Typst
 markup), LF is explicit, and no clipping, abbreviation, or font shrinking is
 applied. Other Unicode control/format characters are unsupported. Price is an
 unsigned ASCII integer KRW string. Source SKU values and product order stay fixed.
+Field measurement and placement use the same ascender and descender settings.
+The validator checks the four edges of conservative PDFium glyph boxes against
+the field rectangle with 0.005 pt for numeric rounding.
 
 The `fixed-card-a4@2` renderer accepts an optional keyword-only `slot_assignments`
 mapping. It must contain exactly `card-A` and `card-B`, assigned once each to
@@ -41,7 +44,7 @@ The font is SIL OFL-1.1 and must be installed separately, retaining its license.
 
 `ADP_TYPST` is an executable path, never a shell command. If unset, `typst` is
 resolved on PATH. Each render requires a fresh or empty isolated work directory.
-Its evidence records the compiler version, pinned font hash, template/layout
+Its evidence records the compiler and PDFium versions, pinned font hash, template/layout
 hashes, the complete slot assignment and its hash, measurements, source pixels,
 and actual PDF glyph/image inspection. Geometry evidence includes both `slot_id`
 and `sku`; expected bounds come from the effective slot assignment.

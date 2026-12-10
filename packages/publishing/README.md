@@ -1,6 +1,6 @@
 # Agent Domain Publishing
 
-An open-source local publishing core that lets external agents compose operations on shared source records, documents, assets, layouts, and editions. Python package version **0.1.0a3** supports the two-card A4 profile `fixed-card-a4@2`. This version adds typed edit references and clearer import and retry diagnostics.
+An open-source local publishing core that lets external agents compose operations on shared source records, documents, assets, layouts, and editions. Python package version **0.1.0a4** supports the two-card A4 profile `fixed-card-a4@2`. This version corrects glyph overhang in the earlier alpha 3 output, checks all four text-field edges using PDF glyph geometry, and requires the current validation policy for new commits.
 
 ## Platform and supported profile
 
@@ -16,13 +16,13 @@ The CLI exposes individual operations. An agent can inspect a candidate, change 
 
 1. Install Python 3.11 or later and [Typst CLI 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1). Put Typst on PATH or set `ADP_TYPST` to its executable.
 2. Place the pinned [Noto Sans KR TTF](https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf) in a dedicated directory as `NotoSansKR.ttf` and set `ADP_FONT_DIR` to that directory. The file SHA-256 is `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. The renderer excludes system fonts.
-3. Find the publishing wheel or source archive on the [v0.1.0-alpha.3 release page](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Check the archive filename and SHA-256 against the external `release-manifest.json` and `SHA256SUMS` on that page.
+3. Find the publishing wheel or source archive on the [v0.1.0-alpha.4 release page](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4). Check the archive filename and SHA-256 against the external `release-manifest.json` and `SHA256SUMS` on that page.
 4. Create a virtual environment and install the verified archive. Use the path where you saved the download.
 
 ```text
 python -m venv .venv
 # Activate .venv for your shell, then:
-python -m pip install ./agent_domain_publishing-0.1.0a3-py3-none-any.whl
+python -m pip install ./agent_domain_publishing-0.1.0a4-py3-none-any.whl
 adp-publishing --version
 adp-publishing capabilities
 adp-publishing --state demo init --example
@@ -31,7 +31,7 @@ adp-publishing --state demo inspect
 
 For example, set the runtime location in PowerShell with `$env:ADP_TYPST = 'C:\tools\typst.exe'` and `$env:ADP_FONT_DIR = 'C:\tools\adp-fonts'`, replaced with paths on your machine. On POSIX shells, export the same environment variables.
 
-To install from the source archive, pass `./agent_domain_publishing-0.1.0a3.tar.gz` to `pip install` instead. From a checkout, run `python -m pip install .` in this package directory. The core runs offline once dependencies are available and needs no browser, model key, service account, or network endpoint.
+To install from the source archive, pass `./agent_domain_publishing-0.1.0a4.tar.gz` to `pip install` instead. From a checkout, run `python -m pip install .` in this package directory. The core runs offline once dependencies are available and needs no browser, model key, service account, or network endpoint.
 
 ## Compose the JSON commands
 
@@ -42,7 +42,7 @@ Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request
 | `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, typed edit reference, approved assets and `slot_assignments` |
 | `patch` | `base_revision_id` or `base_candidate_id`, plus `changes: [{sku, field, value}]` | New candidate ID, SHA-256 and typed edit reference, with placement retained |
 | `swap-slots` | `base_revision_id` or `base_candidate_id`, plus `slot_ids: ["card-A", "card-B"]` | New candidate ID, SHA-256, typed edit reference and exchanged placement |
-| `validate` | `candidate_id` | Validation ID, candidate SHA-256, placement, pass/fail, diagnostics and the checked artifact reference on pass |
+| `validate` | `candidate_id` | Validation ID and policy, candidate SHA-256, placement, pass/fail, diagnostics and the checked artifact reference on pass |
 | `commit` | `candidate_id`, `validation_id` | Revision ID, revision number, typed edit reference and artifact ID |
 | `export` | `revision_id` | PDF path in `exports/`, artifact ID and SHA-256 |
 | `status` | `operation_id` only | Original operation receipt |
@@ -79,7 +79,7 @@ Revision, artifact, and operation receipts are persisted together in a local SQL
 
 After a response is lost, query `status` with the same workspace and operation ID. If `status` returns `NOT_INITIALIZED` after the first `init`, there is no database at the supplied workspace path. Check the path and repeat the exact original `init` and operation ID in that workspace. If it returns `OPERATION_UNKNOWN`, the database exists and has no completed receipt for that ID. Repeat the original command, payload and ID if they are known. An export is a derived file and can be regenerated with a new operation ID if it was deleted. The database retains the authoritative PDF bytes.
 
-α2 introduced explicit slot assignments and retained the original assignment for α1 records. A legacy validation can commit its exact, current legacy candidate. Saved receipts replay as recorded. For older receipts without a typed edit reference, use `inspect` to retrieve the current reference.
+The `fixed-card-ink@1` policy checks conservative glyph bounds against all four edges of each field. A new commit made with earlier validation returns `VALIDATION_STALE`. Run `validate` on that candidate using a new operation ID, then submit a new commit with the returned validation ID and another new operation ID. Saved receipts replay as recorded and committed PDFs retain their original bytes. For an older receipt without a typed edit reference, use `inspect` to retrieve the current reference.
 
 ## Build and verify
 
@@ -87,7 +87,7 @@ After a response is lost, query `status` with the same workspace and operation I
 python -m pip install build
 python -m build
 # In a fresh virtual environment, install the built wheel:
-python -m pip install dist/agent_domain_publishing-0.1.0a3-py3-none-any.whl
+python -m pip install dist/agent_domain_publishing-0.1.0a4-py3-none-any.whl
 python -m unittest discover -s tests -v
 ```
 

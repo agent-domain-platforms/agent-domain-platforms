@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "record_kind": "independent_consumer_trials",
+  "release": "0.1.0-alpha.3",
+  "release_tag": "v0.1.0-alpha.3",
+  "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
+  "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+  "scope": {
+    "model": "gpt-6.2-sol",
+    "context": "Five fresh contexts with no inherited conversation (fork_turns=none), one named-package trial per domain on Windows.",
+    "inputs": "Supplied public alpha 3 archives and synthetic public task examples. README coverage overlaps the supplied tasks, including the same task fixture or a closely analogous workflow.",
+    "measurement_exclusions": [
+      "name-free discovery",
+      "voluntary selection",
+      "adoption",
+      "physical production",
+      "broader interoperability"
+    ],
+    "relationship_to_other_evidence": "Separate from scripted owner workflows, source gates and artifact/capability verification."
+  },
+  "outcomes": {
+    "passed": 4,
+    "partial": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "domain": "publishing",
+      "status": "partial",
+      "task_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/publishing/examples/slot-swap-task.json",
+      "task_goal": "Move complete products between fixed A4 slots, apply the approved SKU-A name and alternate image, and use the approved description fallback if the preferred text does not fit.",
+      "archive": {
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_publishing-0.1.0a3-py3-none-any.whl",
+        "filename": "agent_domain_publishing-0.1.0a3-py3-none-any.whl",
+        "size_bytes": 43663,
+        "sha256": "52786f37849d1ccb5d13e4272f923b8873e83232b70de93140e3a1fc18747e45",
+        "matched": [
+          "retained archive bytes",
+          "consumer result",
+          "downloaded release manifest and SHA256SUMS",
+          "public release artifact record"
+        ]
+      },
+      "fresh_install": {
+        "type": "non-editable wheel in fresh virtual environment",
+        "successful_install_recorded": true,
+        "runtime": "CPython 3.12.0",
+        "os": "Windows x64"
+      },
+      "observed_result": "Committed revision 1 and exported one A4 page with SKU-B on the left and SKU-A on the right. The content, placement, image and reference checks passed, but the strict no-overflow requirement failed.",
+      "failure_and_recovery": "The preferred 100-character description hit DESCRIPTION_OVERFLOW; commit returned VALIDATION_FAILED and the original revision and exported PDF were unchanged. Wrong-placement evidence returned VALIDATION_STALE, and an older-base commit returned STALE_REVISION after revision 1. Inspections and byte-identical exports showed the relevant head survived each rejection. Exact final commit/export retries and status recovered the saved receipts.",
+      "independent_check": "PyMuPDF parsed and rendered the baseline and final pages. Checks covered A4 dimensions, literal content, card placement, unchanged fields, and decoded image pixels. Pillow losslessly re-encoded decoded PNGs for hash comparison; the alternate image required compression level 9.",
+      "harness_observations": [
+        "Exploratory PNG re-encoding initially did not reproduce the alternate image file hash; selecting the matching compression level resolved the encoding comparison."
+      ],
+      "unmet_requirements": [
+        "Actual ink crosses the top edges of both description frames despite the package reporting passing final validation."
+      ],
+      "final_outputs": [
+        {
+          "file": "evidence/catalog-final.pdf",
+          "bytes": 23533,
+          "sha256": "5359c60090ec63a462a981b36acc91b9ac1102ab64c6d636385937350ea23e99"
+        }
+      ],
+      "retained_record_hashes": {
+        "scope": "File identities and digests only. Raw trial files are retained locally.",
+        "result": {
+          "file": "result.json",
+          "bytes": 27999,
+          "sha256": "b3ed1a8287e88ca4b7d28b7830f5989bbe35990fd80f2aa337c3bce5b970f8d5"
+        },
+        "report": {
+          "file": "report.md",
+          "bytes": 8461,
+          "sha256": "e4d88c839bffc6c8d997dc5d0d007e87bac81e83405b1a3737b7a452abeaec17"
+        },
+        "command_log": {
+          "file": "commands.jsonl",
+          "bytes": 226064,
+          "sha256": "6c443762eb16a6dd36d806aa2b771cbaba620de3ea939a85f6e501986bd5d5cf",
+          "entries": 65
+        },
+        "independent_check_result": {
+          "file": "evidence/independent-checks.json",
+          "bytes": 21641,
+          "sha256": "15409d0d813e71f2e68aeedfd94d43cf71ef44a2ffe11cd9413e54752f68898f"
+        },
+        "checker_and_failed_attempt_scripts": [
+          {
+            "file": "verify_pdf.py",
+            "bytes": 10348,
+            "sha256": "e5579b389ef1697b6b185110fb8b5ac84b23e8ae5c5c3a0b69f67cc3d4bf95a7"
+          },
+          {
+            "file": "inspect_image_and_ink.py",
+            "bytes": 2813,
+            "sha256": "5cee1f9c8a41c4fdb77e0101c1ba87ee580b514f838cf34ca3250c5f383cb219"
+          }
+        ],
+        "declared_output_and_log_hashes_verified": 69
+      },
+      "known_defect": {
+        "issue_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/issues/1",
+        "affected_release": "v0.1.0-alpha.3",
+        "package_validation": "passed and authorized commit",
+        "independent_observation": {
+          "unit": "pt",
+          "description_ink_above_frame": {
+            "final_left_SKU_B": 0.89,
+            "final_right_SKU_A": 0.84
+          },
+          "method": "Dark-ink threshold below grayscale luminance 128 at 1,440 dpi with upper-left PDF coordinates. The same overhang was also visible in the initial PDF."
+        },
+        "fix_status": "Owner is working on a correction; no corrected package has been released at the time of the summary.",
+        "reverification_rule": "Add any subsequent result as a separate record; preserve this partial result for the released archive."
+      }
+    },
+    {
+      "domain": "weaving",
+      "status": "passed",
+      "task_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/examples/shaft-reassignment-task.md",
+      "task_goal": "Change warp end 3 to shaft 1, evaluate allowed treadles for pick 2 under an end-and-pick repeat limit of 3, and preserve all other source bytes.",
+      "archive": {
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+        "filename": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+        "size_bytes": 29316,
+        "sha256": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a",
+        "matched": [
+          "retained archive bytes",
+          "consumer result",
+          "downloaded release manifest and SHA256SUMS",
+          "public release artifact record"
+        ]
+      },
+      "fresh_install": {
+        "type": "non-editable wheel in fresh virtual environment",
+        "successful_install_recorded": true,
+        "runtime": "CPython 3.12.0",
+        "os": "Windows x64"
+      },
+      "observed_result": "Treadle 4 passed and was committed. The 1,035-byte WIF differs only at zero-based offsets 677 and 735.",
+      "failure_and_recovery": "Treadle 1 produced an unbounded face warp float at end 4. VALIDATION_FAILED left the original head intact. The passing branch reused the rethread candidate. An edit from the former head returned STALE_REVISION after commit. Exact commit and export retries recovered original results, and the WIF hash stayed identical.",
+      "independent_check": "Separate WIF parsing reconstructed the drawdown and circular runs on both faces, confirmed all 20 passing runs and all 17 rejected runs, and matched the exported verification to the committed WIF digest. Maximum runs were 3 face warp, 3 back warp, 1 face weft, and 3 back weft.",
+      "harness_observations": [
+        "The web reader could not open the manifest or checksum attachments; curl fetched both.",
+        "The first independent checker exited 1 on a mutable bytearray. Converting it to bytes let the checker re-run against the same outputs and policy."
+      ],
+      "unmet_requirements": [],
+      "final_outputs": [
+        {
+          "file": "outputs/accepted-draft.wif",
+          "bytes": 1035,
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+        },
+        {
+          "file": "outputs/accepted-verification.json",
+          "bytes": 2328,
+          "sha256": "d21864bbe544940850596671ba26b9711d40769175c0a6e06ccda10ceabd38b2"
+        },
+        {
+          "file": "outputs/accepted-drawdown.json",
+          "bytes": 354,
+          "sha256": "d84513943718ca94ba8d02ad1367e049972df2bbf17796bab61403d21f521c65"
+        }
+      ],
+      "retained_record_hashes": {
+        "scope": "File identities and digests only. Raw trial files are retained locally.",
+        "result": {
+          "file": "result.json",
+          "bytes": 15117,
+          "sha256": "062d36f08f3773309181c9567c5dbdb8e14870ee206838b9cb56fb4aa1f72db2"
+        },
+        "report": {
+          "file": "report.md",
+          "bytes": 8581,
+          "sha256": "ad9eeb614db05bd48d95614d22b17cd726eb70f913126a9604ca22a8587120ff"
+        },
+        "command_log": {
+          "file": "commands.jsonl",
+          "bytes": 69153,
+          "sha256": "966d379ea7864db63b27d8355c71c86c18158a7c21c01ddea7b30f23c4ffbad7",
+          "entries": 46
+        },
+        "independent_check_result": {
+          "file": "outputs/independent-checks.json",
+          "bytes": 2591,
+          "sha256": "76e0d89be0b3fd14c7e4883743d0e6e116351c6779af84288523b90bbc0470fa"
+        },
+        "checker_and_failed_attempt_scripts": [
+          {
+            "file": "check_outputs.py",
+            "bytes": 9630,
+            "sha256": "4d3d715bdf69ad79f8745153ca2e61781163000c2f5b93452bf915f886a938d8"
+          },
+          {
+            "file": "check_outputs.first-attempt.py",
+            "bytes": 9623,
+            "sha256": "329ef280a3e25d7b9a4d54c526c2ee13e727a226541eb411f5a038cb12590de5"
+          }
+        ],
+        "declared_output_and_log_hashes_verified": 15
+      }
+    },
+    {
+      "domain": "garment",
+      "status": "passed",
+      "task_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/examples/public-task.json",
+      "task_goal": "Bring one Sandy project to waist 780 mm, waist-to-floor 1,160 mm and seam allowance 0, retaining an individually validated commit for each edit.",
+      "archive": {
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz",
+        "filename": "agent-domain-garment-0.1.0-alpha.3.tgz",
+        "size_bytes": 44589,
+        "sha256": "0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630",
+        "matched": [
+          "retained archive bytes",
+          "consumer result",
+          "downloaded release manifest and SHA256SUMS",
+          "public release artifact record"
+        ]
+      },
+      "fresh_install": {
+        "type": "non-editable npm archive in fresh project",
+        "successful_install_recorded": true,
+        "runtime": "Node.js 24.22.3 and npm 11.6.2",
+        "os": "Windows x64"
+      },
+      "observed_result": "Three commits met all targets and preserved the profile, units, hips, waist-to-hips and waistband overlap. The final export had the three required files.",
+      "failure_and_recovery": "Stale artifact and validation attempts were rejected, as were a stale base and a conflicting operation ID. Each rejection preserved the current head. Exact commit and export retries recovered the original results; historical replay left the final head current.",
+      "independent_check": "Strict XML and separate JSON geometry checks agreed to 0.00501 mm, found no allowance paths, and measured 779.995 mm estimated full waist, 530 mm skirt radial edges, 580 mm nominal length and 50 mm finished band width. Export hashes and state references matched the manifest and receipt.",
+      "harness_observations": [
+        "The npm version and PATH probes failed. A local npm 11.6.2 copy and a local cache enabled the fresh archive install and offline CLI calls.",
+        "The install emitted a transitive lodash.get deprecation warning.",
+        "The shell rejected the combined report-writing invocation before execution. Separate invocations generated the result and report."
+      ],
+      "unmet_requirements": [],
+      "final_outputs": [
+        {
+          "file": "out-final/manifest.json",
+          "bytes": 967,
+          "sha256": "37827541ed696a5faa70cbe2bd099d2cd45b238a2bd5acf90016220c53ea86f4"
+        },
+        {
+          "file": "out-final/pattern.json",
+          "bytes": 47585,
+          "sha256": "b58f055f7a6afd1fcd908ec07151a06bae07c76f64ea3d51b7d247b3136b85db"
+        },
+        {
+          "file": "out-final/pattern.svg",
+          "bytes": 24896,
+          "sha256": "906baa23bd13309aefc4b5d4adf1a085ddc6cb063bf7d6e5206a53ee546488a5"
+        },
+        {
+          "file": "sandy-state.json",
+          "bytes": 523014,
+          "sha256": "ca5df98fa0ee88ffd013e4005f25977082f09b688d0be58cc1424b4d6ef915c9"
+        }
+      ],
+      "retained_record_hashes": {
+        "scope": "File identities and digests only. Raw trial files are retained locally.",
+        "result": {
+          "file": "result.json",
+          "bytes": 17527,
+          "sha256": "5fb46d532bb0758df385b11f000ebed9d658caaf6df7269eb121dfe472ebaa65"
+        },
+        "report": {
+          "file": "report.md",
+          "bytes": 6812,
+          "sha256": "aae3af23d8d14003b120c0582b48fa413fa7a517097dcb532bc4fb62e8f73dc2"
+        },
+        "command_log": {
+          "file": "commands.jsonl",
+          "bytes": 143701,
+          "sha256": "dd348a0de735abce162a38fe3bee5233eef5ce6194ff6e077734585c9a194950",
+          "entries": 79
+        },
+        "independent_check_result": {
+          "file": "independent-checks.json",
+          "bytes": 772,
+          "sha256": "89b954b06b58f1f31b84e21914f3f33b02a6cb024ca92107cf74c9897918999c"
+        },
+        "checker_and_failed_attempt_scripts": [
+          {
+            "file": "independent-check.py",
+            "bytes": 6036,
+            "sha256": "b6aea9eb912a7600f18dd2665c2554380560ba10c5ba7a1b8a91a665c3d95335"
+          },
+          {
+            "file": "strict-svg-check.py",
+            "bytes": 101,
+            "sha256": "0d10cbcf4d6997113d6a6dcc16711793b40108efd4b8939abc8656fe13a40210"
+          }
+        ],
+        "declared_output_and_log_hashes_verified": 15
+      }
+    },
+    {
+      "domain": "packaging",
+      "status": "passed",
+      "task_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/examples/consumer/task.md",
+      "task_goal": "Fit the approved product copy at its fixed anchor, preserve the label, quantity and barcode, meet the prose-specified 4.25 mm minimum, and deliver a PDF plus editable state.",
+      "archive": {
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3-py3-none-any.whl",
+        "filename": "agent_domain_packaging-0.1.0a3-py3-none-any.whl",
+        "size_bytes": 43853,
+        "sha256": "c06c02e5081863d0fa012e6699a87fc69bbffcd65da59c43295b25a8002fb82e",
+        "matched": [
+          "retained archive bytes",
+          "consumer result",
+          "downloaded release manifest and SHA256SUMS",
+          "public release artifact record"
+        ]
+      },
+      "fresh_install": {
+        "type": "non-editable wheel in fresh virtual environment",
+        "successful_install_recorded": true,
+        "runtime": "CPython 3.12.0",
+        "os": "Windows x64"
+      },
+      "observed_result": "The committed 120 × 100 mm label used 4.60 mm Helvetica at (33, 28) mm with about 1.78 mm right ink clearance. Quantity remained 250 ml; four independent raster barcode scanlines decoded 2345678901234. The job reopened, accepted a continuation edit and returned to the delivered head after discard.",
+      "failure_and_recovery": "The copy-only candidate produced TEXT_UNSAFE despite exit 0. VALIDATION_FAILED preserved the original head and the failed candidate remained inspectable. Stale revision, artifact and validation probes were rejected. A 4.6 mm size-only correction validated and committed. Exact receipt and export retries matched; reusing the export ID with a different revision returned OPERATION_CONFLICT.",
+      "independent_check": "PyMuPDF text, glyph, vector and pixel comparisons checked the approved text, anchor, size, safe bounds, source preservation, cut path, quantity and barcode. Independent EAN-13 parity and checksum logic decoded four scanlines. The font floor was independently checked because the supplied ApprovalSpec did not encode it.",
+      "harness_observations": [
+        "The first checker incorrectly expected confirmed instead of validated for the reopened revision; the corrected checker passed on the same outputs.",
+        "The first summary harness expected a top-level operation ID in the conflict response; the corrected harness read the nested error field.",
+        "A reference page was inaccessible; another public encoding reference supported the independent implementation. Poppler emitted font lookup warnings, while actual painted text was independently identified as Helvetica."
+      ],
+      "unmet_requirements": [],
+      "final_outputs": [
+        {
+          "file": "delivery/label.pdf",
+          "bytes": 2485,
+          "sha256": "066326b243866f91e098471cafa353baf24d9b42deefa583c95b5cdf33c5ba54"
+        },
+        {
+          "file": "delivery/job/artifacts/pdf_2ca12aa4b9b9d22880edc8a869ac650e4a7539820b81c73bdb55d742ea8c86ab.pdf",
+          "bytes": 2485,
+          "sha256": "066326b243866f91e098471cafa353baf24d9b42deefa583c95b5cdf33c5ba54"
+        },
+        {
+          "file": "delivery/job/artifacts/pdf_afbdda5fa0ec634ad8f6facf87caaf86225f41fffae26a971ee94384e977d5e0.pdf",
+          "bytes": 2484,
+          "sha256": "0157d7c5158f41c27a026b580b9b5cbd75dc0f09e501adc587c134b8045293b7"
+        },
+        {
+          "file": "delivery/job/artifacts/pdf_b0384eeee50c2d7ec097db8a6063bcd40e7716f5b58bb38cd24f7365a47efe62.pdf",
+          "bytes": 2463,
+          "sha256": "b1812bb469a88086e0aa39f98c8007aea9991d1b54972418fbbc369f74a3d756"
+        },
+        {
+          "file": "delivery/job/state.sqlite3",
+          "bytes": 106496,
+          "sha256": "bcda9a5f533eb13c6b95861916e7cc2fa69d6b6bcd62691140df160b61199d0d"
+        }
+      ],
+      "retained_record_hashes": {
+        "scope": "File identities and digests only. Raw trial files are retained locally.",
+        "result": {
+          "file": "result.json",
+          "bytes": 22148,
+          "sha256": "09b45d0381f42bad8ddc83eae6cfd603e13eafd971299e8bff139629f3f1e1c6"
+        },
+        "report": {
+          "file": "report.md",
+          "bytes": 10402,
+          "sha256": "eb6ecac2dc0c1aaf7e1685e173c73c01ccb49f26143af8f7b1b6ee56d14a2ddd"
+        },
+        "command_log": {
+          "file": "commands.jsonl",
+          "bytes": 148797,
+          "sha256": "396272b91180744ba48bdcb3a567dc4415810e03b1d917e94259b7262c119aca",
+          "entries": 65
+        },
+        "independent_check_result": {
+          "file": "evidence/independent-output-checks.json",
+          "bytes": 5841,
+          "sha256": "5b0058bed968041f633fc1a9496b89d81c6ddcd700735a954eb06a33639c7302"
+        },
+        "checker_and_failed_attempt_scripts": [
+          {
+            "file": "check_delivery.py",
+            "bytes": 14660,
+            "sha256": "20d4750d33afb77fdf062c2be68d5eaeea07794a53c68e245373b1502fbf8514"
+          },
+          {
+            "file": "check_delivery_attempt_1.py",
+            "bytes": 14656,
+            "sha256": "35e3462f50d56c7a5bde5d660ce3332f9185e7ea1ba1ad2994b4dc12bf1f8161"
+          },
+          {
+            "file": "compare_editable_source.py",
+            "bytes": 1420,
+            "sha256": "a8d7719cae1503efbd6471850f146ce7b425cd0da35f62dcebfd510ab8f910c6"
+          },
+          {
+            "file": "inspect_pdf.py",
+            "bytes": 1296,
+            "sha256": "9465b2144d6c231822e0b57f2181268d271b135957d91787039b3e803278a3d1"
+          },
+          {
+            "file": "summarize_trial_attempt_1.py",
+            "bytes": 13706,
+            "sha256": "9052033033976f14ae241e17738cec8799774669fc2f2e58f38c424355412c79"
+          }
+        ],
+        "declared_output_and_log_hashes_verified": 7
+      }
+    },
+    {
+      "domain": "stained-glass",
+      "status": "passed",
+      "task_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/examples/material-recovery-task.md",
+      "task_goal": "Move the seam to x = 80 mm, preserve that candidate through an amber area-limit failure, and reassign the left piece to registered blue before exporting SVG and DXF.",
+      "archive": {
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+        "filename": "agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+        "size_bytes": 39537,
+        "sha256": "0f40cf18b8ad4cbfb23ef98e793c1a9499dba61955502fc02609b74d37daaa73",
+        "matched": [
+          "retained archive bytes",
+          "consumer result",
+          "downloaded release manifest and SHA256SUMS",
+          "public release artifact record"
+        ]
+      },
+      "fresh_install": {
+        "type": "non-editable wheel in fresh virtual environment",
+        "successful_install_recorded": true,
+        "runtime": "CPython 3.12.0",
+        "os": "Windows x64"
+      },
+      "observed_result": "One recovered revision committed. The panel remained 100 × 60 mm with both pieces blue, 6,000 mm² blue and zero amber. Export delivery replay restored the removed SVG exactly.",
+      "failure_and_recovery": "The seam-only candidate exceeded the amber cap at 4,800 mm². VALIDATION_FAILED left the baseline head and candidate intact. The revised candidate retained the seam and the same material caps; old evidence returned VALIDATION_MISMATCH. STALE_BASE and STALE_REVISION probes left the accepted design intact. Exact commit replay returned the saved receipt. SVG delivery changed from missing to ready after same-ID replay restored the bytes; DXF was ready.",
+      "independent_check": "A separate XML and ASCII DXF group-code reader checked millimetres, closed outlines, rectangle bounds, shared seam coordinates and incidence, material identity, no gap or overlap, and shoelace areas of 4,800 and 1,200 mm². Export digests matched the receipts.",
+      "harness_observations": [],
+      "unmet_requirements": [],
+      "final_outputs": [
+        {
+          "file": "evidence/final.svg",
+          "bytes": 776,
+          "sha256": "652d9c64158027bc129b0df5836606b27ed01996d94a5b153f0834cb6b219371"
+        },
+        {
+          "file": "evidence/final.dxf",
+          "bytes": 17037,
+          "sha256": "5bdb161ab64c13762c876edd03abb95da5e7f5e1bb8fd3b0060d8a6e2a88671f"
+        },
+        {
+          "file": "evidence/area-final.json",
+          "bytes": 417,
+          "sha256": "ce1e1de9bd948a3d353c8f5b65c07f91cba12570897abe390d59227be9cc31e5"
+        }
+      ],
+      "retained_record_hashes": {
+        "scope": "File identities and digests only. Raw trial files are retained locally.",
+        "result": {
+          "file": "result.json",
+          "bytes": 13687,
+          "sha256": "00031f6c6e3c9b5aef1c0b23a8302a9e607d978e9db233a630e262586ac20b87"
+        },
+        "report": {
+          "file": "report.md",
+          "bytes": 6493,
+          "sha256": "aac4a69705b49c78571e824ae38daa20c2d4eed3fad17435f7aaaadea40d84d8"
+        },
+        "command_log": {
+          "file": "commands.jsonl",
+          "bytes": 114158,
+          "sha256": "b259ec9e59a8e7401e4fdd58ad3077c66c6c7377bb1634360c7fdcdab91864bd",
+          "entries": 48
+        },
+        "independent_check_result": {
+          "file": "evidence/independent-checks.json",
+          "bytes": 1153,
+          "sha256": "98353158ffad7f691153f0dbca7822821a790a8bd8c9f9a43127767e4d5f31e2"
+        },
+        "checker_and_failed_attempt_scripts": [
+          {
+            "file": "check_exports.py",
+            "bytes": 6110,
+            "sha256": "a6ef58c4cade8eb9670c8fab5e2de6ba4cf8af613f4554064689dcb520e35c1f"
+          }
+        ],
+        "declared_output_and_log_hashes_verified": 29
+      }
+    }
+  ]
+}

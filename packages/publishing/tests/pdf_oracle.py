@@ -9,10 +9,20 @@ from __future__ import annotations
 
 import hashlib
 from io import BytesIO
+import math
 import unicodedata
 
 PT_PER_MM = 72.0 / 25.4
 IMAGE_RELATIVE_MM = (5, 21, 70, 30)
+# Frozen test expectations, independently of renderer metrics and resources.
+INK_SLOTS_MM = {"card-A": (15, 40), "card-B": (110, 40)}
+INK_FIELDS_MM = {
+    "name": (5, 5, 70, 8), "sku": (5, 13, 70, 8),
+    "description": (5, 55, 70, 23), "price": (5, 86, 70, 9),
+    "spec": (5, 97, 70, 9),
+}
+INK_PREFIXES = {"price": "KRW ", "spec": "SPEC "}
+INK_SCALE = 8  # 576 dpi. One raster pixel is at most 0.125 PDF point.
 
 
 def normalized_pdf_text(value):
@@ -103,12 +113,122 @@ def _literal_span(page, text, region):
     return found
 
 
+def inspect_ink_bounds(path, expected_data, *, slot_assignments=None):
+    """Measure actual painted field pixels using PDFium, without engine imports.
+
+    Only complete, independently text-matched PDF text objects are activated
+    in an in-memory document. This excludes frames/images/neighboring fields
+    without clipping overflowing text to its allowed frame. Unsupported object
+    structures and missing/ambiguous text are errors, never successful checks.
+    The source PDF is not changed. Font envelopes are not painted-ink evidence.
+    """
+    import pypdfium2 as pdfium
+
+    assignments = slot_assignments or {"card-A": "SKU-A", "card-B": "SKU-B"}
+    if set(assignments) != set(INK_SLOTS_MM) or sorted(assignments.values()) != ["SKU-A", "SKU-B"]:
+        raise AssertionError("ink oracle requires the two fixed slots and both SKUs exactly once")
+    records = {record["sku"]: record for record in expected_data["products"]}
+    if set(records) != {"SKU-A", "SKU-B"} or len(expected_data["products"]) != 2:
+        raise AssertionError("ink oracle requires exactly two expected products")
+    results = []
+    with pdfium.PdfDocument(str(path)) as document:
+        if len(document) != 1:
+            raise AssertionError("ink oracle requires exactly one page")
+        page = document[0]
+        width, height = page.get_size()
+        if abs(width - 210 * PT_PER_MM) > 0.2 or abs(height - 297 * PT_PER_MM) > 0.2 or page.get_rotation() != 0:
+            raise AssertionError("ink oracle requires an unrotated A4 page")
+        textpage = page.get_textpage()
+        objects = list(page.get_objects(textpage=textpage))
+        if any(obj.level != 0 or obj.type == pdfium.raw.FPDF_PAGEOBJ_FORM for obj in objects):
+            raise AssertionError("nested PDF form objects are not supported by this ink oracle")
+        text_objects, stream = [], ""
+        for index, obj in enumerate(objects):
+            if obj.type != pdfium.raw.FPDF_PAGEOBJ_TEXT:
+                continue
+            text = normalized_pdf_text(obj.extract())
+            left, bottom, right, top = obj.get_bounds()
+            text_objects.append({"index": index, "text": text, "start": len(stream),
+                                 "end": len(stream) + len(text),
+                                 "box": [left, height - top, right, height - bottom]})
+            stream += text
+        textpage.close()
+        for obj in objects:
+            if not pdfium.raw.FPDFPageObj_SetIsActive(obj, False):
+                raise AssertionError("PDFium could not isolate the field's painted objects")
+        canvas_width, canvas_height = math.ceil(width * INK_SCALE), math.ceil(height * INK_SCALE)
+        sx, sy = canvas_width / width, canvas_height / height
+        for slot_id, sku in assignments.items():
+            ox, oy = INK_SLOTS_MM[slot_id]
+            for field, relative in INK_FIELDS_MM.items():
+                frame = _region({"x_mm": ox, "y_mm": oy}, relative)
+                needle = normalized_pdf_text(INK_PREFIXES.get(field, "") + str(records[sku][field]))
+                candidates, start = [], 0
+                while needle:
+                    offset = stream.find(needle, start)
+                    if offset < 0:
+                        break
+                    end = offset + len(needle)
+                    selected = [obj for obj in text_objects if obj["text"] and obj["start"] < end and obj["end"] > offset]
+                    if selected and selected[0]["start"] == offset and selected[-1]["end"] == end:
+                        first = selected[0]["box"]
+                        if frame[0] - 1 <= first[0] <= frame[2] and frame[1] - 5 <= first[1] <= frame[3]:
+                            candidates.append(selected)
+                    start = offset + 1
+                if len(candidates) != 1:
+                    raise AssertionError(f"{sku}.{field}: expected complete PDF text objects not uniquely observed")
+                selected = candidates[0]
+                for item in selected:
+                    if not pdfium.raw.FPDFPageObj_SetIsActive(objects[item["index"]], True):
+                        raise AssertionError("PDFium could not activate the expected field")
+                boxes = [item["box"] for item in selected]
+                # Expand beyond BOTH allowed frame and every selected object's
+                # tight bounds. A crop at the frame would hide the very defect
+                # this check is meant to catch.
+                area = [min(frame[0], *(box[0] for box in boxes)) - 2,
+                        min(frame[1], *(box[1] for box in boxes)) - 2,
+                        max(frame[2], *(box[2] for box in boxes)) + 2,
+                        max(frame[3], *(box[3] for box in boxes)) + 2]
+                if area[0] < 0 or area[1] < 0 or area[2] > width or area[3] > height:
+                    raise AssertionError(f"{sku}.{field}: painted extent reaches beyond the observable page")
+                crop = (area[0], height - area[3], width - area[2], area[1])
+                crop_left, crop_top = math.ceil(crop[0] * INK_SCALE), math.ceil(crop[3] * INK_SCALE)
+                bitmap = page.render(scale=INK_SCALE, crop=crop, grayscale=True,
+                                     fill_color=(255, 255, 255, 255), draw_annots=False,
+                                     may_draw_forms=False)
+                raster = bitmap.to_pil().copy()
+                bitmap.close()
+                # Include faint antialias coverage (luminance below 250/255).
+                # At most one pixel of sampling uncertainty is allowed below.
+                ink = raster.point(lambda value: 255 if value < 250 else 0)
+                pixels = ink.getbbox()
+                if pixels is None:
+                    raise AssertionError(f"{sku}.{field}: expected text has no observable painted pixels")
+                box = [(crop_left + pixels[0]) / sx, (crop_top + pixels[1]) / sy,
+                       (crop_left + pixels[2]) / sx, (crop_top + pixels[3]) / sy]
+                tolerance = 1 / INK_SCALE
+                fits = (box[0] >= frame[0] - tolerance and box[1] >= frame[1] - tolerance
+                        and box[2] <= frame[2] + tolerance and box[3] <= frame[3] + tolerance)
+                results.append({"sku": sku, "slot_id": slot_id, "field": field,
+                                "frame_pt": frame, "ink_bbox_pt": box, "fits": fits,
+                                "raster_scale": INK_SCALE, "sampling_tolerance_pt": tolerance,
+                                "ink_mask_sha256": hashlib.sha256(ink.tobytes()).hexdigest()})
+                for item in selected:
+                    if not pdfium.raw.FPDFPageObj_SetIsActive(objects[item["index"]], False):
+                        raise AssertionError("PDFium could not reset the isolated field")
+    return results
+
+
 def assert_pdf_matches(testcase, path, expected_data, layout, resources_root, *,
                        slot_assignments=None, slot_origins_mm=None):
     """Assert complete text, positions and source-bound RGB images; return PDF facts."""
     from PIL import Image
 
     pdf = read_pdf(path)
+    ink_checks = inspect_ink_bounds(path, expected_data, slot_assignments=slot_assignments)
+    for check in ink_checks:
+        testcase.assertTrue(check["fits"], f"actual painted text escapes its fixed frame: {check}")
+    pdf["ink_checks"] = ink_checks
     testcase.assertEqual(len(pdf["pages"]), 1, "fixed-card profile requires exactly one page")
     page = pdf["pages"][0]
     for actual, wanted in zip((page["width"], page["height"]), layout["page_mm"]):
@@ -135,7 +255,8 @@ def assert_pdf_matches(testcase, path, expected_data, layout, resources_root, *,
             matches = _literal_span(page, expected_text, region)
             testcase.assertEqual(len(matches), 1, f"{sku}.{name}: full text not uniquely observed")
             box = matches[0]
-            # PDF font envelopes can extend above Typst's placement box.
+            # Keep the independent full-text/font-envelope check; the separate
+            # raster check above decides actual painted-ink containment.
             testcase.assertGreaterEqual(box[0], region[0] - 0.05, f"{sku}.{name}: left overflow")
             testcase.assertLessEqual(box[2], region[2] + 0.05, f"{sku}.{name}: right overflow")
             testcase.assertGreaterEqual(box[1], region[1] - 2.5, f"{sku}.{name}: top overflow")

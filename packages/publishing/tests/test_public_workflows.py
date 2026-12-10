@@ -51,6 +51,7 @@ class PublicCliWorkflows(unittest.TestCase):
         # Fail visibly if required independent checks cannot run; do not count
         # skipped PDF/image checks as successful workflow validation.
         import pdfplumber  # noqa: F401
+        import pypdfium2  # noqa: F401
         from PIL import Image  # noqa: F401
 
         cls.resources = resources.files("agent_domain_publishing").joinpath("resources")
@@ -287,6 +288,64 @@ class PublicCliWorkflows(unittest.TestCase):
                 final_hashes.append(exported["sha256"])
         self.assertEqual(len(final_hashes), 2)
         self.assertEqual(final_hashes[0], final_hashes[1], "composition order changed the final deterministic PDF")
+
+    def test_guarded_text_boundaries_reject_then_repair_without_clipping(self):
+        """Adjacent line/token boundaries, including actual ascenders/descenders.
+
+        These fixed values are intentional regression expectations for the
+        pinned font and fixed frames, not an adaptive search for a passing case.
+        Every edit, validation, commit and export crosses the public process API.
+        """
+        state = self.work / "guarded-text-boundaries"
+        current, current_export, initial_pdf = self.initialize(state)
+        expected = copy.deepcopy(self.example)
+        pairs = (
+            ("description-lines", "description", "\n".join(["Agj 한글"] * 6),
+             "\n".join(["Agj 한글"] * 5), 5),
+            ("description-token", "description", "W" * 26, "W" * 25, 1),
+            ("spec-lines", "spec", "Agj 한글\nAgj 한글\nAgj 한글",
+             "Agj 한글\nAgj 한글", 2),
+        )
+        for case_id, field, blocked, allowed, expected_lines in pairs:
+            with self.subTest(boundary=case_id):
+                invalid = self.patch(state, case_id + "-overflow", current["revision_id"], field, blocked)
+                failed = self.validate(state, case_id + "-validate-failed", invalid)
+                self.assertIs(failed["passed"], False, failed)
+                diagnostics = [item for item in failed["diagnostics"]
+                               if item.get("sku") == "SKU-A" and item.get("field") == field
+                               and item.get("code") in {"TEXT_OVERFLOW", "DESCRIPTION_OVERFLOW"}]
+                self.assertTrue(diagnostics, failed)
+                self.assertTrue(all(item.get("slot_id") == "card-A" for item in diagnostics), failed)
+                self.cli(state, "commit", {"operation_id": case_id + "-commit-failed",
+                                           "candidate_id": invalid["candidate_id"],
+                                           "validation_id": failed["validation_id"]},
+                         expected_error="VALIDATION_FAILED")
+                self.assertEqual(self.head(state), current, "rejected boundary changed the committed state")
+                preserved, _ = self.export(state, current["revision_id"], case_id + "-export-preserved")
+                self.assertEqual(preserved["sha256"], current_export["sha256"])
+
+                fixed = self.patch(state, case_id + "-repair", invalid["candidate_id"], field, allowed, candidate=True)
+                approved = self.validate(state, case_id + "-validate-repaired", fixed)
+                self.assertIs(approved["passed"], True, approved)
+                committed = self.cli(state, "commit", {"operation_id": case_id + "-commit-repaired",
+                                                        "candidate_id": fixed["candidate_id"],
+                                                        "validation_id": approved["validation_id"]})
+                self.assertEqual(committed["revision"], current["revision"] + 1)
+                next(record for record in expected["products"] if record["sku"] == "SKU-A")[field] = allowed
+                current = self.head(state)
+                self.assertTrue(exact_json(current["data"], expected))
+                current_export, path = self.export(state, current["revision_id"], case_id + "-export-repaired")
+                observed = assert_pdf_matches(self, path, expected, self.layout, self.resources)
+                self.assertEqual(len(observed["ink_checks"]), 10)
+                assert_card_preserved(self, initial_pdf, observed, self.layout)
+                # Whole-text equality ignores whitespace for PDF extraction,
+                # so explicitly verify the requested LF layout survives too.
+                x0, x1 = 20 * 72 / 25.4, 90 * 72 / 25.4
+                top, bottom = ((95, 118) if field == "description" else (137, 146))
+                rows = {round(char["box"][1], 2) for char in observed["pages"][0]["chars"]
+                        if char["text"].strip() and x0 <= (char["box"][0] + char["box"][2]) / 2 <= x1
+                        and top * 72 / 25.4 <= (char["box"][1] + char["box"][3]) / 2 <= bottom * 72 / 25.4}
+                self.assertEqual(len(rows), expected_lines, "linebreaks were collapsed or extra wrapping occurred")
 
     def test_slot_swap_composes_with_edits_overflow_repair_and_commit_retry(self):
         state = self.work / "swap-repair-state"

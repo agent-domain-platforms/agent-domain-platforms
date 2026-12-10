@@ -1,5 +1,7 @@
 # Alpha 3 verification
 
+**Later independent-consumer finding:** four public alpha 3 tasks passed and publishing was partial. Its package validation accepted text whose actual glyph ink crossed a declared field boundary. The [consumer report](alpha3-consumer-results.md) and [issue 1](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/1) qualify the earlier scripted checks below; they did not establish strict glyph-ink containment. The original outcomes are retained separately from any corrected-version recheck.
+
 The release identities are Python `0.1.0a3` and Node `0.1.0-alpha.3`. Alpha 3 retains the five domain profiles and their state schemas. It improves the information and checks an external agent uses to continue a job.
 
 | Platform | Alpha 3 change |

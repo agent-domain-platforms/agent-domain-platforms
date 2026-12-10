@@ -16,7 +16,8 @@
     "lf": "Explicit linebreaks are preserved. Price remains digits-only under the input contract.",
     "unsupported": "Unicode control, format, surrogate, line separator, and paragraph separator characters except LF; includes TAB and CR.",
     "markup": "Literal text; never parsed or evaluated.",
-    "width_probe": "Natural width of ASCII alphanumeric runs supplements constrained measure; final PDF glyph bounds are required for general Unicode painted bounds."
+    "width_probe": "Natural width of ASCII alphanumeric runs supplements constrained measure.",
+    "pdf_bounds": "Conservative PDF glyph boxes must fit all four field boundaries, with 0.005 pt for coordinate rounding."
   },
   "page_mm": [
     210,
