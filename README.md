@@ -23,9 +23,9 @@ The shared model column describes the long-term domain boundary, not a claim tha
 1. Discover a platform through this repository and its machine-readable capability card.
 2. Check whether the task fits its current profile, dependencies and limits.
 3. Inspect a domain object and its revision; choose an operation rather than invoking a mandatory fixed workflow.
-4. Create a candidate, calculate or render dependent artifacts, and inspect validation evidence.
+4. Create a candidate, calculate or render its required artifacts, and inspect validation evidence. Packaging names its candidate PDF-generation command `export`; call it before `validate` and `commit`.
 5. Change the candidate or choose another operation when evidence fails.
-6. Commit only the validated candidate; export and independently inspect the result.
+6. Commit only the validated candidate; deliver and independently inspect that revision's output using the domain's contract. Other domains export the committed revision; packaging commits the candidate PDF that was already exported and checked.
 7. Query a request receipt after a lost response and retry without duplicating a change.
 
 ```mermaid
@@ -33,11 +33,11 @@ flowchart LR
   Agent[External agent] --> Discover[Capabilities and supported profiles]
   Agent --> Inspect[Inspect state and receipts]
   Inspect --> Edit[Candidate operations]
-  Edit --> Derive[Calculate or render]
+  Edit --> Derive[Calculate, render or export candidate artifact]
   Derive --> Check[Validate exact candidate and artifacts]
   Check -->|failure evidence| Agent
   Check --> Commit[Commit revision]
-  Commit --> Export[Export and independent reread]
+  Commit --> Export[Deliver committed output and independently reread]
   Inspect <--> Store[(Domain objects, revisions and artifacts)]
   Edit <--> Store
   Derive <--> Store
@@ -49,6 +49,8 @@ The agent supplies the plan and decides the next operation. There is no required
 ## Install and try
 
 Python 3.12 is the tested baseline for publishing, weaving, packaging and stained glass. Packaging currently requires Python 3.12 or 3.13; other packages declare their own minimum versions. Node.js 24 is the tested baseline for garment. Follow the installation and workflow examples in the package READMEs; additional rendering dependencies vary by domain.
+
+The [platform index](capabilities.json) provides exact public archive URLs and SHA-256 values, installation argument arrays, capability-query argument arrays and runtime prerequisites. Use `released_capability_url` for the contract belonging to that archive; the relative `capability` path describes the current checkout and can include later development changes. Its `capability_response_pointer` is an RFC 6901 JSON Pointer: the empty string selects publishing's entire response, while `/result` selects the other four cards. These command names intentionally follow each package's actual contract. Execute Python installation inside an activated virtual environment, or use that environment's Python executable. Run the garment npm installation and capability query inside the same consumer project.
 
 From a source checkout, install only the package you need:
 

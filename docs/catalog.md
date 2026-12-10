@@ -14,13 +14,13 @@ The intended platforms cover whole domains. The current alpha supports the expli
 
 ## Inspect before selecting
 
-Start with the [machine-readable index](../capabilities.json), then the chosen capability card and package README. They specify accepted inputs, operations, dependencies, evidence, error behavior and unsupported cases. The five packages have separate state stores and implementations; this release does not provide a cross-domain runtime.
+Start with the [machine-readable index](../capabilities.json), then the chosen capability card and package README. The index includes the exact public install asset, digest, installation arguments, capability query, response JSON Pointer and non-language prerequisites. The cards specify accepted inputs, operations, evidence, error behavior and unsupported cases. The five packages have separate state stores and implementations; this release does not provide a cross-domain runtime.
 
 Each package has a public outcome-based task linked from its introduction. Those tasks supply input and constraints without prescribing a CLI sequence. The package walkthroughs provide executable examples. Reusing a published task tests documented use; it is not a hidden benchmark.
 
 ## Compose and recover
 
-Inspect the current revision, make an edit candidate, derive or render its dependent artifacts, and read the validation result. An unsuccessful candidate must not replace the last committed revision. Correct the candidate or choose another operation, obtain current evidence, then commit and export. Query an operation receipt after a lost response; an exact retry must not duplicate the change. Read each package's contract because candidate chaining, historical export and command names differ.
+Inspect the current revision, make an edit candidate, derive or render its dependent artifacts, and read the validation result. An unsuccessful candidate must not replace the last committed revision. Correct the candidate or choose another operation, obtain current evidence, then commit and deliver the checked output. Packaging calls candidate PDF generation `export`, so its order is edit, export, validate, commit; the other platforms export committed revisions. Query an operation receipt after a lost response; an exact retry must not duplicate the change. Read each package's contract because candidate chaining, historical export and command names differ.
 
 The alpha 2 additions connect card placement, warp threading, waist-to-floor measurement, label font size and material assignment to that existing workflow. They are extensions of a domain model rather than independent stateless transformations.
 

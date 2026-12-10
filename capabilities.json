@@ -4,7 +4,7 @@
   "release": "0.1.0-alpha.2",
   "status": "experimental-alpha",
   "description": "Independent domain platforms for external agents composing operations over shared domain state.",
-  "selection_instructions": "Read the exact profile, unsupported cases, runtime dependencies and command contract in each capability document before choosing a platform. Discovery and voluntary selection rates have not been established.",
+  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption.",
   "relative_paths_base": "repository-root",
   "platforms": [
     {
@@ -18,7 +18,52 @@
       "readme": "packages/publishing/README.md",
       "source": "packages/publishing",
       "license": "Apache-2.0",
-      "introduction": "docs/platforms/publishing.md"
+      "introduction": "docs/platforms/publishing.md",
+      "release_assets": [
+        {
+          "filename": "agent_domain_publishing-0.1.0a2-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_publishing-0.1.0a2-py3-none-any.whl",
+          "sha256": "bc7cbb91f87fac594b4cc4b7041854bf4c8d251e36569afb7be1bccf5ba1ae30",
+          "size_bytes": 40932
+        },
+        {
+          "filename": "agent_domain_publishing-0.1.0a2.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_publishing-0.1.0a2.tar.gz",
+          "sha256": "7021ecd6f25c25dc01bf8113a3c539d84515828f9ba04e43eeeec2794b3e00d9",
+          "size_bytes": 50279
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_publishing-0.1.0a2-py3-none-any.whl"
+      ],
+      "capability_argv": [
+        "adp-publishing",
+        "capabilities"
+      ],
+      "capability_response_pointer": "",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "external-executable",
+          "name": "typst",
+          "version": "0.15.1"
+        },
+        {
+          "kind": "font-directory",
+          "environment_variable": "ADP_FONT_DIR",
+          "font": "Noto Sans KR",
+          "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+          "instructions": "packages/publishing/README.md#install-locally"
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.2/packages/publishing/src/agent_domain_publishing/capability.json"
     },
     {
       "domain": "weaving",
@@ -31,7 +76,44 @@
       "readme": "packages/weaving/README.md",
       "source": "packages/weaving",
       "license": "Apache-2.0",
-      "introduction": "docs/platforms/weaving.md"
+      "introduction": "docs/platforms/weaving.md",
+      "release_assets": [
+        {
+          "filename": "agent_domain_weaving-0.1.0a2-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_weaving-0.1.0a2-py3-none-any.whl",
+          "sha256": "4ceaf716bfd107658a8fc0fcf19a0056912d7c0b0b3501f9589ae8a7f283c01b",
+          "size_bytes": 28655
+        },
+        {
+          "filename": "agent_domain_weaving-0.1.0a2.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_weaving-0.1.0a2.tar.gz",
+          "sha256": "1eb1a9dbf9992504e6efa7ca79a96d7972c1cb5d349ada67ff85a1f1e9bbc979",
+          "size_bytes": 37377
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_weaving-0.1.0a2-py3-none-any.whl"
+      ],
+      "capability_argv": [
+        "adp-weaving",
+        "capabilities"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.10"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Local export filesystem supporting hard links; output directory must exist"
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.2/packages/weaving/src/agent_domain_weaving/capability.json"
     },
     {
       "domain": "garment",
@@ -44,7 +126,44 @@
       "readme": "packages/garment/README.md",
       "source": "packages/garment",
       "license": "Apache-2.0",
-      "introduction": "docs/platforms/garment.md"
+      "introduction": "docs/platforms/garment.md",
+      "release_assets": [
+        {
+          "filename": "agent-domain-garment-0.1.0-alpha.2.tgz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz",
+          "sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490",
+          "size_bytes": 41304
+        }
+      ],
+      "install_argv": [
+        "npm",
+        "install",
+        "--no-audit",
+        "--no-fund",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz"
+      ],
+      "capability_argv": [
+        "npm",
+        "exec",
+        "--offline",
+        "--",
+        "adp-garment",
+        "capability"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "node>=22"
+        },
+        {
+          "kind": "package-manager",
+          "name": "npm",
+          "purpose": "Public tgz consumer installation in its own project",
+          "tested_node": "24.22.3"
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.2/packages/garment/capability.json"
     },
     {
       "domain": "packaging",
@@ -57,7 +176,40 @@
       "readme": "packages/packaging/README.md",
       "source": "packages/packaging",
       "license": "Apache-2.0",
-      "introduction": "docs/platforms/packaging.md"
+      "introduction": "docs/platforms/packaging.md",
+      "release_assets": [
+        {
+          "filename": "agent_domain_packaging-0.1.0a2-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_packaging-0.1.0a2-py3-none-any.whl",
+          "sha256": "021d1793944cf931473f5312c93b5863a9d5f16244234ec6b1e6aa7136d1d030",
+          "size_bytes": 40680
+        },
+        {
+          "filename": "agent_domain_packaging-0.1.0a2.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_packaging-0.1.0a2.tar.gz",
+          "sha256": "0404fbb6483d799affad978f48ef587e4ebd1adf270c7b31f3ae0e8c4d57bcdd",
+          "size_bytes": 54162
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_packaging-0.1.0a2-py3-none-any.whl"
+      ],
+      "capability_argv": [
+        "adp-packaging",
+        "describe"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.12,<3.14"
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.2/packages/packaging/capability.json"
     },
     {
       "domain": "stained-glass",
@@ -70,15 +222,68 @@
       "readme": "packages/stained-glass/README.md",
       "source": "packages/stained-glass",
       "license": "Apache-2.0",
-      "introduction": "docs/platforms/stained-glass.md"
+      "introduction": "docs/platforms/stained-glass.md",
+      "release_assets": [
+        {
+          "filename": "agent_domain_stained_glass-0.1.0a2-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_stained_glass-0.1.0a2-py3-none-any.whl",
+          "sha256": "7c8be695db52665a9916207be0187e380e638dea56391ca3082b5bfc28c32e39",
+          "size_bytes": 37366
+        },
+        {
+          "filename": "agent_domain_stained_glass-0.1.0a2.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_stained_glass-0.1.0a2.tar.gz",
+          "sha256": "fb53d19a2fec62d9d75c297f1f04978b64885d30975c61672bb01e92bbcf60f2",
+          "size_bytes": 47693
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_stained_glass-0.1.0a2-py3-none-any.whl"
+      ],
+      "capability_argv": [
+        "adp-stained-glass",
+        "capabilities"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.2/packages/stained-glass/capability.json"
     }
   ],
   "tested_runtimes": {
     "os": "Windows",
     "python": "3.12.0",
-    "node": "24.22.3"
+    "node": "24.22.3",
+    "hosted_ci_operating_systems": [
+      "ubuntu-latest",
+      "windows-latest"
+    ]
   },
-  "publication_status": "candidate; GitHub source and release publication pending authentication",
+  "publication_status": "published immutable GitHub prerelease",
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
-  "catalog": "docs/catalog.md"
+  "catalog": "docs/catalog.md",
+  "distribution": {
+    "channel": "github-releases",
+    "tag": "v0.1.0-alpha.2",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/SHA256SUMS",
+    "source_commit": "2b6a8cfbd77b0eff4cebeac42ee713b96df0d9cd",
+    "registry_publications": [],
+    "verification": "docs/github-release-results.json",
+    "source_archive": {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-platforms-0.1.0-alpha.2-source.zip",
+      "sha256": "c398b74979662bc41b98abebe2f5bbed7e206fe2da9d71374fadd5e08c3a81bf",
+      "size_bytes": 331400
+    }
+  },
+  "discovery_evidence": "docs/agent-discovery-2026-12-10.json"
 }
