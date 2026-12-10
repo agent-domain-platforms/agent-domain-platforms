@@ -98,6 +98,8 @@ These tests do **not** establish that agents will discover or prefer these platf
 
 [Discovery-route recovery results](docs/discovery-recovery-2026-12-10.ko.md) record the new task portal and Skills, all 15 failed free-query trials, and a separate query-assisted weaving path that reached selection, public-package installation, composed edits, failure recovery and independently checked output. That assisted path is not evidence of spontaneous discovery or external adoption.
 
+[Latest unassisted retest](docs/unassisted-discovery-2026-12-10.ko.md): after publishing the five domain source distributions and organization navigation, five fresh Agents received only the unchanged tasks and neutral research instructions. Their reports recorded **0/5 target exposures, 0/5 inspections and 0/5 selections**. [Exact queries, alternatives and limits](docs/unassisted-discovery-results-2026-12-10.json) preserve the misses. Public availability and maintainer search diagnostics are not counted as autonomous discovery.
+
 [December 10 results / 12월 10일 결과](docs/dec10-results.ko.md) summarize releases, consumer trials, discovery and the experimental roadmap. [Publication records](docs/promotion-afternoon-2026-12-10.md) distinguish public entry updates and external submission status. The [17:00 name-free discovery trial](docs/agent-discovery-afternoon-2026-12-10.md) records five fresh Agents' queries, candidate choices and limits separately from named-package usage.
 
 ## Build and contribute

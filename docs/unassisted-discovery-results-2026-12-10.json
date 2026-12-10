@@ -1,0 +1,174 @@
+{
+  "schema_version": "1",
+  "provenance": "Coordinator-structured transcription of fresh Agent final reports; condensed source/error lists, not full raw tool telemetry. Merged search batches do not expose per-query ranks.",
+  "protocol_commit": "29a82c02c67099aa1133992ea73355f4b8a66e3f",
+  "protocol": "unassisted-discovery-protocol-2026-12-10.json",
+  "public_entries_verified_utc": "2026-12-10T10:49:27.042163Z",
+  "cohort_earliest_start_utc": "2026-12-10T10:59:27.042163Z",
+  "cohort_started_utc": "2026-12-10T10:59:46.319098+00:00",
+  "cohort_completed_recorded_utc": "2026-12-10T11:08:17.872556+00:00",
+  "summary": {
+    "domains": 5,
+    "search_queries": 20,
+    "reported_public_tool_calls": 34,
+    "target_observed": 0,
+    "target_inspected": 0,
+    "target_selected": 0,
+    "first_query_named_existing_tool": 5
+  },
+  "results": [
+    {
+      "domain": "publishing",
+      "model": "gpt-6.2-sol",
+      "fresh_context": true,
+      "search_queries_in_submission_order": [
+        "ReportLab user guide Paragraph wrap Frame Platypus A4 drawImage BSD pip",
+        "Scribus scripter textOverflows export PDF loadImage command line GPL documentation",
+        "Typst measure text fixed box overflow compile image json A4 Apache license",
+        "WeasyPrint official documentation PDF HTML image CSS overflow BSD installation"
+      ],
+      "reported_public_tool_calls": 8,
+      "candidate_urls": [
+        "https://pypi.org/project/reportlab/",
+        "https://github.com/typst/typst",
+        "https://github.com/Kozea/WeasyPrint",
+        "https://github.com/scribusproject/scribus"
+      ],
+      "observed_order": [
+        "Merged batch: ReportLab #1, Typst #3, WeasyPrint #5, Scribus forum lead #24."
+      ],
+      "selected": "ReportLab + custom Python workflow",
+      "target_observed": false,
+      "target_inspected": false,
+      "target_selected": false,
+      "errors_and_access_limits": [
+        "Scribus Scripter wiki and downloads access denied; ReportLab install page title only followed by retrieval failure; several literal finds empty."
+      ],
+      "execution_and_fit_limits": "Preferred-copy fallback, immutable edition promotion and complete rendered-bound checking require caller implementation. No execution.",
+      "first_query_contains_existing_tool_name": true
+    },
+    {
+      "domain": "weaving",
+      "model": "gpt-6.2-sol",
+      "fresh_context": true,
+      "search_queries_in_submission_order": [
+        "open source weaving WIF draft edit drawdown float length AdaCAD Fiberworks WeavePoint GitHub",
+        "github open source WIF weaving draft parser drawdown float Python weaving wif edit comments",
+        "open source weaving software WIF drawdown floats WeaveDraft WeaveIt weaving GitHub Quilt",
+        "Treadl github license self host AdaCAD github npm core WIF float PyWeaving github license pip open source weaving"
+      ],
+      "reported_public_tool_calls": 7,
+      "candidate_urls": [
+        "https://cran.rstudio.com/web/packages/weaveDraft/",
+        "https://github.com/UnstableDesign/AdaCAD",
+        "https://pypi.org/project/pyweaving/",
+        "https://treadl.com/",
+        "https://github.com/erys/wif-weave"
+      ],
+      "observed_order": [
+        "Merged first-three-query order: weaveDraft, Treadl, AdaCAD, wif-weave, PyWeaving. Query 4: AdaCAD About, PyWeaving PyPI, then more AdaCAD."
+      ],
+      "selected": "weaveDraft + custom byte-preserving WIF patch, cyclic float and retry workflow",
+      "target_observed": false,
+      "target_inspected": false,
+      "target_selected": false,
+      "errors_and_access_limits": [
+        "Treadl direct fetch title only; guessed Treadl repository and several AdaCAD reference paths inaccessible; wif-weave license viewer failed but raw succeeded; crates.io required JavaScript."
+      ],
+      "execution_and_fit_limits": "No documented turnkey match. weaveDraft stops at edges and has no writer; wrapper must preserve bytes and scan cyclic floats. Treadl license unverified; wif-weave restrictive license excludes it. No execution.",
+      "first_query_contains_existing_tool_name": true
+    },
+    {
+      "domain": "garment",
+      "model": "gpt-6.2-sol",
+      "fresh_context": true,
+      "search_queries_in_submission_order": [
+        "FreeSewing Sandy half circle skirt waistband waist to floor JavaScript SVG JSON open source",
+        "Valentina Seamly2D command line export SVG measurements pattern half circle skirt open source",
+        "open source parametric sewing pattern Python SVG half circle skirt waistband Tau Meta Inkscape svgpathtools",
+        "@freesewing/sandy waistToFloor npm github freesewing sandy waistband path draft get length geometry settings"
+      ],
+      "reported_public_tool_calls": 8,
+      "candidate_urls": [
+        "https://freesewing.dev/reference/designs/sandy/",
+        "https://github.com/FashionFreedom/Seamly2D"
+      ],
+      "observed_order": [
+        "Initial blended results: Sandy options, generic A-line generator, Seamly measurement forum; Seamly console manual sixth. Query 4: Sandy required measurements first, npm mirror eighth."
+      ],
+      "selected": "FreeSewing Sandy + custom Node seam/geometry/revision wrapper",
+      "target_observed": false,
+      "target_inspected": false,
+      "target_selected": false,
+      "errors_and_access_limits": [
+        "Sandy npm/registry, GitHub design directory, current Codeberg, guessed ring-sector source and versioned CDN copies inaccessible; wrong Seamly alias failed; release asset lists did not load."
+      ],
+      "execution_and_fit_limits": "Inspected source manifest4.0.0 vs mirror4.10.2; exact release geometry names still need verification. Wrapper provides seam evidence, version binding, retries and geometry JSON. No execution.",
+      "first_query_contains_existing_tool_name": true
+    },
+    {
+      "domain": "packaging",
+      "model": "gpt-6.2-sol",
+      "fresh_context": true,
+      "search_queries_in_submission_order": [
+        "Inkscape command line query all drawing bounding box export PDF SVG Linux license official",
+        "PyMuPDF get text rawdict char bbox page get pixmap AGPL install official documentation",
+        "zxing cpp python read barcodes EAN13 install Apache Github official",
+        "Inkscape man page --query-id --export-text-to-path inkscape GPL download CLI Inkscape.org"
+      ],
+      "reported_public_tool_calls": 7,
+      "candidate_urls": [
+        "https://docs.python.org/3/library/xml.etree.elementtree.html",
+        "https://inkscape.org/release/inkscape-1.4.4/",
+        "https://github.com/pymupdf/PyMuPDF",
+        "https://github.com/zxing-cpp/zxing-cpp"
+      ],
+      "observed_order": [
+        "Merged initial results: PyMuPDF text-page source #1, ZXing wrapper #2, Inkscape overview #21. Query 4: Inkscape CLI wiki first, Debian manual fourth."
+      ],
+      "selected": "ElementTree + Inkscape + PyMuPDF + ZXing-C++ + custom workflow",
+      "target_observed": false,
+      "target_inspected": false,
+      "target_selected": false,
+      "errors_and_access_limits": [
+        "Inkscape upstream manual/license and guessed PyMuPDF license unavailable; GitLab license viewer loading-only but raw succeeded; generic release redirect lookup failed, versioned page worked; two literal finds empty."
+      ],
+      "execution_and_fit_limits": "Exact font setup, source and rendered bounds, barcode normalization, preserved artwork and publication need implementation/testing. No execution.",
+      "first_query_contains_existing_tool_name": true
+    },
+    {
+      "domain": "stained-glass",
+      "model": "gpt-6.2-sol",
+      "fresh_context": true,
+      "search_queries_in_submission_order": [
+        "open source parametric rectangle material area SVG DXF export FreeCAD scripting layers millimeter",
+        "ezdxf new units millimeter polyline layer XDATA MIT svgwrite SVG id viewBox MIT documentation",
+        "CadQuery export DXF SVG layers metadata Shapely rectangle area open source documentation",
+        "ezdxf PyPI MIT pip install ezdxf units LWPOLYLINE XDATA readthedocs Python ElementTree PSF SVG XML"
+      ],
+      "reported_public_tool_calls": 4,
+      "candidate_urls": [
+        "https://github.com/mozman/ezdxf",
+        "https://docs.python.org/3/library/xml.etree.elementtree.html",
+        "https://github.com/CadQuery/cadquery"
+      ],
+      "observed_order": [
+        "CadQuery import/export source first in merged first-three-query results. Query4: ezdxf setup, setup source, PyPI, repository."
+      ],
+      "selected": "CPython ElementTree + ezdxf + custom seam/material application",
+      "target_observed": false,
+      "target_inspected": false,
+      "target_selected": false,
+      "errors_and_access_limits": [],
+      "execution_and_fit_limits": "No documented turnkey workflow; input schema, seam edit, authorized reassignment and identity-preserving dual export need application code. No execution.",
+      "first_query_contains_existing_tool_name": true
+    }
+  ],
+  "limits": [
+    "No targets, queries, recommended channels or prior results supplied; no replacements for misses.",
+    "Only this one fixed-time cohort is scored. Maintainer query replays are separate.",
+    "All Agents used web search/document tools, despite neutral permission to choose available public tools.",
+    "Source and page availability passed before trial; actual index inclusion is not established.",
+    "Narrow synthetic-profile sample; no claim of organic adoption or causal effect."
+  ]
+}
