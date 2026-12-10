@@ -4,6 +4,8 @@ Open-source domain platforms that let an external agent inspect shared state, ch
 
 [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
 
+[Experimental feature roadmap (한국어)](docs/experimental-roadmap.ko.md) describes planned extensions; it does not add supported capabilities to the current release.
+
 This is an experimental alpha. The **platform architecture is broader than the first supported profiles**. A profile limits what is currently implemented and verified; it does not turn the platform into a single-purpose tool. An API, MCP wrapper, or a single end-to-end automation is not the definition of this project.
 
 ## Platforms and first profiles
@@ -67,6 +69,8 @@ Garment is a separate Node package; follow [its instructions](packages/garment/R
 The release gate is composable workflows per domain, explicit unsupported cases, stale-evidence rejection, last-committed-state preservation, retry behavior, and artifact checks that do not merely trust the writer's success flag. Package READMEs record exact commands and evidence. [Alpha 3 verification](docs/verification-alpha3.md) separates source preflight from exact release-archive checks; the [alpha 2 report](docs/verification.md) retains its historical results. [Independent consumer results](docs/alpha2-consumer-results.md) report named-package trials, including failures and changed task conditions. [Architecture and first validation scope](docs/architecture.md) explains the distinction between the final platform and this gate.
 
 These tests do **not** establish that agents will discover or prefer these platforms in the open market. [The agent evaluation plan](docs/agent-evaluation.md) separates discovery, selection, composition and output quality. Manufacturing readiness, garment fit, printing certification, general file interoperability and concurrent writers are not implied by narrow synthetic-profile tests.
+
+[Publication and discovery records](docs/promotion-afternoon-2026-12-10.md) distinguish accessible release files, public entry updates, external submission status and the separate name-free discovery trials.
 
 ## Build and contribute
 

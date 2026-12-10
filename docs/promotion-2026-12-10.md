@@ -1,5 +1,7 @@
 # Publication and agent discovery, 2026-12-10
 
+This report preserves the morning alpha 1/2 publication and discovery results. See the separate [later alpha 3 entry and ecosystem submission record](promotion-afternoon-2026-12-10.md) for subsequent work; the morning trial data below is unchanged.
+
 The five domain platforms are public as immutable GitHub prereleases. The improved alpha 2 passed its exact-commit Windows and Ubuntu gates and the subsequent public-archive installation check. The first public discovery trials did **not** report this project among the candidates in any of five discovery trials.
 
 ## Published and verified

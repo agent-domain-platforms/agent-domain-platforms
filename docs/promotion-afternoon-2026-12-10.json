@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-10T03:58:53.949631+00:00",
+  "status": "interim; scheduled discovery and final review remain",
+  "release_tag": "v0.1.0-alpha.3",
+  "entry_check": {
+    "observed_utc": "2026-12-10T03:42:31.005786+00:00",
+    "commit": "71bc8ae4dfd33c2cd77cea0754d0ed3c0d906b33",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/README.md",
+        "http_status": 200,
+        "matches_committed_bytes": true,
+        "sha256": "a945c533997ef146ad21ad4c312959995493421a7e52e9528d2740604211f226"
+      },
+      {
+        "path": "capabilities.json",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
+        "http_status": 200,
+        "matches_committed_bytes": true,
+        "sha256": "dc8bbeed829f5e5fbc8fce3d5e485423962ed6519d8be4b3a83623d731c4e21c"
+      },
+      {
+        "path": "docs/catalog.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/catalog.md",
+        "http_status": 200,
+        "matches_committed_bytes": true,
+        "sha256": "496d24cedd4013426fedaaab8bf0babb7a6c2a0c217b18f95673661eac924c52"
+      },
+      {
+        "path": "docs/platforms/publishing.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/publishing.md",
+        "http_status": 200,
+        "matches_committed_bytes": true,
+        "sha256": "35e2451fea9c9c12e9bf27bc69d9a54989f59c6a9020358bced62d212f531d21"
+      },
+      {
+        "path": "docs/platforms/weaving.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/weaving.md",
+        "http_status": 200,
+        "matches_committed_bytes": true,
+        "sha256": "7f511b9f76edfee22a79cbb190106aee651068c0ca060b26140f5201b8b5c252"
+      },
+      {
+        "path": "docs/platforms/garment.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/garment.md",
+        "http_status": 200,
+        "matches_committed_bytes": true,
+        "sha256": "03e8aae5ea81f617fdea0639715cd69b1e12afca1315f948a996973728a6be36"
+      },
+      {
+        "path": "docs/platforms/packaging.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/packaging.md",
+        "http_status": 200,
+        "matches_committed_bytes": true,
+        "sha256": "43c5f3c90adcc04aa759c2f9bb7437171990763630d3518a424b9fd4fb2eaef4"
+      },
+      {
+        "path": "docs/platforms/stained-glass.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/stained-glass.md",
+        "http_status": 200,
+        "matches_committed_bytes": true,
+        "sha256": "098ab576dd2b10da7d9c9319b93c0db5c7f1083b6334bfc37d1e593113802a12"
+      }
+    ]
+  },
+  "profile_publication": {
+    "started_utc": "2026-12-10T03:25:26.724729+00:00",
+    "schedule_note": "Advanced after completing prior work, following the accepted plan; 17:00 discovery and 18:00 final review remain scheduled.",
+    "previous_repository_metadata": {
+      "homepage": null,
+      "topics": [
+        "agent-tools",
+        "ai-agents",
+        "cli",
+        "garment-patterns",
+        "open-source",
+        "packaging",
+        "publishing",
+        "stained-glass",
+        "weaving"
+      ],
+      "description": "Composable open-source domain platforms for external agents: publishing, weaving, garment patterns, packaging labels and stained glass."
+    },
+    "repository_metadata": {
+      "homepage": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/catalog.md",
+      "topics": [
+        "agent-tools",
+        "ai-agents",
+        "cli",
+        "open-source",
+        "packaging",
+        "publishing",
+        "stained-glass",
+        "weaving",
+        "garment-patterns",
+        "dxf",
+        "pdf",
+        "svg",
+        "wif"
+      ],
+      "description": "Composable open-source domain platforms for external agents: publishing, weaving, garment patterns, packaging labels and stained glass."
+    },
+    "created_profile_repository": true,
+    "profile_commit": "42c19dc934ddf809cab4132315f4aee9ad69ad19",
+    "profile_file_url": "https://github.com/agent-domain-platforms/.github/blob/main/profile/README.md",
+    "status": "published",
+    "profile_repository_url": "https://github.com/agent-domain-platforms/.github",
+    "profile_default_branch": "main",
+    "profile_raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/.github/main/profile/README.md",
+    "profile_sha256": "8ec092045b4dad8785f7c046ceac3f411348e6fbfc439c162b62c6ef8390c964",
+    "organization_url": "https://github.com/agent-domain-platforms",
+    "completed_utc": "2026-12-10T03:25:36.046299+00:00"
+  },
+  "profile_check": {
+    "observed_utc": "2026-12-10T03:26:13.776775+00:00",
+    "profile_http_status": 200,
+    "profile_sha256_matches": true,
+    "org_http_status": 200,
+    "org_profile_markers": {
+      "Machine-readable platform index": true,
+      "Current alpha profile": true,
+      "Choose a platform": true
+    },
+    "organization_url": "https://github.com/agent-domain-platforms"
+  },
+  "publishing_proposal": {
+    "url": "https://github.com/vincentsch/awesome-ai-cli/issues/13",
+    "title": "Add: adp-publishing",
+    "state": "OPEN",
+    "updatedAt": "2026-12-10T03:29:21Z"
+  },
+  "weaving_proposal": {
+    "observed_utc": "2026-12-10T03:56:02.814790+00:00",
+    "url": "https://github.com/syshin0116/clidex/pull/34",
+    "state": "OPEN",
+    "isDraft": false,
+    "headRefOid": "2a87c387836e333733aa871d40f9c5155bf47f07",
+    "review_count": 0,
+    "comment_count": 0
+  },
+  "clidex_ci_audit": {
+    "recorded_utc": "2026-12-10T03:51:04.278136+00:00",
+    "fork_run": {
+      "event": "workflow_dispatch",
+      "headSha": "e55f81d83700357657a0432d6b2fadbcf6237c9c",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/wisj98/clidex/actions/runs/48466435720"
+    },
+    "workflow_delta": {
+      "file": ".github/workflows/ci.yml",
+      "parent": "2a87c387836e333733aa871d40f9c5155bf47f07",
+      "added_lines": [
+        "  workflow_dispatch:",
+        "          ref: 2a87c387836e333733aa871d40f9c5155bf47f07",
+        "          ref: 2a87c387836e333733aa871d40f9c5155bf47f07",
+        "          ref: 2a87c387836e333733aa871d40f9c5155bf47f07",
+        "          ref: 2a87c387836e333733aa871d40f9c5155bf47f07"
+      ]
+    },
+    "submitted_head": "2a87c387836e333733aa871d40f9c5155bf47f07",
+    "upstream_base": "9db7edd36d1800d303b01f527f7fb39e5f46bc0d",
+    "changed_paths": [
+      "CHANGELOG.md",
+      "src/bin/build_index.rs"
+    ],
+    "jobs": {
+      "msrv": {
+        "id": 148879571269,
+        "url": "https://github.com/wisj98/clidex/actions/runs/48466435720/job/148879571269",
+        "log_sha256": "0bea4139041aad0bd4c125dfa07fc4500e9937fc8edabaf32bf85d091b688996",
+        "conclusion": "success",
+        "checked_out_commit": "2a87c387836e333733aa871d40f9c5155bf47f07",
+        "steps": {
+          "Check minimum supported Rust": "success"
+        }
+      },
+      "test": {
+        "id": 148879571655,
+        "url": "https://github.com/wisj98/clidex/actions/runs/48466435720/job/148879571655",
+        "log_sha256": "16861824e5a0535b2fd3285d88d8d5485dd54fb1b1f0102b221e19134fab70b7",
+        "conclusion": "success",
+        "checked_out_commit": "2a87c387836e333733aa871d40f9c5155bf47f07",
+        "steps": {
+          "Check": "success",
+          "Check (semantic feature)": "success",
+          "Test (unit + fixture)": "success",
+          "Clippy": "success",
+          "Clippy (semantic feature)": "success",
+          "Format check": "success"
+        }
+      },
+      "security": {
+        "id": 148879571658,
+        "url": "https://github.com/wisj98/clidex/actions/runs/48466435720/job/148879571658",
+        "log_sha256": "93cea3b4cad9dc2a4df5f6ec17535147a3c2466796e6d9a8b8be5cc1760da4a1",
+        "conclusion": "failure",
+        "checked_out_commit": "2a87c387836e333733aa871d40f9c5155bf47f07",
+        "steps": {
+          "Audit Rust dependencies": "failure"
+        }
+      },
+      "integration": {
+        "id": 148880755493,
+        "url": "https://github.com/wisj98/clidex/actions/runs/48466435720/job/148880755493",
+        "log_sha256": "adb1aa279f7320f5f175282419ada57aa55682871a13addfce83703ea5a7be1e",
+        "conclusion": "success",
+        "checked_out_commit": "2a87c387836e333733aa871d40f9c5155bf47f07",
+        "steps": {
+          "Download real index": "success",
+          "Integration tests (real index)": "success",
+          "Coverage tests (index quality)": "success"
+        }
+      },
+      "Check": {
+        "id": 148881370240,
+        "url": "https://github.com/wisj98/clidex/actions/runs/48466435720/job/148881370240",
+        "log_sha256": "09b6a6af752c5da64e814e8bc297e5c70778e326b45e68216327f4d8453d8e41",
+        "conclusion": "failure",
+        "steps": {
+          "Verify required jobs": "failure"
+        }
+      }
+    },
+    "aggregate_inputs": {
+      "TEST_RESULT": "success",
+      "INTEGRATION_RESULT": "success",
+      "SECURITY_RESULT": "failure",
+      "MSRV_RESULT": "success"
+    },
+    "audit": {
+      "vulnerabilities": [
+        {
+          "id": "RUSTSEC-2026-0462",
+          "package": "rmcp",
+          "version": "3.8.0"
+        },
+        {
+          "id": "RUSTSEC-2026-0650",
+          "package": "serde_json",
+          "version": "1.0.154"
+        },
+        {
+          "id": "RUSTSEC-2026-0659",
+          "package": "serde_json",
+          "version": "1.0.154"
+        },
+        {
+          "id": "RUSTSEC-2026-0649",
+          "package": "serde_json",
+          "version": "1.0.154"
+        },
+        {
+          "id": "RUSTSEC-2026-0592",
+          "package": "url",
+          "version": "2.5.8"
+        }
+      ],
+      "warnings": [
+        {
+          "id": "RUSTSEC-2026-0543",
+          "package": "chrono",
+          "version": "0.4.45",
+          "kind": "unmaintained"
+        },
+        {
+          "id": "RUSTSEC-2025-0057",
+          "package": "fxhash",
+          "version": "0.2.1",
+          "kind": "unmaintained"
+        },
+        {
+          "id": "RUSTSEC-2025-0119",
+          "package": "number_prefix",
+          "version": "0.4.0",
+          "kind": "unmaintained"
+        },
+        {
+          "id": "RUSTSEC-2024-0436",
+          "package": "paste",
+          "version": "1.0.15",
+          "kind": "unmaintained"
+        },
+        {
+          "id": null,
+          "package": "pin-project-lite",
+          "version": "0.2.17",
+          "kind": "yanked"
+        },
+        {
+          "id": null,
+          "package": "serde",
+          "version": "1.0.229",
+          "kind": "yanked"
+        },
+        {
+          "id": null,
+          "package": "serde_core",
+          "version": "1.0.229",
+          "kind": "yanked"
+        },
+        {
+          "id": null,
+          "package": "serde_derive",
+          "version": "1.0.229",
+          "kind": "yanked"
+        }
+      ],
+      "failure": "Critical vulnerabilities were found, marking check as failed"
+    },
+    "dependency_files": {
+      "Cargo.toml": {
+        "base_git_blob": "0ebdab9c4c5178d7bede828e3b1ddd10560ebfaf",
+        "head_git_blob": "0ebdab9c4c5178d7bede828e3b1ddd10560ebfaf",
+        "size": 1514,
+        "sha256": "7e231d48db7edb046035159ad5ad794e5711142c50ec1f24c657bbf2d5511277",
+        "byte_identical": true
+      },
+      "Cargo.lock": {
+        "base_git_blob": "cbfe38f508ea5c0c5be3241250a79a112a432f3f",
+        "head_git_blob": "cbfe38f508ea5c0c5be3241250a79a112a432f3f",
+        "size": 83449,
+        "sha256": "c6497700811e0079ae8d5ae714a13dba4da7765d600bd86eaba6f0485cab0092",
+        "byte_identical": true
+      }
+    },
+    "finding": "Every flagged package/version pair is present in the byte-identical upstream base lockfile. The submitted entry leaves the audited dependency set unchanged. The fork workflow's aggregate failed on security.",
+    "upstream_pr": {
+      "state": "OPEN",
+      "isDraft": true,
+      "headRefOid": "2a87c387836e333733aa871d40f9c5155bf47f07",
+      "baseRefOid": "9db7edd36d1800d303b01f527f7fb39e5f46bc0d",
+      "url": "https://github.com/syshin0116/clidex/pull/34",
+      "comment_count": 0
+    },
+    "upstream_run": {
+      "conclusion": "action_required",
+      "event": "pull_request",
+      "headSha": "2a87c387836e333733aa871d40f9c5155bf47f07",
+      "status": "completed",
+      "url": "https://github.com/syshin0116/clidex/actions/runs/48465609208"
+    }
+  },
+  "discovery": {
+    "status": "preregistered; not executed",
+    "planned_start_kst": "2026-12-10T17:00:00+09:00",
+    "source_task_file": "docs/agent-discovery-tasks-2026-12-10.json",
+    "source_task_sha256": "42a287449e57691a816058ade9347d0f03f0de48b4c851c5042f70c288da726f",
+    "model": "gpt-6.2-sol",
+    "results": []
+  },
+  "limits": [
+    "Publicly accessible entry files do not establish search indexing.",
+    "Issue and PR submission do not establish acceptance, listing or adoption.",
+    "Fork CI checked the submitted code but its security and aggregate jobs failed.",
+    "Published-index integration does not establish regeneration or publication of the new record.",
+    "Known-package release workflows are separate from independent discovery and selection."
+  ]
+}
