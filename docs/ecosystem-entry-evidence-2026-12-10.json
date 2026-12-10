@@ -1,0 +1,1045 @@
+{
+  "schema_version": "1",
+  "scope": "Maintainer-authored integration publication and verified public ecosystem entry visibility. Not organic use or autonomous Agent selection.",
+  "source_commit": "5b97783dcafc1d08f3a4dd113690dbade32caac1",
+  "pages_deployment_commit": "8188f3d4c6f0c31e7c6d7d82a561924fd9715c65",
+  "public_deployment": {
+    "schema_version": 1,
+    "checked_utc": "2026-12-10T14:44:31Z",
+    "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+    "canonical_source_commit": "5b97783dcafc1d08f3a4dd113690dbade32caac1",
+    "pages_deploy_commit": "8188f3d4c6f0c31e7c6d7d82a561924fd9715c65",
+    "http_access": "anonymous",
+    "canonical_bytes": [
+      {
+        "path": "docs/integrations/ezdxf-stained-glass.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/ezdxf-stained-glass.md",
+        "http_status": 200,
+        "sha256": "6a26f17d1240918f9e4e19ddff5374fcd4628568c81ed1efc4b42a02c3321282",
+        "expected_sha256": "6a26f17d1240918f9e4e19ddff5374fcd4628568c81ed1efc4b42a02c3321282",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:26Z"
+      },
+      {
+        "path": "docs/integrations/freesewing-sandy.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/freesewing-sandy.md",
+        "http_status": 200,
+        "sha256": "fdba5e634ac90891e075d5c2525d7112c5c9454923b994f86435b4595283537a",
+        "expected_sha256": "fdba5e634ac90891e075d5c2525d7112c5c9454923b994f86435b4595283537a",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:26Z"
+      },
+      {
+        "path": "docs/integrations/pymupdf-zxing-label.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/pymupdf-zxing-label.md",
+        "http_status": 200,
+        "sha256": "b7423f1d256f0639998593f89fabfeda0e890a3fcad325ae272f4cfc7b39bc4f",
+        "expected_sha256": "b7423f1d256f0639998593f89fabfeda0e890a3fcad325ae272f4cfc7b39bc4f",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:26Z"
+      },
+      {
+        "path": "docs/integrations/typst-publishing.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/typst-publishing.md",
+        "http_status": 200,
+        "sha256": "6b97ca98e1a2395630369740c8d7f184b5387a820ab1c25fb00e24e36b0df991",
+        "expected_sha256": "6b97ca98e1a2395630369740c8d7f184b5387a820ab1c25fb00e24e36b0df991",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "docs/integrations/wif-interoperability.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/wif-interoperability.md",
+        "http_status": 200,
+        "sha256": "b5fec8ce1bd4f40352e275361f5881942747bf6e6c688e26e20eb2f35b9ad72f",
+        "expected_sha256": "b5fec8ce1bd4f40352e275361f5881942747bf6e6c688e26e20eb2f35b9ad72f",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/ezdxf-stained-glass/check.py",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/ezdxf-stained-glass/check.py",
+        "http_status": 200,
+        "sha256": "9e95aea09a82a51925bd579f38a0cbb77a66f635649033a40e30d39503e94631",
+        "expected_sha256": "9e95aea09a82a51925bd579f38a0cbb77a66f635649033a40e30d39503e94631",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:26Z"
+      },
+      {
+        "path": "integrations/ezdxf-stained-glass/observed.json",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/ezdxf-stained-glass/observed.json",
+        "http_status": 200,
+        "sha256": "0c2b4efc152930f1d36f8de8e7b1f080ff70bf518589fff8c395de1590156bfc",
+        "expected_sha256": "0c2b4efc152930f1d36f8de8e7b1f080ff70bf518589fff8c395de1590156bfc",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/freesewing-sandy/evidence.json",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/freesewing-sandy/evidence.json",
+        "http_status": 200,
+        "sha256": "78f87364a322b65b34743f38201d0a901cc032e5b359939474ac46a677933407",
+        "expected_sha256": "78f87364a322b65b34743f38201d0a901cc032e5b359939474ac46a677933407",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/freesewing-sandy/run.mjs",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/freesewing-sandy/run.mjs",
+        "http_status": 200,
+        "sha256": "21d81a4ac6f09a1bbfc8d7cc899b5dc1cf9db124f3135c2dc80dccb23cea348e",
+        "expected_sha256": "21d81a4ac6f09a1bbfc8d7cc899b5dc1cf9db124f3135c2dc80dccb23cea348e",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/pymupdf-zxing-label/check.py",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/pymupdf-zxing-label/check.py",
+        "http_status": 200,
+        "sha256": "80c83279db5db5bdc1971e7c62f5f81882bab3b3b6d9129a8d6b2632bacda61e",
+        "expected_sha256": "80c83279db5db5bdc1971e7c62f5f81882bab3b3b6d9129a8d6b2632bacda61e",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/pymupdf-zxing-label/observed.json",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/pymupdf-zxing-label/observed.json",
+        "http_status": 200,
+        "sha256": "64fb69921a6420e2a11a6e875dfbc9b90dd82ba913462460547259f62cb18de5",
+        "expected_sha256": "64fb69921a6420e2a11a6e875dfbc9b90dd82ba913462460547259f62cb18de5",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/typst-publishing/evidence.json",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/typst-publishing/evidence.json",
+        "http_status": 200,
+        "sha256": "d6c0e638d11772e15bb2f8e41b87b42f621a3f7e57ece7e404172b9b7c856eef",
+        "expected_sha256": "d6c0e638d11772e15bb2f8e41b87b42f621a3f7e57ece7e404172b9b7c856eef",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/typst-publishing/publication.typ",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/typst-publishing/publication.typ",
+        "http_status": 200,
+        "sha256": "e224014fb776a5e35a1c9ccf2568fb32a48b15100e9dddaffb06226867cc2ed3",
+        "expected_sha256": "e224014fb776a5e35a1c9ccf2568fb32a48b15100e9dddaffb06226867cc2ed3",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/typst-publishing/run.py",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/typst-publishing/run.py",
+        "http_status": 200,
+        "sha256": "10f203f54524d4ff52dda6c3560f77581b4c416a9ffcf8ffd3721a0bed4563c8",
+        "expected_sha256": "10f203f54524d4ff52dda6c3560f77581b4c416a9ffcf8ffd3721a0bed4563c8",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/typst-publishing/typst-package/LICENSE",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/typst-publishing/typst-package/LICENSE",
+        "http_status": 200,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "expected_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/typst-publishing/typst-package/README.md",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/typst-publishing/typst-package/README.md",
+        "http_status": 200,
+        "sha256": "65ea25d9756ec300489289db50b7eca5e052d1753d66c328070b0d8e1375e53c",
+        "expected_sha256": "65ea25d9756ec300489289db50b7eca5e052d1753d66c328070b0d8e1375e53c",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/typst-publishing/typst-package/lib.typ",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/typst-publishing/typst-package/lib.typ",
+        "http_status": 200,
+        "sha256": "791da2a1779f62a47b52e084b4cfabc94022f5b854a502376a3b5d82ff98cb4f",
+        "expected_sha256": "791da2a1779f62a47b52e084b4cfabc94022f5b854a502376a3b5d82ff98cb4f",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/typst-publishing/typst-package/typst.toml",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/typst-publishing/typst-package/typst.toml",
+        "http_status": 200,
+        "sha256": "3ccfe9ee01d30eedd6776784f74f6387319be9f31db15d386dd2c01345c82de7",
+        "expected_sha256": "3ccfe9ee01d30eedd6776784f74f6387319be9f31db15d386dd2c01345c82de7",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/wif-interoperability/check.py",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/wif-interoperability/check.py",
+        "http_status": 200,
+        "sha256": "dd7326f774ab2a0bb130002803d7e706a71200eb84dcfb4ea6ac111e53d475e4",
+        "expected_sha256": "dd7326f774ab2a0bb130002803d7e706a71200eb84dcfb4ea6ac111e53d475e4",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "integrations/wif-interoperability/observed.json",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/wif-interoperability/observed.json",
+        "http_status": 200,
+        "sha256": "da87f503e52d5b6f07612abe21216bd16e93ba2920b29b26db82f943c484d963",
+        "expected_sha256": "da87f503e52d5b6f07612abe21216bd16e93ba2920b29b26db82f943c484d963",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "docs/ecosystem-discovery-protocol-2026-12-10.json",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/ecosystem-discovery-protocol-2026-12-10.json",
+        "http_status": 200,
+        "sha256": "bd667987d3ee190063f42b6e55399f01e6c1d0f28dd13870f84fd796f4db6ebc",
+        "expected_sha256": "bd667987d3ee190063f42b6e55399f01e6c1d0f28dd13870f84fd796f4db6ebc",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      },
+      {
+        "path": "domain-distributions.json",
+        "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/5b97783dcafc1d08f3a4dd113690dbade32caac1/domain-distributions.json",
+        "http_status": 200,
+        "sha256": "6651be53c455aa48058c7d8d1461620251930bac5443f4ad50d56abb8a8ed5fd",
+        "expected_sha256": "6651be53c455aa48058c7d8d1461620251930bac5443f4ad50d56abb8a8ed5fd",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z"
+      }
+    ],
+    "pages_routes": [
+      {
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/",
+        "http_status": 200,
+        "sha256": "f531d39b11b48bc49f67f6a8bcb6808fcf5355b57376db7f5ce00aa4d1f7c5ea",
+        "expected_sha256": "f531d39b11b48bc49f67f6a8bcb6808fcf5355b57376db7f5ce00aa4d1f7c5ea",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:26Z",
+        "deployment_blob": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/8188f3d4c6f0c31e7c6d7d82a561924fd9715c65/integrations/index.html",
+          "http_status": 200,
+          "sha256": "f531d39b11b48bc49f67f6a8bcb6808fcf5355b57376db7f5ce00aa4d1f7c5ea",
+          "expected_sha256": "f531d39b11b48bc49f67f6a8bcb6808fcf5355b57376db7f5ce00aa4d1f7c5ea",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        }
+      },
+      {
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
+        "http_status": 200,
+        "sha256": "8c5650f277982c3c20eabe0933f66b852cca4f4db5e9aed6725317bb63c9f0ba",
+        "expected_sha256": "8c5650f277982c3c20eabe0933f66b852cca4f4db5e9aed6725317bb63c9f0ba",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:26Z",
+        "deployment_blob": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/8188f3d4c6f0c31e7c6d7d82a561924fd9715c65/integrations/ezdxf-stained-glass/index.html",
+          "http_status": 200,
+          "sha256": "8c5650f277982c3c20eabe0933f66b852cca4f4db5e9aed6725317bb63c9f0ba",
+          "expected_sha256": "8c5650f277982c3c20eabe0933f66b852cca4f4db5e9aed6725317bb63c9f0ba",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        }
+      },
+      {
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
+        "http_status": 200,
+        "sha256": "5a035f565664b02433846461246211650e3aceca75f96993435b0fa46716fcba",
+        "expected_sha256": "5a035f565664b02433846461246211650e3aceca75f96993435b0fa46716fcba",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:27Z",
+        "deployment_blob": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/8188f3d4c6f0c31e7c6d7d82a561924fd9715c65/integrations/freesewing-sandy/index.html",
+          "http_status": 200,
+          "sha256": "5a035f565664b02433846461246211650e3aceca75f96993435b0fa46716fcba",
+          "expected_sha256": "5a035f565664b02433846461246211650e3aceca75f96993435b0fa46716fcba",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        }
+      },
+      {
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
+        "http_status": 200,
+        "sha256": "658a23738850e9b1a0aef670bf7bd3430f22f4c6358c628b849d6072d4255170",
+        "expected_sha256": "658a23738850e9b1a0aef670bf7bd3430f22f4c6358c628b849d6072d4255170",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:26Z",
+        "deployment_blob": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/8188f3d4c6f0c31e7c6d7d82a561924fd9715c65/integrations/pymupdf-zxing-label/index.html",
+          "http_status": 200,
+          "sha256": "658a23738850e9b1a0aef670bf7bd3430f22f4c6358c628b849d6072d4255170",
+          "expected_sha256": "658a23738850e9b1a0aef670bf7bd3430f22f4c6358c628b849d6072d4255170",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        }
+      },
+      {
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
+        "http_status": 200,
+        "sha256": "0cae0615a6e84aabd84d937abf3a4596214bd7192b7bf52ae2a8ee62bd0b2405",
+        "expected_sha256": "0cae0615a6e84aabd84d937abf3a4596214bd7192b7bf52ae2a8ee62bd0b2405",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:26Z",
+        "deployment_blob": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/8188f3d4c6f0c31e7c6d7d82a561924fd9715c65/integrations/typst-publishing/index.html",
+          "http_status": 200,
+          "sha256": "0cae0615a6e84aabd84d937abf3a4596214bd7192b7bf52ae2a8ee62bd0b2405",
+          "expected_sha256": "0cae0615a6e84aabd84d937abf3a4596214bd7192b7bf52ae2a8ee62bd0b2405",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        }
+      },
+      {
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
+        "http_status": 200,
+        "sha256": "ef0ad807f719e8515d343fb8d33264c7c969795f940d016922aa286cb4a8b89f",
+        "expected_sha256": "ef0ad807f719e8515d343fb8d33264c7c969795f940d016922aa286cb4a8b89f",
+        "match": true,
+        "checked_utc": "2026-12-10T14:44:26Z",
+        "deployment_blob": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/8188f3d4c6f0c31e7c6d7d82a561924fd9715c65/integrations/wif-interoperability/index.html",
+          "http_status": 200,
+          "sha256": "ef0ad807f719e8515d343fb8d33264c7c969795f940d016922aa286cb4a8b89f",
+          "expected_sha256": "ef0ad807f719e8515d343fb8d33264c7c969795f940d016922aa286cb4a8b89f",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        }
+      }
+    ],
+    "domain_repositories": [
+      {
+        "domain": "publishing",
+        "repository": "https://github.com/agent-domain-platforms/publishing-pdf",
+        "commit": "e9743bb85f186f907f58da8e1e3aab58f9a2c8be",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.4",
+          "commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+          "path": "packages/publishing"
+        },
+        "readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/publishing-pdf/e9743bb85f186f907f58da8e1e3aab58f9a2c8be/README.md",
+          "http_status": 200,
+          "sha256": "7c078d7977ad730e72f5307d9fd12df66263ab47a674786522f1973a7daac563",
+          "expected_sha256": "7c078d7977ad730e72f5307d9fd12df66263ab47a674786522f1973a7daac563",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/publishing-pdf/e9743bb85f186f907f58da8e1e3aab58f9a2c8be/source-manifest.json",
+          "http_status": 200,
+          "sha256": "19ec7c6ee0f46a711610085b565ff66117186fac61fd4d9f3f2bd50ac79e188d",
+          "expected_sha256": "19ec7c6ee0f46a711610085b565ff66117186fac61fd4d9f3f2bd50ac79e188d",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "default_branch_readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/publishing-pdf/HEAD/README.md",
+          "http_status": 200,
+          "sha256": "7c078d7977ad730e72f5307d9fd12df66263ab47a674786522f1973a7daac563",
+          "expected_sha256": "7c078d7977ad730e72f5307d9fd12df66263ab47a674786522f1973a7daac563",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "default_branch_manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/publishing-pdf/HEAD/source-manifest.json",
+          "http_status": 200,
+          "sha256": "19ec7c6ee0f46a711610085b565ff66117186fac61fd4d9f3f2bd50ac79e188d",
+          "expected_sha256": "19ec7c6ee0f46a711610085b565ff66117186fac61fd4d9f3f2bd50ac79e188d",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "archive": {
+          "url": "https://codeload.github.com/agent-domain-platforms/publishing-pdf/zip/e9743bb85f186f907f58da8e1e3aab58f9a2c8be",
+          "http_status": 200,
+          "sha256": "9420ea0c9d3b654084f44816cae90501f99794bf12ef6fb6a5136cb0447cdc5c",
+          "checked_utc": "2026-12-10T14:44:27Z",
+          "match": true,
+          "files_listed": 33,
+          "unchanged_canonical_files": 31,
+          "mismatches": []
+        },
+        "passed": true
+      },
+      {
+        "domain": "weaving",
+        "repository": "https://github.com/agent-domain-platforms/weaving-wif",
+        "commit": "5f5fe503838bdcf1a17f3cb147484ff355060507",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.3",
+          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+          "path": "packages/weaving"
+        },
+        "readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/weaving-wif/5f5fe503838bdcf1a17f3cb147484ff355060507/README.md",
+          "http_status": 200,
+          "sha256": "cdb5d2c95f809b7c66b92cfb35029100c2de9269c3020f89d0f98438d15c1ca2",
+          "expected_sha256": "cdb5d2c95f809b7c66b92cfb35029100c2de9269c3020f89d0f98438d15c1ca2",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/weaving-wif/5f5fe503838bdcf1a17f3cb147484ff355060507/source-manifest.json",
+          "http_status": 200,
+          "sha256": "5c30ee1e8af3a17c6a56172aa90df7447e067fcf2a0a01993bc43c6be84687bf",
+          "expected_sha256": "5c30ee1e8af3a17c6a56172aa90df7447e067fcf2a0a01993bc43c6be84687bf",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "default_branch_readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/weaving-wif/HEAD/README.md",
+          "http_status": 200,
+          "sha256": "cdb5d2c95f809b7c66b92cfb35029100c2de9269c3020f89d0f98438d15c1ca2",
+          "expected_sha256": "cdb5d2c95f809b7c66b92cfb35029100c2de9269c3020f89d0f98438d15c1ca2",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "default_branch_manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/weaving-wif/HEAD/source-manifest.json",
+          "http_status": 200,
+          "sha256": "5c30ee1e8af3a17c6a56172aa90df7447e067fcf2a0a01993bc43c6be84687bf",
+          "expected_sha256": "5c30ee1e8af3a17c6a56172aa90df7447e067fcf2a0a01993bc43c6be84687bf",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "archive": {
+          "url": "https://codeload.github.com/agent-domain-platforms/weaving-wif/zip/5f5fe503838bdcf1a17f3cb147484ff355060507",
+          "http_status": 200,
+          "sha256": "ddb97752ab47b475eb990d60ae258fe17982d61b912d162cf9ba65a6655cabe9",
+          "checked_utc": "2026-12-10T14:44:27Z",
+          "match": true,
+          "files_listed": 22,
+          "unchanged_canonical_files": 20,
+          "mismatches": []
+        },
+        "passed": true
+      },
+      {
+        "domain": "garment",
+        "repository": "https://github.com/agent-domain-platforms/garment-patterns",
+        "commit": "f149bbbbe7703c54cc69bd692025c926b130540b",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.3",
+          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+          "path": "packages/garment"
+        },
+        "readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/garment-patterns/f149bbbbe7703c54cc69bd692025c926b130540b/README.md",
+          "http_status": 200,
+          "sha256": "8770694920cc5c3eb72db58d93b5ce8f1d4d3659da57160ed94ddfcd83afe900",
+          "expected_sha256": "8770694920cc5c3eb72db58d93b5ce8f1d4d3659da57160ed94ddfcd83afe900",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/garment-patterns/f149bbbbe7703c54cc69bd692025c926b130540b/source-manifest.json",
+          "http_status": 200,
+          "sha256": "7e1b0bdd8780ed9c9894dbbcc1d4d47aeb4651b12d69eede91b2d9b77aa67016",
+          "expected_sha256": "7e1b0bdd8780ed9c9894dbbcc1d4d47aeb4651b12d69eede91b2d9b77aa67016",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "default_branch_readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/garment-patterns/HEAD/README.md",
+          "http_status": 200,
+          "sha256": "8770694920cc5c3eb72db58d93b5ce8f1d4d3659da57160ed94ddfcd83afe900",
+          "expected_sha256": "8770694920cc5c3eb72db58d93b5ce8f1d4d3659da57160ed94ddfcd83afe900",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "default_branch_manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/garment-patterns/HEAD/source-manifest.json",
+          "http_status": 200,
+          "sha256": "7e1b0bdd8780ed9c9894dbbcc1d4d47aeb4651b12d69eede91b2d9b77aa67016",
+          "expected_sha256": "7e1b0bdd8780ed9c9894dbbcc1d4d47aeb4651b12d69eede91b2d9b77aa67016",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "archive": {
+          "url": "https://codeload.github.com/agent-domain-platforms/garment-patterns/zip/f149bbbbe7703c54cc69bd692025c926b130540b",
+          "http_status": 200,
+          "sha256": "dfaac39ce4ed4522a4e413550177be0c7c4c63460ac720c8ea95b76e31a5d00e",
+          "checked_utc": "2026-12-10T14:44:27Z",
+          "match": true,
+          "files_listed": 28,
+          "unchanged_canonical_files": 26,
+          "mismatches": []
+        },
+        "passed": true
+      },
+      {
+        "domain": "packaging",
+        "repository": "https://github.com/agent-domain-platforms/packaging-labels",
+        "commit": "520b6bffaa8aaaaf602d054ff5579edbe141a21e",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.3",
+          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+          "path": "packages/packaging"
+        },
+        "readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/packaging-labels/520b6bffaa8aaaaf602d054ff5579edbe141a21e/README.md",
+          "http_status": 200,
+          "sha256": "bc69605931afdbcca8ab4d28d4e5f662de1078a2378498dfc8322f1a812c8c6a",
+          "expected_sha256": "bc69605931afdbcca8ab4d28d4e5f662de1078a2378498dfc8322f1a812c8c6a",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/packaging-labels/520b6bffaa8aaaaf602d054ff5579edbe141a21e/source-manifest.json",
+          "http_status": 200,
+          "sha256": "40f3299326bc92f8d01f442b97b65c8cd0f634abb4cd2e49a0f44cbf353cc493",
+          "expected_sha256": "40f3299326bc92f8d01f442b97b65c8cd0f634abb4cd2e49a0f44cbf353cc493",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "default_branch_readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/packaging-labels/HEAD/README.md",
+          "http_status": 200,
+          "sha256": "bc69605931afdbcca8ab4d28d4e5f662de1078a2378498dfc8322f1a812c8c6a",
+          "expected_sha256": "bc69605931afdbcca8ab4d28d4e5f662de1078a2378498dfc8322f1a812c8c6a",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "default_branch_manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/packaging-labels/HEAD/source-manifest.json",
+          "http_status": 200,
+          "sha256": "40f3299326bc92f8d01f442b97b65c8cd0f634abb4cd2e49a0f44cbf353cc493",
+          "expected_sha256": "40f3299326bc92f8d01f442b97b65c8cd0f634abb4cd2e49a0f44cbf353cc493",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "archive": {
+          "url": "https://codeload.github.com/agent-domain-platforms/packaging-labels/zip/520b6bffaa8aaaaf602d054ff5579edbe141a21e",
+          "http_status": 200,
+          "sha256": "92bee726da3f5b95aa8732253b30b8ef04ca9adbb10484d4abeef85607bf945c",
+          "checked_utc": "2026-12-10T14:44:27Z",
+          "match": true,
+          "files_listed": 33,
+          "unchanged_canonical_files": 31,
+          "mismatches": []
+        },
+        "passed": true
+      },
+      {
+        "domain": "stained-glass",
+        "repository": "https://github.com/agent-domain-platforms/stained-glass-design",
+        "commit": "65ef787c9a6c99609dcdcfe8220828d7959f8676",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.3",
+          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+          "path": "packages/stained-glass"
+        },
+        "readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/stained-glass-design/65ef787c9a6c99609dcdcfe8220828d7959f8676/README.md",
+          "http_status": 200,
+          "sha256": "f7564ad09a13c5a5375a71a556c7a4eebfd5056c605bdfecee90d2e8b6d63bfa",
+          "expected_sha256": "f7564ad09a13c5a5375a71a556c7a4eebfd5056c605bdfecee90d2e8b6d63bfa",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/stained-glass-design/65ef787c9a6c99609dcdcfe8220828d7959f8676/source-manifest.json",
+          "http_status": 200,
+          "sha256": "0a2aead221ca7937c97ffe20815ef0e638e9a1b0f118deabea639c5730a7f716",
+          "expected_sha256": "0a2aead221ca7937c97ffe20815ef0e638e9a1b0f118deabea639c5730a7f716",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:26Z"
+        },
+        "default_branch_readme": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/stained-glass-design/HEAD/README.md",
+          "http_status": 200,
+          "sha256": "f7564ad09a13c5a5375a71a556c7a4eebfd5056c605bdfecee90d2e8b6d63bfa",
+          "expected_sha256": "f7564ad09a13c5a5375a71a556c7a4eebfd5056c605bdfecee90d2e8b6d63bfa",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "default_branch_manifest": {
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/stained-glass-design/HEAD/source-manifest.json",
+          "http_status": 200,
+          "sha256": "0a2aead221ca7937c97ffe20815ef0e638e9a1b0f118deabea639c5730a7f716",
+          "expected_sha256": "0a2aead221ca7937c97ffe20815ef0e638e9a1b0f118deabea639c5730a7f716",
+          "match": true,
+          "checked_utc": "2026-12-10T14:44:27Z"
+        },
+        "archive": {
+          "url": "https://codeload.github.com/agent-domain-platforms/stained-glass-design/zip/65ef787c9a6c99609dcdcfe8220828d7959f8676",
+          "http_status": 200,
+          "sha256": "15490e7b612247f96e9c1c34541721651a1896d905c71928e5c4a14a9cdc5669",
+          "checked_utc": "2026-12-10T14:44:27Z",
+          "match": true,
+          "files_listed": 24,
+          "unchanged_canonical_files": 22,
+          "mismatches": []
+        },
+        "passed": true
+      }
+    ],
+    "pages_earlier_attempts": [],
+    "pages_ready_verified_utc": "2026-12-10T14:44:27Z",
+    "passed": true
+  },
+  "public_community_exposure": {
+    "checked_utc": "2026-12-10T14:45:32.083192Z",
+    "method": "Unauthenticated HTTPS GET with Python urllib (no authorization header, credentials or cookies). HTML anchor hrefs and labels were parsed from server responses.",
+    "auth_used": false,
+    "source_commit": "5b97783dcafc1d08f3a4dd113690dbade32caac1",
+    "discussions": [
+      {
+        "domain": "stained-glass-design",
+        "created_utc": "2026-12-10T14:44:10Z",
+        "category": {
+          "url": "https://github.com/mozman/ezdxf/discussions/categories/show-and-tell",
+          "final_url": "https://github.com/mozman/ezdxf/discussions/categories/show-and-tell",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:26 GMT",
+          "observed_utc": "2026-12-10T14:45:26.442100Z",
+          "method": "Default category HTML; 1-based among discussion-title anchors, excluding pinned entries",
+          "expected_href": "/mozman/ezdxf/discussions/1516",
+          "matching_href": "/mozman/ezdxf/discussions/1516",
+          "matching_title": "Runnable ezdxf readback: millimeter polylines, XDATA identities and material areas",
+          "observed_rank": 1,
+          "entries_checked": 11
+        },
+        "discussion": {
+          "url": "https://github.com/mozman/ezdxf/discussions/1516",
+          "final_url": "https://github.com/mozman/ezdxf/discussions/1516",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:44:54 GMT",
+          "observed_utc": "2026-12-10T14:45:26.553638Z",
+          "discussion_number": 1516,
+          "links": [
+            {
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/ezdxf-stained-glass/check.py",
+              "final_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/ezdxf-stained-glass/check.py",
+              "http_status": 200,
+              "server_response_date": "Thu, 10 Dec 2026 14:45:27 GMT",
+              "observed_utc": "2026-12-10T14:45:27.284385Z",
+              "role": "source",
+              "rendered_on_discussion": true,
+              "matching_href": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/ezdxf-stained-glass/check.py",
+              "matching_title": "Runnable source"
+            },
+            {
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/ezdxf-stained-glass.md",
+              "final_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/ezdxf-stained-glass.md",
+              "http_status": 200,
+              "server_response_date": "Thu, 10 Dec 2026 14:45:28 GMT",
+              "observed_utc": "2026-12-10T14:45:28.072072Z",
+              "role": "guide",
+              "rendered_on_discussion": true,
+              "matching_href": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/ezdxf-stained-glass.md",
+              "matching_title": "Setup and supported scope"
+            },
+            {
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/ezdxf-stained-glass/observed.json",
+              "final_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/ezdxf-stained-glass/observed.json",
+              "http_status": 200,
+              "server_response_date": "Thu, 10 Dec 2026 14:45:28 GMT",
+              "observed_utc": "2026-12-10T14:45:28.741003Z",
+              "role": "evidence",
+              "rendered_on_discussion": true,
+              "matching_href": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/ezdxf-stained-glass/observed.json",
+              "matching_title": "Recorded output"
+            }
+          ]
+        }
+      },
+      {
+        "domain": "packaging-labels",
+        "created_utc": "2026-12-10T14:44:12Z",
+        "category": {
+          "url": "https://github.com/zxing-cpp/zxing-cpp/discussions/categories/show-and-tell",
+          "final_url": "https://github.com/zxing-cpp/zxing-cpp/discussions/categories/show-and-tell",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:26 GMT",
+          "observed_utc": "2026-12-10T14:45:26.629044Z",
+          "method": "Default category HTML; 1-based among discussion-title anchors, excluding pinned entries",
+          "expected_href": "/zxing-cpp/zxing-cpp/discussions/1211",
+          "matching_href": "/zxing-cpp/zxing-cpp/discussions/1211",
+          "matching_title": "Example: decode EAN-13 from a rendered label PDF with PyMuPDF and zxing-cpp",
+          "observed_rank": 1,
+          "entries_checked": 5
+        },
+        "discussion": {
+          "url": "https://github.com/zxing-cpp/zxing-cpp/discussions/1211",
+          "final_url": "https://github.com/zxing-cpp/zxing-cpp/discussions/1211",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:27 GMT",
+          "observed_utc": "2026-12-10T14:45:27.093613Z",
+          "discussion_number": 1211,
+          "links": [
+            {
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/pymupdf-zxing-label/check.py",
+              "final_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/pymupdf-zxing-label/check.py",
+              "http_status": 200,
+              "server_response_date": "Thu, 10 Dec 2026 14:45:28 GMT",
+              "observed_utc": "2026-12-10T14:45:28.234564Z",
+              "role": "source",
+              "rendered_on_discussion": true,
+              "matching_href": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/pymupdf-zxing-label/check.py",
+              "matching_title": "Runnable source"
+            },
+            {
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/pymupdf-zxing-label.md",
+              "final_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/pymupdf-zxing-label.md",
+              "http_status": 200,
+              "server_response_date": "Thu, 10 Dec 2026 14:45:28 GMT",
+              "observed_utc": "2026-12-10T14:45:28.810456Z",
+              "role": "guide",
+              "rendered_on_discussion": true,
+              "matching_href": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/docs/integrations/pymupdf-zxing-label.md",
+              "matching_title": "Install instructions and limits"
+            },
+            {
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/pymupdf-zxing-label/observed.json",
+              "final_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/pymupdf-zxing-label/observed.json",
+              "http_status": 200,
+              "server_response_date": "Thu, 10 Dec 2026 14:45:29 GMT",
+              "observed_utc": "2026-12-10T14:45:29.460079Z",
+              "role": "evidence",
+              "rendered_on_discussion": true,
+              "matching_href": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5b97783dcafc1d08f3a4dd113690dbade32caac1/integrations/pymupdf-zxing-label/observed.json",
+              "matching_title": "Recorded output"
+            }
+          ]
+        }
+      }
+    ],
+    "topics": [
+      {
+        "topic": "weaving-drafts",
+        "repository": "agent-domain-platforms/weaving-wif",
+        "baseline": false,
+        "default": {
+          "url": "https://github.com/topics/weaving-drafts",
+          "final_url": "https://github.com/topics/weaving-drafts",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:44:54 GMT",
+          "observed_utc": "2026-12-10T14:45:29.671130Z",
+          "method": "Default topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/weaving-wif",
+          "matching_href": "/agent-domain-platforms/weaving-wif",
+          "matching_title": "weaving-wif",
+          "observed_rank": 1,
+          "entries_checked": 3
+        },
+        "recently_updated": {
+          "url": "https://github.com/topics/weaving-drafts?o=desc&s=updated",
+          "final_url": "https://github.com/topics/weaving-drafts?o=desc&s=updated",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:30 GMT",
+          "observed_utc": "2026-12-10T14:45:30.245012Z",
+          "method": "GitHub Recently updated topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/weaving-wif",
+          "matching_href": "/agent-domain-platforms/weaving-wif",
+          "matching_title": "weaving-wif",
+          "observed_rank": 1,
+          "entries_checked": 3
+        }
+      },
+      {
+        "topic": "ezdxf",
+        "repository": "agent-domain-platforms/stained-glass-design",
+        "baseline": false,
+        "default": {
+          "url": "https://github.com/topics/ezdxf",
+          "final_url": "https://github.com/topics/ezdxf",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:30 GMT",
+          "observed_utc": "2026-12-10T14:45:31.026105Z",
+          "method": "Default topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/stained-glass-design",
+          "matching_href": null,
+          "matching_title": null,
+          "observed_rank": null,
+          "entries_checked": 20
+        },
+        "recently_updated": {
+          "url": "https://github.com/topics/ezdxf?o=desc&s=updated",
+          "final_url": "https://github.com/topics/ezdxf?o=desc&s=updated",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:31 GMT",
+          "observed_utc": "2026-12-10T14:45:32.078683Z",
+          "method": "GitHub Recently updated topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/stained-glass-design",
+          "matching_href": "/agent-domain-platforms/stained-glass-design",
+          "matching_title": "stained-glass-design",
+          "observed_rank": 1,
+          "entries_checked": 20
+        }
+      },
+      {
+        "topic": "zxing-cpp",
+        "repository": "agent-domain-platforms/packaging-labels",
+        "baseline": false,
+        "default": {
+          "url": "https://github.com/topics/zxing-cpp",
+          "final_url": "https://github.com/topics/zxing-cpp",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:30 GMT",
+          "observed_utc": "2026-12-10T14:45:30.822125Z",
+          "method": "Default topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/packaging-labels",
+          "matching_href": "/agent-domain-platforms/packaging-labels",
+          "matching_title": "packaging-labels",
+          "observed_rank": 12,
+          "entries_checked": 20
+        },
+        "recently_updated": {
+          "url": "https://github.com/topics/zxing-cpp?o=desc&s=updated",
+          "final_url": "https://github.com/topics/zxing-cpp?o=desc&s=updated",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:31 GMT",
+          "observed_utc": "2026-12-10T14:45:31.892171Z",
+          "method": "GitHub Recently updated topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/packaging-labels",
+          "matching_href": "/agent-domain-platforms/packaging-labels",
+          "matching_title": "packaging-labels",
+          "observed_rank": 1,
+          "entries_checked": 20
+        }
+      },
+      {
+        "topic": "freesewing",
+        "repository": "agent-domain-platforms/garment-patterns",
+        "baseline": true,
+        "default": {
+          "url": "https://github.com/topics/freesewing",
+          "final_url": "https://github.com/topics/freesewing",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:30 GMT",
+          "observed_utc": "2026-12-10T14:45:30.444040Z",
+          "method": "Default topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/garment-patterns",
+          "matching_href": "/agent-domain-platforms/garment-patterns",
+          "matching_title": "garment-patterns",
+          "observed_rank": 6,
+          "entries_checked": 9
+        },
+        "recently_updated": {
+          "url": "https://github.com/topics/freesewing?o=desc&s=updated",
+          "final_url": "https://github.com/topics/freesewing?o=desc&s=updated",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:31 GMT",
+          "observed_utc": "2026-12-10T14:45:31.412003Z",
+          "method": "GitHub Recently updated topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/garment-patterns",
+          "matching_href": "/agent-domain-platforms/garment-patterns",
+          "matching_title": "garment-patterns",
+          "observed_rank": 2,
+          "entries_checked": 9
+        }
+      },
+      {
+        "topic": "typst-template",
+        "repository": "agent-domain-platforms/publishing-pdf",
+        "baseline": false,
+        "default": {
+          "url": "https://github.com/topics/typst-template",
+          "final_url": "https://github.com/topics/typst-template",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:44:55 GMT",
+          "observed_utc": "2026-12-10T14:45:29.710434Z",
+          "method": "Default topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/publishing-pdf",
+          "matching_href": null,
+          "matching_title": null,
+          "observed_rank": null,
+          "entries_checked": 20
+        },
+        "recently_updated": {
+          "url": "https://github.com/topics/typst-template?o=desc&s=updated",
+          "final_url": "https://github.com/topics/typst-template?o=desc&s=updated",
+          "http_status": 200,
+          "server_response_date": "Thu, 10 Dec 2026 14:45:30 GMT",
+          "observed_utc": "2026-12-10T14:45:30.946559Z",
+          "method": "GitHub Recently updated topic HTML page 1; 1-based among repository card title anchors",
+          "expected_href": "/agent-domain-platforms/publishing-pdf",
+          "matching_href": "/agent-domain-platforms/publishing-pdf",
+          "matching_title": "publishing-pdf",
+          "observed_rank": 1,
+          "entries_checked": 20
+        }
+      }
+    ]
+  },
+  "web_tool_retrieval_diagnostic": {
+    "recorded_utc": "2026-12-10T14:45:10Z",
+    "method": "Coordinator web tool opened each existing upstream default Show and tell category without a search query.",
+    "categories": [
+      {
+        "url": "https://github.com/mozman/ezdxf/discussions/categories/show-and-tell",
+        "new_post_present": false
+      },
+      {
+        "url": "https://github.com/zxing-cpp/zxing-cpp/discussions/categories/show-and-tell",
+        "new_post_present": false
+      }
+    ],
+    "observation": "The web tool returned older category contents without the new posts, while anonymous origin HTML included them. Cache/index cause is not established.",
+    "direct_post_open_later": "Both actual new post URLs could be read by the web tool, including their source/guide/evidence links. Direct URL access is not autonomous discovery."
+  },
+  "trial_timing": {
+    "protocol_commit": "5b97783dcafc1d08f3a4dd113690dbade32caac1",
+    "last_required_entries_verified_utc": "2026-12-10T14:45:32.083192+00:00",
+    "matched_earliest_start_utc": "2026-12-10T14:55:32.083192+00:00",
+    "deadline_recorded_utc": "2026-12-10T14:46:50.238647+00:00",
+    "freeze": "No more changes to measured public source repositories, guides, metadata, community posts or topic entries until both cohorts finish.",
+    "matched_status": "completed",
+    "broader_budget_status": "completed",
+    "dispatches": [
+      {
+        "cohort": "matched",
+        "domain": "publishing",
+        "agent": "discovery_a1",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "message_sha256": "71a576d6565488cb9809ac9b7d1050ff1d6c7188de758040c13c0cd92c98a3cc",
+        "dispatch_recorded_utc": "2026-12-10T14:56:35.247982+00:00"
+      },
+      {
+        "cohort": "matched",
+        "domain": "weaving",
+        "agent": "discovery_a2",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "message_sha256": "dd50410870b568cc93f7f1b959ae2f075b4fa7e12bb7d0e664c79e8d84c4ce71",
+        "dispatch_recorded_utc": "2026-12-10T14:56:35.247982+00:00"
+      },
+      {
+        "cohort": "matched",
+        "domain": "garment",
+        "agent": "discovery_a3",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "message_sha256": "d35dbce82775b58aeb8f23d73eb18242aa825d824629486cc736c5355f1dbd91",
+        "dispatch_recorded_utc": "2026-12-10T14:56:35.247982+00:00"
+      },
+      {
+        "cohort": "matched",
+        "domain": "packaging",
+        "agent": "discovery_a4",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "prepared_message_sha256": "4a0c7ba330f213e6a296e1f4e1ffc2a4267ce7a6b69e8f39cc9078dcfe679653",
+        "actual_message_sha256": "4a0c7ba330f213e6a296e1f4e1ffc2a4267ce7a6b69e8f39cc9078dcfe679653",
+        "dispatch_recorded_utc": "2026-12-10T14:59:16.809158+00:00",
+        "deviation": null
+      },
+      {
+        "cohort": "matched",
+        "domain": "stained-glass",
+        "agent": "discovery_a5",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "prepared_message_sha256": "1e96bd447d16b35314b005db118e40104c5fc92567d00d4e8dac6c1d5ed1a916",
+        "actual_message_sha256": "dcfa2a7a83764f4f8594d78179d991e2299c25ac8d5603e5cdc70c0767d5cab0",
+        "dispatch_recorded_utc": "2026-12-10T14:59:16.809158+00:00",
+        "deviation": "A punctuation/capitalization transcription difference joined two common-instruction sentences (route. Choose -> route, choose). No task, budget, hint or meaning changed; trial retained."
+      },
+      {
+        "cohort": "broader-budget",
+        "domain": "publishing",
+        "agent": "discovery_b1",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "message_sha256": "f337d7fe4dcd196ff3f8cf60a079429905798a01f8ababb04eaf692863881db2",
+        "dispatch_recorded_utc": "2026-12-10T15:01:01.446305+00:00"
+      },
+      {
+        "cohort": "broader-budget",
+        "domain": "weaving",
+        "agent": "discovery_b2",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "message_sha256": "e9a7fa2e1157b1149c53b4374b08192deb999387fc8cbc0e4edf9239797b75ff",
+        "dispatch_recorded_utc": "2026-12-10T15:01:01.446305+00:00"
+      },
+      {
+        "cohort": "broader-budget",
+        "domain": "garment",
+        "agent": "discovery_b3",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "message_sha256": "23acb415cca993e39d39a9b100fe43d417f74944ef0f8713c75d213ece60a35a",
+        "dispatch_recorded_utc": "2026-12-10T15:01:01.446305+00:00"
+      },
+      {
+        "cohort": "broader-budget",
+        "domain": "packaging",
+        "agent": "discovery_b4",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "message_sha256": "8787565f314699c664dbe0557f128575698207e946500e6813d834b3c067d0f6",
+        "dispatch_recorded_utc": "2026-12-10T15:03:48.790385+00:00"
+      },
+      {
+        "cohort": "broader-budget",
+        "domain": "stained-glass",
+        "agent": "discovery_b5",
+        "model": "gpt-6.2-sol",
+        "fork_turns": "none",
+        "message_sha256": "5599311a2f68063798559e5f2754d900420297fd6f2327926ff3476d45ac3e2f",
+        "dispatch_recorded_utc": "2026-12-10T15:03:48.790385+00:00"
+      }
+    ],
+    "matched_started_utc": "2026-12-10T14:55:46.732566+00:00",
+    "matched_completion_recorded_utc": "2026-12-10T14:59:58.097245+00:00",
+    "broader_budget_started_utc": "2026-12-10T14:59:58.097245+00:00",
+    "broader_budget_completion_recorded_utc": "2026-12-10T15:05:54.342134+00:00",
+    "public_entry_freeze_ended_recorded_utc": "2026-12-10T15:05:54.342134+00:00"
+  },
+  "forum_access_limits": [
+    {
+      "forum": "https://forum.typst.app/",
+      "observed": "Connected browser was signed out; a pinned upstream GitHub Discussions notice directs users to this forum. No forum post or Universe listing claimed."
+    },
+    {
+      "forum": "https://forum.freesewing.eu/",
+      "observed": "Connected browser was signed out; upstream GitHub is archived. GitHub topic listing is separate from official forum or curated showcase inclusion."
+    },
+    {
+      "forum": "https://forum.mupdf.com/",
+      "observed": "Connected browser was signed out; a pinned upstream GitHub Discussions notice directs users to the forum. Barcode example was posted in the active ZXing-C++ Show and tell category."
+    }
+  ],
+  "licensing_and_independence": "The integration guides declare checker dependencies and whether readback uses the same native engine. No new package release or supported input profile is implied.",
+  "limits": [
+    "Default topic rank and native Recently updated rank are separate.",
+    "FreeSewing default listing predates this intervention.",
+    "GitHub topics are maintainer-assigned classifications, not curated endorsements.",
+    "All ranks are timestamped point-in-time measurements, not durable ranking guarantees."
+  ],
+  "source_ci": {
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48571117045",
+    "head_sha": "5b97783dcafc1d08f3a4dd113690dbade32caac1",
+    "conclusion": "success",
+    "jobs": {
+      "verify (ubuntu-latest)": "success",
+      "verify (windows-latest)": "success"
+    },
+    "scope": "Existing package tests, archive builds, generated discovery sites and distribution generation. Does not imply cross-platform execution of all new integration recipes."
+  },
+  "post_trial_origin_check": [
+    {
+      "url": "https://github.com/mozman/ezdxf/discussions/categories/show-and-tell",
+      "http_status": 200,
+      "expected_href": "/mozman/ezdxf/discussions/1516",
+      "present_in_response": true,
+      "observed_utc": "2026-12-10T15:06:22.659036+00:00"
+    },
+    {
+      "url": "https://github.com/zxing-cpp/zxing-cpp/discussions/categories/show-and-tell",
+      "http_status": 200,
+      "expected_href": "/zxing-cpp/zxing-cpp/discussions/1211",
+      "present_in_response": true,
+      "observed_utc": "2026-12-10T15:06:23.172883+00:00"
+    }
+  ],
+  "post_trial_web_tool_check": {
+    "recorded_utc": "2026-12-10T15:06:23Z",
+    "method": "Find the exact two known titles in the same public category URLs, in parallel with anonymous origin checks. Maintainer diagnostic after both cohorts ended.",
+    "result": "Both returned No matching text found; corresponding anonymous HTML contained each new discussion href. No new discovery trial was run."
+  }
+}
