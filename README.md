@@ -58,7 +58,7 @@ python -m venv .venv
 python -m pip install ./packages/weaving
 ```
 
-Garment is a separate Node package; follow [its instructions](packages/garment/README.md). The alpha 2 candidate contains Python wheels/source distributions, a Node package archive and complete source. GitHub source and Release publication are pending account authentication. This project does not claim publication on PyPI or npm.
+Garment is a separate Node package; follow [its instructions](packages/garment/README.md). The [immutable alpha 2 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2) contains Python wheels/source distributions, a Node package archive, complete source, a manifest and SHA256SUMS. Download the required archive and check its digest before installing. This project does not claim publication on PyPI or npm.
 
 ## Verification and boundaries
 

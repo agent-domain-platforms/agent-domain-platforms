@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "outcome": "passed",
+  "release": "v0.1.0-alpha.2",
+  "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2",
+  "source_commit": "2b6a8cfbd77b0eff4cebeac42ee713b96df0d9cd",
+  "verification_date_utc": "2026-12-10",
+  "runtimes": {
+    "os": "Windows x64",
+    "python": "3.12.0",
+    "node": "24.22.3",
+    "npm": "11.6.2",
+    "typst": "0.15.1"
+  },
+  "download": {
+    "anonymous": true,
+    "command": "curl.exe -q --fail --silent --show-error --location --proto =https --max-time 180 --output ./assets/FILENAME --write-out %{http_code} URL",
+    "manifest_comparison": "Exact SHA-256 and bytes against the consolidated release manifest",
+    "archive_count": 10,
+    "logs": {
+      "file": "20261210T012023527839Z/asset-verification.json",
+      "sha256": "fa4784d5e79febc756fa4c32f00439268da07b4bb3ef855ed5a734734319e62d"
+    },
+    "assets": [
+      {
+        "filename": "agent-domain-garment-0.1.0-alpha.2.tgz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490",
+        "expected_size": 41304,
+        "sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490",
+        "size": 41304,
+        "verified": true
+      },
+      {
+        "filename": "agent_domain_packaging-0.1.0a2-py3-none-any.whl",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_packaging-0.1.0a2-py3-none-any.whl",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "021d1793944cf931473f5312c93b5863a9d5f16244234ec6b1e6aa7136d1d030",
+        "expected_size": 40680,
+        "sha256": "021d1793944cf931473f5312c93b5863a9d5f16244234ec6b1e6aa7136d1d030",
+        "size": 40680,
+        "verified": true
+      },
+      {
+        "filename": "agent_domain_packaging-0.1.0a2.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_packaging-0.1.0a2.tar.gz",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "0404fbb6483d799affad978f48ef587e4ebd1adf270c7b31f3ae0e8c4d57bcdd",
+        "expected_size": 54162,
+        "sha256": "0404fbb6483d799affad978f48ef587e4ebd1adf270c7b31f3ae0e8c4d57bcdd",
+        "size": 54162,
+        "verified": true
+      },
+      {
+        "filename": "agent_domain_publishing-0.1.0a2-py3-none-any.whl",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_publishing-0.1.0a2-py3-none-any.whl",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "bc7cbb91f87fac594b4cc4b7041854bf4c8d251e36569afb7be1bccf5ba1ae30",
+        "expected_size": 40932,
+        "sha256": "bc7cbb91f87fac594b4cc4b7041854bf4c8d251e36569afb7be1bccf5ba1ae30",
+        "size": 40932,
+        "verified": true
+      },
+      {
+        "filename": "agent_domain_publishing-0.1.0a2.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_publishing-0.1.0a2.tar.gz",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "7021ecd6f25c25dc01bf8113a3c539d84515828f9ba04e43eeeec2794b3e00d9",
+        "expected_size": 50279,
+        "sha256": "7021ecd6f25c25dc01bf8113a3c539d84515828f9ba04e43eeeec2794b3e00d9",
+        "size": 50279,
+        "verified": true
+      },
+      {
+        "filename": "agent-domain-platforms-0.1.0-alpha.2-source.zip",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-platforms-0.1.0-alpha.2-source.zip",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "c398b74979662bc41b98abebe2f5bbed7e206fe2da9d71374fadd5e08c3a81bf",
+        "expected_size": 331400,
+        "sha256": "c398b74979662bc41b98abebe2f5bbed7e206fe2da9d71374fadd5e08c3a81bf",
+        "size": 331400,
+        "verified": true
+      },
+      {
+        "filename": "agent_domain_stained_glass-0.1.0a2-py3-none-any.whl",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_stained_glass-0.1.0a2-py3-none-any.whl",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "7c8be695db52665a9916207be0187e380e638dea56391ca3082b5bfc28c32e39",
+        "expected_size": 37366,
+        "sha256": "7c8be695db52665a9916207be0187e380e638dea56391ca3082b5bfc28c32e39",
+        "size": 37366,
+        "verified": true
+      },
+      {
+        "filename": "agent_domain_stained_glass-0.1.0a2.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_stained_glass-0.1.0a2.tar.gz",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "fb53d19a2fec62d9d75c297f1f04978b64885d30975c61672bb01e92bbcf60f2",
+        "expected_size": 47693,
+        "sha256": "fb53d19a2fec62d9d75c297f1f04978b64885d30975c61672bb01e92bbcf60f2",
+        "size": 47693,
+        "verified": true
+      },
+      {
+        "filename": "agent_domain_weaving-0.1.0a2-py3-none-any.whl",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_weaving-0.1.0a2-py3-none-any.whl",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "4ceaf716bfd107658a8fc0fcf19a0056912d7c0b0b3501f9589ae8a7f283c01b",
+        "expected_size": 28655,
+        "sha256": "4ceaf716bfd107658a8fc0fcf19a0056912d7c0b0b3501f9589ae8a7f283c01b",
+        "size": 28655,
+        "verified": true
+      },
+      {
+        "filename": "agent_domain_weaving-0.1.0a2.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_weaving-0.1.0a2.tar.gz",
+        "curl_exit": 0,
+        "http_status": "200",
+        "expected_sha256": "1eb1a9dbf9992504e6efa7ca79a96d7972c1cb5d349ada67ff85a1f1e9bbc979",
+        "expected_size": 37377,
+        "sha256": "1eb1a9dbf9992504e6efa7ca79a96d7972c1cb5d349ada67ff85a1f1e9bbc979",
+        "size": 37377,
+        "verified": true
+      }
+    ]
+  },
+  "installations": {
+    "publishing": {
+      "version": "0.1.0a2",
+      "install_command": "py -3.12 -I -m venv ./venv; ./venv/Scripts/python.exe -I -m pip install --disable-pip-version-check ./assets/agent_domain_publishing-0.1.0a2-py3-none-any.whl",
+      "capability_command": "adp-publishing capabilities",
+      "capability_matches_public_source": true,
+      "test_command": "./venv/Scripts/python.exe -I -B -m unittest discover -s ./release-source/packages/publishing/tests -v",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "checked_export": "PDF",
+      "logs": {
+        "installation": {
+          "file": "20261210T012023527839Z/publishing/01-install.json",
+          "sha256": "7d83f737e35d3237b2ebc063fb6650be454f638343410be0b954af8238d383c1"
+        },
+        "capability": {
+          "file": "20261210T012023527839Z/publishing/05-cli-capabilities.json",
+          "sha256": "27b3e5904a448090de65b191a04e2047ce7c7e3186a9cdc3995cb81771260e86"
+        },
+        "tests": {
+          "file": "20261210T012023527839Z/publishing/06-installed-tests.json",
+          "sha256": "a0e4c5b5535db829713c3c24f7700c9949117af14ba37a54f7020f7b1e01f59f"
+        }
+      }
+    },
+    "weaving": {
+      "version": "0.1.0a2",
+      "install_command": "py -3.12 -I -m venv ./venv; ./venv/Scripts/python.exe -I -m pip install --disable-pip-version-check ./assets/agent_domain_weaving-0.1.0a2-py3-none-any.whl",
+      "capability_command": "adp-weaving capabilities",
+      "capability_matches_public_source": true,
+      "test_command": "./venv/Scripts/python.exe -I -B -m unittest discover -s ./release-source/packages/weaving/tests -v",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "checked_export": "WIF",
+      "logs": {
+        "installation": {
+          "file": "20261210T012023527839Z/weaving/01-install.json",
+          "sha256": "646b08c002d27adce436661d9defab724400079d2e6c62460500497b119c0ec3"
+        },
+        "capability": {
+          "file": "20261210T012023527839Z/weaving/05-cli-capabilities.json",
+          "sha256": "d953b51e1e79256601e83518552f8dd14f954592e42fb1a33ad5ec58bb323903"
+        },
+        "tests": {
+          "file": "20261210T012023527839Z/weaving/06-installed-tests.json",
+          "sha256": "f92e456f6a0bda8d050c1ad5fcd255bdab671cb84346b25d3d9cc95eb32e3b5d"
+        }
+      }
+    },
+    "garment": {
+      "version": "0.1.0-alpha.2",
+      "install_command": "npm install --no-audit --no-fund ./assets/agent-domain-garment-0.1.0-alpha.2.tgz",
+      "capability_command": "adp-garment capability",
+      "capability_matches_public_source": true,
+      "test_command": "node --test --test-reporter=tap ./node_modules/agent-domain-garment/test/*.test.mjs",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "checked_export": "SVG and JSON",
+      "logs": {
+        "installation": {
+          "file": "20261210T012156618057Z/garment/01-install.json",
+          "sha256": "090da4e8b5bab7a81fc05532566c7c65b82f2356334ed101182e441a7d2707f4"
+        },
+        "capability": {
+          "file": "20261210T012156618057Z/garment/05-cli-capabilities.json",
+          "sha256": "76f1c4da3da5487b22a03264b1bb214c13a839765894e89c0aacb7db70b10a98"
+        },
+        "tests": {
+          "file": "20261210T012156618057Z/garment/06-installed-tests.json",
+          "sha256": "7ddac4349f73528333ee93cd2ba03911061a84d753d3f6b1c760d4e2e75a2e66"
+        }
+      }
+    },
+    "packaging": {
+      "version": "0.1.0a2",
+      "install_command": "py -3.12 -I -m venv ./venv; ./venv/Scripts/python.exe -I -m pip install --disable-pip-version-check ./assets/agent_domain_packaging-0.1.0a2-py3-none-any.whl",
+      "capability_command": "adp-packaging describe",
+      "capability_matches_public_source": true,
+      "test_command": "./venv/Scripts/python.exe -I -B -m unittest discover -s ./release-source/packages/packaging/tests -v",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "checked_export": "PDF and EAN-13 rendered pixels",
+      "logs": {
+        "installation": {
+          "file": "20261210T012120598962Z/packaging/01-install.json",
+          "sha256": "34798a1bafdeab51b4e6ba11fbc98c35ae043e04768649145ec4d6059ae479f7"
+        },
+        "capability": {
+          "file": "20261210T012120598962Z/packaging/05-cli-capabilities.json",
+          "sha256": "fb500090f5eb5f4189b17e9a97502f2a58c02572828bfa7085837100955bd2b3"
+        },
+        "tests": {
+          "file": "20261210T012120598962Z/packaging/06-installed-tests.json",
+          "sha256": "08a68951b37c8af6820163212c2566f37c66ffb215700dac2da6fa1783275485"
+        }
+      }
+    },
+    "stained-glass": {
+      "version": "0.1.0a2",
+      "install_command": "py -3.12 -I -m venv ./venv; ./venv/Scripts/python.exe -I -m pip install --disable-pip-version-check ./assets/agent_domain_stained_glass-0.1.0a2-py3-none-any.whl",
+      "capability_command": "adp-stained-glass capabilities",
+      "capability_matches_public_source": true,
+      "test_command": "./venv/Scripts/python.exe -I -B -m unittest discover -s ./release-source/packages/stained-glass/tests -v",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "checked_export": "SVG and DXF",
+      "logs": {
+        "installation": {
+          "file": "20261210T012023527839Z/stained-glass/01-install.json",
+          "sha256": "da0a154da16bc0fe13123a592450b9426a755ddc9679c82a62e1a33f64febe12"
+        },
+        "capability": {
+          "file": "20261210T012023527839Z/stained-glass/05-cli-capabilities.json",
+          "sha256": "596192afc347ca9220fd9a71fdbfcce295ecedee1c5527e9d0f54616572deefb"
+        },
+        "tests": {
+          "file": "20261210T012023527839Z/stained-glass/06-installed-tests.json",
+          "sha256": "b0a9eac133aa6af785b81222162de432747c012170c1d6c2625b172754e593f8"
+        }
+      }
+    }
+  },
+  "total_tests_passed": 33,
+  "additional_stained_glass_public_workflow": {
+    "result": "passed",
+    "fixture": "release-source/packages/stained-glass/examples/two-rectangles.json",
+    "command_sequence": [
+      "init --model two-rectangles.json",
+      "move-seam --base BASE --seam seam-1 --x 80",
+      "validate --candidate MOVED --material-max amber=4200 --material-max blue=6000",
+      "commit --candidate MOVED --validation FAILED_VALIDATION",
+      "reassign-material --base MOVED --piece left --material blue",
+      "commit --candidate REASSIGNED --validation FAILED_VALIDATION",
+      "validate --candidate REASSIGNED --material-max amber=4200 --material-max blue=6000",
+      "commit --candidate REASSIGNED --validation PASSED_VALIDATION",
+      "replay identical commit",
+      "status --operation-id COMMIT_ID",
+      "export --ref COMMITTED --format svg",
+      "export --ref COMMITTED --format dxf"
+    ],
+    "passed_properties": [
+      "initial HEAD preserved after failed and stale validation",
+      "exact commit replay and same stored receipt",
+      "100 by 60 mm closed panel, seam at x=80 mm, zero gap/overlap",
+      "left and right areas 4800 and 1200 square millimetres; both blue"
+    ],
+    "exports": {
+      "svg": {
+        "file": "20261210T012023527839Z/stained-glass/material-recovery.svg",
+        "sha256": "652d9c64158027bc129b0df5836606b27ed01996d94a5b153f0834cb6b219371"
+      },
+      "dxf": {
+        "file": "20261210T012023527839Z/stained-glass/material-recovery.dxf",
+        "sha256": "e79338ef08325d7d8ebc0dfc7402a4363a04a2ed626135ab0b3db9df6546a48d"
+      }
+    },
+    "parser_result": {
+      "file": "20261210T012023527839Z/stained-glass/example-independent-exports.json",
+      "sha256": "24c22d693d36595cddb6b1d5751f85310b35580356a5d708ddbd826eb64de404"
+    },
+    "command_logs": [
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-01-init.json",
+        "sha256": "0182a2c026e522d2cf0d4b9334b0f46ea3acfe607723e7120455db5a7520649e"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-02-inspect.json",
+        "sha256": "95e9b54d480d65cff7fb72724e17f4614db3896791a41d932b2a1245472370e2"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-03-move-seam.json",
+        "sha256": "84fe48887b75a850b54098217cae5b15714386f4b3048fc01d025456747464df"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-04-validate.json",
+        "sha256": "6a6590dcfca839fb3c76f406e294288215fd64f37e0c52e41f3483196a27d92d"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-05-commit.json",
+        "sha256": "c12a86bdf3072ccc7f0ddcc9ad9102d83e1f95b707fb1f3547f84d69ada9ab44"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-06-inspect.json",
+        "sha256": "95e9b54d480d65cff7fb72724e17f4614db3896791a41d932b2a1245472370e2"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-07-reassign-material.json",
+        "sha256": "7a0fbe8d7089fef228ffd0fc10b9ca2fbee0657ce1ceab4f50beb5bc424a875c"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-08-commit.json",
+        "sha256": "f8fc71a1eebeb5dee79de3c32cabb946515d87fd53d69dd1a07a346edee62f1e"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-09-inspect.json",
+        "sha256": "95e9b54d480d65cff7fb72724e17f4614db3896791a41d932b2a1245472370e2"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-10-validate.json",
+        "sha256": "6d0e7165e3ecc81e572c0d78f6ddc86e64514dedbba988d1094ce488ce3bb1e8"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-11-commit.json",
+        "sha256": "93dd215b5180b1a98f80acbdfad08f4854eb312d5425df97f0fcc970019009d5"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-12-commit.json",
+        "sha256": "93dd215b5180b1a98f80acbdfad08f4854eb312d5425df97f0fcc970019009d5"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-13-status.json",
+        "sha256": "6d70b1fb049453d86f82417bd47a1de7b9f73bff3fd46f91e73ced90eeb59ff0"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-14-inspect.json",
+        "sha256": "15cf85c150df31ec9ae2a3346f53c2cf30ce2033d3021097e6b40feb7526d8d3"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-15-area.json",
+        "sha256": "6271a3623a2b7e05600394262a3eb0368601741c5f6b87eaa444677f39c3e067"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-16-export.json",
+        "sha256": "2ab53401b0d459d6668aa977b725caf2cc74dffcb323afbc58ad9d467fe18727"
+      },
+      {
+        "file": "20261210T012023527839Z/stained-glass/example-17-export.json",
+        "sha256": "83f3d8c871f14dee52cb9f2a9ac69a22277b6cae1d0c3ae317670f486844a240"
+      }
+    ]
+  },
+  "expected_product_rejections": [
+    {
+      "domain": "garment",
+      "input": "waistToFloor 1201 mm",
+      "error": "INVALID_INPUT"
+    },
+    {
+      "domain": "weaving",
+      "input": "WIF with liftplan or dual representation",
+      "error": "UNSUPPORTED_LIFTPLAN_OR_DUAL"
+    },
+    {
+      "domain": "packaging",
+      "input": "hidden required copy, unknown ApprovalSpec version or keys",
+      "error": "UNSUPPORTED_INPUT"
+    },
+    {
+      "domain": "stained-glass",
+      "input": "non-mm units or piece holes",
+      "error": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "domain": "stained-glass",
+      "input": "commit after amber area reaches 4800 mm² against the 4200 mm² maximum",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "domain": "stained-glass",
+      "input": "commit reassigned candidate using the earlier candidate's validation",
+      "error": "VALIDATION_MISMATCH"
+    }
+  ],
+  "harness_attempts": [
+    {
+      "domain": "packaging",
+      "issued": "adp-packaging --version",
+      "exit": 2,
+      "response": "INVALID_ARGUMENT",
+      "reason": "The CLI exposes the version through its documented describe command.",
+      "recovery": "Fresh installation, documented describe, and 5 passing workflow tests.",
+      "log": {
+        "file": "20261210T012023527839Z/packaging/04-cli-version.json",
+        "sha256": "0a23525f2c9af4ebd82257f798ed7b05d947e53016ca9375cf7dbeaa17bdab22"
+      }
+    },
+    {
+      "domain": "garment",
+      "issued": "node --test ./node_modules/agent-domain-garment/test/*.test.mjs",
+      "exit": 0,
+      "reason": "The harness expected a TAP prefix but received the default spec reporter marker; raw output showed 4 passing tests, 0 failures and 0 skips.",
+      "recovery": "A follow-up invocation explicitly selected the TAP reporter and confirmed 4 passing tests.",
+      "log": {
+        "file": "20261210T012023527839Z/garment/06-installed-tests.json",
+        "sha256": "65a84378500ce615039a3ec38f6e6f16a078f0ce1c86cc3a03f7d4c2b2407a4c"
+      }
+    }
+  ],
+  "limitations": [
+    "Python source distributions were downloaded and hash-verified. Installed Python verification used wheels.",
+    "Fresh installations and workflows were run on Windows x64.",
+    "Archive tests and synthetic examples do not measure discovery, adoption, or physical fabrication."
+  ]
+}

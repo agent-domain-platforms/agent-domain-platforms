@@ -1,0 +1,95 @@
+{
+  "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.1",
+  "source_commit": "59b7593d5ee60d50cad934a60d33ce69cabeb1a3",
+  "anonymous_downloads": [
+    {
+      "name": "agent-domain-garment-0.1.0-alpha.1.tgz",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent-domain-garment-0.1.0-alpha.1.tgz",
+      "size_bytes": 36323,
+      "sha256": "5c8051ed5e5c0d4ea6a9f3c5e2a126735de385eb2dfdbe700981b4439a7dd3cb"
+    },
+    {
+      "name": "agent_domain_packaging-0.1.0a1-py3-none-any.whl",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent_domain_packaging-0.1.0a1-py3-none-any.whl",
+      "size_bytes": 39418,
+      "sha256": "df32729ed89e273576359635fede7ce463bd1d2418aa31d55a5d4ce7949006af"
+    },
+    {
+      "name": "agent_domain_packaging-0.1.0a1.tar.gz",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent_domain_packaging-0.1.0a1.tar.gz",
+      "size_bytes": 46552,
+      "sha256": "383a8b2495aa1c24e04febea6fe816b8d470560c36b0ff28421a8af788ac0b41"
+    },
+    {
+      "name": "agent_domain_publishing-0.1.0a1-py3-none-any.whl",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent_domain_publishing-0.1.0a1-py3-none-any.whl",
+      "size_bytes": 37710,
+      "sha256": "e1f8038d5d86ba77d7b21d572c24a0b92a84f0ac7a8d91ff9b8b461457a21091"
+    },
+    {
+      "name": "agent_domain_publishing-0.1.0a1.tar.gz",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent_domain_publishing-0.1.0a1.tar.gz",
+      "size_bytes": 42965,
+      "sha256": "431287896b847a01a5ebc5e308b937bf64f610df854ee7c6f5e4efc54a11b0b1"
+    },
+    {
+      "name": "agent-domain-platforms-0.1.0-alpha.1-source.zip",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent-domain-platforms-0.1.0-alpha.1-source.zip",
+      "size_bytes": 246694,
+      "sha256": "23ef580fa7be50cdc5bbf50750a35fc5fca3d4c745caf6f8e570bc1a731a9623"
+    },
+    {
+      "name": "agent_domain_stained_glass-0.1.0a1-py3-none-any.whl",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent_domain_stained_glass-0.1.0a1-py3-none-any.whl",
+      "size_bytes": 34380,
+      "sha256": "fe4f99af1503e063fe3525d416da99f37dd9466875ebfdb7eed5a841111968af"
+    },
+    {
+      "name": "agent_domain_stained_glass-0.1.0a1.tar.gz",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent_domain_stained_glass-0.1.0a1.tar.gz",
+      "size_bytes": 39914,
+      "sha256": "4a486b955090e0003df17a1289de2b24f8eb67fd570de973f12be061aa338db5"
+    },
+    {
+      "name": "agent_domain_weaving-0.1.0a1-py3-none-any.whl",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent_domain_weaving-0.1.0a1-py3-none-any.whl",
+      "size_bytes": 26553,
+      "sha256": "51972eadac963a1887ae83242f18f4c846c6d6b15a7e3b1a731a96580923094e"
+    },
+    {
+      "name": "agent_domain_weaving-0.1.0a1.tar.gz",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.1/agent_domain_weaving-0.1.0a1.tar.gz",
+      "size_bytes": 30713,
+      "sha256": "1038a489237120bd3a2d287fa14c901d49ab54911f4bfb0dcde0ad8b2408399b"
+    }
+  ],
+  "fresh_installs": [
+    {
+      "domain": "publishing",
+      "artifact": "agent_domain_publishing-0.1.0a1-py3-none-any.whl",
+      "capability_exit_status": 0
+    },
+    {
+      "domain": "weaving",
+      "artifact": "agent_domain_weaving-0.1.0a1-py3-none-any.whl",
+      "capability_exit_status": 0
+    },
+    {
+      "domain": "packaging",
+      "artifact": "agent_domain_packaging-0.1.0a1-py3-none-any.whl",
+      "capability_exit_status": 0
+    },
+    {
+      "domain": "stained-glass",
+      "artifact": "agent_domain_stained_glass-0.1.0a1-py3-none-any.whl",
+      "capability_exit_status": 0
+    },
+    {
+      "domain": "garment",
+      "artifact": "agent-domain-garment-0.1.0-alpha.1.tgz",
+      "capability_exit_status": 0
+    }
+  ],
+  "python": "3.12.0",
+  "node": "v24.22.3"
+}

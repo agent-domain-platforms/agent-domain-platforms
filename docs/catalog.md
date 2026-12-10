@@ -26,6 +26,6 @@ The alpha 2 additions connect card placement, warp threading, waist-to-floor mea
 
 ## Evidence and distribution
 
-The current candidate versions are Python `0.1.0a2` and Node `0.1.0-alpha.2`. Install only the package needed, following its README. GitHub source and Release publication are pending authentication; registry publication is not claimed.
+The current prerelease versions are Python `0.1.0a2` and Node `0.1.0-alpha.2`. Install only the package needed, following its README. [Download the immutable GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2) and verify the archive against its SHA256SUMS. Source is public in this repository; registry publication is not claimed.
 
 [Verification](verification.md), [consumer trial results](alpha2-consumer-results.md) and the [evaluation protocol](alpha2-evaluation-protocol.md) separate internal checks, installed-package usability and public discovery. Named-package consumer trials do not show that an agent can find or prefer the project on the open web. Manufacturing suitability and general interchange require separate evidence.

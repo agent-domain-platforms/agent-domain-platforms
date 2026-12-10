@@ -1,12 +1,12 @@
 # Alpha 2 verification
 
-Verification date: 2026-12-10, Asia/Seoul. Candidate: `0.1.0-alpha.2`; Python packages use `0.1.0a2`.
+Verification date: 2026-12-10, Asia/Seoul. Prerelease: `0.1.0-alpha.2`; Python packages use `0.1.0a2`.
 
 ## Integrated source checks
 
 The repository command `python tools/release.py check` completed with exit code 0 on Windows, Python 3.12.0 and Node.js 24.22.3. It ran **33 tests with no failures or skips** after the consumer-reported help and SVG-description fixes. Python packages used separate environments; garment used the checked-in dependency lockfile. Publishing used Typst 0.15.1 and the digest-pinned Noto Sans KR font.
 
-The [check summary](alpha2-check-results.json) records the condition and retained log digest. The [build comparison](alpha2-build-equivalence.json) records all nine consolidated package archives: each has the same file names and member bytes as its final package-level candidate. Container metadata can change an archive's outer digest. This does not replace the pending public download and install check.
+The [check summary](alpha2-check-results.json) records the condition and retained log digest. The [build comparison](alpha2-build-equivalence.json) records all nine consolidated package archives: each has the same file names and member bytes as its final package-level candidate. Container metadata can change an archive's outer digest. This does not replace the separate public download and install check.
 
 | Package | Tests | Added behavior and checked invariants |
 | --- | --- | --- |
@@ -46,9 +46,13 @@ python tools/release.py build
 
 Package READMEs describe individual workflows, non-editable archive installation and runtime constraints. Only synthetic fixtures and declared redistributable material belong to the release. Research corpora, restricted PDFs, fonts, runtimes, caches and dependency trees are excluded.
 
-## Outstanding public release evidence
+## Public release evidence
 
-GitHub source upload, Windows/Ubuntu hosted CI and GitHub Release archives are pending authentication. Candidate archive installation is not a public-download check. Publication requires downloading the actual release assets, checking their digests and installing them in fresh environments.
+Source commit `2b6a8cfbd77b0eff4cebeac42ee713b96df0d9cd` passed the [hosted Windows and Ubuntu checks and package builds](https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48446674233), with 33 tests and no failures or skips on each OS. The [immutable GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2) was published on 2026-12-10 at 10:20 KST. It contains ten payload archives plus a manifest and SHA256SUMS. All uploaded digests matched the local files before publication. The [release record](github-release-results.json) links both versions and their exact-commit hosted gates.
+
+The [anonymous download and installed-package record](github-alpha2-download-check.json) reports matching sizes and SHA-256 for all ten public payloads. Four wheels were installed into separate fresh Python 3.12 environments; the Node archive was installed into a new Node.js 24 consumer project. All five installed capability cards matched the public source ZIP, and all 33 installed workflow tests passed. The corrected stained-glass wheel passed the full 15-test suite in this condition, plus a separate material-recovery replay with independent SVG/DXF parsing. The four Python source distributions were hash-verified, not installed in this check.
+
+Two verification-harness mistakes are retained: an unsupported packaging `--version` call was replaced by the documented `describe` command, and the garment reporter parser initially failed to recognize Node's successful default summary. The original garment run already passed four tests; a subsequent TAP run also passed. These are not additional test cases or hidden product failures. This is installed regression and example verification, separate from the independent consumer trials above. [Public documentation and release links](github-alpha2-linkcheck.json) were also checked anonymously.
 
 The [evaluation protocol](alpha2-evaluation-protocol.md) requires a separate public, name-free discovery and selection trial for each domain after publication. Those trials have not run. External directory submission, acceptance, indexing, discovery, selection and successful execution will be reported separately.
 

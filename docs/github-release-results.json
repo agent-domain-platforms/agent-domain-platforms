@@ -1,0 +1,51 @@
+{
+  "checked_date_kst": "2026-12-10",
+  "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+  "releases": [
+    {
+      "tag": "v0.1.0-alpha.2",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2",
+      "published_at_utc": "2026-12-10T01:20:14Z",
+      "immutable": true,
+      "prerelease": true,
+      "draft": false,
+      "payload_archives": 10,
+      "metadata_assets": 2
+    },
+    {
+      "tag": "v0.1.0-alpha.1",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.1",
+      "published_at_utc": "2026-12-10T01:19:19Z",
+      "immutable": true,
+      "prerelease": true,
+      "draft": false,
+      "payload_archives": 10,
+      "metadata_assets": 2
+    }
+  ],
+  "hosted_ci": [
+    {
+      "version": "0.1.0-alpha.1",
+      "commit": "59b7593d5ee60d50cad934a60d33ce69cabeb1a3",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48446656397",
+      "operating_systems": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "status": "success",
+      "tests_per_os": 26
+    },
+    {
+      "version": "0.1.0-alpha.2",
+      "commit": "2b6a8cfbd77b0eff4cebeac42ee713b96df0d9cd",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48446674233",
+      "operating_systems": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "status": "success",
+      "tests_per_os": 33,
+      "retained_log_sha256": "c22d95eb267a7381c6e5b2f72485fdde63b5b7fc9f004df72ee1278b553b5901"
+    }
+  ]
+}

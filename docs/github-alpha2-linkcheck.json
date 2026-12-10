@@ -1,0 +1,109 @@
+{
+  "checked_utc": "2026-12-10T01:21:15.835201+00:00",
+  "anonymous": true,
+  "passed": true,
+  "release": {
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2",
+    "api_http_status": 200,
+    "id": 476040981,
+    "immutable": true,
+    "draft": false,
+    "prerelease": true
+  },
+  "main_commit": "2b6a8cfbd77b0eff4cebeac42ee713b96df0d9cd",
+  "links": [
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.2/packages/publishing",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.2/packages/publishing/README.md#install-locally",
+      "http_status": 200,
+      "anchor_present": true,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.2/packages/publishing/README.md#compose-the-json-commands",
+      "http_status": 200,
+      "anchor_present": true,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.2/packages/publishing/src/agent_domain_publishing/capability.json",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.2/docs/platforms/publishing.md",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.2/docs/alpha2-consumer-results.md#publishing-trial-1",
+      "http_status": 200,
+      "anchor_present": true,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.2/packages/publishing/THIRD_PARTY_NOTICES.md",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/catalog.md",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/publishing.md",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/weaving.md",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/garment.md",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/packaging.md",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    },
+    {
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/stained-glass.md",
+      "http_status": 200,
+      "anchor_present": null,
+      "verified": true
+    }
+  ],
+  "wheel": {
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent_domain_publishing-0.1.0a2-py3-none-any.whl",
+    "http_status": 200,
+    "size": 40932,
+    "expected_size": 40932,
+    "sha256": "bc7cbb91f87fac594b4cc4b7041854bf4c8d251e36569afb7be1bccf5ba1ae30",
+    "expected_sha256": "bc7cbb91f87fac594b4cc4b7041854bf4c8d251e36569afb7be1bccf5ba1ae30",
+    "verified": true
+  }
+}
