@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find, compare and install a domain platform | Agent Domain Platforms</title>
+<meta name="description" content="Search by task, compare supported profiles, preview optional Skills and install verified domain packages.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../">Agent Domain Platforms</a>
+  <a href="../catalog.json">JSON catalog</a>
+  <a href="../discovery/">Find and install</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article><h1>Find, compare and install a domain platform</h1><p>Start with the task and its input constraints. This project provides five experimental domain platforms with composable operations, revisioned state and failure recovery. The first supported profiles are deliberately limited. A task page or Skill is an entry point to that platform, not an additional capability or a requirement to follow one fixed workflow.</p>
+<h2>Search without a project name</h2>
+<p>GitHub repository search is one available discovery route. Choose keywords from the input format and the operation you need. The examples below are maintainer-provided navigation aids, not evidence of independent discovery:</p>
+<pre><code class="language-sh">gh search repos weaving WIF drawdown --limit 10 --json fullName,description,url
+gh search repos PDF product cards --limit 10 --json fullName,description,url
+gh search repos Sandy sewing patterns --limit 10 --json fullName,description,url
+gh search repos EAN-13 SVG labels --limit 10 --json fullName,description,url
+gh search repos stained-glass SVG DXF --limit 10 --json fullName,description,url
+</code></pre>
+<p>In GitHub CLI 2.106.1, separate arguments search multiple keywords; a single quoted argument containing spaces searches a phrase. For example, <code>gh search repos weaving WIF drawdown</code> and <code>gh search repos "weaving WIF drawdown"</code> are different queries. The latter returned no results in our diagnostic, while the former returned two, including this repository. Default repository search covers the name, description and topics. Add <code>--match name,description,readme</code> if you want README content; this also changes the candidate set and ranking. Check multiple relevant candidates and retain empty results and errors. <a href="https://cli.github.com/manual/gh_search_repos">GitHub CLI reference</a> · <a href="https://github.com/cli/cli/blob/v2.106.1/pkg/cmd/search/repos/repos.go">Versioned CLI examples</a> · <a href="https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories">GitHub search fields</a></p>
+<p>GitHub Skills and skills.sh are additional potential entry points. Published files, a successful installation, and a directly accessible detail page do not establish inclusion in either search index. As of our December 10 checks, repository search could return this project for some task queries; the Skill searches we tested did not. Do not interpret an empty Skill search as a profile-fit assessment. <a href="https://cli.github.com/manual/gh_skill_search">GitHub skill search</a> · <a href="https://skills.sh/docs/faq">skills.sh listing FAQ</a></p>
+<p>Our <code>skills/&lt;name&gt;/SKILL.md</code> paths are supported by GitHub CLI. A diagnostic against its underlying code-search API returned <code>incomplete_results: true</code> with zero hits for both the skills and the repository's known README. The cause and recovery time of that incomplete index response remain unknown; publishing again is not an established fix. The repository search route does not depend on those Skill results. <a href="https://github.com/cli/cli/blob/v2.106.1/internal/skills/discovery/discovery.go#L466-L482">CLI path rules</a> · <a href="https://docs.github.com/en/rest/search/search#timeouts-and-incomplete-results">GitHub incomplete search results</a></p>
+<h2>Compare the supported profile before installation</h2>
+<ul>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/publishing.md">Publishing: fixed A4 product cards</a>. Structured records and approved images; no arbitrary source-PDF editing or flowing multi-page tables.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/weaving.md">Weaving: four-shaft WIF edits</a>. Explicit threading, tie-up and single-treadle picks, with byte-preserving edits and repeating floats; no eight-shaft or liftplan profile.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/garment.md">Garment: FreeSewing Sandy patterns</a>. Half-circle skirt with a straight waistband, regeneration and seam checks; no general CAD import or physical-fit certification.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/packaging.md">Packaging: one-panel EAN-13 labels</a>. Supported Helvetica SVG and separate approval specification; rendered bounds and digital barcode verification, not print certification.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/stained-glass.md">Stained glass: two rectangular pieces</a>. Shared seam and material-area checks with SVG/DXF export; no curved pieces or source-PDF import.</li>
+</ul>
+<p>For automated routing, read the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">JSON catalog</a>. Each task carries selection hints, exclusions, prerequisites, exact release URLs, checksums, installation arguments and the versioned capability URL. Compare those constraints with the task before retrieving or executing a package. A mismatch is a reason to select another tool.</p>
+<h2>Preview a Skill or use the package directly</h2>
+<p>The platform CLI works without installing a Skill. The five <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.0/skills">Skill guides</a> supply fit checks and operational guidance for compatible agent hosts. A version-pinned example for Codex is:</p>
+<pre><code class="language-sh">gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.0
+gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.0 --agent codex --scope project
+</code></pre>
+<p>Choose the matching host and project scope. Installing a Skill installs guidance; install the selected domain package and its prerequisites separately using that task's release instructions. Verify the archive SHA-256, query its capabilities, and use a fresh local workspace. Resolve the operation and evidence references returned by the CLI rather than inventing IDs. Keep the last accepted revision until the candidate has passed its required checks. Independently inspect the delivered output.</p>
+<h2>Evidence and limits</h2>
+<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery-recovery-protocol.json">published evaluation protocol</a> separates general web discovery, GitHub-assisted discovery, supplied-candidate checks, installation and execution. Tests are maintainer-run and use synthetic tasks. Search rankings and indexing vary over time. None of these checks measures independent organic adoption.</p></article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../llms.txt">Plain-text index</a>
+  <a href="../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

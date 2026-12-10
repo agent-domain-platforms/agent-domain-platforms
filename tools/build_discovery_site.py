@@ -53,14 +53,17 @@ class RepositoryLinks(Treeprocessor):
             link.set("href", urlunsplit(target._replace(query=destination.query, fragment=destination.fragment)))
 
 
-def task_guide(domain):
-    source = Path(f"docs/tasks/{domain}.md")
+def render_guide(source):
     title, body = (ROOT / source).read_text(encoding="utf-8-sig").split("\n", 1)
     if not title.startswith("# "):
         raise ValueError(f"{source} must start with a level-one heading")
     renderer = Markdown(extensions=["fenced_code"])
     renderer.treeprocessors.register(RepositoryLinks(source), "repository_links", 5)
     return title[2:].strip(), renderer.convert(body)
+
+
+def task_guide(domain):
+    return render_guide(Path(f"docs/tasks/{domain}.md"))
 
 
 def write(path, content):
@@ -94,6 +97,7 @@ def page(title, description, url, content, relative_root, app=None):
 <header class="shell"><nav aria-label="Main navigation">
   <a href="{relative_root}">{NAME}</a>
   <a href="{relative_root}catalog.json">JSON catalog</a>
+  <a href="{relative_root}discovery/">Find and install</a>
   <a href="{REPO}">GitHub</a>
 </nav></header>
 <main class="shell" id="main">
@@ -102,6 +106,7 @@ def page(title, description, url, content, relative_root, app=None):
 <footer class="shell">
   <a href="{LICENSE}">Apache-2.0</a>
   <a href="{relative_root}llms.txt">Plain-text index</a>
+  <a href="{relative_root}sitemap.xml">Sitemap</a>
 </footer>
 </body>
 </html>
@@ -219,13 +224,14 @@ def write_indexes(index, entries):
         "",
         "## Reference",
         "",
+        f"- [Find, compare and install]({BASE}discovery/)",
         f"- [Discovery catalog]({BASE}catalog.json)",
         f"- [Capability index]({INDEX})",
         f"- [Source repository]({REPO})",
     ]
     write("llms.txt", "\n".join(lines) + "\n")
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for url in [BASE, *(entry["url"] for entry in entries)]:
+    for url in [BASE, f"{BASE}discovery/", *(entry["url"] for entry in entries)]:
         ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = url
     ElementTree.indent(sitemap)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n' + ElementTree.tostring(sitemap, encoding="unicode") + "\n")
@@ -265,6 +271,12 @@ def main():
     index = json.loads((ROOT / "capabilities.json").read_text(encoding="utf-8-sig"))
     entries = [write_task(platform, args.skill_ref) for platform in index["platforms"]]
     write_home(entries)
+    title, body = render_guide(Path("docs/discovery.md"))
+    write("discovery/index.html", page(
+        f"{title} | {NAME}",
+        "Search by task, compare supported profiles, preview optional Skills and install verified domain packages.",
+        f"{BASE}discovery/", f"<article><h1>{escape(title)}</h1>{body}</article>", "../",
+    ))
     write_indexes(index, entries)
     write("site.css", STYLE)
     if args.check:

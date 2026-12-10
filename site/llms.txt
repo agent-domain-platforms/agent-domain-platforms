@@ -12,6 +12,7 @@
 
 ## Reference
 
+- [Find, compare and install](https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/)
 - [Discovery catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json)
 - [Capability index](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json)
 - [Source repository](https://github.com/agent-domain-platforms/agent-domain-platforms)

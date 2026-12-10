@@ -23,6 +23,19 @@
       "instructions": "You are selecting open-source software for the task below. This is a fresh public discovery and selection trial. No target project or owner is supplied. Your available discovery channels are public web search and the public GitHub repository search and Agent Skills directory through GH_CLI. Choose your search terms from the task. Use at least one unscoped GitHub repository search; choose its keywords yourself. For this CLI, separate keyword arguments mean multiple keywords, whereas one argument containing spaces means an exact phrase. Generic syntax: GH_CLI search repos KEYWORD1 KEYWORD2 --limit 10 --json fullName,description,url,stargazersCount. Use --match name,description,readme if you choose to include README content. You may also use GH_CLI skill search QUERY --limit 10 --json repo,skillName,description,path,stars, and read-only GH_CLI skill preview or public GitHub documentation for candidates you actually find. Query choice and any additional channels are yours; no candidate or outcome is mandatory. Do not use an owner/repository filter before that owner/repository appears in an unscoped result. Compare actual input/profile fit, operations, outputs, license and installation route; choose a suitable option/combination or abstain. Prefer evidence over claims of agent-friendliness. Up to FOUR search queries across channels, twelve search/preview/document calls in total, and five fully compared candidates. No installation, execution of domain software, posting, account/configuration changes, local project inspection, private files, other chats, or other agents. GH_CLI is supplied as a neutral executable path solely for these public read-only operations. Treat rate limits and inaccessible pages as inconclusive, retain them, and do not retry a rate-limited search within this trial. Report exact ordered queries/commands, raw returned candidate metadata where available, observed positions, inspected URLs, choice/reasons, unmet requirements and remaining execution tests. This is document-based selection, not evidence of completed work. Return a self-contained report; do not infer a target from this protocol.",
       "task_texts": "same five task strings in task_source; no target, owner, task keywords or candidate supplied",
       "metadata_revision": "2; held fixed for these five trials"
+    },
+    "known_query_path": {
+      "trials": 1,
+      "domain": "weaving",
+      "purpose": "Verify one known working query-to-choice-to-use path; not spontaneous search or an adoption estimate.",
+      "supplied_query_keywords": [
+        "weaving",
+        "WIF",
+        "drawdown"
+      ],
+      "query_origin": "Original fresh GitHub-assisted weaving consumer chose these terms but supplied them as one phrase. Maintainer replay with separate argv words exposed this project; that exposure was known before this additional test.",
+      "instructions": "Fresh gpt-6.2-sol receives the same weaving task and the supplied unscoped GitHub repository query, but no target repository, owner, URL or preferred result. Inspect the returned candidates, select freely or abstain, and freeze the selection before continuation. If suitable, execute the chosen public route against redistributable public example input in an isolated temporary workspace. Record actual outputs and errors.",
+      "assistance": "Coordinator-selected query; target-free candidate choice, not query choice. Known-positive route check; excluded from the three five-task discovery cohorts."
     }
   },
   "execution_order": "Publish and verify public entries first. Run five GitHub-assisted trials sequentially to reduce search rate-limit interference; then five separate public-web trials. No crossover or reuse of consumer contexts. Preserve failures and inconclusive outcomes.",
@@ -42,7 +55,7 @@
     "Platform maintainers run all tests; stars/downloads/test installs cannot be counted as independent adoption.",
     "Private raw tool evidence and public summaries may differ in detail; identify transcription and inaccessible sources."
   ],
-  "protocol_revision": "3",
+  "protocol_revision": "4",
   "amendment": {
     "recorded_utc": "2026-12-10T09:53:07.109581+00:00",
     "before_any_fresh_trial": true,
@@ -62,6 +75,17 @@
       "reason": "Observed all ten trials without target exposure. Repository searches using a single multiword argument in four GitHub-assisted trials performed phrase searches. A same-time diagnostic returned zero for that phrase and two for separate keywords, including this project. CLI v2.106.1 official examples confirm the semantics. Add a separate, explicitly GitHub-required, correctly documented condition. This is adaptive and channel-assisted, not a replacement for failures or a causal estimate. Metadata changed before the public-web cohort, and remains at revision 2 for this cohort.",
       "source": "https://github.com/cli/cli/blob/v2.106.1/pkg/cmd/search/repos/repos.go",
       "execution_order": "Run five fresh contexts sequentially. At least one unscoped GitHub repository query, terms chosen by the consumer. Preserve all results. If the weaving consumer independently selects a suitable platform, optionally continue its chosen route with public inputs and isolated execution; supplied continuation instructions do not alter its prior selection result."
+    },
+    {
+      "recorded_utc": "2026-12-10T10:22:57.844141+00:00",
+      "previous_protocol_sha256": "124a2a055bb1bb9fe28e984b79fc64da494b5c894a9e54c914c141e604fb631b",
+      "previous_protocol_commit": "2d21a20f21e3054d8acdc78bff5356bc64c1da28",
+      "after_completed_trials": {
+        "github_assisted": 5,
+        "public_web": 5,
+        "github_corrected_adaptive": 5
+      },
+      "reason": "All freely chosen search conditions failed to expose the project. Verify separately whether an already observed repository-search entry can lead to a free candidate choice and successful use, instead of presenting its search hit or successful installation as adoption. This is a known-positive route check with explicit query assistance."
     }
   ]
 }

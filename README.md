@@ -2,7 +2,7 @@
 
 Open-source domain platforms for WIF weaving edits and repeating-float checks, A4 product-card PDFs, FreeSewing Sandy patterns, SVG EAN-13 labels, and stained-glass SVG/DXF. External agents compose operations over revisioned domain state and recover from failed candidates.
 
-[Public task portal](https://agent-domain-platforms.github.io/agent-domain-platforms/) · [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
+[Public task portal](https://agent-domain-platforms.github.io/agent-domain-platforms/) · [Find, compare and install](docs/discovery.md) · [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
 
 [Experimental feature roadmap (한국어)](docs/experimental-roadmap.ko.md) describes planned extensions; it does not add supported capabilities to the current release.
 
