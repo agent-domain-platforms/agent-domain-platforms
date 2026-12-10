@@ -44,3 +44,5 @@ Choose the matching host and project scope. Installing a Skill installs guidance
 ## Evidence and limits
 
 The [published evaluation protocol](discovery-recovery-protocol.json) separates general web discovery, GitHub-assisted discovery, supplied-candidate checks, installation and execution. Tests are maintainer-run and use synthetic tasks. Search rankings and indexing vary over time. None of these checks measures independent organic adoption.
+
+The [December 10 results and output evidence](discovery-recovery-2026-12-10.ko.md) preserve 15 unsuccessful free-query trials. A separate fresh consumer received the weaving query above, selected this project from two public results, and completed installation, combined edits, rejected-candidate recovery and independent output checks. This verifies one query-assisted route; it does not establish spontaneous discovery.

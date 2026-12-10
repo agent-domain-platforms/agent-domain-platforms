@@ -1,0 +1,332 @@
+{
+  "treadle": 4,
+  "candidate": {
+    "changed_cells": [
+      {
+        "after": 1,
+        "before": 0,
+        "end": 1,
+        "pick": 2
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "end": 2,
+        "pick": 2
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "end": 3,
+        "pick": 2
+      }
+    ],
+    "changes": [
+      {
+        "after": 4,
+        "before": 2,
+        "index": 2,
+        "section": "TREADLING"
+      }
+    ],
+    "draft_id": "draft_743b32014f3a651eb4b0c5578ad107587852a5799a4d4e244e84a8071fbda35f",
+    "input_ref": "candidate_5fbeb5070df4465e9823b30a9cf3d6b69029cfa4e4ed52415eecb1b5b7d02090",
+    "kind": "candidate",
+    "no_op": false,
+    "parent_revision": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+    "profile": "preserving-4shaft-v0.1",
+    "ref": "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+    "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+  },
+  "drawdown": {
+    "artifact_id": "artifact_474ef73499576ea72d9ae8d3b6bfb8cbcf74204a7933e0cb7a0fbce71124574d",
+    "data": {
+      "index_base": 0,
+      "matrix": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "warp_on_top": 1
+    },
+    "kind": "drawdown",
+    "ref": "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+    "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+  },
+  "verification": {
+    "artifact_id": "artifact_419f90af79c3d869cb1ed9b5760b3a3559c1b943ded0dd8561fd812fcd6471c6",
+    "data": {
+      "drawdown_artifact": "artifact_474ef73499576ea72d9ae8d3b6bfb8cbcf74204a7933e0cb7a0fbce71124574d",
+      "index_base": 0,
+      "passed": true,
+      "policy": {
+        "max_float": 3,
+        "periodic_ends": true,
+        "periodic_picks": true
+      },
+      "runs": [
+        {
+          "kind": "warp",
+          "length": 1,
+          "side": "back",
+          "start": 2,
+          "thread": 0,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "face",
+          "start": 3,
+          "thread": 0,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": 1,
+          "side": "face",
+          "start": 2,
+          "thread": 1,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "back",
+          "start": 3,
+          "thread": 1,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": 1,
+          "side": "back",
+          "start": 2,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "face",
+          "start": 3,
+          "thread": 2,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": 1,
+          "side": "back",
+          "start": 1,
+          "thread": 3,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "face",
+          "start": 2,
+          "thread": 3,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 1,
+          "thread": 0,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 3,
+          "side": "back",
+          "start": 2,
+          "thread": 0,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "back",
+          "start": 0,
+          "thread": 1,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 1,
+          "thread": 1,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "back",
+          "start": 2,
+          "thread": 1,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 3,
+          "thread": 1,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 0,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "back",
+          "start": 1,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 2,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "back",
+          "start": 3,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 1,
+          "thread": 3,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 3,
+          "side": "back",
+          "start": 2,
+          "thread": 3,
+          "unbound": false,
+          "wraps": true
+        }
+      ],
+      "violations": []
+    },
+    "kind": "verification",
+    "ref": "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+    "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+  },
+  "independent_drawdown": [
+    [
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      false,
+      true,
+      false,
+      true
+    ],
+    [
+      true,
+      false,
+      true,
+      true
+    ]
+  ],
+  "independent_periodic_floats": {
+    "warp": {
+      "front": [
+        3,
+        1,
+        3,
+        3
+      ],
+      "back": [
+        1,
+        3,
+        1,
+        1
+      ]
+    },
+    "weft": {
+      "front": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "back": [
+        3,
+        1,
+        1,
+        3
+      ]
+    }
+  }
+}

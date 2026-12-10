@@ -1,0 +1,321 @@
+{
+  "treadle": 1,
+  "candidate": {
+    "changed_cells": [
+      {
+        "after": 1,
+        "before": 0,
+        "end": 1,
+        "pick": 2
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "end": 2,
+        "pick": 2
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "end": 3,
+        "pick": 2
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "end": 4,
+        "pick": 2
+      }
+    ],
+    "changes": [
+      {
+        "after": 1,
+        "before": 2,
+        "index": 2,
+        "section": "TREADLING"
+      }
+    ],
+    "draft_id": "draft_743b32014f3a651eb4b0c5578ad107587852a5799a4d4e244e84a8071fbda35f",
+    "input_ref": "candidate_5fbeb5070df4465e9823b30a9cf3d6b69029cfa4e4ed52415eecb1b5b7d02090",
+    "kind": "candidate",
+    "no_op": false,
+    "parent_revision": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+    "profile": "preserving-4shaft-v0.1",
+    "ref": "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+    "sha256": "d1d87ef09b0a0d1e8d107290107743673e30e555e3035f4875b945b56604eb24"
+  },
+  "drawdown": {
+    "artifact_id": "artifact_d8c5ca40c5c974c7b8e1185ce04afc3c50947a6af0faa5f7d4f8814ae293b1c6",
+    "data": {
+      "index_base": 0,
+      "matrix": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "warp_on_top": 1
+    },
+    "kind": "drawdown",
+    "ref": "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+    "sha256": "d1d87ef09b0a0d1e8d107290107743673e30e555e3035f4875b945b56604eb24"
+  },
+  "verification": {
+    "artifact_id": "artifact_1d0ddc98aaa70fda552b6c6fb7d1541e5eff9922b022aa54f08e9e9521320f78",
+    "data": {
+      "drawdown_artifact": "artifact_d8c5ca40c5c974c7b8e1185ce04afc3c50947a6af0faa5f7d4f8814ae293b1c6",
+      "index_base": 0,
+      "passed": false,
+      "policy": {
+        "max_float": 3,
+        "periodic_ends": true,
+        "periodic_picks": true
+      },
+      "runs": [
+        {
+          "kind": "warp",
+          "length": 1,
+          "side": "back",
+          "start": 2,
+          "thread": 0,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "face",
+          "start": 3,
+          "thread": 0,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": 1,
+          "side": "face",
+          "start": 2,
+          "thread": 1,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "back",
+          "start": 3,
+          "thread": 1,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": 1,
+          "side": "back",
+          "start": 2,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "face",
+          "start": 3,
+          "thread": 2,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": null,
+          "side": "face",
+          "start": 0,
+          "thread": 3,
+          "unbound": true,
+          "wraps": true
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 1,
+          "thread": 0,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 3,
+          "side": "back",
+          "start": 2,
+          "thread": 0,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 1,
+          "thread": 1,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 3,
+          "side": "back",
+          "start": 2,
+          "thread": 1,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 0,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "back",
+          "start": 1,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 2,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "back",
+          "start": 3,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 1,
+          "thread": 3,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 3,
+          "side": "back",
+          "start": 2,
+          "thread": 3,
+          "unbound": false,
+          "wraps": true
+        }
+      ],
+      "violations": [
+        {
+          "kind": "warp",
+          "length": null,
+          "side": "face",
+          "start": 0,
+          "thread": 3,
+          "unbound": true,
+          "wraps": true
+        }
+      ]
+    },
+    "kind": "verification",
+    "ref": "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+    "sha256": "d1d87ef09b0a0d1e8d107290107743673e30e555e3035f4875b945b56604eb24"
+  },
+  "independent_drawdown": [
+    [
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      false,
+      true
+    ],
+    [
+      true,
+      false,
+      true,
+      true
+    ]
+  ],
+  "independent_periodic_floats": {
+    "warp": {
+      "front": [
+        3,
+        1,
+        3,
+        "unbounded"
+      ],
+      "back": [
+        1,
+        3,
+        1,
+        0
+      ]
+    },
+    "weft": {
+      "front": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "back": [
+        3,
+        3,
+        1,
+        3
+      ]
+    }
+  }
+}

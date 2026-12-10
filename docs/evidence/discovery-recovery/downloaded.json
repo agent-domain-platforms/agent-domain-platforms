@@ -1,0 +1,32 @@
+[
+  {
+    "path": "release-manifest.json",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
+    "sha256": "c322906c70ce71dd050b6e47a65eb4efcd38d99cf25df658fa461843d904ee43"
+  },
+  {
+    "path": "SHA256SUMS",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS",
+    "sha256": "879726d9641d1fd53a1bf3239d02ba4246d32a913bdba3d04aa2da99340f70cf"
+  },
+  {
+    "path": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+    "sha256": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a"
+  },
+  {
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/README.md",
+    "sha256": "12d3ffb491b026a772a8bdc50a5241c58c0f2332b89ab7d4daecd9f5c5823641"
+  },
+  {
+    "path": "shaft-reassignment-task.md",
+    "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/examples/shaft-reassignment-task.md",
+    "sha256": "dc4e7a4b95e80540ab0d7c9172334c97ecd800aff4f126948001f39830e4a61a"
+  },
+  {
+    "path": "before.wif",
+    "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/examples/repeat-boundary.wif",
+    "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
+  }
+]

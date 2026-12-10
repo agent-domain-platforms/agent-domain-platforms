@@ -1,0 +1,2135 @@
+{
+  "note": "Structured transcription; absolute temporary-workspace prefix replaced with <isolated-workspace>.",
+  "commands": [
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "capabilities"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "result": {
+          "$schema_version": 1,
+          "commands": {
+            "artifact": {
+              "effects": "read an existing artifact",
+              "required": [
+                "--artifact ARTIFACT_ID"
+              ]
+            },
+            "capabilities": {
+              "effects": "describe the versioned CLI without opening a workspace",
+              "flags": []
+            },
+            "commit": {
+              "effects": "update the head if evidence matches, passes an explicit positive max_float and the parent is current",
+              "operation_id_required": true,
+              "required": [
+                "--ref CANDIDATE",
+                "--evidence ARTIFACT_ID"
+              ]
+            },
+            "derive": {
+              "effects": "store a drawdown artifact for a revision or candidate",
+              "operation_id_required": true,
+              "required": [
+                "--ref REF"
+              ]
+            },
+            "export": {
+              "effects": "write a new output path",
+              "one_of": [
+                "--ref REVISION",
+                "--artifact ARTIFACT_ID"
+              ],
+              "operation_id_required": true,
+              "required": [
+                "--out PATH"
+              ]
+            },
+            "import": {
+              "effects": "store a source revision",
+              "operation_id_required": true,
+              "optional": [
+                "--sha256 SHA256"
+              ],
+              "required": [
+                "--input PATH"
+              ]
+            },
+            "inspect": {
+              "effects": "read input support without state, a stored revision or candidate, or current head",
+              "one_of": [
+                "--input PATH",
+                "--ref REF",
+                "--draft DRAFT_ID"
+              ]
+            },
+            "patch": {
+              "effects": "store a candidate with the requested pick-to-treadle assignments; leave head unchanged",
+              "operation_id_required": true,
+              "ref_accepts": [
+                "current head revision",
+                "candidate based on current head"
+              ],
+              "required": [
+                "--ref REF",
+                "--edits JSON"
+              ]
+            },
+            "rethread": {
+              "effects": "store a candidate with one existing warp end reassigned; leave head unchanged",
+              "operation_id_required": true,
+              "ref_accepts": [
+                "current head revision",
+                "candidate based on current head"
+              ],
+              "required": [
+                "--ref REF",
+                "--end N",
+                "--shaft N"
+              ]
+            },
+            "status": {
+              "effects": "read an operation outcome",
+              "required": [
+                "--operation-id ID"
+              ]
+            },
+            "verify": {
+              "effects": "store validation tied to the exact reference and input hash; inspect data.passed",
+              "operation_id_required": true,
+              "optional": [
+                "--drawdown ARTIFACT_ID",
+                "--periodic-ends",
+                "--periodic-picks",
+                "--max-float N"
+              ],
+              "required": [
+                "--ref REF"
+              ]
+            }
+          },
+          "discovery_evidence": {
+            "condition": "One fresh public web search trial per domain, with no target name or URL; no installation or execution.",
+            "cross_domain_trials": 5,
+            "date_kst": "2026-12-10",
+            "domain": "weaving",
+            "domain_trials": 1,
+            "interpretation": "One bounded historical observation, not an alpha3 result, general rate, rejection after comparison or evidence of adoption.",
+            "release_at_trial": "v0.1.0-alpha.2",
+            "report_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json",
+            "target_reported_exposures": 0,
+            "target_selections": 0
+          },
+          "environment": {
+            "execution": "local",
+            "export_filesystem": "local filesystem with hard-link support and an existing output directory",
+            "network_or_credentials_required_at_runtime": false,
+            "permissions": [
+              "read approved input files",
+              "write workspace state",
+              "write approved new output paths"
+            ],
+            "python": ">=3.10",
+            "runtime_third_party_dependencies": [],
+            "state": "SQLite workspace",
+            "unmeasured": [
+              "cold install time",
+              "peak memory",
+              "runtime",
+              "agent costs",
+              "discovery and selection rates"
+            ]
+          },
+          "examples": {
+            "audit": "derive the source drawdown and reuse it for finite and periodic policies",
+            "consumer_task": "examples/shaft-reassignment-task.md",
+            "origin": "synthetic",
+            "source": "examples/repeat-boundary.wif",
+            "worked_example": "README.md"
+          },
+          "inputs": {
+            "encodings": [
+              "ASCII",
+              "UTF-8",
+              "UTF-8 with BOM"
+            ],
+            "format": "WIF 1.1",
+            "limits": {
+              "max_ends": 400,
+              "max_input_bytes": 1048576,
+              "max_picks": 400,
+              "max_treadles": 8,
+              "shafts": 4
+            },
+            "profile": "preserving-4shaft-v0.1",
+            "requires": [
+              "explicit shed direction",
+              "consistent CONTENTS",
+              "dense single assignments",
+              "RGB range 0,255"
+            ],
+            "unsupported": [
+              "liftplan or dual encoding",
+              "translations",
+              "sparse or zero structural assignments",
+              "multiple shafts per end or treadles per pick",
+              "other shaft counts",
+              "inconsistent declarations and duplicates",
+              "other color ranges and encodings"
+            ]
+          },
+          "interface": {
+            "command": "adp-weaving",
+            "command_error": {
+              "error": {
+                "code": "string",
+                "details": "object",
+                "message": "string"
+              },
+              "ok": false
+            },
+            "response_media_type": "application/json",
+            "success": {
+              "ok": true,
+              "result": "operation-specific object"
+            },
+            "workspace_option": "--state"
+          },
+          "license": "Apache-2.0",
+          "maturity": "alpha",
+          "name": "agent-domain-weaving",
+          "outputs": {
+            "artifact_refs": [
+              "artifact_id",
+              "kind",
+              "ref",
+              "sha256",
+              "data"
+            ],
+            "artifact_sha256_meaning": "input snapshot digest",
+            "draft_refs": [
+              "draft_id",
+              "ref",
+              "kind",
+              "sha256",
+              "parent_revision"
+            ],
+            "edit_coordinate_base": 1,
+            "edit_result": {
+              "changed_cells": "drawdown differences relative to the exact input_ref",
+              "changes": {
+                "index_base": 1,
+                "item_fields": [
+                  "section",
+                  "index",
+                  "before",
+                  "after"
+                ],
+                "sections": [
+                  "THREADING",
+                  "TREADLING"
+                ]
+              },
+              "historical_receipts": "Alpha 1 receipts replay in their original shape without input_ref or changes",
+              "input_ref": "exact predecessor snapshot of this edit",
+              "parent_revision": "committed base revision of the candidate"
+            },
+            "export_formats": [
+              "WIF",
+              "JSON artifact"
+            ],
+            "export_receipt_sha256_meaning": "exported bytes digest",
+            "float_coordinate_base": 0,
+            "preservation": [
+              "only requested THREADING or TREADLING numeric tokens change",
+              "no-op preserves all bytes",
+              "source files stay unchanged",
+              "existing outputs are not overwritten"
+            ]
+          },
+          "recovery": {
+            "errors": {
+              "ARTIFACT_MISMATCH": "derive for the exact candidate ref before verifying",
+              "EVIDENCE_MISMATCH": "verify the exact candidate ref and digest before committing",
+              "INVALID_END": "inspect draft dimensions and choose an existing 1-based end",
+              "INVALID_SHAFT": "choose an existing 1-based shaft",
+              "OPERATION_ID_CONFLICT": "query the stored receipt; use a new ID for a different request",
+              "STALE_REVISION": "inspect the current head, review changes and build a candidate from the new head",
+              "VALIDATION_FAILED": "inspect reported violations; branch from an earlier candidate or the current head"
+            },
+            "failed_validation": "record data.passed=false and preserve the last committed revision",
+            "lookup": "status --operation-id ID",
+            "same_id_and_request": "replay the recorded result or attempt to resume a pending export",
+            "same_id_different_request": "reject with a conflict"
+          },
+          "task_intents": [
+            "check whether a WIF file supports preservation-aware editing",
+            "reassign one warp end to an existing shaft and combine the candidate with a treadling edit",
+            "change specified treadling values and verify the result before committing",
+            "derive and compare finite and repeating float reports for a fixed revision"
+          ],
+          "verification": {
+            "release_checks": [
+              "independent expected bytes",
+              "hand-checkable drawdowns and floats",
+              "candidate-bound evidence",
+              "failure preservation",
+              "operation replay"
+            ],
+            "test_command": "python -m unittest discover -s tests -v",
+            "unverified": [
+              "production use",
+              "physical weaving",
+              "commercial editor compatibility",
+              "tool discovery or selection rates"
+            ]
+          },
+          "version": "0.1.0a3"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "inspect",
+        "--input",
+        "before.wif"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "result": {
+          "diagnostics": [
+            {
+              "code": "DEFAULT_COLOR_USED",
+              "default": 1,
+              "section": "WARP"
+            },
+            {
+              "code": "DEFAULT_COLOR_USED",
+              "default": 2,
+              "section": "WEFT"
+            },
+            {
+              "code": "OPAQUE_DATA_PRESERVED",
+              "fields": [
+                {
+                  "key": "units",
+                  "section": "WARP"
+                },
+                {
+                  "key": "spacing",
+                  "section": "WARP"
+                },
+                {
+                  "key": "thickness",
+                  "section": "WARP"
+                },
+                {
+                  "key": "units",
+                  "section": "WEFT"
+                },
+                {
+                  "key": "spacing",
+                  "section": "WEFT"
+                },
+                {
+                  "key": "thickness",
+                  "section": "WEFT"
+                },
+                {
+                  "key": "title",
+                  "section": "TEXT"
+                },
+                {
+                  "key": "author",
+                  "section": "TEXT"
+                },
+                {
+                  "key": "notes",
+                  "section": "TEXT"
+                },
+                {
+                  "key": "unknownvendorvalue",
+                  "section": "PRIVATE SYNTHETIC"
+                }
+              ],
+              "meaning": "Non-edited fields are retained without asserting manufacturing validity.",
+              "opaque_lines": [
+                74
+              ],
+              "sections": [
+                "TEXT",
+                "PRIVATE SYNTHETIC"
+              ]
+            },
+            {
+              "basis": "WIF 1.1 does not require obsolete Form",
+              "code": "OBSOLETE_FORM_OMITTED"
+            }
+          ],
+          "domain": {
+            "ends": 4,
+            "palette": [
+              [
+                30,
+                50,
+                80
+              ],
+              [
+                250,
+                245,
+                230
+              ]
+            ],
+            "picks": 4,
+            "rising": true,
+            "shafts": 4,
+            "threading": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "tieup": [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "treadles": 4,
+            "treadling": [
+              1,
+              2,
+              3,
+              1
+            ],
+            "warp_colors": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "weft_colors": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "profile": "preserving-4shaft-v0.1",
+          "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "import",
+        "--operation-id",
+        "import",
+        "--input",
+        "before.wif",
+        "--sha256",
+        "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "import",
+        "replayed": false,
+        "result": {
+          "draft_id": "draft_743b32014f3a651eb4b0c5578ad107587852a5799a4d4e244e84a8071fbda35f",
+          "head_revision": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+          "kind": "revision",
+          "parent_revision": null,
+          "profile": "preserving-4shaft-v0.1",
+          "ref": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+          "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e",
+          "source_name": "before.wif"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "rethread",
+        "--operation-id",
+        "rethread",
+        "--ref",
+        "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+        "--end",
+        "3",
+        "--shaft",
+        "1"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "rethread",
+        "replayed": false,
+        "result": {
+          "changed_cells": [
+            {
+              "after": 1,
+              "before": 0,
+              "end": 3,
+              "pick": 1
+            },
+            {
+              "after": 0,
+              "before": 1,
+              "end": 3,
+              "pick": 2
+            },
+            {
+              "after": 1,
+              "before": 0,
+              "end": 3,
+              "pick": 4
+            }
+          ],
+          "changes": [
+            {
+              "after": 1,
+              "before": 3,
+              "index": 3,
+              "section": "THREADING"
+            }
+          ],
+          "draft_id": "draft_743b32014f3a651eb4b0c5578ad107587852a5799a4d4e244e84a8071fbda35f",
+          "input_ref": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+          "kind": "candidate",
+          "no_op": false,
+          "parent_revision": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+          "profile": "preserving-4shaft-v0.1",
+          "ref": "candidate_5fbeb5070df4465e9823b30a9cf3d6b69029cfa4e4ed52415eecb1b5b7d02090",
+          "sha256": "b704e365c2dd3f3ac3657bd056b68b171bffd1d7826d51440b9c4b7c81ac05f4"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "patch",
+        "--operation-id",
+        "patch-rejected",
+        "--ref",
+        "candidate_5fbeb5070df4465e9823b30a9cf3d6b69029cfa4e4ed52415eecb1b5b7d02090",
+        "--edits",
+        "{\"2\": 1}"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "patch-rejected",
+        "replayed": false,
+        "result": {
+          "changed_cells": [
+            {
+              "after": 1,
+              "before": 0,
+              "end": 1,
+              "pick": 2
+            },
+            {
+              "after": 0,
+              "before": 1,
+              "end": 2,
+              "pick": 2
+            },
+            {
+              "after": 1,
+              "before": 0,
+              "end": 3,
+              "pick": 2
+            },
+            {
+              "after": 1,
+              "before": 0,
+              "end": 4,
+              "pick": 2
+            }
+          ],
+          "changes": [
+            {
+              "after": 1,
+              "before": 2,
+              "index": 2,
+              "section": "TREADLING"
+            }
+          ],
+          "draft_id": "draft_743b32014f3a651eb4b0c5578ad107587852a5799a4d4e244e84a8071fbda35f",
+          "input_ref": "candidate_5fbeb5070df4465e9823b30a9cf3d6b69029cfa4e4ed52415eecb1b5b7d02090",
+          "kind": "candidate",
+          "no_op": false,
+          "parent_revision": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+          "profile": "preserving-4shaft-v0.1",
+          "ref": "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+          "sha256": "d1d87ef09b0a0d1e8d107290107743673e30e555e3035f4875b945b56604eb24"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "derive",
+        "--operation-id",
+        "derive-rejected",
+        "--ref",
+        "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "derive-rejected",
+        "replayed": false,
+        "result": {
+          "artifact_id": "artifact_d8c5ca40c5c974c7b8e1185ce04afc3c50947a6af0faa5f7d4f8814ae293b1c6",
+          "data": {
+            "index_base": 0,
+            "matrix": [
+              [
+                1,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "warp_on_top": 1
+          },
+          "kind": "drawdown",
+          "ref": "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+          "sha256": "d1d87ef09b0a0d1e8d107290107743673e30e555e3035f4875b945b56604eb24"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "artifact",
+        "--artifact",
+        "artifact_d8c5ca40c5c974c7b8e1185ce04afc3c50947a6af0faa5f7d4f8814ae293b1c6"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "result": {
+          "artifact_id": "artifact_d8c5ca40c5c974c7b8e1185ce04afc3c50947a6af0faa5f7d4f8814ae293b1c6",
+          "data": {
+            "index_base": 0,
+            "matrix": [
+              [
+                1,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "warp_on_top": 1
+          },
+          "kind": "drawdown",
+          "ref": "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+          "sha256": "d1d87ef09b0a0d1e8d107290107743673e30e555e3035f4875b945b56604eb24"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "verify",
+        "--operation-id",
+        "verify-rejected",
+        "--ref",
+        "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+        "--drawdown",
+        "artifact_d8c5ca40c5c974c7b8e1185ce04afc3c50947a6af0faa5f7d4f8814ae293b1c6",
+        "--periodic-ends",
+        "--periodic-picks",
+        "--max-float",
+        "3"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "verify-rejected",
+        "replayed": false,
+        "result": {
+          "artifact_id": "artifact_1d0ddc98aaa70fda552b6c6fb7d1541e5eff9922b022aa54f08e9e9521320f78",
+          "data": {
+            "drawdown_artifact": "artifact_d8c5ca40c5c974c7b8e1185ce04afc3c50947a6af0faa5f7d4f8814ae293b1c6",
+            "index_base": 0,
+            "passed": false,
+            "policy": {
+              "max_float": 3,
+              "periodic_ends": true,
+              "periodic_picks": true
+            },
+            "runs": [
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 0,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 3,
+                "thread": 0,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "face",
+                "start": 2,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "back",
+                "start": 3,
+                "thread": 1,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 3,
+                "thread": 2,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": null,
+                "side": "face",
+                "start": 0,
+                "thread": 3,
+                "unbound": true,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 0,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 0,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 1,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 0,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 1,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 2,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 3,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 3,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 3,
+                "unbound": false,
+                "wraps": true
+              }
+            ],
+            "violations": [
+              {
+                "kind": "warp",
+                "length": null,
+                "side": "face",
+                "start": 0,
+                "thread": 3,
+                "unbound": true,
+                "wraps": true
+              }
+            ]
+          },
+          "kind": "verification",
+          "ref": "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+          "sha256": "d1d87ef09b0a0d1e8d107290107743673e30e555e3035f4875b945b56604eb24"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "artifact",
+        "--artifact",
+        "artifact_1d0ddc98aaa70fda552b6c6fb7d1541e5eff9922b022aa54f08e9e9521320f78"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "result": {
+          "artifact_id": "artifact_1d0ddc98aaa70fda552b6c6fb7d1541e5eff9922b022aa54f08e9e9521320f78",
+          "data": {
+            "drawdown_artifact": "artifact_d8c5ca40c5c974c7b8e1185ce04afc3c50947a6af0faa5f7d4f8814ae293b1c6",
+            "index_base": 0,
+            "passed": false,
+            "policy": {
+              "max_float": 3,
+              "periodic_ends": true,
+              "periodic_picks": true
+            },
+            "runs": [
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 0,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 3,
+                "thread": 0,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "face",
+                "start": 2,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "back",
+                "start": 3,
+                "thread": 1,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 3,
+                "thread": 2,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": null,
+                "side": "face",
+                "start": 0,
+                "thread": 3,
+                "unbound": true,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 0,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 0,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 1,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 0,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 1,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 2,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 3,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 3,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 3,
+                "unbound": false,
+                "wraps": true
+              }
+            ],
+            "violations": [
+              {
+                "kind": "warp",
+                "length": null,
+                "side": "face",
+                "start": 0,
+                "thread": 3,
+                "unbound": true,
+                "wraps": true
+              }
+            ]
+          },
+          "kind": "verification",
+          "ref": "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+          "sha256": "d1d87ef09b0a0d1e8d107290107743673e30e555e3035f4875b945b56604eb24"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "commit",
+        "--operation-id",
+        "commit-rejected",
+        "--ref",
+        "candidate_217839d98e48060469791c635cc8ee41cfcbf987fa93c4f648fcfc5467db3c1a",
+        "--evidence",
+        "artifact_1d0ddc98aaa70fda552b6c6fb7d1541e5eff9922b022aa54f08e9e9521320f78"
+      ],
+      "exit": 2,
+      "response": {
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "details": {
+            "artifact_id": "artifact_1d0ddc98aaa70fda552b6c6fb7d1541e5eff9922b022aa54f08e9e9521320f78"
+          },
+          "message": "The candidate failed verification."
+        },
+        "ok": false,
+        "operation_id": "commit-rejected",
+        "replayed": false
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "inspect",
+        "--draft",
+        "draft_743b32014f3a651eb4b0c5578ad107587852a5799a4d4e244e84a8071fbda35f"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "result": {
+          "diagnostics": [
+            {
+              "code": "DEFAULT_COLOR_USED",
+              "default": 1,
+              "section": "WARP"
+            },
+            {
+              "code": "DEFAULT_COLOR_USED",
+              "default": 2,
+              "section": "WEFT"
+            },
+            {
+              "code": "OPAQUE_DATA_PRESERVED",
+              "fields": [
+                {
+                  "key": "units",
+                  "section": "WARP"
+                },
+                {
+                  "key": "spacing",
+                  "section": "WARP"
+                },
+                {
+                  "key": "thickness",
+                  "section": "WARP"
+                },
+                {
+                  "key": "units",
+                  "section": "WEFT"
+                },
+                {
+                  "key": "spacing",
+                  "section": "WEFT"
+                },
+                {
+                  "key": "thickness",
+                  "section": "WEFT"
+                },
+                {
+                  "key": "title",
+                  "section": "TEXT"
+                },
+                {
+                  "key": "author",
+                  "section": "TEXT"
+                },
+                {
+                  "key": "notes",
+                  "section": "TEXT"
+                },
+                {
+                  "key": "unknownvendorvalue",
+                  "section": "PRIVATE SYNTHETIC"
+                }
+              ],
+              "meaning": "Non-edited fields are retained without asserting manufacturing validity.",
+              "opaque_lines": [
+                74
+              ],
+              "sections": [
+                "TEXT",
+                "PRIVATE SYNTHETIC"
+              ]
+            },
+            {
+              "basis": "WIF 1.1 does not require obsolete Form",
+              "code": "OBSOLETE_FORM_OMITTED"
+            }
+          ],
+          "domain": {
+            "ends": 4,
+            "palette": [
+              [
+                30,
+                50,
+                80
+              ],
+              [
+                250,
+                245,
+                230
+              ]
+            ],
+            "picks": 4,
+            "rising": true,
+            "shafts": 4,
+            "threading": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "tieup": [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "treadles": 4,
+            "treadling": [
+              1,
+              2,
+              3,
+              1
+            ],
+            "warp_colors": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "weft_colors": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "draft_id": "draft_743b32014f3a651eb4b0c5578ad107587852a5799a4d4e244e84a8071fbda35f",
+          "head_revision": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+          "kind": "revision",
+          "parent_revision": null,
+          "profile": "preserving-4shaft-v0.1",
+          "ref": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+          "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "patch",
+        "--operation-id",
+        "patch-accepted",
+        "--ref",
+        "candidate_5fbeb5070df4465e9823b30a9cf3d6b69029cfa4e4ed52415eecb1b5b7d02090",
+        "--edits",
+        "{\"2\": 4}"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "patch-accepted",
+        "replayed": false,
+        "result": {
+          "changed_cells": [
+            {
+              "after": 1,
+              "before": 0,
+              "end": 1,
+              "pick": 2
+            },
+            {
+              "after": 0,
+              "before": 1,
+              "end": 2,
+              "pick": 2
+            },
+            {
+              "after": 1,
+              "before": 0,
+              "end": 3,
+              "pick": 2
+            }
+          ],
+          "changes": [
+            {
+              "after": 4,
+              "before": 2,
+              "index": 2,
+              "section": "TREADLING"
+            }
+          ],
+          "draft_id": "draft_743b32014f3a651eb4b0c5578ad107587852a5799a4d4e244e84a8071fbda35f",
+          "input_ref": "candidate_5fbeb5070df4465e9823b30a9cf3d6b69029cfa4e4ed52415eecb1b5b7d02090",
+          "kind": "candidate",
+          "no_op": false,
+          "parent_revision": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+          "profile": "preserving-4shaft-v0.1",
+          "ref": "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "derive",
+        "--operation-id",
+        "derive-accepted",
+        "--ref",
+        "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "derive-accepted",
+        "replayed": false,
+        "result": {
+          "artifact_id": "artifact_474ef73499576ea72d9ae8d3b6bfb8cbcf74204a7933e0cb7a0fbce71124574d",
+          "data": {
+            "index_base": 0,
+            "matrix": [
+              [
+                1,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "warp_on_top": 1
+          },
+          "kind": "drawdown",
+          "ref": "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "artifact",
+        "--artifact",
+        "artifact_474ef73499576ea72d9ae8d3b6bfb8cbcf74204a7933e0cb7a0fbce71124574d"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "result": {
+          "artifact_id": "artifact_474ef73499576ea72d9ae8d3b6bfb8cbcf74204a7933e0cb7a0fbce71124574d",
+          "data": {
+            "index_base": 0,
+            "matrix": [
+              [
+                1,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "warp_on_top": 1
+          },
+          "kind": "drawdown",
+          "ref": "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "verify",
+        "--operation-id",
+        "verify-accepted",
+        "--ref",
+        "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+        "--drawdown",
+        "artifact_474ef73499576ea72d9ae8d3b6bfb8cbcf74204a7933e0cb7a0fbce71124574d",
+        "--periodic-ends",
+        "--periodic-picks",
+        "--max-float",
+        "3"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "verify-accepted",
+        "replayed": false,
+        "result": {
+          "artifact_id": "artifact_419f90af79c3d869cb1ed9b5760b3a3559c1b943ded0dd8561fd812fcd6471c6",
+          "data": {
+            "drawdown_artifact": "artifact_474ef73499576ea72d9ae8d3b6bfb8cbcf74204a7933e0cb7a0fbce71124574d",
+            "index_base": 0,
+            "passed": true,
+            "policy": {
+              "max_float": 3,
+              "periodic_ends": true,
+              "periodic_picks": true
+            },
+            "runs": [
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 0,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 3,
+                "thread": 0,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "face",
+                "start": 2,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "back",
+                "start": 3,
+                "thread": 1,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 3,
+                "thread": 2,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 1,
+                "thread": 3,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 2,
+                "thread": 3,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 0,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 0,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 0,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 3,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 0,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 1,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 2,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 3,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 3,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 3,
+                "unbound": false,
+                "wraps": true
+              }
+            ],
+            "violations": []
+          },
+          "kind": "verification",
+          "ref": "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "artifact",
+        "--artifact",
+        "artifact_419f90af79c3d869cb1ed9b5760b3a3559c1b943ded0dd8561fd812fcd6471c6"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "result": {
+          "artifact_id": "artifact_419f90af79c3d869cb1ed9b5760b3a3559c1b943ded0dd8561fd812fcd6471c6",
+          "data": {
+            "drawdown_artifact": "artifact_474ef73499576ea72d9ae8d3b6bfb8cbcf74204a7933e0cb7a0fbce71124574d",
+            "index_base": 0,
+            "passed": true,
+            "policy": {
+              "max_float": 3,
+              "periodic_ends": true,
+              "periodic_picks": true
+            },
+            "runs": [
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 0,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 3,
+                "thread": 0,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "face",
+                "start": 2,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "back",
+                "start": 3,
+                "thread": 1,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 3,
+                "thread": 2,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "warp",
+                "length": 1,
+                "side": "back",
+                "start": 1,
+                "thread": 3,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "warp",
+                "length": 3,
+                "side": "face",
+                "start": 2,
+                "thread": 3,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 0,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 0,
+                "unbound": false,
+                "wraps": true
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 0,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 2,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 3,
+                "thread": 1,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 0,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 1,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 2,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "back",
+                "start": 3,
+                "thread": 2,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 1,
+                "side": "face",
+                "start": 1,
+                "thread": 3,
+                "unbound": false,
+                "wraps": false
+              },
+              {
+                "kind": "weft",
+                "length": 3,
+                "side": "back",
+                "start": 2,
+                "thread": 3,
+                "unbound": false,
+                "wraps": true
+              }
+            ],
+            "violations": []
+          },
+          "kind": "verification",
+          "ref": "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "commit",
+        "--operation-id",
+        "commit-accepted",
+        "--ref",
+        "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+        "--evidence",
+        "artifact_419f90af79c3d869cb1ed9b5760b3a3559c1b943ded0dd8561fd812fcd6471c6"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "commit-accepted",
+        "replayed": false,
+        "result": {
+          "candidate_ref": "candidate_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+          "draft_id": "draft_743b32014f3a651eb4b0c5578ad107587852a5799a4d4e244e84a8071fbda35f",
+          "evidence": "artifact_419f90af79c3d869cb1ed9b5760b3a3559c1b943ded0dd8561fd812fcd6471c6",
+          "kind": "revision",
+          "parent_revision": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+          "profile": "preserving-4shaft-v0.1",
+          "ref": "rev_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "export",
+        "--operation-id",
+        "export-accepted",
+        "--ref",
+        "rev_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+        "--out",
+        "after.wif"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "export-accepted",
+        "replayed": false,
+        "result": {
+          "kind": "wif",
+          "path": "<isolated-workspace>\\after.wif",
+          "ref": "rev_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66",
+          "size": 1035
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "export",
+        "--operation-id",
+        "export-accepted",
+        "--ref",
+        "rev_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+        "--out",
+        "after.wif"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "operation_id": "export-accepted",
+        "replayed": true,
+        "result": {
+          "kind": "wif",
+          "path": "<isolated-workspace>\\after.wif",
+          "ref": "rev_e01c34565e2261f2e0b6d9782da11d1f3309e6ee083200ae950d35533f674cbb",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66",
+          "size": 1035
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<isolated-workspace>\\.venv\\Scripts\\adp-weaving.exe",
+        "--state",
+        "<isolated-workspace>\\state",
+        "inspect",
+        "--input",
+        "after.wif"
+      ],
+      "exit": 0,
+      "response": {
+        "ok": true,
+        "result": {
+          "diagnostics": [
+            {
+              "code": "DEFAULT_COLOR_USED",
+              "default": 1,
+              "section": "WARP"
+            },
+            {
+              "code": "DEFAULT_COLOR_USED",
+              "default": 2,
+              "section": "WEFT"
+            },
+            {
+              "code": "OPAQUE_DATA_PRESERVED",
+              "fields": [
+                {
+                  "key": "units",
+                  "section": "WARP"
+                },
+                {
+                  "key": "spacing",
+                  "section": "WARP"
+                },
+                {
+                  "key": "thickness",
+                  "section": "WARP"
+                },
+                {
+                  "key": "units",
+                  "section": "WEFT"
+                },
+                {
+                  "key": "spacing",
+                  "section": "WEFT"
+                },
+                {
+                  "key": "thickness",
+                  "section": "WEFT"
+                },
+                {
+                  "key": "title",
+                  "section": "TEXT"
+                },
+                {
+                  "key": "author",
+                  "section": "TEXT"
+                },
+                {
+                  "key": "notes",
+                  "section": "TEXT"
+                },
+                {
+                  "key": "unknownvendorvalue",
+                  "section": "PRIVATE SYNTHETIC"
+                }
+              ],
+              "meaning": "Non-edited fields are retained without asserting manufacturing validity.",
+              "opaque_lines": [
+                74
+              ],
+              "sections": [
+                "TEXT",
+                "PRIVATE SYNTHETIC"
+              ]
+            },
+            {
+              "basis": "WIF 1.1 does not require obsolete Form",
+              "code": "OBSOLETE_FORM_OMITTED"
+            }
+          ],
+          "domain": {
+            "ends": 4,
+            "palette": [
+              [
+                30,
+                50,
+                80
+              ],
+              [
+                250,
+                245,
+                230
+              ]
+            ],
+            "picks": 4,
+            "rising": true,
+            "shafts": 4,
+            "threading": [
+              1,
+              2,
+              1,
+              4
+            ],
+            "tieup": [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "treadles": 4,
+            "treadling": [
+              1,
+              4,
+              3,
+              1
+            ],
+            "warp_colors": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "weft_colors": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "profile": "preserving-4shaft-v0.1",
+          "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+        }
+      },
+      "stderr": ""
+    }
+  ]
+}

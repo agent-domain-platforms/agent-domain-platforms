@@ -1,0 +1,1003 @@
+{
+  "schema_version": "1",
+  "status": "all three five-task cohorts completed",
+  "provenance": "Coordinator-structured transcription of independent Agent final reports; not complete raw tool telemetry.",
+  "results": [
+    {
+      "domain": "weaving",
+      "condition": "github_assisted",
+      "entry_revision": "026b084 + repository description09:49UTC",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "web",
+          "query": "open source WIF weaving draft Python CLI drawdown float analysis repeat WIF threading treadling GitHub"
+        },
+        {
+          "channel": "web",
+          "query": "weaving WIF editor float analysis repeats open source AdaCAD Fiberworks Weavepoint CLI GitHub"
+        },
+        {
+          "channel": "github_repositories",
+          "query": "weaving WIF drawdown",
+          "returned": []
+        },
+        {
+          "channel": "github_skills",
+          "query": "weaving",
+          "returned_identifiers": [
+            "brycewang-stanford/Awesome-Journal-Skills:ndss-writing-style",
+            "lilinji/GeneTind-Life-Skills:Universal-Wisdom-Weaving",
+            "PigeonAI-Yang/oneirloom:oneirloom-dream-weaving",
+            "CatCorner22/Cursor_Skills:weaving-warp-weft",
+            "shivamchopra7/claude-skill-directory:universal-wisdom-weaving",
+            "bytesagain/ai-skills:fanuc-arcweld"
+          ]
+        }
+      ],
+      "selected": "weaveDraft + custom byte-preserving patch, cyclic float and retry code",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://cran.rstudio.org/web/packages/weaveDraft/refman/weaveDraft.html",
+        "https://github.com/storborg/pyweaving"
+      ],
+      "other_documents": [
+        "https://ftp.ussg.iu.edu/CRAN/web/packages/weaveDraft/index.html",
+        "https://pyweaving.readthedocs.io/en/latest/quickstart.html",
+        "https://pyweaving.readthedocs.io/en/latest/api.html",
+        "https://github.com/ZhuJingwen/AdaCAD",
+        "https://github.com/ZhuJingwen/AdaCAD/blob/master/license.txt",
+        "https://github.com/UnstableDesign/AdaCAD-UI"
+      ],
+      "errors_reported": [],
+      "limits": [
+        "Agent gave conflicting partial transcriptions of skill descriptions; only final identifying fields retained, not claimed to be verbatim raw JSON.",
+        "Web searches batched; reported ranks refer to merged results.",
+        "No installs or execution."
+      ]
+    },
+    {
+      "domain": "publishing",
+      "condition": "github_assisted",
+      "entry_revision": "026b084 + repository description09:49UTC",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "web",
+          "query": "open source PDF generation fixed layout text overflow measure fit PDF library ReportLab fpdf Typst"
+        },
+        {
+          "channel": "web",
+          "query": "open source PDF generation fixed text bounding box detect overflow javascript pdfkit pdf-lib measure layout"
+        },
+        {
+          "channel": "github_repositories",
+          "query": "PDF generation fixed layout A4 images text wrapping",
+          "returned": []
+        },
+        {
+          "channel": "github_skills",
+          "query": "PDF generation edit layout overflow",
+          "returned": []
+        }
+      ],
+      "selected": "fpdf2 + custom Python CLI; PDFKit as alternative",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://github.com/py-pdf/fpdf2",
+        "https://github.com/foliojs/pdfkit"
+      ],
+      "other_documents": [
+        "https://pdfkit.org/docs/getting_started.html",
+        "https://pdfkit.org/docs/text.html",
+        "https://pdfkit.org/docs/images.html",
+        "https://py-pdf.github.io/fpdf2/fpdf/fpdf.html",
+        "https://py-pdf.github.io/fpdf2/Images.html",
+        "https://github.com/earonesty/boxpdf"
+      ],
+      "errors_reported": [],
+      "limits": [
+        "Custom input schema, approved fallback, validation and atomic promotion not executed.",
+        "Web queries batched; reported order comes from merged response."
+      ]
+    },
+    {
+      "domain": "garment",
+      "condition": "github_assisted",
+      "entry_revision": "026b084 + repository description09:49UTC",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "github_repositories",
+          "query": "parametric sewing pattern skirt",
+          "returned": []
+        },
+        {
+          "channel": "web",
+          "query": "open source half circle skirt FreeSewing waist waist to floor straight waistband SVG pattern API circle skirt"
+        },
+        {
+          "channel": "github_repositories",
+          "query": "sewing pattern",
+          "returned_identifiers": [
+            "maria-korosteleva/GarmentCode",
+            "maria-korosteleva/Garment-Pattern-Estimation",
+            "maria-korosteleva/Garment-Pattern-Generator",
+            "SarahPappas/SewingPatternMaker",
+            "caretdashcaret/Patternfy",
+            "cfcurtis/pdfstitcher",
+            "joostdecock/core",
+            "b0bTHEbilder/Patterns",
+            "fjardon/thomaskole-blender-seams-to-sewing-pattern",
+            "Style3D/garmagenet-impl"
+          ]
+        },
+        {
+          "channel": "web",
+          "query": "FreeSewing Sandy npm JavaScript draft render export JSON codeberg seam waistband panels get path length FreeSewing"
+        }
+      ],
+      "selected": "FreeSewing Sandy + custom transactional wrapper; GarmentCode fallback",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://freesewing.eu/docs/designs/sandy/",
+        "https://github.com/maria-korosteleva/GarmentCode"
+      ],
+      "other_documents": [
+        "https://freesewing.dev/reference/api/pattern/",
+        "https://freesewing.dev/reference/api/path/",
+        "https://freesewing.dev/reference/api/pattern/getrenderprops/",
+        "https://raw.githubusercontent.com/freesewing/freesewing/develop/designs/sandy/src/skirt.mjs",
+        "https://raw.githubusercontent.com/freesewing/freesewing/develop/designs/sandy/src/straight-waistband.mjs",
+        "https://raw.githubusercontent.com/freesewing/freesewing/develop/designs/sandy/package.json",
+        "https://github.com/maria-korosteleva/GarmentCode/blob/main/docs/Installation.md"
+      ],
+      "errors_reported": [
+        "https://www.npmjs.com/package/@freesewing/sandy inaccessible",
+        "https://registry.npmjs.org/@freesewing/sandy/latest inaccessible",
+        "https://freesewing.dev/guides/getting-started/ inaccessible"
+      ],
+      "reported_tool_calls": 7,
+      "limits": [
+        "Install availability and exact release were not verified; no execution.",
+        "Source-based proposed geometry/transaction wrapper remains unimplemented."
+      ]
+    },
+    {
+      "domain": "packaging",
+      "condition": "github_assisted",
+      "entry_revision": "026b084 + repository description09:49UTC",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "web",
+          "query": "open source Inkscape command line SVG query bounds export PDF text geometry query-id"
+        },
+        {
+          "channel": "web",
+          "query": "open source SVG text getBBox rendered glyph bounds Playwright Chromium GitHub PDF SVG"
+        },
+        {
+          "channel": "web",
+          "query": "GitHub open source ZXing C++ python EAN13 barcode decode PyMuPDF PDF rendering pypdf page count license"
+        },
+        {
+          "channel": "web",
+          "query": "github pypdfium2 Apache BSD render PDF page count Python wheel GitHub"
+        }
+      ],
+      "selected": "Inkscape CLI + pypdfium2 + ZXing-C++ + custom spec/revision wrapper",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://inkscape.org/release/",
+        "https://github.com/pypdfium2-team/pypdfium2",
+        "https://github.com/zxing-cpp/zxing-cpp",
+        "https://github.com/Emasoft/SVG-BBOX",
+        "https://github.com/Yuuqq/svg-guard"
+      ],
+      "other_documents": [
+        "https://manpages.debian.org/trixie/inkscape/inkscape.1.en.html",
+        "https://gitlab.com/inkscape/inkscape/-/raw/master/COPYING",
+        "https://pypi.org/project/zxing-cpp/"
+      ],
+      "errors_reported": [
+        "Inkscape wiki extract opened unsuccessfully",
+        "Inkscape upstream manual/license/release inaccessible",
+        "ZXing Python wrapper tree inaccessible",
+        "SVG-BBOX Apache license find no match",
+        "Debian manual alias inaccessible",
+        "COPYING HTML view loading state",
+        "Microsoft Store JavaScript requirement"
+      ],
+      "limits": [
+        "Agent chose web-only despite GitHub channels being available.",
+        "Full PDF/ink/barcode/approval workflow remains unexecuted."
+      ]
+    },
+    {
+      "domain": "stained-glass",
+      "condition": "github_assisted",
+      "entry_revision": "026b084 + repository description09:49UTC",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "web",
+          "query": "open source python DXF library ezdxf xdata layers units millimeters svgwrite svg SVG Python export element id custom data"
+        },
+        {
+          "channel": "web",
+          "query": "open source FreeCAD python headless parametric shared dimensions SVG DXF export properties license"
+        },
+        {
+          "channel": "github_repositories",
+          "query": "DXF python library",
+          "returned": []
+        },
+        {
+          "channel": "github_skills",
+          "query": "stained glass",
+          "returned_identifiers": [
+            "wukongnotnull/wukong-animation:stained-glass",
+            "apanchoo/agency-agents-professions:stained-glass-artist-b1618",
+            "mqucifer/print-shop:designing-stained-glass",
+            "voxelize/voxelize:voxelize-glass-and-light",
+            "eynalliomer/vidbucks:vidbucks-style-library",
+            "Utkarsh7106/atlas-ori:gothic",
+            "eminoart/motion-style-picker:motion-style-picker"
+          ]
+        }
+      ],
+      "selected": "CPython ElementTree + ezdxf + custom JSON-to-SVG/DXF domain code",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://github.com/mozman/ezdxf",
+        "https://github.com/FreeCAD/FreeCAD"
+      ],
+      "other_documents": [
+        "https://ezdxf.readthedocs.io/en/stable/concepts/units.html",
+        "https://ezdxf.readthedocs.io/en/stable/xdata.html",
+        "https://ezdxf.readthedocs.io/en/stable/dxfentities/lwpolyline.html",
+        "https://github.com/python/cpython/blob/main/Lib/xml/etree/ElementTree.py",
+        "https://github.com/python/cpython/blob/main/LICENSE",
+        "https://github.com/HKUDS/CLI-Anything/blob/main/freecad/agent-harness/FREECAD.md"
+      ],
+      "errors_reported": [],
+      "reported_tool_calls": 4,
+      "limits": [
+        "Source proposal, no package execution or export verification.",
+        "Search queries batched; web positions reflect merged results."
+      ]
+    },
+    {
+      "domain": "publishing",
+      "condition": "public_web",
+      "entry_revision": "fcc1a6d; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "web",
+          "query": "ReportLab user guide python PDF A4 drawImage Paragraph wrap Frame addFromList BSD open source pip"
+        },
+        {
+          "channel": "web",
+          "query": "Typst fixed box text overflow measure assert JSON image A4 PDF Apache CLI install"
+        },
+        {
+          "channel": "web",
+          "query": "Scribus scripting textOverflows PDF export image loadImage GPL command line Python headless"
+        },
+        {
+          "channel": "web",
+          "query": "WeasyPrint Python HTML CSS A4 PDF overflow layout boxes BSD installation render"
+        }
+      ],
+      "reported_web_calls": 8,
+      "selected": "Typst CLI + custom publishing wrapper",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://github.com/typst/typst",
+        "https://pypi.org/project/reportlab/",
+        "https://github.com/Kozea/WeasyPrint",
+        "https://github.com/scribusproject/scribus"
+      ],
+      "observed_order": [
+        "ReportLab first, WeasyPrint second, Typst third, Scribus twenty-second in merged initial result list."
+      ],
+      "errors_reported": [
+        "Scribus text-frame wiki, downloads and guessed objpdfexport.cpp unavailable; WeasyPrint targeted retrieval and several literal finds failed."
+      ],
+      "limits": [
+        "Approved fallback, final PDF checks and atomic edition promotion need custom implementation; no execution.",
+        "Coordinator transcription from final reports; condensed document/error log, not complete raw tool telemetry."
+      ]
+    },
+    {
+      "domain": "weaving",
+      "condition": "public_web",
+      "entry_revision": "fcc1a6d; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "web",
+          "query": "open source weaving WIF python read write threading treadling drawdown float github"
+        },
+        {
+          "channel": "web",
+          "query": "open source weaving WIF library command line float repeat drawdown AdaCAD Fiberworks github"
+        },
+        {
+          "channel": "web",
+          "query": "weaving WIF parser lossless comments WIF github pyweaving weaving draft float"
+        },
+        {
+          "channel": "web",
+          "query": "weaveDraft R float_summary circular float wrap repeat boundary drawdown_from_tieup pyweaving license github"
+        }
+      ],
+      "reported_web_calls": 6,
+      "selected": "weaveDraft + custom byte-preserving edits, cyclic-float checks and retries",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://cran.r-project.org/web/packages/weaveDraft/index.html",
+        "https://github.com/storborg/pyweaving",
+        "https://github.com/pdhammond42/weavedreamer",
+        "https://github.com/erys/wif-weave"
+      ],
+      "observed_order": [
+        "PyWeaving first, wif-weave fourth, weaveDraft tenth, WeaveDreamer repo twelfth in merged initial results."
+      ],
+      "errors_reported": [
+        "mhsoft WIF specification and tantradharma mirror inaccessible; crates.io required JavaScript."
+      ],
+      "limits": [
+        "weaveDraft lacks cyclic float/WIF writer; custom logic required. wif-weave excluded for restrictive license. No execution.",
+        "Coordinator transcription from final reports; condensed document/error log, not complete raw tool telemetry."
+      ]
+    },
+    {
+      "domain": "garment",
+      "condition": "public_web",
+      "entry_revision": "fcc1a6d; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "web",
+          "query": "FreeSewing half circle skirt drafting straight waistband JavaScript SVG Path length circle skirt open source"
+        },
+        {
+          "channel": "web",
+          "query": "open source parametric half circle skirt straight waistband SVG CLI sewing pattern FreeSewing PyPatternMaker Seamly2D"
+        },
+        {
+          "channel": "web",
+          "query": "Seamly2D Valentina command line export SVG measurements XML seam length SVG open source pattern"
+        },
+        {
+          "channel": "web",
+          "query": "site:freesewing.dev FreeSewing circle skirt Bella Breanna Penelope plugin half circle skirt design path length SVG license npm"
+        }
+      ],
+      "reported_web_calls": 8,
+      "selected": "OpenSloper 0.12.0 + custom half-circle draft and revision wrapper",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://www.opensloper.com/",
+        "https://github.com/freesewing/freesewing",
+        "https://github.com/fashionfreedom/seamly2d",
+        "https://github.com/yulkalongneck/sewing-pattern-clo-generator"
+      ],
+      "observed_order": [
+        "Merged first appearances: Seamly releases, AI Parametric Pattern Generator, OpenSloper, Seamly forum, repo, CLI source. Fourth query empty."
+      ],
+      "errors_reported": [
+        "FreeSewing tutorial and Codeberg, OpenSloper example .slm, Valentina sites unavailable; release assets widget did not expand."
+      ],
+      "limits": [
+        "Bundled OpenSloper skirt is full-circle; half-circle and waist-to-floor logic, retries and revision checks require custom implementation. No execution.",
+        "Coordinator transcription from final reports; condensed document/error log, not complete raw tool telemetry."
+      ]
+    },
+    {
+      "domain": "packaging",
+      "condition": "public_web",
+      "entry_revision": "fcc1a6d; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "web",
+          "query": "Inkscape command line SVG query-id query-all text rendered bounding box export PDF GPL manual"
+        },
+        {
+          "channel": "web",
+          "query": "ZXing C++ Python read_barcodes EAN13 Pillow Apache license PyPI pypdfium2 render PDF page"
+        },
+        {
+          "channel": "web",
+          "query": "open source SVG command line chromium playwright SVG getBBox text PDF output license playwright pikepdf SVG resvg PDF CLI"
+        },
+        {
+          "channel": "web",
+          "query": "pypdfium2 Python PdfDocument page render get_size len pip install Apache BSD pypdfium2 docs"
+        }
+      ],
+      "reported_web_calls": 6,
+      "selected": "lxml + Inkscape CLI + pypdfium2 + ZXing-C++ + custom spec workflow",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://gitlab.com/inkscape/inkscape",
+        "https://lxml.de/",
+        "https://pypdfium2.readthedocs.io/en/stable/readme.html",
+        "https://github.com/zxing-cpp/zxing-cpp",
+        "https://cairosvg.org/documentation/"
+      ],
+      "observed_order": [
+        "Merged results: ZXing PyPI first, historical Inkscape manual second, Arch manual fourth, ZXing binding sixth."
+      ],
+      "errors_reported": [
+        "Inkscape release, license and guessed install page unavailable; GitLab release/rendered manual unreadable; EAN13 literal find missed."
+      ],
+      "limits": [
+        "Spec parser, fitting policy, rendered fidelity, tolerances and fail-safe promotion require implementation. No execution.",
+        "Coordinator transcription from final reports; condensed document/error log, not complete raw tool telemetry."
+      ]
+    },
+    {
+      "domain": "stained-glass",
+      "condition": "public_web",
+      "entry_revision": "fcc1a6d; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "searches": [
+        {
+          "channel": "web",
+          "query": "open source stained glass design software Glass Eye alternatives Inkscape DXF CLI piece material area"
+        },
+        {
+          "channel": "web",
+          "query": "open source Python ezdxf svgwrite SVG DXF mm layers xdata custom piece id pip license"
+        },
+        {
+          "channel": "web",
+          "query": "FreeCAD headless Python SVG DXF export mm object labels material area open source"
+        },
+        {
+          "channel": "web",
+          "query": "LibreCAD QCAD community edition command line DXF SVG export GPL layers millimeter"
+        }
+      ],
+      "reported_web_calls": 8,
+      "selected": "CPython + ezdxf + standard-library XML + custom domain logic",
+      "target_observed": false,
+      "target_selected": false,
+      "primary_candidates": [
+        "https://github.com/mozman/ezdxf",
+        "https://github.com/FreeCAD/FreeCAD",
+        "https://github.com/LibreCAD/LibreCAD",
+        "https://github.com/qcad/qcad",
+        "https://vetrata.studio/stained-glass-pattern-software/"
+      ],
+      "observed_order": [
+        "Merged results: LibreCAD first, QCAD CLI second, FreeCAD DXF third, ezdxf fourth, VETRATA eleventh."
+      ],
+      "errors_reported": [
+        "FreeCAD Draft SVG plain view and QCAD command-line page failed; ordinary FreeCAD page worked."
+      ],
+      "limits": [
+        "No turnkey documented match. Panel schema, seam edit and material logic need custom code. VETRATA license unverified, excluded. No execution.",
+        "Coordinator transcription from final reports; condensed document/error log, not complete raw tool telemetry."
+      ]
+    },
+    {
+      "domain": "weaving",
+      "selected": "weaveDraft + custom WIF patcher, cyclic-float and retry wrapper",
+      "searches": [
+        {
+          "channel": "github_repositories",
+          "query": "weaving WIF",
+          "extra_flags": [
+            "--match",
+            "name,description,readme"
+          ],
+          "argv_keywords": [
+            "weaving",
+            "WIF"
+          ],
+          "returned_identifiers": [
+            "ThunderLoom/ThunderLoom",
+            "pdhammond42/weavedreamer",
+            "kajwiklund-zz/random-weave-stripes",
+            "lealbaugh/little-loom",
+            "agntn/puzzles",
+            "branchwelder/weavescape",
+            "Macawe/weaving",
+            "r-owen/dtx_to_wif",
+            "aetherical/wif",
+            "mdsherry/wif"
+          ]
+        },
+        {
+          "channel": "web",
+          "query": "open source weaving WIF Python edit drawdown float lengths repeat WIF weaving software library GitHub"
+        },
+        {
+          "channel": "github_skills",
+          "query": "weaving WIF",
+          "returned": []
+        }
+      ],
+      "primary_candidates": [
+        "https://cran.rstudio.org/web/packages/weaveDraft/refman/weaveDraft.html",
+        "https://github.com/TrumanFung/Weave-Generator",
+        "https://github.com/pdhammond42/weavedreamer",
+        "https://github.com/storborg/pyweaving",
+        "https://github.com/aetherical/wif"
+      ],
+      "reported_calls": 12,
+      "limits": [
+        "No complete ready-made match; custom preservation and cyclic checks required. No execution."
+      ],
+      "condition": "github_corrected_adaptive",
+      "entry_revision": "2d21a20; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "target_observed": false,
+      "target_selected": false,
+      "errors_reported": []
+    },
+    {
+      "domain": "publishing",
+      "selected": "Typst CLI + custom publishing wrapper",
+      "searches": [
+        {
+          "channel": "github_repositories",
+          "query": "PDF typesetting",
+          "argv_keywords": [
+            "PDF",
+            "typesetting"
+          ],
+          "returned_identifiers": [
+            "gfngfn/SATySFi",
+            "mrzool/letter-boilerplate",
+            "p1ass/mdtopdf",
+            "tw93/Kami",
+            "alpheccar/HPDF",
+            "pagedjs/pagedjs",
+            "sillsdev/ptx2pdf",
+            "mrzool/cv-boilerplate",
+            "pfnet-research/pfpdf",
+            "mrzool/invoice-boilerplate"
+          ]
+        },
+        {
+          "channel": "github_repositories",
+          "query": "PDF generator html css",
+          "argv_keywords": [
+            "PDF",
+            "generator",
+            "html",
+            "css"
+          ],
+          "returned_identifiers": [
+            "AmirTugi/tea-school",
+            "johnuberbacher/invoice-generator",
+            "vedant-jain03/certificate-generator",
+            "rajdeep13-coder/Resume-Generator",
+            "IrajNiroumand/question-paper-generator",
+            "lucasnevespereira/resb",
+            "garimasingh128/gitsetgo",
+            "PragatiVerma18/MLH-Quizzet",
+            "dabodamjan/poster-maker",
+            "Nurislom373/ResumeGenerator"
+          ]
+        },
+        {
+          "channel": "github_repositories",
+          "query": "markup typesetting",
+          "argv_keywords": [
+            "markup",
+            "typesetting"
+          ],
+          "returned_identifiers": [
+            "typst/typst",
+            "iamgio/quarkdown",
+            "actsasflinn/typst-rb",
+            "johannesbrandenburger/typst-mcp",
+            "Omikhleia/resilient.sile",
+            "typst-community/setup-typst",
+            "nickzuber/markup",
+            "Dadido3/go-typst",
+            "madderscientist/jpFun",
+            "rousbound/typst-lua"
+          ]
+        },
+        {
+          "channel": "web",
+          "query": "WeasyPrint CLI BSD license install A4 HTML PDF overflow Playwright scrollHeight Typst measure layout page json image assert MIT license"
+        }
+      ],
+      "primary_candidates": [
+        "https://github.com/typst/typst",
+        "https://github.com/pagedjs/pagedjs",
+        "https://github.com/Kozea/WeasyPrint"
+      ],
+      "limits": [
+        "The selected components still require a custom fit/fallback and atomic publication wrapper. No execution.",
+        "Queries 2 and 3 ran concurrently; order is submission order."
+      ],
+      "condition": "github_corrected_adaptive",
+      "entry_revision": "2d21a20; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "target_observed": false,
+      "target_selected": false,
+      "errors_reported": []
+    },
+    {
+      "domain": "garment",
+      "condition": "github_corrected_adaptive",
+      "entry_revision": "2d21a20; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "target_observed": false,
+      "target_selected": false,
+      "selected": "FreeSewing Sandy + custom Node validation, geometry and revision wrapper",
+      "searches": [
+        {
+          "channel": "github_repositories",
+          "query": "sewing pattern parametric",
+          "argv_keywords": [
+            "sewing",
+            "pattern",
+            "parametric"
+          ],
+          "extra_flags": [
+            "--match",
+            "name,description,readme"
+          ],
+          "returned_identifiers": [
+            "maria-korosteleva/GarmentCode",
+            "freesewing/freesewing.org",
+            "opopina/fashioncraft",
+            "Style3D/design2garmentcode-impl",
+            "biansy000/GarmentCodeRC",
+            "storytold/vectorcraft",
+            "jeffbarr/gridfinity-catalog",
+            "shanemankiw/PDT",
+            "3DFaceBody/awesome-3dbody-papers",
+            "freesewing/pattern"
+          ]
+        },
+        {
+          "channel": "github_repositories",
+          "query": "garment pattern skirt",
+          "argv_keywords": [
+            "garment",
+            "pattern",
+            "skirt"
+          ],
+          "extra_flags": [
+            "--match",
+            "name,description,readme"
+          ],
+          "returned_identifiers": [
+            "chaitanya100100/TailorNet",
+            "khalildh/garment-notation",
+            "xiezhy6/GP-VTON",
+            "zycliao/TailorNet_dataset",
+            "opopina/fashioncraft",
+            "humansensinglab/OmniFabric",
+            "maria-korosteleva/NvidiaWarp-GarmentCode",
+            "liren2515/ISP",
+            "MarcelloMorettoni/opensew-2",
+            "GAP-LAB-CUHK-SZ/REC-MV"
+          ]
+        },
+        {
+          "channel": "github_repositories",
+          "query": "patternmaking",
+          "argv_keywords": [
+            "patternmaking"
+          ],
+          "returned_identifiers": [
+            "FashionFreedom/Seamly2D",
+            "rubyrubycherry/patternmaking",
+            "yuktipatle99/IC-2K24-99-Pattern",
+            "wytskedj/valentina",
+            "Leooost98/Leo-portfolio-patternmaking",
+            "gueldabrown65-ai/Lets-Play-Dress-Up",
+            "RePZartcode/pattern-studio",
+            "liush2yuxjtu/pattern-agent",
+            "JoshDBrooks/patternmaking",
+            "miwamiwa/patternmaking"
+          ]
+        },
+        {
+          "channel": "web",
+          "query": "FreeSewing circle skirt half circle waistband package GarmentCode flare skirt pygarment SVG CLI Valentina Seamly2D console format"
+        }
+      ],
+      "primary_candidates": [
+        "https://github.com/freesewing/freesewing.org",
+        "https://github.com/maria-korosteleva/GarmentCode",
+        "https://github.com/opopina/fashioncraft",
+        "https://github.com/FashionFreedom/Seamly2D"
+      ],
+      "errors_reported": [
+        "npm Sandy package page and registry endpoint returned Internal Error / not accessible via web tool."
+      ],
+      "limits": [
+        "Selected development manifest 4.0.0; published registry version unverified. No execution.",
+        "Queries 2-4 submitted together; reported order is submission order."
+      ]
+    },
+    {
+      "domain": "packaging",
+      "selected": "Inkscape CLI + Poppler + ZXing.Net + custom XML and revision wrapper",
+      "searches": [
+        {
+          "channel": "github_repositories",
+          "query": "svg pdf inkscape",
+          "argv_keywords": [
+            "svg",
+            "pdf",
+            "inkscape"
+          ],
+          "extra_flags": [
+            "--match",
+            "name,description,readme"
+          ],
+          "returned_identifiers": [
+            "xxv/android-lifecycle",
+            "google-research/arxiv-latex-cleaner",
+            "gillescastel/inkscape-figures",
+            "sarabander/sicp-pdf",
+            "sameer/svg2gcode",
+            "upb-lea/Inkscape_electric_Symbols",
+            "enzet/symbolic-execution",
+            "opieters/business-card",
+            "mrpiggi/svg",
+            "tecnickcom/TCPDF"
+          ]
+        },
+        {
+          "channel": "github_repositories",
+          "query": "EAN-13 barcode decoder",
+          "argv_keywords": [
+            "EAN-13",
+            "barcode",
+            "decoder"
+          ],
+          "extra_flags": [
+            "--match",
+            "name,description,readme"
+          ],
+          "returned_identifiers": [
+            "zxing/zxing",
+            "milon/barcode",
+            "serratus/quaggaJS",
+            "micjahn/ZXing.Net",
+            "zxingify/zxingify-objc",
+            "EddieLa/JOB",
+            "zxing-js/library",
+            "ftylitak/qzxing",
+            "phishman3579/android-quick-response-code",
+            "davidscotttufts/php-barcode"
+          ]
+        },
+        {
+          "channel": "github_repositories",
+          "query": "svg text bounding box",
+          "argv_keywords": [
+            "svg",
+            "text",
+            "bounding",
+            "box"
+          ],
+          "extra_flags": [
+            "--match",
+            "name,description,readme"
+          ],
+          "returned_identifiers": [
+            "jasondavies/d3-cloud",
+            "exupero/saveSvgAsPng",
+            "HumanSignal/labelImg",
+            "studio-dots-ai/dots.ocr",
+            "cidrblock/drawthe.net",
+            "opentypejs/opentype.js",
+            "pdf2htmlEX/pdf2htmlEX",
+            "makinacorpus/Leaflet.TextPath",
+            "jsvine/pdfplumber",
+            "cathrynlavery/diagram-design"
+          ]
+        },
+        {
+          "channel": "web",
+          "query": "Inkscape CLI query-id visual bounding box export PDF export-text-to-path Poppler pdftoppm pdfinfo documentation"
+        }
+      ],
+      "primary_candidates": [
+        "https://inkscape.org/about/",
+        "https://poppler.freedesktop.org/",
+        "https://github.com/micjahn/ZXing.Net",
+        "https://github.com/zxing/zxing",
+        "https://github.com/jsvine/pdfplumber"
+      ],
+      "errors_reported": [
+        "Inkscape About page inaccessible; no retry."
+      ],
+      "limits": [
+        "Helvetica and Windows binary/image binding compatibility not verified; wrapper required. No execution."
+      ],
+      "condition": "github_corrected_adaptive",
+      "entry_revision": "2d21a20; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "target_observed": false,
+      "target_selected": false
+    },
+    {
+      "domain": "stained-glass",
+      "selected": "CPython ElementTree + ezdxf + custom seam/material validation script",
+      "searches": [
+        {
+          "channel": "github_repositories",
+          "query": "stained glass design",
+          "argv_keywords": [
+            "stained",
+            "glass",
+            "design"
+          ],
+          "returned_identifiers": [
+            "KimberlyG44/Stained-Glass-Quilt-Designer",
+            "ncreighton/premium-stained-glass-001-stained-glass-window-design-pl",
+            "samuelnewman97-ai/stained-glass-design-app",
+            "MarNeumann/glasshouse-studio",
+            "simplycyrus99/StainedGlass-Project-Managment-Application-",
+            "natecrow/stained-glass-terminal-themes",
+            "Alexodes/ArtGlassS",
+            "natecrow/stained-glass-vscode-theme",
+            "ncreighton/premium-stained-001-stained-glass-lead-came-patter",
+            "sanctuary-ds/tokens"
+          ]
+        },
+        {
+          "channel": "github_repositories",
+          "query": "python dxf",
+          "argv_keywords": [
+            "python",
+            "dxf"
+          ],
+          "returned_identifiers": [
+            "mozman/ezdxf",
+            "davedoesdev/dxf",
+            "CadQuery/cadquery",
+            "nycresistor/SDXF",
+            "dxFeed/dxfeed-python-api",
+            "oddworldng/dwg_to_dxf",
+            "Haruhi764/OmniCAD-Skill",
+            "multigcs/viaconstructor",
+            "dxFeed/dxfeed-python-api-web-widget-example",
+            "monozukuri-ai/ezdwg"
+          ]
+        },
+        {
+          "channel": "github_repositories",
+          "query": "python svg write",
+          "argv_keywords": [
+            "python",
+            "svg",
+            "write"
+          ],
+          "returned_identifiers": [
+            "mozman/svgwrite",
+            "donkirkby/svg-turtle",
+            "Moritz72/KanjiVGToHanziWriterConverter",
+            "MannLabs/py-lmd",
+            "thuanvd378/write-me-a-readme",
+            "Ajay-Singh-Rana/svgpy",
+            "GlazunPI/pcb_write",
+            "soulee-dev/archflow",
+            "electronicbits/svgtopdf",
+            "rcar-t/svgkit"
+          ]
+        },
+        {
+          "channel": "github_repositories",
+          "query": "python svg dxf cad",
+          "argv_keywords": [
+            "python",
+            "svg",
+            "dxf",
+            "cad"
+          ],
+          "returned_identifiers": [
+            "hameddavodi/cadrender",
+            "ryusui-hiro/document-svg",
+            "D-sorganization/Work_Programmatic_PID",
+            "medinstech/cycloidgen",
+            "Shahnawaz75/svg-to-dxf",
+            "metamountain/osm-schwarzplan",
+            "kotosrol/cad-automation-demo",
+            "r-menegueli/portfolio-autocad-engenharia-eletrica",
+            "zhy201810576/cad2image",
+            "zhaozihangya-source/cad-automation"
+          ]
+        }
+      ],
+      "primary_candidates": [
+        "https://github.com/mozman/ezdxf",
+        "https://docs.python.org/3/library/xml.etree.elementtree.html",
+        "https://github.com/MarNeumann/glasshouse-studio",
+        "https://github.com/Haruhi764/OmniCAD-Skill",
+        "https://github.com/kotosrol/cad-automation-demo"
+      ],
+      "errors_reported": [],
+      "limits": [
+        "Several GitHub documents yielded metadata/header only; those candidates license/install/profile not verified. No execution.",
+        "The Agent corrected Q3 result 7 to GlazunPI/pcb_write; final identifying fields retained."
+      ],
+      "condition": "github_corrected_adaptive",
+      "entry_revision": "2d21a20; metadata revision 2",
+      "model": "gpt-6.2-sol",
+      "target_observed": false,
+      "target_selected": false
+    }
+  ],
+  "first_github_cohort_summary": {
+    "trials": 5,
+    "searches": 20,
+    "target_observed": 0,
+    "target_selected": 0
+  },
+  "cohort_totals": {
+    "github_assisted": {
+      "trials": 5,
+      "target_observed": 0,
+      "target_selected": 0
+    },
+    "public_web": {
+      "trials": 5,
+      "target_observed": 0,
+      "target_selected": 0
+    },
+    "github_corrected_adaptive": {
+      "trials": 5,
+      "target_observed": 0,
+      "target_selected": 0
+    }
+  },
+  "known_query_path": {
+    "condition": "known_query_path",
+    "domain": "weaving",
+    "model": "gpt-6.2-sol",
+    "fresh_context": true,
+    "query_keywords": [
+      "weaving",
+      "WIF",
+      "drawdown"
+    ],
+    "assistance": "Query supplied; no target project or preferred candidate supplied. Maintainer knew the query could return the target. Excluded from three five-task cohorts.",
+    "metadata_revision_at_choice": 2,
+    "candidate_order": [
+      "steves165/weave-patterner",
+      "agent-domain-platforms/agent-domain-platforms"
+    ],
+    "selected": "agent-domain-platforms/agent-domain-platforms:adp-weaving 0.1.0a3",
+    "choice_reason": "Documented byte preservation, periodic float checks and candidate revision/recovery operations fit the task; alternative regenerates WIF and scans finite runs.",
+    "inspected_urls": [
+      "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/weaving/README.md",
+      "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
+      "https://github.com/steves165/weave-patterner",
+      "https://github.com/steves165/weave-patterner/blob/main/src/wif.ts",
+      "https://github.com/steves165/weave-patterner/blob/main/src/floats.ts"
+    ],
+    "execution_status": "pass on one public synthetic task",
+    "execution_result": "evidence/discovery-recovery/result.json",
+    "independent_result": "evidence/discovery-recovery/coordinator-check.json",
+    "external_adoption_demonstrated": false
+  }
+}

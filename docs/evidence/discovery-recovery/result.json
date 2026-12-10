@@ -1,0 +1,62 @@
+{
+  "status": "pass",
+  "route": "query-assisted",
+  "checks": {
+    "rejected_commit_preserves_head": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "details": {
+          "artifact_id": "artifact_1d0ddc98aaa70fda552b6c6fb7d1541e5eff9922b022aa54f08e9e9521320f78"
+        },
+        "message": "The candidate failed verification."
+      },
+      "ref": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a"
+    },
+    "exact_export_replay": true,
+    "byte_preservation": true,
+    "only_expected_tokens_changed": true,
+    "after_sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66",
+    "rejected": {
+      "treadle": 1,
+      "drawdown_agrees": true,
+      "periodic_float_maxima_agree": true,
+      "policy": {
+        "max_float": 3,
+        "periodic_ends": true,
+        "periodic_picks": true
+      },
+      "violations": [
+        {
+          "kind": "warp",
+          "length": null,
+          "side": "face",
+          "start": 0,
+          "thread": 3,
+          "unbound": true,
+          "wraps": true
+        }
+      ],
+      "passes_float_policy": false
+    },
+    "accepted": {
+      "treadle": 4,
+      "drawdown_agrees": true,
+      "periodic_float_maxima_agree": true,
+      "policy": {
+        "max_float": 3,
+        "periodic_ends": true,
+        "periodic_picks": true
+      },
+      "violations": [],
+      "passes_float_policy": true
+    }
+  },
+  "installation": {
+    "actual": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a",
+    "manifest": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a",
+    "checksums": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a",
+    "match": true,
+    "version": "0.1.0a3",
+    "venv": ".venv"
+  }
+}
