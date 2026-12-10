@@ -1,0 +1,265 @@
+{
+  "domain": "publishing",
+  "model": "gpt-6.2-sol",
+  "fresh_context": true,
+  "named_package": true,
+  "task_id": "synthetic-catalog-slot-swap-1",
+  "package_provenance": {
+    "wheel": {
+      "domain": "publishing",
+      "filename": "agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+      "path": "artifacts/publishing/agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+      "size": 44951,
+      "sha256": "d7c2acc04df9cc1d4d6507adbdfc15a69837a2bfc221efa2f51d9a74b23cb517",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl"
+    },
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/SHA256SUMS",
+    "verified": true,
+    "python": "3.12.0",
+    "system": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64"
+  },
+  "environment": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.0",
+    "runtime": {
+      "font_sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+      "layout_sha256": "eb14b492ba8b0760f865a393e842c765cdf6c8c60e26994fda3642fd088cb4d6",
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "pypdfium2_version": "5.15.2",
+      "template_sha256": "2b2a877d5f085d5c0344d3dd0ab30eb715ccdaa5ea01198bb0dcecfe7f8f6f22",
+      "typst_executable_sha256": "081217a463adb006f8894b44227fe4b9c9e91fc85f5463d5948e8370db9bb31e",
+      "typst_version": "typst 0.15.1 (9dfd3a08)"
+    },
+    "installation": "fresh non-editable venv from verified public wheel",
+    "dependencies": [
+      {
+        "name": "agent-domain-publishing",
+        "version": "0.1.0a4"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.3"
+      },
+      {
+        "name": "cryptography",
+        "version": "51.0.1"
+      },
+      {
+        "name": "pdfminer.six",
+        "version": "20260107"
+      },
+      {
+        "name": "pdfplumber",
+        "version": "0.11.11"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      },
+      {
+        "name": "pip",
+        "version": "23.2.1"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12"
+      },
+      {
+        "name": "pypdf",
+        "version": "6.21.4"
+      },
+      {
+        "name": "pypdfium2",
+        "version": "5.15.2"
+      }
+    ]
+  },
+  "consulted_public_urls": [
+    "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4",
+    "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/capabilities.json",
+    "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/README.md",
+    "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/src/agent_domain_publishing/capability.json",
+    "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/examples/slot-swap-task.json",
+    "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/release-manifest.json",
+    "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/SHA256SUMS",
+    "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+    "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-pc-windows-msvc.zip",
+    "https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+  ],
+  "task_status": "passed",
+  "initial_state": {
+    "revision_id": "rev-91244d2091103e5305a821c6bdf1b9e9dbe355c5e710f37d67f5ec4920e8f642",
+    "revision": 0,
+    "artifact_id": "pdf-67bb120bd2ab5289e6fad3968847966a0ad36875e5bdd02fb958437d9db7a2c9",
+    "sha256": "67bb120bd2ab5289e6fad3968847966a0ad36875e5bdd02fb958437d9db7a2c9",
+    "slot_assignments": {
+      "card-A": "SKU-A",
+      "card-B": "SKU-B"
+    }
+  },
+  "final_state": {
+    "candidate_id": "cand-c83d192ceb3418a1b919cc251bfb1e5c9d0e06d806a6061103b9ea5280904bb0",
+    "revision_id": "rev-d4d2d09d3893df5645f4311e850bf5c81216ad85f8e0354668b622bbe49ea26e",
+    "revision": 1,
+    "artifact_id": "pdf-d5bb96af580e3f8e968b720d877a3ab301ca6341f1ed43a59c829cc52b48d0a7",
+    "parent_id": "rev-91244d2091103e5305a821c6bdf1b9e9dbe355c5e710f37d67f5ec4920e8f642",
+    "slot_assignments": {
+      "card-A": "SKU-B",
+      "card-B": "SKU-A"
+    },
+    "validation_id": "val-03a0c854c88335270217faa1668f28512329f4145e5842770d29d16ac8f0c55d",
+    "sha256": "d5bb96af580e3f8e968b720d877a3ab301ca6341f1ed43a59c829cc52b48d0a7",
+    "validation_policy": "fixed-card-ink@1",
+    "candidate_sha256": "c83d192ceb3418a1b919cc251bfb1e5c9d0e06d806a6061103b9ea5280904bb0",
+    "data": {
+      "products": [
+        {
+          "description": "손에 편하게 잡히는 샘플 컵입니다.",
+          "image": "sku-a-alt.png",
+          "name": "데일리 샘플 컵",
+          "price": "12000",
+          "sku": "SKU-A",
+          "spec": "250 ml"
+        },
+        {
+          "description": "뚜껑이 있는 주황색 샘플 병입니다.",
+          "image": "sku-b.png",
+          "name": "주황 샘플 병",
+          "price": "18000",
+          "sku": "SKU-B",
+          "spec": "500 ml"
+        }
+      ],
+      "schema_version": 1
+    },
+    "published_pdf": "evidence/publishing-alpha4/catalog-final.pdf"
+  },
+  "recovery_retry_observations": {
+    "unchanged_head_and_pdf_after_three_rejections": true,
+    "failed_candidate_still_inspectable": true,
+    "approval_condition_observed": true,
+    "fallback_used": "손에 편하게 잡히는 샘플 컵입니다.",
+    "exact_commit_retry_and_status_match_saved_receipt": true,
+    "observed_final_revision_number": 1
+  },
+  "unmet_requirements": [],
+  "limitations": [
+    "The named public wheel and synthetic task were supplied. Public README examples overlap the task and suggested the command vocabulary, rejection cases, and retry behavior.",
+    "One built-in two-card A4 fixture, one local Windows environment, and one sequence were exercised. The check did not measure discovery, comparative choice, adoption, physical production readiness, or interoperability.",
+    "The raster checks use dark-mark thresholding at 8 pixels per point with 0.12 pt tolerance, along with independent text and shape extraction. Text-region coordinates are taken from the public validation receipt; actual glyph ink, geometry and content were read from the exported PDF.",
+    "The alternate PNG bytes were reconstructed from the embedded RGB pixel data and verified against the initial approved asset registry checksum. The package implementation, internal state files, and test suite were outside the trial."
+  ],
+  "schema_version": 1,
+  "recorded_utc": "2026-12-10T04:56:55.570313+00:00",
+  "operations_chosen": [
+    "init",
+    "inspect",
+    "export",
+    "patch",
+    "swap-slots",
+    "inspect",
+    "validate",
+    "inspect",
+    "export",
+    "commit",
+    "inspect",
+    "export",
+    "inspect",
+    "patch",
+    "commit",
+    "inspect",
+    "export",
+    "inspect",
+    "validate",
+    "commit",
+    "commit",
+    "status",
+    "inspect",
+    "export"
+  ],
+  "failed_attempts": [
+    {
+      "kind": "expected_product_rejection",
+      "operation": "07-preferred-validation",
+      "exit_code": 0,
+      "passed": false,
+      "diagnostic_codes": [
+        "DESCRIPTION_OVERFLOW",
+        "DESCRIPTION_OVERFLOW"
+      ]
+    },
+    {
+      "kind": "expected_product_rejection",
+      "operation": "09-reject-failed-commit",
+      "exit_code": 1,
+      "error_code": "VALIDATION_FAILED"
+    },
+    {
+      "kind": "expected_product_rejection",
+      "operation": "13-reject-stale-validation",
+      "exit_code": 1,
+      "error_code": "VALIDATION_STALE"
+    },
+    {
+      "kind": "consumer_harness",
+      "exit_code": 1,
+      "issue": "PowerShell rejected a brace-style path list",
+      "correction": "Passed two explicit paths"
+    },
+    {
+      "kind": "consumer_harness",
+      "exit_code": 1,
+      "issue": "Treated separate fill and outline paints as one PDF curve per card",
+      "correction": "Selected filled card curve for each box"
+    },
+    {
+      "kind": "consumer_harness",
+      "exit_code": 1,
+      "issue": "Raster SKU scan picked up pixels from immediately adjacent image",
+      "correction": "Excluded image boundary and independently checked that extracted SKU character boxes end above the guard"
+    }
+  ],
+  "independent_output_check": {
+    "file": "evidence/publishing-alpha4/independent-output-check.json",
+    "sha256": "8f66eedc6881e3a8dc05e704244553e3eb1abc02415e37fa33d5b8f683668168",
+    "initial_fields_checked": 10,
+    "final_fields_checked": 10,
+    "minimum_observed_final_edge_clearance_pt": 0.4320866141732296,
+    "method": "pypdf/pdfplumber extraction, PDF image RGB decoding with Pillow, and field raster dark-mark envelopes",
+    "raster_pixels_per_point": 8,
+    "raster_dark_threshold": 142,
+    "raster_tolerance_pt": 0.12,
+    "limits": "Public validation-receipt rectangles, independent content/geometry/font/image checks, local crops with 0.15 pt guard and a special SKU/image guard. This fixture-specific check is not arbitrary detached-paint certification and is distinct from the product glyph-envelope tolerance of 0.005 pt and the separate old-state handoff oracle."
+  },
+  "published_outputs": [
+    {
+      "path": "evidence/publishing-alpha4/catalog-final.pdf",
+      "bytes": 23533,
+      "sha256": "d5bb96af580e3f8e968b720d877a3ab301ca6341f1ed43a59c829cc52b48d0a7"
+    },
+    {
+      "path": "evidence/publishing-alpha4/catalog-final.png",
+      "bytes": 75152,
+      "sha256": "b3c47acf91f0c4bc1bb3d22c0c1c8ef8a04dfed5e138ff5ca5cccb0dcafb794f"
+    },
+    {
+      "path": "evidence/publishing-alpha4/independent-output-check.json",
+      "bytes": 14196,
+      "sha256": "8f66eedc6881e3a8dc05e704244553e3eb1abc02415e37fa33d5b8f683668168"
+    }
+  ],
+  "retained_evidence": {
+    "verified_output_file_count": 11,
+    "result_sha256": "c2e7e555b185115d005bf8c81f9de3d2d64de9263117b2e8a65c3f93d761e9c7",
+    "command_log_sha256": "ea979149dbdcc789401daf600f3708da5bdc28990e545210349a5a591efb437c",
+    "report_sha256": "acac7cddc7c3aaa40a58ae6b96b5bffbdfb5bb87e9e39df606261cb2e518b5cb",
+    "protocol_sha256": "b3c2b0f829c7fc7093ffde6896c51c9fd90b37078b2a9af9a819eec81c66694b"
+  }
+}

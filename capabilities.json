@@ -401,7 +401,10 @@
     "registry_publications": [],
     "verification": "docs/verification-alpha4.md",
     "source_ref": "v0.1.0-alpha.4",
-    "availability": "This targeted release replaces publishing only. Establish availability from its public release and external manifest. Other platforms retain their own alpha3 release assets and contracts."
+    "availability": "Immutable public release verified by anonymous downloads of all five assets and a fresh non-editable publishing sdist install. Other platforms retain their own alpha3 release assets and contracts.",
+    "published_at_utc": "2026-12-10T04:44:36Z",
+    "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+    "public_verification": "docs/alpha4-verification-results.json"
   },
   "discovery_evidence": "docs/agent-discovery-2026-12-10.json"
 }

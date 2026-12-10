@@ -20,6 +20,22 @@ The regression cases accept five description lines, 25 unbroken `W` characters a
 
 ## Release gates
 
-This source record is prepared before publication. Establish public availability from the [alpha 4 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4), its external manifest and checksums, and subsequent live verification records. A prepared tag/index or local archive alone does not establish publication.
+The immutable [alpha 4 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4) was published at **2026-12-10 13:44:36 KST**. It resolves to source commit `eee8986010183f4d560b5c9d9a46ac2b2a05fad7`. [Machine-readable verification](alpha4-verification-results.json) binds the release, archive hashes, source CI, public installation and state-handoff evidence.
 
-The publication gates are the exact final source commit passing Ubuntu and Windows checks; exact Git-byte comparison of the two publishing archives and full source ZIP; actual old-state handoff through fresh current-policy evidence; and upload/readback of exactly five assets: wheel, sdist, source ZIP, manifest and checksums. Public download/installation and an implementation-blind consumer recheck are distinct later observations. Original alpha 3 partial results must not be overwritten by the recheck.
+| Check | Observed result |
+| --- | --- |
+| Exact-source hosted CI | [Ubuntu and Windows passed](https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48473343822), with 43 top-level tests and archive builds on each OS |
+| Archive/source audit | Wheel and sdist source files match Git; the source ZIP contains all 151 tracked files byte for byte |
+| Versioned sdist preflight | Fresh non-editable install; six publishing tests passed |
+| Publication | Exactly five assets: publishing wheel, sdist, source ZIP, manifest and checksums |
+| Public availability | All five downloaded without authentication; sizes, hashes, manifest, checksums and tag resolution matched |
+| Public sdist installation | Fresh Windows Python 3.12 environment; version, installed capability, archive provenance and dependency check passed at 13:48 KST |
+| Fresh public consumer | [Passed the supplied slot-swap task](alpha4-consumer-results.md) in a fresh wheel installation; separate implementation-blind named-package trial |
+
+## Actual alpha 3 state handoff
+
+A real state was created through the immutable public alpha 3 CLI, including historical receipts, its original PDF and a pending candidate with an old passing validation. A fresh environment using the frozen alpha 4 wheel replayed the old receipts, rejected a new commit using the old validation with `VALIDATION_STALE`, then revalidated the same candidate under `fixed-card-ink@1` and committed one new revision. The wheel's hash matches the subsequently published asset.
+
+The original state files and historical PDF were preserved. Exact commit retry preserved response bytes and all logical SQLite records; two administrative SQLite header bytes changed on reopening, so this is not a claim that the reopened database file was byte-identical. Independent MuPDF rendering at 40 pixels per point found all ten corrected fields inside their rectangles, with a minimum edge clearance of approximately 0.382 pt. The old PDF failed all ten corresponding field checks. The new PDF changed the requested specification to `300 ml` and preserved the remaining content and source image pixels.
+
+Two verifier mistakes were retained and corrected: an assumption about nested error fields and an assumption about whole-file SQLite byte identity. The final run used a fresh copy of the same original state and the same frozen wheel; these are not three independent product trials. This handoff is distinct from the [fresh public consumer](alpha4-consumer-results.md), and the original alpha 3 partial result remains unchanged.

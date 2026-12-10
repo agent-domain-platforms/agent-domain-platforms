@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "scope": "Targeted publishing alpha4 correction; other four platforms retain their exact alpha3 packages and evidence.",
+  "release": {
+    "id": 476183534,
+    "tag_name": "v0.1.0-alpha.4",
+    "html_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4",
+    "published_at": "2026-12-10T04:44:36Z",
+    "immutable": true,
+    "prerelease": true,
+    "draft": false
+  },
+  "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+  "hosted_ci": {
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48473343822",
+    "head_sha": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow": "Package checks and release archives",
+    "jobs": [
+      {
+        "name": "verify (ubuntu-latest)",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48473343822/job/148902777548",
+        "conclusion": "success"
+      },
+      {
+        "name": "verify (windows-latest)",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48473343822/job/148902777882",
+        "conclusion": "success"
+      }
+    ],
+    "retained_log_sha256": "5c38d386f16b7f23f5bbfdac0ba10e623245c995321ad1aeb0fe6cd7c16371cf",
+    "tests_per_os": 43
+  },
+  "public_download_and_install": {
+    "started_utc": "2026-12-10T13:47:57.50824+09:00",
+    "release": "v0.1.0-alpha.4",
+    "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+    "authentication": "No Authorization header or GitHub credentials; public HTTPS requests",
+    "downloads": [
+      {
+        "filename": "agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+        "http_status": 200,
+        "size_bytes": 44951,
+        "sha256": "d7c2acc04df9cc1d4d6507adbdfc15a69837a2bfc221efa2f51d9a74b23cb517",
+        "matches_uploaded_bytes": true
+      },
+      {
+        "filename": "agent_domain_publishing-0.1.0a4.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4.tar.gz",
+        "http_status": 200,
+        "size_bytes": 62475,
+        "sha256": "5e454355bc208ea53f10e1f1a4dbc688dc2bee569ad3eda8b5449e5d4572f5cd",
+        "matches_uploaded_bytes": true
+      },
+      {
+        "filename": "agent-domain-platforms-0.1.0-alpha.4-source.zip",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent-domain-platforms-0.1.0-alpha.4-source.zip",
+        "http_status": 200,
+        "size_bytes": 429285,
+        "sha256": "2d66a9ff0d35f7b4b01ac46b6cbcc780c4ee8b3a3a8f3bb8002de40689230add",
+        "matches_uploaded_bytes": true
+      },
+      {
+        "filename": "release-manifest.json",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/release-manifest.json",
+        "http_status": 200,
+        "size_bytes": 6087,
+        "sha256": "63ab154d7e803f5308ff43d8c1aaa30f9a6a1022b8d4cfa527c83564c0ff1601",
+        "matches_uploaded_bytes": true
+      },
+      {
+        "filename": "SHA256SUMS",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/SHA256SUMS",
+        "http_status": 200,
+        "size_bytes": 422,
+        "sha256": "247d500af03a3740947f299f5f17163c187d243299c596dc5949eea52121ecf2",
+        "matches_uploaded_bytes": true
+      }
+    ],
+    "retained_platforms": [
+      {
+        "domain": "weaving",
+        "version": "0.1.0a3",
+        "entry_unchanged_from_prior_public_index": true,
+        "capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json",
+        "capability_http_status": 200,
+        "capability_matches_frozen_source": true,
+        "scope": "No repeated domain workflow or archive installation in this alpha4 check; existing alpha3 evidence remains separate"
+      },
+      {
+        "domain": "garment",
+        "version": "0.1.0-alpha.3",
+        "entry_unchanged_from_prior_public_index": true,
+        "capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/capability.json",
+        "capability_http_status": 200,
+        "capability_matches_frozen_source": true,
+        "scope": "No repeated domain workflow or archive installation in this alpha4 check; existing alpha3 evidence remains separate"
+      },
+      {
+        "domain": "packaging",
+        "version": "0.1.0a3",
+        "entry_unchanged_from_prior_public_index": true,
+        "capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/capability.json",
+        "capability_http_status": 200,
+        "capability_matches_frozen_source": true,
+        "scope": "No repeated domain workflow or archive installation in this alpha4 check; existing alpha3 evidence remains separate"
+      },
+      {
+        "domain": "stained-glass",
+        "version": "0.1.0a3",
+        "entry_unchanged_from_prior_public_index": true,
+        "capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/capability.json",
+        "capability_http_status": 200,
+        "capability_matches_frozen_source": true,
+        "scope": "No repeated domain workflow or archive installation in this alpha4 check; existing alpha3 evidence remains separate"
+      }
+    ],
+    "status": "passed",
+    "tag_and_index": {
+      "resolved_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "index_matches_git_bytes": true,
+      "index_sha256": "ac85176733c4e9b357b28f74e0883965b6fb6d51001f433101c8a3825a502bb3"
+    },
+    "public_sdist_install": {
+      "status": "passed",
+      "archive": "agent_domain_publishing-0.1.0a4.tar.gz",
+      "sha256": "5e454355bc208ea53f10e1f1a4dbc688dc2bee569ad3eda8b5449e5d4572f5cd",
+      "environment": "Fresh non-editable Windows Python 3.12 venv",
+      "pip_check": "passed",
+      "version": "0.1.0a4",
+      "installed_capability_matches_public_tag": true,
+      "scope": "Installed public sdist provenance/version/capability access. Domain workflow and independent consumer recheck are recorded separately."
+    },
+    "completed_utc": "2026-12-10T13:48:23.803624+09:00"
+  },
+  "actual_old_state_handoff": {
+    "scope": "Public alpha3 publishing wheel state handoff to the frozen local alpha4 publishing wheel before public release",
+    "outcome": "passed",
+    "source_archives": {
+      "local_alpha4": {
+        "filename": "agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+        "provenance": "Final local audited wheel, supplied before publication",
+        "sha256": "d7c2acc04df9cc1d4d6507adbdfc15a69837a2bfc221efa2f51d9a74b23cb517",
+        "size_bytes": 44951,
+        "source_package_commit": "110d5c3a19855db8e65a85f757869accafe6b87c"
+      },
+      "public_alpha3": {
+        "archive_source": "Previously anonymous-download verified public GitHub asset, copied without changing that consumer's files",
+        "checksum_list_sha256": "879726d9641d1fd53a1bf3239d02ba4246d32a913bdba3d04aa2da99340f70cf",
+        "filename": "agent_domain_publishing-0.1.0a3-py3-none-any.whl",
+        "manifest_sha256": "c322906c70ce71dd050b6e47a65eb4efcd38d99cf25df658fa461843d904ee43",
+        "release": "v0.1.0-alpha.3",
+        "sha256": "52786f37849d1ccb5d13e4272f923b8873e83232b70de93140e3a1fc18747e45",
+        "size": 43663,
+        "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_publishing-0.1.0a3-py3-none-any.whl"
+      }
+    },
+    "original_state_files_byte_identical": true,
+    "historical_receipts_replayed": [
+      "handoff-change-spec-a3",
+      "handoff-export-head-a3",
+      "handoff-init-a3",
+      "handoff-validate-pending-a3"
+    ],
+    "stale_commit": {
+      "error": {
+        "candidate_id": "cand-a4a4011b912de7823743e69e7748d23de0e912f326cdfbb2f4c70e2596881588",
+        "code": "VALIDATION_STALE",
+        "correction_requires_new_operation_id": true,
+        "expected_validation_policy": "fixed-card-ink@1",
+        "message": "Validate this candidate under the current PDF text bounds policy.",
+        "next_action": "validate_current_candidate",
+        "observed_validation_policy": null,
+        "validation_id": "val-8381a7f3b23087b895e15e25b821d758ba024097c261bd26300669018328229e"
+      },
+      "operation_id": "handoff-reject-alpha3-policy-a4",
+      "preserved_head": "rev-d3389491c4d3f54202e3d47aa37f07672ef60df4965e93f7038f498009ddf725",
+      "preserved_pdf_sha256": "fefa99f2de09f630bab96c9b1f9c0878f83b00d3d4b22fb66ebcebf90408f2a5",
+      "response_sha256": "2f8719037b7ff82dc003bd1b02f566376e2c1ccc5d3c89909ea0bb6fd0a59341"
+    },
+    "fresh_validation": {
+      "artifact_id": "pdf-82f6ce72d9135c9dfa49b9c2bf23048a5f0d5d25a4767a6ef5b3b52426108e92",
+      "candidate_id": "cand-a4a4011b912de7823743e69e7748d23de0e912f326cdfbb2f4c70e2596881588",
+      "candidate_sha256": "a4a4011b912de7823743e69e7748d23de0e912f326cdfbb2f4c70e2596881588",
+      "diagnostics": [],
+      "operation_id": "handoff-fresh-ink-validation-a4",
+      "passed": true,
+      "policy": "fixed-card-ink@1",
+      "response_sha256": "e24eaf9e0f5c1f978b852181d38d6f5b1cf2d4304199682510a9d06b2c17080a",
+      "validation_id": "val-eeb7baf7e2985250feb2c929d535fb25e5803280b2e395641cdd27eaf0f0d11a"
+    },
+    "commit_and_exact_replay": {
+      "exact_replay_unchanged": true,
+      "logical_database_identical": true,
+      "operation_id": "handoff-commit-fresh-a4",
+      "response_sha256": "15043a0d6d6fdfe4fc087ececa588344a1412f76bae256f8265a79d6e6090efb",
+      "revision_id": "rev-276822ac2311ffe9deee19e4ed759b2fd846fdea48b830976593f941beba371a",
+      "revision_number": 1,
+      "sqlite_administrative_header_offsets_changed": [
+        27,
+        95
+      ]
+    },
+    "pdf_verification": {
+      "largest_old_top_overrun_pt": 1.4340551181102512,
+      "method": "Independent MuPDF text extraction, 40 pixels/pt grayscale rendering and black-pixel envelope measurement against the public alpha3 layout; layout geometry also checked for equality across the two archives.",
+      "new_pdf_fields_inside_bounds": 10,
+      "new_pdf_outside_bounds": [],
+      "old_pdf_overflow_fields_observed": 10,
+      "smallest_new_edge_clearance_pt": 0.3820866141732253,
+      "visible_change": "SKU-A SPEC 250 ml to SPEC 300 ml. All remaining expected field text, original image pixels and placements verified.",
+      "visual_review": "Full rendered final A4 preview reviewed."
+    },
+    "delivered_pdf": {
+      "path": "delivered-final.pdf",
+      "sha256": "82f6ce72d9135c9dfa49b9c2bf23048a5f0d5d25a4767a6ef5b3b52426108e92",
+      "size_bytes": 23509
+    },
+    "harness_attempts": [
+      {
+        "attempt": 1,
+        "finding": "Verifier assumed nested error.details; actual VALIDATION_STALE response fields were flat. Stale rejection itself succeeded.",
+        "path": "cli-handoff-result.json",
+        "scope": "First copy, old evidence rejection",
+        "sha256": "0f993ffae712b2345ace2903eac7089c3b149336caa9e06497ac45dc6b8b338d",
+        "size_bytes": 15995
+      },
+      {
+        "attempt": 2,
+        "finding": "Verifier assumed the whole SQLite file would be byte-identical after CLI reopens. Logical records and response replay were confirmed in the final run; only two administrative SQLite header bytes changed.",
+        "path": "run-02/cli-handoff-result.json",
+        "scope": "Second copy, through successful commit and exact replay",
+        "sha256": "02408cc5de082039ff8ce0c94e587bafa91491932497cd9a36866c50e65705d1",
+        "size_bytes": 34691
+      },
+      {
+        "attempt": 3,
+        "result": "Passed from a new byte-verified copy of the same original state under the same frozen wheel",
+        "scope": "Checked original byte preservation, old receipts, exact candidate/fresh policy commit, full read-only replay state, and independent PDF."
+      }
+    ],
+    "retained_result_sha256": "58989c5adb9a706d3e6c15f60402bb1c83d61d1efbd99cf78b7468d93d251448",
+    "limit": "Prepublication handoff used the exact frozen wheel later published. It is not the fresh public consumer trial. SQLite logical records and response bytes were unchanged by replay; the whole reopened SQLite file was not byte-identical."
+  },
+  "fresh_public_consumer": {
+    "status": "passed",
+    "model": "gpt-6.2-sol",
+    "fresh_context": true,
+    "named_package": true,
+    "evidence": "alpha4-consumer-results.json",
+    "output_pdf_sha256": "d5bb96af580e3f8e968b720d877a3ab301ca6341f1ed43a59c829cc52b48d0a7",
+    "scope": "One implementation-blind public wheel consumer and supplied synthetic task; not discovery, comparative selection or adoption."
+  },
+  "historical_alpha3_consumers": "alpha3-consumer-results.json",
+  "limitations": [
+    "The fixed two-card profile is unchanged; this release does not implement the experimental roadmap.",
+    "Passing installation, CI or a supplied-package workflow does not establish independent discovery, competitive selection, adoption or production certification.",
+    "Historical alpha3 output is preserved, not retroactively repaired."
+  ]
+}
