@@ -3,6 +3,16 @@
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "releases": [
     {
+      "tag": "v0.1.0-alpha.3",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
+      "published_at_utc": "2026-12-10T02:57:30Z",
+      "immutable": true,
+      "prerelease": true,
+      "draft": false,
+      "payload_archives": 10,
+      "metadata_assets": 2
+    },
+    {
       "tag": "v0.1.0-alpha.2",
       "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2",
       "published_at_utc": "2026-12-10T01:20:14Z",
@@ -46,6 +56,18 @@
       "status": "success",
       "tests_per_os": 33,
       "retained_log_sha256": "c22d95eb267a7381c6e5b2f72485fdde63b5b7fc9f004df72ee1278b553b5901"
+    },
+    {
+      "version": "0.1.0-alpha.3",
+      "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48459224222",
+      "operating_systems": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "status": "success",
+      "tests_per_os": 41,
+      "retained_log_sha256": "5961ae7814e73a700e85b5278c575ada3c01b0ba66cec63e0cf45ce50ecbfe30"
     }
   ]
 }

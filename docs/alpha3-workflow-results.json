@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "release": "v0.1.0-alpha.3",
+  "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
+  "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+  "scope": {
+    "design": "One scripted representative synthetic workflow for each of five supplied, named public packages. CLI counts and individual output assertions are supporting details within those workflows.",
+    "representative_workflows": 5,
+    "unmeasured": [
+      "independent agent discovery",
+      "unaided package selection",
+      "adoption"
+    ]
+  },
+  "workflows": {
+    "publishing": {
+      "outcome": "passed",
+      "representative_workflows": 1,
+      "package": "agent-domain-publishing",
+      "version": "0.1.0a3",
+      "installed_archive": {
+        "filename": "agent_domain_publishing-0.1.0a3.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_publishing-0.1.0a3.tar.gz",
+        "size_bytes": 55382,
+        "sha256": "c1bd669d097b87c3a1b3911c3562aa0c7b005f4fd6b928e5db21810d3523dfb3"
+      },
+      "environment": {
+        "os": "Windows 11 x64",
+        "python": "3.12.0",
+        "typst": "0.15.1",
+        "font": "Pinned Noto Sans KR",
+        "font_sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+        "dependencies": {
+          "Pillow": "13.0.0",
+          "pdfplumber": "0.11.11",
+          "pypdf": "6.21.4"
+        },
+        "constraints": "Pinned Typst and font directory, isolated Python, PYTHONPATH cleared."
+      },
+      "intake_and_install": "Anonymous HTTPS downloads returned HTTP 200. The sdist and source ZIP matched the public release manifest, SHA256SUMS and GitHub asset metadata. Fresh, noneditable venv install of the downloaded sdist; PEP 610 digest, installed CLI and module, version, and pip check verified.",
+      "workflow": {
+        "case": "Synthetic two-card catalog",
+        "operations": "Inspect typed references, update approved SKU-A name and image, swap cards, stage the preferred description, validate, repair, commit, read the receipt, and export current and historical PDFs.",
+        "intentional_failure": "The preferred 100-character W sequence in SKU-A's card-B description raised DESCRIPTION_OVERFLOW. Commit returned VALIDATION_FAILED.",
+        "head_preservation": "Revision 0, inspected data and original PDF digest were preserved after rejection.",
+        "recovery": "Applied the exact task-authorized fallback to the same candidate lineage, obtained fresh passing validation, committed revision 1 once, retrieved its receipt and reproduced the historical PDF digest."
+      },
+      "independent_output_checks": {
+        "method": "Independent PDF glyph and geometry reader with source PNG and expected JSON comparisons.",
+        "result": "Both one-page A4 PDFs passed checks for literal field content, glyph placement and decoded image pixel identity. Final left card is SKU-B; right card is SKU-A. Both page renders were visually reviewed.",
+        "checks_per_pdf": 44
+      },
+      "outputs": {
+        "original": {
+          "filename": "pdf-fefa99f2de09f630bab96c9b1f9c0878f83b00d3d4b22fb66ebcebf90408f2a5.pdf",
+          "size_bytes": 23455,
+          "sha256": "fefa99f2de09f630bab96c9b1f9c0878f83b00d3d4b22fb66ebcebf90408f2a5",
+          "independent_report_sha256": "bdbfef3431178874d78d1defa6fbb7725449676ef6574feadb0f4cc1333a1156"
+        },
+        "final": {
+          "filename": "pdf-5359c60090ec63a462a981b36acc91b9ac1102ab64c6d636385937350ea23e99.pdf",
+          "size_bytes": 23533,
+          "sha256": "5359c60090ec63a462a981b36acc91b9ac1102ab64c6d636385937350ea23e99",
+          "independent_report_sha256": "038817b364943b05ba6b4691c4d14aa9b8fb909b2e8a4199272237d2cbc1d1d5"
+        }
+      },
+      "original_result_sha256": "bc50319cbc01f482c533cc0814626a656fc23a777d5c2b5ffa7054b52235ca61",
+      "fixture_archive": {
+        "filename": "agent-domain-platforms-0.1.0-alpha.3-source.zip",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-platforms-0.1.0-alpha.3-source.zip",
+        "size_bytes": 380954,
+        "sha256": "0a4f15cf245d672b384dae67ce1524d1e399b90e15bb64e61da89ee2c245e23b",
+        "use": "Synthetic task, example and contract JSON, and PNGs"
+      }
+    },
+    "weaving": {
+      "outcome": "passed",
+      "representative_workflows": 1,
+      "package": "agent-domain-weaving",
+      "version": "0.1.0a3",
+      "installed_archive": {
+        "filename": "agent_domain_weaving-0.1.0a3.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3.tar.gz",
+        "size_bytes": 39329,
+        "sha256": "d2b054c5a097c7fdff782a7d1d508caea0aa941bed0e442d34d390148c96eb3b"
+      },
+      "environment": {
+        "os": "Windows 11 x64",
+        "python": "3.12.0",
+        "constraints": "One synthetic four-shaft sinking-shed draft, six ends by eight picks. Physical loom and GUI interoperability were outside scope."
+      },
+      "intake_and_install": "Anonymous HTTPS returned HTTP 200. Public sdist size and digest matched both the release manifest and SHA256SUMS. Fresh noneditable venv install; recorded archive digest, installed module location and CLI version confirmed.",
+      "workflow": {
+        "case": "Synthetic Apache-2.0 WIF with BOM, mixed newlines and metadata",
+        "operations": "Import the tab-separated 0,255 range, rethread end 1 to shaft 2, set pick 4 to treadle 2, check finite and periodic floats, then try treadle 4, validate exact evidence, commit and export.",
+        "intentional_failure": "The first pick edit produced an unbound periodic back warp float (finite length 8) and VALIDATION_FAILED on commit. Evidence from that candidate was rejected for the alternative with EVIDENCE_MISMATCH. The split-digit color-range fixture failed inspect and import with UNSUPPORTED_COLOR_RANGE and a failed receipt.",
+        "head_preservation": "The failed candidate left HEAD at the imported original revision.",
+        "recovery": "The alternative passed cyclic limits of 7 on both axes, was committed with matching evidence, and exported. A lower pick limit of 5 correctly reported a finite wraparound float of 7."
+      },
+      "independent_output_checks": {
+        "internal_independent_result": "Separate WIF parsing, drawdown and float calculations agreed. Exactly offsets 870 and 964 changed in the 1,305-byte export, preserving the original file and all unedited bytes.",
+        "independent_float_report_sha256": "e31b6a70799b243ceb57d0e2bae126f75b912d2b0f1169c343a7ca379a0c6744",
+        "external_reader": {
+          "package": "dtx-to-wif",
+          "version": "4.7.1",
+          "result_sha256": "c9bfd31304cc938724dbbc585ec502c0ac18b2c10c6396bff46b019b807b4f61",
+          "explicit_utf8_sig_stream": "Passed on the same WIF bytes with universal newlines. Structure, colors and drawdown matched without warnings.",
+          "default_windows_cp949_path": "Failed with UnicodeDecodeError on the preserved UTF-8 BOM. Interoperability evidence is limited to the explicit stream path."
+        }
+      },
+      "outputs": {
+        "exported_wif": {
+          "filename": "exported.wif",
+          "size_bytes": 1305,
+          "sha256": "bd798b69664e15a9561a524090e686a1beb1a7bdd4e0b01452ce405877c0853f"
+        }
+      },
+      "original_result_sha256": "f4597bde0e5ff7237347f79be7fc714efd2a9176bbe76b443bdf3f77b9e14f6d"
+    },
+    "garment": {
+      "outcome": "passed",
+      "representative_workflows": 1,
+      "package": "agent-domain-garment",
+      "version": "0.1.0-alpha.3",
+      "installed_archive": {
+        "filename": "agent-domain-garment-0.1.0-alpha.3.tgz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz",
+        "size_bytes": 44589,
+        "sha256": "0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630",
+        "version": "0.1.0-alpha.3",
+        "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a"
+      },
+      "environment": {
+        "os": "Windows 11 x64",
+        "node": "24.22.3",
+        "npm": "11.6.2",
+        "independent_reader_python": "3.12.0",
+        "constraints": "Straight waistband and semicircle skirt. Physical fabrication, wearer fit and printer calibration were outside scope."
+      },
+      "intake_and_install": "Both public GitHub tarballs were downloaded anonymously over HTTPS and matched asset metadata, release manifests and SHA256SUMS. Each archive was installed noneditably in its own fresh npm project with lifecycle scripts disabled. The lockfile path and SHA-512 SRI matched each archive. Offline npm exec process traces confirmed all 38 invocations reached the appropriate installed node_modules CLI.",
+      "workflow": {
+        "case": "One synthetic public alpha 2 to public alpha 3 state handoff",
+        "operations": "Commit and export the alpha 2 pattern, reopen the same schema-1 state under alpha 3, replay original receipts and donor export, then sequentially edit, validate, commit and export waist 804 to 825 mm, waist-to-floor 1,080 to 1,175 mm, and seam allowance 10 to 0 mm.",
+        "intentional_failure": "Stale artifact and validation references returned ARTIFACT_STALE and VALIDATION_MISMATCH. In a separate state copy, changing the committed waist from 825 to 835 mm caused edit and export to return INVALID_STATE; only two failure receipts were added and no output directory was created.",
+        "head_preservation": "Stale rejections preserved HEAD and artifact hashes. The damaged-state probe left the live state bytes unchanged.",
+        "recovery": "New matching evidence authorized the length update and final commit. Retrying the final commit returned the same receipt. Three donor export files reproduced the original bytes."
+      },
+      "independent_output_checks": {
+        "method": "Separate Python standard-library SVG Bézier integration, JSON geometry, allowances and manifest digest checks.",
+        "result": "Across four export stages, 290 artifact assertions and three cross-stage reference checks passed within this one workflow. Final waistband join was 825 mm, nominal length 587.5 mm, radial length 537.5 mm and waistband width 50 mm. Both allowance paths were removed.",
+        "independent_result_sha256": "06aaf8171281f7f8b142534d3beb733e34ba77ab5e87ebe88692b32a546ab0a4"
+      },
+      "outputs": {
+        "alpha2": {
+          "pattern.svg": {
+            "filename": "pattern.svg",
+            "size_bytes": 25360,
+            "sha256": "58cb333c75696d6e7aa1b8907ff830a7d7f5a90435d6227071c74fc93b2191a1"
+          },
+          "pattern.json": {
+            "filename": "pattern.json",
+            "size_bytes": 58574,
+            "sha256": "bb48f4d94afa3669071a8b0caf9078804b3fdba18dc9107d3c5eab9f13dd7226"
+          },
+          "manifest.json": {
+            "filename": "manifest.json",
+            "size_bytes": 968,
+            "sha256": "28bdfe5af9c00235ff1b1c2b3a12d17149ce2b34f5b19f26ee92d563c1b3fb90"
+          }
+        },
+        "waist": {
+          "pattern.svg": {
+            "filename": "pattern.svg",
+            "size_bytes": 25398,
+            "sha256": "c864a7698ae9364f30c0dc3ac775cd755d655b676b67214639d887e686e33b5c"
+          },
+          "pattern.json": {
+            "filename": "pattern.json",
+            "size_bytes": 58571,
+            "sha256": "47aa04d432d48774fa92318e0a0db90fa048bfb78a4636e32703702ba268dcdf"
+          },
+          "manifest.json": {
+            "filename": "manifest.json",
+            "size_bytes": 968,
+            "sha256": "1beef985fc3634f9a06904b3a34d9a8561a21fdebdb9f76a5f929766803d6fc4"
+          }
+        },
+        "length": {
+          "pattern.svg": {
+            "filename": "pattern.svg",
+            "size_bytes": 25391,
+            "sha256": "3e964218a425820ec26105fd7698b131a378bc0467f2283fd1113258d3eaa235"
+          },
+          "pattern.json": {
+            "filename": "pattern.json",
+            "size_bytes": 58536,
+            "sha256": "751b2fe581c7b74f1102f18dcf819cdfd1b723797594497a8166ee9cf6e17b6d"
+          },
+          "manifest.json": {
+            "filename": "manifest.json",
+            "size_bytes": 968,
+            "sha256": "5498cc6e0b14cef63fec617cf29ccc1f19f01ddc8600f081f925483d4a1720ab"
+          }
+        },
+        "final": {
+          "pattern.svg": {
+            "filename": "pattern.svg",
+            "size_bytes": 24941,
+            "sha256": "ad2419322f7217ad3f209da5b0240124f53278fbd71359af75a8882fc58cf2d5"
+          },
+          "pattern.json": {
+            "filename": "pattern.json",
+            "size_bytes": 47629,
+            "sha256": "f3e24c6a245960dd4c5904856b69bb3e2cd3bebe24825822cef82fd68f7c025f"
+          },
+          "manifest.json": {
+            "filename": "manifest.json",
+            "size_bytes": 967,
+            "sha256": "ec00f762a8cc8d0dbe5902fd93a21c8cebad494ee661d8cef0616ebb79870c05"
+          }
+        }
+      },
+      "original_result_sha256": "24ab6855b332b93b8a8d5f1b1821682ef7f50409a8b2d573f4de344ed77a8bcb",
+      "donor_archive": {
+        "filename": "agent-domain-garment-0.1.0-alpha.2.tgz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.2/agent-domain-garment-0.1.0-alpha.2.tgz",
+        "size_bytes": 41304,
+        "sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490",
+        "version": "0.1.0-alpha.2",
+        "source_commit": "2b6a8cfbd77b0eff4cebeac42ee713b96df0d9cd"
+      },
+      "harness_note": "An initial provenance comparison used the wrong SHA-512 SRI delimiter. Correcting the comparison confirmed both successful installs without changing either archive."
+    },
+    "packaging": {
+      "outcome": "passed",
+      "representative_workflows": 1,
+      "package": "agent-domain-packaging",
+      "version": "0.1.0a3",
+      "installed_archive": {
+        "filename": "agent_domain_packaging-0.1.0a3.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3.tar.gz",
+        "size_bytes": 60692,
+        "sha256": "6d0fc4590f3264d18045f8100c06a7199fc47a9ad78061b75ace84e872a9372d"
+      },
+      "environment": {
+        "os": "Windows 11 x64",
+        "python": "3.12.0",
+        "constraints": "Isolated consumer Python in a fresh environment and dedicated temp directory. Synthetic label only; no physical print validation."
+      },
+      "intake_and_install": "Anonymous download of the public sdist returned HTTP 200 and matched the public release manifest and SHA256SUMS. Fresh noneditable sdist install; archive digest, installed CLI and module, version, and pip check verified.",
+      "workflow": {
+        "case": "Synthetic BIRCH HAND WASH label with approved 4.25 mm font minimum",
+        "operations": "Validate and commit the 4.75 mm baseline. Create a candidate with changed copy, anchor and font size. After rejection, restore the approved wording, put the anchor at (33, 29) mm, and adjust font size to 4.25 mm.",
+        "intentional_failure": "A 4.0 mm candidate inside the safe area produced FONT_TOO_SMALL and COPY_MISMATCH on both SVG and PDF. Commit returned VALIDATION_FAILED; baseline evidence for the repaired candidate returned STALE_VALIDATION.",
+        "head_preservation": "The rejected candidate preserved the original committed HEAD.",
+        "recovery": "Fresh passing validation under basic-label-v1@0.1.0a3+font-floor.1 authorized commit. The delivered PDF matched the validated artifact digest."
+      },
+      "independent_output_checks": {
+        "method": "Independent PDF text, glyph and raster examination plus EAN-13 decode from the 600 dpi render.",
+        "result": "Final BIRCH HAND WASH used Helvetica with anchor (33, 29) mm and effective glyph size about 4.25 mm. Glyph bounds were inside the safe area, barcode 7312345678909 decoded, and pixels outside the product region stayed identical across the three states."
+      },
+      "outputs": {
+        "delivered_pdf": {
+          "filename": "delivered-label.pdf",
+          "size_bytes": 2411,
+          "sha256": "4c83e41350796168120caad094c93e5ed046875f5c91c5b1b7f31460c7f9c7ff"
+        }
+      },
+      "original_result_sha256": "4fef7caab20f0cc9937328f88c8d6c7c7fd000b065304aa8581cf291fdcad5a8",
+      "attempt_history": {
+        "initial_attempt": "run-01",
+        "outcome": "Verifier aborted on a path string when calling Path.read_bytes.",
+        "successful_attempt": "run-02",
+        "correction": "Converted the path in the harness and reran in a new state directory with the same installed public package.",
+        "initial_result_sha256": "cca73d6817b6f1db5698b52c482c2caddb264e79e8bd2c3f4351a4dfcb2c26e7"
+      }
+    },
+    "stained-glass": {
+      "outcome": "passed",
+      "representative_workflows": 1,
+      "package": "agent-domain-stained-glass",
+      "version": "0.1.0a3",
+      "installed_archive": {
+        "filename": "agent_domain_stained_glass-0.1.0a3.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3.tar.gz",
+        "size_bytes": 58414,
+        "sha256": "f8e897af2cb7533dfbe6c70eaab3667c4a6537921d9547b49699ab721b2ca187"
+      },
+      "environment": {
+        "os": "Windows 11 x64",
+        "python": "3.12.0",
+        "dependencies": {
+          "shapely": "2.1.2",
+          "geos": "3.13.1",
+          "ezdxf": "1.4.3",
+          "sqlite": "3.42.0"
+        },
+        "constraints": "Two rectilinear pieces in millimetres. This run excludes FIFO and symlink subcases, physical fabrication, power loss, concurrent writers, and the full suite."
+      },
+      "intake_and_install": "Anonymous HTTPS returned HTTP 200 for manifest, checksum list and sdist. Size and digest matched both public records. Fresh noneditable venv install from the downloaded sdist after dependency preparation; archive hash, isolated installed CLI and version, and pip check confirmed.",
+      "workflow": {
+        "case": "144 x 90 mm synthetic panel",
+        "operations": "Initialize, move the seam from x=64 to x=96 mm, validate, reassign the west piece from amber to registered cobalt, revalidate with the same limits, commit once, inspect areas, and export SVG and DXF.",
+        "intentional_failure": "MATERIAL_AREA_LIMIT for amber (8,640 mm2 against 7,500 mm2); commit returned VALIDATION_FAILED.",
+        "head_preservation": "Existing HEAD and model survived the refused commit.",
+        "recovery": "A fresh passing validation authorized commit. A deleted SVG and a DXF with a changed material label reported missing and hash_mismatch, respectively. Status did not change the files. Exact same-ID export replays restored original bytes and ready status. The SQLite bytes, HEAD, two revisions and ten receipts were unchanged across replay; historical SVG stayed ready with current=false and an unchanged receipt."
+      },
+      "independent_output_checks": {
+        "method": "Separate Python standard-library SVG and DXF readers with coordinate-based area calculations.",
+        "result": "Before and after replay the exports matched the panel dimensions, units, piece and seam identifiers, adjacency and material assignments. The seam was at x=96 mm. West and east piece areas were 8,640 and 4,320 mm2, both cobalt.",
+        "reader_sha256": "154be20988e331d01c062197498b4af301b41d24eeaff2d412edb1b54e001cbf"
+      },
+      "outputs": {
+        "svg": {
+          "filename": "final.svg",
+          "size_bytes": 806,
+          "sha256": "0949a1f31734d15b4c6a28c7d2019d0efdb40d77dba7c77a82f213132d73c9d8"
+        },
+        "dxf": {
+          "filename": "final.dxf",
+          "size_bytes": 17065,
+          "sha256": "efc410f545404343ad7e509468ab9293059bf0bebc44150cff1b6495b3164f55"
+        }
+      },
+      "original_result_sha256": "ea6e8f2d9b379542505965ecf2521bae98d7270082fa6179b14db979b990ee65"
+    }
+  }
+}

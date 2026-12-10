@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0-alpha.3",
+  "tag": "v0.1.0-alpha.3",
+  "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+  "source_ci": {
+    "run_id": 48459224222,
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48459224222",
+    "conclusion": "success",
+    "scope": "Final-commit source tests and package builds",
+    "jobs": [
+      {
+        "runner": "ubuntu-latest",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48459224222/job/148855046178",
+        "conclusion": "success",
+        "top_level_tests_passed": 41
+      },
+      {
+        "runner": "windows-latest",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48459224222/job/148855045861",
+        "conclusion": "success",
+        "top_level_tests_passed": 41
+      }
+    ],
+    "tests_by_domain_per_runner": {
+      "publishing": 4,
+      "weaving": 7,
+      "garment": 4,
+      "packaging": 6,
+      "stained-glass": 20
+    }
+  },
+  "publication": {
+    "id": 476108223,
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
+    "api_url": "https://api.github.com/repos/agent-domain-platforms/agent-domain-platforms/releases/476108223",
+    "published_at": "2026-12-10T02:57:30Z",
+    "immutable": true,
+    "prerelease": true,
+    "uploaded_assets": 12,
+    "payload_archives": 10,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS",
+    "tagged_index_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/capabilities.json",
+    "tagged_index_sha256": "014d8310d1aa76eb660c34c83b668bdd20b7593c2e1cba0dd21724f395e80583"
+  },
+  "public_download_verification": {
+    "completed_at": "2026-12-10T02:58:12.926153+00:00",
+    "method": "Anonymous HTTPS downloads returned HTTP 200. The public tag, tagged index, manifest and SHA256SUMS were checked against the audited release. All ten downloaded archives matched the declared sizes and SHA-256 digests.",
+    "payloads": [
+      {
+        "filename": "agent-domain-garment-0.1.0-alpha.3.tgz",
+        "size_bytes": 44589,
+        "sha256": "0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630"
+      },
+      {
+        "filename": "agent-domain-platforms-0.1.0-alpha.3-source.zip",
+        "size_bytes": 380954,
+        "sha256": "0a4f15cf245d672b384dae67ce1524d1e399b90e15bb64e61da89ee2c245e23b"
+      },
+      {
+        "filename": "agent_domain_packaging-0.1.0a3-py3-none-any.whl",
+        "size_bytes": 43853,
+        "sha256": "c06c02e5081863d0fa012e6699a87fc69bbffcd65da59c43295b25a8002fb82e"
+      },
+      {
+        "filename": "agent_domain_packaging-0.1.0a3.tar.gz",
+        "size_bytes": 60692,
+        "sha256": "6d0fc4590f3264d18045f8100c06a7199fc47a9ad78061b75ace84e872a9372d"
+      },
+      {
+        "filename": "agent_domain_publishing-0.1.0a3-py3-none-any.whl",
+        "size_bytes": 43663,
+        "sha256": "52786f37849d1ccb5d13e4272f923b8873e83232b70de93140e3a1fc18747e45"
+      },
+      {
+        "filename": "agent_domain_publishing-0.1.0a3.tar.gz",
+        "size_bytes": 55382,
+        "sha256": "c1bd669d097b87c3a1b3911c3562aa0c7b005f4fd6b928e5db21810d3523dfb3"
+      },
+      {
+        "filename": "agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+        "size_bytes": 39537,
+        "sha256": "0f40cf18b8ad4cbfb23ef98e793c1a9499dba61955502fc02609b74d37daaa73"
+      },
+      {
+        "filename": "agent_domain_stained_glass-0.1.0a3.tar.gz",
+        "size_bytes": 58414,
+        "sha256": "f8e897af2cb7533dfbe6c70eaab3667c4a6537921d9547b49699ab721b2ca187"
+      },
+      {
+        "filename": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+        "size_bytes": 29316,
+        "sha256": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a"
+      },
+      {
+        "filename": "agent_domain_weaving-0.1.0a3.tar.gz",
+        "size_bytes": 39329,
+        "sha256": "d2b054c5a097c7fdff782a7d1d508caea0aa941bed0e442d34d390148c96eb3b"
+      }
+    ]
+  },
+  "fresh_install_verification": {
+    "passed": 5,
+    "total": 5,
+    "environment": {
+      "os": "Windows 11",
+      "python": "3.12.0",
+      "node": "24.22.3",
+      "npm": "11.6.2"
+    },
+    "method": "Validated the public URL in each index install command, then passed the verified local download to the installer. Four wheels used separate fresh Python virtual environments, and the npm archive used a fresh project. Each installed package name and version matched the index, and its capability response matched the public tagged card.",
+    "checks": [
+      {
+        "domain": "garment",
+        "archive": "agent-domain-garment-0.1.0-alpha.3.tgz",
+        "package": "agent-domain-garment",
+        "version": "0.1.0-alpha.3",
+        "capability_command": [
+          "npm",
+          "exec",
+          "--offline",
+          "--",
+          "adp-garment",
+          "capability"
+        ],
+        "matches_tagged_capability_card": true
+      },
+      {
+        "domain": "packaging",
+        "archive": "agent_domain_packaging-0.1.0a3-py3-none-any.whl",
+        "package": "agent-domain-packaging",
+        "version": "0.1.0a3",
+        "capability_command": [
+          "adp-packaging",
+          "describe"
+        ],
+        "matches_tagged_capability_card": true
+      },
+      {
+        "domain": "publishing",
+        "archive": "agent_domain_publishing-0.1.0a3-py3-none-any.whl",
+        "package": "agent-domain-publishing",
+        "version": "0.1.0a3",
+        "capability_command": [
+          "adp-publishing",
+          "capabilities"
+        ],
+        "matches_tagged_capability_card": true
+      },
+      {
+        "domain": "stained-glass",
+        "archive": "agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+        "package": "agent-domain-stained-glass",
+        "version": "0.1.0a3",
+        "capability_command": [
+          "adp-stained-glass",
+          "capabilities"
+        ],
+        "matches_tagged_capability_card": true
+      },
+      {
+        "domain": "weaving",
+        "archive": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+        "package": "agent-domain-weaving",
+        "version": "0.1.0a3",
+        "capability_command": [
+          "adp-weaving",
+          "capabilities"
+        ],
+        "matches_tagged_capability_card": true
+      }
+    ]
+  },
+  "scope_exclusions": [
+    "End-to-end workflows exercised through the public installations",
+    "Source distribution installations",
+    "Independent discovery, selection or adoption"
+  ],
+  "evidence_sha256": {
+    "github_release_api_response": "b4a66e0417e66c5d86c30a66fd2bd9d85868ff016dada9fbeddafb239c0490df",
+    "github_actions_run_and_job_response": "7377882e53cd23119084735316d220fe042032e4ccd0b449d260cbdaa9b937a7",
+    "github_actions_job_log": "5961ae7814e73a700e85b5278c575ada3c01b0ba66cec63e0cf45ce50ecbfe30",
+    "consumer_verification_receipt": "7961047215df60c4073aba94498a90f934ab7d0daecf71b912d1fa49e1b106c7",
+    "public_release_manifest": "c322906c70ce71dd050b6e47a65eb4efcd38d99cf25df658fa461843d904ee43"
+  }
+}

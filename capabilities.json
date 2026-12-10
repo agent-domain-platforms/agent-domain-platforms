@@ -266,7 +266,7 @@
       "ubuntu-latest",
       "windows-latest"
     ],
-    "scope": "See the verification record for source-gate and installed-archive conditions; the preflight and historical results are not new public installation results."
+    "scope": "Final alpha3 source tests and builds passed on hosted Ubuntu and Windows. Five fresh archive installs and capability-card checks passed on Windows using Python 3.12.0 and Node 24.22.3. Domain workflow and discovery evidence are recorded separately."
   },
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "catalog": "docs/catalog.md",
@@ -279,7 +279,16 @@
     "registry_publications": [],
     "verification": "docs/verification-alpha3.md",
     "source_ref": "v0.1.0-alpha.3",
-    "availability": "Check the versioned release URL and external manifest. This index defines the release artifacts; publication and installation observations are separate evidence."
+    "availability": "Published on GitHub. The external manifest and SHA256SUMS identify the immutable released bytes; the verification report distinguishes source, installed archives and domain workflow evidence.",
+    "publication_status": "published immutable GitHub prerelease",
+    "published_at_utc": "2026-12-10T02:57:30Z",
+    "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+    "source_archive": {
+      "filename": "agent-domain-platforms-0.1.0-alpha.3-source.zip",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-platforms-0.1.0-alpha.3-source.zip",
+      "size_bytes": 380954,
+      "sha256": "0a4f15cf245d672b384dae67ce1524d1e399b90e15bb64e61da89ee2c245e23b"
+    }
   },
   "discovery_evidence": "docs/agent-discovery-2026-12-10.json"
 }
