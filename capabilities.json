@@ -1,16 +1,16 @@
 {
   "schema_version": "1",
   "name": "agent-domain-platforms",
-  "release": "0.1.0-alpha.3",
+  "release": "0.1.0-alpha.4",
   "status": "experimental-alpha",
   "description": "Independent domain platforms for external agents composing operations over shared domain state.",
-  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract.",
+  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract. The top-level distribution is the latest targeted release, not a version shared by all packages. Verify each selected archive against the manifest and checksums of the release named in its asset URL; unchanged platforms retain alpha3.",
   "relative_paths_base": "repository-root",
   "platforms": [
     {
       "domain": "publishing",
       "name": "agent-domain-publishing",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "runtime": "python>=3.11",
       "cli": "adp-publishing",
       "capability": "packages/publishing/src/agent_domain_publishing/capability.json",
@@ -21,16 +21,16 @@
       "introduction": "docs/platforms/publishing.md",
       "release_assets": [
         {
-          "filename": "agent_domain_publishing-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_publishing-0.1.0a3-py3-none-any.whl",
-          "sha256": "52786f37849d1ccb5d13e4272f923b8873e83232b70de93140e3a1fc18747e45",
-          "size_bytes": 43663
+          "filename": "agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+          "sha256": "d7c2acc04df9cc1d4d6507adbdfc15a69837a2bfc221efa2f51d9a74b23cb517",
+          "size_bytes": 44951
         },
         {
-          "filename": "agent_domain_publishing-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_publishing-0.1.0a3.tar.gz",
-          "sha256": "c1bd669d097b87c3a1b3911c3562aa0c7b005f4fd6b928e5db21810d3523dfb3",
-          "size_bytes": 55382
+          "filename": "agent_domain_publishing-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4.tar.gz",
+          "sha256": "5e454355bc208ea53f10e1f1a4dbc688dc2bee569ad3eda8b5449e5d4572f5cd",
+          "size_bytes": 62475
         }
       ],
       "install_argv": [
@@ -38,7 +38,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_publishing-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-publishing",
@@ -63,7 +63,7 @@
           "instructions": "packages/publishing/README.md#install-locally"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/publishing/src/agent_domain_publishing/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/src/agent_domain_publishing/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Update approved copy and an image, then export a two-card catalog PDF",
@@ -388,29 +388,20 @@
       "ubuntu-latest",
       "windows-latest"
     ],
-    "scope": "Final alpha3 source tests and builds passed on hosted Ubuntu and Windows. Five fresh archive installs and capability-card checks passed on Windows using Python 3.12.0 and Node 24.22.3. Domain workflow and discovery evidence are recorded separately."
+    "scope": "Read the per-release verification reports. Alpha4 changes publishing only; the other four platforms retain their alpha3 source and public archive evidence. Publication and independent consumer checks are reported separately."
   },
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "catalog": "docs/catalog.md",
   "distribution": {
     "channel": "github-releases",
-    "tag": "v0.1.0-alpha.3",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS",
+    "tag": "v0.1.0-alpha.4",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/SHA256SUMS",
     "registry_publications": [],
-    "verification": "docs/verification-alpha3.md",
-    "source_ref": "v0.1.0-alpha.3",
-    "availability": "Published on GitHub. The external manifest and SHA256SUMS identify the immutable released bytes; the verification report distinguishes source, installed archives and domain workflow evidence.",
-    "publication_status": "published immutable GitHub prerelease",
-    "published_at_utc": "2026-12-10T02:57:30Z",
-    "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
-    "source_archive": {
-      "filename": "agent-domain-platforms-0.1.0-alpha.3-source.zip",
-      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-platforms-0.1.0-alpha.3-source.zip",
-      "size_bytes": 380954,
-      "sha256": "0a4f15cf245d672b384dae67ce1524d1e399b90e15bb64e61da89ee2c245e23b"
-    }
+    "verification": "docs/verification-alpha4.md",
+    "source_ref": "v0.1.0-alpha.4",
+    "availability": "This targeted release replaces publishing only. Establish availability from its public release and external manifest. Other platforms retain their own alpha3 release assets and contracts."
   },
   "discovery_evidence": "docs/agent-discovery-2026-12-10.json"
 }
