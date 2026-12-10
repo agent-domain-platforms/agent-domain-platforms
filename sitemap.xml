@@ -7,6 +7,9 @@
     <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/</loc>
   </url>
   <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/</loc>
+  </url>
+  <url>
     <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/</loc>
   </url>
   <url>
@@ -20,5 +23,20 @@
   </url>
   <url>
     <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/</loc>
+  </url>
+  <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/</loc>
+  </url>
+  <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/</loc>
+  </url>
+  <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/</loc>
+  </url>
+  <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/</loc>
+  </url>
+  <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/</loc>
   </url>
 </urlset>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read a stained-glass DXF with ezdxf | Agent Domain Platforms</title>
+<meta name="description" content="ezdxf stained-glass readback: runnable example, supported profile and recorded verification limits.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article><h1>Read a stained-glass DXF with ezdxf</h1><p>Use <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/ezdxf-stained-glass/check.py">the runnable recipe</a> to move a shared seam in the synthetic <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/stained-glass/examples/two-rectangles.json">two-piece panel</a>, recover from a material-cap failure, and read the resulting DXF into a downstream Python CAD workflow. The checked profile is <code>two-rectilinear-pieces-mm-v1</code>.</p>
+<h2>Run the recipe</h2>
+<p>Use Python 3.11 or later and an activated virtual environment. Download the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl">stained-glass alpha.3 wheel</a>, and match its SHA-256 against the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS">release checksums</a> before installing. Run from a repository checkout and pass a fresh output directory with an existing parent.</p>
+<pre><code class="language-sh">python -m pip install ./agent_domain_stained_glass-0.1.0a3-py3-none-any.whl
+python integrations/ezdxf-stained-glass/check.py glass-output
+</code></pre>
+<p>The CLI rejects the seam-only candidate under the amber allocation cap. The recipe reassigns the left piece to blue, reuses the same caps and exports the passing committed revision. It then checks the file hash against the CLI receipt and calls <code>ezdxf.readfile</code> and the ezdxf auditor. Four modelspace polylines are read and checked against explicit task geometry. The recipe calculates the area from their vertices and reads the piece, material and shared-seam identities from <code>SGPROBE</code> XDATA. <a href="https://ezdxf.readthedocs.io/en/stable/usage_for_beginners.html">ezdxf file reading</a> · <a href="https://ezdxf.readthedocs.io/en/stable/dxfentities/lwpolyline.html">LWPOLYLINE fields</a></p>
+<h2>Observed scope</h2>
+<p>The published wheel and ezdxf 1.4.3 passed on Windows with Python 3.12.0. The reader confirmed millimetres, a seam at x = 80 mm, contiguous pieces of 4,800 and 1,200 mm², and 6,000 mm² assigned to blue. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/ezdxf-stained-glass/observed.json">Recorded run</a></p>
+<p>The CLI also uses ezdxf to write the DXF. This is a public-library readback and geometry comparison with the task fixture. The verified handoff covers this R2010 file with straight polylines and project-specific XDATA. Fabrication and other CAD/CAM readers are outside the check.</p></article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

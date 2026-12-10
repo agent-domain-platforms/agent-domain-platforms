@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redraft a validated Sandy revision with FreeSewing | Agent Domain Platforms</title>
+<meta name="description" content="FreeSewing Sandy pattern workflow: runnable example, supported profile and recorded verification limits.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article><h1>Redraft a validated Sandy revision with FreeSewing</h1><p>Use this example when an agent needs to resize the supported Sandy half-circle skirt, preserve an audit trail, and hand off the final settings to a JavaScript application that already uses FreeSewing. It exercises the published garment CLI and loads native FreeSewing modules in a separate npm consumer script.</p>
+<h2>Run the example</h2>
+<p>Use Node.js 22 or later and npm. Download <code>agent-domain-garment-0.1.0-alpha.3.tgz</code> and verify its SHA-256 against the release manifest and checksum file before installing. In a fresh consumer project, install both the verified archive and the two FreeSewing modules as direct pinned dependencies. Installation needs network access or a populated npm cache. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3">Release and checksums</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/garment/capability.json">Package capability</a> · <a href="https://www.npmjs.com/package/@freesewing/sandy/v/4.10.2">Sandy on npm</a> · <a href="https://www.npmjs.com/package/@freesewing/plugin-theme/v/4.10.2">Theme plugin on npm</a></p>
+<p>Replace <code>/path/to/checkout</code> with the repository path and run from the consumer project containing the downloaded archive.</p>
+<pre><code class="language-sh">npm install --save-exact ./agent-domain-garment-0.1.0-alpha.3.tgz @freesewing/sandy@4.10.2 @freesewing/plugin-theme@4.10.2
+cp /path/to/checkout/integrations/freesewing-sandy/run.mjs .
+node run.mjs /path/to/checkout/packages/garment/examples/public-task.json sandy-demo
+</code></pre>
+<p>The script starts from the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/garment/examples/sandy.json">synthetic measurements</a> linked by the task fixture. It commits three individually checked changes in one project: waist to 780 mm, waist-to-floor to 1160 mm, then seam allowance to 0 mm. It attempts validation with the prior artifact and confirms that <code>ARTIFACT_STALE</code> leaves the active revision intact. Each commit is recovered with <code>status</code> and replayed with its original operation ID.</p>
+<p>The script verifies the export manifest and file hashes. It maps the manifest's <code>sandy-straight-v1</code> settings to native Sandy settings, calls <code>new Sandy(settings).use(pluginTheme).draft()</code>, and compares both pieces' points, paths and snippets to the exported geometry. It calls FreeSewing's <code>render()</code> directly and checks that the SVG matches byte for byte. This tests the handoff against the same upstream engine, while the CLI's independent geometry validator checks the seam relationship.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project.json</code></td>
+<td>Local state with revision history, candidates, validation and receipts</td>
+</tr>
+<tr>
+<td><code>bundle/</code></td>
+<td>The committed <code>pattern.json</code>, <code>pattern.svg</code> and manifest</td>
+</tr>
+<tr>
+<td><code>native-sandy.svg</code></td>
+<td>SVG redrafted by the FreeSewing consumer</td>
+</tr>
+<tr>
+<td><code>evidence.json</code></td>
+<td>Version, revision, hash and seam-check results</td>
+</tr>
+</tbody>
+</table>
+<p>The run on Node.js 24.22.3 and FreeSewing 4.10.2 measured a 780.0017 mm assembled skirt waist and 780 mm waistband attachment, for a residual of about 0.0017 mm. These are numerical checks for synthetic inputs. Physical fit, fabric effects and printing require separate verification. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/evidence.json">Recorded run</a></p>
+<h2>FreeSewing extension points</h2>
+<p><code>@freesewing/sandy</code> supplies the pattern design. <code>Pattern.use()</code> is the plugin hook exercised by the theme plugin in both draft paths. An existing FreeSewing npm application can use the revision manifest's settings with these same calls. Keep the garment project file for revision history and use the bundle for the handoff. The example stays local to the npm API and generated SVG. <a href="https://freesewing.dev/">FreeSewing developer documentation</a> · <a href="https://freesewing.eu/designs/sandy/">Sandy design</a></p></article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

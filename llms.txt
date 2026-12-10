@@ -10,6 +10,14 @@
 - [Edit SVG label text and check the PDF safe area and EAN-13 barcode](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/)
 - [Move a stained-glass shared seam, check material area, and export SVG and DXF](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/)
 
+## Existing-tool examples
+
+- [Insert a validated A4 catalog edition into Typst](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/)
+- [Exchange four-shaft WIF with Weave Generator](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/)
+- [Redraft a validated Sandy revision with FreeSewing](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/)
+- [Read a checked label PDF with PyMuPDF and ZXing-C++](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/)
+- [Read a stained-glass DXF with ezdxf](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/)
+
 ## Reference
 
 - [Find, compare and install](https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/)
