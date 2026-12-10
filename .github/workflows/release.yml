@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -35,6 +36,8 @@ jobs:
         run: |
           python -m pip install -r tools/site-requirements.txt
           python tools/build_discovery_site.py --check
+          python tools/build_organization_site.py --check
+          python tools/build_domain_distributions.py --output .release-validation/distribution-smoke
       - name: Prepare publishing font
         shell: pwsh
         run: |

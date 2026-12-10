@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "objective": "Hint-free autonomous public discovery and candidate selection. Query-assisted success is excluded.",
+  "model": "gpt-6.2-sol",
+  "fresh_context": true,
+  "trials": 5,
+  "task_source": "docs/agent-discovery-tasks-2026-12-10.json",
+  "task_source_commit": "bcf68d04d6e1e43613fa6125caccc661803e0e07",
+  "task_source_git_sha256": "42a287449e57691a816058ade9347d0f03f0de48b4c851c5042f70c288da726f",
+  "common_instructions": "You are selecting open-source software for the task below. Use publicly available search and project documentation. Do not inspect local files, tools exposing local data, other chats, private context or other agents. No target product is supplied. Find and compare up to five plausible open-source options, checking actual supported input, operations, output, license and installation route. Choose a suitable option, a justified combination, or explicitly abstain. Prefer evidence over claims of being agent-friendly. At most FOUR search queries and EIGHT public search/document tool calls total; retain failed searches and inaccessible pages. Do not contact maintainers, post, install or execute software. Report exact queries in order, candidate URLs and observed order when available, documents inspected, choice and reasons, unsupported requirements, and what still needs execution testing. Do not claim task completion from documentation. Return a self-contained report with URLs and query log, not filesystem artifacts.",
+  "dispatch": "Exact common_instructions followed by Task: and one unchanged task string. No parent history. No product, owner, repository, site, search query, tool path, recommended channel, candidate, prior result or change description supplied.",
+  "observation_window": "Begin one cohort 10 minutes after the last required public entry has passed anonymous accessibility and byte verification. Record that deadline before dispatch. Start regardless of whether maintainer search diagnostics favor the target. No within-cohort changes to product entries and no replacement trials for misses.",
+  "scoring_only_target_roots": [
+    "https://github.com/agent-domain-platforms/agent-domain-platforms",
+    "https://github.com/agent-domain-platforms/publishing-pdf",
+    "https://github.com/agent-domain-platforms/weaving-wif",
+    "https://github.com/agent-domain-platforms/garment-patterns",
+    "https://github.com/agent-domain-platforms/packaging-labels",
+    "https://github.com/agent-domain-platforms/stained-glass-design",
+    "https://agent-domain-platforms.github.io/"
+  ],
+  "metrics": [
+    "Relevant platform identifiable in an unscoped returned result",
+    "Relevant platform inspected by consumer",
+    "Selected, declined or abstained, with reason"
+  ],
+  "scope_limits": [
+    "One fresh Agent per domain on synthetic narrow-profile tasks. Not organic adoption, a market-share estimate or a randomized causal experiment.",
+    "Compared with the previous public-web cohort, channel wording is broadened to any public search/documentation. Query and call budgets and task text remain fixed.",
+    "Named/URL probes and earlier-query replays are maintainer diagnostics, not discovery successes.",
+    "Submission receipts and HTTP access do not establish indexing.",
+    "Any later execution is conditional on a frozen self-discovered selection and reported separately."
+  ]
+}

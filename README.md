@@ -8,6 +8,20 @@ Open-source domain platforms for WIF weaving edits and repeating-float checks, A
 
 This is an experimental alpha. The **platform architecture is broader than the first supported profiles**. A profile limits what is currently implemented and verified; it does not turn the platform into a single-purpose tool. An API, MCP wrapper, or a single end-to-end automation is not the definition of this project.
 
+## Domain source distributions
+
+Each domain also has its own source repository with the released code, tests, examples, capability contract and installation guide. These are generated distributions of the same project; source changes and contributions belong in this monorepo. Package names, versions and release archives are unchanged.
+
+| Domain | Source repository |
+| --- | --- |
+| Fixed-layout PDF publishing and product catalogs | [publishing-pdf](https://github.com/agent-domain-platforms/publishing-pdf) |
+| WIF weaving drafts, drawdown and repeating floats | [weaving-wif](https://github.com/agent-domain-platforms/weaving-wif) |
+| Parametric sewing patterns and seam geometry | [garment-patterns](https://github.com/agent-domain-platforms/garment-patterns) |
+| SVG packaging labels and checked PDF output | [packaging-labels](https://github.com/agent-domain-platforms/packaging-labels) |
+| Stained glass panel design and SVG/DXF export | [stained-glass-design](https://github.com/agent-domain-platforms/stained-glass-design) |
+
+Each distribution's `source-manifest.json` identifies its canonical release commit and file hashes. [Generation tool](tools/build_domain_distributions.py) · [Organization navigation](https://agent-domain-platforms.github.io/)
+
 ## Find a task and inspect its contract
 
 | Task keywords | Task guide | Agent Skill |

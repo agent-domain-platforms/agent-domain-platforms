@@ -161,6 +161,7 @@ def task_entry(platform, title, url, skill):
         "prerequisites": prerequisites,
         "selection_hints": platform["selection_hints"],
         "optional_agent_skill": skill,
+        "source_distribution": platform["source_distribution"],
     }
 
 
@@ -180,7 +181,16 @@ def write_task(platform, skill_ref):
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
     }
-    content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{skill_section(skill)}\n</article>"
+    distribution = platform["source_distribution"]
+    source_section = (
+        '<section><h2>Domain source repository</h2>'
+        f'<p><a href="{escape(distribution["url"])}">Released source, tests and examples</a>'
+        f' · <a href="{escape(distribution["manifest_url"])}">Pinned source manifest</a></p>'
+        '<p>This generated distribution contains this domain’s released package. '
+        'Its original package name, version and release archives are unchanged. '
+        'Contribute source changes to the canonical monorepo.</p></section>'
+    )
+    content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{skill_section(skill)}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
     return task_entry(platform, title, url, skill)
 
@@ -192,7 +202,8 @@ def write_home(entries):
     )
     items = "\n".join(
         f'<li><h2><a href="tasks/{entry["domain"]}/">{escape(entry["title"])}</a></h2>'
-        f'<p>{escape(entry["description"])}</p></li>'
+        f'<p>{escape(entry["description"])}</p>'
+        f'<p><a href="{escape(entry["source_distribution"]["url"])}">Domain source repository</a></p></li>'
         for entry in entries
     )
     body = f"""<h1>{NAME}</h1>
@@ -269,6 +280,9 @@ def main():
     parser.add_argument("--skill-ref", default=SKILL_REF, help="Public Git tag or full commit SHA for skill preview and optional installation")
     args = parser.parse_args()
     index = json.loads((ROOT / "capabilities.json").read_text(encoding="utf-8-sig"))
+    distribution_index = json.loads((ROOT / "domain-distributions.json").read_text(encoding="utf-8"))
+    distributions = {item["domain"]: item for item in distribution_index["repositories"]}
+    index["platforms"] = [{**item, "source_distribution": distributions[item["domain"]]} for item in index["platforms"]]
     entries = [write_task(platform, args.skill_ref) for platform in index["platforms"]]
     write_home(entries)
     title, body = render_guide(Path("docs/discovery.md"))

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1",
+  "relationship": "Generated, standalone source distributions of this project; contributions remain in the canonical monorepo.",
+  "generator": "tools/build_domain_distributions.py",
+  "repositories": [
+    {
+      "domain": "publishing",
+      "url": "https://github.com/agent-domain-platforms/publishing-pdf",
+      "commit": "3d957d1d331e66038d14bfc7e1039f75f8ab2d49",
+      "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/3d957d1d331e66038d14bfc7e1039f75f8ab2d49/source-manifest.json",
+      "canonical_source": {
+        "tag": "v0.1.0-alpha.4",
+        "commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+        "path": "packages/publishing"
+      },
+      "description": "Open-source PDF generation for fixed-layout A4 product catalogs. Edit approved text and images, swap two cards, and check text overflow before export.",
+      "topics": [
+        "pdf",
+        "pdf-generation",
+        "publishing",
+        "catalog",
+        "typst",
+        "python",
+        "cli",
+        "agent-skills",
+        "agent-domain-platforms"
+      ]
+    },
+    {
+      "domain": "weaving",
+      "url": "https://github.com/agent-domain-platforms/weaving-wif",
+      "commit": "2d5d49fcfdc3ad44c5f54fce7cd61b6145c93f0d",
+      "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/2d5d49fcfdc3ad44c5f54fce7cd61b6145c93f0d/source-manifest.json",
+      "canonical_source": {
+        "tag": "v0.1.0-alpha.3",
+        "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+        "path": "packages/weaving"
+      },
+      "description": "Python CLI for four-shaft WIF weaving drafts. Edit threading and treadling, preserve metadata, and check drawdown and float lengths across repeats.",
+      "topics": [
+        "weaving",
+        "wif",
+        "drawdown",
+        "textiles",
+        "python",
+        "cli",
+        "agent-skills",
+        "agent-domain-platforms"
+      ]
+    },
+    {
+      "domain": "garment",
+      "url": "https://github.com/agent-domain-platforms/garment-patterns",
+      "commit": "f79de10314b2b0b01943580293030c6150d5b741",
+      "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/f79de10314b2b0b01943580293030c6150d5b741/source-manifest.json",
+      "canonical_source": {
+        "tag": "v0.1.0-alpha.3",
+        "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+        "path": "packages/garment"
+      },
+      "description": "Parametric sewing pattern CLI for a half-circle skirt with a straight waistband. Draft from measurements, check seam geometry, and export SVG and JSON.",
+      "topics": [
+        "sewing-pattern",
+        "patternmaking",
+        "garment-patterns",
+        "parametric-design",
+        "freesewing",
+        "svg",
+        "nodejs",
+        "cli",
+        "agent-skills",
+        "agent-domain-platforms"
+      ]
+    },
+    {
+      "domain": "packaging",
+      "url": "https://github.com/agent-domain-platforms/packaging-labels",
+      "commit": "ceb88eae0d9956124d459160a363122132c89566",
+      "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/ceb88eae0d9956124d459160a363122132c89566/source-manifest.json",
+      "canonical_source": {
+        "tag": "v0.1.0-alpha.3",
+        "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+        "path": "packages/packaging"
+      },
+      "description": "Edit approved wording on single-panel SVG packaging labels, check rendered text bounds and EAN-13 barcodes, and export a one-page PDF.",
+      "topics": [
+        "packaging",
+        "svg",
+        "pdf",
+        "label-design",
+        "ean-13",
+        "barcode",
+        "python",
+        "cli",
+        "agent-skills",
+        "agent-domain-platforms"
+      ]
+    },
+    {
+      "domain": "stained-glass",
+      "url": "https://github.com/agent-domain-platforms/stained-glass-design",
+      "commit": "2817b8818af52d53ea55976801bcc47bc31e0f53",
+      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/2817b8818af52d53ea55976801bcc47bc31e0f53/source-manifest.json",
+      "canonical_source": {
+        "tag": "v0.1.0-alpha.3",
+        "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+        "path": "packages/stained-glass"
+      },
+      "description": "Python CLI for two-rectangle stained glass panel design. Move a shared seam, check material areas, and export millimeter SVG and DXF.",
+      "topics": [
+        "stained-glass",
+        "svg",
+        "dxf",
+        "geometry",
+        "python",
+        "cli",
+        "agent-skills",
+        "agent-domain-platforms"
+      ]
+    }
+  ]
+}
