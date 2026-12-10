@@ -70,7 +70,7 @@ The release gate is composable workflows per domain, explicit unsupported cases,
 
 These tests do **not** establish that agents will discover or prefer these platforms in the open market. [The agent evaluation plan](docs/agent-evaluation.md) separates discovery, selection, composition and output quality. Manufacturing readiness, garment fit, printing certification, general file interoperability and concurrent writers are not implied by narrow synthetic-profile tests.
 
-[Publication records](docs/promotion-afternoon-2026-12-10.md) distinguish public entry updates and external submission status. The [17:00 name-free discovery trial](docs/agent-discovery-afternoon-2026-12-10.md) records five fresh Agents' queries, candidate choices and limits separately from named-package usage.
+[December 10 results / 12월 10일 결과](docs/dec10-results.ko.md) summarize releases, consumer trials, discovery and the experimental roadmap. [Publication records](docs/promotion-afternoon-2026-12-10.md) distinguish public entry updates and external submission status. The [17:00 name-free discovery trial](docs/agent-discovery-afternoon-2026-12-10.md) records five fresh Agents' queries, candidate choices and limits separately from named-package usage.
 
 ## Build and contribute
 

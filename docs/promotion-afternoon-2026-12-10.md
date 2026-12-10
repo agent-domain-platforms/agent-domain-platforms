@@ -1,5 +1,7 @@
 # Agent discovery entry and ecosystem submissions, December 10
 
+For the later alpha 4 correction, completed 17:00 discovery trial and 17:30 submission review, see the [December 10 results](dec10-results.ko.md). The dated observations below remain unchanged.
+
 This is an interim record through **12:56 KST on December 10, 2026**. The alpha 3 release and public-archive checks finished before their planned window, so the accepted schedule's provision to advance completed stages was used for the public entry updates and ecosystem submissions. The name-free discovery trial remains scheduled for 17:00 KST, followed by the final review at 18:00. Neither has run as of this record.
 
 ## Public release and entry

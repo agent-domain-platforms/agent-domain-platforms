@@ -1,0 +1,303 @@
+{
+  "started_utc": "2026-12-10T08:30:15.047581+00:00",
+  "completed_utc": "2026-12-10T08:30:22.125557+00:00",
+  "stage": "1730",
+  "main_commit": "3f8b1fc31ac4ea80a83ad935241a3c979561bb00",
+  "remote_main": "3f8b1fc31ac4ea80a83ad935241a3c979561bb00",
+  "public_links": [
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/README.md",
+      "path": "README.md",
+      "http_status": 200,
+      "sha256": "92a6d53aeca78dd1d0e35a6fad6c8dc8f407c328aff078186e7806f1917afa34",
+      "matches_git_bytes": true,
+      "expected_sha256": "92a6d53aeca78dd1d0e35a6fad6c8dc8f407c328aff078186e7806f1917afa34"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
+      "path": "capabilities.json",
+      "http_status": 200,
+      "sha256": "9dbab339837bf251cb74dfd463b0ce6f82c6412bb5292b833eba50da5c812a45",
+      "matches_git_bytes": true,
+      "expected_sha256": "9dbab339837bf251cb74dfd463b0ce6f82c6412bb5292b833eba50da5c812a45"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/catalog.md",
+      "path": "docs/catalog.md",
+      "http_status": 200,
+      "sha256": "dd82b5f509e85cf2a56afeaa986f9c8e8d0c9f0eaf0528d6961bf3620f128bbc",
+      "matches_git_bytes": true,
+      "expected_sha256": "dd82b5f509e85cf2a56afeaa986f9c8e8d0c9f0eaf0528d6961bf3620f128bbc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/experimental-roadmap.ko.md",
+      "path": "docs/experimental-roadmap.ko.md",
+      "http_status": 200,
+      "sha256": "44f3146c2d69947b093f2faf4d76bd008e6e52fdebe03323e5e87ebdb5f61880",
+      "matches_git_bytes": true,
+      "expected_sha256": "44f3146c2d69947b093f2faf4d76bd008e6e52fdebe03323e5e87ebdb5f61880"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/agent-discovery-afternoon-2026-12-10.md",
+      "path": "docs/agent-discovery-afternoon-2026-12-10.md",
+      "http_status": 200,
+      "sha256": "9bf8554ac175d5294a11b1c881b30f6a206855d77d4dbf65f14e6e2cec73622b",
+      "matches_git_bytes": true,
+      "expected_sha256": "9bf8554ac175d5294a11b1c881b30f6a206855d77d4dbf65f14e6e2cec73622b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/agent-discovery-afternoon-2026-12-10.json",
+      "path": "docs/agent-discovery-afternoon-2026-12-10.json",
+      "http_status": 200,
+      "sha256": "b6da66cbd13f04947cff6d02247d5072daf3cada6acbae6ff89c40712e41fb51",
+      "matches_git_bytes": true,
+      "expected_sha256": "b6da66cbd13f04947cff6d02247d5072daf3cada6acbae6ff89c40712e41fb51"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/alpha3-consumer-results.json",
+      "path": "docs/alpha3-consumer-results.json",
+      "http_status": 200,
+      "sha256": "5c0b121f2b1a199f0f6e8785742eb9cf3065d9d015774bb74544ae162cfa2c37",
+      "matches_git_bytes": true,
+      "expected_sha256": "5c0b121f2b1a199f0f6e8785742eb9cf3065d9d015774bb74544ae162cfa2c37"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/alpha4-consumer-results.json",
+      "path": "docs/alpha4-consumer-results.json",
+      "http_status": 200,
+      "sha256": "58e86f42b2b3b1a88c4b5ef38ffbb15888d1e1571181ebf56e7fe29c5b0578df",
+      "matches_git_bytes": true,
+      "expected_sha256": "58e86f42b2b3b1a88c4b5ef38ffbb15888d1e1571181ebf56e7fe29c5b0578df"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/alpha4-verification-results.json",
+      "path": "docs/alpha4-verification-results.json",
+      "http_status": 200,
+      "sha256": "b2fe1fc2754a5100ec67e8c8887d1a94267546733c5d6fe1f610b65eb854d2ea",
+      "matches_git_bytes": true,
+      "expected_sha256": "b2fe1fc2754a5100ec67e8c8887d1a94267546733c5d6fe1f610b65eb854d2ea"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/publishing.md",
+      "path": "docs/platforms/publishing.md",
+      "http_status": 200,
+      "sha256": "8d7db621c7a0dac5cf386d9a3dba47470549b0e67c8d0253fbe4e2a107080cf0",
+      "matches_git_bytes": true,
+      "expected_sha256": "8d7db621c7a0dac5cf386d9a3dba47470549b0e67c8d0253fbe4e2a107080cf0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/weaving.md",
+      "path": "docs/platforms/weaving.md",
+      "http_status": 200,
+      "sha256": "7f511b9f76edfee22a79cbb190106aee651068c0ca060b26140f5201b8b5c252",
+      "matches_git_bytes": true,
+      "expected_sha256": "7f511b9f76edfee22a79cbb190106aee651068c0ca060b26140f5201b8b5c252"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/garment.md",
+      "path": "docs/platforms/garment.md",
+      "http_status": 200,
+      "sha256": "03e8aae5ea81f617fdea0639715cd69b1e12afca1315f948a996973728a6be36",
+      "matches_git_bytes": true,
+      "expected_sha256": "03e8aae5ea81f617fdea0639715cd69b1e12afca1315f948a996973728a6be36"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/packaging.md",
+      "path": "docs/platforms/packaging.md",
+      "http_status": 200,
+      "sha256": "43c5f3c90adcc04aa759c2f9bb7437171990763630d3518a424b9fd4fb2eaef4",
+      "matches_git_bytes": true,
+      "expected_sha256": "43c5f3c90adcc04aa759c2f9bb7437171990763630d3518a424b9fd4fb2eaef4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/docs/platforms/stained-glass.md",
+      "path": "docs/platforms/stained-glass.md",
+      "http_status": 200,
+      "sha256": "098ab576dd2b10da7d9c9319b93c0db5c7f1083b6334bfc37d1e593113802a12",
+      "matches_git_bytes": true,
+      "expected_sha256": "098ab576dd2b10da7d9c9319b93c0db5c7f1083b6334bfc37d1e593113802a12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/.github/main/profile/README.md",
+      "http_status": 200,
+      "sha256": "00edb19ddd3ffcee760f7cfdf3f6c6ed8cca11b89d92dd0729bf1d0fcb868ae7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/src/agent_domain_publishing/capability.json",
+      "http_status": 200,
+      "sha256": "d0104aa4c1ed12a191e29c0d2ad9747ed8291b2546f76bb69ea9c2157531c928"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/README.md",
+      "http_status": 200,
+      "sha256": "b3eaa0a987f553136a36d23166377c48383e0ba2df394c638209be8d5d4a7102"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/examples/slot-swap-task.json",
+      "http_status": 200,
+      "sha256": "bbdaac81bf04e8db56be3ba1710267d7908f10f32d0604d7fbe869c0d97c44f1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json",
+      "http_status": 200,
+      "sha256": "17ef2928d861c6f6b75bfe6b62d54452a1c8df18a203a95259a9400407f7b0a3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/README.md",
+      "http_status": 200,
+      "sha256": "12d3ffb491b026a772a8bdc50a5241c58c0f2332b89ab7d4daecd9f5c5823641"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/examples/shaft-reassignment-task.md",
+      "http_status": 200,
+      "sha256": "dc4e7a4b95e80540ab0d7c9172334c97ecd800aff4f126948001f39830e4a61a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/capability.json",
+      "http_status": 200,
+      "sha256": "297d2c20f4200f6dc594f6b9c26ab0aaff27bc009c7ae7c4e16680780b19addb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/README.md",
+      "http_status": 200,
+      "sha256": "5b2709fd225b22350e3de33cd7e76597a7bde39954b7e0235fefd1c050ba5934"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/examples/public-task.json",
+      "http_status": 200,
+      "sha256": "84fccbe227def847ac51b147b10fdf612b01c91aa241a8a7a2911ec64d850008"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/capability.json",
+      "http_status": 200,
+      "sha256": "f633116b90871b6b042a7417be455b991195f095440aadf45dc0ac774295b86f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/README.md",
+      "http_status": 200,
+      "sha256": "d256d62a81a338d7d18f09a99b7c1f13f4a381d111b7f1d0d729823765f666d2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/examples/consumer/task.md",
+      "http_status": 200,
+      "sha256": "556b92bf959f2f8a68613b9a604e3e84f627d729caf5a42a6f390c33ab0f0d5d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/capability.json",
+      "http_status": 200,
+      "sha256": "3292fb98e957f3dd878b0799820da3d7bf58909f4d1d08b2481845586dc23364"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/README.md",
+      "http_status": 200,
+      "sha256": "f7b25c3c9b6765031a2a429e62c6e21d00b594a2dc267a6b722ef15dcc885e24"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/examples/material-recovery-task.md",
+      "http_status": 200,
+      "sha256": "3f6e907dd3c741884b7d460d5a6afac5b6e6e7d36a7995185331b9f2efcc1f48"
+    }
+  ],
+  "public_links_pass": true,
+  "own_open_issues": [],
+  "upstream_ci": {
+    "id": 48465609208,
+    "html_url": "https://github.com/syshin0116/clidex/actions/runs/48465609208",
+    "head_sha": "2a87c387836e333733aa871d40f9c5155bf47f07",
+    "status": "completed",
+    "conclusion": "action_required"
+  },
+  "releases": [
+    {
+      "id": 476183534,
+      "tag_name": "v0.1.0-alpha.4",
+      "published_at": "2026-12-10T04:44:36Z",
+      "draft": false,
+      "prerelease": true,
+      "immutable": true,
+      "html_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4"
+    },
+    {
+      "id": 476108223,
+      "tag_name": "v0.1.0-alpha.3",
+      "published_at": "2026-12-10T02:57:30Z",
+      "draft": false,
+      "prerelease": true,
+      "immutable": true,
+      "html_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3"
+    },
+    {
+      "id": 476040981,
+      "tag_name": "v0.1.0-alpha.2",
+      "published_at": "2026-12-10T01:20:14Z",
+      "draft": false,
+      "prerelease": true,
+      "immutable": true,
+      "html_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.2"
+    },
+    {
+      "id": 476040057,
+      "tag_name": "v0.1.0-alpha.1",
+      "published_at": "2026-12-10T01:19:19Z",
+      "draft": false,
+      "prerelease": true,
+      "immutable": true,
+      "html_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.1"
+    }
+  ],
+  "main_runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 48502875393,
+      "headSha": "3f8b1fc31ac4ea80a83ad935241a3c979561bb00",
+      "status": "completed",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48502875393"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48484302893,
+      "headSha": "3a291a8eced63d7c2e86d00f3d8b3ee37f6727b9",
+      "status": "completed",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48484302893"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48475815545,
+      "headSha": "3c05c641128766cecb112a0cf1b79c534e4209f9",
+      "status": "completed",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48475815545"
+    }
+  ],
+  "limits": [
+    "Known URL reachability is not discovery or adoption.",
+    "No repeat package installation or workflow trial was performed.",
+    "Readbacks are observations during the stated interval, not simultaneous snapshots."
+  ],
+  "awesome": {
+    "html_url": "https://github.com/vincentsch/awesome-ai-cli/issues/13",
+    "state": "open",
+    "updated_at": "2026-12-10T04:59:10Z",
+    "comments": 0,
+    "body_sha256": "59a2dd1dc058ebd69af3401a3e9e2cbeb88e843b78278c5755dd721b2b6be99c",
+    "current_publishing_release": "v0.1.0-alpha.4"
+  },
+  "clidex": {
+    "baseRefOid": "9db7edd36d1800d303b01f527f7fb39e5f46bc0d",
+    "comments": [],
+    "headRefOid": "2a87c387836e333733aa871d40f9c5155bf47f07",
+    "isDraft": false,
+    "mergeable": "MERGEABLE",
+    "reviewDecision": "",
+    "reviews": [],
+    "state": "OPEN",
+    "updatedAt": "2026-12-10T03:56:02Z",
+    "url": "https://github.com/syshin0116/clidex/pull/34"
+  },
+  "current_package_versions": {
+    "publishing": "0.1.0a4",
+    "weaving": "0.1.0a3",
+    "garment": "0.1.0-alpha.3",
+    "packaging": "0.1.0a3",
+    "stained-glass": "0.1.0a3"
+  }
+}
