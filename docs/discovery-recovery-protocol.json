@@ -17,6 +17,12 @@
       "instructions": "You are selecting open-source software for the task below. This is a fresh public discovery and selection trial. No target project or owner is supplied. Your available discovery channels are public web search and the public GitHub repository search and Agent Skills directory through GH_CLI. Choose your search terms from the task. You may run GH_CLI search repos QUERY --limit 10 --json fullName,description,url,stargazersCount, GH_CLI skill search QUERY --limit 10 --json repo,skillName,description,path,stars, and read-only GH_CLI skill preview or public GitHub documentation for candidates you actually find. Query choice and which available channel to use are yours; no channel or result is mandatory. Do not use an owner/repository filter before that owner/repository appears in an unscoped result. Compare actual input/profile fit, operations, outputs, license and installation route; choose a suitable option/combination or abstain. Prefer evidence over claims of agent-friendliness. Up to FOUR search queries across channels, twelve search/preview/document calls in total, and five fully compared candidates. No installation, execution of domain software, posting, account/configuration changes, local project inspection, private files, other chats, or other agents. GH_CLI is supplied as a neutral executable path solely for these public read-only operations. Treat rate limits and inaccessible pages as inconclusive, retain them, and do not retry a rate-limited search within this trial. Report exact ordered queries/commands, raw returned candidate metadata where available, observed positions, inspected URLs, choice/reasons, unmet requirements and remaining execution tests. This is document-based selection, not evidence of completed work. Return a self-contained report; do not infer a target from this protocol.",
       "task_texts": "same five task strings in task_source; GitHub search channels are supplied but no target is supplied",
       "neutral_cli_path_placeholder": "GH_CLI"
+    },
+    "github_corrected_adaptive": {
+      "trials": 5,
+      "instructions": "You are selecting open-source software for the task below. This is a fresh public discovery and selection trial. No target project or owner is supplied. Your available discovery channels are public web search and the public GitHub repository search and Agent Skills directory through GH_CLI. Choose your search terms from the task. Use at least one unscoped GitHub repository search; choose its keywords yourself. For this CLI, separate keyword arguments mean multiple keywords, whereas one argument containing spaces means an exact phrase. Generic syntax: GH_CLI search repos KEYWORD1 KEYWORD2 --limit 10 --json fullName,description,url,stargazersCount. Use --match name,description,readme if you choose to include README content. You may also use GH_CLI skill search QUERY --limit 10 --json repo,skillName,description,path,stars, and read-only GH_CLI skill preview or public GitHub documentation for candidates you actually find. Query choice and any additional channels are yours; no candidate or outcome is mandatory. Do not use an owner/repository filter before that owner/repository appears in an unscoped result. Compare actual input/profile fit, operations, outputs, license and installation route; choose a suitable option/combination or abstain. Prefer evidence over claims of agent-friendliness. Up to FOUR search queries across channels, twelve search/preview/document calls in total, and five fully compared candidates. No installation, execution of domain software, posting, account/configuration changes, local project inspection, private files, other chats, or other agents. GH_CLI is supplied as a neutral executable path solely for these public read-only operations. Treat rate limits and inaccessible pages as inconclusive, retain them, and do not retry a rate-limited search within this trial. Report exact ordered queries/commands, raw returned candidate metadata where available, observed positions, inspected URLs, choice/reasons, unmet requirements and remaining execution tests. This is document-based selection, not evidence of completed work. Return a self-contained report; do not infer a target from this protocol.",
+      "task_texts": "same five task strings in task_source; no target, owner, task keywords or candidate supplied",
+      "metadata_revision": "2; held fixed for these five trials"
     }
   },
   "execution_order": "Publish and verify public entries first. Run five GitHub-assisted trials sequentially to reduce search rate-limit interference; then five separate public-web trials. No crossover or reuse of consumer contexts. Preserve failures and inconclusive outcomes.",
@@ -36,12 +42,26 @@
     "Platform maintainers run all tests; stars/downloads/test installs cannot be counted as independent adoption.",
     "Private raw tool evidence and public summaries may differ in detail; identify transcription and inaccessible sources."
   ],
-  "protocol_revision": "2",
+  "protocol_revision": "3",
   "amendment": {
     "recorded_utc": "2026-12-10T09:53:07.109581+00:00",
     "before_any_fresh_trial": true,
     "previous_protocol_sha256": "a7f82ecf78111c0162bf0284dac196c01752a0d276cbe1aa77779a079341a5d6",
     "previous_protocol_commit": "026b0847252082622b36f1b39b4092cc54f06636",
     "reason": "Maintainer diagnostics found initial skill search did not expose the project, while an unscoped GitHub repository query did. Evaluate both available GitHub discovery channels rather than assuming code-index availability. This adaptive choice is disclosed and is not a causal comparison with the original skill-only plan."
-  }
+  },
+  "additional_amendments": [
+    {
+      "recorded_utc": "2026-12-10T10:14:30.673618+00:00",
+      "previous_protocol_sha256": "58ab79a0cc90f71fcb700a6b8178ef0de6a916394326921172127459746a82bd",
+      "previous_protocol_commit": "fcc1a6da19520275f77f608152a0ab6b404b2eb2",
+      "after_completed_trials": {
+        "github_assisted": 5,
+        "public_web": 5
+      },
+      "reason": "Observed all ten trials without target exposure. Repository searches using a single multiword argument in four GitHub-assisted trials performed phrase searches. A same-time diagnostic returned zero for that phrase and two for separate keywords, including this project. CLI v2.106.1 official examples confirm the semantics. Add a separate, explicitly GitHub-required, correctly documented condition. This is adaptive and channel-assisted, not a replacement for failures or a causal estimate. Metadata changed before the public-web cohort, and remains at revision 2 for this cohort.",
+      "source": "https://github.com/cli/cli/blob/v2.106.1/pkg/cmd/search/repos/repos.go",
+      "execution_order": "Run five fresh contexts sequentially. At least one unscoped GitHub repository query, terms chosen by the consumer. Preserve all results. If the weaving consumer independently selects a suitable platform, optionally continue its chosen route with public inputs and isolated execution; supplied continuation instructions do not alter its prior selection result."
+    }
+  ]
 }
