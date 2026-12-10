@@ -4,6 +4,8 @@ Five fresh `gpt-6.2-sol` consumers installed the named public alpha 3 archives i
 
 [Machine-readable evidence](alpha3-consumer-results.json) · [Publishing issue 1](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/1) · [Earlier implementer-run alpha 3 workflows](verification-alpha3.md)
 
+**Subsequent correction:** publishing `0.1.0a4` is publicly available and passed a separate fresh consumer trial. See the [alpha 4 consumer report and actual PDF](alpha4-consumer-results.md) and [release verification](verification-alpha4.md). The alpha 3 outcome below remains partial; installing alpha 4 does not repair historical alpha 3 PDFs.
+
 ## Conditions
 
 Each consumer began with no parent conversation and was given a domain name, the public alpha 3 release/index, and the public package README, capability card and task/input links. It could inspect installed CLI help, public contracts and dependency documentation, but not implementation source, package tests, previous reports or other agents' work. Each used a fresh non-editable package installation and separate output-check scripts. Package archive bytes, sizes and digests matched the published manifest and checksums. The Python consumers used wheels; garment used the npm archive.

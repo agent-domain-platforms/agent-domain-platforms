@@ -18,6 +18,15 @@
     ],
     "relationship_to_other_evidence": "Separate from scripted owner workflows, source gates and artifact/capability verification."
   },
+  "subsequent_correction": {
+    "domain": "publishing",
+    "package_version": "0.1.0a4",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4",
+    "fresh_public_consumer_outcome": "passed",
+    "consumer_evidence": "alpha4-consumer-results.json",
+    "verification": "verification-alpha4.md",
+    "scope": "Separate later trial. Original alpha3 records, outcomes and original-summary fix_status remain historical evidence; historical PDFs are not retroactively repaired."
+  },
   "outcomes": {
     "passed": 4,
     "partial": 1,
