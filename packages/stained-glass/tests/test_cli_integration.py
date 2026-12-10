@@ -494,7 +494,7 @@ class CLIWorkflowTests(unittest.TestCase):
                             self.skipTest(f"Symbolic-link creation lacks permission or OS support: {exc}")
                         raise
                     self.assertTrue(stat.S_ISLNK(path.lstat().st_mode))
-                    self.assertEqual(path.readlink(), target)
+                    self.assertTrue(path.samefile(target))
                     observed = self.cli("status", "--operation-id", operation)["result"]
                     inspected = self.cli("inspect", "--ref", info["artifact"])["result"]
                     self.assertEqual(observed["receipt"], receipt)
