@@ -1,0 +1,411 @@
+{
+  "schema_version": "1",
+  "name": "agent-domain-platforms",
+  "status": "experimental-alpha",
+  "source_capability_index_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
+  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract. The top-level distribution is the latest targeted release, not a version shared by all packages. Verify each selected archive against the manifest and checksums of the release named in its asset URL; unchanged platforms retain alpha3.",
+  "tasks": [
+    {
+      "domain": "publishing",
+      "name": "agent-domain-publishing",
+      "title": "Update two product cards in an A4 catalog PDF and check text overflow",
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
+      "description": "Compose record, asset and complete-card placement edits, render fixed cards, diagnose overflow, validate, commit and export PDF.",
+      "version": "0.1.0a4",
+      "license": "Apache-2.0",
+      "cli": "adp-publishing",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/README.md",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl"
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/src/agent_domain_publishing/capability.json",
+      "release_assets": [
+        {
+          "filename": "agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+          "sha256": "d7c2acc04df9cc1d4d6507adbdfc15a69837a2bfc221efa2f51d9a74b23cb517",
+          "size_bytes": 44951
+        },
+        {
+          "filename": "agent_domain_publishing-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4.tar.gz",
+          "sha256": "5e454355bc208ea53f10e1f1a4dbc688dc2bee569ad3eda8b5449e5d4572f5cd",
+          "size_bytes": 62475
+        }
+      ],
+      "capability_argv": [
+        "adp-publishing",
+        "capabilities"
+      ],
+      "capability_response_pointer": "",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "external-executable",
+          "name": "typst",
+          "version": "0.15.1"
+        },
+        {
+          "kind": "font-directory",
+          "environment_variable": "ADP_FONT_DIR",
+          "font": "Noto Sans KR",
+          "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+          "instructions": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/README.md#install-locally"
+        }
+      ],
+      "selection_hints": {
+        "task_phrases": [
+          "Update approved copy and an image, then export a two-card catalog PDF",
+          "Swap two product cards while preserving SKU data and images",
+          "Check catalog text fit and apply approved fallback copy",
+          "Recover a lost catalog commit receipt without another revision"
+        ],
+        "accepted_inputs": [
+          "Version 1 product JSON with SKU-A followed by SKU-B",
+          "Registered single-frame 700 × 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs"
+        ],
+        "outputs": [
+          "Single-page A4 PDF with two fixed card regions",
+          "JSON diagnostics, revision and artifact references, and operation receipts"
+        ],
+        "choose_other_route_when": [
+          "An existing PDF, InDesign file, or arbitrary layout is the editable source",
+          "The task needs additional cards, flowing tables, page reflow, or template edits",
+          "A replacement image has the wrong format or lacks approval for its SKU",
+          "The deliverable requires print certification"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "optional_agent_skill": {
+        "name": "pdf-product-cards",
+        "reference": "skills-v0.1.0",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/pdf-product-cards/SKILL.md",
+        "search": "gh skill search product-cards",
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.0",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.0 --agent codex --scope project"
+      }
+    },
+    {
+      "domain": "weaving",
+      "name": "agent-domain-weaving",
+      "title": "Edit a four-shaft WIF draft and check repeating floats without losing metadata",
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
+      "description": "Compose metadata-preserving WIF threading and treadling edits, derive drawdown, compare float policies, validate, commit and export.",
+      "version": "0.1.0a3",
+      "license": "Apache-2.0",
+      "cli": "adp-weaving",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/weaving/README.md",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl"
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json",
+      "release_assets": [
+        {
+          "filename": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+          "sha256": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a",
+          "size_bytes": 29316
+        },
+        {
+          "filename": "agent_domain_weaving-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3.tar.gz",
+          "sha256": "d2b054c5a097c7fdff782a7d1d508caea0aa941bed0e442d34d390148c96eb3b",
+          "size_bytes": 39329
+        }
+      ],
+      "capability_argv": [
+        "adp-weaving",
+        "capabilities"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.10"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Local export filesystem supporting hard links; output directory must exist"
+        }
+      ],
+      "selection_hints": {
+        "task_phrases": [
+          "Change one warp end's shaft and selected picks in an existing WIF.",
+          "Keep the original WIF metadata while editing a four-shaft draft.",
+          "Measure floats across the repeat boundary of a weaving draft.",
+          "Try an allowed treadling alternative after a float check fails."
+        ],
+        "accepted_inputs": [
+          "WIF 1.1 in ASCII or UTF-8 with an optional BOM, up to 1 MiB",
+          "Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255"
+        ],
+        "outputs": [
+          "New WIF 1.1 with bytes outside the edited numeric tokens preserved",
+          "JSON drawdown, float reports, and operation receipts"
+        ],
+        "choose_other_route_when": [
+          "Liftplan, dual encoding, or translations",
+          "Shaft counts other than four, sparse or zero loom assignments, or multiple assignments per end or pick",
+          "Inconsistent section declarations, missing or ambiguous shed direction, duplicate structural entries, unsupported encodings or color ranges",
+          "Tasks requiring new draft generation, structural conversion, or physical loom control"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "optional_agent_skill": {
+        "name": "wif-weaving",
+        "reference": "skills-v0.1.0",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/wif-weaving/SKILL.md",
+        "search": "gh skill search wif",
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.0",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.0 --agent codex --scope project"
+      }
+    },
+    {
+      "domain": "garment",
+      "name": "agent-domain-garment",
+      "title": "Regenerate a FreeSewing Sandy skirt SVG and check waistband seam length",
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/",
+      "description": "Compose constrained Sandy waist, waist-to-floor and allowance edits, regenerate geometry, validate seams, commit and export.",
+      "version": "0.1.0-alpha.3",
+      "license": "Apache-2.0",
+      "cli": "adp-garment",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/garment/README.md",
+      "install_argv": [
+        "npm",
+        "install",
+        "--no-audit",
+        "--no-fund",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz"
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/capability.json",
+      "release_assets": [
+        {
+          "filename": "agent-domain-garment-0.1.0-alpha.3.tgz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz",
+          "sha256": "0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630",
+          "size_bytes": 44589
+        }
+      ],
+      "capability_argv": [
+        "npm",
+        "exec",
+        "--offline",
+        "--",
+        "adp-garment",
+        "capability"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "node>=22"
+        },
+        {
+          "kind": "package-manager",
+          "name": "npm",
+          "purpose": "Public tgz consumer installation in its own project",
+          "tested_node": "24.22.3"
+        }
+      ],
+      "selection_hints": {
+        "task_phrases": [
+          "Change a Sandy skirt's waist and keep a revision trail.",
+          "Adjust waist-to-floor length and recheck the waistband.",
+          "Switch seam allowance between 0 and 10 mm.",
+          "Resume a saved garment project and inspect an earlier operation.",
+          "Validate a candidate before exporting its pattern."
+        ],
+        "accepted_inputs": [
+          "Complete sandy-straight-v1 JSON settings in millimeters: natural waist, straight waistband and one half-circle skirt panel without gathering",
+          "Intact schema-1 JSON project state produced by agent-domain-garment, including saved revisions, candidates, artifacts, validations and receipts"
+        ],
+        "outputs": [
+          "JSON command results, validation checks and operation receipts",
+          "Schema-1 JSON project state",
+          "pattern.json",
+          "pattern.svg",
+          "manifest.json"
+        ],
+        "choose_other_route_when": [
+          "Non-mm units, missing or extra settings/measurement fields, or nonfinite numeric values.",
+          "Measurements outside inclusive mm ranges: waist 400-1600, hips 400-2000, waistToFloor 900-1200, waistToHips 100-400.",
+          "Seam allowance other than 0 or 10 mm, overlap ratio other than 0 or 0.03, or a profile other than sandy-straight-v1.",
+          "Edits to fields other than waist, waistToFloor or seam_allowance_mm.",
+          "Raw CAD, PDF, SVG or .val import/conversion; arbitrary garment fitting, cloth simulation or physical fit guarantees.",
+          "A manifest supplied as resumable state, damaged state, stale evidence, or mismatched revision/candidate references."
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "optional_agent_skill": {
+        "name": "freesewing-sandy-pattern",
+        "reference": "skills-v0.1.0",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/freesewing-sandy-pattern/SKILL.md",
+        "search": "gh skill search sandy",
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.0",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.0 --agent codex --scope project"
+      }
+    },
+    {
+      "domain": "packaging",
+      "name": "agent-domain-packaging",
+      "title": "Edit SVG label text and check the PDF safe area and EAN-13 barcode",
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
+      "description": "Compose approved label copy, placement and font-size edits, render PDF, check safety margins and EAN-13, then commit.",
+      "version": "0.1.0a3",
+      "license": "Apache-2.0",
+      "cli": "adp-packaging",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/packaging/README.md",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3-py3-none-any.whl"
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/capability.json",
+      "release_assets": [
+        {
+          "filename": "agent_domain_packaging-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3-py3-none-any.whl",
+          "sha256": "c06c02e5081863d0fa012e6699a87fc69bbffcd65da59c43295b25a8002fb82e",
+          "size_bytes": 43853
+        },
+        {
+          "filename": "agent_domain_packaging-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3.tar.gz",
+          "sha256": "6d0fc4590f3264d18045f8100c06a7199fc47a9ad78061b75ace84e872a9372d",
+          "size_bytes": 60692
+        }
+      ],
+      "capability_argv": [
+        "adp-packaging",
+        "describe"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.12,<3.14"
+        }
+      ],
+      "selection_hints": {
+        "task_phrases": [
+          "Update approved wording on an editable SVG label",
+          "Fit Helvetica label text while keeping its anchor fixed",
+          "Check minimum text size in a label and its PDF export",
+          "Verify EAN-13 after exporting a label SVG",
+          "Recover a label revision after a validation failure"
+        ],
+        "accepted_inputs": [
+          "Single-label SVG in millimetres with an axis-aligned rounded rectangular dieline, editable Helvetica text and one EAN-13 region",
+          "External ApprovalSpec v1 JSON with approved wording, geometry and expected barcode"
+        ],
+        "outputs": [
+          "One-page PDF exported from the active label revision",
+          "JSON command responses with inspection data, verdicts, artifact references and receipts"
+        ],
+        "choose_other_route_when": [
+          "Missing external approval specification or expected barcode",
+          "PDF-only artwork, outlined or raster text, or SVG with external resources, clipping, hidden or transparent content, or stylesheets",
+          "Requests to edit the dieline or barcode, or handle multiple panels or SKU batches",
+          "Spot-colour or ICC workflows, physical barcode grading, or production approval"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "optional_agent_skill": {
+        "name": "ean13-label-editing",
+        "reference": "skills-v0.1.0",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/ean13-label-editing/SKILL.md",
+        "search": "gh skill search ean13",
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.0",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.0 --agent codex --scope project"
+      }
+    },
+    {
+      "domain": "stained-glass",
+      "name": "agent-domain-stained-glass",
+      "title": "Move a stained-glass shared seam, check material area, and export SVG and DXF",
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/",
+      "description": "Compose rectangular-panel scale, shared-seam and existing-material assignment edits, validate geometry and material areas, commit and export SVG/DXF.",
+      "version": "0.1.0a3",
+      "license": "Apache-2.0",
+      "cli": "adp-stained-glass",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/stained-glass/README.md",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl"
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/capability.json",
+      "release_assets": [
+        {
+          "filename": "agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+          "sha256": "0f40cf18b8ad4cbfb23ef98e793c1a9499dba61955502fc02609b74d37daaa73",
+          "size_bytes": 39537
+        },
+        {
+          "filename": "agent_domain_stained_glass-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3.tar.gz",
+          "sha256": "f8e897af2cb7533dfbe6c70eaab3667c4a6537921d9547b49699ab721b2ca187",
+          "size_bytes": 58414
+        }
+      ],
+      "capability_argv": [
+        "adp-stained-glass",
+        "capabilities"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        }
+      ],
+      "selection_hints": {
+        "task_phrases": [
+          "Move the vertical seam in a two-piece stained glass panel",
+          "Reassign existing glass material after an area-limit rejection",
+          "Scale a two-piece millimeter panel and export SVG or DXF",
+          "Restore a missing glass export with the original operation ID"
+        ],
+        "accepted_inputs": [
+          "Structured JSON with explicit mm units, two tiling rectangular pieces, one full-height vertical shared seam, and declared material IDs"
+        ],
+        "outputs": [
+          "JSON state, validation, and operation receipts",
+          "SVG in millimeters with piece and material IDs",
+          "DXF in millimeters with piece and material IDs"
+        ],
+        "choose_other_route_when": [
+          "Native PDF or generic SVG/DXF input",
+          "Implicit units, curves, holes, voids, or layouts outside the two-rectangle profile",
+          "New material registration, stock nesting, or cutting allowances",
+          "Physical fabrication or safety verification"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "optional_agent_skill": {
+        "name": "stained-glass-panels",
+        "reference": "skills-v0.1.0",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/stained-glass-panels/SKILL.md",
+        "search": "gh skill search stained-glass",
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.0",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.0 --agent codex --scope project"
+      }
+    }
+  ]
+}
