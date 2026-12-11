@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "scope": "Read-only comparison of two retained synthetic exports made by the installed public alpha 3 npm archive. This is one setting comparison, not a new execution of the release workflow.",
+  "export_date_kst": "2026-12-10",
+  "remeasurement_date_kst": "2026-12-11",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "24.22.3",
+    "npm": "11.6.2",
+    "garment": "0.1.0-alpha.3",
+    "freesewing": "4.10.2",
+    "ruleset": "sandy-straight-geometry-v1"
+  },
+  "archive": {
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz",
+    "size_bytes": 44589,
+    "sha256": "0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630"
+  },
+  "references": {
+    "public_workflow": "../../docs/alpha3-workflow-results.json",
+    "archive_verification": "../../docs/alpha3-artifact-verification.json",
+    "reproduction": "../../docs/integrations/freesewing-sandy.md#repeat-the-comparison",
+    "independent_reader": "../../packages/garment/test/geometry-oracle.mjs",
+    "production_validator": "../../packages/garment/src/sandy.mjs"
+  },
+  "fixed_settings": {
+    "profile": "sandy-straight-v1",
+    "unit": "mm",
+    "measurements": {
+      "waist": 825,
+      "hips": 1010,
+      "waistToFloor": 1175,
+      "waistToHips": 215
+    },
+    "waistband_overlap_ratio": 0.03
+  },
+  "expected_from_profile_mm": {
+    "assembled_waist_stitching_arc": 825,
+    "waistband_attachment": 825,
+    "waistband_overlap": 24.75,
+    "finished_band_width": 50,
+    "radial_length": 537.5,
+    "nominal_length": 587.5,
+    "sa10_hem_allowance": 11.75,
+    "sa10_ideal_circle_cut_waist_arc": 793.5840734641021
+  },
+  "identical_seam_ops_and_svg_path_d": true,
+  "prior_export_commands": [
+    "npm exec --offline -- adp-garment export --state case/state.json --revision revision_8f3a3a6d3950f7aafa8e73b9de7f43e72df3ca70511b7b316cbc69208d18f1ab --out case/exports/final --operation-id export-final",
+    "npm exec --offline -- adp-garment export --state case/state.json --revision revision_6aa7566b0843ede3ac55b483da3386ba63907b311670f843114a6a7f01cb6b24 --out case/exports/length --operation-id export-length"
+  ],
+  "methods": {
+    "independent": "A local stdin module (node --input-type=module - from the repository root) used verifyExport for the bundle hashes and raw JSON/SVG profiles, and parseSvgXml, svgPathOps, segments and segmentLength to integrate paths. It verified the closed eight-vertex waistband cut path and the skirt's open-on-fold path. For the allowance waist length it summed the last two cubic segments of the skirt allowance path and doubled the sum for the cut-on-fold panel.",
+    "cli_checks": "Historical validate responses bound to the artifact and candidate hash in each manifest. Both validations passed before export. These results are separate from the independent read.",
+    "json_skirt_seam_waist": "parts[\"sandy.skirt\"].paths.seam.ops[4..5] (zero-based, in2 → in1 → in2Flipped)",
+    "json_band_stitching": "Distance between bottomLeft and buttonNotch in parts[\"sandy.waistband\"].points",
+    "json_skirt_sa10_cut_waist": "parts[\"sandy.skirt\"].paths.sa.ops[7..8] (zero-based)",
+    "svg_piece_groups": "g[id$=\"-part-sandy.skirt\"], g[id$=\"-part-sandy.waistband\"]",
+    "svg_direct_child_paths": "path[class=\"fabric\"] for the seam reference, path[class=\"fabric sa\"] for the optional cut outline"
+  },
+  "results": [
+    {
+      "seam_allowance_mm": 0,
+      "revision_id": "revision_8f3a3a6d3950f7aafa8e73b9de7f43e72df3ca70511b7b316cbc69208d18f1ab",
+      "validation_id": "validation_fb5f3435e0cd018e4e372571c3d7c0c0030af501d7d5e1234ce47879ebdc48b0",
+      "artifact_id": "artifact_274718220ecb8917dced6c7cb0d1958d3bcb74a110a1c57775ad8e4b8f352fa4",
+      "candidate_hash": "38524730b44777f684d4ba6ab4ff08947fd65b6d9f0cc7c91606bac4709886d3",
+      "files": [
+        {
+          "name": "pattern.json",
+          "bytes": 47629,
+          "sha256": "f3e24c6a245960dd4c5904856b69bb3e2cd3bebe24825822cef82fd68f7c025f"
+        },
+        {
+          "name": "pattern.svg",
+          "bytes": 24941,
+          "sha256": "ad2419322f7217ad3f209da5b0240124f53278fbd71359af75a8882fc58cf2d5"
+        },
+        {
+          "name": "manifest.json",
+          "bytes": 967,
+          "sha256": "ec00f762a8cc8d0dbe5902fd93a21c8cebad494ee661d8cef0616ebb79870c05"
+        }
+      ],
+      "independent": {
+        "waist_arc_mm": 825.0018014292566,
+        "svg_waist_arc_mm": 825.0108659334014,
+        "hem_arc_mm": 2513.6115398905476,
+        "band_attachment_mm": 825,
+        "band_full_length_mm": 849.75,
+        "band_finished_width_mm": 50,
+        "radial_length_mm": 537.4999999999999,
+        "nominal_length_mm": 587.4999999999999,
+        "skirt_waist_cut_radius_mm": null,
+        "skirt_hem_cut_radius_mm": null,
+        "cut_edges": null
+      },
+      "cli_checks": [
+        {
+          "id": "skirt.assembled_waist_mm",
+          "passed": true,
+          "observed": 825.0018014292561,
+          "expected": 825,
+          "tolerance_mm": 0.41250000000000003,
+          "absolute_error": 0.0018014292561474576
+        },
+        {
+          "id": "waistband.attachment_mm",
+          "passed": true,
+          "observed": 825,
+          "expected": 825,
+          "tolerance_mm": 0.000001,
+          "absolute_error": 0
+        },
+        {
+          "id": "seam_pair.residual_mm",
+          "passed": true,
+          "observed": 0.0018014292561474576,
+          "expected": 0,
+          "tolerance_mm": 0.41250000000000003,
+          "absolute_error": 0.0018014292561474576
+        },
+        {
+          "id": "svg.waist_arc_mm",
+          "passed": true,
+          "observed": 825.0108659334024,
+          "expected": 825.0018014292561,
+          "tolerance_mm": 0.05,
+          "absolute_error": 0.009064504146294894
+        }
+      ]
+    },
+    {
+      "seam_allowance_mm": 10,
+      "revision_id": "revision_6aa7566b0843ede3ac55b483da3386ba63907b311670f843114a6a7f01cb6b24",
+      "validation_id": "validation_cc27729386524cd26d36601e27bca97e167571b691f9cecfd4d597625ca3bdc2",
+      "artifact_id": "artifact_54edea4368d283e74b9ec5bfd883f4ea9914224bd0ada0ef02af20dee51746fe",
+      "candidate_hash": "28fdd86a5b6c816631dc7b4a7ffedce72c3cdeeff63e497a561a3d091b6855d0",
+      "files": [
+        {
+          "name": "pattern.json",
+          "bytes": 58536,
+          "sha256": "751b2fe581c7b74f1102f18dcf819cdfd1b723797594497a8166ee9cf6e17b6d"
+        },
+        {
+          "name": "pattern.svg",
+          "bytes": 25391,
+          "sha256": "3e964218a425820ec26105fd7698b131a378bc0467f2283fd1113258d3eaa235"
+        },
+        {
+          "name": "manifest.json",
+          "bytes": 968,
+          "sha256": "5498cc6e0b14cef63fec617cf29ccc1f19f01ddc8600f081f925483d4a1720ab"
+        }
+      ],
+      "independent": {
+        "waist_arc_mm": 825.0018014292566,
+        "svg_waist_arc_mm": 825.0108659334014,
+        "hem_arc_mm": 2513.6115398905476,
+        "band_attachment_mm": 825,
+        "band_full_length_mm": 849.75,
+        "band_finished_width_mm": 50,
+        "radial_length_mm": 537.4999999999999,
+        "nominal_length_mm": 587.4999999999999,
+        "skirt_waist_cut_radius_mm": 252.60565610162723,
+        "skirt_hem_cut_radius_mm": 811.8556561016273,
+        "cut_edges": {
+          "inner_waist_arc_assembled_json_mm": 793.5858062950933,
+          "inner_waist_arc_assembled_svg_mm": 793.5965925885807,
+          "band_bbox_mm": [
+            869.75,
+            120
+          ]
+        }
+      },
+      "cli_checks": [
+        {
+          "id": "skirt.assembled_waist_mm",
+          "passed": true,
+          "observed": 825.0018014292561,
+          "expected": 825,
+          "tolerance_mm": 0.41250000000000003,
+          "absolute_error": 0.0018014292561474576
+        },
+        {
+          "id": "waistband.attachment_mm",
+          "passed": true,
+          "observed": 825,
+          "expected": 825,
+          "tolerance_mm": 0.000001,
+          "absolute_error": 0
+        },
+        {
+          "id": "seam_pair.residual_mm",
+          "passed": true,
+          "observed": 0.0018014292561474576,
+          "expected": 0,
+          "tolerance_mm": 0.41250000000000003,
+          "absolute_error": 0.0018014292561474576
+        },
+        {
+          "id": "svg.waist_arc_mm",
+          "passed": true,
+          "observed": 825.0108659334024,
+          "expected": 825.0018014292561,
+          "tolerance_mm": 0.05,
+          "absolute_error": 0.009064504146294894
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "Physical fit",
+    "Fabric stretch or deformation",
+    "Physical sewing",
+    "Complete notch pairing",
+    "Other profiles"
+  ]
+}

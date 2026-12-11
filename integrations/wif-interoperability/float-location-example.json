@@ -1,0 +1,205 @@
+{
+  "ok": true,
+  "operation_id": "float-location-repeat",
+  "replayed": false,
+  "result": {
+    "artifact_id": "artifact_4cf765226e6b21a7de876f0e1eb7953cef7efa7aa27fe6b69541124f972f7c23",
+    "data": {
+      "drawdown_artifact": "artifact_e38506bfde9fa12752d962f7d146546c3f9a7749d1f976dd42f3e3b12856a6a3",
+      "index_base": 0,
+      "passed": false,
+      "policy": {
+        "max_float": 2,
+        "periodic_ends": true,
+        "periodic_picks": true
+      },
+      "runs": [
+        {
+          "kind": "warp",
+          "length": 2,
+          "side": "back",
+          "start": 1,
+          "thread": 0,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 2,
+          "side": "face",
+          "start": 3,
+          "thread": 0,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": 2,
+          "side": "face",
+          "start": 1,
+          "thread": 1,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 2,
+          "side": "back",
+          "start": 3,
+          "thread": 1,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": 1,
+          "side": "face",
+          "start": 1,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "back",
+          "start": 2,
+          "thread": 2,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": 1,
+          "side": "back",
+          "start": 1,
+          "thread": 3,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "face",
+          "start": 2,
+          "thread": 3,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "weft",
+          "length": 2,
+          "side": "face",
+          "start": 1,
+          "thread": 0,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 2,
+          "side": "back",
+          "start": 3,
+          "thread": 0,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "weft",
+          "length": 2,
+          "side": "back",
+          "start": 1,
+          "thread": 1,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 2,
+          "side": "face",
+          "start": 3,
+          "thread": 1,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 0,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "back",
+          "start": 1,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "face",
+          "start": 2,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 1,
+          "side": "back",
+          "start": 3,
+          "thread": 2,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 2,
+          "side": "face",
+          "start": 1,
+          "thread": 3,
+          "unbound": false,
+          "wraps": false
+        },
+        {
+          "kind": "weft",
+          "length": 2,
+          "side": "back",
+          "start": 3,
+          "thread": 3,
+          "unbound": false,
+          "wraps": true
+        }
+      ],
+      "violations": [
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "back",
+          "start": 2,
+          "thread": 2,
+          "unbound": false,
+          "wraps": true
+        },
+        {
+          "kind": "warp",
+          "length": 3,
+          "side": "face",
+          "start": 2,
+          "thread": 3,
+          "unbound": false,
+          "wraps": true
+        }
+      ]
+    },
+    "kind": "verification",
+    "ref": "rev_ecc69e793b7950deab05f7bb56389e2b5a365e72b38a3d6c178eb8bbe0ddbb3a",
+    "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
+  }
+}
