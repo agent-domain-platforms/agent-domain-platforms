@@ -55,6 +55,74 @@ node run.mjs /path/to/checkout/packages/garment/examples/public-task.json sandy-
 </tbody>
 </table>
 <p>The run on Node.js 24.22.3 and FreeSewing 4.10.2 measured a 780.0017 mm assembled skirt waist and 780 mm waistband attachment, for a residual of about 0.0017 mm. These are numerical checks for synthetic inputs. Physical fit, fabric effects and printing require separate verification. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/evidence.json">Recorded run</a></p>
+<h2>Which edges to measure for the waist join</h2>
+<p>Match the two <strong>stitching segments</strong> defined by <code>sandy-straight-v1</code>. Each piece's <code>paths.seam</code> describes its whole reference outline. Select the following geometry for the join.</p>
+<table>
+<thead>
+<tr>
+<th>Geometry</th>
+<th>Location in the exported bundle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skirt waist stitching arc</td>
+<td>In <code>pattern.json</code>, use the two cubic segments in <code>parts["sandy.skirt"].paths.seam.ops</code> that join <code>points.in2 → points.in1 → points.in2Flipped</code> (operations 4 and 5, zero-based, in the example). Sum their lengths and multiply by <strong>2</strong> to unfold the single panel.</td>
+</tr>
+<tr>
+<td>Waistband stitching segment</td>
+<td>In <code>parts["sandy.waistband"]</code>, measure <code>points.bottomLeft → points.buttonNotch</code> along <code>paths.seam</code>. The rest of that edge, from <code>buttonNotch</code> to <code>bottomRight</code>, is the closure overlap.</td>
+</tr>
+<tr>
+<td>Cut outlines with 10 mm allowance</td>
+<td>Read <code>parts["sandy.skirt"].paths.sa.ops</code> and <code>parts["sandy.waistband"].paths.sa.ops</code> separately. The skirt outline is open along the fold and its inner waist uses operations 7 and 8 in the example. The waistband outline is a closed, eight-vertex polygon with beveled corners.</td>
+</tr>
+<tr>
+<td>SVG equivalents</td>
+<td>Inside <code>g[id$="-part-sandy.skirt"]</code> and <code>g[id$="-part-sandy.waistband"]</code>, the direct child <code>path[class="fabric"]</code> is the reference outline and <code>path[class="fabric sa"]</code> is the optional cut outline. The waistband's <code>path[class="fabric dashed"]</code> marks its fold. Use the named JSON points for the exact waistband attachment endpoints.</td>
+</tr>
+</tbody>
+</table>
+<p><code>seam_pair.residual_mm</code> subtracts <code>waistband.attachment_mm</code> from <code>skirt.assembled_waist_mm</code>. It compares the stitching lengths with a numerical tolerance of <code>max(0.2 mm, waist × 0.0005)</code>. The CLI checks allowance geometry separately and checks the SVG waist stitching arc against the JSON arc within 0.05 mm. With 0 mm allowance, both pieces retain their seam paths and omit <code>paths.sa</code> and the corresponding SVG paths. With 10 mm allowance, the inner waist cut radius is the stitching radius minus 10 mm. The hem has its own allowance of 2% of the nominal skirt length.</p>
+<h3>Measured example</h3>
+<p>Both committed bundles came from one earlier public alpha.3 archive run on Windows x64 with Node.js 24.22.3, npm 11.6.2 and Sandy/FreeSewing 4.10.2. The synthetic waist was 825 mm, hips 1,010 mm, waist-to-floor 1,175 mm, waist-to-hips 215 mm and closure overlap 3%. The manifest settings differed only in allowance. A fresh read of the retained JSON and SVG verified both file hashes and integrated the cubic geometry independently of the drafting engine. The two versions had identical seam operations and identical SVG seam path <code>d</code> values for both pieces. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/seam-allowance-evidence.json">Bundle and measurement evidence</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha3.md#published-archive-domain-workflows">Public archive workflow</a></p>
+<table>
+<thead>
+<tr>
+<th>Observed value</th>
+<th style="text-align: right;">0 mm allowance</th>
+<th style="text-align: right;">10 mm allowance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assembled skirt waist stitching arc, JSON / SVG</td>
+<td style="text-align: right;">825.0018 / 825.0109 mm</td>
+<td style="text-align: right;">825.0018 / 825.0109 mm</td>
+</tr>
+<tr>
+<td>Waistband attachment / full reference edge, JSON</td>
+<td style="text-align: right;">825 / 849.75 mm</td>
+<td style="text-align: right;">825 / 849.75 mm</td>
+</tr>
+<tr>
+<td>CLI stitching residual / tolerance</td>
+<td style="text-align: right;">0.0018 / 0.4125 mm</td>
+<td style="text-align: right;">0.0018 / 0.4125 mm</td>
+</tr>
+<tr>
+<td>Assembled inner waist cut arc, JSON / SVG</td>
+<td style="text-align: right;">No separate cut path</td>
+<td style="text-align: right;">793.5858 / 793.5966 mm</td>
+</tr>
+</tbody>
+</table>
+<p>For the 10 mm bundle, comparing the skirt cut arc with the 825 mm attachment would create an apparent 31.41 mm mismatch. The actual stitching residual is 0.0018 mm. This check covers drafted geometry. Physical fit, fabric stretch or deformation, sewing success and complete notch pairing are outside its scope.</p>
+<h3>Repeat the comparison</h3>
+<p>After running the example above, read the <code>waistToFloor</code> entry's <code>revision_id</code> from <code>sandy-demo/evidence.json</code>. That revision still has 10 mm allowance. Export it beside the final 0 mm bundle, replacing <code>REVISION_ID</code> with the recorded ID.</p>
+<pre><code class="language-sh">npm exec --offline -- adp-garment export --state sandy-demo/project.json --revision REVISION_ID --out sandy-demo/bundle-sa10 --operation-id seam-comparison-export
+</code></pre>
+<p>The stock example has a 780 mm waist. To repeat the 825 mm settings above, place copies of the task and input JSON in a fresh consumer folder, set the input's hips to 1,010 and <code>waistToHips</code> to 215, and set the task targets to waist 825 and <code>waistToFloor</code> 1,175. Keep the task's 0 mm allowance target and the input's 10 mm allowance and 3% overlap. Use the copied task with <code>run.mjs</code>, then run the same export command. Read the two bundles' <code>manifest.json</code> files and measure the paths above. The existing <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/garment/test/geometry-oracle.mjs">geometry reader</a> exports <code>verifyExport</code> to check each bundle and <code>segments</code> and <code>segmentLength</code> to integrate the two cut cubics.</p>
 <h2>FreeSewing extension points</h2>
 <p><code>@freesewing/sandy</code> supplies the pattern design. <code>Pattern.use()</code> is the plugin hook exercised by the theme plugin in both draft paths. An existing FreeSewing npm application can use the revision manifest's settings with these same calls. Keep the garment project file for revision history and use the bundle for the handoff. The example stays local to the npm API and generated SVG. <a href="https://freesewing.dev/">FreeSewing developer documentation</a> · <a href="https://freesewing.eu/designs/sandy/">Sandy design</a></p></article>
 </main>

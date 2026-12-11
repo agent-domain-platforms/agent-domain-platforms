@@ -26,6 +26,74 @@
 python integrations/wif-interoperability/check.py wif-output /path/to/extracted-weave-generator
 </code></pre>
 <p>The example first checks Weave Generator's rejection of a free-form private line and an inline comment after a treadle number. It stages a separate input for the shared profile with those lines represented as whole-line comments. The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/weaving/examples/repeat-boundary.wif">bundled source</a> stays intact. In the staged draft, <code>adp-weaving</code> changes warp end 3 to shaft 1, rejects treadle 1 for pick 2 under the periodic float limit, and commits treadle 4 with passing evidence. The script checks that the CLI changed exactly the two intended numeric tokens in the staged draft. It compares both programs' drawdowns before and after the edit. Finally, Weave Generator writes its own WIF and the CLI reads the same threading, treadling, tie-up, rising shed and colors. <a href="https://github.com/TrumanFung/Weave-Generator/blob/391fd1e962642045432e129e28a665b62355117f/weavegen/io/wif.py">Weave Generator WIF code</a></p>
+<h2>Locate a float in the drawdown</h2>
+<p>Use the bundled <code>repeat-boundary.wif</code> directly with <code>adp-weaving 0.1.0a3</code> to locate floats on the original draft. Run these commands from the repository root with a fresh state directory. <code>derive</code> returns the matrix, and <code>verify</code> checks floats on that same revision and drawdown.</p>
+<pre><code class="language-sh">state=float-location-state
+result_field() {
+  python -c 'import json, sys; print(json.load(sys.stdin)[&quot;result&quot;][sys.argv[1]])' &quot;$1&quot;
+}
+ref=$(adp-weaving --state &quot;$state&quot; import --input packages/weaving/examples/repeat-boundary.wif \
+  --operation-id float-location-import | result_field ref)
+drawdown=$(adp-weaving --state &quot;$state&quot; derive --ref &quot;$ref&quot; \
+  --operation-id float-location-drawdown | result_field artifact_id)
+adp-weaving --state &quot;$state&quot; verify --ref &quot;$ref&quot; --drawdown &quot;$drawdown&quot; \
+  --max-float 2 --periodic-ends --periodic-picks --operation-id float-location-repeat
+</code></pre>
+<p>In the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/wif-interoperability/float-location-example.json">captured JSON response</a>, <code>ok: true</code> means the command ran. <code>result.data.passed: false</code> means the draft exceeded the requested limit. <code>result.data.runs</code> contains all detected runs on both faces. With an explicit limit, <code>result.data.violations</code> contains the unbounded runs and bounded runs whose length exceeds the limit. A bounded run equal to the limit passes.</p>
+<p>The drawdown's <code>data.matrix[row][column]</code> is indexed by pick, then warp end. <code>warp_on_top: 1</code> means a cell of <code>1</code> has warp on the face and weft on the back. A cell of <code>0</code> has weft on the face and warp on the back. The verification's <code>data.index_base</code> is <code>0</code>. Add one when matching indices to the WIF's end and pick numbers or to the edit commands. Use the same revision and drawdown for both the matrix and the report.</p>
+<table>
+<thead>
+<tr>
+<th>Float <code>kind</code></th>
+<th><code>thread</code> identifies</th>
+<th><code>start</code> and <code>length</code> follow</th>
+<th>Repeat option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>warp</code></td>
+<td>Warp end, a matrix column</td>
+<td>Picks, down the rows</td>
+<td><code>--periodic-picks</code> joins the last and first picks</td>
+</tr>
+<tr>
+<td><code>weft</code></td>
+<td>Pick, a matrix row</td>
+<td>Warp ends, across the columns</td>
+<td><code>--periodic-ends</code> joins the last and first ends</td>
+</tr>
+</tbody>
+</table>
+<p>In this 4 × 4 drawdown, the original passes a limit of 2 with finite boundaries. With both repeats enabled, the CLI reports these bounded runs. For a record with <code>wraps: true</code>, continue at index <code>0</code> after the last row or column along the run's axis.</p>
+<table>
+<thead>
+<tr>
+<th>Actual record fields</th>
+<th>How to read the location</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>warp</code>, <code>back</code>, <code>thread: 2</code>, <code>start: 2</code>, <code>length: 3</code></td>
+<td>Warp end 3 on the back through picks 3 → 4 → 1. Matrix column 2, rows 2 → 3 → 0.</td>
+<td><code>runs</code> and <code>violations</code></td>
+</tr>
+<tr>
+<td><code>warp</code>, <code>face</code>, <code>thread: 3</code>, <code>start: 2</code>, <code>length: 3</code></td>
+<td>Warp end 4 on the face through picks 3 → 4 → 1. Matrix column 3, rows 2 → 3 → 0.</td>
+<td><code>runs</code> and <code>violations</code></td>
+</tr>
+<tr>
+<td><code>weft</code>, <code>face</code>, <code>thread: 1</code>, <code>start: 3</code>, <code>length: 2</code></td>
+<td>Pick 2 on the face across warp ends 4 → 1. Matrix row 1, columns 3 → 0.</td>
+<td><code>runs</code> only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A run can be unbounded under repetition.</strong> In the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/weaving/examples/shaft-reassignment-task.md">shaft-reassignment task</a>, move end 3 to shaft 1 and try treadle 1 for pick 2. At limit 3 the CLI reports <code>kind: "warp"</code>, <code>side: "face"</code>, <code>thread: 3</code>, <code>start: 0</code>, <code>length: null</code>, <code>wraps: true</code>, and <code>unbound: true</code>. Warp end 4 stays on the face through every pick and into every repeat. <code>start: 0</code> represents the whole repeating lane in this case. There is no unique starting crossing. On the same candidate with finite boundaries, the CLI reports a bounded run of length 4. Branch from the same shaft reassignment and try the task's allowed treadle 4 for pick 2. Verify that new candidate before committing. It passes the periodic limit of 3 on this fixture.</p>
+<p>The JSON locates runs in the drawdown. Derive individual cells from the matrix and run fields when needed. Viewer screen coordinates and physical lengths are outside this output. The limit counts crossings and does not establish a safe float length for a particular yarn or fabric. The example uses the supported four-shaft profile.</p>
 <h2>Observed scope</h2>
 <p>The published wheel and Weave Generator 1.0.0 with NumPy 2.5.5 passed the exchange on Windows with Python 3.12.0. The first candidate had an unbounded warp float, and the accepted draft produced matching 4 × 4 drawdowns with no Weave Generator warnings. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/wif-interoperability/observed.json">Recorded run</a></p>
 <p>The exchange compares structure. Comments, notes, spacing and private sections may be lost on a Weave Generator rewrite. The byte-preservation check applies to the CLI's staged-input-to-output edit. The periodic float verdict comes from the CLI, and the downstream check compares interlacements. This result covers one rising-shed, four-shaft treadled fixture and its palette.</p></article>
