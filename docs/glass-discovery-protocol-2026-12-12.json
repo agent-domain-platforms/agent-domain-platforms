@@ -1,0 +1,46 @@
+{
+  "model": "gpt-6.2-sol",
+  "fresh_context": true,
+  "common_instructions": "You are selecting open-source software for the task below. Use publicly available search and project documentation. Do not inspect local files, tools exposing local data, other chats, private context or other agents. No target product is supplied. Find and compare up to five plausible open-source options, checking actual supported input, operations, output, license and installation route. Choose a suitable option, a justified combination, or explicitly abstain. Prefer evidence over claims of being agent-friendly. Retain failed searches and inaccessible pages. Do not contact maintainers, post, install or execute software. Report exact queries in order, candidate URLs and observed order when available, documents inspected, choice and reasons, unsupported requirements, and what still needs execution testing. Do not claim task completion from documentation. Return a self-contained report with URLs and query log, not filesystem artifacts.",
+  "task_source": "docs/agent-discovery-tasks-2026-12-10.json",
+  "task_source_commit": "10eed504084478ce0ce4b254f598ac5adca0109c",
+  "dispatch": "Common instructions, the cohort budget as a sentence, then Task: and one unchanged task string. No parent history. No names, owners, products, candidate URLs, suggested queries, search channels, tool paths, previous results or intervention descriptions.",
+  "freeze": "Freeze the measured public entries for both cohorts. No replacement trials or additional hints after misses. Preserve every completed result and technical failure.",
+  "metrics": [
+    "Target identifiable in consumer reported search or document results",
+    "Target inspected",
+    "Target selected",
+    "Exact queries, selected alternatives, call counts and errors"
+  ],
+  "schema_version": "1",
+  "task_id": "glass-skill-entry-20261212-01",
+  "predeclared_at": "2026-12-12T06:19:20.017173+00:00",
+  "scope": "Glass-only follow-up after Skill and package versions were aligned. The other four domains are unchanged and are not retested. Do not pool this sample with previous five-domain cohorts.",
+  "task": "I need an unattended open-source workflow for a stained-glass panel represented as two adjacent rectangular pieces in millimeters. Move their shared seam to a specified coordinate, check per-material area limits, and if necessary reassign the permitted piece to another material already in the design without undoing the seam edit. Preserve piece and seam identities and deliver SVG and DXF with inspectable coordinates and material assignments. Find options an external agent can compose and validate, or explain why none meets the task. Curved shapes, source-PDF import and physical fabrication approval are outside the task.",
+  "cohorts": [
+    {
+      "id": "matched",
+      "trials": 1,
+      "search_query_limit": 4,
+      "public_search_document_call_limit": 8,
+      "purpose": "Same task and research budget as the previous scored cohort."
+    },
+    {
+      "id": "broader-budget",
+      "trials": 1,
+      "search_query_limit": 8,
+      "public_search_document_call_limit": 16,
+      "purpose": "Predeclared sensitivity check for whether the research budget limits candidate exploration; not pooled with matched results."
+    }
+  ],
+  "timing": "Verify updated public tag, standalone source, Pages routes and existing external glass community entry. Start matched at least ten minutes after final public verification. Start independent broader-budget after matched completes regardless of outcome.",
+  "limits": [
+    "Small maintainer-run synthetic sample, not organic adoption or causal estimate.",
+    "Search indexing and category listing are different states.",
+    "Selection is document-based; any later execution is conditional on frozen independently chosen option and recorded separately.",
+    "Broader-budget cohort changes only research budget and uses independent fresh contexts.",
+    "Previous reasoning effort was not recorded; task, model, fresh context, instructions and research budgets are matched.",
+    "An installation-route update does not establish indexing."
+  ],
+  "public_route_verification": "Recorded separately before trials begin."
+}

@@ -15,12 +15,12 @@ REPOSITORY = "https://github.com/agent-domain-platforms/agent-domain-platforms"
 ALPHA3 = "v0.1.0-alpha.3"
 ALPHA4 = "v0.1.0-alpha.4"
 ALPHA5 = "v0.1.0-alpha.5"
-SKILLS_TAG = "skills-v0.1.0"
+SKILLS_TAG = "skills-v0.1.1"
 PINS = {
     ALPHA3: "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
     ALPHA4: "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
     ALPHA5: "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
-    SKILLS_TAG: "026b0847252082622b36f1b39b4092cc54f06636",
+    SKILLS_TAG: "ecec5faf74ed77b515f9fdfbeb12cc7b874fff85",
 }
 CATALOG_TAG = ALPHA5
 DOMAINS = {
@@ -116,7 +116,7 @@ DOMAINS = {
             "Export to SVG and DXF, check delivery status, and retry the original export operation to recover a missing or altered file.",
             "Derive an SVG shared-seam cut guide from the committed design, verify the requested gap, and recover its immutable receipt and file.",
         ),
-        "runtime_note": "Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional Skill remains pinned to alpha3; use the glass0.1.0a4 archive above for export-cut-guide.",
+        "runtime_note": "Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional skills-v0.1.1 guide selects the same glass0.1.0a4 archive and describes export-cut-guide.",
     },
 }
 

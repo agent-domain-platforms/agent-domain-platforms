@@ -104,8 +104,8 @@
     {
       "domain": "stained-glass",
       "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-      "commit": "7b2b1158fc5dff380baa327739e2dbf33125ebf2",
-      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7b2b1158fc5dff380baa327739e2dbf33125ebf2/source-manifest.json",
+      "commit": "7a877cba544c960290b7da1fee7d0988335bde9f",
+      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7a877cba544c960290b7da1fee7d0988335bde9f/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.5",
         "commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",

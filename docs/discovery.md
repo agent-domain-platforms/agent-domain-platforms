@@ -32,11 +32,11 @@ For automated routing, read the [JSON catalog](https://agent-domain-platforms.gi
 
 ## Preview a Skill or use the package directly
 
-The platform CLI works without installing a Skill. The five [Skill guides](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.0/skills) supply fit checks and operational guidance for compatible agent hosts. A version-pinned example for Codex is:
+The platform CLI works without installing a Skill. The five [Skill guides](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.1/skills) supply fit checks and operational guidance for compatible agent hosts. The glass guide selects 0.1.0a4 and includes explicit-gap SVG cut guides; the other four guides are unchanged from skills-v0.1.0. A version-pinned example for Codex is:
 
 ```sh
-gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.0
-gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.0 --agent codex --scope project
+gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1
+gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1 --agent codex --scope project
 ```
 
 Choose the matching host and project scope. Installing a Skill installs guidance; install the selected domain package and its prerequisites separately using that task's release instructions. Verify the archive SHA-256, query its capabilities, and use a fresh local workspace. Resolve the operation and evidence references returned by the CLI rather than inventing IDs. Keep the last accepted revision until the candidate has passed its required checks. Independently inspect the delivered output.

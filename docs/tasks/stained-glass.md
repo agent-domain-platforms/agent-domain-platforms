@@ -31,6 +31,6 @@ adp-stained-glass capabilities
 
 ## Verification and historical consumer evidence
 
-[Targeted alpha.5 verification](../verification-alpha5.md) separates source tests, exact archives, old-state compatibility and public availability. The older alpha.3 archive does not provide cut guides. The optional `skills-v0.1.0` bundle and ezdxf integration retain their alpha.3 installation and evidence; use the archive above for cut guides.
+[Targeted alpha.5 verification](../verification-alpha5.md) separates source tests, exact archives, old-state compatibility and public availability. The optional [skills-v0.1.1 guide](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/stained-glass-panels/SKILL.md) selects this same glass 0.1.0a4 archive and includes the cut-guide workflow. [Skill route verification](../verification-skills-v011.md) checks preview, installation and the runnable guide. The older alpha.3 archive and skills-v0.1.0 do not provide cut guides. The ezdxf integration retains its alpha.3 installation and evidence for ordinary DXF design exports.
 
 A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic panel task. Independent SVG and DXF parsing confirmed seam location, piece identities, tiling, and per-material areas. An exact export replay also recovered a deleted SVG. [Alpha.3 results](../alpha3-consumer-results.md#results)

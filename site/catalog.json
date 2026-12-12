@@ -85,11 +85,11 @@
       },
       "optional_agent_skill": {
         "name": "pdf-product-cards",
-        "reference": "skills-v0.1.0",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/pdf-product-cards/SKILL.md",
+        "reference": "skills-v0.1.1",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/pdf-product-cards/SKILL.md",
         "search": "gh skill search product-cards",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.0",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.0 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.1",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.1 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "publishing",
@@ -193,11 +193,11 @@
       },
       "optional_agent_skill": {
         "name": "wif-weaving",
-        "reference": "skills-v0.1.0",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/wif-weaving/SKILL.md",
+        "reference": "skills-v0.1.1",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/wif-weaving/SKILL.md",
         "search": "gh skill search wif",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.0",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.0 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "weaving",
@@ -306,11 +306,11 @@
       },
       "optional_agent_skill": {
         "name": "freesewing-sandy-pattern",
-        "reference": "skills-v0.1.0",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/freesewing-sandy-pattern/SKILL.md",
+        "reference": "skills-v0.1.1",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/freesewing-sandy-pattern/SKILL.md",
         "search": "gh skill search sandy",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.0",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.0 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.1",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.1 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "garment",
@@ -412,11 +412,11 @@
       },
       "optional_agent_skill": {
         "name": "ean13-label-editing",
-        "reference": "skills-v0.1.0",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/ean13-label-editing/SKILL.md",
+        "reference": "skills-v0.1.1",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/ean13-label-editing/SKILL.md",
         "search": "gh skill search ean13",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.0",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.0 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.1",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.1 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "packaging",
@@ -520,17 +520,17 @@
       },
       "optional_agent_skill": {
         "name": "stained-glass-panels",
-        "reference": "skills-v0.1.0",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.0/skills/stained-glass-panels/SKILL.md",
+        "reference": "skills-v0.1.1",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/stained-glass-panels/SKILL.md",
         "search": "gh skill search stained-glass",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.0",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.0 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.1",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.1 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "stained-glass",
         "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "7b2b1158fc5dff380baa327739e2dbf33125ebf2",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7b2b1158fc5dff380baa327739e2dbf33125ebf2/source-manifest.json",
+        "commit": "7a877cba544c960290b7da1fee7d0988335bde9f",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7a877cba544c960290b7da1fee7d0988335bde9f/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.5",
           "commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",

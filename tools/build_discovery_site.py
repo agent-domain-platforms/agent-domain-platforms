@@ -14,7 +14,7 @@ from markdown.treeprocessors import Treeprocessor
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 BASE = "https://agent-domain-platforms.github.io/agent-domain-platforms/"
-SKILL_REF = "skills-v0.1.0"
+SKILL_REF = "skills-v0.1.1"
 OWNER_REPO = "agent-domain-platforms/agent-domain-platforms"
 REPO = f"https://github.com/{OWNER_REPO}"
 INDEX = f"https://raw.githubusercontent.com/{OWNER_REPO}/main/capabilities.json"
