@@ -1,5 +1,14 @@
 # Agent Domain Platform · Weaving
 
+**First result with the [synthetic four-shaft WIF](examples/repeat-boundary.wif)**
+
+- Reassign warp end 3 to shaft 1. Check both faces with both axes repeated and a float limit of 3 crossings.
+- Treadle 1 at pick 2 fails with an unbounded face float on warp end 4. The last committed revision stays in place.
+- Treadle 4 at pick 2 passes the same check with a longest float of 3 crossings.
+- The CLI reads a local WIF and stores revisions, candidates, verification results, and operation receipts in local SQLite.
+- The CLI exports a new WIF with only the two requested numbers changed. The source stays byte-identical.
+- The check covers the digital draft. Physical weaving remains unverified, and loom control is outside the tool's scope.
+
 A local, composable weaving platform for external agents. An agent chooses which operations to run, passes the returned draft, revision and artifact IDs to later operations, and can resume after a rejected candidate.
 
 The platform design connects draft input and generation, editing and conversion, derived drawdown and float analysis, loom and production checks, and export with provenance. A Draft groups threading, tie-up, treadling, yarn and color information with a loom profile. Derived artifacts belong to a particular revision and policy. Individual operations can share this state across workflows.
