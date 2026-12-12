@@ -27,3 +27,4 @@
 - [Discovery catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json)
 - [Capability index](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json)
 - [Source repository](https://github.com/agent-domain-platforms/agent-domain-platforms)
+- [Optional public workflow report](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml) — omit private data and obtain user permission before posting.

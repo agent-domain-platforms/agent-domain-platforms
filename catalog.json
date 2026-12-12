@@ -3,6 +3,11 @@
   "name": "agent-domain-platforms",
   "status": "experimental-alpha",
   "source_capability_index_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
+  "optional_feedback": {
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml",
+    "visibility": "public",
+    "requires_user_permission": true
+  },
   "selection_instructions": "Match the input profile, prerequisites and unsupported cases before installation. Each package keeps its own version and release tag. Verify its checksum against the manifest for the tag in its download URL. The top-level release targets quilting, subtitles and lighting. Refer to released_capability_url and capability_response_pointer for the command contract.",
   "tasks": [
     {
