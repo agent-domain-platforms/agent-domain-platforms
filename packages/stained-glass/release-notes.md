@@ -1,6 +1,23 @@
-# Stained glass platform 0.1.0a3
+# Stained glass platform 0.1.0a4
 
-## Alpha 3 installation
+## Alpha 4 installation
+
+The release tag for Python `0.1.0a4` is [v0.1.0-alpha.5 on GitHub](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5). Use the release's `release-manifest.json` and `SHA256SUMS` assets to check the downloaded wheel or `agent_domain_stained_glass-0.1.0a4.tar.gz`. Install in an activated Python 3.11 or newer environment.
+
+```sh
+python -m pip install ./agent_domain_stained_glass-0.1.0a4-py3-none-any.whl
+adp-stained-glass --version
+adp-stained-glass capabilities
+```
+
+## Alpha 4 SVG shared-seam cut guide
+
+- Add `export-cut-guide --ref REV --gap-mm G --operation-id ID` for the existing two-rectangle millimeter profile. A caller-supplied total gap moves each facing edge inward by half. Keep the committed panel, material allocation, design area, and regular SVG/DXF exports intact.
+- Independently reread SVG dimensions, closed rectangular paths, areas, and source/revision, gap, seam and material provenance. The verified guide keeps its own artifact identity even for a zero gap. Requests that exceed the geometric limit or lose a cut edge or piece width at binary64 precision fail explicitly.
+- Reuse durable export receipts and SHA-256-backed delivery. Equivalent decimal gap spellings replay the same operation. Repair missing or changed files by replaying the successful request even if its revision has since become historical.
+- Follow the [README example](README.md#export-a-shared-seam-cut-guide) using an installation that lists the command in its capability card. Local checks confirmed the synthetic guide's 5,880 mm² area, preservation of the 6,000 mm² design, and recovery after failed delivery. The Alpha 3 archive and historical verification below predate the guide. DXF guides and manufacturing judgment are outside this scope.
+
+## Alpha 3 historical installation
 
 Download the Python `0.1.0a3` wheel or source distribution from the [GitHub release v0.1.0-alpha.3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Use the release's external `release-manifest.json` and `SHA256SUMS` assets to check the archive's filename, size, and SHA-256. With Python 3.11 or newer and an activated local environment, install from the download directory.
 

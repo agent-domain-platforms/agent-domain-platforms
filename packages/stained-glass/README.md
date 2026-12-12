@@ -12,7 +12,7 @@ The intended platform lets external agents reuse domain objects and compose obse
 | --- | --- | --- |
 | Input adapters | Explicit JSON for the declared profile | PDF and source SVG/DXF adapters with unit, topology and conversion-loss diagnostics |
 | Common domain objects | Panel, pieces, shared seam, a stable registry of material IDs, and revision/candidate references | Rich materials and a general `ShapeConstraint`/`Profile` model; today constraints are the fixed profile and caller-supplied area maxima |
-| Edit, validate, material, export operations | Uniform scale, one vertical seam move, material reassignment, geometry checks, projected material area and checked SVG/DXF output | Curved boundaries, general local edits, piece split/merge, and maker-validated process profiles |
+| Edit, validate, material, export operations | Uniform scale, one vertical seam move, material reassignment, geometry checks, projected material area, checked SVG/DXF design output, and a separate SVG shared-seam cut guide | Curved boundaries, general local edits, piece split/merge, and maker-validated process profiles |
 | State and receipts | Candidate-bound validation, optimistic commit, durable retry receipts and artifact freshness | Broader adapter and operation composition; no distributed collaboration promise |
 
 Adding adapters or operations must preserve these shared objects, expose unsupported cases, and carry conversion/provenance information. An API or MCP wrapper alone is not the product goal. Agent discovery and autonomous tool selection have not been evaluated in this release.
@@ -25,14 +25,16 @@ Alpha 2 introduced material reassignment from a committed revision or an existin
 
 Alpha 3 adds delivery status and recovery to the same profile. An agent can check whether the output file matches its stored digest, find its current path, and replay the original export after resolving a delivery failure. The receipt and revision references stay the same. [Release notes](release-notes.md)
 
+Python `0.1.0a4` adds `export-cut-guide`. It applies a caller-specified total gap at the shared seam and provides a verified SVG artifact alongside the original design outputs.
+
 ## Install and inspect capabilities
 
-Use Python 3.11 or newer. Download the wheel for Python version `0.1.0a3` from the [GitHub release v0.1.0-alpha.3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Check its size and SHA-256 against the release's `release-manifest.json` and `SHA256SUMS` assets before installing. Run these commands from the download directory.
+Use Python 3.11 or newer. The release tag for Python `0.1.0a4` is [v0.1.0-alpha.5 on GitHub](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5). Check the wheel's size and SHA-256 against the release's `release-manifest.json` and `SHA256SUMS` assets before installing. Run these commands from the download directory.
 
 ```sh
 python -m venv .venv
 # Activate .venv/bin/activate on POSIX, or .venv\Scripts\Activate.ps1 in PowerShell.
-python -m pip install ./agent_domain_stained_glass-0.1.0a3-py3-none-any.whl
+python -m pip install ./agent_domain_stained_glass-0.1.0a4-py3-none-any.whl
 adp-stained-glass --version
 adp-stained-glass capabilities
 ```
@@ -52,6 +54,7 @@ validate --candidate ID [--material-max MATERIAL=AREA] --operation-id ID
 commit --candidate ID --validation ID --operation-id ID
 area --ref REV
 export --ref REV --format svg|dxf --operation-id ID
+export-cut-guide --ref REV --gap-mm G --operation-id ID
 status [--operation-id ID]
 ```
 
@@ -142,6 +145,22 @@ for fmt in ("svg", "dxf"):
 
 The public [material recovery task](examples/material-recovery-task.md) contains the synthetic maker request and acceptance constraints without CLI commands, a prescribed order, or a suggested solution. It is a separate consumer task fixture; the walkthrough above is documentation, not a blinded agent evaluation. This README does not claim a new agent evaluation or fabrication result.
 
+## Export a shared-seam cut guide
+
+Use version `0.1.0a4` or an installation whose `capabilities` lists `export-cut-guide`. Earlier `0.1.0a3` archives predate the command. Start with a current committed two-rectangle revision and provide a finite decimal total gap `G` in mm. The guide deducts `G/2` from each facing edge. With panel width `W` and seam at `s`, the valid range is `0 ≤ G < 2 × min(s, W−s)`. The gap is required. Explicit zero produces a separate guide and its two outlines coincide along the original seam. An input whose requested offset or remaining width vanishes at binary64 coordinate precision returns `CUT_GUIDE_PRECISION`. Use `INVALID_CUT_GAP` details to identify a geometric range error.
+
+With the package installed, run the [synthetic example](examples/cut-guide.py) from the source distribution or package checkout. Supply a fresh store path.
+
+```sh
+python examples/cut-guide.py glass-guide-example
+```
+
+The sample commits the 100 × 60 mm input through `init` and requests a 2 mm total gap at the seam at x = 60 mm. The SVG paths run at x = 59 and 61 mm through the seam-facing edges. Their combined area is 5,880 mm² and the committed design area remains 6,000 mm². The guide follows the latest scale, seam position, and material assignment when its source revision has those edits committed. The gap is always in the physical mm of the requested revision.
+
+The receipt and SVG metadata identify the source revision and model hash, seam, original piece and material IDs, and the guide profile `straight-shared-seam-cut-guide-v1`. The receipt includes `artifact_kind: cut_guide`, the file SHA-256 and the independent verification summary. `parameters.gap_mm` and `deduction_per_piece_mm` are decimal strings. The verification summary reports areas from the two actual contours and groups material area by assigned IDs. The design `area` operation and candidate material limits retain their original meaning.
+
+The guide uses the same durable delivery contract as the design export. For example, replaying a successful `2` request as `2.0` with the same revision and operation ID returns the same receipt and can restore a deleted or changed file. A fresh operation ID for an old revision returns `STALE_REVISION`. Replaying an already successful old request can restore its stored bytes, and artifact inspection still reports `current: false`.
+
 ## State, retries, and stale results
 
 Commit uses optimistic compare-and-swap: the candidate's base must still be the current committed revision. A competing successful commit makes that base stale. Read the current state and create and validate a new candidate; the engine does not merge edits automatically.
@@ -171,6 +190,7 @@ Status observes the file without changing it. It checks after the database trans
 - Edits: positive uniform scale, relocation of the single shared vertical seam between exactly two axis-aligned rectangles with matching full side extents, and reassignment of one piece to a registered material. Reassignment preserves geometry and IDs and can extend a candidate while its committed parent is current. Other seam topology or orientation, new material registration, and generic candidate chaining are unsupported.
 - Validation: the declared geometry, panel coverage, overlap, shared-boundary consistency, and optional per-material area maxima. No silent repair, inferred physical units, curve flattening, or physical cutting approval.
 - Output: explicit-mm SVG straight closed paths, or millimeter DXF straight polylines, with the package's piece/material/seam metadata. A separate reader compares exported coordinates, dimensions, areas and declared metadata against the model. This is a serialization check, not compatibility certification for every CAD/CAM application.
+- Cut-guide output covers only SVG outlines for the one vertical shared seam within the two-rectangle profile. Its independent reader checks exact document coordinates, dimensions, the gap and areas against the request and original model. DXF cut guides, asymmetric deductions and application-specific interpretation remain outside this profile.
 - Exported labels are model semantics. Process instructions, fabrication tolerances, glass strength, kerf, foil allowance, stock nesting, costs, physical cutting results and material provenance are outside this scope. Material names in the example are synthetic labels.
 - The persistent material registry and receipt history belong to the local store. A geometry export is not a complete portable copy of that store; an unassigned material may have no piece label in the exported geometry.
 - Storage is local. Stable references and retry receipts support agent composition; they do not provide distributed collaboration, automatic conflict merging, a general plugin runtime, or an agent benchmark result.

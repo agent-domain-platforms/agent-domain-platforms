@@ -9,6 +9,7 @@ import sys
 
 from . import __version__
 from .contract import ContractError, canonical, finite, identifier
+from .cut_guide import normalize_gap
 from .store import Store
 
 
@@ -49,7 +50,11 @@ def parser():
     export = commands.add_parser("export", help="export and independently reread the current revision")
     export.add_argument("--ref", required=True)
     export.add_argument("--format", choices=("svg", "dxf"), required=True)
-    for command in (init, scale, move, reassign, validate, commit, export):
+    cut_guide = commands.add_parser("export-cut-guide", help="export a separate verified SVG guide with a user-set shared-seam gap")
+    cut_guide.add_argument("--ref", metavar="REV", required=True)
+    cut_guide.add_argument("--gap-mm", metavar="G", required=True, type=normalize_gap,
+                           help="total gap in mm, applied as half to each facing edge")
+    for command in (init, scale, move, reassign, validate, commit, export, cut_guide):
         command.add_argument("--operation-id", required=True)
     status = commands.add_parser("status", help="read current head/artifact freshness or an immutable request receipt")
     status.add_argument("--operation-id")

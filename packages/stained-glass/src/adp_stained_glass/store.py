@@ -10,7 +10,7 @@ import stat
 import tempfile
 
 from . import geometry_probe as geometry
-from . import io_probe, verify_outputs
+from . import cut_guide, io_probe, verify_outputs
 from .contract import PROFILE, ContractError, canonical, digest, geometry_report, identifier, require_profile
 
 
@@ -117,7 +117,7 @@ class Store:
                     receipt = {"ok": False, "operation_id": operation_id, "error": exc.error}
                 connection.execute("RELEASE operation")
                 connection.execute("INSERT INTO receipts VALUES (?, ?, ?)", (operation_id, request_hash, canonical(receipt)))
-            if command == "export" and receipt["ok"]:
+            if command in ("export", "export_cut_guide") and receipt["ok"]:
                 ref = receipt["result"]["artifact"]
                 _, info, payload = self.get(connection, ref, "art")
                 artifact_data = ref, info, payload
@@ -160,7 +160,9 @@ class Store:
                                  "material_ids": self.material_ids(connection),
                                  "seam_ids": [s["id"] for s in body["model"]["shared_seams"]]}
         if kind == "rev":
-            operations = ["scale", "move-seam", "reassign-material", "area", "export"] if ref == head else ["area"]
+            operations = ["area"]
+            if ref == head:
+                operations = ["scale", "move-seam", "reassign-material", "area", "export", "export-cut-guide"]
             result.update(current=ref == head, available_operations=operations)
         elif kind == "cand":
             valid_refs = []
@@ -322,14 +324,32 @@ class Store:
         state = "ready" if actual_sha256 == info["sha256"] else "hash_mismatch"
         return {"state": state, "path": str(path), "sha256": actual_sha256}
 
-    def write_export(self, connection, ref, format):
+    def _export_revision(self, connection, ref):
         _, body, _ = self.get(connection, ref, "rev")
-        if ref != self.head(connection):
-            raise ContractError("STALE_REVISION", "Request a new export from the current revision.", revision=ref, head=self.head(connection))
+        head = self.head(connection)
+        if ref != head:
+            raise ContractError("STALE_REVISION", "Request a new export from the current revision.", revision=ref, head=head)
+        return body
+
+    def _find_artifact(self, connection, revision, format, artifact_kind, **criteria):
         for artifact, raw in connection.execute("SELECT id, body FROM records WHERE kind = 'art'"):
             info = json.loads(raw)
-            if info["revision"] == ref and info["format"] == format:
+            # Old design exports have no kind. Their records and receipts remain immutable.
+            if (info["revision"] == revision and info["format"] == format
+                    and info.get("artifact_kind", "design") == artifact_kind
+                    and all(info.get(key) == value for key, value in criteria.items())):
                 return {"artifact": artifact, **info, "path": str(self.artifact_path(artifact, format))}
+        return None
+
+    def _store_artifact(self, connection, info, payload):
+        artifact = self.put(connection, "art", info, payload)
+        return {"artifact": artifact, **info, "path": str(self.artifact_path(artifact, info["format"]))}
+
+    def write_export(self, connection, ref, format):
+        body = self._export_revision(connection, ref)
+        existing = self._find_artifact(connection, ref, format, "design")
+        if existing is not None:
+            return existing
         with tempfile.TemporaryDirectory(dir=self.directory) as scratch:
             file = Path(scratch) / f"output.{format}"
             if format == "svg":
@@ -343,8 +363,39 @@ class Store:
             payload = file.read_bytes()
         info = {"revision": ref, "model_hash": body["model_hash"], "format": format, "units": "mm",
                 "sha256": sha256(payload).hexdigest(), "verified": True}
-        artifact = self.put(connection, "art", info, payload)
-        return {"artifact": artifact, **info, "path": str(self.artifact_path(artifact, format))}
+        return self._store_artifact(connection, info, payload)
+
+    def write_export_cut_guide(self, connection, ref, gap_mm):
+        body = self._export_revision(connection, ref)
+        parameters = {"gap_mm": gap_mm}
+        existing = self._find_artifact(connection, ref, "svg", "cut_guide",
+                                       guide_profile=cut_guide.PROFILE, parameters=parameters)
+        if existing is not None:
+            return existing
+        model = body["model"]
+        size, pieces, deduction = cut_guide.plan(model, gap_mm)
+        provenance = {
+            "artifact_kind": "cut_guide", "guide_profile": cut_guide.PROFILE,
+            "revision": ref, "model_hash": body["model_hash"], "units": "mm",
+            "parameters": parameters, "deduction_per_piece_mm": deduction,
+            "source_seam": model["shared_seams"][0],
+            "piece_material_ids": {piece["id"]: piece["material_id"] for piece in model["pieces"]},
+        }
+        with tempfile.TemporaryDirectory(dir=self.directory) as scratch:
+            file = Path(scratch) / "cut-guide.svg"
+            io_probe.export_cut_guide_svg(size, pieces, provenance, file)
+            reread = verify_outputs.verify_cut_guide_svg(
+                file, model, revision=ref, model_hash=body["model_hash"],
+                profile=cut_guide.PROFILE, gap_mm=gap_mm,
+            )
+            if not reread["ok"]:
+                raise ContractError("OUTPUT_VERIFICATION_FAILED", "Independent cut-guide reading detected a mismatch.",
+                                    errors=reread["errors"])
+            payload = file.read_bytes()
+        return self._store_artifact(connection, {
+            **provenance, "format": "svg", "sha256": sha256(payload).hexdigest(),
+            "verified": True, "verification": reread["metrics"],
+        }, payload)
 
     def materialize(self, ref, info, payload):
         path = self.artifact_path(ref, info["format"])

@@ -48,25 +48,50 @@ def _validate(model):
         _points(hole)
 
 
-def _path(ring):
+def _float_text(value):
     # repr preserves the exact binary float on independent rereading.
-    return "M " + " L ".join(f"{float(x)!r},{float(y)!r}" for x, y in ring) + " Z"
+    return repr(float(value))
+
+
+def _path(ring, number):
+    return "M " + " L ".join(f"{number(x)},{number(y)}" for x, y in ring) + " Z"
+
+
+def _write_svg(size, pieces, path, *, marker, description, metadata, number):
+    ET.register_namespace("", SVG_NS)
+    width, height = map(number, size)
+    root = ET.Element(f"{{{SVG_NS}}}svg", {"width": f"{width}mm", "height": f"{height}mm",
+                      "viewBox": f"0 0 {width} {height}", marker: "1"})
+    ET.SubElement(root, f"{{{SVG_NS}}}desc").text = description
+    ET.SubElement(root, f"{{{SVG_NS}}}metadata").text = json.dumps(metadata, ensure_ascii=True)
+    for piece in pieces:
+        rings = [piece["outer"], *piece.get("holes", [])]
+        ET.SubElement(root, f"{{{SVG_NS}}}path", {
+            "id": piece["id"], "data-material-id": str(piece.get("material_id", "")),
+            "d": " ".join(_path(ring, number) for ring in rings),
+            "fill-rule": "evenodd", "fill": "none", "stroke": "black", "stroke-width": "0.1",
+        })
+    with Path(path).open("xb") as f:
+        ET.ElementTree(root).write(f, encoding="utf-8", xml_declaration=True)
+    return str(path)
 
 
 def export_svg(model, path):
     _validate(model)
-    w, h = model["panel_size"]
-    ET.register_namespace("", SVG_NS)
-    width, height = repr(float(w)), repr(float(h))
-    root = ET.Element(f"{{{SVG_NS}}}svg", {"width": f"{width}mm", "height": f"{height}mm", "viewBox": f"0 0 {width} {height}", "data-sg-probe": "1"})
-    ET.SubElement(root, f"{{{SVG_NS}}}desc").text = "Stained glass panel geometry in millimeters. Fabrication suitability requires separate assessment."
-    meta = {"schema": "sg-probe-1", "panel_voids": model.get("panel_voids", []), "shared_seams": model.get("shared_seams", [])}
-    ET.SubElement(root, f"{{{SVG_NS}}}metadata").text = json.dumps(meta, ensure_ascii=True)
-    for p in model["pieces"]:
-        ET.SubElement(root, f"{{{SVG_NS}}}path", {"id": p["id"], "data-material-id": str(p.get("material_id", "")), "d": " ".join(_path(r) for r in [p["outer"]] + p.get("holes", [])), "fill-rule": "evenodd", "fill": "none", "stroke": "black", "stroke-width": "0.1"})
-    with Path(path).open("xb") as f:
-        ET.ElementTree(root).write(f, encoding="utf-8", xml_declaration=True)
-    return str(path)
+    return _write_svg(
+        model["panel_size"], model["pieces"], path, marker="data-sg-probe", number=_float_text,
+        description="Stained glass panel geometry in millimeters. Fabrication suitability requires separate assessment.",
+        metadata={"schema": "sg-probe-1", "panel_voids": model.get("panel_voids", []),
+                  "shared_seams": model.get("shared_seams", [])},
+    )
+
+
+def export_cut_guide_svg(size, pieces, provenance, path):
+    return _write_svg(
+        size, pieces, path, marker="data-sg-cut-guide", number=str,
+        description="Derived cut outlines in millimeters. The source seam is recorded in metadata.",
+        metadata=provenance,
+    )
 
 
 def _xdata(entity, data):

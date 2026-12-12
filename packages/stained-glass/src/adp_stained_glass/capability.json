@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "agent-domain-stained-glass",
-  "version": "0.1.0a3",
+  "version": "0.1.0a4",
   "license": "Apache-2.0",
   "status": "alpha",
   "intent": "Compose local operations on versioned stained-glass piece, panel, material and shared-seam objects.",
@@ -30,7 +30,8 @@
     "outputs": [
       "JSON receipts, geometry and material area",
       "verified profile-specific SVG",
-      "verified profile-specific DXF"
+      "verified profile-specific DXF",
+      "verified SVG cut guide for a caller-specified total gap at the vertical seam"
     ],
     "coordinates": "Scale is relative to panel origin. Move x is an absolute mm coordinate in the selected base revision.",
     "unsupported": [
@@ -38,7 +39,7 @@
       "curves",
       "holes and voids",
       "general seam editing and split/merge",
-      "kerf/allowance",
+      "automatic kerf or process allowance, default gap and DXF cut guide",
       "sheet yield",
       "physical fabrication or safety judgement",
       "new material registration after initialization",
@@ -185,6 +186,33 @@
       ],
       "effect": "Store independently reread artifact for the current committed revision"
     },
+    "export-cut-guide": {
+      "input": [
+        "ref (current committed revision for a new request)",
+        "gap-mm (required finite decimal total gap in mm, split equally across the two facing edges)",
+        "operation-id"
+      ],
+      "output": [
+        "artifact",
+        "artifact_kind=cut_guide",
+        "guide_profile=straight-shared-seam-cut-guide-v1",
+        "format=svg",
+        "revision",
+        "model_hash",
+        "source_seam",
+        "piece_material_ids",
+        "parameters.gap_mm (canonical decimal string)",
+        "deduction_per_piece_mm (decimal string)",
+        "path",
+        "sha256",
+        "verified",
+        "verification (independently reread guide areas and reader ID)"
+      ],
+      "preconditions": "Use the current two-rectangle mm revision. Gap must satisfy 0 <= G < 2 * min(left width, right width). Each width and each requested positive offset must survive binary64 coordinate conversion.",
+      "effect": "Create or retrieve a verified SVG guide derived from the source seam while preserving the committed revision, design area, validation, and regular exports. Zero gap remains a separate guide.",
+      "equivalence": "Numeric spellings such as 2 and 2.0 denote the same operation and cache key at the same revision.",
+      "retry": "Replay a successful operation with the same ID and equivalent arguments to restore the stored bytes, including for a historical revision. Start a new request at the current revision with a new ID."
+    },
     "status": {
       "input": [
         "operation-id (optional)"
@@ -192,7 +220,7 @@
       "output": [
         "head",
         "receipt or artifacts",
-        "delivery for successful export receipts and listed artifacts"
+        "delivery for successful design or cut-guide export receipts and listed artifacts"
       ],
       "effect": "Read durable receipts, revision freshness, and observed output-file delivery"
     }
@@ -201,6 +229,9 @@
     "OPERATION_ID_CONFLICT": "Use the original semantic request for replay or a fresh operation ID for a changed request.",
     "STALE_BASE": "Read head and recompute the candidate chain against the new committed revision.",
     "STALE_REVISION": "Request a new export from the current revision.",
+    "INVALID_CUT_GAP": "Supply a finite nonnegative decimal total gap in mm. If present, use details.max_gap_mm_exclusive and details.piece_widths_mm to choose a smaller gap with a fresh operation ID.",
+    "CUT_GUIDE_PRECISION": "Choose a gap that keeps both widths and both requested positive offsets distinguishable, then use a fresh operation ID.",
+    "OUTPUT_VERIFICATION_FAILED": "Inspect the independent reader errors. No new artifact was stored. Treat repeatable discrepancies as a producer or verifier failure.",
     "LOCAL_IO_ERROR": "If receipt_saved is true, resolve the output path problem and retry the same export arguments with the reported operation_id.",
     "VALIDATION_MISMATCH": "Validate the exact candidate before commit.",
     "VALIDATION_FAILED": "Inspect violations. If an authorized material change can preserve the proposed geometry, reassign from that candidate while its base is current and revalidate with the intended limits.",
@@ -224,11 +255,12 @@
   },
   "examples": [
     "examples/two-rectangles.json",
-    "examples/material-recovery-task.md"
+    "examples/material-recovery-task.md",
+    "examples/cut-guide.py"
   ],
   "verification": {
     "reproduction": "python -m unittest discover -s tests -v",
-    "coverage": "Local CLI workflows and independent output readers",
+    "coverage": "Local CLI workflows, independent design SVG/DXF reread and exact document-coordinate SVG cut-guide reread",
     "agent_discovery_and_choice": "General rates unmeasured; see discovery_evidence for a bounded alpha2 trial",
     "physical_fabrication": "unmeasured",
     "consumer_task": "Synthetic standalone maker constraints; no prescribed tool calls. Task fixture presence is not an agent-evaluation result."

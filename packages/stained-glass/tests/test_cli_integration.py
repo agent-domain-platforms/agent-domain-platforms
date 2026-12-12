@@ -21,6 +21,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -31,7 +32,8 @@ sys.dont_write_bytecode = True
 if not INSTALLED_ONLY:
     sys.path.insert(0, str(PACKAGE / "src"))
 
-from adp_stained_glass.verify_outputs import verify_dxf, verify_svg
+from adp_stained_glass.verify_outputs import verify_cut_guide_svg, verify_dxf, verify_svg
+from adp_stained_glass import io_probe
 from adp_stained_glass.store import Store
 
 if INSTALLED_ONLY:
@@ -769,6 +771,186 @@ class CLIWorkflowTests(unittest.TestCase):
         self.assert_model(restored, self.expected(seam=80))
         self.assertEqual(self.head(), revision)
 
+    def cut_guide(self, revision, gap, operation_id=None, error=None):
+        return self.cli("export-cut-guide", "--ref", revision, f"--gap-mm={gap}",
+                        "--operation-id", operation_id or self.operation("guide"), error=error)
+
+    def test_cut_guide_artifact_identity_and_independent_reread(self):
+        revision = self.initialize()
+        original_area = self.assert_areas(revision, amber=3600, blue=2400)
+        zero = self.cut_guide(revision, "0")["result"]
+        design = self.cli("export", "--ref", revision, "--format", "svg", "--operation-id", "design")["result"]
+        guide = self.cut_guide(revision, "2")["result"]
+        four = self.cut_guide(revision, "4")["result"]
+        self.assertEqual(len({item["artifact"] for item in (zero, design, guide, four)}), 4)
+        self.assertTrue(verify_svg(design["path"], self.original)["ok"])
+        self.assertNotIn("artifact_kind", design)
+        self.assertEqual(guide["artifact_kind"], "cut_guide")
+        self.assertEqual(guide["revision"], revision)
+        self.assertEqual(guide["source_seam"], self.original["shared_seams"][0])
+        self.assertEqual(guide["piece_material_ids"], {"left": "amber", "right": "blue"})
+        self.assertEqual(self.cut_guide(revision, "2.00")["result"], guide)
+        self.assertEqual(self.cut_guide(revision, "-0.0")["result"], zero)
+
+        ns = "{http://www.w3.org/2000/svg}"
+        for receipt, gap, left, right, areas, net in (
+            (zero, "0", 60, 60, {"left": 3600, "right": 2400}, 6000),
+            (guide, "2", 59, 61, {"left": 3540, "right": 2340}, 5880),
+            (four, "4", 58, 62, {"left": 3480, "right": 2280}, 5760),
+        ):
+            with self.subTest(gap=gap):
+                svg = ET.parse(receipt["path"]).getroot()
+                self.assertEqual((svg.get("width"), svg.get("height"), svg.get("viewBox")),
+                                 ("100mm", "60mm", "0 0 100 60"))
+                contours = {p.get("id"): p.get("d").split() for p in svg.findall(ns + "path")}
+                self.assertEqual(contours, {
+                    "left": ["M", "0,0", "L", f"{left},0", "L", f"{left},60", "L", "0,60", "Z"],
+                    "right": ["M", f"{right},0", "L", "100,0", "L", "100,60", "L", f"{right},60", "Z"],
+                })
+                self.assertEqual(receipt["parameters"], {"gap_mm": gap})
+                self.assertTrue(receipt["verified"])
+                self.assertEqual(receipt["verification"]["piece_areas_mm2"], areas)
+                self.assertEqual(receipt["verification"]["net_area_mm2"], net)
+                self.assertEqual(receipt["sha256"], hashlib.sha256(Path(receipt["path"]).read_bytes()).hexdigest())
+
+        # Keep the expected request external to the tested SVG, including when
+        # coordinates and metadata agree with each other for a different gap.
+        def reread(path):
+            return verify_cut_guide_svg(path, self.original, revision=revision,
+                                        model_hash=guide["model_hash"], profile=guide["guide_profile"], gap_mm="2")
+
+        self.assertEqual(reread(guide["path"])["metrics"], guide["verification"])
+        self.assertFalse(reread(four["path"])["ok"])
+        altered = self.directory / "altered.svg"
+        for original, replacement in (
+            (revision, "rev_wrong"),
+            ("59,0", "59.00000001,0"),
+            ('viewBox="0 0 100 60"', 'viewBox="0/2 0 100 60"'),
+            ('data-material-id="amber"', 'data-material-id="blue"'),
+        ):
+            with self.subTest(altered=original):
+                svg_text = Path(guide["path"]).read_text(encoding="utf-8")
+                self.assertIn(original, svg_text)
+                altered.write_text(svg_text.replace(original, replacement, 1), encoding="utf-8")
+                self.assertFalse(reread(altered)["ok"])
+        self.assertEqual(self.assert_areas(revision, amber=3600, blue=2400), original_area)
+        self.assertEqual(self.cli("inspect")["result"]["model"], self.original)
+
+    def test_cut_guide_replay_restores_bytes_and_follows_committed_edits(self):
+        revision = self.initialize()
+        receipt = self.cut_guide(revision, "2", "guide-replay")
+        artifact = receipt["result"]["artifact"]
+        path = Path(receipt["result"]["path"])
+        expected_bytes = path.read_bytes()
+        self.assertIn("export-cut-guide", self.cli("inspect")["result"]["available_operations"])
+        path.unlink()
+        status = self.cli("status", "--operation-id", "guide-replay")["result"]
+        self.assertEqual((status["receipt"], status["delivery"]["state"]), (receipt, "missing"))
+        self.assertFalse(path.exists())
+        self.assertEqual(self.cut_guide(revision, "20e-1", "guide-replay"), receipt)
+        self.assertEqual(path.read_bytes(), expected_bytes)
+        self.cut_guide(revision, "4", "guide-replay", error="OPERATION_ID_CONFLICT")
+        self.cut_guide(revision, "2.000000000000000001", "guide-replay", error="OPERATION_ID_CONFLICT")
+
+        scaled = self.checked_commit(self.scale(revision, 1.25))
+        moved = self.move(scaled, 80)
+        reassigned = self.reassign(moved)["result"]["candidate"]
+        current = self.checked_commit(reassigned, maximum={"amber": 0, "blue": 9375})
+        self.assertNotIn("export-cut-guide", self.cli("inspect", "--ref", revision)["result"]["available_operations"])
+        path.write_bytes(b"damaged guide")
+        inspect = self.cli("inspect", "--ref", artifact)["result"]
+        self.assertFalse(inspect["current"])
+        self.assertEqual(inspect["delivery"]["state"], "hash_mismatch")
+        self.cut_guide(revision, "2", error="STALE_REVISION")
+        self.cut_guide(current, "2", "guide-replay", error="OPERATION_ID_CONFLICT")
+        self.assertEqual(self.cut_guide(revision, "2.0", "guide-replay"), receipt)
+        self.assertEqual(path.read_bytes(), expected_bytes)
+        status = self.cli("status", "--operation-id", "guide-replay")["result"]
+        self.assertEqual((status["head"], status["receipt"], status["delivery"]["state"]), (current, receipt, "ready"))
+        self.assertFalse(self.cli("inspect", "--ref", artifact)["result"]["current"])
+        self.assertEqual(len(self.cli("status")["result"]["artifacts"]), 1)
+        # The new guide uses the scaled panel, edited seam and committed material IDs.
+        new_guide = self.cut_guide(current, "4")["result"]
+        self.assertEqual(new_guide["revision"], current)
+        self.assertEqual(new_guide["source_seam"]["points_mm"], [[80, 0], [80, 75]])
+        self.assertEqual(new_guide["piece_material_ids"], {"left": "blue", "right": "blue"})
+        self.assertEqual(new_guide["verification"]["piece_areas_mm2"], {"left": 5850, "right": 3225})
+        self.assertEqual(new_guide["verification"]["material_areas_mm2"], {"blue": 9075})
+        expected = self.expected(width=125, height=75, seam=80)
+        expected["pieces"][0]["material_id"] = "blue"
+        self.assertTrue(verify_cut_guide_svg(new_guide["path"], expected, revision=current,
+                                            model_hash=new_guide["model_hash"], profile=new_guide["guide_profile"],
+                                            gap_mm="4")["ok"])
+        self.assert_areas(current, amber=0, blue=9375)
+
+    def test_cut_guide_rejects_invalid_and_unresolvable_gaps(self):
+        revision = self.initialize()
+        for gap in ("-1", "-1e-999", "80", "81", "NaN", "Infinity", "-Infinity"):
+            with self.subTest(invalid=gap):
+                self.cut_guide(revision, gap, error="INVALID_CUT_GAP")
+        for gap in ("1e-999", "1e-15"):
+            with self.subTest(unresolvable=gap):
+                self.cut_guide(revision, gap, error="CUT_GUIDE_PRECISION")
+        self.assertEqual(self.cli("status")["result"]["artifacts"], [])
+        self.assertEqual(self.head(), revision)
+
+        # A resolvable gap below the old design-SVG absolute tolerance survives.
+        small = self.cut_guide(revision, "1e-7")["result"]
+        self.assertEqual(small["verification"]["strip_area_mm2"], 6e-6)
+        svg = Path(small["path"]).read_text(encoding="utf-8")
+        self.assertIn("59.99999995,0", svg)
+        self.assertIn("60.00000005,0", svg)
+        current = self.checked_commit(self.move(revision, 80))
+        self.cut_guide(current, "39.99999999999999", error="CUT_GUIDE_PRECISION")
+        self.assertEqual(self.head(), current)
+        self.assertEqual(len(self.cli("status")["result"]["artifacts"]), 1)
+
+    def test_cut_guide_saves_verified_bytes_before_delivery_and_rolls_back_mismatch(self):
+        revision = self.initialize()
+        write_svg = io_probe.export_cut_guide_svg
+
+        def write_mismatching_svg(size, pieces, provenance, path):
+            write_svg(size, pieces, provenance, path)
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("59,0", text)
+            path.write_text(text.replace("59,0", "58,0").replace("59,60", "58,60"), encoding="utf-8")
+
+        # Inject a valid rectangle with the wrong gap on the producer side.
+        # The independent reader and transaction are real.
+        with patch.object(io_probe, "export_cut_guide_svg", side_effect=write_mismatching_svg):
+            failure = Store(self.store).write("export_cut_guide", "bad-guide", ref=revision, gap_mm="2")
+        self.assertFalse(failure["ok"])
+        self.assertEqual(failure["error"]["code"], "OUTPUT_VERIFICATION_FAILED")
+        self.assertIn("requested symmetric gap", str(failure["error"]["details"]["errors"]))
+        self.assertEqual(self.cut_guide(revision, "2", "bad-guide", error="OUTPUT_VERIFICATION_FAILED"), failure)
+        self.assertEqual(self.cli("status")["result"], {
+            "head": revision, "profile": "two-rectilinear-pieces-mm-v1", "artifacts": [],
+        })
+        self.assertFalse((self.store / "artifacts").exists())
+
+        # A valid new operation saves its receipt before the first delivery.
+        blocker = self.store / "artifacts"
+        blocker.write_bytes(b"blocks the output directory")
+        first = self.cut_guide(revision, "2", "delivery-guide", error="LOCAL_IO_ERROR")
+        details = first["error"]["details"]
+        self.assertTrue(details["receipt_saved"])
+        self.assertTrue(details["retryable"])
+        self.assertEqual(details["operation_id"], "delivery-guide")
+        status = self.cli("status", "--operation-id", "delivery-guide")["result"]
+        receipt = status["receipt"]
+        self.assertTrue(receipt["ok"])
+        self.assertEqual(receipt["result"]["artifact"], details["artifact"])
+        self.assertNotEqual(status["delivery"]["state"], "ready")
+        self.assertEqual(blocker.read_bytes(), b"blocks the output directory")
+        blocker.unlink()
+        self.assertEqual(self.cut_guide(revision, "2.0", "delivery-guide"), receipt)
+        status = self.cli("status", "--operation-id", "delivery-guide")["result"]
+        self.assertEqual((status["head"], status["receipt"], status["delivery"]["state"]), (revision, receipt, "ready"))
+        delivered = Path(status["delivery"]["path"])
+        self.assertEqual(hashlib.sha256(delivered.read_bytes()).hexdigest(), receipt["result"]["sha256"])
+        self.assertEqual(len(self.cli("status")["result"]["artifacts"]), 1)
+        self.assert_areas(revision, amber=3600, blue=2400)
+
     def test_reassign_legacy_v1_store_preserves_original_revision_and_receipt(self):
         # Construct the documented pre-catalog SQLite shape, independently of
         # current Store/init code. This is a synthetic compatibility fixture.
@@ -778,7 +960,22 @@ class CLIWorkflowTests(unittest.TestCase):
         body = {"model": self.original, "model_hash": digest(self.original), "parent_revision": None, "profile": profile}
         revision = "rev_" + digest(body)
         receipt = {"ok": True, "operation_id": "legacy-init", "result": {"revision": revision, "model_hash": body["model_hash"], "profile": profile}}
+        # Pre-guide artifact and export receipt with no kind/profile discriminator.
+        # Seed actual design SVG bytes and verify delivery via the old receipt.
+        metadata = encode({"schema": "sg-probe-1", "panel_voids": [], "shared_seams": self.original["shared_seams"]})
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="60mm" viewBox="0 0 100 60">'
+               f'<metadata>{metadata}</metadata>'
+               '<path id="left" data-material-id="amber" d="M 0,0 L 60,0 L 60,60 L 0,60 Z"/>'
+               '<path id="right" data-material-id="blue" d="M 60,0 L 100,0 L 100,60 L 60,60 Z"/>'
+               '</svg>').encode("utf-8")
+        old_info = {"revision": revision, "model_hash": body["model_hash"], "format": "svg", "units": "mm",
+                    "sha256": hashlib.sha256(svg).hexdigest(), "verified": True}
+        old_artifact = "art_" + digest(old_info)
         self.store.mkdir()
+        old_path = self.store / "artifacts" / f"{old_artifact}.svg"
+        old_export = {"ok": True, "operation_id": "legacy-export",
+                      "result": {"artifact": old_artifact, **old_info, "path": str(old_path)}}
+        export_request = digest({"command": "export", "arguments": {"ref": revision, "format": "svg"}})
         database = self.store / "state.sqlite3"
         with closing(sqlite3.connect(database)) as connection, connection:
             connection.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
@@ -787,9 +984,18 @@ class CLIWorkflowTests(unittest.TestCase):
             connection.execute("INSERT INTO meta VALUES ('head', ?)", (revision,))
             connection.execute("INSERT INTO records VALUES (?, 'rev', ?, NULL)", (revision, encode(body)))
             connection.execute("INSERT INTO receipts VALUES (?, ?, ?)", ("legacy-init", digest({"command": "init", "arguments": {"model": self.original}}), encode(receipt)))
+            connection.execute("INSERT INTO records VALUES (?, 'art', ?, ?)", (old_artifact, encode(old_info), svg))
+            connection.execute("INSERT INTO receipts VALUES (?, ?, ?)", ("legacy-export", export_request, encode(old_export)))
             connection.execute("PRAGMA user_version = 1")
         self.assertEqual(self.head(), revision)
         self.assertEqual(self.cli("status", "--operation-id", "legacy-init")["result"]["receipt"], receipt)
+        self.assertEqual(self.cli("export", "--ref", revision, "--format", "svg", "--operation-id", "legacy-export"), old_export)
+        self.assertEqual(old_path.read_bytes(), svg)
+        self.assertTrue(verify_svg(old_path, self.original)["ok"])
+        guide = self.cut_guide(revision, "0")["result"]
+        self.assertNotEqual(guide["artifact"], old_artifact)
+        self.assertEqual(self.cli("export", "--ref", revision, "--format", "svg",
+                                  "--operation-id", "reuse-legacy")["result"], old_export["result"])
         candidate = self.reassign(revision)["result"]["candidate"]
         committed = self.checked_commit(candidate, maximum={"amber": 4200, "blue": 6000})
         self.assert_areas(committed, amber=0, blue=6000)
@@ -798,6 +1004,10 @@ class CLIWorkflowTests(unittest.TestCase):
         with closing(sqlite3.connect(database)) as connection, connection:
             self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], 1)
             self.assertEqual(connection.execute("SELECT body FROM records WHERE id = ?", (revision,)).fetchone()[0], encode(body))
+            self.assertEqual(connection.execute("SELECT body, payload FROM records WHERE id = ?", (old_artifact,)).fetchone(),
+                             (encode(old_info), svg))
+            self.assertEqual(connection.execute("SELECT request_hash, body FROM receipts WHERE operation_id = 'legacy-export'").fetchone(),
+                             (export_request, encode(old_export)))
             self.assertEqual(json.loads(connection.execute("SELECT value FROM meta WHERE key = 'material_ids'").fetchone()[0]), ["amber", "blue"])
 
 
