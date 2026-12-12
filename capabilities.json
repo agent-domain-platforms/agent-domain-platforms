@@ -1,10 +1,10 @@
 {
   "schema_version": "1",
   "name": "agent-domain-platforms",
-  "release": "0.1.0-alpha.5",
+  "release": "0.1.0-alpha.6",
   "status": "experimental-alpha",
   "description": "Independent domain platforms for external agents composing operations over shared domain state.",
-  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract. The top-level distribution is the latest targeted release, not a version shared by all packages. Verify each selected archive against the manifest and checksums of the release named in its asset URL; publishing retains alpha4 and the other three unchanged platforms retain alpha3.",
+  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract. The top-level distribution is the latest targeted release, not a version shared by all packages. Verify each selected archive against the manifest and checksums of the release named in its asset URL; weaving uses alpha6, glass retains alpha5, publishing retains alpha4, and garment/packaging retain alpha3.",
   "relative_paths_base": "repository-root",
   "platforms": [
     {
@@ -73,7 +73,7 @@
         ],
         "accepted_inputs": [
           "Version 1 product JSON with SKU-A followed by SKU-B",
-          "Registered single-frame 700 \u00d7 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs"
+          "Registered single-frame 700 × 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs"
         ],
         "outputs": [
           "Single-page A4 PDF with two fixed card regions",
@@ -91,7 +91,7 @@
     {
       "domain": "weaving",
       "name": "agent-domain-weaving",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "runtime": "python>=3.10",
       "cli": "adp-weaving",
       "capability": "packages/weaving/src/agent_domain_weaving/capability.json",
@@ -102,16 +102,16 @@
       "introduction": "docs/platforms/weaving.md",
       "release_assets": [
         {
-          "filename": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl",
-          "sha256": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a",
-          "size_bytes": 29316
+          "filename": "agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+          "sha256": "5b44644c0f97f2c3e21b5dc12bbe8ab5091ee0cee081cc6ea46e53792e6b337f",
+          "size_bytes": 29583
         },
         {
-          "filename": "agent_domain_weaving-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3.tar.gz",
-          "sha256": "d2b054c5a097c7fdff782a7d1d508caea0aa941bed0e442d34d390148c96eb3b",
-          "size_bytes": 39329
+          "filename": "agent_domain_weaving-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4.tar.gz",
+          "sha256": "395b82a2ff6f7145c865611963d1ea4aa95d0841852804de2f3d99f9e8a557ed",
+          "size_bytes": 40899
         }
       ],
       "install_argv": [
@@ -119,7 +119,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-weaving",
@@ -136,7 +136,7 @@
           "requirement": "Local export filesystem supporting hard links; output directory must exist"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.6/packages/weaving/src/agent_domain_weaving/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Change one warp end's shaft and selected picks in an existing WIF.",
@@ -146,7 +146,8 @@
         ],
         "accepted_inputs": [
           "WIF 1.1 in ASCII or UTF-8 with an optional BOM, up to 1 MiB",
-          "Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255"
+          "Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255",
+          "Each axis has a valid default color or a complete explicit per-thread color list; supplied defaults remain validated."
         ],
         "outputs": [
           "New WIF 1.1 with bytes outside the edited numeric tokens preserved",
@@ -390,24 +391,22 @@
       "ubuntu-latest",
       "windows-latest"
     ],
-    "scope": "Read the per-release verification reports. Repository alpha5 targets stained glass Python0.1.0a4 only; publishing retains alpha4 and weaving, garment and packaging retain alpha3. Source, archive and external usage evidence are distinct."
+    "scope": "Read per-release verification reports. Repository alpha6 targets weaving Python0.1.0a4 only; other archives retain their existing versions. Source, archive, maintainer trials and external usage are distinct."
   },
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "catalog": "docs/catalog.md",
   "distribution": {
     "channel": "github-releases",
-    "tag": "v0.1.0-alpha.5",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/SHA256SUMS",
+    "tag": "v0.1.0-alpha.6",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.6",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/SHA256SUMS",
     "registry_publications": [],
-    "verification": "docs/verification-alpha5.md",
-    "source_ref": "v0.1.0-alpha.5",
-    "availability": "Immutable public targeted glass release verified by anonymous downloads of all five assets and a fresh non-editable public wheel install. Publishing retains alpha4; weaving, garment and packaging retain alpha3.",
-    "published_at_utc": "2026-12-12T00:31:43Z",
-    "source_commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
-    "public_verification": "docs/alpha5-verification-results.json"
+    "verification": "docs/verification-alpha6.md",
+    "source_ref": "v0.1.0-alpha.6",
+    "availability": "Targeted weaving archives validated locally; final public availability is recorded in the live verification report after publication."
   },
   "discovery_evidence": "docs/agent-discovery-2026-12-10.json",
-  "afternoon_discovery_evidence": "docs/agent-discovery-afternoon-2026-12-10.json"
+  "afternoon_discovery_evidence": "docs/agent-discovery-afternoon-2026-12-10.json",
+  "glass_discovery_followup": "docs/glass-discovery-results-2026-12-12.md"
 }

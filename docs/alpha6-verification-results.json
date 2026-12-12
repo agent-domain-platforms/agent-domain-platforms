@@ -1,0 +1,66 @@
+{
+  "schema_version": "1",
+  "release": "0.1.0-alpha.6",
+  "package": "agent-domain-weaving",
+  "version": "0.1.0a4",
+  "package_source_commit": "c502e661122fafcc8b3b443632087ca0256bed09",
+  "assets": [
+    {
+      "filename": "agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+      "size": 29583,
+      "sha256": "5b44644c0f97f2c3e21b5dc12bbe8ab5091ee0cee081cc6ea46e53792e6b337f",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl"
+    },
+    {
+      "filename": "agent_domain_weaving-0.1.0a4.tar.gz",
+      "size": 40899,
+      "sha256": "395b82a2ff6f7145c865611963d1ea4aa95d0841852804de2f3d99f9e8a557ed",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4.tar.gz"
+    }
+  ],
+  "archive_audit": {
+    "exact_git_payloads": true,
+    "wheel_source_files": 6,
+    "sdist_source_files": 16,
+    "tests_and_examples_included": true
+  },
+  "unchanged_other_domain_trees": {
+    "publishing": "05d4359b990d16558e733f020f67c2bbe8547694",
+    "garment": "c29ba4c39cedea71d0709c98a8fda1a3d804ae55",
+    "packaging": "019529941061c1b4408ab66111d7773df019bf3c",
+    "stained-glass": "c2306a4b88fe577df0da3813221f20fa02d774cf"
+  },
+  "owner_source_tests": {
+    "full_cli_suite": 8,
+    "passed": 8,
+    "final_archive_added_boundary_test_passed": true,
+    "runtime_files_identical_to_full_suite": 6
+  },
+  "root_frozen_wheel_handoff": {
+    "status": "passed",
+    "legacy_rows_unchanged_before_commit": {
+      "drafts": 1,
+      "snapshots": 2,
+      "artifacts": 2,
+      "operations": 5
+    },
+    "legacy_success_and_failure_replay": true,
+    "changed_payload_conflict": true,
+    "old_evidence_committed": true,
+    "expected_numeric_token_only": true,
+    "original_source_preserved": true,
+    "external_no_op_bytes_equal": true,
+    "external_sha256": "7d9b4bed72c99957d9bb6f34db75ca0256739bbe44a86aa0e2f4f1bb792a8245",
+    "external_fixture_redistributed": false,
+    "physical_weaving_verified": false
+  },
+  "root_sdist_install": {
+    "non_editable": true,
+    "version": "0.1.0a4",
+    "pip_check": "passed",
+    "external_original_inspect": "passed"
+  },
+  "external_fixture_redistributed": false,
+  "organic_agent_usage": false,
+  "public_availability": "Pending publication; source CI and public downloads recorded separately after completion."
+}

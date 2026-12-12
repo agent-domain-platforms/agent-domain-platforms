@@ -1,0 +1,54 @@
+{
+  "schema_version": "1",
+  "task_id": "glass-skill-entry-20261212-01",
+  "protocol": "docs/glass-discovery-protocol-2026-12-12.json",
+  "public_route_verification": "docs/skills-v011-public-route-verification.json",
+  "model": "gpt-6.2-sol",
+  "fresh_context": true,
+  "initial_target_hint": false,
+  "public_entry_freeze_ended_at": "2026-12-12T15:34:47+09:00",
+  "cohorts": [
+    {
+      "id": "matched",
+      "trials": 1,
+      "query_budget": 4,
+      "call_budget": 8,
+      "queries_used": 4,
+      "calls_used": 8,
+      "reported_target_exposure": 1,
+      "target_inspection": 1,
+      "target_selection": 1
+    },
+    {
+      "id": "broader-budget",
+      "trials": 1,
+      "query_budget": 8,
+      "call_budget": 16,
+      "queries_used": 6,
+      "calls_used": 8,
+      "reported_target_exposure": 1,
+      "target_inspection": 1,
+      "target_selection": 1,
+      "audit_gap": "Individual accessibility results for three links in the fifth batched call were not retained."
+    }
+  ],
+  "selected_package": "agent-domain-stained-glass",
+  "selected_version": "0.1.0a4",
+  "entry_route": [
+    "https://www.reddit.com/r/glassart/comments/1yidvem/moving_a_stainedglass_seam_by_20_mm_changed_the/",
+    "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/17d8d6eed04e215a7138c64bd191ffa3f81414e3/docs/integrations/ezdxf-stained-glass.md",
+    "https://github.com/agent-domain-platforms/stained-glass-design"
+  ],
+  "execution_performed": false,
+  "organic_adoption_evidence": false,
+  "direct_repository_search_hit_reported": false,
+  "query_logs_and_failure_details": "docs/glass-discovery-results-2026-12-12.md",
+  "limitations": [
+    "Small maintainer-run synthetic sample, not organic adoption or causal estimate.",
+    "Search indexing and category listing are different states.",
+    "Selection is document-based; any later execution is conditional on frozen independently chosen option and recorded separately.",
+    "Broader-budget cohort changes only research budget and uses independent fresh contexts.",
+    "Previous reasoning effort was not recorded; task, model, fresh context, instructions and research budgets are matched.",
+    "An installation-route update does not establish indexing."
+  ]
+}

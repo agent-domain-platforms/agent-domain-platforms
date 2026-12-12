@@ -1,0 +1,46 @@
+{
+  "task_id": "glass-skill-entry-20261212-01",
+  "verified_at": "2026-12-12T06:20:40.820345+00:00",
+  "earliest_matched_trial_at": "2026-12-12T06:30:40.820345+00:00",
+  "source_commit": "08619801a1c2b6b4f53682d479ce3ccf5228f703",
+  "pages_commit": "8c6bcdafda80d80cf81c5918f1b458c8ad655b04",
+  "checks": [
+    {
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/index.html",
+      "sha256": "518ca2e1c84c1e0c5e2b6f4ac92a6df775189c601119d90708a4b33c4bd5e7bf",
+      "matches_generated_bytes": true
+    },
+    {
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json",
+      "sha256": "70a478dd951036be0b03a8ce65ece55063c15f7961d7277e68576304f68a8d05",
+      "matches_generated_bytes": true
+    },
+    {
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/index.html",
+      "sha256": "a9f5af07c80cf8cefb95ff21b706395caed440c775af8363048af0f7d440e020",
+      "matches_generated_bytes": true
+    },
+    {
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/llms.txt",
+      "sha256": "7c1cc6304e84b50db80792faf13c08f455d25a646966a7c3e8f4e739c43d9e57",
+      "matches_generated_bytes": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.1/skills/stained-glass-panels/SKILL.md",
+      "sha256": "b0645a28d722bd426a156c0305b26d28b387c6f92dc990a0a44dfafe07aa47e5",
+      "matches_expected_bytes": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/stained-glass-design/7a877cba544c960290b7da1fee7d0988335bde9f/source-manifest.json",
+      "sha256": "9ee4bf81fbfb5c40a25426e2439cdbd886bbfc22d152729753e7a2f5a5f14e89",
+      "matches_expected_bytes": true
+    }
+  ],
+  "existing_external_entry": {
+    "url": "https://www.reddit.com/r/glassart/comments/1yidvem/moving_a_stainedglass_seam_by_20_mm_changed_the/",
+    "verification": "Coordinator anonymous web open confirmed attributed product body and reproducible example link immediately before route checks; owner live view at 15:11 KST confirmed public status.",
+    "self_authored": true,
+    "not_organic_adoption": true
+  },
+  "freeze": "No measured glass public entry changes until both predeclared trials complete."
+}

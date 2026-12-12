@@ -12,17 +12,21 @@ Use `import` to establish the current revision, `rethread` to propose a shaft ch
 
 The CLI connects WIF token edits, drawdown derivation, repeat-aware float checks, and workspace revisions. The caller supplies the float policy and allowed alternates.
 
-## Install the public alpha.3 package
+## Install weaving 0.1.0a4 from repository alpha.6
 
-Use Python 3.10 or later. The export directory must exist on a local filesystem with hard-link support. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS)
+Use Python 3.10 or later. The export directory must exist on a local filesystem with hard-link support. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/SHA256SUMS)
 
 ```sh
-python -m pip install ./agent_domain_weaving-0.1.0a3-py3-none-any.whl
+python -m pip install ./agent_domain_weaving-0.1.0a4-py3-none-any.whl
 adp-weaving capabilities
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/weaving/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/weaving/examples/shaft-reassignment-task.md) · [Platform overview](../platforms/weaving.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.6/packages/weaving/src/agent_domain_weaving/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.6/packages/weaving/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.6/packages/weaving/examples/shaft-reassignment-task.md) · [Platform overview](../platforms/weaving.md)
 
 ## Public consumer evidence
 
 A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic draft task. An independent parser confirmed the drawdown and repeating floats, and a byte comparison confirmed that only the requested numeric values changed. [Alpha.3 results](../alpha3-consumer-results.md#results)
+
+## Complete colors without a default
+
+The current package accepts an omitted `WARP.Color` or `WEFT.Color` only when every corresponding end or pick has a valid explicit palette entry. It validates any supplied default and rejects an incomplete list without a default. It does not invent colors, add headers or loosen the four-shaft structural profile. Saved failed alpha3 requests replay their original failure; use a new operation ID for a new attempt after upgrading. [Targeted archive and compatibility verification](../verification-alpha6.md)
