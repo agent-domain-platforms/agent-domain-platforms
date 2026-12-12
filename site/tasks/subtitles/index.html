@@ -51,10 +51,12 @@ adp-subtitles capabilities
 adp-subtitles --state review.db propose --request-id plan-1 --video-version demo-v1 --ko examples/ko.srt --en examples/en.srt --cuts examples/cuts.json
 </code></pre>
 <p>Read the pending cues in the proposal. Make a keep or drop decision for each affected boundary using the original text. Apply the example decisions only to the supplied demonstration tracks.</p>
+<p>Check <code>result.valid</code> on the validation response. The initial check can succeed while four cues still need decisions. Resolve those cues and validate the new candidate before committing. On a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/subtitles/README.md#retry-the-commit">commit retry</a>, compare the parsed result and revision ID. JSON key order can change. Verify the exported ZIP separately.</p>
 <p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.7">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
 <section><h2>Source and verification</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/subtitles">Package source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json">Release manifest</a></p></section>
 
 
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>subtitles</code> 0.1.0a1. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">

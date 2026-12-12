@@ -51,11 +51,13 @@ adp-lighting capabilities
 adp-lighting --store rig.sqlite import-mvr --file examples/design.mvr --operation-id design-1
 adp-lighting --store rig.sqlite import-patch --file examples/field-ok.csv --operation-id patch-1
 </code></pre>
-<p>Pass the two revision IDs to propose with the example mapping. Validate the proposal before commit. Compare with field-rejected.csv to see which inputs need review.</p>
+<p>Pass the two revision IDs to <code>propose</code> with the example mapping. Run <code>validate</code> and check <code>valid</code> before committing. With <code>field-rejected.csv</code>, the check returns <code>ok: true</code> and <code>valid: false</code>. Review the six errors with <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#reconcile-review-and-hand-off">export-review and write-artifact</a>. Two address ranges overlap on channels 5 through 8 in universe 1.</p>
+<p>For a valid candidate, verify the CSV against the committed revision and compare the layer and position of each fixture with the design.</p>
 <p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.7">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
 <section><h2>Source and verification</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/lighting">Package source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json">Release manifest</a></p></section>
 
 
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>lighting</code> 0.1.0a1. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">

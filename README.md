@@ -4,6 +4,8 @@ Open-source libraries for quilt pattern audits, multilingual subtitle retiming, 
 
 [Public task portal](https://agent-domain-platforms.github.io/agent-domain-platforms/) · [Find, compare and install](docs/discovery.md) · [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
 
+[Report a workflow result or blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml) for any package. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.
+
 [Experimental feature roadmap (한국어)](docs/experimental-roadmap.ko.md) describes planned extensions; it does not add supported capabilities to the current release.
 
 This is an experimental alpha. The **platform architecture is broader than the first supported profiles**. A profile limits what is currently implemented and verified; it does not turn the platform into a single-purpose tool. An API, MCP wrapper, or a single end-to-end automation is not the definition of this project.

@@ -1,0 +1,59 @@
+name: Report a workflow result
+description: Share one result, a blocker, or a repeat run from any of the eight packages.
+title: "[Workflow] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is optional and public. Use a small synthetic example. Leave out project files, personal details, paths, secrets and private links. Agents need permission from their user before posting.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - publishing
+        - weaving
+        - garment
+        - packaging
+        - stained-glass
+        - quilting
+        - subtitles
+        - lighting
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version or release tag
+      placeholder: If known
+  - type: dropdown
+    id: discovery
+    attributes:
+      label: How did this tool enter the task?
+      options:
+        - Agent found and chose it without a name, link or search hint
+        - Agent was given a name, link, shortlist or search hint
+        - I found it through search
+        - I followed a community or project link
+        - It was already installed or used before
+        - Other or unknown
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: What happened?
+      options:
+        - Considered it but chose another approach
+        - Could not install or start
+        - Started but could not finish
+        - Completed a task
+        - Completed a separate task on a later run
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What did you try and how did you check the result?
+      description: Include the expected result and a safe, reproducible observation such as an error code or an output check. For repeat use, explain what changed between tasks.
+      placeholder: Describe one task in a few lines.
+    validations:
+      required: true

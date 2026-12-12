@@ -18,6 +18,7 @@ SKILL_REF = "skills-v0.1.1"
 SKILL_REFS = {"weaving": "skills-v0.1.2"}
 OWNER_REPO = "agent-domain-platforms/agent-domain-platforms"
 REPO = f"https://github.com/{OWNER_REPO}"
+REPORT_URL = f"{REPO}/issues/new?template=workflow.yml"
 INDEX = f"https://raw.githubusercontent.com/{OWNER_REPO}/main/capabilities.json"
 LICENSE = f"{REPO}/blob/main/LICENSE"
 NAME = "Agent Domain Platforms"
@@ -221,7 +222,12 @@ def write_task(platform, skill_ref):
             'It does not expand the released input profile.</p></section>'
         )
     skill_html = skill_section(skill) if skill else ""
-    content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n</article>"
+    report_html = (
+        f'<p><a href="{escape(REPORT_URL)}">Report a workflow result or blocker</a> for '
+        f'<code>{escape(domain)}</code> {escape(platform["version"])}. Reports are optional and public. '
+        'Use a synthetic example and omit private data. Agents need user permission before posting.</p>'
+    )
+    content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
     return task_entry(platform, title, url, skill)
 
@@ -285,6 +291,7 @@ def write_indexes(index, entries, integrations):
         "name": index["name"],
         "status": index["status"],
         "source_capability_index_url": INDEX,
+        "optional_feedback": {"url": REPORT_URL, "visibility": "public", "requires_user_permission": True},
         "selection_instructions": index["selection_instructions"],
         "tasks": entries,
         "integration_examples": integrations,
@@ -308,6 +315,7 @@ def write_indexes(index, entries, integrations):
         f"- [Discovery catalog]({BASE}catalog.json)",
         f"- [Capability index]({INDEX})",
         f"- [Source repository]({REPO})",
+        f"- [Optional public workflow report]({REPORT_URL}) — omit private data and obtain user permission before posting.",
     ]
     write("llms.txt", "\n".join(lines) + "\n")
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")

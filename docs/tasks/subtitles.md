@@ -20,4 +20,6 @@ adp-subtitles --state review.db propose --request-id plan-1 --video-version demo
 
 Read the pending cues in the proposal. Make a keep or drop decision for each affected boundary using the original text. Apply the example decisions only to the supplied demonstration tracks.
 
+Check `result.valid` on the validation response. The initial check can succeed while four cues still need decisions. Resolve those cues and validate the new candidate before committing. On a [commit retry](../../packages/subtitles/README.md#retry-the-commit), compare the parsed result and revision ID. JSON key order can change. Verify the exported ZIP separately.
+
 For a versioned installation, use the [release archives](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.7) and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.

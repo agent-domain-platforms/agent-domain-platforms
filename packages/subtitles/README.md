@@ -34,18 +34,45 @@ adp-subtitles --state review.db resolve --request-id resolve-1 --candidate "$can
   --decisions examples/decisions.json > resolved.json
 resolved=$(field candidate_id < resolved.json)
 adp-subtitles --state review.db validate --request-id check-1 --candidate "$resolved" > check.json
-evidence=$(field validation_id < check.json)
-adp-subtitles --state review.db commit --request-id commit-1 --candidate "$resolved" \
-  --validation "$evidence" > revision.json
+if [ "$(field valid < check.json)" = True ]; then
+  evidence=$(field validation_id < check.json)
+  adp-subtitles --state review.db commit --request-id commit-1 --candidate "$resolved" \
+    --validation "$evidence" > revision.json
+fi
 ```
 
-Read `rows` and `pending` in `plan.json` before selecting decisions. A successful
-`validate` command records evidence, and `result.valid` can be `false` while
-boundaries remain pending. Use evidence tied to the resolved candidate when
-committing. Every pending cue needs its own `keep` or `drop` entry. `keep`
-preserves the full cue text and shortens its display interval by the deleted
-time. `drop` removes the cue. This choice requires review because surviving audio
-may contain only part of the original dialogue.
+Read `rows` and `pending` in `plan.json` before selecting decisions. A `validate`
+reply with `ok: true` means the check ran and recorded evidence. With
+`result.valid: false`, `result.pending` lists the unresolved boundaries. Commit
+requires `result.valid: true` for the exact candidate. Every pending cue needs
+its own `keep` or `drop` entry. `keep` preserves the full cue text and shortens
+its display interval by the deleted time. `drop` removes the cue. This choice
+requires review because surviving audio may contain only part of the dialogue.
+
+### Retry the commit
+
+Reuse the same workspace, request ID, candidate and validation. Compare the
+parsed results with the stored receipt. JSON key order and whitespace may vary
+between replies.
+
+```sh
+adp-subtitles --state review.db commit --request-id commit-1 --candidate "$resolved" \
+  --validation "$evidence" > replay.json
+adp-subtitles --state review.db status --request commit-1 > receipt.json
+python - <<'PY'
+import json
+from pathlib import Path
+
+original, replay, receipt = (json.loads(Path(name).read_bytes()) for name in
+                             ("revision.json", "replay.json", "receipt.json"))
+if not all(reply["ok"] for reply in (original, replay, receipt)):
+    raise SystemExit("Commit, retry or receipt lookup failed")
+saved = receipt["result"]["result"]
+if original["result"] != saved or replay["result"] != saved:
+    raise SystemExit("Commit results differ from the stored receipt")
+print(saved["revision_id"])
+PY
+```
 
 ### Export and verify a revision
 
@@ -61,8 +88,8 @@ adp-subtitles --state review.db status --request export-1
 The ZIP holds `ko.srt`, `en.srt` and `review.json`. Each review row has a source
 cue ID, original time and lines, classification, proposed time, decision and
 final output time. Output cues use sequential SRT numbers. In each language,
-the emitted review rows correspond to those numbers in order. Verification
-checks the artifact checksum and reads back the separate members against the
+the emitted review rows correspond to those numbers in order. For ZIP integrity,
+`verify` checks the artifact checksum and reads back the members against the
 specified revision. The destination directory must exist on a local filesystem
 that supports hard links. An existing file with different bytes is preserved.
 
