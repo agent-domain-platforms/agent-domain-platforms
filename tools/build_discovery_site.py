@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 BASE = "https://agent-domain-platforms.github.io/agent-domain-platforms/"
 SKILL_REF = "skills-v0.1.1"
+SKILL_REFS = {"weaving": "skills-v0.1.2"}
 OWNER_REPO = "agent-domain-platforms/agent-domain-platforms"
 REPO = f"https://github.com/{OWNER_REPO}"
 INDEX = f"https://raw.githubusercontent.com/{OWNER_REPO}/main/capabilities.json"
@@ -335,13 +336,13 @@ footer { border-top: 1px solid #c9d4cc; font-size: .9rem; }
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check that the committed site matches the generated files")
-    parser.add_argument("--skill-ref", default=SKILL_REF, help="Public Git tag or full commit SHA for skill preview and optional installation")
+    parser.add_argument("--skill-ref", default=None, help="Override all domain Skill pins with a public Git tag or full commit SHA")
     args = parser.parse_args()
     index = json.loads((ROOT / "capabilities.json").read_text(encoding="utf-8-sig"))
     distribution_index = json.loads((ROOT / "domain-distributions.json").read_text(encoding="utf-8"))
     distributions = {item["domain"]: item for item in distribution_index["repositories"]}
     index["platforms"] = [{**item, "source_distribution": distributions[item["domain"]]} for item in index["platforms"]]
-    entries = [write_task(platform, args.skill_ref) for platform in index["platforms"]]
+    entries = [write_task(platform, args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(platform["domain"], SKILL_REF)) for platform in index["platforms"]]
     write_home(entries)
     title, body = render_guide(Path("docs/discovery.md"))
     write("discovery/index.html", page(

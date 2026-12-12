@@ -62,5 +62,111 @@
   },
   "external_fixture_redistributed": false,
   "organic_agent_usage": false,
-  "public_availability": "Pending publication; source CI and public downloads recorded separately after completion."
+  "public_availability": "Published and verified by anonymous downloads and an isolated consumer installation.",
+  "source_commit": "50ef91f22600faefcc280af56d37a431d22a3446",
+  "published_at": "2026-12-12T06:49:11Z",
+  "source_ci": {
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48943066854",
+    "head_sha": "50ef91f22600faefcc280af56d37a431d22a3446",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "verify (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "name": "verify (windows-latest)",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "public_downloads": [
+    {
+      "filename": "agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+      "observed_at": "2026-12-12T06:49:12.209186+00:00",
+      "status": 200,
+      "bytes": 29583,
+      "sha256": "5b44644c0f97f2c3e21b5dc12bbe8ab5091ee0cee081cc6ea46e53792e6b337f",
+      "maintainer_download": true,
+      "package_archive": true
+    },
+    {
+      "filename": "agent_domain_weaving-0.1.0a4.tar.gz",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4.tar.gz",
+      "observed_at": "2026-12-12T06:49:13.184023+00:00",
+      "status": 200,
+      "bytes": 40899,
+      "sha256": "395b82a2ff6f7145c865611963d1ea4aa95d0841852804de2f3d99f9e8a557ed",
+      "maintainer_download": true,
+      "package_archive": true
+    },
+    {
+      "filename": "agent-domain-platforms-0.1.0-alpha.6-source.zip",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent-domain-platforms-0.1.0-alpha.6-source.zip",
+      "observed_at": "2026-12-12T06:49:13.712088+00:00",
+      "status": 200,
+      "bytes": 783745,
+      "sha256": "04de533da4731e0f8e91e2fe5e6879bdf10ad67456e515804cb2454db984bb00",
+      "maintainer_download": true,
+      "package_archive": false
+    },
+    {
+      "filename": "release-manifest.json",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/release-manifest.json",
+      "observed_at": "2026-12-12T06:49:14.349750+00:00",
+      "status": 200,
+      "bytes": 5916,
+      "sha256": "617509d07eb7406582f3f4f7bd61f7bfe0e0d33f08c00a422b82928719c4fe45",
+      "maintainer_download": true,
+      "package_archive": false
+    },
+    {
+      "filename": "SHA256SUMS",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/SHA256SUMS",
+      "observed_at": "2026-12-12T06:49:14.856353+00:00",
+      "status": 200,
+      "bytes": 416,
+      "sha256": "a1aff0c41442c25e7e203eef27cad12e7c7931b0c779c4f938f6d5b8044cfc96",
+      "maintainer_download": true,
+      "package_archive": false
+    }
+  ],
+  "public_install": {
+    "status": "passed",
+    "version": "0.1.0a4",
+    "isolated_non_editable": true,
+    "archive_from_anonymous_download": true,
+    "all_five_downloads_exact": true,
+    "pip_check": "No broken requirements found.",
+    "fixture": "project-authored alpha3 repeat-boundary WIF",
+    "organic_usage": false,
+    "observed_at": "2026-12-12T06:49:23.857391+00:00"
+  },
+  "optional_skill_install": {
+    "status": "passed",
+    "tag": "skills-v0.1.2",
+    "source_commit": "50ef91f22600faefcc280af56d37a431d22a3446",
+    "body_and_original_fields_match": true,
+    "provenance_ref": "refs/tags/skills-v0.1.2",
+    "other_guides_unchanged": 4
+  },
+  "source_distribution": {
+    "status": "published",
+    "repository": "agent-domain-platforms/weaving-wif",
+    "commit": "d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b",
+    "manifest_files_verified": 22,
+    "exact_source_payloads": true,
+    "package": {
+      "tag": "v0.1.0-alpha.6",
+      "commit": "50ef91f22600faefcc280af56d37a431d22a3446",
+      "path": "packages/weaving"
+    },
+    "skill": {
+      "tag": "skills-v0.1.2",
+      "commit": "50ef91f22600faefcc280af56d37a431d22a3446",
+      "path": "skills/wif-weaving"
+    }
+  }
 }

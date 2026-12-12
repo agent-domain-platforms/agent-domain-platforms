@@ -15,14 +15,17 @@ REPOSITORY = "https://github.com/agent-domain-platforms/agent-domain-platforms"
 ALPHA3 = "v0.1.0-alpha.3"
 ALPHA4 = "v0.1.0-alpha.4"
 ALPHA5 = "v0.1.0-alpha.5"
+ALPHA6 = "v0.1.0-alpha.6"
 SKILLS_TAG = "skills-v0.1.1"
 PINS = {
     ALPHA3: "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
     ALPHA4: "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
     ALPHA5: "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
+    ALPHA6: "50ef91f22600faefcc280af56d37a431d22a3446",
     SKILLS_TAG: "ecec5faf74ed77b515f9fdfbeb12cc7b874fff85",
+    "skills-v0.1.2": "50ef91f22600faefcc280af56d37a431d22a3446",
 }
-CATALOG_TAG = ALPHA5
+CATALOG_TAG = ALPHA6
 DOMAINS = {
     "publishing": {
         "repo": "publishing-pdf",
@@ -45,8 +48,9 @@ DOMAINS = {
     "weaving": {
         "repo": "weaving-wif",
         "title": "WIF weaving draft editing, drawdown and float checks",
-        "tag": ALPHA3,
+        "tag": ALPHA6,
         "skill": "wif-weaving",
+        "skill_tag": "skills-v0.1.2",
         "integration": "wif-interoperability",
         "integration_title": "Bounded WIF exchange with Weave Generator",
         "summary": (
@@ -59,7 +63,7 @@ DOMAINS = {
             "Reassign the shaft for one warp end and update selected picks on the same candidate, then derive, validate and export.",
             "Check finite and repeat-boundary floats under a caller-defined policy before committing a treadling alternative.",
         ),
-        "runtime_note": "Use an existing local export directory on a filesystem that supports hard links.",
+        "runtime_note": "Use an existing local export directory on a filesystem that supports hard links. Each axis needs a valid default color or a complete explicit per-thread color list. The skills-v0.1.2 guide selects the same weaving 0.1.0a4 archive.",
     },
     "garment": {
         "repo": "garment-patterns",
@@ -249,6 +253,7 @@ The generated checkout is under {config['repo']} in the output directory. Genera
 
 def materialize(output, platform, config):
     tag = config["tag"]
+    skill_tag = config.get("skill_tag", SKILLS_TAG)
     commit = PINS[tag]
     source = platform["source"]
     skill_dir = f"skills/{config['skill']}"
@@ -283,7 +288,7 @@ def materialize(output, platform, config):
         "schema_version": "1",
         "canonical_repository": REPOSITORY,
         "package": {"tag": tag, "commit": commit, "path": source},
-        "skill": {"tag": SKILLS_TAG, "commit": PINS[SKILLS_TAG], "path": skill_dir},
+        "skill": {"tag": skill_tag, "commit": PINS[skill_tag], "path": skill_dir},
         "catalog": {"tag": CATALOG_TAG, "commit": PINS[CATALOG_TAG], "path": "capabilities.json"},
         "generator": {"path": "tools/build_domain_distributions.py", "sha256": digest(Path(__file__).read_bytes())},
         "files": {},
@@ -291,7 +296,7 @@ def materialize(output, platform, config):
     files = manifest["files"]
     for ref, paths in (
         (tag, ("LICENSE", ".gitignore", ".gitattributes", source)),
-        (SKILLS_TAG, (skill_dir,)),
+        (skill_tag, (skill_dir,)),
     ):
         for path, content, executable in tracked_files(PINS[ref], *paths):
             write_file(destination, path, content, executable)

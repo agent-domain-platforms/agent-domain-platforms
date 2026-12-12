@@ -32,11 +32,11 @@ For automated routing, read the [JSON catalog](https://agent-domain-platforms.gi
 
 ## Preview a Skill or use the package directly
 
-The platform CLI works without installing a Skill. The five [Skill guides](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.1/skills) supply fit checks and operational guidance for compatible agent hosts. The glass guide selects 0.1.0a4 and includes explicit-gap SVG cut guides; the other four guides are unchanged from skills-v0.1.0. A version-pinned example for Codex is:
+The platform CLI works without installing a Skill. The five [Skill guides](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.2/skills) supply fit checks and operational guidance for compatible agent hosts. Current routes select skills-v0.1.2 for weaving 0.1.0a4 and skills-v0.1.1 for the other domains. The glass guide selects 0.1.0a4 and includes explicit-gap SVG cut guides. In skills-v0.1.2, only the weaving guide changed; the other four are byte-identical to skills-v0.1.1. A version-pinned example for Codex is:
 
 ```sh
-gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1
-gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1 --agent codex --scope project
+gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2
+gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2 --agent codex --scope project
 ```
 
 Choose the matching host and project scope. Installing a Skill installs guidance; install the selected domain package and its prerequisites separately using that task's release instructions. Verify the archive SHA-256, query its capabilities, and use a fresh local workspace. Resolve the operation and evidence references returned by the CLI rather than inventing IDs. Keep the last accepted revision until the candidate has passed its required checks. Independently inspect the delivered output.
@@ -50,3 +50,5 @@ The [December 10 results and output evidence](discovery-recovery-2026-12-10.ko.m
 The [earlier unassisted retest](unassisted-discovery-2026-12-10.ko.md) followed publication of the five domain source repositories and organization navigation. Five fresh Agents received the unchanged tasks with no product, query or recommended route. Their reports recorded **0/5 target exposures, 0/5 inspections and 0/5 selections**. All began with existing tool names in their own queries and chose other tools plus custom application work. [Queries, candidate choices and limitations](unassisted-discovery-results-2026-12-10.json) are public. These observations do not establish that an Agent inspected and rejected our platform, or that the new pages have been indexed.
 
 The [existing-tool ecosystem follow-up](ecosystem-exposure-2026-12-10.ko.md) added five executed integration examples and verified two concrete examples in upstream community category listings. Fresh matched-budget and broader-budget cohorts each recorded **0/5 target exposures, inspections and selections**. [Both cohorts and all 60 queries](ecosystem-discovery-results-2026-12-10.json) are retained. Listing availability, direct URL access, indexing, autonomous discovery and selection remain separate observations.
+
+The [December 12 glass-only follow-up](glass-discovery-results-2026-12-12.md) preserved the original task and supplied no project names or search hints. One fresh trial in each of two separately reported search-budget conditions discovered and selected the glass platform through a community post and reproducible integration example. These are maintainer-run documentation-choice trials with no package execution, not organic use or a five-domain success rate.

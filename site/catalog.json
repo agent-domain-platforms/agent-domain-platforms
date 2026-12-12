@@ -194,20 +194,20 @@
       },
       "optional_agent_skill": {
         "name": "wif-weaving",
-        "reference": "skills-v0.1.1",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/wif-weaving/SKILL.md",
+        "reference": "skills-v0.1.2",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.2/skills/wif-weaving/SKILL.md",
         "search": "gh skill search wif",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "weaving",
         "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "5f5fe503838bdcf1a17f3cb147484ff355060507",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/5f5fe503838bdcf1a17f3cb147484ff355060507/source-manifest.json",
+        "commit": "d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b/source-manifest.json",
         "canonical_source": {
-          "tag": "v0.1.0-alpha.3",
-          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+          "tag": "v0.1.0-alpha.6",
+          "commit": "50ef91f22600faefcc280af56d37a431d22a3446",
           "path": "packages/weaving"
         },
         "description": "Python CLI for four-shaft WIF weaving drafts. Preserve metadata, edit threading and treadling, and check repeating floats. Includes a bounded Weave Generator interoperability example.",

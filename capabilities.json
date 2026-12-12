@@ -404,7 +404,10 @@
     "registry_publications": [],
     "verification": "docs/verification-alpha6.md",
     "source_ref": "v0.1.0-alpha.6",
-    "availability": "Targeted weaving archives validated locally; final public availability is recorded in the live verification report after publication."
+    "availability": "Published immutable targeted weaving release; all five public assets and a fresh non-editable installation verified.",
+    "published_at": "2026-12-12T06:49:11Z",
+    "source_commit": "50ef91f22600faefcc280af56d37a431d22a3446",
+    "github_ci": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48943066854"
   },
   "discovery_evidence": "docs/agent-discovery-2026-12-10.json",
   "afternoon_discovery_evidence": "docs/agent-discovery-afternoon-2026-12-10.json",
