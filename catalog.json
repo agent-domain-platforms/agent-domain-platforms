@@ -3,7 +3,7 @@
   "name": "agent-domain-platforms",
   "status": "experimental-alpha",
   "source_capability_index_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
-  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract. The top-level distribution is the latest targeted release, not a version shared by all packages. Verify each selected archive against the manifest and checksums of the release named in its asset URL; publishing retains alpha4 and the other three unchanged platforms retain alpha3.",
+  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract. The top-level distribution is the latest targeted release, not a version shared by all packages. Verify each selected archive against the manifest and checksums of the release named in its asset URL; weaving uses alpha6, glass retains alpha5, publishing retains alpha4, and garment/packaging retain alpha3.",
   "tasks": [
     {
       "domain": "publishing",
@@ -127,30 +127,30 @@
       "title": "Edit a four-shaft WIF draft and check repeating floats without losing metadata",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
       "description": "Compose metadata-preserving WIF threading and treadling edits, derive drawdown, compare float policies, validate, commit and export.",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "license": "Apache-2.0",
       "cli": "adp-weaving",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/weaving/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.6/packages/weaving/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.6/packages/weaving/src/agent_domain_weaving/capability.json",
       "release_assets": [
         {
-          "filename": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl",
-          "sha256": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a",
-          "size_bytes": 29316
+          "filename": "agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+          "sha256": "5b44644c0f97f2c3e21b5dc12bbe8ab5091ee0cee081cc6ea46e53792e6b337f",
+          "size_bytes": 29583
         },
         {
-          "filename": "agent_domain_weaving-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3.tar.gz",
-          "sha256": "d2b054c5a097c7fdff782a7d1d508caea0aa941bed0e442d34d390148c96eb3b",
-          "size_bytes": 39329
+          "filename": "agent_domain_weaving-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4.tar.gz",
+          "sha256": "395b82a2ff6f7145c865611963d1ea4aa95d0841852804de2f3d99f9e8a557ed",
+          "size_bytes": 40899
         }
       ],
       "capability_argv": [
@@ -177,7 +177,8 @@
         ],
         "accepted_inputs": [
           "WIF 1.1 in ASCII or UTF-8 with an optional BOM, up to 1 MiB",
-          "Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255"
+          "Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255",
+          "Each axis has a valid default color or a complete explicit per-thread color list; supplied defaults remain validated."
         ],
         "outputs": [
           "New WIF 1.1 with bytes outside the edited numeric tokens preserved",
@@ -193,20 +194,20 @@
       },
       "optional_agent_skill": {
         "name": "wif-weaving",
-        "reference": "skills-v0.1.1",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/wif-weaving/SKILL.md",
+        "reference": "skills-v0.1.2",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.2/skills/wif-weaving/SKILL.md",
         "search": "gh skill search wif",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.1 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "weaving",
         "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "5f5fe503838bdcf1a17f3cb147484ff355060507",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/5f5fe503838bdcf1a17f3cb147484ff355060507/source-manifest.json",
+        "commit": "d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b/source-manifest.json",
         "canonical_source": {
-          "tag": "v0.1.0-alpha.3",
-          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+          "tag": "v0.1.0-alpha.6",
+          "commit": "50ef91f22600faefcc280af56d37a431d22a3446",
           "path": "packages/weaving"
         },
         "description": "Python CLI for four-shaft WIF weaving drafts. Preserve metadata, edit threading and treadling, and check repeating floats. Includes a bounded Weave Generator interoperability example.",
