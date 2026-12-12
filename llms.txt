@@ -8,7 +8,7 @@
 - [Edit a four-shaft WIF draft and check repeating floats without losing metadata](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/)
 - [Regenerate a FreeSewing Sandy skirt SVG and check waistband seam length](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/)
 - [Edit SVG label text and check the PDF safe area and EAN-13 barcode](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/)
-- [Move a stained-glass shared seam, check material area, and export SVG and DXF](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/)
+- [Edit a stained-glass seam, check material area, and derive an SVG cut guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/)
 
 ## Existing-tool examples
 
