@@ -1,0 +1,177 @@
+"""SRT parsing, source-clock mapping and independently checked exports."""
+
+import hashlib
+import io
+import json
+import re
+import zipfile
+
+LANGUAGES = ("ko", "en")
+PROFILE = "ko-en-srt-deletion-v1"
+STAMP = r"[0-9]{2}:[0-5][0-9]:[0-5][0-9],[0-9]{3}"
+TIME_LINE = re.compile(rf"({STAMP}) --> ({STAMP})")
+MAX_END_MS = 360_000_000
+
+
+class ReviewError(ValueError):
+    def __init__(self, code, message, **details):
+        super().__init__(message)
+        self.code = code
+        self.details = details
+
+
+def json_text(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def reference(kind, value):
+    return f"{kind}-{sha256(json_text(value).encode('utf-8'))}"
+
+
+def _milliseconds(stamp):
+    hours, minutes, seconds, millis = map(int, re.split("[:,]", stamp))
+    return ((hours * 60 + minutes) * 60 + seconds) * 1000 + millis
+
+
+def _stamp(milliseconds):
+    seconds, millis = divmod(milliseconds, 1000)
+    minutes, seconds = divmod(seconds, 60)
+    hours, minutes = divmod(minutes, 60)
+    return f"{hours:02}:{minutes:02}:{seconds:02},{millis:03}"
+
+
+def parse_srt(text, language, *, allow_empty=False):
+    """Return SRT cues with verbatim payload lines and integer milliseconds."""
+    text = text.removeprefix("\ufeff").replace("\r\n", "\n")
+    if "\r" in text or "\x00" in text:
+        raise ReviewError("INVALID_SRT", "Unsupported line ending or NUL", language=language)
+    text = text.strip("\n")
+    if not text and allow_empty:
+        return []
+
+    cues = []
+    numbers = set()
+    previous_start = -1
+    for block, entry in enumerate(re.split(r"\n{2,}", text), 1):
+        lines = entry.split("\n")
+        timing = TIME_LINE.fullmatch(lines[1]) if len(lines) >= 3 else None
+        if not timing or not re.fullmatch(r"[1-9][0-9]{0,8}", lines[0]):
+            raise ReviewError("INVALID_SRT", "Expected cue number, timestamps and text",
+                              language=language, block=block)
+        number = int(lines[0])
+        start, end = map(_milliseconds, timing.groups())
+        if number in numbers or start >= end or start < previous_start:
+            raise ReviewError("INVALID_SRT", "Duplicate cue number or invalid cue timing",
+                              language=language, block=block)
+        if any(not line.strip() for line in lines[2:]):
+            raise ReviewError("INVALID_SRT", "Blank payload line", language=language, block=block)
+        numbers.add(number)
+        previous_start = start
+        cues.append({"number": number, "start_ms": start, "end_ms": end, "lines": lines[2:]})
+    return cues
+
+
+def validate_cuts(cuts):
+    if not isinstance(cuts, list) or len(cuts) != 3:
+        raise ReviewError("INVALID_CUTS", "Expected exactly three deletion intervals")
+    previous_end = 0
+    for index, cut in enumerate(cuts, 1):
+        if not isinstance(cut, dict) or set(cut) != {"start_ms", "end_ms"}:
+            raise ReviewError("INVALID_CUTS", "Expected start_ms and end_ms", cut=index)
+        start, end = cut["start_ms"], cut["end_ms"]
+        if (type(start) is not int or type(end) is not int
+                or not previous_end <= start < end < MAX_END_MS):
+            raise ReviewError("INVALID_CUTS", "Cuts must be ordered, disjoint and positive-length",
+                              cut=index)
+        previous_end = end
+
+
+def review_rows(source, cuts, decisions):
+    rows = []
+    for language in LANGUAGES:
+        for cue in source["tracks"][language]:
+            rows.append(_review_cue(language, cue, cuts, decisions))
+    return rows
+
+
+def _review_cue(language, cue, cuts, decisions):
+    start, end = cue["start_ms"], cue["end_ms"]
+    cue_id = f"{language}:{cue['number']}"
+    output_time = []
+    for time in (start, end):
+        removed = sum(max(0, min(time, cut["end_ms"]) - cut["start_ms"]) for cut in cuts)
+        output_time.append(time - removed)
+    out_start, out_end = output_time
+    if out_start == out_end:
+        classification = "deleted"
+    elif out_end - out_start < end - start:
+        classification = "boundary"
+    elif out_start != start:
+        classification = "moved"
+    else:
+        classification = "kept"
+
+    decision = decisions.get(cue_id)
+    emit = classification in {"kept", "moved"} or decision == "keep"
+    return {
+        "cue_id": cue_id,
+        "language": language,
+        "classification": classification,
+        "source": cue,
+        "decision": decision,
+        "proposed_time_ms": None if classification == "deleted" else output_time,
+        "output_time_ms": output_time if emit else None,
+    }
+
+
+def output_cues(rows, language):
+    cues = []
+    for row in rows:
+        if row["language"] != language or row["output_time_ms"] is None:
+            continue
+        start, end = row["output_time_ms"]
+        cues.append({"number": len(cues) + 1, "start_ms": start,
+                     "end_ms": end, "lines": row["source"]["lines"]})
+    return cues
+
+
+def _render_srt(cues):
+    blocks = []
+    for cue in cues:
+        timing = f"{_stamp(cue['start_ms'])} --> {_stamp(cue['end_ms'])}"
+        blocks.append("\n".join([str(cue["number"]), timing, *cue["lines"]]))
+    return "\n\n".join(blocks) + ("\n" if blocks else "")
+
+
+def make_bundle(report):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        for language in LANGUAGES:
+            text = _render_srt(output_cues(report["rows"], language))
+            archive.writestr(zipfile.ZipInfo(f"{language}.srt"), text.encode("utf-8"))
+        archive.writestr(zipfile.ZipInfo("review.json"), (json_text(report) + "\n").encode("utf-8"))
+    return stream.getvalue()
+
+
+def check_bundle(data, report):
+    """Re-read the review table and SRT payloads against a committed revision."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            expected = {"ko.srt", "en.srt", "review.json"}
+            if len(archive.namelist()) != len(expected) or set(archive.namelist()) != expected:
+                raise ReviewError("INVALID_BUNDLE", "Unexpected ZIP members")
+            if json.loads(archive.read("review.json")) != report:
+                raise ReviewError("INVALID_BUNDLE", "Review table differs from the revision")
+            for language in LANGUAGES:
+                cues = parse_srt(archive.read(f"{language}.srt").decode("utf-8"), language,
+                                 allow_empty=True)
+                if cues != output_cues(report["rows"], language):
+                    raise ReviewError("INVALID_BUNDLE", "Subtitle text or timing differs",
+                                      language=language)
+    except (zipfile.BadZipFile, UnicodeError, json.JSONDecodeError, RuntimeError,
+            NotImplementedError) as error:
+        raise ReviewError("INVALID_BUNDLE", "Could not read the review ZIP") from error

@@ -1,0 +1,73 @@
+"""Domain operations applied within one store transaction."""
+
+from .inputs import parse_mapping, parse_mvr, parse_patch
+from .reconcile import compare, handoff_rows, render_csv, verify_csv
+from .store import StateError, Store, digest, encode
+
+
+def import_source(store: Store, kind: str, data: bytes) -> dict:
+    parsed = parse_mvr(data) if kind == "design" else {"rows": parse_patch(data)}
+    source_hash = digest(data)
+    ref = store.put(kind, {"source_sha256": source_hash, **parsed})
+    return {"revision": ref, "source_sha256": source_hash}
+
+
+def propose(store: Store, design: str, patch: str, base: str | None, data: bytes) -> dict:
+    if store.head() != base:
+        raise StateError("Candidate base does not equal the current committed head")
+    store.get(design, "design")
+    store.get(patch, "patch")
+    candidate = store.put("candidate", {
+        "design": design, "patch": patch, "base_revision": base, "mapping": parse_mapping(data),
+    })
+    return {"candidate": candidate, "base_revision": base}
+
+
+def validate(store: Store, candidate_ref: str) -> dict:
+    candidate = store.get(candidate_ref, "candidate")
+    design = store.get(candidate["design"], "design")
+    patch = store.get(candidate["patch"], "patch")
+    report = compare(design["fixtures"], patch["rows"], candidate["mapping"])
+    validation = store.put("validation", {
+        "candidate": candidate_ref, "inputs": candidate, "report": report,
+    })
+    return {
+        "validation": validation, "candidate": candidate_ref,
+        "valid": report["valid"], "counts": report["counts"],
+        "error_count": sum(issue["severity"] == "error" for issue in report["issues"]),
+    }
+
+
+def commit(store: Store, candidate_ref: str, validation_ref: str) -> dict:
+    candidate = store.get(candidate_ref, "candidate")
+    evidence = store.get(validation_ref, "validation")
+    if evidence["candidate"] != candidate_ref:
+        raise StateError("Validation belongs to a different candidate")
+    if store.head() != candidate["base_revision"]:
+        raise StateError("Stale candidate base. Propose against the current committed revision.")
+    if not evidence["report"]["valid"]:
+        raise StateError("Validation has blocking issues. Export the review and revise the inputs.")
+    revision = store.put("revision", {
+        "candidate": candidate_ref, "validation": validation_ref,
+        "parent": candidate["base_revision"],
+        "rows": handoff_rows(evidence["report"]["matches"]),
+    })
+    store.set_head(revision)
+    return {"revision": revision, "candidate": candidate_ref, "validation": validation_ref}
+
+
+def export(store: Store, ref: str, *, review: bool) -> dict:
+    if review:
+        evidence = store.get(ref, "validation")
+        content = encode({"validation": ref, **evidence}) + "\n"
+        media_type = "application/json"
+    else:
+        revision = store.get(ref, "revision")
+        content = render_csv(revision["rows"])
+        verify_csv(content.encode("utf-8"), revision["rows"])
+        media_type = "text/csv"
+    checksum = digest(content.encode("utf-8"))
+    artifact = store.put("artifact", {
+        "source": ref, "media_type": media_type, "sha256": checksum, "content": content,
+    })
+    return {"artifact": artifact, "source": ref, "media_type": media_type, "sha256": checksum}

@@ -9,6 +9,9 @@
 - [Regenerate a FreeSewing Sandy skirt SVG and check waistband seam length](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/)
 - [Edit SVG label text and check the PDF safe area and EAN-13 barcode](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/)
 - [Edit a stained-glass seam, check material area, and derive an SVG cut guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/)
+- [Audit quilt cutting tables and resize one quilt](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/)
+- [Retime Korean and English SRT files after a video recut](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/)
+- [Compare an MVR lighting design with a venue patch CSV](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/)
 
 ## Existing-tool examples
 

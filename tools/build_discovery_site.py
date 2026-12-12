@@ -145,7 +145,7 @@ def skill_section(skill):
 
 
 def task_entry(platform, title, url, skill):
-    integration_slug, integration_title = INTEGRATIONS[platform["domain"]]
+    integration = INTEGRATIONS.get(platform["domain"])
     package_tag = platform["release_assets"][0]["url"].split("/download/")[1].split("/")[0]
     prerequisites = []
     for item in platform["prerequisites"]:
@@ -173,10 +173,10 @@ def task_entry(platform, title, url, skill):
         "optional_agent_skill": skill,
         "source_distribution": platform["source_distribution"],
         "integration_example": {
-            "title": integration_title,
-            "url": f"{BASE}integrations/{integration_slug}/",
-            "source_url": f"{REPO}/tree/main/integrations/{integration_slug}",
-        },
+            "title": integration[1],
+            "url": f"{BASE}integrations/{integration[0]}/",
+            "source_url": f"{REPO}/tree/main/integrations/{integration[0]}",
+        } if integration else None,
     }
 
 
@@ -184,7 +184,7 @@ def write_task(platform, skill_ref):
     domain = platform["domain"]
     title, body = task_guide(domain)
     url = f"{BASE}tasks/{domain}/"
-    skill = skill_data(domain, skill_ref)
+    skill = skill_data(domain, skill_ref) if domain in SKILLS else None
     app = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
@@ -205,14 +205,23 @@ def write_task(platform, skill_ref):
         'Its original package name, version and release archives are unchanged. '
         'Contribute source changes to the canonical monorepo.</p></section>'
     )
-    integration_slug, integration_title = INTEGRATIONS[domain]
-    integration_section = (
-        '<section><h2>Existing-tool integration example</h2>'
-        f'<p><a href="../../integrations/{integration_slug}/">{escape(integration_title)}</a>'
-        ' documents the runnable example, external-tool boundary and verification limits. '
-        'It does not expand the released input profile.</p></section>'
-    )
-    content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_section(skill)}\n</article>"
+    if distribution.get("kind") == "monorepo":
+        source_section = (
+            '<section><h2>Source and verification</h2>'
+            f'<p><a href="{escape(distribution["url"])}">Package source, tests and examples</a>'
+            f' · <a href="{escape(distribution["manifest_url"])}">Release manifest</a></p></section>'
+        )
+    integration_section = ""
+    if domain in INTEGRATIONS:
+        integration_slug, integration_title = INTEGRATIONS[domain]
+        integration_section = (
+            '<section><h2>Existing-tool integration example</h2>'
+            f'<p><a href="../../integrations/{integration_slug}/">{escape(integration_title)}</a>'
+            ' documents the runnable example, external-tool boundary and verification limits. '
+            'It does not expand the released input profile.</p></section>'
+        )
+    skill_html = skill_section(skill) if skill else ""
+    content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
     return task_entry(platform, title, url, skill)
 
@@ -220,7 +229,8 @@ def write_task(platform, skill_ref):
 def write_home(entries):
     description = (
         "Open-source command-line tools for WIF weaving drafts, FreeSewing Sandy skirt patterns, "
-        "product-card PDFs, EAN-13 packaging labels and stained-glass panels."
+        "product-card PDFs, EAN-13 packaging labels, stained glass, quilt patterns, "
+        "multilingual SRT subtitles and stage lighting patches."
     )
     items = "\n".join(
         f'<li><h2><a href="tasks/{entry["domain"]}/">{escape(entry["title"])}</a></h2>'
@@ -341,7 +351,9 @@ def main():
     index = json.loads((ROOT / "capabilities.json").read_text(encoding="utf-8-sig"))
     distribution_index = json.loads((ROOT / "domain-distributions.json").read_text(encoding="utf-8"))
     distributions = {item["domain"]: item for item in distribution_index["repositories"]}
-    index["platforms"] = [{**item, "source_distribution": distributions[item["domain"]]} for item in index["platforms"]]
+    for item in index["platforms"]:
+        if item.get("source_distribution", {}).get("kind") != "monorepo":
+            item["source_distribution"] = distributions[item["domain"]]
     entries = [write_task(platform, args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(platform["domain"], SKILL_REF)) for platform in index["platforms"]]
     write_home(entries)
     title, body = render_guide(Path("docs/discovery.md"))

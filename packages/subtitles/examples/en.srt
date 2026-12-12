@@ -1,0 +1,28 @@
+1
+00:00:00,900 --> 00:00:01,900
+The library is opening.
+
+2
+00:00:01,900 --> 00:00:02,300
+A visitor comes in.
+
+3
+00:00:03,000 --> 00:00:04,600
+Today's exhibition is upstairs.
+Take the stairs on the right.
+
+4
+00:00:05,200 --> 00:00:06,000
+Pick up a map at the entrance.
+
+5
+00:00:06,200 --> 00:00:08,100
+The exhibition is free.
+
+6
+00:00:08,200 --> 00:00:08,800
+Sign the guest book.
+
+7
+00:00:09,000 --> 00:00:09,700
+Thank you for visiting.

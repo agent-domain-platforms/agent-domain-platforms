@@ -1,0 +1,65 @@
+# Quilt pattern audit
+
+`agent-domain-quilting` is a local Python 3.11+ package for checking whether a quilt pattern's assembly counts, cutting instructions, and purchase lengths agree. Its first profile handles a grid of identical rectangular blocks surrounding a fixed rectangular center panel. It emits JSON suitable for another program to inspect and revise.
+
+## Install
+
+From this package directory, run `python -m pip install .`. You can also install a locally built wheel with `python -m pip install path/to/agent_domain_quilting-0.1.0a1-py3-none-any.whl`. The installed CLI and Python API run offline with the standard library. The examples are included in the source distribution.
+
+## Audit the tables
+
+```sh
+adp-quilting capabilities
+adp-quilting audit examples/valid-original.json
+adp-quilting audit examples/wrong-count.json
+adp-quilting audit examples/wrong-yardage.json
+adp-quilting audit examples/wrong-size.json
+```
+
+`audit` derives all three tables from the grid, panel, seams, and fabrics. Compare each finding's `path`, `size_id`, `expected`, and `observed` against the submitted row. Paths index the original JSON arrays starting at zero. A well-formed disagreement returns exit code 0 and `"valid": false`, so an automated caller can read the findings. Invalid arguments and unsupported input return exit code 2 and an `error` object on stdout.
+
+## Resize one size, then export
+
+This shell example uses a new local SQLite file. Each receipt supplies a reference to the next command. A file argument of `-` reads UTF-8 JSON from stdin.
+
+```sh
+field() { python -c "import json,sys; print(json.load(sys.stdin)[sys.argv[1]])" "$1"; }
+adp-quilting --store quilt.sqlite init examples/valid-original.json --operation-id init > init.json
+base=$(field revision < init.json)
+adp-quilting --store quilt.sqlite propose "$base" examples/resize-small.json --operation-id resize > candidate.json
+candidate=$(field candidate < candidate.json)
+adp-quilting --store quilt.sqlite validate "$candidate" --operation-id audit-resize > validation.json
+validation=$(field validation < validation.json)
+adp-quilting --store quilt.sqlite select "$candidate" "$validation" --operation-id select-resize
+adp-quilting --store quilt.sqlite commit "$candidate" "$validation" --operation-id commit-resize > commit.json
+revision=$(field revision < commit.json)
+adp-quilting --store quilt.sqlite status commit-resize
+adp-quilting --store quilt.sqlite export "$revision" --operation-id export-resize > kit.json
+adp-quilting verify-export kit.json
+```
+
+Resize by replacing one size row, including its published tables. Leave the shared block and panel dimensions, fabric definitions and seam allowance in the base pattern. Use a candidate's audit findings and derived tables to prepare a corrected replacement with a new operation ID. Compare candidates from the same committed base, select one that passed validation, and commit it. The commit records its parent, candidate, validation, and changed size. Other sizes remain identical. Use `inspect [ref]` with the store to retrieve historical records or omit the reference to read the head.
+
+Retry a request with the same operation ID and JSON payload to get its original result or rejection. Use a new ID for an altered request. A validation against an older base cannot be used after the head advances. An invalid candidate cannot enter the committed history.
+
+The export contains the committed pattern and per-size assembly, cut, strip and purchase tables. `verify-export` reopens the JSON, recomputes the tables, and checks the revision and artifact content IDs. It checks internal consistency. Provenance from a specific local store can be checked by retrieving the artifact reference with `inspect`.
+
+The same operations are available in Python through `from adp_quilting import audit, QuiltStore, verify_export`. Call `QuiltStore(path).run("init", "operation-id", pattern=pattern)` and pass the named references to later commands.
+
+## Profile and calculation
+
+- Pattern data consists of `id`, `profile`, `units`, `seam_allowance`, a shared `block` and `panel`, `fabrics`, and two entries in `sizes`. Use the field names and integer units in [the original example](examples/valid-original.json).
+- All lengths are integer eighth-inches. Width runs across the bolt and length runs along it. The quarter-inch seam allowance is `2` per edge. For a 40-inch usable bolt width use `320`, and for a one-eighth-yard purchase increment use `36`.
+- The panel replaces a centered rectangle of whole grid cells with at least one block to each side. Block count is total grid cells minus the cells replaced by the panel. Cut dimensions add the fixed seam allowance on both sides of each axis.
+- Each piece group has its own full-width strips. Divide usable width by cut width and round down to get pieces per strip. Round required strip count up, multiply by cut length, sum lengths by fabric, and round the sum up to the declared purchase increment. The purchase table is checked against that exact result. Sizes represent alternative builds with separate requirements.
+- The inputs are authored tables. The profile covers quilt tops with whole-cloth rectangular blocks and a single rectangular panel. PDF/image extraction, quilting-tool import, rotation, multi-piece blocks, curved cuts, print matching, shrinkage, scrap reuse, backing and binding are outside its scope. Physical cutting, sewing feasibility and compatibility with other quilting products have not been measured.
+
+## Reproduce the checks
+
+```sh
+python -m pip install ".[test]" build
+python -m pytest -q
+python -m build
+```
+
+The original and resized patterns and the three deliberately incorrect patterns are original synthetic fixtures. They are redistributable under Apache-2.0.

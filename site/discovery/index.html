@@ -18,7 +18,33 @@
   <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
 </nav></header>
 <main class="shell" id="main">
-<article><h1>Find, compare and install a domain platform</h1><p>Start with the task and its input constraints. This project provides five experimental domain platforms with composable operations, revisioned state and failure recovery. The first supported profiles are deliberately limited. A task page or Skill is an entry point to that platform, not an additional capability or a requirement to follow one fixed workflow.</p>
+<article><h1>Find, compare and install a domain platform</h1><p>Start with the input constraints and the requested output. Eight experimental domain platforms support composable operations over revisioned state. Each task page describes the supported profile.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Package guide</th>
+<th>Supported starting point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resize a quilt and reconcile material requirements</td>
+<td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/quilting.md">Quilting</a></td>
+<td>Two-size JSON tables and a fixed seam allowance</td>
+</tr>
+<tr>
+<td>Recut translated subtitles and flag boundary cues</td>
+<td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/subtitles.md">Subtitles</a></td>
+<td>Korean and English SRT tracks and three source-clock deletions</td>
+</tr>
+<tr>
+<td>Reconcile a lighting plot and a field patch</td>
+<td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/lighting.md">Lighting</a></td>
+<td>Limited MVR 1.6, patch CSV and optional explicit mapping</td>
+</tr>
+</tbody>
+</table>
 <h2>Search without a project name</h2>
 <p>GitHub repository search is one available discovery route. Choose keywords from the input format and the operation you need. The examples below are maintainer-provided navigation aids, not evidence of independent discovery:</p>
 <pre><code class="language-sh">gh search repos weaving WIF drawdown --limit 10 --json fullName,description,url

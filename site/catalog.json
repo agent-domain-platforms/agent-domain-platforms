@@ -3,7 +3,7 @@
   "name": "agent-domain-platforms",
   "status": "experimental-alpha",
   "source_capability_index_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
-  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract. The top-level distribution is the latest targeted release, not a version shared by all packages. Verify each selected archive against the manifest and checksums of the release named in its asset URL; weaving uses alpha6, glass retains alpha5, publishing retains alpha4, and garment/packaging retain alpha3.",
+  "selection_instructions": "Match the input profile, prerequisites and unsupported cases before installation. Each package keeps its own version and release tag. Verify its checksum against the manifest for the tag in its download URL. The top-level release targets quilting, subtitles and lighting. Refer to released_capability_url and capability_response_pointer for the command contract.",
   "tasks": [
     {
       "domain": "publishing",
@@ -555,6 +555,226 @@
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
         "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/ezdxf-stained-glass"
       }
+    },
+    {
+      "domain": "quilting",
+      "name": "agent-domain-quilting",
+      "title": "Audit quilt cutting tables and resize one quilt",
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/",
+      "description": "Reconcile quilt assembly counts, cutting quantities and fabric purchases. Resize one size while preserving the central panel, seam allowance and other size.",
+      "version": "0.1.0a1",
+      "license": "Apache-2.0",
+      "cli": "adp-quilting",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.7/packages/quilting/README.md",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_quilting-0.1.0a1-py3-none-any.whl"
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.7/packages/quilting/src/adp_quilting/capabilities.json",
+      "release_assets": [
+        {
+          "filename": "agent_domain_quilting-0.1.0a1-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_quilting-0.1.0a1-py3-none-any.whl",
+          "sha256": "ef5b052b5405351eeb7905fcb3085aecff3d122150b336e522eb0390d16a0147",
+          "size_bytes": 19169
+        },
+        {
+          "filename": "agent_domain_quilting-0.1.0a1.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_quilting-0.1.0a1.tar.gz",
+          "sha256": "75dfa85219768ed40faf0cc4488cb263862846043a9560c69fc21264d126d6ce",
+          "size_bytes": 23221
+        }
+      ],
+      "capability_argv": [
+        "adp-quilting",
+        "capabilities"
+      ],
+      "capability_response_pointer": "",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Writable local directory and a single writer per state file"
+        }
+      ],
+      "selection_hints": {
+        "task_phrases": [
+          "Audit quilt cutting tables and resize one quilt",
+          "Reconcile quilt assembly counts, cutting quantities and fabric purchases. Resize one size while preserving the central panel, seam allowance and other size."
+        ],
+        "accepted_inputs": [
+          "Structured rectangular quilt tables with two sizes, a fixed center panel and quarter-inch seams",
+          "Strip cuts with explicit fabric width and direction"
+        ],
+        "outputs": [
+          "Row-level findings, resize candidate, committed kit and cutting tables"
+        ],
+        "choose_other_route_when": [
+          "A pattern PDF or an image needs extraction",
+          "Curves, motif matching or a global fabric nesting solution are required"
+        ],
+        "contract": "Check the versioned capability file before installation."
+      },
+      "optional_agent_skill": null,
+      "source_distribution": {
+        "kind": "monorepo",
+        "domain": "quilting",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/quilting",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json"
+      },
+      "integration_example": null
+    },
+    {
+      "domain": "subtitles",
+      "name": "agent-domain-subtitles",
+      "title": "Retime Korean and English SRT files after a video recut",
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
+      "description": "Apply three deletions on the original timeline to independently segmented Korean and English SRT tracks. Review cut boundaries before committing and exporting a new subtitle bundle.",
+      "version": "0.1.0a1",
+      "license": "Apache-2.0",
+      "cli": "adp-subtitles",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.7/packages/subtitles/README.md",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_subtitles-0.1.0a1-py3-none-any.whl"
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.7/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "release_assets": [
+        {
+          "filename": "agent_domain_subtitles-0.1.0a1-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_subtitles-0.1.0a1-py3-none-any.whl",
+          "sha256": "c50adb5a3bd04e8921efeb6ac6c8ac03b34c1385e240898ef1be799dc5499f68",
+          "size_bytes": 18796
+        },
+        {
+          "filename": "agent_domain_subtitles-0.1.0a1.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_subtitles-0.1.0a1.tar.gz",
+          "sha256": "5770a3233cdeb6540bffb53a9c2d7b08d96fee71d505f503ee72aa915b349c29",
+          "size_bytes": 22007
+        }
+      ],
+      "capability_argv": [
+        "adp-subtitles",
+        "capabilities"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Writable local directory and a single writer per state file"
+        }
+      ],
+      "selection_hints": {
+        "task_phrases": [
+          "Retime Korean and English SRT files after a video recut",
+          "Apply three deletions on the original timeline to independently segmented Korean and English SRT tracks. Review cut boundaries before committing and exporting a new subtitle bundle."
+        ],
+        "accepted_inputs": [
+          "Two UTF-8 SRT tracks with independent cue numbers and line breaks",
+          "Exactly three ordered non-overlapping deletion intervals in original milliseconds"
+        ],
+        "outputs": [
+          "Per-cue review with boundary decisions and a verified ZIP containing the retimed subtitles"
+        ],
+        "choose_other_route_when": [
+          "You need translation, audio alignment, insertions, speed changes or other subtitle formats"
+        ],
+        "contract": "Check the versioned capability file before installation."
+      },
+      "optional_agent_skill": null,
+      "source_distribution": {
+        "kind": "monorepo",
+        "domain": "subtitles",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/subtitles",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json"
+      },
+      "integration_example": null
+    },
+    {
+      "domain": "lighting",
+      "name": "agent-domain-lighting",
+      "title": "Compare an MVR lighting design with a venue patch CSV",
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
+      "description": "Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.",
+      "version": "0.1.0a1",
+      "license": "Apache-2.0",
+      "cli": "adp-lighting",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.7/packages/lighting/README.md",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_lighting-0.1.0a1-py3-none-any.whl"
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.7/packages/lighting/src/adp_lighting/capabilities.json",
+      "release_assets": [
+        {
+          "filename": "agent_domain_lighting-0.1.0a1-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_lighting-0.1.0a1-py3-none-any.whl",
+          "sha256": "0dc411d502a5154e187ceff0ad0f75ce02b5908c5762f5c0fd9460550fdd241c",
+          "size_bytes": 21647
+        },
+        {
+          "filename": "agent_domain_lighting-0.1.0a1.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_lighting-0.1.0a1.tar.gz",
+          "sha256": "93891c948edf3b74ea07d1f93c30e2cd199ef5e92a26a411d8b4e0f117192f1f",
+          "size_bytes": 27572
+        }
+      ],
+      "capability_argv": [
+        "adp-lighting",
+        "capabilities"
+      ],
+      "capability_response_pointer": "",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Writable local directory and a single writer per state file"
+        }
+      ],
+      "selection_hints": {
+        "task_phrases": [
+          "Compare an MVR lighting design with a venue patch CSV",
+          "Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff."
+        ],
+        "accepted_inputs": [
+          "MVR 1.6 scene fixtures in the supported single-break profile",
+          "UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping"
+        ],
+        "outputs": [
+          "Identity review, validation findings and committed handoff CSV"
+        ],
+        "choose_other_route_when": [
+          "The task requires a physical transform merge, multipatch fixtures, extracting a GDTF footprint or live console control"
+        ],
+        "contract": "Check the versioned capability file before installation."
+      },
+      "optional_agent_skill": null,
+      "source_distribution": {
+        "kind": "monorepo",
+        "domain": "lighting",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/lighting",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json"
+      },
+      "integration_example": null
     }
   ],
   "integration_examples": [

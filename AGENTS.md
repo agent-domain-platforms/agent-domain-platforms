@@ -1,6 +1,6 @@
 # Initial release scope
 
-This repository contains five independent, composable domain platforms for external agents.
+This repository contains eight independent, composable domain platforms for external agents.
 The first release supports explicit, limited profiles; it is not a claim of general production readiness.
 
 - Work only in the package assigned to you. The coordinator owns repository-level files and Git operations.

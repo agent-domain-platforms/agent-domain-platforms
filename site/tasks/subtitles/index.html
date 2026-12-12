@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retime Korean and English SRT files after a video recut | Agent Domain Platforms</title>
+<meta name="description" content="Experimental alpha. Apply three deletions on the original timeline to independently segmented Korean and English SRT tracks. Review cut boundaries before committing and exporting a new subtitle bundle.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/">
+<link rel="stylesheet" href="../../site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "agent-domain-subtitles",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
+  "description": "Experimental alpha. Apply three deletions on the original timeline to independently segmented Korean and English SRT tracks. Review cut boundaries before committing and exporting a new subtitle bundle.",
+  "softwareVersion": "0.1.0a1",
+  "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Retime Korean and English SRT files after a video recut</h1>
+<p>Apply three deletions on the original timeline to independently segmented Korean and English SRT tracks. Review cut boundaries before committing and exporting a new subtitle bundle.</p>
+<h2>Check the inputs</h2>
+<ul>
+<li>Two UTF-8 SRT tracks with independent cue numbers and line breaks.</li>
+<li>Exactly three ordered non-overlapping deletion intervals in original milliseconds.</li>
+<li>Use another workflow if you need translation, audio alignment, insertions, speed changes or other subtitle formats.</li>
+</ul>
+<h2>Try the example</h2>
+<p>Use a new Python 3.11+ virtual environment. From the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/subtitles/README.md">package directory</a> of the checkout, run the following commands.</p>
+<pre><code class="language-sh">python -m pip install .
+adp-subtitles capabilities
+adp-subtitles --state review.db propose --request-id plan-1 --video-version demo-v1 --ko examples/ko.srt --en examples/en.srt --cuts examples/cuts.json
+</code></pre>
+<p>Read the pending cues in the proposal. Make a keep or drop decision for each affected boundary using the original text. Apply the example decisions only to the supplied demonstration tracks.</p>
+<p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.7">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
+<section><h2>Source and verification</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/subtitles">Package source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json">Release manifest</a></p></section>
+
+
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

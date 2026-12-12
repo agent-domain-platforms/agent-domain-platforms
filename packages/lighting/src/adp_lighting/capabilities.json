@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "domain": "lighting-patch",
+  "package": "agent-domain-lighting",
+  "version": "0.1.0a1",
+  "license": "Apache-2.0",
+  "status": "alpha",
+  "entrypoint": "adp-lighting",
+  "intent": "Reconcile offline MVR design fixtures and field patch rows using explicit identity evidence.",
+  "runtime": {"python": ">=3.11", "requires_account": false, "needs_network_after_install": false},
+  "profile": {
+    "id": "mvr-1.6-single-break-field-csv-v1",
+    "design": "MVR 1.6, XML scene Fixture nodes, logical layer and Position reference, optional single DMX address.",
+    "field": "UTF-8 comma CSV with exact header field_id,uuid,name,universe,address,footprint.",
+    "mapping": "Optional JSON object of field_id keys to MVR UUID values.",
+    "field_authority": {"identity": "UUID or explicit mapping", "location": "MVR", "patch": "CSV"},
+    "unsupported": ["multi-break and multipatch fixtures", "physical transform reconciliation", "GDTF footprint extraction", "vendor-specific CSV", "show-file editing and device control"]
+  },
+  "commands": {
+    "capabilities": {"output": ["domain", "profile", "commands"]},
+    "import-mvr": {"flags": ["--file", "--operation-id"], "output": ["revision", "source_sha256"]},
+    "import-patch": {"flags": ["--file", "--operation-id"], "output": ["revision", "source_sha256"]},
+    "propose": {"flags": ["--design", "--patch", "--operation-id", "--base (optional)", "--mapping (optional)"], "output": ["candidate", "base_revision"]},
+    "validate": {"flags": ["--candidate", "--operation-id"], "output": ["validation", "valid", "counts", "error_count"]},
+    "commit": {"flags": ["--candidate", "--validation", "--operation-id"], "output": ["revision"]},
+    "export-review": {"flags": ["--validation", "--operation-id"], "output": ["artifact", "sha256"]},
+    "export-csv": {"flags": ["--revision", "--operation-id"], "output": ["artifact", "sha256"]},
+    "write-artifact": {"flags": ["--artifact", "--output"], "output": ["artifact", "output", "sha256"]},
+    "verify-csv": {"flags": ["--revision", "--file"], "output": ["revision", "rows", "sha256"]},
+    "status": {"flags": ["--operation-id (optional)"], "output": ["head", "receipt (when requested)"]}
+  },
+  "global_flags": {"--store": "Path to a local SQLite store. Required for all commands except capabilities."}
+}

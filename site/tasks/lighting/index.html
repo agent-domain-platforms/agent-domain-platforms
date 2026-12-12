@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare an MVR lighting design with a venue patch CSV | Agent Domain Platforms</title>
+<meta name="description" content="Experimental alpha. Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/">
+<link rel="stylesheet" href="../../site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "agent-domain-lighting",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
+  "description": "Experimental alpha. Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.",
+  "softwareVersion": "0.1.0a1",
+  "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Compare an MVR lighting design with a venue patch CSV</h1>
+<p>Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.</p>
+<h2>Check the inputs</h2>
+<ul>
+<li>MVR 1.6 scene fixtures in the supported single-break profile.</li>
+<li>UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping.</li>
+<li>Use another workflow if the task requires a physical transform merge, multipatch fixtures, extracting a GDTF footprint or live console control.</li>
+</ul>
+<h2>Try the example</h2>
+<p>Use a new Python 3.11+ virtual environment. From the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">package directory</a> of the checkout, run the following commands.</p>
+<pre><code class="language-sh">python -m pip install .
+adp-lighting capabilities
+adp-lighting --store rig.sqlite import-mvr --file examples/design.mvr --operation-id design-1
+adp-lighting --store rig.sqlite import-patch --file examples/field-ok.csv --operation-id patch-1
+</code></pre>
+<p>Pass the two revision IDs to propose with the example mapping. Validate the proposal before commit. Compare with field-rejected.csv to see which inputs need review.</p>
+<p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.7">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
+<section><h2>Source and verification</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/lighting">Package source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json">Release manifest</a></p></section>
+
+
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

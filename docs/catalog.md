@@ -6,6 +6,9 @@ The intended platforms cover whole domains. The current alpha supports the expli
 
 | Task that fits the current profile | Choose | Decline or use another tool when |
 | --- | --- | --- |
+| Check quilt piece counts and fabric quantities by size | [Quilting](../packages/quilting/README.md) | The source is an unstructured PDF or the design needs curved pieces |
+| Apply deleted video intervals to multilingual SRT files and flag boundary cues | [Subtitles](../packages/subtitles/README.md) | Audio alignment, translation or speed changes are required |
+| Review fixture identity and patch conflicts between MVR and CSV | [Lighting](../packages/lighting/README.md) | The task requires a console connection or modifying a live show |
 | Revise text and approved RGB PNGs in two fixed A4 product cards, exchange their positions and recover from overflow | [Publishing](platforms/publishing.md) | The task needs arbitrary templates, page flow, tables or print certification |
 | Change threading and treadling in an accepted four-shaft WIF, check repeating floats and preserve untouched bytes | [Weaving](platforms/weaving.md) | The draft requires liftplan, another shaft count, structural conversion or physical loom control |
 | Revise waist, waist-to-floor and allowed seam allowance in a constrained Sandy pattern, regenerate and check SVG/JSON | [Garment patterns](platforms/garment.md) | The task needs another pattern, arbitrary CAD import, unsupported allowances, sewing or fit approval |

@@ -1,6 +1,12 @@
 # Find, compare and install a domain platform
 
-Start with the task and its input constraints. This project provides five experimental domain platforms with composable operations, revisioned state and failure recovery. The first supported profiles are deliberately limited. A task page or Skill is an entry point to that platform, not an additional capability or a requirement to follow one fixed workflow.
+Start with the input constraints and the requested output. Eight experimental domain platforms support composable operations over revisioned state. Each task page describes the supported profile.
+
+| Task | Package guide | Supported starting point |
+| --- | --- | --- |
+| Resize a quilt and reconcile material requirements | [Quilting](tasks/quilting.md) | Two-size JSON tables and a fixed seam allowance |
+| Recut translated subtitles and flag boundary cues | [Subtitles](tasks/subtitles.md) | Korean and English SRT tracks and three source-clock deletions |
+| Reconcile a lighting plot and a field patch | [Lighting](tasks/lighting.md) | Limited MVR 1.6, patch CSV and optional explicit mapping |
 
 ## Search without a project name
 

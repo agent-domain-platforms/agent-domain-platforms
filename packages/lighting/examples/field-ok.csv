@@ -1,0 +1,4 @@
+field_id,uuid,name,universe,address,footprint
+front-01,bf5dfb87-4cc4-4416-8d26-e54224670201,Wash,1,1,8
+front-02,,Wash,1,30,8
+front-03,bf5dfb87-4cc4-4416-8d26-e54224670203,Profile,2,1,16

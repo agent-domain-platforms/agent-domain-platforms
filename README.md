@@ -1,6 +1,6 @@
 # Agent Domain Platforms
 
-Open-source domain platforms for WIF weaving edits and repeating-float checks, A4 product-card PDFs, FreeSewing Sandy patterns, SVG EAN-13 labels, and stained-glass SVG/DXF. External agents compose operations over revisioned domain state and recover from failed candidates.
+Open-source libraries for quilt pattern audits, multilingual subtitle retiming, stage lighting patch reconciliation, WIF weaving edits, product-card PDFs, FreeSewing Sandy patterns, EAN-13 labels and stained-glass SVG/DXF. Agents can validate edits against a saved revision and recover from failed candidates.
 
 [Public task portal](https://agent-domain-platforms.github.io/agent-domain-platforms/) · [Find, compare and install](docs/discovery.md) · [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
 
@@ -8,9 +8,19 @@ Open-source domain platforms for WIF weaving edits and repeating-float checks, A
 
 This is an experimental alpha. The **platform architecture is broader than the first supported profiles**. A profile limits what is currently implemented and verified; it does not turn the platform into a single-purpose tool. An API, MCP wrapper, or a single end-to-end automation is not the definition of this project.
 
+## New Python packages
+
+Choose a task and read the package's example before installing. Each package targets Python 3.11 or later. Run the install command from the repository root in a virtual environment.
+
+| Task | Install from source | Inspect the supported profile |
+| --- | --- | --- |
+| [Check quilt cutting quantities and fabric requirements by size](packages/quilting/README.md) | `python -m pip install ./packages/quilting` | `adp-quilting capabilities` |
+| [Reconcile multilingual SRT subtitles after a recut](packages/subtitles/README.md) | `python -m pip install ./packages/subtitles` | `adp-subtitles capabilities` |
+| [Compare an MVR lighting design with a venue patch CSV](packages/lighting/README.md) | `python -m pip install ./packages/lighting` | `adp-lighting capabilities` |
+
 ## Domain source distributions
 
-Each domain also has its own source repository with the released code, tests, examples, capability contract and installation guide. These are generated distributions of the same project; source changes and contributions belong in this monorepo. Package names, versions and release archives are unchanged.
+The five packages below also have separate source repositories with release snapshots. The quilt, subtitle and lighting packages live in this monorepo. Submit source changes here for all eight packages.
 
 | Domain | Source repository |
 | --- | --- |

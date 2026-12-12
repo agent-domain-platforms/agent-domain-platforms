@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "domain": "quilting-patterns",
+  "package": "agent-domain-quilting",
+  "version": "0.1.0a1",
+  "license": "Apache-2.0",
+  "status": "alpha",
+  "entrypoint": "adp-quilting",
+  "intent": "Audit assembly, cut and fabric purchase tables. Validate and commit one-size changes without moving the center panel or changing seam allowance.",
+  "runtime": {
+    "python": ">=3.11",
+    "requires_account": false,
+    "needs_network_after_install": false,
+    "dependencies": []
+  },
+  "profile": {
+    "id": "center-panel-grid-eighth-inch-v1",
+    "accepted_input": "UTF-8 JSON with exactly two named sizes, a regular grid of identical rectangular blocks, a centered rectangular panel, a fixed 1/4-inch seam allowance and explicit usable fabric widths.",
+    "units": "Integer eighth-inches. Length and height are parallel to the bolt; width is across it.",
+    "unsupported": [
+      "PDF or image extraction",
+      "quilting-tool native file formats",
+      "multi-piece blocks or curved cuts",
+      "rotation, directional print matching, shrinkage and scrap reuse",
+      "backing, binding and physical sewing verification"
+    ]
+  },
+  "commands": {
+    "capabilities": {
+      "effect": "Read this card."
+    },
+    "audit": {
+      "input": [
+        "pattern file"
+      ],
+      "output": [
+        "valid",
+        "findings",
+        "tables"
+      ],
+      "effect": "Read-only independent cross-check."
+    },
+    "init": {
+      "input": [
+        "pattern file",
+        "operation-id"
+      ],
+      "output": [
+        "revision"
+      ],
+      "effect": "Commit the first valid pattern."
+    },
+    "inspect": {
+      "input": [
+        "ref (optional)"
+      ],
+      "output": [
+        "kind",
+        "ref",
+        "head",
+        "selected",
+        "record"
+      ],
+      "effect": "Read current or historical state."
+    },
+    "propose": {
+      "input": [
+        "base",
+        "size file",
+        "operation-id"
+      ],
+      "output": [
+        "candidate",
+        "base",
+        "changed_size"
+      ],
+      "effect": "Replace one size in a candidate based on the current revision."
+    },
+    "validate": {
+      "input": [
+        "candidate",
+        "operation-id"
+      ],
+      "output": [
+        "validation",
+        "valid",
+        "findings",
+        "tables"
+      ],
+      "effect": "Save validation evidence for this candidate and base."
+    },
+    "select": {
+      "input": [
+        "candidate",
+        "validation",
+        "operation-id"
+      ],
+      "output": [
+        "candidate",
+        "validation",
+        "base"
+      ],
+      "effect": "Select a valid candidate on the current base."
+    },
+    "commit": {
+      "input": [
+        "candidate",
+        "validation",
+        "operation-id"
+      ],
+      "output": [
+        "revision",
+        "parent",
+        "changed_size"
+      ],
+      "effect": "Advance head from the selected candidate."
+    },
+    "status": {
+      "input": [
+        "operation ID"
+      ],
+      "output": [
+        "operation_id",
+        "result or error"
+      ],
+      "effect": "Read a recorded operation receipt."
+    },
+    "export": {
+      "input": [
+        "revision",
+        "operation-id"
+      ],
+      "output": [
+        "artifact",
+        "sha256",
+        "document"
+      ],
+      "effect": "Export verified structured assembly, cut, strip and purchase tables."
+    },
+    "verify-export": {
+      "input": [
+        "export file"
+      ],
+      "output": [
+        "valid",
+        "artifact",
+        "revision"
+      ],
+      "effect": "Recompute the export references and tables independently of local state."
+    }
+  },
+  "operations": {
+    "store": "Place --store PATH before any stateful command.",
+    "retry": "Resend the same command and JSON payload with the same --operation-id to replay the original receipt. A different request needs a different ID."
+  }
+}

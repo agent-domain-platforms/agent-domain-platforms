@@ -1,0 +1,185 @@
+import json
+import zipfile
+from pathlib import Path
+
+import pytest
+
+from agent_domain_subtitles.cli import main
+
+
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
+
+
+@pytest.fixture
+def cli(tmp_path, capsys):
+    state = tmp_path / "review.db"
+
+    def run(action, *arguments, error=None):
+        result = main(["--state", str(state), action, *map(str, arguments)])
+        reply = json.loads(capsys.readouterr().out)
+        if error:
+            assert result == 2
+            assert not reply["ok"]
+            assert reply["error"]["code"] == error
+            return reply["error"]["details"]
+        assert result == 0, reply
+        assert reply["ok"]
+        return reply["result"]
+
+    return run
+
+
+def propose(cli, request="plan", *extra, error=None, cuts=EXAMPLES / "cuts.json",
+            ko=EXAMPLES / "ko.srt", en=EXAMPLES / "en.srt"):
+    return cli("propose", "--request-id", request, "--video-version", "demo-v1",
+               "--ko", ko, "--en", en, "--cuts", cuts, *extra, error=error)
+
+
+def resolve(cli, candidate, request="decide", decisions=EXAMPLES / "decisions.json", **kwargs):
+    return cli("resolve", "--candidate", candidate, "--request-id", request,
+               "--decisions", decisions, **kwargs)
+
+
+def validate(cli, candidate, request="check"):
+    return cli("validate", "--candidate", candidate, "--request-id", request)
+
+
+def commit(cli, candidate, validation, request="commit", **kwargs):
+    return cli("commit", "--candidate", candidate, "--validation", validation,
+               "--request-id", request, **kwargs)
+
+
+def _decide_and_commit(cli):
+    candidate = propose(cli)["candidate_id"]
+    resolved = resolve(cli, candidate)["candidate_id"]
+    evidence = validate(cli, resolved)["validation_id"]
+    return commit(cli, resolved, evidence)["revision_id"]
+
+
+def test_bilingual_review_and_export(cli, tmp_path):
+    plan = propose(cli)
+    assert plan["pending"] == ["ko:3", "ko:5", "en:2", "en:5"]
+    rows = {row["cue_id"]: row for row in plan["rows"]}
+    assert rows["ko:1"]["classification"] == "kept"
+    assert rows["ko:2"]["classification"] == "deleted"
+    assert rows["ko:3"]["classification"] == "boundary"
+    assert rows["ko:3"]["output_time_ms"] is None
+    assert rows["ko:4"]["classification"] == "moved"
+    assert rows["ko:6"]["output_time_ms"] == [5800, 6800]
+    assert rows["en:3"]["output_time_ms"] == [2000, 3600]
+    assert rows["en:5"]["proposed_time_ms"] == [4000, 5800]
+
+    candidate = plan["candidate_id"]
+    pending = validate(cli, candidate, "check-before-review")
+    assert pending["valid"] is False
+    commit(cli, candidate, pending["validation_id"], "premature", error="UNRESOLVED_BOUNDARIES")
+    assert cli("status")["current_revision"] is None
+
+    incomplete = tmp_path / "decisions.json"
+    incomplete.write_text('{"ko:3":"keep"}', encoding="utf-8")
+    resolve(cli, candidate, decisions=incomplete, error="INVALID_DECISIONS")
+    resolved = resolve(cli, candidate)
+    assert resolved["predecessor"] == candidate
+    assert not resolved["pending"]
+    candidate = resolved["candidate_id"]
+    commit(cli, candidate, pending["validation_id"], error="VALIDATION_MISMATCH")
+    evidence = validate(cli, candidate)
+    assert evidence["valid"] is True
+    revision = commit(cli, candidate, evidence["validation_id"])["revision_id"]
+
+    out = tmp_path / "review.zip"
+    export = cli("export", "--request-id", "deliver", "--revision", revision, "--out", out)
+    with zipfile.ZipFile(out) as archive:
+        assert archive.namelist() == ["ko.srt", "en.srt", "review.json"]
+        assert archive.read("ko.srt").decode("utf-8") == (
+            "1\n00:00:01,000 --> 00:00:02,000\n도서관 문이 열립니다.\n\n"
+            "2\n00:00:02,000 --> 00:00:02,500\n오늘 전시는\n이층에서 열립니다.\n\n"
+            "3\n00:00:02,550 --> 00:00:03,100\n계단은 오른쪽에 있습니다.\n\n"
+            "4\n00:00:05,800 --> 00:00:06,800\n관람해 주셔서 감사합니다.\n"
+        )
+        assert archive.read("en.srt").decode("utf-8") == (
+            "1\n00:00:00,900 --> 00:00:01,900\nThe library is opening.\n\n"
+            "2\n00:00:02,000 --> 00:00:03,600\nToday's exhibition is upstairs.\n"
+            "Take the stairs on the right.\n\n"
+            "3\n00:00:04,000 --> 00:00:05,800\nThe exhibition is free.\n\n"
+            "4\n00:00:05,800 --> 00:00:06,500\nThank you for visiting.\n"
+        )
+        report = json.loads(archive.read("review.json"))
+    assert report["rows"] == resolved["rows"]
+    assert report["revision_id"] == revision
+    assert cli("verify", "--artifact", export["artifact_id"], "--bundle", out)["verified"]
+    out.write_bytes(out.read_bytes() + b"extra")
+    cli("verify", "--artifact", export["artifact_id"], "--bundle", out, error="ARTIFACT_MISMATCH")
+
+
+def test_request_replay_and_replan_use_original_clock(cli, tmp_path):
+    revision = _decide_and_commit(cli)
+    original = cli("status", "--request", "plan")["result"]
+    assert propose(cli) == original
+    assert commit(cli, **{
+        "candidate": cli("status", "--ref", revision)["candidate_id"],
+        "validation": cli("status", "--ref", revision)["validation_id"],
+    })["revision_id"] == revision
+    propose(cli, "plan", "--base-revision", revision, error="REQUEST_ID_REUSED")
+    next_plan = propose(cli, "plan-2", "--base-revision", revision)
+    assert next_plan["rows"] == original["rows"]
+    assert next_plan["candidate_id"] != original["candidate_id"]
+    next_resolved = resolve(cli, next_plan["candidate_id"], "decide-2")
+    old_evidence = cli("status", "--ref", revision)["validation_id"]
+    commit(cli, next_resolved["candidate_id"], old_evidence, "bad-commit", error="VALIDATION_MISMATCH")
+    assert cli("status")["current_revision"] == revision
+
+    changed = tmp_path / "changed.srt"
+    changed.write_text("1\n00:00:01,000 --> 00:00:02,000\nChanged\n", encoding="utf-8")
+    propose(cli, "changed", "--base-revision", revision, ko=changed, error="SOURCE_CHANGED")
+
+    next_evidence = validate(cli, next_resolved["candidate_id"], "check-2")["validation_id"]
+    next_revision = commit(cli, next_resolved["candidate_id"], next_evidence, "commit-2")
+    assert next_revision["parent_revision"] == revision
+    commit(cli, next_resolved["candidate_id"], next_evidence, "stale-commit", error="STALE_REVISION")
+    assert cli("status")["current_revision"] == next_revision["revision_id"]
+
+
+def test_export_recovers_from_blocked_delivery(cli, tmp_path):
+    revision = _decide_and_commit(cli)
+    old_file = tmp_path / "occupied.zip"
+    old_file.write_bytes(b"existing file")
+    arguments = ("--request-id", "deliver", "--revision", revision)
+    blocked = cli("export", *arguments, "--out", old_file, error="OUTPUT_EXISTS")
+    assert old_file.read_bytes() == b"existing file"
+
+    out = tmp_path / "review.zip"
+    exported = cli("export", *arguments, "--out", out)
+    assert exported["artifact_id"] == blocked["artifact_id"]
+    expected_bytes = out.read_bytes()
+    assert cli("export", *arguments, "--out", out) == exported
+    assert out.read_bytes() == expected_bytes
+    assert cli("verify", "--artifact", exported["artifact_id"], "--bundle", out)["verified"]
+
+
+def test_reject_invalid_inputs_without_initializing_source(cli, tmp_path):
+    cuts = tmp_path / "invalid-cuts.json"
+    cuts.write_text('[{"start_ms":0,"end_ms":2},{"start_ms":1,"end_ms":3},'
+                    '{"start_ms":9,"end_ms":10}]', encoding="utf-8")
+    propose(cli, cuts=cuts, error="INVALID_CUTS")
+    srt = tmp_path / "invalid.srt"
+    srt.write_text("1\n00:00:01,000 --> 00:00:01,000\nZero duration\n", encoding="utf-8")
+    propose(cli, en=srt, error="INVALID_SRT")
+    cli("status", error="UNKNOWN_WORKSPACE")
+    plan = propose(cli)
+    assert cli("status")["source_id"] == plan["source_id"]
+
+
+def test_adjacent_cuts_and_cue_spanning_multiple_cuts(cli, tmp_path):
+    cuts = tmp_path / "cuts.json"
+    cuts.write_text('[{"start_ms":1000,"end_ms":2000},{"start_ms":2000,"end_ms":3000},'
+                    '{"start_ms":4000,"end_ms":5000}]', encoding="utf-8")
+    track = tmp_path / "test.srt"
+    track.write_bytes(b"\xef\xbb\xbf1\r\n00:00:00,500 --> 00:00:05,500\r\n Line A \r\nLine B\r\n"
+                      b"\r\n2\r\n00:00:01,500 --> 00:00:02,500\r\nLine C\r\n")
+    candidate = propose(cli, cuts=cuts, ko=track, en=track)
+    first, second = candidate["rows"][:2]
+    assert first["classification"] == "boundary"
+    assert first["proposed_time_ms"] == [500, 2500]
+    assert first["source"]["lines"] == [" Line A ", "Line B"]
+    assert second["classification"] == "deleted"

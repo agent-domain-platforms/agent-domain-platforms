@@ -1,0 +1,44 @@
+{
+  "id": "small",
+  "grid": {
+    "columns": 6,
+    "rows": 4
+  },
+  "assembly": {
+    "size_id": "small",
+    "block_count": 20,
+    "panel_count": 1,
+    "finished_width": 384,
+    "finished_height": 192
+  },
+  "cuts": [
+    {
+      "size_id": "small",
+      "piece": "block",
+      "fabric_id": "blocks",
+      "count": 20,
+      "width": 68,
+      "length": 52
+    },
+    {
+      "size_id": "small",
+      "piece": "panel",
+      "fabric_id": "center",
+      "count": 1,
+      "width": 132,
+      "length": 100
+    }
+  ],
+  "purchases": [
+    {
+      "size_id": "small",
+      "fabric_id": "blocks",
+      "length": 288
+    },
+    {
+      "size_id": "small",
+      "fabric_id": "center",
+      "length": 108
+    }
+  ]
+}

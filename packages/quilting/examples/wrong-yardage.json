@@ -1,0 +1,116 @@
+{
+  "id": "center-study",
+  "profile": "center-panel-grid-eighth-inch-v1",
+  "units": "eighth-inch",
+  "seam_allowance": 2,
+  "block": {
+    "fabric_id": "blocks",
+    "width": 64,
+    "height": 48
+  },
+  "panel": {
+    "fabric_id": "center",
+    "width": 128,
+    "height": 96
+  },
+  "fabrics": {
+    "blocks": {
+      "usable_width": 320,
+      "purchase_increment": 36
+    },
+    "center": {
+      "usable_width": 320,
+      "purchase_increment": 36
+    }
+  },
+  "sizes": [
+    {
+      "id": "small",
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "assembly": {
+        "size_id": "small",
+        "block_count": 12,
+        "panel_count": 1,
+        "finished_width": 256,
+        "finished_height": 192
+      },
+      "cuts": [
+        {
+          "size_id": "small",
+          "piece": "block",
+          "fabric_id": "blocks",
+          "count": 12,
+          "width": 68,
+          "length": 52
+        },
+        {
+          "size_id": "small",
+          "piece": "panel",
+          "fabric_id": "center",
+          "count": 1,
+          "width": 132,
+          "length": 100
+        }
+      ],
+      "purchases": [
+        {
+          "size_id": "small",
+          "fabric_id": "blocks",
+          "length": 144
+        },
+        {
+          "size_id": "small",
+          "fabric_id": "center",
+          "length": 108
+        }
+      ]
+    },
+    {
+      "id": "large",
+      "grid": {
+        "columns": 6,
+        "rows": 6
+      },
+      "assembly": {
+        "size_id": "large",
+        "block_count": 32,
+        "panel_count": 1,
+        "finished_width": 384,
+        "finished_height": 288
+      },
+      "cuts": [
+        {
+          "size_id": "large",
+          "piece": "block",
+          "fabric_id": "blocks",
+          "count": 32,
+          "width": 68,
+          "length": 52
+        },
+        {
+          "size_id": "large",
+          "piece": "panel",
+          "fabric_id": "center",
+          "count": 1,
+          "width": 132,
+          "length": 100
+        }
+      ],
+      "purchases": [
+        {
+          "size_id": "large",
+          "fabric_id": "blocks",
+          "length": 432
+        },
+        {
+          "size_id": "large",
+          "fabric_id": "center",
+          "length": 108
+        }
+      ]
+    }
+  ]
+}

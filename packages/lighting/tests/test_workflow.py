@@ -1,0 +1,206 @@
+import csv
+import io
+import json
+import os
+import subprocess
+import sys
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import pytest
+
+from adp_lighting.inputs import InputError, parse_mapping, parse_mvr, parse_patch
+from adp_lighting.reconcile import compare
+
+PACKAGE = Path(__file__).resolve().parents[1]
+EXAMPLES = PACKAGE / "examples"
+
+
+@pytest.fixture(autouse=True)
+def source_on_subprocess_path(monkeypatch):
+    sources = [str(PACKAGE / "src")]
+    if os.environ.get("PYTHONPATH"):
+        sources.append(os.environ["PYTHONPATH"])
+    monkeypatch.setenv("PYTHONPATH", os.pathsep.join(sources))
+
+
+@pytest.fixture
+def cli(tmp_path):
+    def run(command, *flags, code=0):
+        result = subprocess.run(
+            [sys.executable, "-m", "adp_lighting.cli", "--store", str(tmp_path / "store.sqlite"),
+             command, *map(str, flags)],
+            check=False, capture_output=True, encoding="utf-8",
+        )
+        assert result.returncode == code, (result.stdout, result.stderr)
+        return json.loads(result.stdout)
+
+    return run
+
+
+def execute_demo(output):
+    result = subprocess.run(
+        [sys.executable, str(EXAMPLES / "run_demo.py"), str(output)],
+        check=False, capture_output=True, encoding="utf-8",
+    )
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    return json.loads((output / "receipts.json").read_text(encoding="utf-8"))
+
+
+def propose(cli, design, patch, operation_id, *flags):
+    return cli("propose", "--design", design, "--patch", patch,
+               "--operation-id", operation_id, *flags)["candidate"]
+
+
+def validate(cli, candidate, operation_id):
+    return cli("validate", "--candidate", candidate, "--operation-id", operation_id)["validation"]
+
+
+def test_demo_preserves_head_and_verifies_committed_csv(tmp_path):
+    output = tmp_path / "demo"
+    receipts = execute_demo(output)
+    good = json.loads((output / "review-ok.json").read_text(encoding="utf-8"))["report"]
+    blocked = json.loads((output / "review-rejected.json").read_text(encoding="utf-8"))["report"]
+    assert good["counts"] == {"design": 3, "patch": 3, "matched": 3}
+    assert [(issue["previous"], issue["proposed"]) for issue in good["issues"]
+            if issue["code"] == "address_changed"] == [([1, 25], [1, 30])]
+    assert {match["basis"] for match in good["matches"]} == {"uuid", "mapping"}
+    assert {issue["code"] for issue in blocked["issues"]} >= {
+        "duplicate_field_id", "identity_required", "same_design_name",
+        "unknown_design_uuid", "address_conflict", "design_fixture_unpaired",
+    }
+    identity_issue = next(item for item in blocked["issues"] if item["code"] == "identity_required")
+    assert identity_issue["candidate_count"] == 2
+    assert len(blocked["matches"]) == 1
+    assert receipts["retry-commit-ok"]["replayed"] is True
+    assert receipts["retry-commit-rejected"]["replayed"] is True
+    assert receipts["status"]["head"] == receipts["commit-ok"]["revision"]
+    assert receipts["verify-csv"]["rows"] == 3
+    with (output / "handoff.csv").open(encoding="utf-8", newline="") as source:
+        rows = list(csv.DictReader(source))
+    assert [(row["position"], row["universe"], row["address"]) for row in rows] == [
+        ("Front truss", "1", "1"), ("Front truss", "1", "30"), ("Front truss", "2", "1"),
+    ]
+    wrong = output / "wrong.csv"
+    wrong.write_bytes((output / "handoff.csv").read_bytes().replace(b"front-02", b"front-99"))
+    result = subprocess.run(
+        [sys.executable, "-m", "adp_lighting.cli", "--store", str(output / "rig.sqlite"),
+         "verify-csv", "--revision", receipts["commit-ok"]["revision"], "--file", str(wrong)],
+        check=False, capture_output=True, encoding="utf-8",
+    )
+    assert result.returncode == 2
+    assert "record 3 differs" in json.loads(result.stdout)["error"]
+
+
+def test_stale_and_mismatched_validation_and_id_reuse(cli, tmp_path):
+    design = cli("import-mvr", "--file", EXAMPLES / "design.mvr", "--operation-id", "d")["revision"]
+    patch = cli("import-patch", "--file", EXAMPLES / "field-ok.csv", "--operation-id", "p")["revision"]
+    other = tmp_path / "moved.csv"
+    other.write_bytes((EXAMPLES / "field-ok.csv").read_bytes().replace(b",30,8", b",40,8"))
+    moved = cli("import-patch", "--file", other, "--operation-id", "p2")["revision"]
+    options = ("--mapping", EXAMPLES / "mapping.json")
+    first = propose(cli, design, patch, "first", *options)
+    second = propose(cli, design, moved, "second", *options)
+    first_check = validate(cli, first, "check-1")
+    second_check = validate(cli, second, "check-2")
+    refused = cli("commit", "--candidate", first, "--validation", second_check,
+                  "--operation-id", "unequal", code=2)
+    assert "different candidate" in refused["error"]
+    assert cli("status", "--operation-id", "unequal")["receipt"]["ok"] is False
+    commit = cli("commit", "--candidate", first, "--validation", first_check,
+                 "--operation-id", "commit-1")
+    stale = cli("commit", "--candidate", second, "--validation", second_check,
+                "--operation-id", "stale", code=2)
+    assert "Stale" in stale["error"]
+    conflict = cli("commit", "--candidate", second, "--validation", second_check,
+                   "--operation-id", "commit-1", code=2)
+    assert "different request" in conflict["error"]
+    assert cli("status")["head"] == commit["revision"]
+    rebase = propose(cli, design, moved, "rebase", "--base", commit["revision"], *options)
+    recheck = validate(cli, rebase, "new-check")
+    new_commit = cli("commit", "--candidate", rebase, "--validation", recheck,
+                     "--operation-id", "new-commit")
+    assert new_commit["revision"] != commit["revision"]
+    old = cli("export-csv", "--revision", commit["revision"], "--operation-id", "old-artifact")
+    target = tmp_path / "old.csv"
+    for _ in range(2):
+        cli("write-artifact", "--artifact", old["artifact"], "--output", target)
+    cli("verify-csv", "--revision", commit["revision"], "--file", target)
+    previous_bytes = target.read_bytes()
+    newer = cli("export-csv", "--revision", new_commit["revision"], "--operation-id", "new-artifact")
+    cli("write-artifact", "--artifact", newer["artifact"], "--output", target, code=2)
+    assert target.read_bytes() == previous_bytes
+
+
+def test_concurrent_identical_update_has_one_effect(cli):
+    def run(_):
+        return cli("import-mvr", "--file", EXAMPLES / "design.mvr", "--operation-id", "same")
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        a, b = pool.map(run, range(2))
+    assert a["revision"] == b["revision"]
+    assert {a["replayed"], b["replayed"]} == {False, True}
+
+
+def test_explicit_mapping_cannot_override_uuid_or_create_a_duplicate():
+    fixtures = parse_mvr((EXAMPLES / "design.mvr").read_bytes())["fixtures"]
+    patch = parse_patch((EXAMPLES / "field-ok.csv").read_bytes())
+    report = compare(fixtures, patch, {
+        "front-01": fixtures[1]["uuid"], "front-02": fixtures[2]["uuid"],
+    })
+    assert not report["valid"]
+    assert not report["matches"]
+    assert {issue["code"] for issue in report["issues"]} >= {
+        "conflicting_identity", "multiple_fields_for_fixture",
+    }
+
+
+def test_simple_address_formats_and_unpatched_fixture():
+    original = read_scene()
+    data = mvr(original.replace(b"<Address break=\"0\">513</Address>", b"", 1))
+    fixtures = parse_mvr(data)["fixtures"]
+    assert [(row["universe"], row["address"]) for row in fixtures] == [(1, 1), (1, 25), (None, None)]
+
+
+def read_scene():
+    with zipfile.ZipFile(EXAMPLES / "design.mvr") as archive:
+        return archive.read("GeneralSceneDescription.xml")
+
+
+def mvr(xml, extra=None):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("GeneralSceneDescription.xml", xml)
+        if extra:
+            archive.writestr(extra, b"unused")
+    return stream.getvalue()
+
+
+@pytest.mark.parametrize("mutation,error", [
+    (lambda xml: mvr(xml, "../outside"), "unsafe"),
+    (lambda xml: mvr(xml, "generalscenedescription.xml"), "unsafe"),
+    (lambda xml: mvr(xml.replace(b"?>", b"?>\n<!DOCTYPE GeneralSceneDescription []>")), "DTD"),
+    (lambda xml: mvr(xml.decode().encode("utf-16")), "UTF-8"),
+    (lambda xml: mvr(xml.replace(b'verMinor="6"', b'verMinor="5"')), "1.6"),
+    (lambda xml: mvr(xml.replace(b"</Address>", b"</Address><Address>2</Address>", 1)), "breaks"),
+])
+def test_unsupported_or_unsafe_mvr(mutation, error):
+    with pytest.raises(InputError, match=error):
+        parse_mvr(mutation(read_scene()))
+
+
+def test_rejects_out_of_bounds_and_formula_cells_and_duplicate_mapping():
+    source = (EXAMPLES / "field-ok.csv").read_bytes()
+    with pytest.raises(InputError, match="universe boundary"):
+        parse_patch(source.replace(b",30,8", b",511,8"))
+    with pytest.raises(InputError, match="formula"):
+        parse_patch(source.replace(b",Wash,", b",  =1,", 1))
+    with pytest.raises(InputError, match="Duplicate mapping"):
+        parse_mapping(b'{"front-02":"old","front-02":"new"}')
+
+
+def test_capability_card_matches_packaged_copy():
+    assert (PACKAGE / "capabilities.json").read_bytes() == (
+        PACKAGE / "src" / "adp_lighting" / "capabilities.json"
+    ).read_bytes()

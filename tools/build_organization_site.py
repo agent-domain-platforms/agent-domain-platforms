@@ -15,6 +15,9 @@ DOMAINS = (
     ("garment", "garment-patterns", "Garment patterns", "Regenerate FreeSewing Sandy patterns and check seams."),
     ("packaging", "packaging-labels", "Packaging labels", "Edit label copy and check PDF margins and EAN-13."),
     ("stained-glass", "stained-glass-design", "Stained-glass design", "Edit shared seams and check material areas."),
+    ("quilting", f"{ORG}/tree/main/packages/quilting", "Quilt patterns", "Audit cutting counts and material quantities by size."),
+    ("subtitles", f"{ORG}/tree/main/packages/subtitles", "Subtitle recuts", "Retime Korean and English SRT files and review boundary cues."),
+    ("lighting", f"{ORG}/tree/main/packages/lighting", "Stage lighting", "Check MVR fixtures against a venue patch CSV."),
 )
 
 
@@ -33,7 +36,7 @@ def build_files():
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agent Domain Platforms | Organization</title>
-  <meta name="description" content="Source repositories and task guides for five open-source domain libraries.">
+  <meta name="description" content="Source code and task guides for eight open-source domain libraries.">
   <link rel="canonical" href="{ROOT}">
   <style>
     body {{ font: 1rem/1.6 system-ui, sans-serif; color: #18302a; background: #f8fbf9; margin: 0; }}
@@ -50,7 +53,7 @@ def build_files():
 <body>
 <main>
   <h1>Agent Domain Platforms</h1>
-  <p>Five open-source libraries for agents that edit, validate, and export files in specific domains.</p>
+  <p>Eight open-source libraries for agents that edit, validate, and export files in specific domains.</p>
   <p>These experimental alpha releases support limited input formats and operations. Each task guide lists the supported profile, prerequisites, and release archive.</p>
   <ul>
 {entries}

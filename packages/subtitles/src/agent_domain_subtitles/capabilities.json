@@ -1,0 +1,50 @@
+{
+  "$schema_version": 1,
+  "name": "agent-domain-subtitles",
+  "domain_id": "subtitles-recut",
+  "version": "0.1.0a1",
+  "maturity": "alpha",
+  "license": "Apache-2.0",
+  "profile": "ko-en-srt-deletion-v1",
+  "task_intents": [
+    "apply three source-clock deletions to independently segmented Korean and English SRT tracks",
+    "review cues intersecting cut boundaries before committing a paired subtitle revision",
+    "export and verify the subtitles and a source-to-output review table"
+  ],
+  "interface": {
+    "command": "adp-subtitles",
+    "workspace_option": "--state",
+    "response_media_type": "application/json",
+    "success": {"ok": true, "result": "operation-specific object"},
+    "command_error": {"ok": false, "error": {"code": "string", "message": "string", "details": "object"}}
+  },
+  "environment": {
+    "python": ">=3.11",
+    "execution": "local",
+    "state": "SQLite workspace for one source video version and paired tracks",
+    "export_filesystem": "existing output directory on a local filesystem with hard-link support",
+    "runtime_third_party_dependencies": [],
+    "network_or_credentials_required_at_runtime": false
+  },
+  "inputs": {
+    "tracks": {"format": "SRT", "encoding": "UTF-8, optional BOM", "languages": ["ko", "en"]},
+    "cuts": {"count": 3, "coordinates": "sorted nonoverlapping half-open source milliseconds"},
+    "boundary_decisions": {"key": "language:source-cue-number", "values": ["keep", "drop"]},
+    "unsupported": ["audio alignment", "translation", "video editing", "insertions", "reordering", "other subtitle formats", "SRT timestamp extensions"]
+  },
+  "commands": {
+    "capabilities": {"result": "this description"},
+    "propose": {"requires": ["--request-id", "--video-version", "--ko", "--en", "--cuts"], "optional": ["--base-revision"], "returns": ["candidate_id", "source_id", "rows", "pending"]},
+    "resolve": {"requires": ["--request-id", "--candidate", "--decisions"], "returns": ["candidate_id", "predecessor", "rows", "pending"]},
+    "validate": {"requires": ["--request-id", "--candidate"], "returns": ["validation_id", "candidate_id", "valid", "pending"]},
+    "commit": {"requires": ["--request-id", "--candidate", "--validation"], "returns": ["revision_id", "parent_revision", "candidate_id", "validation_id"]},
+    "export": {"requires": ["--request-id", "--revision", "--out"], "returns": ["artifact_id", "revision_id", "sha256", "path"]},
+    "verify": {"requires": ["--artifact", "--bundle"], "returns": ["artifact_id", "revision_id", "verified"]},
+    "status": {"optional": ["--ref", "--request"], "result": "head or exact reference or successful request receipt"}
+  },
+  "outputs": {
+    "bundle": ["ko.srt", "en.srt", "review.json"],
+    "classifications": ["kept", "moved", "deleted", "boundary"],
+    "preservation": ["emitted cues preserve source text and line breaks", "retries use the pinned source clock", "failed commits preserve the current revision"]
+  }
+}
