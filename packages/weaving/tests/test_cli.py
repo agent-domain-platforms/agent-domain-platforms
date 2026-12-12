@@ -16,6 +16,16 @@ PACKAGE = Path(__file__).resolve().parents[1]
 FIXTURE = PACKAGE / "examples" / "repeat-boundary.wif"
 ORIGINAL_DRAWDOWN = [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1], [1, 0, 0, 1]]
 EDITED_DRAWDOWN = [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]]
+WARP_COLORS = b"[WARP COLORS]\n1=1\n2=2\n3=1\n4=2\n"
+WEFT_COLORS = b"[WEFT COLORS]\n1=2\n2=1\n3=2\n4=1\n"
+
+
+def with_complete_color_lists(raw):
+    # A project-authored 4×4 example with all colors explicit and no defaults.
+    raw = raw.replace(b"\r\n", b"\n")
+    raw = raw.replace(b"[CONTENTS]\n", b"[CONTENTS]\nWARP COLORS=true\nWEFT COLORS=true\n")
+    raw = raw.replace(b"\nColor=1\n", b"\n").replace(b"\nColor=2\n", b"\n")
+    return raw.rstrip(b"\n") + b"\n\n" + WARP_COLORS + b"\n" + WEFT_COLORS
 
 
 class WeavingCliTests(unittest.TestCase):
@@ -87,6 +97,53 @@ class WeavingCliTests(unittest.TestCase):
                 self.cli("inspect", "--input", self.source_path, error="UNSUPPORTED_COLOR_RANGE")
                 self.assertEqual(self.source_path.read_bytes(), invalid)
 
+    def test_color_lists_require_complete_coverage_only_when_default_is_absent(self):
+        source = with_complete_color_lists(self.source)
+        warp_header = b"[WARP]\nThreads=4\n"
+        weft_header = b"[WEFT]\nThreads=4\n"
+        self.source_path.write_bytes(source)
+        complete = self.cli("inspect", "--input", self.source_path)["result"]
+        self.assertEqual(complete["domain"]["warp_colors"], [1, 2, 1, 2])
+        self.assertEqual(complete["domain"]["weft_colors"], [2, 1, 2, 1])
+        self.assertNotIn("DEFAULT_COLOR_USED", [entry["code"] for entry in complete["diagnostics"]])
+
+        for axis, header, full, default, other in (
+            ("warp", warp_header, WARP_COLORS, 1, [2, 1, 2, 1]),
+            ("weft", weft_header, WEFT_COLORS, 2, [1, 2, 1, 2]),
+        ):
+            missing_last = full.rsplit(b"4=", 1)[0]
+            sparse_without_default = source.replace(full, missing_last)
+            with self.subTest(axis=axis, default="absent"):
+                self.source_path.write_bytes(sparse_without_default)
+                error = self.cli("inspect", "--input", self.source_path, error="MISSING_FIELD")["error"]
+                self.assertEqual(error["details"], {"section": axis.upper(), "key": "color", "kind": "invalid"})
+            with self.subTest(axis=axis, default=default):
+                self.source_path.write_bytes(sparse_without_default.replace(header, header + f"Color={default}\n".encode()))
+                result = self.cli("inspect", "--input", self.source_path)["result"]
+                self.assertEqual(result["domain"][f"{axis}_colors"], [default, 3 - default, default, default])
+                other_axis = "weft" if axis == "warp" else "warp"
+                self.assertEqual(result["domain"][f"{other_axis}_colors"], other)
+                defaults = [entry for entry in result["diagnostics"] if entry["code"] == "DEFAULT_COLOR_USED"]
+                self.assertEqual(defaults, [{"code": "DEFAULT_COLOR_USED", "section": axis.upper(), "default": default}])
+
+        for invalid, code in (
+            (source.replace(warp_header, warp_header + b"Color=0\n"), "VALUE_OUT_OF_RANGE"),
+            (source.replace(WARP_COLORS, WARP_COLORS.replace(b"4=2\n", b"5=2\n")), "INVALID_COLOR_INDEX"),
+            (source.replace(WEFT_COLORS, WEFT_COLORS.replace(b"4=1\n", b"4=3\n")), "VALUE_OUT_OF_RANGE"),
+            (source.replace(WARP_COLORS, WARP_COLORS + b"02=1\n"), "DUPLICATE_KEY"),
+            (source.replace(b"WARP COLORS=true\n", b"WARP COLORS=false\n"), "CONTENTS_MISMATCH"),
+        ):
+            with self.subTest(code=code):
+                self.assertNotEqual(invalid, source)
+                self.source_path.write_bytes(invalid)
+                self.cli("inspect", "--input", self.source_path, error=code)
+
+        without_developers = source.replace(b"\nDevelopers=Agent Domain Platforms contributors\n", b"\n")
+        self.assertNotEqual(without_developers, source)
+        self.source_path.write_bytes(without_developers)
+        error = self.cli("inspect", "--input", self.source_path, error="MISSING_FIELD")["error"]
+        self.assertEqual(error["details"], {"section": "WIF", "key": "developers", "kind": "invalid"})
+
     def test_rethread_help_with_redirected_cp949_output(self):
         process = subprocess.run(
             [self.entrypoint, "rethread", "--help"],
@@ -102,7 +159,7 @@ class WeavingCliTests(unittest.TestCase):
 
     def test_failed_candidate_then_alternate_commit_and_byte_exact_export(self):
         # Retain BOM, metadata, free-form lines, inline comments and mixed newlines.
-        lines = self.source.replace(b"\r\n", b"\n").splitlines()
+        lines = with_complete_color_lists(self.source).splitlines()
         self.source = b"\xef\xbb\xbf" + b"".join(
             line.replace(b"Repeat boundary", "Répétition".encode()) + (b"\r\n" if index % 2 else b"\n")
             for index, line in enumerate(lines)
@@ -111,6 +168,9 @@ class WeavingCliTests(unittest.TestCase):
         original = self.import_source()
         base = original["ref"]
         repeat_policy = ("--periodic-ends", "--periodic-picks", "--max-float", "2")
+        original_output = self.sandbox / "unmodified.wif"
+        self.operation("export", "export-unmodified", "--ref", base, "--out", original_output)
+        self.assertEqual(original_output.read_bytes(), self.source)
 
         bad = self.operation("patch", "bad-patch", "--ref", base, "--edits", '{"2":1}')["result"]
         failed_evidence = self.verify("bad-check", bad["ref"], *repeat_policy)
@@ -118,8 +178,14 @@ class WeavingCliTests(unittest.TestCase):
         # Treadle 1 ties shaft 4. With this change every pick raises warp 4.
         self.assertIn({"kind": "warp", "side": "face", "thread": 3, "start": 0, "length": None,
                        "wraps": True, "unbound": True}, failed_evidence["data"]["violations"])
-        self.operation("commit", "bad-commit", "--ref", bad["ref"], "--evidence",
-                       failed_evidence["artifact_id"], error="VALIDATION_FAILED")
+        bad_commit_args = ("--ref", bad["ref"], "--evidence", failed_evidence["artifact_id"])
+        failed_commit = self.operation("commit", "bad-commit", *bad_commit_args, error="VALIDATION_FAILED")
+        bad_status = self.cli("status", "--operation-id", "bad-commit")["result"]
+        self.assertEqual(bad_status["state"], "failed")
+        self.assertEqual(bad_status["receipt"], failed_commit)
+        replayed_failure = self.operation("commit", "bad-commit", *bad_commit_args, error="VALIDATION_FAILED")
+        self.assertEqual(replayed_failure, {**failed_commit, "replayed": True})
+        self.assertEqual(self.cli("status", "--operation-id", "bad-commit")["result"], bad_status)
         still_committed = self.cli("inspect", "--draft", original["draft_id"])["result"]
         self.assertEqual(still_committed["ref"], base)
         self.assertEqual(self.source_path.read_bytes(), self.source)

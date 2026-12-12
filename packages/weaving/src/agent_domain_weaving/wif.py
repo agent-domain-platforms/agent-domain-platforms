@@ -279,12 +279,15 @@ def load(raw: bytes) -> Loaded:
         palette.append(tuple(_integer(part.strip(), 'COLOR TABLE', key, 0, 255) for part in parts))
 
     def colors(section: str, count: int) -> tuple[int, ...]:
-        default = _integer(required(section, 'color'), section, 'color', 1, entries)
+        default_token = fields[section].get('color')
+        default = _integer(default_token, section, 'color', 1, entries) if default_token is not None else None
         name = section + ' COLORS'
         mapping = fields.get(name, {})
         if not set(mapping) <= {str(index) for index in range(1, count + 1)}:
             raise Rejected('INVALID_COLOR_INDEX', section=section)
         if len(mapping) < count:
+            if default is None:
+                raise Rejected('MISSING_FIELD', section=section, key='color')
             diagnostics.append({'code': 'DEFAULT_COLOR_USED', 'section': section, 'default': default})
         return tuple(
             _integer(mapping.get(str(index), str(default)), name, str(index), 1, entries)

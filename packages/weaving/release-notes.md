@@ -1,4 +1,8 @@
-# Weaving · 0.1.0a3
+# Weaving · 0.1.0a4
+
+## Alpha 4 changes
+
+The four-shaft WIF profile accepts an omitted `[WARP]` or `[WEFT]` `Color` default when every item on that axis has a valid explicit palette index. A supplied default must remain valid, including when every item is explicitly colored. An absent default with an incomplete list returns `MISSING_FIELD`. The existing profile identifier, workspace schema and operation receipts are retained. Use a fresh operation ID to reevaluate a previously rejected file.
 
 ## Alpha 3 changes
 
@@ -37,9 +41,9 @@ A separate color-range check found that the Alpha 2 wheel accepted `0,2 55` by j
 
 ## Installation
 
-The `0.1.0a3` wheel requires Python 3.10 or newer and has no third-party runtime dependencies. Check the downloaded filename and version against the release manifest and its SHA-256 against `SHA256SUMS` before installing in a virtual environment. [Alpha 3 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl) · [Source archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS)
+The `0.1.0a4` wheel requires Python 3.10 or newer and has no third-party runtime dependencies. For a downloaded archive, check the filename and version against its release manifest and its SHA-256 against that release's `SHA256SUMS` before installing in a virtual environment. [GitHub releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases) · [Local build instructions](README.md#install-and-build)
 
 ```powershell
-python -m pip install --no-index --no-deps ./agent_domain_weaving-0.1.0a3-py3-none-any.whl
+python -m pip install --no-index --no-deps ./agent_domain_weaving-0.1.0a4-py3-none-any.whl
 adp-weaving --version
 ```
