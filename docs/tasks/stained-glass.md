@@ -1,10 +1,10 @@
-# Move a stained-glass shared seam, check material area, and export SVG and DXF
+# Edit a stained-glass seam, check material area, and derive an SVG cut guide
 
 Use `adp-stained-glass` to move the shared seam in a two-piece stained-glass pattern, check how much glass each material uses, and export the accepted panel with piece and material identities.
 
 ## Inputs and limits
 
-The `two-rectilinear-pieces-mm-v1` profile accepts structured JSON in explicit millimetres. Two axis-aligned rectangles tile a rectangular panel along one full-height vertical seam, and material IDs are declared in the input. Supported edits are uniform scaling, moving the seam to an absolute x-coordinate, and assigning a piece to an existing material. Output includes projected areas and explicit-mm SVG and DXF. Choose another route for PDF or arbitrary SVG/DXF input, other panel shapes, curves, holes, new material registration, stock nesting, or fabrication checks.
+The `two-rectilinear-pieces-mm-v1` profile accepts structured JSON in explicit millimetres. Two axis-aligned rectangles tile a rectangular panel along one full-height vertical seam, and material IDs are declared in the input. Supported edits are uniform scaling, moving the seam to an absolute x-coordinate, and assigning a piece to an existing material. Output includes projected design areas, explicit-mm SVG/DXF design drawings, and a separate SVG cut guide with a caller-specified shared-seam gap. Choose another route for PDF or arbitrary SVG/DXF input, other panel shapes, curves, holes, new material registration, stock nesting, DXF cut guides, or fabrication checks.
 
 ## Compose and check the edit
 
@@ -12,17 +12,25 @@ Use `inspect` to obtain the current revision and IDs, then `move-seam` to propos
 
 The CLI connects rectangular geometry, material accounting, and SVG/DXF export. The caller can work with panel references without stitching separate format writers to a custom seam and material model.
 
-## Install the public alpha.3 package
+## Derive a guide without changing the design
 
-Use Python 3.11 or later in a local environment. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS)
+After committing the intended design, call `export-cut-guide --ref REV --gap-mm G --operation-id ID`. The total gap is supplied by the task; the platform does not recommend a process allowance. For a 100 × 60 mm panel with a seam at x = 60 mm, a 2 mm gap gives facing edges at x = 59 and 61 mm. Guide area is 5,880 mm², while `area` still reports the original 6,000 mm² design. The SVG retains the source revision, model hash, piece/material identities, seam and gap. The returned artifact includes its verified digest and independent readback results.
+
+The guide uses `straight-shared-seam-cut-guide-v1` and has a separate identity even for a zero gap. Requests must leave both pieces with positive width and preserve any positive gap at coordinate precision. Reusing the same operation ID and normalized gap replays the original receipt and can restore deleted or altered output. Changing the request requires a new ID. A new request for an old revision is refused; replaying its existing receipt remains possible. [Runnable guide example](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.5/packages/stained-glass/examples/cut-guide.py)
+
+## Install glass 0.1.0a4 from the targeted alpha.5 release
+
+Use Python 3.11 or later in a local environment. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/SHA256SUMS)
 
 ```sh
-python -m pip install ./agent_domain_stained_glass-0.1.0a3-py3-none-any.whl
+python -m pip install ./agent_domain_stained_glass-0.1.0a4-py3-none-any.whl
 adp-stained-glass capabilities
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/stained-glass/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/stained-glass/examples/material-recovery-task.md) · [Platform overview](../platforms/stained-glass.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.5/packages/stained-glass/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.5/packages/stained-glass/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.5/packages/stained-glass/examples/material-recovery-task.md) · [Platform overview](../platforms/stained-glass.md)
 
-## Public consumer evidence
+## Verification and historical consumer evidence
+
+[Targeted alpha.5 verification](../verification-alpha5.md) separates source tests, exact archives, old-state compatibility and public availability. The older alpha.3 archive does not provide cut guides. The optional `skills-v0.1.0` bundle and ezdxf integration retain their alpha.3 installation and evidence; use the archive above for cut guides.
 
 A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic panel task. Independent SVG and DXF parsing confirmed seam location, piece identities, tiling, and per-material areas. An exact export replay also recovered a deleted SVG. [Alpha.3 results](../alpha3-consumer-results.md#results)

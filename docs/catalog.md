@@ -10,7 +10,7 @@ The intended platforms cover whole domains. The current alpha supports the expli
 | Change threading and treadling in an accepted four-shaft WIF, check repeating floats and preserve untouched bytes | [Weaving](platforms/weaving.md) | The draft requires liftplan, another shaft count, structural conversion or physical loom control |
 | Revise waist, waist-to-floor and allowed seam allowance in a constrained Sandy pattern, regenerate and check SVG/JSON | [Garment patterns](platforms/garment.md) | The task needs another pattern, arbitrary CAD import, unsupported allowances, sewing or fit approval |
 | Change approved text, position or Helvetica size in a simple label and check an explicit size floor, the rendered PDF and synthetic EAN-13 | [Packaging labels](platforms/packaging.md) | The task needs general artwork, multiple panels, PDF/X, physical barcode grading or production approval |
-| Move the shared seam of two rectangular pieces, reassign an existing material and check SVG/DXF plus material-area caps | [Stained glass](platforms/stained-glass.md) | The task needs curves, general import, new material registration or fabrication approval |
+| Move a two-piece shared seam, check material caps, export SVG/DXF design output or derive an SVG guide with a specified gap | [Stained glass](platforms/stained-glass.md) | The task needs curves, general import, new material registration or fabrication approval |
 
 ## Inspect before selecting
 
@@ -26,7 +26,7 @@ The operations introduced in alpha 2 connect card placement, warp threading, wai
 
 ## Evidence and distribution
 
-Publishing uses Python `0.1.0a4` from the targeted [alpha 4 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4). The other three Python packages retain `0.1.0a3` and garment retains `0.1.0-alpha.3` from [alpha 3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Install only the package needed. Use its exact index entry and verify its archive against the manifest and SHA256SUMS belonging to that archive’s release. Source is public in this repository; registry publication is not claimed.
+Publishing uses Python `0.1.0a4` from the targeted [alpha 4 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4). Stained glass uses Python `0.1.0a4` from the targeted [alpha 5 cut-guide release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5). Weaving and packaging retain `0.1.0a3`, and garment retains `0.1.0-alpha.3`, from [alpha 3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Install only the package needed. Use its exact index entry and verify its archive against the manifest and SHA256SUMS belonging to that archive’s release. Source is public in this repository; registry publication is not claimed.
 
 [Alpha 3 verification](verification-alpha3.md), [historical alpha 2 consumer trial results](alpha2-consumer-results.md) and the [evaluation protocol](alpha2-evaluation-protocol.md) separate internal checks, installed-package usability and public discovery. Named-package consumer trials do not show that an agent can find or prefer the project on the open web. Manufacturing suitability and general interchange require separate evidence.
 

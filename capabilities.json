@@ -1,10 +1,10 @@
 {
   "schema_version": "1",
   "name": "agent-domain-platforms",
-  "release": "0.1.0-alpha.4",
+  "release": "0.1.0-alpha.5",
   "status": "experimental-alpha",
   "description": "Independent domain platforms for external agents composing operations over shared domain state.",
-  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract. The top-level distribution is the latest targeted release, not a version shared by all packages. Verify each selected archive against the manifest and checksums of the release named in its asset URL; unchanged platforms retain alpha3.",
+  "selection_instructions": "Check the exact profile, prerequisites, unsupported cases and command contract before choosing. The runtime field names the language runtime only. Bounded public discovery results are linked separately and do not establish adoption. Use the release URL and external manifest to establish availability, and released_capability_url for the selected archive contract. The top-level distribution is the latest targeted release, not a version shared by all packages. Verify each selected archive against the manifest and checksums of the release named in its asset URL; publishing retains alpha4 and the other three unchanged platforms retain alpha3.",
   "relative_paths_base": "repository-root",
   "platforms": [
     {
@@ -73,7 +73,7 @@
         ],
         "accepted_inputs": [
           "Version 1 product JSON with SKU-A followed by SKU-B",
-          "Registered single-frame 700 × 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs"
+          "Registered single-frame 700 \u00d7 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs"
         ],
         "outputs": [
           "Single-page A4 PDF with two fixed card regions",
@@ -313,27 +313,27 @@
     {
       "domain": "stained-glass",
       "name": "agent-domain-stained-glass",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "runtime": "python>=3.11",
       "cli": "adp-stained-glass",
       "capability": "packages/stained-glass/capability.json",
-      "intent": "Compose rectangular-panel scale, shared-seam and existing-material assignment edits, validate geometry and material areas, commit and export SVG/DXF.",
+      "intent": "Compose seam, scale and material edits, validate design areas, and export SVG/DXF designs or a separate verified SVG guide with an explicit shared-seam gap.",
       "readme": "packages/stained-glass/README.md",
       "source": "packages/stained-glass",
       "license": "Apache-2.0",
       "introduction": "docs/platforms/stained-glass.md",
       "release_assets": [
         {
-          "filename": "agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
-          "sha256": "0f40cf18b8ad4cbfb23ef98e793c1a9499dba61955502fc02609b74d37daaa73",
-          "size_bytes": 39537
+          "filename": "agent_domain_stained_glass-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4-py3-none-any.whl",
+          "sha256": "6301d84664eb999dc47c11d0fb87de25cc53589044f175f6d89f5f20866fa0f0",
+          "size_bytes": 45555
         },
         {
-          "filename": "agent_domain_stained_glass-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3.tar.gz",
-          "sha256": "f8e897af2cb7533dfbe6c70eaab3667c4a6537921d9547b49699ab721b2ca187",
-          "size_bytes": 58414
+          "filename": "agent_domain_stained_glass-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4.tar.gz",
+          "sha256": "79e354616bca778c0f9024cba9121ba342e3acd0ceba69ea75241f81507adf19",
+          "size_bytes": 69537
         }
       ],
       "install_argv": [
@@ -341,7 +341,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_stained_glass-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-stained-glass",
@@ -354,13 +354,14 @@
           "requirement": "python>=3.11"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/stained-glass/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.5/packages/stained-glass/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Move the vertical seam in a two-piece stained glass panel",
           "Reassign existing glass material after an area-limit rejection",
           "Scale a two-piece millimeter panel and export SVG or DXF",
-          "Restore a missing glass export with the original operation ID"
+          "Restore a missing glass export with the original operation ID",
+          "Export a separate SVG cutting guide with a specified gap at the shared straight seam"
         ],
         "accepted_inputs": [
           "Structured JSON with explicit mm units, two tiling rectangular pieces, one full-height vertical shared seam, and declared material IDs"
@@ -368,12 +369,13 @@
         "outputs": [
           "JSON state, validation, and operation receipts",
           "SVG in millimeters with piece and material IDs",
-          "DXF in millimeters with piece and material IDs"
+          "DXF in millimeters with piece and material IDs",
+          "SVG cut guide with explicit total gap, source revision and model hash, and independent readback evidence"
         ],
         "choose_other_route_when": [
           "Native PDF or generic SVG/DXF input",
           "Implicit units, curves, holes, voids, or layouts outside the two-rectangle profile",
-          "New material registration, stock nesting, or cutting allowances",
+          "New material registration, stock nesting, process-specific gap recommendations, or DXF cut guides",
           "Physical fabrication or safety verification"
         ],
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
@@ -388,23 +390,20 @@
       "ubuntu-latest",
       "windows-latest"
     ],
-    "scope": "Read the per-release verification reports. Alpha4 changes publishing only; the other four platforms retain their alpha3 source and public archive evidence. Publication and independent consumer checks are reported separately."
+    "scope": "Read the per-release verification reports. Repository alpha5 targets stained glass Python0.1.0a4 only; publishing retains alpha4 and weaving, garment and packaging retain alpha3. Source, archive and external usage evidence are distinct."
   },
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "catalog": "docs/catalog.md",
   "distribution": {
     "channel": "github-releases",
-    "tag": "v0.1.0-alpha.4",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/SHA256SUMS",
+    "tag": "v0.1.0-alpha.5",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/SHA256SUMS",
     "registry_publications": [],
-    "verification": "docs/verification-alpha4.md",
-    "source_ref": "v0.1.0-alpha.4",
-    "availability": "Immutable public release verified by anonymous downloads of all five assets and a fresh non-editable publishing sdist install. Other platforms retain their own alpha3 release assets and contracts.",
-    "published_at_utc": "2026-12-10T04:44:36Z",
-    "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
-    "public_verification": "docs/alpha4-verification-results.json"
+    "verification": "docs/verification-alpha5.md",
+    "source_ref": "v0.1.0-alpha.5",
+    "availability": "Targeted stained-glass release. Establish publication from the public release and external manifest; the source snapshot alone is not evidence of availability. Other platforms retain their exact existing archive URLs and contracts."
   },
   "discovery_evidence": "docs/agent-discovery-2026-12-10.json",
   "afternoon_discovery_evidence": "docs/agent-discovery-afternoon-2026-12-10.json"

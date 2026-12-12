@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "scope": "Targeted glass0.1.0a4 in central alpha5; four unchanged packages retain exact prior assets.",
+  "publication_status": "Not established by this source snapshot; see live main-branch record and public release.",
+  "package_source_commit": "3027295cfca3a39501c2579655111ed67c584bd4",
+  "archive_audit": {
+    "exact_git_payloads": true,
+    "wheel_source_files": 9,
+    "sdist_source_files": 20,
+    "tests_and_examples_included": true
+  },
+  "assets": [
+    {
+      "filename": "agent_domain_stained_glass-0.1.0a4-py3-none-any.whl",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4-py3-none-any.whl",
+      "sha256": "6301d84664eb999dc47c11d0fb87de25cc53589044f175f6d89f5f20866fa0f0",
+      "size": 45555
+    },
+    {
+      "filename": "agent_domain_stained_glass-0.1.0a4.tar.gz",
+      "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4.tar.gz",
+      "sha256": "79e354616bca778c0f9024cba9121ba342e3acd0ceba69ea75241f81507adf19",
+      "size": 69537
+    }
+  ],
+  "actual_old_state_handoff": {
+    "status": "passed",
+    "old_archive_sha256": "0f40cf18b8ad4cbfb23ef98e793c1a9499dba61955502fc02609b74d37daaa73",
+    "new_version": "0.1.0a4",
+    "old_record_count": 3,
+    "old_receipt_count": 3,
+    "old_records_byte_preserved": true,
+    "old_svg_dxf_reuse_and_corruption_recovery": true,
+    "independent_xml_expected_gaps_mm": [
+      0,
+      2,
+      4
+    ],
+    "guide_area_2mm": 5880,
+    "original_design_area_mm2": 6000,
+    "normalized_replay": true,
+    "conflicting_id_rejected": true,
+    "invalid_or_collapsed_gap_rejected": true,
+    "stale_new_request_rejected": true,
+    "historical_receipt_file_recovery": true,
+    "historical_artifact_current": false,
+    "source_revision": "rev_d4f793bdd240c6caac51af3441ed5201df1e3458e0155881ef03777f7b674ca3",
+    "new_head": "rev_1aca87e4ac1ff57bd742e9589d3e8865f3f027746275eeef30782af581982d00",
+    "provenance": {
+      "version": "0.1.0a4",
+      "module_location": "separate virtual environment site-packages",
+      "editable": false
+    },
+    "installed_capability_matches": true,
+    "scope": "Maintainer CLI/archive integration on synthetic input; not external use, discovery or physical fabrication."
+  },
+  "external_usage_verified": false,
+  "physical_fabrication_verified": false,
+  "final_wheel_regression": {
+    "environment": "Windows Python3.12, separate non-editable wheel environment",
+    "command": "ADP_STAINED_GLASS_TEST_INSTALLED=1 python -B -m unittest discover -s tests -v",
+    "tests": 24,
+    "failures": 0,
+    "skips": 5,
+    "skip_scope": "POSIX FIFO and unavailable Windows symlink subcases",
+    "log_sha256": "e1a1e5fb0a247720723228777ee06e091ab3e7b139d3163356ef43f38d6c99fe"
+  }
+}
