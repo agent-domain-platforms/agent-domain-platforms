@@ -529,14 +529,14 @@
       "source_distribution": {
         "domain": "stained-glass",
         "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "65ef787c9a6c99609dcdcfe8220828d7959f8676",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/65ef787c9a6c99609dcdcfe8220828d7959f8676/source-manifest.json",
+        "commit": "7b2b1158fc5dff380baa327739e2dbf33125ebf2",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7b2b1158fc5dff380baa327739e2dbf33125ebf2/source-manifest.json",
         "canonical_source": {
-          "tag": "v0.1.0-alpha.3",
-          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+          "tag": "v0.1.0-alpha.5",
+          "commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
           "path": "packages/stained-glass"
         },
-        "description": "Python CLI for two-rectangle stained-glass panels. Edit shared seams and material areas, export SVG/DXF, and independently read native DXF entities with ezdxf.",
+        "description": "CLI for two-piece stained-glass panels: compose seam and material edits, check design areas, export SVG/DXF, or derive a verified SVG cut guide with an explicit shared-seam gap.",
         "topics": [
           "stained-glass",
           "svg",

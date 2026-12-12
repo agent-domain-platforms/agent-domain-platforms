@@ -13,3 +13,9 @@ A real state was created with the previously verified immutable alpha.3 wheel, i
 The exact source commit must pass the repository's Ubuntu and Windows workflow before release publication. Its run URL and source SHA belong in the external manifest; a source snapshot cannot contain its own final commit or archive hash. Public download and installation checks are added to the live record after publication. Local compatibility evidence does not establish those later steps.
 
 The optional `skills-v0.1.0` bundle and the existing ezdxf integration retain their alpha.3 install pins and evidence. They do not expose the new guide command. The current task page and machine-readable index identify the required alpha.5 release archive.
+
+## Published release and independent installation
+
+The immutable targeted release was published at **2026-12-12 09:31:43 KST**, from source `5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb`. [Exact-source CI](https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48905815287) passed on Ubuntu and Windows. All five public assets were downloaded without GitHub credentials and matched the frozen bytes, manifest and checksums. A fresh non-editable public-wheel environment reported the tagged capability and passed dependency checks and the 2 mm guide example. The exact sdist was separately installed and exercised before publication; its public bytes matched that tested archive.
+
+The [glass source distribution](https://github.com/agent-domain-platforms/stained-glass-design) was refreshed from the immutable alpha.5 source and audited against its manifest. Anonymous requests confirmed the published README and source manifest. These five asset downloads and the consumer examples are maintainer verification, not external usage or autonomous discovery.

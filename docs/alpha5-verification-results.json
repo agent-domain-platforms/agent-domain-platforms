@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "Targeted glass0.1.0a4 in central alpha5; four unchanged packages retain exact prior assets.",
-  "publication_status": "Not established by this source snapshot; see live main-branch record and public release.",
+  "publication_status": "published_and_publicly_verified",
   "package_source_commit": "3027295cfca3a39501c2579655111ed67c584bd4",
   "archive_audit": {
     "exact_git_payloads": true,
@@ -64,5 +64,119 @@
     "skips": 5,
     "skip_scope": "POSIX FIFO and unavailable Windows symlink subcases",
     "log_sha256": "e1a1e5fb0a247720723228777ee06e091ab3e7b139d3163356ef43f38d6c99fe"
+  },
+  "release": {
+    "id": 479021916,
+    "tag_name": "v0.1.0-alpha.5",
+    "html_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5",
+    "published_at": "2026-12-12T00:31:43Z",
+    "immutable": true,
+    "prerelease": true,
+    "draft": false
+  },
+  "source_commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
+  "hosted_ci": {
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48905815287",
+    "headSha": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
+    "status": "completed",
+    "conclusion": "success",
+    "workflowName": "Package checks and release archives",
+    "jobs": [
+      {
+        "name": "verify (ubuntu-latest)",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48905815287/job/150408316113",
+        "conclusion": "success"
+      },
+      {
+        "name": "verify (windows-latest)",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48905815287/job/150408316577",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "source_archive": {
+    "source_commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
+    "source_files": 248,
+    "exact_git_payloads": true,
+    "domain": "source",
+    "filename": "agent-domain-platforms-0.1.0-alpha.5-source.zip",
+    "path": "artifacts/release-alpha5/agent-domain-platforms-0.1.0-alpha.5-source.zip",
+    "size": 766299,
+    "sha256": "2acc1d188e9f562d0c75778bd169eb3d30376157aae9a43361a2761e4e61cbb4",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent-domain-platforms-0.1.0-alpha.5-source.zip"
+  },
+  "public_downloads": {
+    "status": "passed",
+    "observed_at": "2026-12-12T00:32:12.158958+00:00",
+    "authentication": "No Authorization header or GitHub credentials",
+    "source_commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
+    "assets": [
+      {
+        "filename": "agent_domain_stained_glass-0.1.0a4-py3-none-any.whl",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4-py3-none-any.whl",
+        "size": 45555,
+        "sha256": "6301d84664eb999dc47c11d0fb87de25cc53589044f175f6d89f5f20866fa0f0",
+        "http_status": 200
+      },
+      {
+        "filename": "agent_domain_stained_glass-0.1.0a4.tar.gz",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4.tar.gz",
+        "size": 69537,
+        "sha256": "79e354616bca778c0f9024cba9121ba342e3acd0ceba69ea75241f81507adf19",
+        "http_status": 200
+      },
+      {
+        "filename": "agent-domain-platforms-0.1.0-alpha.5-source.zip",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent-domain-platforms-0.1.0-alpha.5-source.zip",
+        "size": 766299,
+        "sha256": "2acc1d188e9f562d0c75778bd169eb3d30376157aae9a43361a2761e4e61cbb4",
+        "http_status": 200
+      },
+      {
+        "filename": "release-manifest.json",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/release-manifest.json",
+        "size": 5904,
+        "sha256": "a3a97393752ec2e5b22b51d5d17ef088240bd6bcb7ee41f868131bf9da88ce03",
+        "http_status": 200
+      },
+      {
+        "filename": "SHA256SUMS",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/SHA256SUMS",
+        "size": 428,
+        "sha256": "99cb790daccf8bcd76e457c1ddee815e0d217393502afe42cdbe9b9e071c012b",
+        "http_status": 200
+      }
+    ],
+    "tagged_capability_matches": true,
+    "checksums_match": true,
+    "internal_downloads": 5,
+    "external_usage": false
+  },
+  "public_wheel_install": {
+    "status": "passed",
+    "version": "0.1.0a4",
+    "provenance": "fresh non-editable installation of anonymously downloaded public wheel",
+    "capability_matches_tag": true,
+    "pip_check": "No broken requirements found.",
+    "example_area_mm2": 5880,
+    "example_svg_sha256": "426f01709bf775180eb91ad339a0d51275be778074994e01ae649885655f837d",
+    "external_usage": false
+  },
+  "exact_local_sdist_install": {
+    "status": "passed",
+    "version": "0.1.0a4",
+    "provenance": "separate sdist installation site-packages, non-editable",
+    "capability_matches": true,
+    "pip_check": "No broken requirements found.",
+    "example_area_mm2": 5880,
+    "example_svg_sha256": "426f01709bf775180eb91ad339a0d51275be778074994e01ae649885655f837d",
+    "sdist_sha256": "79e354616bca778c0f9024cba9121ba342e3acd0ceba69ea75241f81507adf19"
+  },
+  "domain_distribution": {
+    "status": "passed",
+    "repository_commit": "7b2b1158fc5dff380baa327739e2dbf33125ebf2",
+    "manifest_url": "https://raw.githubusercontent.com/agent-domain-platforms/stained-glass-design/7b2b1158fc5dff380baa327739e2dbf33125ebf2/source-manifest.json",
+    "anonymous_manifest_and_readme_match": true,
+    "verified_at": "2026-12-12T00:34:08.520001+00:00"
   }
 }

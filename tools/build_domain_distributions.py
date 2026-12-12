@@ -14,13 +14,15 @@ DEFAULT_OUTPUT = ROOT / ".release-validation/unassisted-recovery/distributions"
 REPOSITORY = "https://github.com/agent-domain-platforms/agent-domain-platforms"
 ALPHA3 = "v0.1.0-alpha.3"
 ALPHA4 = "v0.1.0-alpha.4"
+ALPHA5 = "v0.1.0-alpha.5"
 SKILLS_TAG = "skills-v0.1.0"
 PINS = {
     ALPHA3: "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
     ALPHA4: "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+    ALPHA5: "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
     SKILLS_TAG: "026b0847252082622b36f1b39b4092cc54f06636",
 }
-CATALOG_TAG = ALPHA4
+CATALOG_TAG = ALPHA5
 DOMAINS = {
     "publishing": {
         "repo": "publishing-pdf",
@@ -98,7 +100,7 @@ DOMAINS = {
     "stained-glass": {
         "repo": "stained-glass-design",
         "title": "Stained-glass panel geometry, material area and SVG/DXF export",
-        "tag": ALPHA3,
+        "tag": ALPHA5,
         "skill": "stained-glass-panels",
         "integration": "ezdxf-stained-glass",
         "integration_title": "Native ezdxf entity and material-area readback",
@@ -106,13 +108,15 @@ DOMAINS = {
             "Edit a two-piece rectangular stained-glass panel in millimetres. "
             "Scale the panel, move its full-height vertical seam, reassign an "
             "existing material, and check coverage and material areas before "
-            "exporting to SVG or DXF."
+            "exporting SVG/DXF designs or deriving a separate SVG cut guide "
+            "with an explicit shared-seam gap."
         ),
         "workflows": (
             "Move the seam, inspect material area overages, and reassign an existing material on the candidate before validating and committing.",
             "Export to SVG and DXF, check delivery status, and retry the original export operation to recover a missing or altered file.",
+            "Derive an SVG shared-seam cut guide from the committed design, verify the requested gap, and recover its immutable receipt and file.",
         ),
-        "runtime_note": "Use Python 3.11 or newer with the geometry and DXF dependencies.",
+        "runtime_note": "Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional Skill remains pinned to alpha3; use the glass0.1.0a4 archive above for export-cut-guide.",
     },
 }
 

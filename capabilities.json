@@ -403,7 +403,10 @@
     "registry_publications": [],
     "verification": "docs/verification-alpha5.md",
     "source_ref": "v0.1.0-alpha.5",
-    "availability": "Targeted stained-glass release. Establish publication from the public release and external manifest; the source snapshot alone is not evidence of availability. Other platforms retain their exact existing archive URLs and contracts."
+    "availability": "Immutable public targeted glass release verified by anonymous downloads of all five assets and a fresh non-editable public wheel install. Publishing retains alpha4; weaving, garment and packaging retain alpha3.",
+    "published_at_utc": "2026-12-12T00:31:43Z",
+    "source_commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
+    "public_verification": "docs/alpha5-verification-results.json"
   },
   "discovery_evidence": "docs/agent-discovery-2026-12-10.json",
   "afternoon_discovery_evidence": "docs/agent-discovery-afternoon-2026-12-10.json"
