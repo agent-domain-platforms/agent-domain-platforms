@@ -13,7 +13,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/publishing"
       },
-      "description": "Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.",
+      "description": "Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.",
       "topics": [
         "pdf",
         "pdf-generation",
@@ -37,7 +37,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/weaving"
       },
-      "description": "Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.",
+      "description": "Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.",
       "topics": [
         "weaving",
         "wif",
@@ -60,7 +60,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/garment"
       },
-      "description": "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
+      "description": "Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
       "topics": [
         "sewing-pattern",
         "patternmaking",
@@ -85,7 +85,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/packaging"
       },
-      "description": "Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
+      "description": "Edit an approved SVG label and verify the rendered PDF. Decode EAN-13, measure barcode quiet zones and check the copy and barcode for two separate SKU variants.",
       "topics": [
         "packaging",
         "svg",
@@ -111,7 +111,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/stained-glass"
       },
-      "description": "Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.",
+      "description": "Check a stained glass panel in millimetres, split rectangular pieces and verify SVG and DXF exports. Inspect straight paths, open ends and scale in vector PDF patterns.",
       "topics": [
         "stained-glass",
         "svg",
@@ -134,7 +134,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/quilting"
       },
-      "description": "Recalculate cuts, assembly counts and purchases from a new quilt grid. Extract cutting rows from a text PDF with page and line evidence for review.",
+      "description": "Audit a quilt pattern by size. Check a cutting list, block counts and fabric yardage, resize one grid without changing the other size and review rows from a text PDF.",
       "topics": [
         "quilting",
         "quilt",
@@ -158,7 +158,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/subtitles"
       },
-      "description": "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.",
+      "description": "Retime Korean and English SRT subtitles after multiple video cuts. Review cues crossing deleted intervals, import single-source 25 fps CMX 3600 EDL files and diagnose timing drift.",
       "topics": [
         "subtitles",
         "srt",
@@ -183,7 +183,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/lighting"
       },
-      "description": "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
+      "description": "Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
       "topics": [
         "stage-lighting",
         "lighting-design",

@@ -9,9 +9,9 @@
 - [Check Sandy waistband height and export three skirt sizes](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/)
 - [Inspect EAN-13 quiet zones and generate two approved SKU labels](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/)
 - [Inspect vector PDF paths and split rectangular stained-glass pieces](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/)
-- [Resize a quilt grid and check cutting rows against a text PDF](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/)
-- [Retime SRT tracks from video cuts and diagnose subtitle drift](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/)
-- [Reconcile Patch2PDF and MVR fixtures and check GDTF channel widths](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/)
+- [Audit a quilt cutting list and fabric yardage by size](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/)
+- [Retime Korean and English SRT subtitles after video cuts](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/)
+- [Compare an MVR lighting design with a DMX patch CSV](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/)
 
 ## Existing-tool examples
 

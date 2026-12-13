@@ -3,6 +3,7 @@
 import argparse
 import json
 import posixpath
+import re
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -352,6 +353,31 @@ footer { border-top: 1px solid #c9d4cc; font-size: .9rem; }
 """
 
 
+# Task terms used by the public repository search checks. A release summary
+# can change, but should keep the input formats and work people search for.
+SEARCH_TERMS = {
+    "publishing": "typst pdf catalog",
+    "weaving": "wif weaving drawdown",
+    "garment": "freesewing sandy skirt",
+    "packaging": "svg label ean-13",
+    "stained-glass": "stained glass dxf",
+    "quilting": "quilt pattern cutting yardage",
+    "subtitles": "srt subtitles cuts retime",
+    "lighting": "mvr dmx patch csv",
+}
+
+
+def check_repository_description(distribution):
+    domain = distribution["domain"]
+    description = distribution["description"].casefold()
+    missing = [
+        term for term in SEARCH_TERMS[domain].split()
+        if not re.search(r"\b" + re.escape(term) + r"\b", description)
+    ]
+    if missing:
+        raise ValueError(f"{domain}: missing repository task terms {', '.join(missing)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check that the committed site matches the generated files")
@@ -360,6 +386,8 @@ def main():
     index = json.loads((ROOT / "capabilities.json").read_text(encoding="utf-8-sig"))
     distribution_index = json.loads((ROOT / "domain-distributions.json").read_text(encoding="utf-8"))
     distributions = {item["domain"]: item for item in distribution_index["repositories"]}
+    for distribution in distributions.values():
+        check_repository_description(distribution)
     for item in index["platforms"]:
         source = item["source_distribution"]
         if source.get("kind") == "monorepo":
