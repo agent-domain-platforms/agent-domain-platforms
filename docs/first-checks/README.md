@@ -13,6 +13,12 @@ Pick the row that fits your input. Each guide shows the required files, the inst
 | [An editable SVG and approval data](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files) | Copy, text fields and label geometry before proofing | [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json) |
 | [A straight-line vector PDF](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files) | Closed outlines, open paths and reference dimensions | [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json) |
 
+## Three checks that change the decision
+
+- [Count a float across the repeat](weaving-repeat/README.md) in an eight-shaft WIF. A finite check passes while the repeated draft exceeds the limit.
+- [Compare planned bouts with a 72-end draft](weaving-bouts/README.md). The WIF supplies a total. The person winding the warp supplies the planned counts.
+- [Check an SVG scale box](garment-scale/README.md). An unchanged page size can hide a halved reference rectangle.
+
 ## Before using a file
 
 1. Read the supported inputs and the limits in the guide. Follow the setup link to install the required version in an approved environment.

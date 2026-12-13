@@ -238,7 +238,8 @@
         "writes": "Creates a local catalog-preview workspace. A passing init stores revision 0 and its checked PDF in the workspace database. The input JSON stays unchanged.",
         "limit": "Use fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
-      }
+      },
+      "additional_checks": []
     },
     {
       "domain": "weaving",
@@ -484,7 +485,37 @@
         "writes": "Inspect writes nothing. Import and verify store the source revision, drawdown, float report, and receipts in the new local SQLite workspace. The source WIF stays unchanged.",
         "limit": "Accepts 4 or 8 shafts and 1 to 8 treadles, with one shaft per warp end and one treadle per pick. Use a compatible editor for liftplans, multiple assignments, or other loom profiles. Check physical weaving and loom control separately.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
-      }
+      },
+      "additional_checks": [
+        {
+          "title": "What happens when a six-pick repeat starts over?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/eight-shaft-seam.wif",
+              "sha256": "d9101ba20014171665fba3c2284bf81b43219ac79109fe4bc67d01f0cb6306c3"
+            }
+          ]
+        },
+        {
+          "title": "Will the planned warp bouts cover all 72 ends?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/eight-shaft-72-ends.wif",
+              "sha256": "767dd5111bdf24953f0e22f3926c18db5e119c0cf180f6fbaf7f3b0739fee811"
+            },
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/eight-shaft-missing-end.wif",
+              "sha256": "83b6e88c907b2d04f04e6cc7e3b8b0d81be4f8a3b10c112522b041c2e8e523f2"
+            }
+          ]
+        }
+      ]
     },
     {
       "domain": "garment",
@@ -744,7 +775,16 @@
         "writes": "Init saves a validated starting revision and measurements in the new local my-sandy-state.json. Inspect reads state. The input JSON is preserved.",
         "limit": "Only the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
-      }
+      },
+      "additional_checks": [
+        {
+          "title": "Why can the scale box shrink when the page size stays the same?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/verification.json",
+          "files": []
+        }
+      ]
     },
     {
       "domain": "packaging",
@@ -968,7 +1008,8 @@
         "writes": "Use a new refill-intake directory. The import stores the source, approval spec, and receipt in local state and leaves both input files untouched. These commands create no PDF.",
         "limit": "Use an editable source SVG for this profile. If you only have a final PDF, need outlined text or an arbitrary die shape, or need spot-color or physical print checks, use a separate preflight workflow.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
-      }
+      },
+      "additional_checks": []
     },
     {
       "domain": "stained-glass",
@@ -1215,7 +1256,8 @@
         "writes": "Prints a JSON report to stdout. The command preserves the PDF bytes and creates no project store.",
         "limit": "Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
-      }
+      },
+      "additional_checks": []
     },
     {
       "domain": "quilting",
@@ -1442,7 +1484,8 @@
         "writes": "Both commands print read-only JSON reports to stdout and preserve the input files. No store is required.",
         "limit": "The JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
-      }
+      },
+      "additional_checks": []
     },
     {
       "domain": "subtitles",
@@ -1671,7 +1714,8 @@
         "writes": "The proposal and request receipt are saved to the local SQLite workspace. The SRTs and cuts JSON are preserved. Neither command commits a revision or exports subtitles.",
         "limit": "Use known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
-      }
+      },
+      "additional_checks": []
     },
     {
       "domain": "lighting",
@@ -1900,7 +1944,8 @@
         "writes": "Use a fresh lighting-check.sqlite path. Imports store local snapshots and receipts without editing either input or committing a handoff.",
         "limit": "This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
-      }
+      },
+      "additional_checks": []
     }
   ],
   "integration_examples": [

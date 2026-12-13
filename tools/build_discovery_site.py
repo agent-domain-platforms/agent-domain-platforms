@@ -13,6 +13,7 @@ from markdown import Markdown
 from markdown.treeprocessors import Treeprocessor
 
 import first_checks
+import observed_checks
 import workflow_examples
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,7 +85,7 @@ def task_guide(domain):
 
 
 def write(path, content):
-    OUTPUTS[path] = content.encode("utf-8")
+    OUTPUTS[path] = content if isinstance(content, bytes) else content.encode("utf-8")
 
 
 def json_text(value):
@@ -195,12 +196,16 @@ def write_task(platform, skill_ref):
     url = f"{BASE}tasks/{domain}/"
     example, evidence = workflow_examples.example_for(platform, BASE)
     intake = first_checks.first_check(platform, REPO, BASE)
+    notes = observed_checks.build_notes(domain, BASE, render_guide, page, write)
+    links = "".join(f'<li><a href="{escape(n["url"])}">{escape(n["title"])}</a></li>' for n in notes)
     write(f"tasks/{domain}/first-check.json", json_text(intake) + "\n")
     write(f"tasks/{domain}/result.json", json_text(evidence) + "\n")
-    body = "\n".join((
+    body = "\n".join(filter(None, (
         '<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a></p>',
-        workflow_examples.render_example(example, domain), first_checks.render(intake), body,
-    ))
+        workflow_examples.render_example(example, domain),
+        f'<h2>More checks you can reproduce</h2><ul>{links}</ul>' if notes else "",
+        first_checks.render(intake), body,
+    )))
     skill = skill_data(domain, skill_ref) if domain in SKILLS else None
     app = {
         "@context": "https://schema.org",
@@ -248,7 +253,8 @@ def write_task(platform, skill_ref):
     )
     content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
-    return {**task_entry(platform, title, url, skill), "worked_example": example, "first_check": intake}
+    return {**task_entry(platform, title, url, skill), "worked_example": example,
+            "first_check": intake, "additional_checks": notes}
 
 
 def write_home(entries):
@@ -340,6 +346,10 @@ def write_indexes(index, entries, integrations):
         "",
         *(f"- [{entry['title']}]({entry['first_check']['json_url']})" for entry in entries),
         "",
+        "## Limits and edge cases",
+        "",
+        *(f"- [{case['title']}]({case['url']})" for entry in entries for case in entry["additional_checks"]),
+        "",
         "## Existing-tool examples",
         "",
         *(f"- [{entry['title']}]({entry['url']})" for entry in integrations),
@@ -354,7 +364,9 @@ def write_indexes(index, entries, integrations):
     ]
     write("llms.txt", "\n".join(lines) + "\n")
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for url in [BASE, f"{BASE}discovery/", f"{BASE}integrations/", *(entry["url"] for entry in entries), *(entry["url"] for entry in integrations)]:
+    for url in [BASE, f"{BASE}discovery/", f"{BASE}integrations/", *(entry["url"] for entry in entries),
+                *(entry["url"] for entry in integrations),
+                *(case["url"] for item in entries for case in item["additional_checks"])]:
         ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = url
     ElementTree.indent(sitemap)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n' + ElementTree.tostring(sitemap, encoding="unicode") + "\n")
@@ -462,7 +474,7 @@ def main():
     ))
     integrations = write_integrations()
     write_indexes(index, entries, integrations)
-    write("site.css", STYLE + workflow_examples.STYLE + first_checks.STYLE)
+    write("site.css", STYLE + workflow_examples.STYLE + first_checks.STYLE + observed_checks.STYLE)
     if args.check:
         actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}
         stale = [path for path, data in OUTPUTS.items() if path not in actual or (SITE / path).read_bytes() != data]

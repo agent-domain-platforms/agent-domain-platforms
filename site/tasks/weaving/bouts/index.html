@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will the planned warp bouts cover all 72 ends?</title>
+<meta name="description" content="Compare planned warp bouts with the WIF end count">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../../">Agent Domain Platforms</a>
+  <a href="../../../catalog.json">JSON catalog</a>
+  <a href="../../../discovery/">Find and install</a>
+  <a href="../../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article class="measurement">
+<p class="eyebrow">Synthetic input · Compare planned warp bouts with the WIF end count</p>
+<h1>Will the planned warp bouts cover all 72 ends?</h1>
+<figure class="reading">
+<figcaption>Entered plan · 64 of 72 warp ends</figcaption>
+<div class="bouts"><span style="flex:24">24</span><span style="flex:24">24</span><span style="flex:16">16</span><span class="gap" style="flex:8">8</span></div>
+<p>The plan is eight ends short. Compare the entered sum with the WIF count before winding.</p>
+</figure>
+<p><a download href="eight-shaft-72-ends.wif">eight-shaft-72-ends.wif</a> · <a download href="eight-shaft-missing-end.wif">eight-shaft-missing-end.wif</a> · <a href="verification.json">Checked data (JSON)</a></p>
+<p>The synthetic draft specifies 72 warp ends. Entered bouts of 24, 24, and 16 total 64 ends, so the plan is eight ends short.</p>
+<pre><code class="language-sh">adp-weaving inspect --input eight-shaft-72-ends.wif
+</code></pre>
+<p>In Alpha 9 (<code>adp-weaving 0.1.0a5</code>), <code>result.domain.ends</code> is the draft's warp-end count. It matched <code>[WARP] Threads=72</code> and the 72 explicit threading entries in this file. The CLI reads the draft. The operator supplies the ends planned per bout, and the comparison sums those values separately. The CLI has no native bout-count command.</p>
+<table>
+<thead>
+<tr>
+<th>Entered ends per bout</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">Entered total minus draft ends</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24, 24, 16</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">−8</td>
+</tr>
+<tr>
+<td>24, 24, 24</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>28, 20, 24</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The last two plans match the same total despite different allocations. A matching total leaves the distribution across bouts and the physical count, threading, sleying, and tension to the operator. This test used hypothetical entries and synthetic files. No real warp was counted.</p>
+<p>A second WIF declared 72 ends but omitted threading entry 72. <code>inspect</code> rejected it as <code>UNSUPPORTED_SPARSE_OR_EXTRA</code> in <code>THREADING</code>. Both inputs stayed unchanged and no workspace was created. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/first-checks/weaving-bouts/eight-shaft-72-ends.wif">Positive WIF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/first-checks/weaving-bouts/eight-shaft-missing-end.wif">Negative WIF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/first-checks/weaving-bouts/verification.json">Field values, comparisons and hashes</a></p>
+<p><a href="../#your-files">Check your own inputs</a> · <a href="../">All weaving workflows</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../../llms.txt">Plain-text index</a>
+  <a href="../../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

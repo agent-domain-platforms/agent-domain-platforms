@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why can the scale box shrink when the page size stays the same?</title>
+<meta name="description" content="Check Sandy SVG scale before projector use">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../../">Agent Domain Platforms</a>
+  <a href="../../../catalog.json">JSON catalog</a>
+  <a href="../../../discovery/">Find and install</a>
+  <a href="../../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article class="measurement">
+<p class="eyebrow">Synthetic input · Check Sandy SVG scale before projector use</p>
+<h1>Why can the scale box shrink when the page size stays the same?</h1>
+<figure class="reading">
+<figcaption>Metric reference rectangle in document space</figcaption>
+<div class="scale"><div><div class="box"></div>100 × 50 mm</div>
+<div><div class="box half"></div>50 × 25 mm</div></div>
+<p>The second viewBox spans twice as many units in each direction. The boxes show the ratio only. Measure the projected reference on the cutting surface.</p>
+</figure>
+<p><a href="verification.json">Checked data (JSON)</a></p>
+<p>A synthetic Sandy SVG exported with <code>agent-domain-garment 0.1.0-alpha.4</code> from Alpha 9 contains a metric reference rectangle <strong>100 mm wide by 50 mm high</strong> in document space. Its root dimensions are <code>1538.02mm × 741.22mm</code> and its <code>viewBox</code> is <code>0 0 1538.02 741.22</code>. Both axes map one SVG unit to one document millimetre.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Root width × height</th>
+<th>viewBox width × height</th>
+<th>Units per mm on each axis</th>
+<th>Metric rectangle in document space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original export</td>
+<td>1538.02 × 741.22 mm</td>
+<td>1538.02 × 741.22</td>
+<td>1</td>
+<td>100 × 50 mm</td>
+</tr>
+<tr>
+<td>ViewBox doubled</td>
+<td>1538.02 × 741.22 mm</td>
+<td>3076.04 × 1482.44</td>
+<td>2</td>
+<td>50 × 25 mm</td>
+</tr>
+</tbody>
+</table>
+<p>The metric path carries the <code>scalebox</code> and <code>metric</code> classes. Its corners span x = −50 to 50 and y = 430.67 to 480.67 SVG units. The counterexample changes only the root <code>viewBox</code>. Its aspect ratio, dimensions in mm and reference path coordinates stay the same. Each document length is the path's coordinate span multiplied by the viewport length in mm divided by the corresponding <code>viewBox</code> span. The independent XML measurement found the values in the table. The installed Sandy verifier passed the original and flagged <code>svg.scale_x</code> and <code>svg.scale_y</code> on the altered copy.</p>
+<h2>Check the file in an editor</h2>
+<ol>
+<li>Open a copy of the SVG and set the editor's document units to mm. Compare the page size with the SVG root dimensions.</li>
+<li>Select the built-in metric rectangle. Use geometric bounds or measure between its corners to check <strong>100 mm across and 50 mm down</strong>. Read both axes from the editor's measurement tools. A displayed zoom percentage describes the view.</li>
+<li>If either dimension differs, check the document dimensions, <code>viewBox</code> and object transforms. Keep the original export and remeasure any edited or converted copy.</li>
+</ol>
+<p>The public package checks SVG geometry produced by its supported Sandy profile. The altered copy was tested directly with the installed verifier. A separate on-surface measurement is needed before relying on a projector for cutting. This experiment covers document geometry. It did not test an editor, PDF conversion, projected size, or physical calibration.</p>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/first-checks/garment-scale/verification.json">Measured values and verifier checks</a></p>
+<p><a href="../#your-files">Check your own inputs</a> · <a href="../">All garment workflows</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../../llms.txt">Plain-text index</a>
+  <a href="../../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>
