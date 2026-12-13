@@ -1,0 +1,56 @@
+{
+  "domain": "garment",
+  "version": "0.1.0-alpha.4",
+  "ok": true,
+  "before": {
+    "waistband_height_mm": 40.0,
+    "skirt_radial_mm": 475.0,
+    "nominal_length_mm": 515.0,
+    "waistband_attachment_mm": 760.0,
+    "svg": {
+      "waistband_height_mm": 40.0,
+      "skirt_radial_mm": 475.0,
+      "nominal_length_mm": 515.0,
+      "waistband_attachment_mm": 760.0,
+      "skirt_waist_stitch_mm": 760.010661
+    }
+  },
+  "after": {
+    "waistband_height_mm": 50.0,
+    "skirt_radial_mm": 465.0,
+    "nominal_length_mm": 515.0,
+    "waistband_attachment_mm": 760.0,
+    "svg": {
+      "waistband_height_mm": 50.0,
+      "skirt_radial_mm": 465.0,
+      "nominal_length_mm": 515.0,
+      "waistband_attachment_mm": 760.0,
+      "skirt_waist_stitch_mm": 760.010661
+    }
+  },
+  "checks": {
+    "cli_validation_passed": true,
+    "bound_export_hashes_verified": true,
+    "only_waistband_height_setting_changed": true,
+    "json_and_svg_geometry_verified": true,
+    "total_and_waist_attachment_preserved": true
+  },
+  "artifacts": [
+    "before/pattern.svg",
+    "before/pattern.json",
+    "before/manifest.json",
+    "after/pattern.svg",
+    "after/pattern.json",
+    "after/manifest.json"
+  ],
+  "sha256": {
+    "before/pattern.svg": "b242cd40dc89569a850241acf0986827402db7191283736ccec7ba3766df0ee9",
+    "before/pattern.json": "b6d10266f8a575d39d4ab657b7e99b65ae47908a99130fe0b9d625a1ed001539",
+    "before/manifest.json": "441d5bea7f7a108cfc10c8e306372cf790bd4f364d155253af61d84db72dc255",
+    "after/pattern.svg": "32b14f7e351b3681b6025d3ff6e439295402cfd6a827a7d6196ac722ac21b6f8",
+    "after/pattern.json": "2eed1ad06b16cfeb0130e4126d7a55c1d918abe390153c4c173737d8f1d11305",
+    "after/manifest.json": "fa54efae082afd2a377041d5c2adfd436b00d93a2f549dc5bc4cac89c5487816"
+  },
+  "package_source": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
+  "input_kind": "synthetic"
+}

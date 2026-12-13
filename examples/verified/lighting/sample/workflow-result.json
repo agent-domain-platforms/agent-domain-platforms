@@ -1,0 +1,41 @@
+{
+  "after": {
+    "commit_blocked": true,
+    "conflict": {
+      "slots": [
+        5,
+        8
+      ],
+      "universe": 1
+    },
+    "preserved_handoff_rows": 3,
+    "valid": false
+  },
+  "artifacts": [
+    "handoff.csv",
+    "review-ok.json",
+    "review-rejected.json"
+  ],
+  "before": {
+    "handoff_rows": 3,
+    "matched_by_mapping": 1,
+    "matched_by_uuid": 2
+  },
+  "checks": {
+    "blocked_conflicting_update": true,
+    "located_address_overlap": true,
+    "matched_by_uuid_and_mapping": true,
+    "preserved_committed_revision_and_csv": true,
+    "verified_handoff": true
+  },
+  "domain": "lighting",
+  "ok": true,
+  "version": "0.1.0a2",
+  "sha256": {
+    "handoff.csv": "3d9a64f53c90680416db54f44860e65992573f31befff64fa3900b36348553c1",
+    "review-ok.json": "d3446370a3e4ded9a3be243fd38517d61d78a2369afbef7ca2aa4a1681b089fa",
+    "review-rejected.json": "c56105f6a989c22061a0614a4bed0e2de794d65ed4f0f9a909b4534407fe2509"
+  },
+  "package_source": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0",
+  "input_kind": "synthetic"
+}

@@ -1,0 +1,2204 @@
+{
+  "engine_version": "4.10.2",
+  "profile": "sandy-straight-v1",
+  "parts": {
+    "sandy.skirt": {
+      "hidden": false,
+      "points": {
+        "__macro_ringsector_ringsector_center": {
+          "x": -171.06010006985008,
+          "y": -70.85541342983075,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_center"
+        },
+        "__macro_ringsector_ringsector_in1": {
+          "x": 0,
+          "y": 100.20468664001945,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in1"
+        },
+        "__macro_ringsector_ringsector_in1c": {
+          "x": 45.36795929212684,
+          "y": 54.836727347892676,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in1c"
+        },
+        "__macro_ringsector_ringsector_in2": {
+          "x": 70.8554134298308,
+          "y": -70.85541342983069,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in2"
+        },
+        "__macro_ringsector_ringsector_in2c": {
+          "x": 70.85541342983075,
+          "y": -6.69543010171455,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in2c"
+        },
+        "__macro_ringsector_ringsector_ex1": {
+          "x": 328.8046532517445,
+          "y": 429.00933989176406,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex1"
+        },
+        "__macro_ringsector_ringsector_ex1c": {
+          "x": 461.3770285222074,
+          "y": 296.43696462130123,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex1c"
+        },
+        "__macro_ringsector_ringsector_ex2": {
+          "x": 535.8554134298307,
+          "y": -70.8554134298306,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex2"
+        },
+        "__macro_ringsector_ringsector_ex2c": {
+          "x": 535.8554134298305,
+          "y": 116.63023767367324,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex2c"
+        },
+        "__macro_ringsector_ringsector_in2Flipped": {
+          "x": -171.06010006985014,
+          "y": 171.06010006985017,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in2Flipped"
+        },
+        "__macro_ringsector_ringsector_in2cFlipped": {
+          "x": -106.90011674173394,
+          "y": 171.06010006985014,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in2cFlipped"
+        },
+        "__macro_ringsector_ringsector_in1cFlipped": {
+          "x": -45.3679592921268,
+          "y": 145.57264593214617,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in1cFlipped"
+        },
+        "__macro_ringsector_ringsector_ex1cFlipped": {
+          "x": 196.23227798128153,
+          "y": 561.581715162227,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex1cFlipped"
+        },
+        "__macro_ringsector_ringsector_ex2cFlipped": {
+          "x": 16.42555103365416,
+          "y": 636.06010006985,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex2cFlipped"
+        },
+        "__macro_ringsector_ringsector_ex2Flipped": {
+          "x": -171.06010006985017,
+          "y": 636.0601000698501,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex2Flipped"
+        },
+        "__macro_ringsector_ringsector_centerRotated": {
+          "x": 0,
+          "y": 0,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_centerRotated"
+        },
+        "__macro_ringsector_ringsector_in1Rotated": {
+          "x": 171.06010006985014,
+          "y": 171.06010006985017,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in1Rotated"
+        },
+        "__macro_ringsector_ringsector_in1cRotated": {
+          "x": 216.42805936197698,
+          "y": 125.69214077772331,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in1cRotated"
+        },
+        "__macro_ringsector_ringsector_in2Rotated": {
+          "x": 241.9155134996809,
+          "y": 2.962610592714725e-14,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in2Rotated"
+        },
+        "__macro_ringsector_ringsector_in2cRotated": {
+          "x": 241.91551349968086,
+          "y": 64.15998332811627,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in2cRotated"
+        },
+        "__macro_ringsector_ringsector_ex1Rotated": {
+          "x": 499.86475332159466,
+          "y": 499.8647533215947,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex1Rotated"
+        },
+        "__macro_ringsector_ringsector_ex1cRotated": {
+          "x": 632.4371285920577,
+          "y": 367.2923780511317,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex1cRotated"
+        },
+        "__macro_ringsector_ringsector_ex2Rotated": {
+          "x": 706.9155134996809,
+          "y": 8.657218208749917e-14,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex2Rotated"
+        },
+        "__macro_ringsector_ringsector_ex2cRotated": {
+          "x": 706.9155134996806,
+          "y": 187.48565110350435,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex2cRotated"
+        },
+        "__macro_ringsector_ringsector_in2FlippedRotated": {
+          "x": -1.4813052963573627e-14,
+          "y": 241.9155134996809,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in2FlippedRotated"
+        },
+        "__macro_ringsector_ringsector_in2cFlippedRotated": {
+          "x": 64.15998332811623,
+          "y": 241.91551349968088,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in2cFlippedRotated"
+        },
+        "__macro_ringsector_ringsector_in1cFlippedRotated": {
+          "x": 125.69214077772337,
+          "y": 216.42805936197692,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_in1cFlippedRotated"
+        },
+        "__macro_ringsector_ringsector_ex1cFlippedRotated": {
+          "x": 367.2923780511319,
+          "y": 632.4371285920575,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex1cFlippedRotated"
+        },
+        "__macro_ringsector_ringsector_ex2cFlippedRotated": {
+          "x": 187.48565110350424,
+          "y": 706.9155134996807,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex2cFlippedRotated"
+        },
+        "__macro_ringsector_ringsector_ex2FlippedRotated": {
+          "x": -4.3286091043749583e-14,
+          "y": 706.9155134996809,
+          "attributes": {
+            "list": {}
+          },
+          "name": "__macro_ringsector_ringsector_ex2FlippedRotated"
+        },
+        "center": {
+          "x": -171.06010006985008,
+          "y": -70.85541342983075,
+          "attributes": {
+            "list": {}
+          },
+          "name": "center"
+        },
+        "centerRotated": {
+          "x": 0,
+          "y": 0,
+          "attributes": {
+            "list": {}
+          },
+          "name": "centerRotated"
+        },
+        "in1": {
+          "x": 0,
+          "y": 100.20468664001945,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in1"
+        },
+        "in1Rotated": {
+          "x": 171.06010006985014,
+          "y": 171.06010006985017,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in1Rotated"
+        },
+        "in1c": {
+          "x": 45.36795929212684,
+          "y": 54.836727347892676,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in1c"
+        },
+        "in1cRotated": {
+          "x": 216.42805936197698,
+          "y": 125.69214077772331,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in1cRotated"
+        },
+        "in2": {
+          "x": 70.8554134298308,
+          "y": -70.85541342983069,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in2"
+        },
+        "in2Rotated": {
+          "x": 241.9155134996809,
+          "y": 2.962610592714725e-14,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in2Rotated"
+        },
+        "in2c": {
+          "x": 70.85541342983075,
+          "y": -6.69543010171455,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in2c"
+        },
+        "in2cRotated": {
+          "x": 241.91551349968086,
+          "y": 64.15998332811627,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in2cRotated"
+        },
+        "ex1": {
+          "x": 328.8046532517445,
+          "y": 429.00933989176406,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex1"
+        },
+        "ex1Rotated": {
+          "x": 499.86475332159466,
+          "y": 499.8647533215947,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex1Rotated"
+        },
+        "ex1c": {
+          "x": 461.3770285222074,
+          "y": 296.43696462130123,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex1c"
+        },
+        "ex1cRotated": {
+          "x": 632.4371285920577,
+          "y": 367.2923780511317,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex1cRotated"
+        },
+        "ex2": {
+          "x": 535.8554134298307,
+          "y": -70.8554134298306,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex2"
+        },
+        "ex2Rotated": {
+          "x": 706.9155134996809,
+          "y": 8.657218208749917e-14,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex2Rotated"
+        },
+        "ex2c": {
+          "x": 535.8554134298305,
+          "y": 116.63023767367324,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex2c"
+        },
+        "ex2cRotated": {
+          "x": 706.9155134996806,
+          "y": 187.48565110350435,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex2cRotated"
+        },
+        "in2Flipped": {
+          "x": -171.06010006985014,
+          "y": 171.06010006985017,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in2Flipped"
+        },
+        "in2FlippedRotated": {
+          "x": -1.4813052963573627e-14,
+          "y": 241.9155134996809,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in2FlippedRotated"
+        },
+        "in2cFlipped": {
+          "x": -106.90011674173394,
+          "y": 171.06010006985014,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in2cFlipped"
+        },
+        "in2cFlippedRotated": {
+          "x": 64.15998332811623,
+          "y": 241.91551349968088,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in2cFlippedRotated"
+        },
+        "in1cFlipped": {
+          "x": -45.3679592921268,
+          "y": 145.57264593214617,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in1cFlipped"
+        },
+        "in1cFlippedRotated": {
+          "x": 125.69214077772337,
+          "y": 216.42805936197692,
+          "attributes": {
+            "list": {}
+          },
+          "name": "in1cFlippedRotated"
+        },
+        "ex1cFlipped": {
+          "x": 196.23227798128153,
+          "y": 561.581715162227,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex1cFlipped"
+        },
+        "ex1cFlippedRotated": {
+          "x": 367.2923780511319,
+          "y": 632.4371285920575,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex1cFlippedRotated"
+        },
+        "ex2cFlipped": {
+          "x": 16.42555103365416,
+          "y": 636.06010006985,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex2cFlipped"
+        },
+        "ex2cFlippedRotated": {
+          "x": 187.48565110350424,
+          "y": 706.9155134996807,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex2cFlippedRotated"
+        },
+        "ex2Flipped": {
+          "x": -171.06010006985017,
+          "y": 636.0601000698501,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex2Flipped"
+        },
+        "ex2FlippedRotated": {
+          "x": -4.3286091043749583e-14,
+          "y": 706.9155134996809,
+          "attributes": {
+            "list": {}
+          },
+          "name": "ex2FlippedRotated"
+        },
+        "gridAnchor": {
+          "x": -171.06010006985014,
+          "y": 171.06010006985017,
+          "attributes": {
+            "list": {}
+          },
+          "name": "gridAnchor"
+        },
+        "logo": {
+          "x": -2.904957200366161e-14,
+          "y": 288.4155134996809,
+          "attributes": {
+            "list": {}
+          },
+          "name": "logo"
+        },
+        "title": {
+          "x": -5.040435056379358e-14,
+          "y": 358.1655134996809,
+          "attributes": {
+            "list": {}
+          },
+          "name": "title"
+        },
+        "__macro_title_title_nr": {
+          "x": -5.040435056379358e-14,
+          "y": 358.1655134996809,
+          "attributes": {
+            "list": {
+              "data-text": [
+                1
+              ],
+              "data-text-class": [
+                "text-4xl fill-note font-bold left"
+              ],
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 -5.040435056379358e-14 358.1655134996809)"
+              ],
+              "data-render-always": [
+                1
+              ]
+            }
+          },
+          "name": "__macro_title_title_nr"
+        },
+        "__macro_title_title_date": {
+          "x": -5.064927992362305e-14,
+          "y": 362.1655134996809,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "Monday, Dec 14, 2026"
+              ],
+              "data-text-class": [
+                "text-sm fill-current left"
+              ],
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 -5.040435056379358e-14 358.1655134996809)"
+              ],
+              "data-render-always": [
+                1
+              ]
+            }
+          },
+          "name": "__macro_title_title_date"
+        },
+        "__macro_title_title_title": {
+          "x": -5.138406800311146e-14,
+          "y": 374.1655134996809,
+          "attributes": {
+            "list": {
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 -5.040435056379358e-14 358.1655134996809)"
+              ],
+              "data-render-always": [
+                1
+              ],
+              "data-text": [
+                "skirt"
+              ],
+              "data-text-class": [
+                "text-lg fill-current font-bold left"
+              ]
+            }
+          },
+          "name": "__macro_title_title_title"
+        },
+        "__macro_title_title_name": {
+          "x": -5.18739267227704e-14,
+          "y": 382.1655134996809,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "FreeSewing Sandy circle skirt v4.10.2 (",
+                "ephemeral",
+                ")"
+              ],
+              "data-text-class": [
+                "fill-note left"
+              ],
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 -5.040435056379358e-14 358.1655134996809)"
+              ],
+              "data-render-always": [
+                1
+              ]
+            }
+          },
+          "name": "__macro_title_title_name"
+        },
+        "__macro_title_title_notes": {
+          "x": -5.236378544242934e-14,
+          "y": 390.1655134996809,
+          "attributes": {
+            "list": {
+              "data-text": [
+                [
+                  "plugin-annotations:cut",
+                  "1",
+                  "plugin-annotations:onFold",
+                  "plugin-annotations:from",
+                  "plugin-annotations:fabric",
+                  "\n"
+                ]
+              ],
+              "data-text-class": [
+                "text-md fill-current left"
+              ],
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 -5.040435056379358e-14 358.1655134996809)"
+              ],
+              "data-render-always": [
+                1
+              ],
+              "data-text-lineheight": [
+                8
+              ]
+            }
+          },
+          "name": "__macro_title_title_notes"
+        },
+        "scalebox": {
+          "x": -7.887738864396953e-14,
+          "y": 451.16551349968086,
+          "attributes": {
+            "list": {}
+          },
+          "name": "scalebox"
+        },
+        "__macro_scalebox_scalebox_textLead": {
+          "x": -45.00000000000008,
+          "y": 436.16551349968086,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "FreeSewing"
+              ],
+              "data-text-class": [
+                "text-xs bold"
+              ]
+            }
+          },
+          "name": "__macro_scalebox_scalebox_textLead"
+        },
+        "__macro_scalebox_scalebox_textTitle": {
+          "x": -45.00000000000008,
+          "y": 446.16551349968086,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "Sandy circle skirt",
+                "v4.10.2"
+              ],
+              "data-text-class": [
+                "text bold"
+              ]
+            }
+          },
+          "name": "__macro_scalebox_scalebox_textTitle"
+        },
+        "__macro_scalebox_scalebox_textText": {
+          "x": -45.00000000000008,
+          "y": 458.16551349968086,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "plugin-annotations:supportFreeSewingBecomeAPatron"
+              ],
+              "data-text-class": [
+                "text-xs"
+              ]
+            }
+          },
+          "name": "__macro_scalebox_scalebox_textText"
+        },
+        "__macro_scalebox_scalebox_textLink": {
+          "x": -45.00000000000008,
+          "y": 463.16551349968086,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "FreeSewing.org/patrons/join"
+              ],
+              "data-text-class": [
+                "text-sm fill-note bold"
+              ],
+              "data-text-lineheight": [
+                4
+              ]
+            }
+          },
+          "name": "__macro_scalebox_scalebox_textLink"
+        },
+        "__macro_scalebox_scalebox_textMetric": {
+          "x": -7.887738864396953e-14,
+          "y": 471.16551349968086,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "plugin-annotations:theWhiteInsideOfThisBoxShouldMeasure",
+                "10cm",
+                "x",
+                "5cm"
+              ],
+              "data-text-class": [
+                "text-xs center"
+              ]
+            }
+          },
+          "name": "__macro_scalebox_scalebox_textMetric"
+        },
+        "__macro_scalebox_scalebox_textImperial": {
+          "x": -7.887738864396953e-14,
+          "y": 475.16551349968086,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "plugin-annotations:theBlackOutsideOfThisBoxShouldMeasure",
+                "4\"",
+                "x",
+                "2\""
+              ],
+              "data-text-class": [
+                "text-xs center"
+              ]
+            }
+          },
+          "name": "__macro_scalebox_scalebox_textImperial"
+        }
+      },
+      "paths": {
+        "__macro_ringsector_ringsector_path": {
+          "hidden": true,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -171.06010006985017,
+                "y": 636.0601000698501,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_ex2Flipped"
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": 16.42555103365416,
+                "y": 636.06010006985,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_ex2cFlipped"
+              },
+              "cp2": {
+                "x": 196.23227798128153,
+                "y": 561.581715162227,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_ex1cFlipped"
+              },
+              "to": {
+                "x": 328.8046532517445,
+                "y": 429.00933989176406,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_ex1"
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": 461.3770285222074,
+                "y": 296.43696462130123,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_ex1c"
+              },
+              "cp2": {
+                "x": 535.8554134298305,
+                "y": 116.63023767367324,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_ex2c"
+              },
+              "to": {
+                "x": 535.8554134298307,
+                "y": -70.8554134298306,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_ex2"
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 70.8554134298308,
+                "y": -70.85541342983069,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_in2"
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": 70.85541342983075,
+                "y": -6.69543010171455,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_in2c"
+              },
+              "cp2": {
+                "x": 45.36795929212684,
+                "y": 54.836727347892676,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_in1c"
+              },
+              "to": {
+                "x": 0,
+                "y": 100.20468664001945,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_in1"
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": -45.3679592921268,
+                "y": 145.57264593214617,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_in1cFlipped"
+              },
+              "cp2": {
+                "x": -106.90011674173394,
+                "y": 171.06010006985014,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_in2cFlipped"
+              },
+              "to": {
+                "x": -171.06010006985014,
+                "y": 171.06010006985017,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_in2Flipped"
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -171.06010006985017,
+                "y": 636.0601000698501,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "__macro_ringsector_ringsector_ex2Flipped"
+              }
+            },
+            {
+              "type": "close"
+            }
+          ],
+          "attributes": {
+            "list": {}
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "__macro_ringsector_ringsector_path"
+        },
+        "seam": {
+          "hidden": false,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -171.06010006985017,
+                "y": 636.0601000698501,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "to": {
+                "x": 328.8046532517445,
+                "y": 429.00933989176406,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp1": {
+                "x": 16.42555103365416,
+                "y": 636.06010006985,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": 196.23227798128153,
+                "y": 561.581715162227,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "to": {
+                "x": 535.8554134298307,
+                "y": -70.8554134298306,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp1": {
+                "x": 461.3770285222074,
+                "y": 296.43696462130123,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": 535.8554134298305,
+                "y": 116.63023767367324,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 70.8554134298308,
+                "y": -70.85541342983069,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "to": {
+                "x": 0,
+                "y": 100.20468664001945,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp1": {
+                "x": 70.85541342983075,
+                "y": -6.69543010171455,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": 45.36795929212684,
+                "y": 54.836727347892676,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "to": {
+                "x": -171.06010006985014,
+                "y": 171.06010006985017,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp1": {
+                "x": -45.3679592921268,
+                "y": 145.57264593214617,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": -106.90011674173394,
+                "y": 171.06010006985014,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -171.06010006985017,
+                "y": 636.0601000698501,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "close"
+            }
+          ],
+          "attributes": {
+            "list": {
+              "class": [
+                "fabric"
+              ]
+            }
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "seam"
+        },
+        "hemBase": {
+          "hidden": true,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -171.06010006985017,
+                "y": 646.3601000698501,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": 19.15728087900144,
+                "y": 646.36010006985,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": 201.58385312948818,
+                "y": 570.7965397064634,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "to": {
+                "x": 336.087853097966,
+                "y": 436.2925397379855,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": 470.59185306644355,
+                "y": 301.7885397695079,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": 546.1554134298304,
+                "y": 119.36196751902054,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "to": {
+                "x": 546.1554134298307,
+                "y": -70.85541342983059,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            }
+          ],
+          "attributes": {
+            "list": {}
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "hemBase"
+        },
+        "saBase": {
+          "hidden": true,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": 535.8554134298307,
+                "y": -80.8554134298306,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 70.8554134298308,
+                "y": -80.85541342983069,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 60.855413429830804,
+                "y": -70.8554134298307,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": 60.85541342983074,
+                "y": -9.347595000109997,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": 36.42152769578102,
+                "y": 49.641023320507536,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "to": {
+                "x": -7.071067811865469,
+                "y": 93.13361882815397,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": -50.56366331951192,
+                "y": 136.62621433580034,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": -109.55228164012937,
+                "y": 161.06010006985014,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "to": {
+                "x": -171.06010006985014,
+                "y": 161.06010006985017,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            }
+          ],
+          "attributes": {
+            "list": {}
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "saBase"
+        },
+        "sa": {
+          "hidden": false,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -171.06010006985017,
+                "y": 636.0601000698501,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "ex2Flipped"
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -171.06010006985017,
+                "y": 646.3601000698501,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": 19.15728087900144,
+                "y": 646.36010006985,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": 201.58385312948818,
+                "y": 570.7965397064634,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "to": {
+                "x": 336.087853097966,
+                "y": 436.2925397379855,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": 470.59185306644355,
+                "y": 301.7885397695079,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": 546.1554134298304,
+                "y": 119.36196751902054,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "to": {
+                "x": 546.1554134298307,
+                "y": -70.85541342983059,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 535.8554134298307,
+                "y": -80.8554134298306,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 70.8554134298308,
+                "y": -80.85541342983069,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 60.855413429830804,
+                "y": -70.8554134298307,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": 60.85541342983074,
+                "y": -9.347595000109997,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": 36.42152769578102,
+                "y": 49.641023320507536,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "to": {
+                "x": -7.071067811865469,
+                "y": 93.13361882815397,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "curve",
+              "cp1": {
+                "x": -50.56366331951192,
+                "y": 136.62621433580034,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "cp2": {
+                "x": -109.55228164012937,
+                "y": 161.06010006985014,
+                "attributes": {
+                  "list": {}
+                }
+              },
+              "to": {
+                "x": -171.06010006985014,
+                "y": 161.06010006985017,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -171.06010006985014,
+                "y": 171.06010006985017,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "in2Flipped"
+              }
+            }
+          ],
+          "attributes": {
+            "list": {
+              "class": [
+                "fabric sa"
+              ]
+            }
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "sa"
+        },
+        "__macro_cutonfold_cutonfold_line": {
+          "hidden": false,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -171.06010006985014,
+                "y": 194.31010006985017,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -156.06010006985014,
+                "y": 194.31010006985017,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -156.06010006985017,
+                "y": 612.8101000698501,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -171.06010006985017,
+                "y": 612.8101000698501,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            }
+          ],
+          "attributes": {
+            "list": {
+              "class": [
+                "note"
+              ],
+              "marker-start": [
+                "url(#cutonfoldFrom)"
+              ],
+              "marker-end": [
+                "url(#cutonfoldTo)"
+              ],
+              "data-text": [
+                "plugin-annotations:cutOnFoldAndGrainline"
+              ],
+              "data-text-class": [
+                "center fill-note"
+              ]
+            }
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "__macro_cutonfold_cutonfold_line"
+        },
+        "__macro_scalebox_scalebox_imperial": {
+          "hidden": false,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -50.800000000000075,
+                "y": 425.7655134996809,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -50.800000000000075,
+                "y": 476.56551349968083,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 50.79999999999992,
+                "y": 476.56551349968083,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 50.79999999999992,
+                "y": 425.7655134996809,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -50.800000000000075,
+                "y": 425.7655134996809,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "close"
+            }
+          ],
+          "attributes": {
+            "list": {
+              "class": [
+                "scalebox imperial fill-current"
+              ]
+            }
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "__macro_scalebox_scalebox_imperial"
+        },
+        "__macro_scalebox_scalebox_metric": {
+          "hidden": false,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -50.00000000000008,
+                "y": 426.16551349968086,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -50.00000000000008,
+                "y": 476.16551349968086,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 49.99999999999992,
+                "y": 476.16551349968086,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 49.99999999999992,
+                "y": 426.16551349968086,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -50.00000000000008,
+                "y": 426.16551349968086,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "close"
+            }
+          ],
+          "attributes": {
+            "list": {
+              "class": [
+                "scalebox metric fill-bg"
+              ]
+            }
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "__macro_scalebox_scalebox_metric"
+        }
+      },
+      "snippets": {
+        "logo": {
+          "def": "logo",
+          "anchor": {
+            "x": -2.904957200366161e-14,
+            "y": 288.4155134996809,
+            "attributes": {
+              "list": {}
+            },
+            "name": "logo"
+          },
+          "attributes": {
+            "list": {}
+          },
+          "name": "logo"
+        },
+        "in2-notch": {
+          "def": "notch",
+          "anchor": {
+            "x": 70.8554134298308,
+            "y": -70.85541342983069,
+            "attributes": {
+              "list": {}
+            },
+            "name": "in2"
+          },
+          "attributes": {
+            "list": {}
+          },
+          "name": "in2-notch"
+        },
+        "gridAnchor-notch": {
+          "def": "notch",
+          "anchor": {
+            "x": -171.06010006985014,
+            "y": 171.06010006985017,
+            "attributes": {
+              "list": {}
+            },
+            "name": "gridAnchor"
+          },
+          "attributes": {
+            "list": {}
+          },
+          "name": "gridAnchor-notch"
+        },
+        "center": {
+          "def": "bnotch",
+          "anchor": {
+            "x": -171.06010006985008,
+            "y": -70.85541342983075,
+            "attributes": {
+              "list": {}
+            },
+            "name": "center"
+          },
+          "attributes": {
+            "list": {}
+          },
+          "name": "center"
+        }
+      }
+    },
+    "sandy.waistband": {
+      "hidden": false,
+      "points": {
+        "center": {
+          "x": 0,
+          "y": 0,
+          "attributes": {
+            "list": {}
+          },
+          "name": "center"
+        },
+        "centerLeft": {
+          "x": -380,
+          "y": 0,
+          "attributes": {
+            "list": {}
+          },
+          "name": "centerLeft"
+        },
+        "centerRight": {
+          "x": 402.8,
+          "y": 0,
+          "attributes": {
+            "list": {}
+          },
+          "name": "centerRight"
+        },
+        "topRight": {
+          "x": 402.8,
+          "y": -50,
+          "attributes": {
+            "list": {}
+          },
+          "name": "topRight"
+        },
+        "topLeft": {
+          "x": -380,
+          "y": -50,
+          "attributes": {
+            "list": {}
+          },
+          "name": "topLeft"
+        },
+        "bottomRight": {
+          "x": 402.8,
+          "y": 50,
+          "attributes": {
+            "list": {}
+          },
+          "name": "bottomRight"
+        },
+        "bottomLeft": {
+          "x": -380,
+          "y": 50,
+          "attributes": {
+            "list": {}
+          },
+          "name": "bottomLeft"
+        },
+        "title": {
+          "x": 201.4,
+          "y": 2.4664386534827693e-14,
+          "attributes": {
+            "list": {}
+          },
+          "name": "title"
+        },
+        "__macro_title_title_nr": {
+          "x": 201.4,
+          "y": 2.4664386534827693e-14,
+          "attributes": {
+            "list": {
+              "data-text": [
+                2
+              ],
+              "data-text-class": [
+                "text-4xl fill-note font-bold left"
+              ],
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 201.4 2.4664386534827693e-14)"
+              ],
+              "data-render-always": [
+                1
+              ]
+            }
+          },
+          "name": "__macro_title_title_nr"
+        },
+        "__macro_title_title_date": {
+          "x": 201.4,
+          "y": 4.000000000000025,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "Monday, Dec 14, 2026"
+              ],
+              "data-text-class": [
+                "text-sm fill-current left"
+              ],
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 201.4 2.4664386534827693e-14)"
+              ],
+              "data-render-always": [
+                1
+              ]
+            }
+          },
+          "name": "__macro_title_title_date"
+        },
+        "__macro_title_title_title": {
+          "x": 201.4,
+          "y": 16.000000000000025,
+          "attributes": {
+            "list": {
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 201.4 2.4664386534827693e-14)"
+              ],
+              "data-render-always": [
+                1
+              ],
+              "data-text": [
+                "straightWaistband"
+              ],
+              "data-text-class": [
+                "text-lg fill-current font-bold left"
+              ]
+            }
+          },
+          "name": "__macro_title_title_title"
+        },
+        "__macro_title_title_name": {
+          "x": 201.4,
+          "y": 24.000000000000025,
+          "attributes": {
+            "list": {
+              "data-text": [
+                "FreeSewing Sandy circle skirt v4.10.2 (",
+                "ephemeral",
+                ")"
+              ],
+              "data-text-class": [
+                "fill-note left"
+              ],
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 201.4 2.4664386534827693e-14)"
+              ],
+              "data-render-always": [
+                1
+              ]
+            }
+          },
+          "name": "__macro_title_title_name"
+        },
+        "__macro_title_title_notes": {
+          "x": 201.4,
+          "y": 32.00000000000002,
+          "attributes": {
+            "list": {
+              "data-text": [
+                [
+                  "plugin-annotations:cut",
+                  "1",
+                  "plugin-annotations:from",
+                  "plugin-annotations:fabric",
+                  "\n"
+                ]
+              ],
+              "data-text-class": [
+                "text-md fill-current left"
+              ],
+              "data-text-transform": [
+                "matrix(1, 0, 0, 1, 0, 0) rotate(0 201.4 2.4664386534827693e-14)"
+              ],
+              "data-render-always": [
+                1
+              ],
+              "data-text-lineheight": [
+                8
+              ]
+            }
+          },
+          "name": "__macro_title_title_notes"
+        },
+        "grainlineFrom": {
+          "x": -380,
+          "y": -25,
+          "attributes": {
+            "list": {}
+          },
+          "name": "grainlineFrom"
+        },
+        "grainlineTo": {
+          "x": 380,
+          "y": -25,
+          "attributes": {
+            "list": {}
+          },
+          "name": "grainlineTo"
+        },
+        "button": {
+          "x": 391.40000000000003,
+          "y": 24.999999999999996,
+          "attributes": {
+            "list": {}
+          },
+          "name": "button"
+        },
+        "buttonhole": {
+          "x": -368.6,
+          "y": 25,
+          "attributes": {
+            "list": {}
+          },
+          "name": "buttonhole"
+        },
+        "centerNotch": {
+          "x": -11.4,
+          "y": 50,
+          "attributes": {
+            "list": {}
+          },
+          "name": "centerNotch"
+        },
+        "buttonNotch": {
+          "x": 380,
+          "y": 49.99999999999999,
+          "attributes": {
+            "list": {}
+          },
+          "name": "buttonNotch"
+        }
+      },
+      "paths": {
+        "seam": {
+          "hidden": false,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -380,
+                "y": -50,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "topLeft"
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -380,
+                "y": 50,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "bottomLeft"
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 402.8,
+                "y": 50,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "bottomRight"
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 402.8,
+                "y": -50,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "topRight"
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -380,
+                "y": -50,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "topLeft"
+              }
+            },
+            {
+              "type": "close"
+            }
+          ],
+          "attributes": {
+            "list": {
+              "class": [
+                "fabric"
+              ]
+            }
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "seam"
+        },
+        "fold": {
+          "hidden": false,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": 402.8,
+                "y": 0,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "centerRight"
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -380,
+                "y": 0,
+                "attributes": {
+                  "list": {}
+                },
+                "name": "centerLeft"
+              }
+            }
+          ],
+          "attributes": {
+            "list": {
+              "class": [
+                "fabric dashed"
+              ]
+            }
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "fold"
+        },
+        "sa": {
+          "hidden": false,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -390,
+                "y": -50,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -390,
+                "y": 50,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -380,
+                "y": 60,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 402.8,
+                "y": 60,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 412.8,
+                "y": 50,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 412.8,
+                "y": -50,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 402.8,
+                "y": -60,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": -380,
+                "y": -60,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "close"
+            }
+          ],
+          "attributes": {
+            "list": {
+              "class": [
+                "fabric sa"
+              ]
+            }
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "sa"
+        },
+        "__macro_grainline_grainline_line": {
+          "hidden": false,
+          "ops": [
+            {
+              "type": "move",
+              "to": {
+                "x": -342,
+                "y": -24.999999999999996,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "to": {
+                "x": 342,
+                "y": -25.00000000000001,
+                "attributes": {
+                  "list": {}
+                }
+              }
+            }
+          ],
+          "attributes": {
+            "list": {
+              "class": [
+                "note"
+              ],
+              "marker-start": [
+                "url(#grainlineFrom)"
+              ],
+              "marker-end": [
+                "url(#grainlineTo)"
+              ],
+              "data-text": [
+                "plugin-annotations:grainline"
+              ],
+              "data-text-class": [
+                "center fill-note"
+              ]
+            }
+          },
+          "topLeft": false,
+          "bottomRight": false,
+          "name": "__macro_grainline_grainline_line"
+        }
+      },
+      "snippets": {
+        "button": {
+          "def": "button",
+          "anchor": {
+            "x": 391.40000000000003,
+            "y": 24.999999999999996,
+            "attributes": {
+              "list": {}
+            },
+            "name": "button"
+          },
+          "attributes": {
+            "list": {}
+          },
+          "name": "button"
+        },
+        "buttonhole": {
+          "def": "buttonhole",
+          "anchor": {
+            "x": -368.6,
+            "y": 25,
+            "attributes": {
+              "list": {}
+            },
+            "name": "buttonhole"
+          },
+          "attributes": {
+            "list": {}
+          },
+          "name": "buttonhole"
+        },
+        "centerNotch-notch": {
+          "def": "notch",
+          "anchor": {
+            "x": -11.4,
+            "y": 50,
+            "attributes": {
+              "list": {}
+            },
+            "name": "centerNotch"
+          },
+          "attributes": {
+            "list": {}
+          },
+          "name": "centerNotch-notch"
+        },
+        "buttonNotch-notch": {
+          "def": "notch",
+          "anchor": {
+            "x": 380,
+            "y": 49.99999999999999,
+            "attributes": {
+              "list": {}
+            },
+            "name": "buttonNotch"
+          },
+          "attributes": {
+            "list": {}
+          },
+          "name": "buttonNotch-notch"
+        },
+        "bottomLeft-notch": {
+          "def": "notch",
+          "anchor": {
+            "x": -380,
+            "y": 50,
+            "attributes": {
+              "list": {}
+            },
+            "name": "bottomLeft"
+          },
+          "attributes": {
+            "list": {}
+          },
+          "name": "bottomLeft-notch"
+        }
+      }
+    }
+  }
+}

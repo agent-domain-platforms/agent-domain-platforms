@@ -1,0 +1,26 @@
+{
+  "project_id": "project_d312e6ed-631c-4568-bdbc-4d0369f4c3fb",
+  "revision_id": "revision_cb9e45d0c772b9eade3bc5b63fd003651fc5bdcdaa7cc0722f95d69a72e1d6ba",
+  "candidate_hash": "41cfc49e3f58c9a7c64b1158d4c8d878c5c1706299c76a258df3b4422feb0310",
+  "artifact_id": "artifact_14fad9c001a1c67c1ba7cc754f42574f010532cf94f2de7c4e916216ece0d768",
+  "validation_id": "validation_ca2b0e6f34dbd9acfb844f8ba8ca1374d34f79b8ed6b2253308d69539624d7af",
+  "engine_version": "4.10.2",
+  "ruleset": "sandy-straight-geometry-v1",
+  "settings": {
+    "profile": "sandy-straight-v1",
+    "unit": "mm",
+    "measurements": {
+      "waist": 760,
+      "hips": 1000,
+      "waistToFloor": 1030,
+      "waistToHips": 210
+    },
+    "seam_allowance_mm": 10,
+    "waistband_overlap_ratio": 0.03,
+    "waistband_finished_height_mm": 50
+  },
+  "files": {
+    "pattern.json": "2eed1ad06b16cfeb0130e4126d7a55c1d918abe390153c4c173737d8f1d11305",
+    "pattern.svg": "32b14f7e351b3681b6025d3ff6e439295402cfd6a827a7d6196ac722ac21b6f8"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "domain": "subtitles",
+  "version": "0.1.0a3",
+  "ok": true,
+  "before": {
+    "cuts": 4,
+    "source_cues": {
+      "ko": 6,
+      "en": 7
+    },
+    "boundary_ids": [
+      "ko:3",
+      "ko:5",
+      "ko:6",
+      "en:2",
+      "en:5",
+      "en:7"
+    ],
+    "boundary_count": 6,
+    "validation_valid": false,
+    "commit_error": "UNRESOLVED_BOUNDARIES",
+    "ko_6_ms": [
+      9000,
+      10000
+    ],
+    "ko_6_text": "관람해 주셔서 감사합니다."
+  },
+  "after": {
+    "validation_valid": true,
+    "boundary_count": 0,
+    "emitted_cues": {
+      "ko": 4,
+      "en": 3
+    },
+    "ko_6_ms": [
+      5800,
+      6650
+    ],
+    "ko_6_text": "관람해 주셔서 감사합니다."
+  },
+  "checks": {
+    "proposal_matches_independent_retime": true,
+    "unresolved_commit_blocked": true,
+    "resolved_candidate_valid": true,
+    "commit_replay_matches": true,
+    "zip_verified_and_reread": true,
+    "source_and_cue_text_preserved": true
+  },
+  "artifacts": [
+    "recut.zip"
+  ],
+  "sha256": {
+    "recut.zip": "1f41c9e34713c0a82758f2643eafd7175b606dbfb2604f92ba1ab72039f8ccf7"
+  },
+  "package_source": "83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82",
+  "input_kind": "synthetic"
+}

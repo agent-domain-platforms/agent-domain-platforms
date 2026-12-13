@@ -1,0 +1,4 @@
+fixture_uuid,design_name,layer_uuid,layer,position_uuid,position,field_id,universe,address,footprint
+bf5dfb87-4cc4-4416-8d26-e54224670201,Wash,bf5dfb87-4cc4-4416-8d26-e54224670301,Stage,bf5dfb87-4cc4-4416-8d26-e54224670302,Front truss,front-01,1,1,8
+bf5dfb87-4cc4-4416-8d26-e54224670202,Wash,bf5dfb87-4cc4-4416-8d26-e54224670301,Stage,bf5dfb87-4cc4-4416-8d26-e54224670302,Front truss,front-02,1,30,8
+bf5dfb87-4cc4-4416-8d26-e54224670203,Profile,bf5dfb87-4cc4-4416-8d26-e54224670301,Stage,bf5dfb87-4cc4-4416-8d26-e54224670302,Front truss,front-03,2,1,16

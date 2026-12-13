@@ -1,0 +1,49 @@
+{
+  "after": {
+    "material_areas_mm2": {
+      "amber": 3600.0,
+      "blue": 2400.0
+    },
+    "panel_area_mm2": 6000.0,
+    "piece_areas_mm2": {
+      "left-a": 1500.0,
+      "left-b": 2100.0,
+      "right": 2400.0
+    },
+    "piece_count": 3
+  },
+  "artifacts": [
+    "panel.svg",
+    "panel.dxf"
+  ],
+  "before": {
+    "material_areas_mm2": {
+      "amber": 3600.0,
+      "blue": 2400.0
+    },
+    "panel_area_mm2": 6000.0,
+    "piece_areas_mm2": {
+      "left": 3600.0,
+      "right": 2400.0
+    },
+    "piece_count": 2
+  },
+  "checks": {
+    "dxf_geometry_and_units": true,
+    "export_digests": true,
+    "material_areas_preserved": true,
+    "piece_lineage": true,
+    "previous_revision_preserved": true,
+    "svg_geometry_and_units": true,
+    "zero_gap_and_overlap": true
+  },
+  "domain": "stained-glass",
+  "ok": true,
+  "version": "0.1.0a5",
+  "sha256": {
+    "panel.svg": "efe96a2c0c98fadc46f61485818656b03e432081f3b5526f589c4fdc574ad097",
+    "panel.dxf": "bcef2e0f2aa61c403ae0c40be50313fa8a009208bae0c62da35207c410b56fe3"
+  },
+  "package_source": "0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6",
+  "input_kind": "synthetic"
+}

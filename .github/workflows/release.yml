@@ -37,6 +37,7 @@ jobs:
           python -m pip install -r tools/site-requirements.txt
           python tools/build_discovery_site.py --check
           python tools/build_organization_site.py --check
+          python -m unittest discover -s tools -p "test_try_workflow.py" -v
           python tools/build_domain_distributions.py --output .release-validation/distribution-smoke
       - name: Prepare publishing font
         shell: pwsh

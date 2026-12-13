@@ -1,0 +1,44 @@
+{
+  "original_sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e",
+  "edited_sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66",
+  "size_bytes": 1035,
+  "changed_bytes": [
+    {
+      "offset": 677,
+      "before": "3",
+      "after": "1"
+    },
+    {
+      "offset": 735,
+      "before": "2",
+      "after": "4"
+    }
+  ],
+  "independent_drawdown": [
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ]
+  ],
+  "independent_longest_float": 3
+}

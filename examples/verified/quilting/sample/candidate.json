@@ -1,0 +1,145 @@
+{
+  "base": "revision_09dec5022882ea7add7da541323452628937bb54d79106e3c1134adae2d83efd",
+  "candidate": "candidate_f9f7d6d15f90e928b2987533a8a9915b75295fedf0f0ff4e8eacee56290bacdc",
+  "changed_size": "small",
+  "generation": {
+    "after": {
+      "assembly": {
+        "block_count": 20,
+        "finished_height": 192,
+        "finished_width": 384,
+        "panel_count": 1,
+        "size_id": "small"
+      },
+      "cuts": [
+        {
+          "count": 20,
+          "fabric_id": "blocks",
+          "length": 52,
+          "piece": "block",
+          "size_id": "small",
+          "width": 68
+        },
+        {
+          "count": 1,
+          "fabric_id": "center",
+          "length": 100,
+          "piece": "panel",
+          "size_id": "small",
+          "width": 132
+        }
+      ],
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      },
+      "id": "small",
+      "purchases": [
+        {
+          "fabric_id": "blocks",
+          "length": 288,
+          "size_id": "small"
+        },
+        {
+          "fabric_id": "center",
+          "length": 108,
+          "size_id": "small"
+        }
+      ],
+      "strips": [
+        {
+          "consumed_length": 260,
+          "fabric_id": "blocks",
+          "piece": "block",
+          "pieces_per_strip": 4,
+          "strips": 5
+        },
+        {
+          "consumed_length": 100,
+          "fabric_id": "center",
+          "piece": "panel",
+          "pieces_per_strip": 2,
+          "strips": 1
+        }
+      ]
+    },
+    "before": {
+      "assembly": {
+        "block_count": 12,
+        "finished_height": 192,
+        "finished_width": 256,
+        "panel_count": 1,
+        "size_id": "small"
+      },
+      "cuts": [
+        {
+          "count": 12,
+          "fabric_id": "blocks",
+          "length": 52,
+          "piece": "block",
+          "size_id": "small",
+          "width": 68
+        },
+        {
+          "count": 1,
+          "fabric_id": "center",
+          "length": 100,
+          "piece": "panel",
+          "size_id": "small",
+          "width": 132
+        }
+      ],
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "id": "small",
+      "purchases": [
+        {
+          "fabric_id": "blocks",
+          "length": 180,
+          "size_id": "small"
+        },
+        {
+          "fabric_id": "center",
+          "length": 108,
+          "size_id": "small"
+        }
+      ],
+      "strips": [
+        {
+          "consumed_length": 156,
+          "fabric_id": "blocks",
+          "piece": "block",
+          "pieces_per_strip": 4,
+          "strips": 3
+        },
+        {
+          "consumed_length": 100,
+          "fabric_id": "center",
+          "piece": "panel",
+          "pieces_per_strip": 2,
+          "strips": 1
+        }
+      ]
+    },
+    "fabric_constraints": {
+      "blocks": {
+        "purchase_increment": 36,
+        "usable_width": 320
+      },
+      "center": {
+        "purchase_increment": 36,
+        "usable_width": 320
+      }
+    },
+    "method": "grid",
+    "panel": {
+      "fabric_id": "center",
+      "height": 96,
+      "width": 128
+    },
+    "seam_allowance": 2,
+    "units": "eighth-inch"
+  }
+}

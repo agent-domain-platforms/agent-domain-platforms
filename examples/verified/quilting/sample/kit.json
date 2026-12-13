@@ -1,0 +1,240 @@
+{
+  "artifact": "artifact_99f48314086b39f0be445c65970c4d2d7eadb0826e488b15f7845b7fab44be18",
+  "document": {
+    "changed_size": "small",
+    "domain": "quilting-patterns",
+    "parent": "revision_09dec5022882ea7add7da541323452628937bb54d79106e3c1134adae2d83efd",
+    "pattern": {
+      "block": {
+        "fabric_id": "blocks",
+        "height": 48,
+        "width": 64
+      },
+      "fabrics": {
+        "blocks": {
+          "purchase_increment": 36,
+          "usable_width": 320
+        },
+        "center": {
+          "purchase_increment": 36,
+          "usable_width": 320
+        }
+      },
+      "id": "center-study",
+      "panel": {
+        "fabric_id": "center",
+        "height": 96,
+        "width": 128
+      },
+      "profile": "center-panel-grid-eighth-inch-v1",
+      "seam_allowance": 2,
+      "sizes": [
+        {
+          "assembly": {
+            "block_count": 20,
+            "finished_height": 192,
+            "finished_width": 384,
+            "panel_count": 1,
+            "size_id": "small"
+          },
+          "cuts": [
+            {
+              "count": 20,
+              "fabric_id": "blocks",
+              "length": 52,
+              "piece": "block",
+              "size_id": "small",
+              "width": 68
+            },
+            {
+              "count": 1,
+              "fabric_id": "center",
+              "length": 100,
+              "piece": "panel",
+              "size_id": "small",
+              "width": 132
+            }
+          ],
+          "grid": {
+            "columns": 6,
+            "rows": 4
+          },
+          "id": "small",
+          "purchases": [
+            {
+              "fabric_id": "blocks",
+              "length": 288,
+              "size_id": "small"
+            },
+            {
+              "fabric_id": "center",
+              "length": 108,
+              "size_id": "small"
+            }
+          ]
+        },
+        {
+          "assembly": {
+            "block_count": 32,
+            "finished_height": 288,
+            "finished_width": 384,
+            "panel_count": 1,
+            "size_id": "large"
+          },
+          "cuts": [
+            {
+              "count": 32,
+              "fabric_id": "blocks",
+              "length": 52,
+              "piece": "block",
+              "size_id": "large",
+              "width": 68
+            },
+            {
+              "count": 1,
+              "fabric_id": "center",
+              "length": 100,
+              "piece": "panel",
+              "size_id": "large",
+              "width": 132
+            }
+          ],
+          "grid": {
+            "columns": 6,
+            "rows": 6
+          },
+          "id": "large",
+          "purchases": [
+            {
+              "fabric_id": "blocks",
+              "length": 432,
+              "size_id": "large"
+            },
+            {
+              "fabric_id": "center",
+              "length": 108,
+              "size_id": "large"
+            }
+          ]
+        }
+      ],
+      "units": "eighth-inch"
+    },
+    "revision": "revision_9c54a1558909490744f7c78b3b7006e0efe3d67290a46ef0c9e98b528f476386",
+    "tables": [
+      {
+        "assembly": {
+          "block_count": 20,
+          "finished_height": 192,
+          "finished_width": 384,
+          "panel_count": 1,
+          "size_id": "small"
+        },
+        "cuts": [
+          {
+            "count": 20,
+            "fabric_id": "blocks",
+            "length": 52,
+            "piece": "block",
+            "size_id": "small",
+            "width": 68
+          },
+          {
+            "count": 1,
+            "fabric_id": "center",
+            "length": 100,
+            "piece": "panel",
+            "size_id": "small",
+            "width": 132
+          }
+        ],
+        "purchases": [
+          {
+            "fabric_id": "blocks",
+            "length": 288,
+            "size_id": "small"
+          },
+          {
+            "fabric_id": "center",
+            "length": 108,
+            "size_id": "small"
+          }
+        ],
+        "size_id": "small",
+        "strips": [
+          {
+            "consumed_length": 260,
+            "fabric_id": "blocks",
+            "piece": "block",
+            "pieces_per_strip": 4,
+            "strips": 5
+          },
+          {
+            "consumed_length": 100,
+            "fabric_id": "center",
+            "piece": "panel",
+            "pieces_per_strip": 2,
+            "strips": 1
+          }
+        ]
+      },
+      {
+        "assembly": {
+          "block_count": 32,
+          "finished_height": 288,
+          "finished_width": 384,
+          "panel_count": 1,
+          "size_id": "large"
+        },
+        "cuts": [
+          {
+            "count": 32,
+            "fabric_id": "blocks",
+            "length": 52,
+            "piece": "block",
+            "size_id": "large",
+            "width": 68
+          },
+          {
+            "count": 1,
+            "fabric_id": "center",
+            "length": 100,
+            "piece": "panel",
+            "size_id": "large",
+            "width": 132
+          }
+        ],
+        "purchases": [
+          {
+            "fabric_id": "blocks",
+            "length": 432,
+            "size_id": "large"
+          },
+          {
+            "fabric_id": "center",
+            "length": 108,
+            "size_id": "large"
+          }
+        ],
+        "size_id": "large",
+        "strips": [
+          {
+            "consumed_length": 416,
+            "fabric_id": "blocks",
+            "piece": "block",
+            "pieces_per_strip": 4,
+            "strips": 8
+          },
+          {
+            "consumed_length": 100,
+            "fabric_id": "center",
+            "piece": "panel",
+            "pieces_per_strip": 2,
+            "strips": 1
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": "99f48314086b39f0be445c65970c4d2d7eadb0826e488b15f7845b7fab44be18"
+}
