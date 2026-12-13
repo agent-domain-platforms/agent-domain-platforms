@@ -12,9 +12,11 @@ Develop and review code in this monorepo. The [generator](../tools/build_domain_
 | --- | --- | --- |
 | All eight packages | alpha.9 | alpha.9 |
 
-All eight checkouts include an optional Skill, a Python launcher, a domain-specific example and its synthetic outputs from `skills-v0.1.3`. The same tag pins the site catalog used for the example and the Git attributes that preserve sample bytes. The package source and release assets still come from alpha.9.
+All eight checkouts include an optional Skill, a Python launcher, a domain-specific example and its synthetic outputs from `skills-v0.1.4`. The same tag pins the site catalog used for the example and the Git attributes that preserve sample bytes. The package source and release assets still come from alpha.9.
 
-The local `capabilities.json` gives the relative paths and command arguments under `worked_example`. Start with `plan_argv` and `verify_sample_argv` from the checkout root. They need Python 3.12 and run offline. With permission to install dependencies, use `run_argv` and then `verify_argv` to recheck new outputs. The local receipt verifies file consistency. It cannot establish who ran an example.
+The local `capabilities.json` gives the relative paths and command arguments under `worked_example`. Start with `plan_argv` and `verify_sample_argv` from the checkout root. They need Python 3.12 and run offline. For weaving, quilting with JSON input, subtitles and lighting, `local_source` provides `run_argv`, `verify_argv`, `summary_argv` and the `cli_prefix` for local input. These commands use the included source and Python's standard library. The optional quilt PDF reader requires an installation.
+
+For all eight domains, with permission to install dependencies, use the outer `run_argv` and then `verify_argv` to recheck new outputs. Use `summary_argv` to generate a short local report without file contents or paths. The local receipt verifies file consistency. It cannot establish who ran an example.
 
 Each generated `source-manifest.json` records the canonical package, catalog and any included Skill commits, the generator digest and the digest of every copied or generated file except the manifest itself. The package code, tests and fixtures are copied without alteration. Source tags are verified against fixed commit IDs before generation. The output directory must be new, so generation cannot silently overwrite a checkout.
 

@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / ".release-validation/unassisted-recovery/distributions"
 REPOSITORY = "https://github.com/agent-domain-platforms/agent-domain-platforms"
 RELEASE = "v0.1.0-alpha.9"
-GUIDES = "skills-v0.1.3"
+GUIDES = "skills-v0.1.4"
 PINS = {
     RELEASE: "4b6ef1711a040f9af9815b120792714997d471dc",
-    GUIDES: "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    GUIDES: "179f7463e95366e89d1ffb6c6e530c9964080c50",
 }
 DOMAINS = {
     "quilting": {
@@ -204,9 +204,16 @@ def worked_example(platform, config, task):
     example = f"examples/verified/{domain}"
     sample = f"{example}/sample"
     fields = ("question", "before", "after", "input_kind", "runner", "side_effects",
-              "plan_argv", "run_argv", "verify_argv", "verify_sample_argv")
+              "plan_argv", "run_argv", "verify_argv", "summary_argv", "verify_sample_argv")
+    local = card["local_source"]
+    if local:
+        local = {key: value for key, value in local.items() if key != "source"}
+        local["cwd"] = "repository-root"
+        if local["cli_prefix"][-2:] != ["tools/source_cli.py", domain] or local["package_install"]:
+            raise ValueError(f"Unexpected local command for {domain}")
     return {
         **{k: card[k] for k in fields},
+        "local_source": local,
         "guide": f"{example}/README.md",
         "receipt": f"{sample}/workflow-result.json",
         "artifacts": [f"{sample}/{p}" for p in card["summary_files"] if p != "workflow-result.json"],
@@ -268,11 +275,50 @@ cd {source}
         setup, "Use a fresh output directory. The run downloads and checks the archive, "
         "installs dependencies temporarily and writes local files. It uploads nothing.",
     )))
+    domain = platform["domain"]
+    local = demo["local_source"]
+    offline = ""
+    if local:
+        limitation = " Quilt PDF review needs the installed package." if domain == "quilting" else ""
+        offline = f"""### Run from this source tree
+
+With Python 3.12 and a trusted checkout, run these commands from its root. The first creates a new directory. All three run offline, without installing the package.{limitation}
+
+{code_fence}sh
+{' '.join(local['run_argv'])}
+{' '.join(local['verify_argv'])}
+{' '.join(local['summary_argv'])}
+{code_fence}
+
+To work on your own inputs, use `{' '.join(local['cli_prefix'])} --help` and check the [supported profile]({docs}).
+
+"""
+    recovery = {
+        "publishing": "How to keep the image and card positions while fixing overflowing copy",
+        "weaving": "How to check both sides of a repeating draft and preserve unedited WIF bytes",
+        "garment": "How to measure the stitching line and reject a stale pattern",
+        "packaging": "How to fit longer text at the approved font minimum and read the PDF barcode",
+        "stained-glass": "How to keep a new seam position after a material limit fails",
+    }.get(domain)
+    if recovery:
+        links += f" · [{recovery}]({REPOSITORY}/tree/{GUIDES}/examples/decisions/{domain})"
+    task = {
+        "subtitles": "Apply the same cuts to two independent tracks. Review each cue that crosses a cut and check the exported pair. A CMX 3600 edit decision list (EDL) must use a single source at 25 fps.",
+        "quilting": "Use the quilt yardage calculator with rectangular cutting rows and a fixed center panel. Resize one pattern grid and check the other size against its original table.",
+        "lighting": "Run offline MVR patch validation against a CSV, match fixtures and check DMX overlaps. The CLI leaves the live console alone.",
+        "weaving": "Edit threading and treadling in a four- or eight-shaft WIF. Check the weaving drawdown and repeat floats on both faces before committing the change.",
+        "garment": "Change the waist or length of a FreeSewing Sandy skirt. Compare the waistband attachment with the skirt stitching line in the exported SVG and JSON.",
+        "publishing": "Replace approved text and images in two fixed product cards. The card profile prints SKU-A and SKU-B and requires approved 700 × 300 RGB PNGs.",
+        "packaging": "Edit approved copy in a supported SVG label. Check glyph bounds and decode the existing EAN-13 barcode in the rendered PDF before accepting a revision.",
+        "stained-glass": "Keep piece IDs and material assignments visible across SVG and DXF. The shared-seam workflow takes two adjacent rectangular pieces in millimetres.",
+    }[domain]
     asset_rows = "\n".join(
         f"| [{asset['filename']}]({asset['url']}) | {chr(96)}{asset['sha256']}{chr(96)} |"
         for asset in platform["release_assets"]
     )
     return f"""# {config['title']}
+
+{task}
 
 ## {demo['question']}
 
@@ -295,16 +341,17 @@ Use Python 3.12 at the root of this checkout. These commands show requirements a
 {' '.join(demo['verify_sample_argv'])}
 {code_fence}
 
-### Repeat the workflow
+{offline}### Repeat the workflow with the release archive
 
 {run_note}
 
 {code_fence}sh
 {' '.join(demo['run_argv'])}
 {' '.join(demo['verify_argv'])}
+{' '.join(demo['summary_argv'])}
 {code_fence}
 
-If you tried it, you can [report an outcome or a blocker]({REPOSITORY}/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
+The summary checks the bundled run locally. It leaves out personal paths and file contents. You can [report an outcome or a blocker]({REPOSITORY}/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 {example}{integration}## Supported inputs
 
@@ -418,6 +465,9 @@ def materialize(output, platform, config, task):
     required = [platform["readme"], platform["capability"], f"{source}/THIRD_PARTY_NOTICES.md",
                 skill_path, "tools/try_workflow.py", f"{example_dir}/run.py", demo["guide"],
                 demo["receipt"], *demo["artifacts"]]
+    if demo["local_source"]:
+        groups.append((GUIDES, ("tools/source_cli.py",)))
+        required.append("tools/source_cli.py")
     for ref, paths in groups:
         for path, content, executable in tracked_files(PINS[ref], *paths):
             write_file(destination, path, content, executable)
