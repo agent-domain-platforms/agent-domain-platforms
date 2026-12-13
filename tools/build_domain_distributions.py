@@ -1,4 +1,4 @@
-"""Build local source snapshots for the five domain distributions."""
+"""Build local source snapshots for the eight domain distributions."""
 
 import argparse
 import hashlib
@@ -16,17 +16,74 @@ ALPHA3 = "v0.1.0-alpha.3"
 ALPHA4 = "v0.1.0-alpha.4"
 ALPHA5 = "v0.1.0-alpha.5"
 ALPHA6 = "v0.1.0-alpha.6"
+ALPHA7 = "v0.1.0-alpha.7"
+ALPHA8 = "v0.1.0-alpha.8"
 SKILLS_TAG = "skills-v0.1.1"
 PINS = {
     ALPHA3: "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
     ALPHA4: "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
     ALPHA5: "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
     ALPHA6: "50ef91f22600faefcc280af56d37a431d22a3446",
+    ALPHA7: "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+    ALPHA8: "b941999cbf5794ce137f3d6576ff121037353f95",
     SKILLS_TAG: "ecec5faf74ed77b515f9fdfbeb12cc7b874fff85",
     "skills-v0.1.2": "50ef91f22600faefcc280af56d37a431d22a3446",
 }
 CATALOG_TAG = ALPHA6
 DOMAINS = {
+    "quilting": {
+        "repo": "quilting-patterns",
+        "title": "Check a quilt pattern cutting list and fabric yardage by size",
+        "tag": ALPHA7,
+        "summary": (
+            "Audit a structured quilt pattern before cutting fabric. Compare piece counts, "
+            "finished dimensions and strip yardage across sizes with a local Python CLI. "
+            "In the included example, a purchase of 18 inches falls short of the required 22½ inches."
+        ),
+        "workflows": (
+            "Audit a cutting table and inspect individual findings even when the CLI exits successfully.",
+            "Resize one size, validate and select the candidate, commit and verify the exported kit.",
+        ),
+        "example": "adp-quilting audit examples/wrong-yardage.json",
+        "expect": "Read the valid field and findings. The supplied table fails its fabric check.",
+    },
+    "subtitles": {
+        "repo": "subtitles-recut",
+        "title": "Retime Korean and English SRT subtitles after multiple video cuts",
+        "tag": ALPHA8,
+        "integration": "pysubs2-subtitles",
+        "integration_title": "Read back both subtitle tracks with pysubs2",
+        "export_requirement": "ZIP export requires an existing local output directory with hard link support.",
+        "summary": (
+            "Use one list of deleted time ranges to retime two subtitle tracks with different "
+            "cue boundaries. Review every line that crosses a cut. Export both SRT files and "
+            "a cue-by-cue JSON report from a local Python CLI."
+        ),
+        "workflows": (
+            "Apply one or more original-time deletions, review partial cues per language and validate the revised candidate.",
+            "Commit the reviewed pair, retry the request with its original ID and verify the exported ZIP.",
+        ),
+        "example": ("adp-subtitles --state review.db propose --request-id plan-1 --video-version demo-v1 "
+                    "--ko examples/ko.srt --en examples/en.srt --cuts examples/cuts.json"),
+        "expect": "The four cuts flag six cues. A keep decision preserves all text and shortens the display time.",
+    },
+    "lighting": {
+        "repo": "lighting-patch",
+        "title": "Compare an MVR stage lighting design with a DMX patch CSV",
+        "tag": ALPHA7,
+        "export_requirement": "Writing an artifact requires an existing local output directory with hard link support.",
+        "summary": (
+            "Reconcile an MVR fixture list with a venue patch by UUID or explicit mapping. "
+            "Check DMX address conflicts and export a verified CSV with a local Python CLI. "
+            "The workflow runs offline and sends no commands to a console."
+        ),
+        "workflows": (
+            "Import both files, resolve fixture identity, inspect the proposed patch and export the review.",
+            "Check a rejected update, recover the prior receipt and verify the committed CSV.",
+        ),
+        "example": "python examples/run_demo.py demo-output",
+        "expect": "Use a fresh output directory. The demo exercises a valid patch and a rejected update.",
+    },
     "publishing": {
         "repo": "publishing-pdf",
         "title": "Fixed-layout A4 catalog PDF generation with Typst",
@@ -120,7 +177,7 @@ DOMAINS = {
             "Export to SVG and DXF, check delivery status, and retry the original export operation to recover a missing or altered file.",
             "Derive an SVG shared-seam cut guide from the committed design, verify the requested gap, and recover its immutable receipt and file.",
         ),
-        "runtime_note": "Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional skills-v0.1.1 guide selects the same glass0.1.0a4 archive and describes export-cut-guide.",
+        "runtime_note": "Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional skills-v0.1.1 guide selects the same glass 0.1.0a4 archive and describes export-cut-guide.",
     },
 }
 
@@ -173,6 +230,7 @@ def readme(platform, config, release, skill_path):
     is_garment = platform["domain"] == "garment"
     installer = "npm install --no-audit --no-fund" if is_garment else "python -m pip install"
     archive = platform["release_assets"][0]["filename"]
+    asset_kind = "npm archive" if is_garment else "Python wheel"
     install = f"{installer} ./{archive}"
     tests = (
         "pnpm install --frozen-lockfile\npnpm test"
@@ -181,6 +239,32 @@ def readme(platform, config, release, skill_path):
     )
     environment = "an npm consumer project" if is_garment else "an activated virtual environment"
     code_fence = chr(96) * 3
+    runtime = config.get("runtime_note", "Use Python 3.11 or newer in a fresh virtual environment.")
+    if "export_requirement" in config:
+        runtime += " " + config["export_requirement"]
+    example = ""
+    if "example" in config:
+        tests = "python -m pip install . pytest\npython -m pytest -q"
+        example = f"""## Try the included example
+
+After installation, start at the root of this checkout.
+
+{code_fence}sh
+cd {source}
+{config['example']}
+{code_fence}
+
+{config['expect']}
+
+"""
+    integration = ""
+    if "integration" in config:
+        integration = f"""## Existing-tool integration example
+
+[{config['integration_title']}](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/{config['integration']}/) provides runnable source, tested versions and explicit interoperability limits. The maintainers publish the [example source]({REPOSITORY}/tree/main/integrations/{config['integration']}) separately from this release snapshot.
+
+"""
+    skill_note = f" See the [optional Skill]({skill_path}) for agent guidance." if skill_path else ""
     asset_rows = "\n".join(
         f"| [{asset['filename']}]({asset['url']}) | {chr(96)}{asset['sha256']}{chr(96)} |"
         for asset in platform["release_assets"]
@@ -191,11 +275,7 @@ def readme(platform, config, release, skill_path):
 
 {platform['name']} {platform['version']} is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo]({REPOSITORY}) and uses the same package and public release archives.
 
-## Existing-tool integration example
-
-[{config['integration_title']}](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/{config['integration']}/) provides runnable source, tested versions and explicit interoperability limits. [Example source]({REPOSITORY}/tree/main/integrations/{config['integration']}) is maintained in the canonical repository separately from this unchanged release snapshot. This is a maintainer-authored integration, not an official upstream extension or endorsement.
-
-## Supported inputs
+{example}{integration}## Supported inputs
 
 {bullets(hints['accepted_inputs'])}
 
@@ -205,15 +285,15 @@ def readme(platform, config, release, skill_path):
 
 The [CLI reference and worked examples]({docs}) show how to pass state, validation, artifact and operation references between commands. The [capability contract]({capability}) defines the exact request and response fields. The [platform overview]({platform['introduction']}) describes release verification.
 
-### Profile limits
+### Choose another workflow in these cases
 
 {bullets(hints['choose_other_route_when'])}
 
 ## Install a verified release
 
-{config['runtime_note']}
+{runtime}
 
-Download the wheel or npm archive and compare its SHA-256 against the [published checksums]({release['checksums_url']}) and [release manifest]({release['manifest_url']}). Run these commands in {environment}. Adjust the archive path to match its download location.
+Download the {asset_kind} listed below. Check its SHA-256 against the [published checksums]({release['checksums_url']}) and [release manifest]({release['manifest_url']}). Run these commands in {environment}. Adjust the archive path to match its download location.
 
 {code_fence}sh
 {install}
@@ -228,14 +308,14 @@ Download the wheel or npm archive and compare its SHA-256 against the [published
 
 ## Test this checkout
 
-{config['runtime_note']}
+{runtime} Start at the root of the checkout.
 
 {code_fence}sh
 cd {source}
 {tests}
 {code_fence}
 
-See the [package README]({docs}) for setup, the [domain index](capabilities.json) for machine-readable release information, and the [optional Skill]({skill_path}) for agent guidance.
+See the [package README]({docs}) for setup and the [domain index](capabilities.json) for machine-readable release information.{skill_note}
 
 ## Source and contributions
 
@@ -256,8 +336,9 @@ def materialize(output, platform, config):
     skill_tag = config.get("skill_tag", SKILLS_TAG)
     commit = PINS[tag]
     source = platform["source"]
-    skill_dir = f"skills/{config['skill']}"
-    skill_path = f"{skill_dir}/SKILL.md"
+    skill_dir = f"skills/{config['skill']}" if config.get("skill") else None
+    skill_path = f"{skill_dir}/SKILL.md" if skill_dir else None
+    catalog_tag = catalog_for(tag)
     download = f"{REPOSITORY}/releases/download/{tag}"
     for asset in platform["release_assets"]:
         if asset["url"] != f"{download}/{asset['filename']}":
@@ -265,6 +346,10 @@ def materialize(output, platform, config):
     intro = platform["introduction"]
     git("cat-file", "-e", f"{commit}:{intro}")
     platform = {**platform, "introduction": f"{REPOSITORY}/blob/{commit}/{quote(intro)}"}
+    if "export_requirement" in config:
+        rule = {"kind": "filesystem", "requirement": config["export_requirement"]}
+        if rule not in platform["prerequisites"]:
+            platform["prerequisites"] = [*platform["prerequisites"], rule]
     release = {
         "tag": tag,
         "source_commit": commit,
@@ -288,20 +373,22 @@ def materialize(output, platform, config):
         "schema_version": "1",
         "canonical_repository": REPOSITORY,
         "package": {"tag": tag, "commit": commit, "path": source},
-        "skill": {"tag": skill_tag, "commit": PINS[skill_tag], "path": skill_dir},
-        "catalog": {"tag": CATALOG_TAG, "commit": PINS[CATALOG_TAG], "path": "capabilities.json"},
-        "generator": {"path": "tools/build_domain_distributions.py", "sha256": digest(Path(__file__).read_bytes())},
+        "catalog": {"tag": catalog_tag, "commit": PINS[catalog_tag], "path": "capabilities.json"},
+        "generator": {"path": "tools/build_domain_distributions.py", "sha256": digest(Path(__file__).read_bytes().replace(b"\r\n", b"\n"))},
         "files": {},
     }
     files = manifest["files"]
-    for ref, paths in (
-        (tag, ("LICENSE", ".gitignore", ".gitattributes", source)),
-        (skill_tag, (skill_dir,)),
-    ):
+    groups = [(tag, ("LICENSE", ".gitignore", ".gitattributes", source))]
+    required = [platform["readme"], platform["capability"], f"{source}/THIRD_PARTY_NOTICES.md"]
+    if skill_dir:
+        manifest["skill"] = {"tag": skill_tag, "commit": PINS[skill_tag], "path": skill_dir}
+        groups.append((skill_tag, (skill_dir,)))
+        required.append(skill_path)
+    for ref, paths in groups:
         for path, content, executable in tracked_files(PINS[ref], *paths):
             write_file(destination, path, content, executable)
             files[path] = {"source_commit": PINS[ref], "source_path": path, "sha256": digest(content)}
-    for expected in (platform["readme"], platform["capability"], f"{source}/THIRD_PARTY_NOTICES.md", skill_path):
+    for expected in required:
         if expected not in files:
             raise ValueError(f"Missing tagged file: {expected}")
     for path, content in (
@@ -315,6 +402,10 @@ def materialize(output, platform, config):
     return len(files)
 
 
+def catalog_for(tag):
+    return tag if tag in (ALPHA7, ALPHA8) else CATALOG_TAG
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--domain", action="append", choices=DOMAINS, help="Repeat to select several domains. Default: all.")
@@ -325,11 +416,15 @@ def main():
             actual = git("rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}").decode().strip()
             if actual != expected:
                 raise ValueError(f"{tag} resolves to {actual}, expected {expected}")
-        catalog = json.loads(git("show", f"{PINS[CATALOG_TAG]}:capabilities.json"))
-        platforms = {item["domain"]: item for item in catalog["platforms"]}
+        catalogs = {}
         args.output.mkdir(parents=True)
         for domain in dict.fromkeys(args.domain or DOMAINS):
             config = DOMAINS[domain]
+            tag = catalog_for(config["tag"])
+            if tag not in catalogs:
+                catalog = json.loads(git("show", f"{PINS[tag]}:capabilities.json"))
+                catalogs[tag] = {item["domain"]: item for item in catalog["platforms"]}
+            platforms = catalogs[tag]
             count = materialize(args.output, platforms[domain], config)
             print(f"{config['repo']}: {count} files plus source manifest")
     except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
