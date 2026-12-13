@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compare an MVR lighting design with a venue patch CSV | Agent Domain Platforms</title>
-<meta name="description" content="Experimental alpha. Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.">
+<title>Reconcile Patch2PDF and MVR fixtures and check GDTF channel widths | Agent Domain Platforms</title>
+<meta name="description" content="Experimental alpha. Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/">
 <link rel="stylesheet" href="../../site.css">
 <script type="application/ld+json">
@@ -13,8 +13,8 @@
   "@type": "SoftwareApplication",
   "name": "agent-domain-lighting",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
-  "description": "Experimental alpha. Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.",
-  "softwareVersion": "0.1.0a1",
+  "description": "Experimental alpha. Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
+  "softwareVersion": "0.1.0a2",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -36,13 +36,19 @@
 </nav></header>
 <main class="shell" id="main">
 <article>
-<h1>Compare an MVR lighting design with a venue patch CSV</h1>
+<h1>Reconcile Patch2PDF and MVR fixtures and check GDTF channel widths</h1>
 <p>Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.</p>
+<h2>Workflows in 0.1.0a2</h2>
+<ul>
+<li>Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping.</li>
+<li><strong>Experimental</strong> — Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.</li>
+</ul>
+<p>Supported Patch2PDF CSV and explicit mapping with compatible MVR fixture types and modes. See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">CLI examples and input constraints</a> before running. Choose another route for physical transform merging, multi-break or multi-patch fixtures, unsupported modes or live console control.</p>
 <h2>Check the inputs</h2>
 <ul>
 <li>MVR 1.6 scene fixtures in the supported single-break profile.</li>
 <li>UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping.</li>
-<li>Use another workflow if the task requires a physical transform merge, multipatch fixtures, extracting a GDTF footprint or live console control.</li>
+<li>Use another workflow if the task requires a physical transform merge, multipatch fixtures, multi-break fixtures or live console control.</li>
 </ul>
 <h2>Try the example</h2>
 <p>Use a new Python 3.11+ virtual environment. From the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">package directory</a> of the checkout, run the following commands.</p>
@@ -53,11 +59,11 @@ adp-lighting --store rig.sqlite import-patch --file examples/field-ok.csv --oper
 </code></pre>
 <p>Pass the two revision IDs to <code>propose</code> with the example mapping. Run <code>validate</code> and check <code>valid</code> before committing. With <code>field-rejected.csv</code>, the check returns <code>ok: true</code> and <code>valid: false</code>. Review the six errors with <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#reconcile-review-and-hand-off">export-review and write-artifact</a>. Two address ranges overlap on channels 5 through 8 in universe 1.</p>
 <p>For a valid candidate, verify the CSV against the committed revision and compare the layer and position of each fixture with the design.</p>
-<p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.7">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/lighting-patch">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/lighting-patch/blob/8300b83d6c61e442c98ce12f07d26cde410a4e8b/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/lighting-patch">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/lighting-patch/blob/d9a47344be26d76fbcf0e4beb5f8ff9a7625526e/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 
 
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>lighting</code> 0.1.0a1. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>lighting</code> 0.1.0a2. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">

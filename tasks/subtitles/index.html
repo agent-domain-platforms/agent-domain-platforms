@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retime Korean and English SRT files after a video recut | Agent Domain Platforms</title>
-<meta name="description" content="Experimental alpha. Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.">
+<title>Retime SRT tracks from video cuts and diagnose subtitle drift | Agent Domain Platforms</title>
+<meta name="description" content="Experimental alpha. Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/">
 <link rel="stylesheet" href="../../site.css">
 <script type="application/ld+json">
@@ -13,8 +13,8 @@
   "@type": "SoftwareApplication",
   "name": "agent-domain-subtitles",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
-  "description": "Experimental alpha. Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.",
-  "softwareVersion": "0.1.0a2",
+  "description": "Experimental alpha. Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.",
+  "softwareVersion": "0.1.0a3",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -36,8 +36,14 @@
 </nav></header>
 <main class="shell" id="main">
 <article>
-<h1>Retime Korean and English SRT files after a video recut</h1>
+<h1>Retime SRT tracks from video cuts and diagnose subtitle drift</h1>
 <p>Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.</p>
+<h2>Workflows in 0.1.0a3</h2>
+<ul>
+<li>Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review.</li>
+<li><strong>Experimental</strong> — Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.</li>
+</ul>
+<p>Video-only non-drop 25 fps cuts from one source or explicit SRT cue correspondences. See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/subtitles/README.md">CLI examples and input constraints</a> before running. Choose another route for reordered clips, variable speed, ambiguous timecode or automatic correction from timing diagnostics.</p>
 <h2>Check the inputs</h2>
 <ul>
 <li>Two UTF-8 SRT tracks with independent cue numbers and line breaks.</li>
@@ -52,11 +58,11 @@ adp-subtitles --state review.db propose --request-id plan-1 --video-version demo
 </code></pre>
 <p>Read the pending cues in the proposal. Make a keep or drop decision for each affected boundary using the original text. Apply the example decisions only to the supplied demonstration tracks.</p>
 <p>The four-cut example flags six cues. Check <code>result.valid</code> on the validation response. Resolve all six cues and validate the new candidate before committing. On a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/subtitles/README.md#retry-the-commit">commit retry</a>, compare the parsed result and revision ID. JSON key order can change. Verify the exported ZIP separately. The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/pysubs2-subtitles.md">pysubs2 example</a> checks the resulting timestamps and text with a second reader.</p>
-<p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.8">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/subtitles-recut">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/subtitles-recut/blob/38de139ca74364eafab9bcf24e3d661e51270590/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/subtitles-recut">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/subtitles-recut/blob/6066d6cf8caaf17b1762895393053c80a1a5bf7e/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/pysubs2-subtitles/">pysubs2 bilingual SRT readback</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>subtitles</code> 0.1.0a2. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>subtitles</code> 0.1.0a3. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">
