@@ -54,5 +54,29 @@
   "inspect": "If ok is true, inspect result.rows for source and proposed times and result.pending for boundary cue IDs. Review each pending cue before choosing keep or drop. If ok is false, read error.code and correct the inputs. Status should report result.current_revision as null for this fresh review.",
   "writes": "The proposal and request receipt are saved to the local SQLite workspace. The SRTs and cuts JSON are preserved. Neither command commits a revision or exports subtitles.",
   "limit": "Use known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.",
-  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+  "local_alternative": {
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip",
+    "cwd": "packages/subtitles",
+    "replace_installed_cli_with": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "../../tools/source_cli.py",
+      "subtitles"
+    ],
+    "version_argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "../../tools/source_cli.py",
+      "subtitles",
+      "--version"
+    ],
+    "version_pointer": "/result/version",
+    "expected": "0.1.0a3",
+    "limitations": "Use a trusted source checkout."
+  }
 }

@@ -31,11 +31,15 @@ footer { border-top: 1px solid #c9d4cc; font-size: .9rem; }
 .filelinks { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .94rem; }
 .worked summary { cursor: pointer; color: #134c38; font-weight: 650; border-top: 1px solid #d6dfd9; padding-top: .75rem; }
 .worked summary:focus-visible { outline: 2px solid #155441; }
+.worked details + details { margin-top: .75rem; }
+.worked pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.worked pre code { overflow-wrap: anywhere; }
 article, th, td, code, .tasks a { overflow-wrap: anywhere; }
 pre code { overflow-wrap: normal; }
 .own { border-block: 1px solid #c9d4cc; margin: 2rem 0; padding-block: 1.25rem; overflow-wrap: anywhere; }
 .own h2 { margin-top: 0; }
 .own summary { font-weight: 650; cursor: pointer; color: #155441; }
+.own details + details { margin-top: .6rem; }
 .own pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .own li + li { margin-top: .45rem; }
 .own a, .own summary { text-underline-offset: .18em; }

@@ -53,5 +53,29 @@
   "inspect": "Each import returns ok and a revision. Pass both revisions to propose, with --mapping if needed, then validate the candidate. An import can succeed even when addresses overlap. Use valid to decide whether to proceed. If valid is false, export-review and write-artifact expose report.issues without committing.",
   "writes": "Use a fresh lighting-check.sqlite path. Imports store local snapshots and receipts without editing either input or committing a handoff.",
   "limit": "This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.",
-  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+  "local_alternative": {
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip",
+    "cwd": "packages/lighting",
+    "replace_installed_cli_with": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "../../tools/source_cli.py",
+      "lighting"
+    ],
+    "version_argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "../../tools/source_cli.py",
+      "lighting",
+      "--version"
+    ],
+    "version_pointer": "/result/version",
+    "expected": "0.1.0a2",
+    "limitations": "Use a trusted source checkout."
+  }
 }

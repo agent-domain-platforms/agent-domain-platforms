@@ -17,7 +17,7 @@
   "softwareVersion": "0.1.0a5",
   "applicationCategory": "DeveloperApplication",
   "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing/README.md",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/publishing/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,10 +48,11 @@
 <div><dt>Before</dt><dd>One A4 page with 11 rows</dd></div>
 <div><dt>After</dt><dd>SKU-011 starts page 2 with all four headings repeated</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing/sample/before.pdf">before.pdf</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing/sample/after.pdf">after.pdf</a> <a href="result.json">Checked result (JSON)</a></p>
-<details><summary>Run this example locally</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Provide Typst 0.15.1 and the pinned font via ADP_FONT_DIR first.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing/README.md">example guide</a> and review the plan before running.</p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/publishing/sample/before.pdf">before.pdf</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/publishing/sample/after.pdf">after.pdf</a> <a href="result.json">Checked result (JSON)</a></p>
+
+<details class="archive-example"><summary>Run with the published package</summary>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Provide Typst 0.15.1 and the pinned font via ADP_FONT_DIR first.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/publishing/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py publishing --plan
 python tools/try_workflow.py publishing --out trial-publishing
 python tools/try_workflow.py publishing --verify trial-publishing</code></pre>
@@ -64,9 +65,10 @@ python tools/try_workflow.py publishing --verify trial-publishing</code></pre>
 <p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md">Set up version 0.1.0a5</a> ·
 <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
-<details><summary>Inputs, commands and what to check</summary>
-<p>Start in <code>packages/publishing</code> with the package installed. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
-<p>Check which installation your shell uses before opening your files.</p>
+
+<details class="commands"><summary>Inputs, commands and what to check</summary>
+<p>Start in <code>packages/publishing</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
+<p>For an installed package, check which installation your shell uses before opening your files.</p>
 <pre><code>adp-publishing capabilities</code></pre>
 <p>Read <code>/version</code> in the JSON response.
 If it is missing or differs from <code>0.1.0a5</code>, stop and check your environment and PATH.</p>

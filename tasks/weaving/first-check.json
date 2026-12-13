@@ -67,5 +67,29 @@
   "inspect": "Check result.profile after inspect and stop on error.code. Replace IMPORT_REF with import result.ref. Read verify result.data.passed even when ok is true. In result.data.violations, warp thread/start is end/pick and weft is pick/end, both zero-based. Read side and length in crossings. wraps crosses a repeat edge and unbound marks a float without a break.",
   "writes": "Inspect writes nothing. Import and verify store the source revision, drawdown, float report, and receipts in the new local SQLite workspace. The source WIF stays unchanged.",
   "limit": "Accepts 4 or 8 shafts and 1 to 8 treadles, with one shaft per warp end and one treadle per pick. Use a compatible editor for liftplans, multiple assignments, or other loom profiles. Check physical weaving and loom control separately.",
-  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+  "local_alternative": {
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip",
+    "cwd": "packages/weaving",
+    "replace_installed_cli_with": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "../../tools/source_cli.py",
+      "weaving"
+    ],
+    "version_argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "../../tools/source_cli.py",
+      "weaving",
+      "--version"
+    ],
+    "version_pointer": "/result/version",
+    "expected": "0.1.0a5",
+    "limitations": "Use a trusted source checkout."
+  }
 }
