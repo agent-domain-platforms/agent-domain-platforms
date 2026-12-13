@@ -15,6 +15,9 @@
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
   "description": "Experimental alpha. Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.",
   "softwareVersion": "0.1.0a5",
+  "applicationCategory": "DeveloperApplication",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/weaving/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -37,6 +40,22 @@
 <main class="shell" id="main">
 <article>
 <h1>Edit four- or eight-shaft WIF drafts and search for shorter floats</h1>
+<section class="worked" aria-labelledby="example">
+<p class="eyebrow">Verified example · synthetic input</p>
+<h2 id="example">Which treadle will shorten this float?</h2>
+<dl class="contrast">
+<div><dt>Before</dt><dd>Treadle 1 at pick 2 leaves an unbounded warp float</dd></div>
+<div><dt>After</dt><dd>Treadle 4 passes the three-crossing limit on both faces</dd></div>
+</dl>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/weaving/sample/float-check.json">float-check.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/weaving/sample/edited.wif">edited.wif</a> <a href="result.json">Checked result (JSON)</a></p>
+<details><summary>Run this example locally</summary>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/weaving/README.md">example guide</a> and review the plan before running.</p>
+<pre><code>python tools/try_workflow.py weaving --plan
+python tools/try_workflow.py weaving --out trial-weaving
+python tools/try_workflow.py weaving --verify trial-weaving</code></pre>
+<p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details></section>
 <p>Use <code>adp-weaving</code> to change a warp end’s shaft assignment or edit the treadling, derive a drawdown, and check float lengths across repeat boundaries before saving a new weaving draft. Export preserves comments, color metadata, line endings, and other accepted bytes outside the edited numeric tokens.</p>
 <h2>Workflows in 0.1.0a5</h2>
 <ul>

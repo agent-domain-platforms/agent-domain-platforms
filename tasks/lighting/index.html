@@ -15,6 +15,9 @@
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
   "description": "Experimental alpha. Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
   "softwareVersion": "0.1.0a2",
+  "applicationCategory": "DeveloperApplication",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/lighting/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -37,6 +40,22 @@
 <main class="shell" id="main">
 <article>
 <h1>Compare an MVR lighting design with a DMX patch CSV</h1>
+<section class="worked" aria-labelledby="example">
+<p class="eyebrow">Verified example · synthetic input</p>
+<h2 id="example">Which DMX slots collide?</h2>
+<dl class="contrast">
+<div><dt>Before</dt><dd>Three fixtures match by UUID or an explicit mapping</dd></div>
+<div><dt>After</dt><dd>The update overlaps slots 5–8 in universe 1, so the original handoff stays intact</dd></div>
+</dl>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/lighting/sample/handoff.csv">handoff.csv</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/lighting/sample/review-rejected.json">review-rejected.json</a> <a href="result.json">Checked result (JSON)</a></p>
+<details><summary>Run this example locally</summary>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/lighting/README.md">example guide</a> and review the plan before running.</p>
+<pre><code>python tools/try_workflow.py lighting --plan
+python tools/try_workflow.py lighting --out trial-lighting
+python tools/try_workflow.py lighting --verify trial-lighting</code></pre>
+<p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details></section>
 <p>Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.</p>
 <h2>Workflows in 0.1.0a2</h2>
 <ul>

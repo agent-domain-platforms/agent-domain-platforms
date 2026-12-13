@@ -15,6 +15,9 @@
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/",
   "description": "Experimental alpha. Check a stained glass panel in millimetres, split rectangular pieces and verify SVG and DXF exports. Inspect straight paths, open ends and scale in vector PDF patterns.",
   "softwareVersion": "0.1.0a5",
+  "applicationCategory": "DeveloperApplication",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/stained-glass/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -37,6 +40,22 @@
 <main class="shell" id="main">
 <article>
 <h1>Inspect vector PDF paths and split rectangular stained-glass pieces</h1>
+<section class="worked" aria-labelledby="example">
+<p class="eyebrow">Verified example · synthetic input</p>
+<h2 id="example">Can I split a piece without changing glass quantities?</h2>
+<dl class="contrast">
+<div><dt>Before</dt><dd>Two rectangles total 6,000 mm²</dd></div>
+<div><dt>After</dt><dd>Three pieces of 1,500, 2,100 and 2,400 mm² keep both material totals</dd></div>
+</dl>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/stained-glass/sample/panel.svg">panel.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/stained-glass/sample/panel.dxf">panel.dxf</a> <a href="result.json">Checked result (JSON)</a></p>
+<details><summary>Run this example locally</summary>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/stained-glass/README.md">example guide</a> and review the plan before running.</p>
+<pre><code>python tools/try_workflow.py stained-glass --plan
+python tools/try_workflow.py stained-glass --out trial-stained-glass
+python tools/try_workflow.py stained-glass --verify trial-stained-glass</code></pre>
+<p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details></section>
 <p>Use <code>adp-stained-glass</code> to move the shared seam in a two-piece stained-glass pattern, check how much glass each material uses, and export the accepted panel with piece and material identities.</p>
 <h2>Workflows in 0.1.0a5</h2>
 <ul>

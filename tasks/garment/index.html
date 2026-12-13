@@ -15,6 +15,9 @@
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/",
   "description": "Experimental alpha. Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
   "softwareVersion": "0.1.0-alpha.4",
+  "applicationCategory": "DeveloperApplication",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/garment/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -37,6 +40,22 @@
 <main class="shell" id="main">
 <article>
 <h1>Check Sandy waistband height and export three skirt sizes</h1>
+<section class="worked" aria-labelledby="example">
+<p class="eyebrow">Verified example · synthetic input</p>
+<h2 id="example">Can a taller waistband keep the same skirt length?</h2>
+<dl class="contrast">
+<div><dt>Before</dt><dd>40 mm band and 475 mm panel</dd></div>
+<div><dt>After</dt><dd>50 mm band and 465 mm panel, still 515 mm in total</dd></div>
+</dl>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/garment/sample/before/pattern.svg">before/pattern.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/garment/sample/after/pattern.svg">after/pattern.svg</a> <a href="result.json">Checked result (JSON)</a></p>
+<details><summary>Run this example locally</summary>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Also install Node.js 22+ and npm.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/garment/README.md">example guide</a> and review the plan before running.</p>
+<pre><code>python tools/try_workflow.py garment --plan
+python tools/try_workflow.py garment --out trial-garment
+python tools/try_workflow.py garment --verify trial-garment</code></pre>
+<p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details></section>
 <p>Use <code>adp-garment</code> to resize a half-circle skirt with a straight waistband from body measurements. Change the waist or the waist-to-floor measurement, regenerate both pattern pieces, and compare the waistband-to-skirt seam relationship before exporting SVG and geometry JSON.</p>
 <h2>Workflows in 0.1.0-alpha.4</h2>
 <ul>

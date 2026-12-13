@@ -45,6 +45,14 @@
 </tr>
 </tbody>
 </table>
+<h2>Try a task before adopting the CLI</h2>
+<p>See <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/README.md">eight examples and their checked outputs</a>. You can inspect the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/subtitles/sample">two subtitle tracks and review report</a> or <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/packaging/sample">compare two checked label PDFs</a> without installing software.</p>
+<p>From the root of the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip">tested source ZIP</a>, use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.</p>
+<pre><code class="language-sh">python tools/try_workflow.py subtitles --plan
+python tools/try_workflow.py subtitles --out trial-subtitles
+python tools/try_workflow.py subtitles --verify trial-subtitles
+</code></pre>
+<p>Choose a domain in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">public catalog</a>. Each worked_example entry includes the exact argument lists, sample result, artifacts, hashes and source revision. Examples use synthetic data. No data is uploaded.</p>
 <h2>Alpha 9 workflows</h2>
 <p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">GitHub prerelease</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha9.md">Verification and limits</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/capabilities.json">Machine-readable index</a></p>
 <table>
