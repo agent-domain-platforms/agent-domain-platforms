@@ -67,14 +67,16 @@ For automated routing, read the [JSON catalog](https://agent-domain-platforms.gi
 
 ## Preview a Skill or use the package directly
 
-The five [optional Skill guides](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/skills) pair with the alpha 9 release. Preview a guide and review its supported inputs before installation.
+Select a guide by task. The [JSON catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json) provides each guide, preview command, supported inputs, disqualifying conditions and a checked example. Review the guide first and respect the user’s existing tool choice.
+
+The eight [optional Skill guides](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.3/skills) pair with the alpha 9 release. Preview a guide and review its supported inputs before installation.
 
 ```sh
-gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.9
-gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.9 --agent codex --scope project
+gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.3
+gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.3 --agent codex --scope project
 ```
 
-Choose the matching host and project scope. Installing a Skill installs guidance; install the selected domain package and its prerequisites separately using that task's release instructions. Verify the archive SHA-256, query its capabilities, and use a fresh local workspace. Resolve the operation and evidence references returned by the CLI rather than inventing IDs. Keep the last accepted revision until the candidate has passed its required checks. Independently inspect the delivered output.
+Choose the matching host and project scope. A Skill supplies instructions. Install the selected domain package and prerequisites separately if needed. Verify the archive SHA-256, query its capabilities, and use a fresh local workspace. Resolve the operation and evidence references returned by the CLI rather than inventing IDs. Keep the last accepted revision until the candidate has passed its required checks. Independently inspect the delivered output.
 
 ## Evidence and limits
 

@@ -94,11 +94,11 @@
       },
       "optional_agent_skill": {
         "name": "pdf-product-cards",
-        "reference": "v0.1.0-alpha.9",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/pdf-product-cards/SKILL.md",
+        "reference": "skills-v0.1.3",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/pdf-product-cards/SKILL.md",
         "search": "gh skill search product-cards",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@v0.1.0-alpha.9",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@v0.1.0-alpha.9 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.3",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.3 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "publishing",
@@ -266,11 +266,11 @@
       },
       "optional_agent_skill": {
         "name": "wif-weaving",
-        "reference": "v0.1.0-alpha.9",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/wif-weaving/SKILL.md",
+        "reference": "skills-v0.1.3",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/wif-weaving/SKILL.md",
         "search": "gh skill search wif",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.9",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.9 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.3",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.3 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "weaving",
@@ -446,11 +446,11 @@
       },
       "optional_agent_skill": {
         "name": "freesewing-sandy-pattern",
-        "reference": "v0.1.0-alpha.9",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/freesewing-sandy-pattern/SKILL.md",
+        "reference": "skills-v0.1.3",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/freesewing-sandy-pattern/SKILL.md",
         "search": "gh skill search sandy",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@v0.1.0-alpha.9",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@v0.1.0-alpha.9 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.3",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.3 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "garment",
@@ -631,11 +631,11 @@
       },
       "optional_agent_skill": {
         "name": "ean13-label-editing",
-        "reference": "v0.1.0-alpha.9",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/ean13-label-editing/SKILL.md",
+        "reference": "skills-v0.1.3",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/ean13-label-editing/SKILL.md",
         "search": "gh skill search ean13",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@v0.1.0-alpha.9",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@v0.1.0-alpha.9 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.3",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.3 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "packaging",
@@ -802,11 +802,11 @@
       },
       "optional_agent_skill": {
         "name": "stained-glass-panels",
-        "reference": "v0.1.0-alpha.9",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/stained-glass-panels/SKILL.md",
+        "reference": "skills-v0.1.3",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/stained-glass-panels/SKILL.md",
         "search": "gh skill search stained-glass",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@v0.1.0-alpha.9",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@v0.1.0-alpha.9 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.3",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.3 --agent codex --scope project"
       },
       "source_distribution": {
         "domain": "stained-glass",
@@ -969,7 +969,14 @@
         ],
         "contract": "Check the versioned capability file before installation."
       },
-      "optional_agent_skill": null,
+      "optional_agent_skill": {
+        "name": "quilt-cutting-list",
+        "reference": "skills-v0.1.3",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/quilt-cutting-list/SKILL.md",
+        "search": "gh skill search quilt-cutting-list",
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.3",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.3 --agent codex --scope project"
+      },
       "source_distribution": {
         "domain": "quilting",
         "url": "https://github.com/agent-domain-platforms/quilting-patterns",
@@ -1140,7 +1147,14 @@
         ],
         "contract": "Check the versioned capability file before installation."
       },
-      "optional_agent_skill": null,
+      "optional_agent_skill": {
+        "name": "retime-srt-cuts",
+        "reference": "skills-v0.1.3",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/retime-srt-cuts/SKILL.md",
+        "search": "gh skill search retime-srt-cuts",
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.3",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.3 --agent codex --scope project"
+      },
       "source_distribution": {
         "domain": "subtitles",
         "url": "https://github.com/agent-domain-platforms/subtitles-recut",
@@ -1299,7 +1313,14 @@
         ],
         "contract": "Check the versioned capability file before installation."
       },
-      "optional_agent_skill": null,
+      "optional_agent_skill": {
+        "name": "mvr-dmx-patch",
+        "reference": "skills-v0.1.3",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/mvr-dmx-patch/SKILL.md",
+        "search": "gh skill search mvr-dmx-patch",
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.3",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.3 --agent codex --scope project"
+      },
       "source_distribution": {
         "domain": "lighting",
         "url": "https://github.com/agent-domain-platforms/lighting-patch",

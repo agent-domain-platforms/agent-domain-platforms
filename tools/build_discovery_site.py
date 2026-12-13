@@ -17,7 +17,7 @@ import workflow_examples
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 BASE = "https://agent-domain-platforms.github.io/agent-domain-platforms/"
-SKILL_REF = "v0.1.0-alpha.9"
+SKILL_REF = "skills-v0.1.3"
 SKILL_REFS = {}
 OWNER_REPO = "agent-domain-platforms/agent-domain-platforms"
 REPO = f"https://github.com/{OWNER_REPO}"
@@ -26,6 +26,9 @@ INDEX = f"https://raw.githubusercontent.com/{OWNER_REPO}/main/capabilities.json"
 LICENSE = f"{REPO}/blob/main/LICENSE"
 NAME = "Agent Domain Platforms"
 SKILLS = {
+    "quilting": ("quilt-cutting-list", "quilt-cutting-list"),
+    "subtitles": ("retime-srt-cuts", "retime-srt-cuts"),
+    "lighting": ("mvr-dmx-patch", "mvr-dmx-patch"),
     "publishing": ("pdf-product-cards", "product-cards"),
     "weaving": ("wif-weaving", "wif"),
     "garment": ("freesewing-sandy-pattern", "sandy"),
@@ -401,6 +404,13 @@ def main():
     index = json.loads((ROOT / "capabilities.json").read_text(encoding="utf-8-sig"))
     distribution_index = json.loads((ROOT / "domain-distributions.json").read_text(encoding="utf-8"))
     distributions = {item["domain"]: item for item in distribution_index["repositories"]}
+    if set(SKILLS) != set(distributions):
+        raise ValueError("Provide a task guide and a Skill for every supported domain")
+    for domain, (name, _) in SKILLS.items():
+        path = ROOT / "skills" / name / "SKILL.md"
+        header = path.read_text(encoding="utf-8").split("---", 2)
+        if len(header) != 3 or f"name: {name}" not in header[1].splitlines():
+            raise ValueError(f"{domain}: missing or mismatched skill name")
     for distribution in distributions.values():
         check_repository_description(distribution)
     for item in index["platforms"]:
