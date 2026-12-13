@@ -1,5 +1,14 @@
 # Agent Domain Publishing
 
+## Workflows in 0.1.0a5
+
+- Reflow a four-column A4 product table while tracking row IDs and page changes.
+- **Experimental** — Compare approved copy and layout alternatives within a render budget.
+
+Structured product rows in the fixed four-column A4 profile or approved card alternatives. See the [CLI examples and input constraints](../../packages/publishing/README.md) before running. Choose another route for arbitrary flowing text, custom templates or extra cards in the fixed two-card layout.
+
+## Original profile and earlier checks
+
 Choose Agent Domain Publishing when a task starts with structured product data and approved images and asks for a checked catalog PDF. Alpha 4 (Python package `0.1.0a4`) supports `fixed-card-a4@2`. It accepts version 1 JSON with `SKU-A` followed by `SKU-B` and registered, approved single-frame 700 × 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames. It produces a one-page A4 PDF and JSON records for diagnostics, revisions, artifacts, and operation receipts.
 
 The platform design connects source records, documents, assets, layouts, editions, and output artifacts so an external agent can choose and combine operations on shared state. In this alpha, the two card regions are fixed. An agent can edit names, prices, specifications, descriptions, and approved image bindings, or swap the two complete cards. A swap keeps each product's data and image approval attached to its SKU.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "domain": "quilting-patterns",
   "package": "agent-domain-quilting",
-  "version": "0.1.0a1",
+  "version": "0.1.0a2",
   "license": "Apache-2.0",
   "status": "alpha",
   "entrypoint": "adp-quilting",
@@ -11,19 +11,26 @@
     "python": ">=3.11",
     "requires_account": false,
     "needs_network_after_install": false,
-    "dependencies": []
+    "dependencies": [],
+    "optional_dependencies": {"pdf": ["pypdf>=6.21.4,<7"]}
   },
   "profile": {
     "id": "center-panel-grid-eighth-inch-v1",
     "accepted_input": "UTF-8 JSON with exactly two named sizes, a regular grid of identical rectangular blocks, a centered rectangular panel, a fixed 1/4-inch seam allowance and explicit usable fabric widths.",
     "units": "Integer eighth-inches. Length and height are parallel to the bolt; width is across it.",
     "unsupported": [
-      "PDF or image extraction",
+      "native PDF import into revision state, image extraction and OCR",
       "quilting-tool native file formats",
       "multi-piece blocks or curved cuts",
       "rotation, directional print matching, shrinkage and scrap reuse",
       "backing, binding and physical sewing verification"
     ]
+  },
+  "pdf_review_profile": {
+    "accepted_input": "Unencrypted upright text PDF, at most 8 MiB and 32 pages. Use a pipe header with explicit inch units and a size ID per row, or one size and inch unit declaration before a fixed-column header per page.",
+    "units": "Positive measurements on an eighth-inch grid. PDF measurements in inches are converted to integer eighth-inches.",
+    "provenance": "Source PDF and reference pattern SHA-256, plus 1-based page and extracted line with raw text. No store writes.",
+    "unsupported": ["scanned pages or OCR", "rotated pages", "unrecognized units or headers", "visually merged columns", "arbitrary pattern PDF layouts"]
   },
   "commands": {
     "capabilities": {
@@ -75,6 +82,20 @@
         "changed_size"
       ],
       "effect": "Replace one size in a candidate based on the current revision."
+    },
+    "propose-grid": {
+      "argv": ["adp-quilting", "--store", "{store}", "propose-grid", "{base}", "{size_id}", "{columns}", "{rows}", "--operation-id", "{operation_id}"],
+      "input": ["base", "size_id", "columns (positive integer)", "rows (positive integer)", "operation-id"],
+      "output": ["candidate", "base", "changed_size", "generation"],
+      "effect": "Derive revised assembly, cuts and purchases for a single resized grid and save a candidate with before/after rows, strip counts, and fabric and panel constraints."
+    },
+    "review-pdf": {
+      "argv": ["adp-quilting", "review-pdf", "{pdf}", "{pattern}"],
+      "requires_extra": "pdf",
+      "input": ["PDF file", "reference pattern JSON file"],
+      "output": ["review", "pdf_sha256", "pattern_sha256", "units", "rows", "missing_rows", "requires_review"],
+      "row_statuses": ["match", "mismatch", "held"],
+      "effect": "Compare PDF cuts with derived reference-pattern cuts. Ambiguous rows remain held. The caller must review the report and separately submit any proposed changes."
     },
     "validate": {
       "input": [

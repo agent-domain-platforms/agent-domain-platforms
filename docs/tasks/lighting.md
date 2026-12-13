@@ -1,12 +1,19 @@
-# Compare an MVR lighting design with a venue patch CSV
+# Reconcile Patch2PDF and MVR fixtures and check GDTF channel widths
 
 Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.
+
+## Workflows in 0.1.0a2
+
+- Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping.
+- **Experimental** — Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.
+
+Supported Patch2PDF CSV and explicit mapping with compatible MVR fixture types and modes. See the [CLI examples and input constraints](../../packages/lighting/README.md) before running. Choose another route for physical transform merging, multi-break or multi-patch fixtures, unsupported modes or live console control.
 
 ## Check the inputs
 
 - MVR 1.6 scene fixtures in the supported single-break profile.
 - UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping.
-- Use another workflow if the task requires a physical transform merge, multipatch fixtures, extracting a GDTF footprint or live console control.
+- Use another workflow if the task requires a physical transform merge, multipatch fixtures, multi-break fixtures or live console control.
 
 ## Try the example
 
@@ -23,4 +30,4 @@ Pass the two revision IDs to `propose` with the example mapping. Run `validate` 
 
 For a valid candidate, verify the CSV against the committed revision and compare the layer and position of each fixture with the design.
 
-For a versioned installation, use the [release archives](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.7) and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.
+For a versioned installation, use the [release archives](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.

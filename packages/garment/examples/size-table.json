@@ -1,0 +1,17 @@
+{
+  "unit": "mm",
+  "sizes": [
+    {
+      "id": "S",
+      "measurements": { "waist": 760, "hips": 960, "waistToFloor": 1030, "waistToHips": 200 }
+    },
+    {
+      "id": "M",
+      "measurements": { "waist": 780, "hips": 1000, "waistToFloor": 1125, "waistToHips": 210 }
+    },
+    {
+      "id": "L",
+      "measurements": { "waist": 800, "hips": 1040, "waistToFloor": 1160, "waistToHips": 220 }
+    }
+  ]
+}

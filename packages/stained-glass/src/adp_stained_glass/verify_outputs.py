@@ -36,14 +36,19 @@ def _ring(points):
 
 def _area(points):
     p=_ring(points)
+    x,y=p[0]
+    p=[(a-x,b-y) for a,b in p]
     return abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1])))/2
 
-def _same_ring(a,b):
+def _same_ring(a,b, *, exact=False):
     a,b=_ring(a),_ring(b)
     if len(a)!=len(b): return False
     for candidate in (b,list(reversed(b))):
         for shift in range(len(candidate)):
-            if all(_near(p[0],candidate[(i+shift)%len(b)][0]) and _near(p[1],candidate[(i+shift)%len(b)][1]) for i,p in enumerate(a)):
+            rotated = candidate[shift:] + candidate[:shift]
+            if exact and a == rotated:
+                return True
+            if not exact and all(_near(p[0],q[0]) and _near(p[1],q[1]) for p,q in zip(a,rotated)):
                 return True
     return False
 
@@ -70,7 +75,11 @@ def _match_rows(actual,expected,errors):
     piece_areas={}
     material_areas={}
     for row in actual:
-        matches=[i for i in unmatched if _same_ring(row['points'],expected[i]['points'])]
+        # Round-trip coordinates distinguish neighboring rings that both fit
+        # within tolerance. Fall back to tolerance only if no exact ring exists.
+        matches=[i for i in unmatched if _same_ring(row['points'],expected[i]['points'],exact=True)]
+        if not matches:
+            matches=[i for i in unmatched if _same_ring(row['points'],expected[i]['points'])]
         if len(matches)!=1:
             errors.append('output contour does not uniquely match an expected coordinate ring')
             continue

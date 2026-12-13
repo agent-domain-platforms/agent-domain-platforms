@@ -13,7 +13,7 @@ profile. The library runs locally on Python 3.11+ and uses the standard library.
 
 From `packages/subtitles`, install in an active virtual environment with
 `python -m pip install .`. For a locally built wheel, install
-`agent_domain_subtitles-0.1.0a2-py3-none-any.whl` with `python -m pip install`.
+`agent_domain_subtitles-0.1.0a3-py3-none-any.whl` with `python -m pip install`.
 Use a fresh path for `review.db` when trying this example for the first time.
 `adp-subtitles capabilities` returns the installed capability description.
 
@@ -113,6 +113,65 @@ that supports hard links. An existing file with different bytes is preserved.
   and exit with status 0 or 2. `status --ref` reads a source, candidate,
   validation, revision or artifact by ID. Python clients can use
   `agent_domain_subtitles.workspace.Workspace.run` with the same operation names.
+
+## Import a Premiere edit decision list
+
+Export a CMX 3600 EDL with one video track, no audio tracks and source clip
+names enabled. This profile requires straight cuts of one source at 25 fps
+non-drop. Supply the complete half-open source and record ranges from the
+original media and edited timeline. `--source-start` is the frame corresponding
+to `00:00:00,000` in the input SRTs. Confirm the reel and source clip name
+identify the original media. EDL metadata alone cannot verify media identity.
+[Premiere EDL export documentation](https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-a-project-as-an-edl-file.html)
+
+```sh
+adp-subtitles import-edl --edl examples/premiere-video-25.edl --fps 25 \
+  --source-start 10:00:00:00 --source-end 10:00:10:00 \
+  --record-start 01:00:00:00 --record-end 01:00:06:16 \
+  --reel LIBRARY --clip-name library.mov > import.json
+python -c 'import json,sys; json.dump(json.load(sys.stdin)["result"]["cuts"], sys.stdout)' \
+  < import.json > imported-cuts.json
+adp-subtitles --state edl-review.db propose --request-id edl-plan-1 --video-version demo-v1 \
+  --ko examples/ko.srt --en examples/en.srt --cuts imported-cuts.json > edl-plan.json
+```
+
+Each uncovered interval in the supplied source range becomes a deletion. At
+25 fps one frame is exactly 40 ms, so the conversion uses integer arithmetic
+without rounding. `import.json` records the input digest, bounds, event lines
+and event frames. The example proposes four deletions. Apply the regular
+`resolve`, `validate`, `commit` and `export` workflow above using
+`edl-review.db`, the new candidate ID and `examples/decisions.json`.
+
+The importer expects UTF-8, an explicit non-drop header and exactly one matching
+`FROM CLIP NAME` comment per video event. It rejects other frame rates,
+midnight wrap, additional tracks or directives, filler, transitions, unequal
+durations, reused/reordered source ranges and gaps on the record timeline. An
+unchanged source produces `NO_DELETIONS`. The included fixture is synthetic and
+matches the documented interchange layout. Direct Premiere export compatibility
+still needs verification on an eligible project file.
+
+## Diagnose timing from matched cues
+
+Find corresponding passages by hand and list their first and last cue numbers
+in each file, inclusive and in file order. One cue can correspond to multiple
+cues. Use disjoint passages in increasing time order.
+
+```sh
+adp-subtitles diagnose-timing --reference examples/timing-reference.srt \
+  --candidate examples/timing-candidate.srt --anchors examples/timing-anchors.json \
+  --tolerance-ms 40
+```
+
+The command reports candidate minus reference using the midpoint of each
+passage's time envelope. A positive value means the candidate runs later. The
+example returns `single_step` with offsets of +100 ms and +700 ms, bracketed by
+reference midpoints at 3500 ms and 5500 ms. Within tolerance, a constant fit
+reports `fixed_offset`, a least-squares line reports `linear_drift`, and two
+constant fits can report `single_step`. A step requires two anchors on each
+side. Fewer than four anchors, ambiguous fits or unexplained offsets return
+`hold`. This diagnostic does not infer cue correspondences, move text, locate
+an exact edit frame or modify either SRT. Both new commands run without a
+workspace and yield the same result for the same inputs.
 
 ## Supported input
 

@@ -8,38 +8,38 @@
     "visibility": "public",
     "requires_user_permission": true
   },
-  "selection_instructions": "Match the input profile, prerequisites and unsupported cases before installation. Each package keeps its own version and release tag. Verify its checksum against the manifest for the tag in its download URL. The top-level release targets subtitles. Refer to released_capability_url and capability_response_pointer for the command contract.",
+  "selection_instructions": "Match task phrases, inputs, limits and prerequisites before installation. Verify the archive against the manifest for its release tag. Use released_capability_url and capability_response_pointer for the exact command contract.",
   "tasks": [
     {
       "domain": "publishing",
       "name": "agent-domain-publishing",
-      "title": "Update two product cards in an A4 catalog PDF and check text overflow",
+      "title": "Reflow a catalog table or edit two A4 product cards with Typst",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
-      "description": "Compose record, asset and complete-card placement edits, render fixed cards, diagnose overflow, validate, commit and export PDF.",
-      "version": "0.1.0a4",
+      "description": "Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.",
+      "version": "0.1.0a5",
       "license": "Apache-2.0",
       "cli": "adp-publishing",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/src/agent_domain_publishing/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/capability.json",
       "release_assets": [
         {
-          "filename": "agent_domain_publishing-0.1.0a4-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl",
-          "sha256": "d7c2acc04df9cc1d4d6507adbdfc15a69837a2bfc221efa2f51d9a74b23cb517",
-          "size_bytes": 44951
+          "filename": "agent_domain_publishing-0.1.0a5-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl",
+          "sha256": "48f914fb0d67d93d9eedfe63fb5c0ea46a5f606903220bda1ccf2975b7fa332f",
+          "size_bytes": 60166
         },
         {
-          "filename": "agent_domain_publishing-0.1.0a4.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4.tar.gz",
-          "sha256": "5e454355bc208ea53f10e1f1a4dbc688dc2bee569ad3eda8b5449e5d4572f5cd",
-          "size_bytes": 62475
+          "filename": "agent_domain_publishing-0.1.0a5.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5.tar.gz",
+          "sha256": "e4992b03a5e47620e91f95765f34c7cc0d5bfd1500a675fe8edaa93f67efe4e2",
+          "size_bytes": 83170
         }
       ],
       "capability_argv": [
@@ -62,27 +62,31 @@
           "environment_variable": "ADP_FONT_DIR",
           "font": "Noto Sans KR",
           "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
-          "instructions": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/README.md#install-locally"
+          "instructions": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md#install-locally"
         }
       ],
       "selection_hints": {
         "task_phrases": [
+          "Reflow a four-column A4 product table while tracking row IDs and page changes",
+          "Compare approved copy and layout alternatives within a render budget",
           "Update approved copy and an image, then export a two-card catalog PDF",
           "Swap two product cards while preserving SKU data and images",
           "Check catalog text fit and apply approved fallback copy",
           "Recover a lost catalog commit receipt without another revision"
         ],
         "accepted_inputs": [
-          "Version 1 product JSON with SKU-A followed by SKU-B",
-          "Registered single-frame 700 × 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs"
+          "Fixed card workflow with version 1 product JSON and SKU-A followed by SKU-B",
+          "Registered single-frame 700 × 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs",
+          "Structured product rows in the fixed four-column A4 profile or approved card alternatives"
         ],
         "outputs": [
           "Single-page A4 PDF with two fixed card regions",
-          "JSON diagnostics, revision and artifact references, and operation receipts"
+          "JSON diagnostics, revision and artifact references, and operation receipts",
+          "Multipage PDF and row locations or a comparison of card candidates"
         ],
         "choose_other_route_when": [
           "An existing PDF, InDesign file, or arbitrary layout is the editable source",
-          "The task needs additional cards, flowing tables, page reflow, or template edits",
+          "Arbitrary flowing text, custom templates or extra cards in the fixed two-card layout",
           "A replacement image has the wrong format or lacks approval for its SKU",
           "The deliverable requires print certification"
         ],
@@ -90,35 +94,17 @@
       },
       "optional_agent_skill": {
         "name": "pdf-product-cards",
-        "reference": "skills-v0.1.1",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/pdf-product-cards/SKILL.md",
+        "reference": "v0.1.0-alpha.9",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/pdf-product-cards/SKILL.md",
         "search": "gh skill search product-cards",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.1",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.1 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@v0.1.0-alpha.9",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@v0.1.0-alpha.9 --agent codex --scope project"
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "publishing",
-        "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-        "commit": "e9743bb85f186f907f58da8e1e3aab58f9a2c8be",
-        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/e9743bb85f186f907f58da8e1e3aab58f9a2c8be/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.4",
-          "commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
-          "path": "packages/publishing"
-        },
-        "description": "Typst-based PDF catalog CLI for fixed-layout A4 product cards. Edit approved copy and images, check overflow, and compose the accepted PDF in a native Typst publication example.",
-        "topics": [
-          "pdf",
-          "pdf-generation",
-          "publishing",
-          "catalog",
-          "typst",
-          "python",
-          "cli",
-          "agent-skills",
-          "agent-domain-platforms",
-          "typst-template"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/publishing",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       },
       "integration_example": {
         "title": "Typst product-card PDF workflow",
@@ -129,33 +115,33 @@
     {
       "domain": "weaving",
       "name": "agent-domain-weaving",
-      "title": "Edit a four-shaft WIF draft and check repeating floats without losing metadata",
+      "title": "Edit four- or eight-shaft WIF drafts and search for shorter floats",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
-      "description": "Compose metadata-preserving WIF threading and treadling edits, derive drawdown, compare float policies, validate, commit and export.",
-      "version": "0.1.0a4",
+      "description": "Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.",
+      "version": "0.1.0a5",
       "license": "Apache-2.0",
       "cli": "adp-weaving",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.6/packages/weaving/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.6/packages/weaving/src/agent_domain_weaving/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/weaving/src/agent_domain_weaving/capability.json",
       "release_assets": [
         {
-          "filename": "agent_domain_weaving-0.1.0a4-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl",
-          "sha256": "5b44644c0f97f2c3e21b5dc12bbe8ab5091ee0cee081cc6ea46e53792e6b337f",
-          "size_bytes": 29583
+          "filename": "agent_domain_weaving-0.1.0a5-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl",
+          "sha256": "8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0",
+          "size_bytes": 32657
         },
         {
-          "filename": "agent_domain_weaving-0.1.0a4.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4.tar.gz",
-          "sha256": "395b82a2ff6f7145c865611963d1ea4aa95d0841852804de2f3d99f9e8a557ed",
-          "size_bytes": 40899
+          "filename": "agent_domain_weaving-0.1.0a5.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5.tar.gz",
+          "sha256": "83b95fb16701ce1750d49dc7e27cc953b3967658ca8699322719ebf77f01f619",
+          "size_bytes": 47812
         }
       ],
       "capability_argv": [
@@ -175,6 +161,8 @@
       ],
       "selection_hints": {
         "task_phrases": [
+          "Search for treadling changes that meet float limits across repeat boundaries",
+          "Edit a four- or eight-shaft WIF while preserving metadata and color assignments",
           "Change one warp end's shaft and selected picks in an existing WIF.",
           "Keep the original WIF metadata while editing a four-shaft draft.",
           "Measure floats across the repeat boundary of a weaving draft.",
@@ -182,16 +170,18 @@
         ],
         "accepted_inputs": [
           "WIF 1.1 in ASCII or UTF-8 with an optional BOM, up to 1 MiB",
-          "Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255",
-          "Each axis has a valid default color or a complete explicit per-thread color list; supplied defaults remain validated."
+          "Four- or eight-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255",
+          "Each axis has a valid default color or a complete explicit per-thread color list; supplied defaults remain validated.",
+          "Up to three selected picks and four allowed treadles per pick for bounded search"
         ],
         "outputs": [
           "New WIF 1.1 with bytes outside the edited numeric tokens preserved",
-          "JSON drawdown, float reports, and operation receipts"
+          "JSON drawdown, float reports, and operation receipts",
+          "Ranked alternatives with changed picks and crossing counts"
         ],
         "choose_other_route_when": [
           "Liftplan, dual encoding, or translations",
-          "Shaft counts other than four, sparse or zero loom assignments, or multiple assignments per end or pick",
+          "Shaft counts other than four or eight, sparse assignments or multiple assignments per end or pick",
           "Inconsistent section declarations, missing or ambiguous shed direction, duplicate structural entries, unsupported encodings or color ranges",
           "Tasks requiring new draft generation, structural conversion, or physical loom control"
         ],
@@ -199,34 +189,17 @@
       },
       "optional_agent_skill": {
         "name": "wif-weaving",
-        "reference": "skills-v0.1.2",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.2/skills/wif-weaving/SKILL.md",
+        "reference": "v0.1.0-alpha.9",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/wif-weaving/SKILL.md",
         "search": "gh skill search wif",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.9",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.9 --agent codex --scope project"
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "weaving",
-        "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.6",
-          "commit": "50ef91f22600faefcc280af56d37a431d22a3446",
-          "path": "packages/weaving"
-        },
-        "description": "Python CLI for four-shaft WIF weaving drafts. Preserve metadata, edit threading and treadling, and check repeating floats. Includes a bounded Weave Generator interoperability example.",
-        "topics": [
-          "weaving",
-          "wif",
-          "drawdown",
-          "textiles",
-          "python",
-          "cli",
-          "agent-skills",
-          "agent-domain-platforms",
-          "weaving-drafts"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/weaving",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       },
       "integration_example": {
         "title": "WIF interoperability example",
@@ -237,27 +210,27 @@
     {
       "domain": "garment",
       "name": "agent-domain-garment",
-      "title": "Regenerate a FreeSewing Sandy skirt SVG and check waistband seam length",
+      "title": "Check Sandy waistband height and export three skirt sizes",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/",
-      "description": "Compose constrained Sandy waist, waist-to-floor and allowance edits, regenerate geometry, validate seams, commit and export.",
-      "version": "0.1.0-alpha.3",
+      "description": "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
+      "version": "0.1.0-alpha.4",
       "license": "Apache-2.0",
       "cli": "adp-garment",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/garment/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md",
       "install_argv": [
         "npm",
         "install",
         "--no-audit",
         "--no-fund",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json",
       "release_assets": [
         {
-          "filename": "agent-domain-garment-0.1.0-alpha.3.tgz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz",
-          "sha256": "0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630",
-          "size_bytes": 44589
+          "filename": "agent-domain-garment-0.1.0-alpha.4.tgz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
+          "sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
+          "size_bytes": 51172
         }
       ],
       "capability_argv": [
@@ -283,6 +256,8 @@
       ],
       "selection_hints": {
         "task_phrases": [
+          "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length",
+          "Check three explicit sizes together before exporting a pattern set",
           "Change a Sandy skirt's waist and keep a revision trail.",
           "Adjust waist-to-floor length and recheck the waistband.",
           "Switch seam allowance between 0 and 10 mm.",
@@ -290,21 +265,23 @@
           "Validate a candidate before exporting its pattern."
         ],
         "accepted_inputs": [
-          "Complete sandy-straight-v1 JSON settings in millimeters: natural waist, straight waistband and one half-circle skirt panel without gathering",
-          "Intact schema-1 JSON project state produced by agent-domain-garment, including saved revisions, candidates, artifacts, validations and receipts"
+          "Complete sandy-straight-v1 JSON settings in millimeters with natural waist, straight waistband and one half-circle skirt panel without gathering",
+          "Intact schema-1 JSON project state produced by agent-domain-garment, including saved revisions, candidates, artifacts, validations and receipts",
+          "Supported waistband settings or a complete table of three Sandy sizes in millimetres"
         ],
         "outputs": [
           "JSON command results, validation checks and operation receipts",
           "Schema-1 JSON project state",
           "pattern.json",
           "pattern.svg",
-          "manifest.json"
+          "manifest.json",
+          "Checked waistband geometry or a validated three-size set"
         ],
         "choose_other_route_when": [
           "Non-mm units, missing or extra settings/measurement fields, or nonfinite numeric values.",
           "Measurements outside inclusive mm ranges: waist 400-1600, hips 400-2000, waistToFloor 900-1200, waistToHips 100-400.",
           "Seam allowance other than 0 or 10 mm, overlap ratio other than 0 or 0.03, or a profile other than sandy-straight-v1.",
-          "Edits to fields other than waist, waistToFloor or seam_allowance_mm.",
+          "Automatic size inference, unrestricted grading rules or arbitrary waistband heights",
           "Raw CAD, PDF, SVG or .val import/conversion; arbitrary garment fitting, cloth simulation or physical fit guarantees.",
           "A manifest supplied as resumable state, damaged state, stale evidence, or mismatched revision/candidate references."
         ],
@@ -312,36 +289,17 @@
       },
       "optional_agent_skill": {
         "name": "freesewing-sandy-pattern",
-        "reference": "skills-v0.1.1",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/freesewing-sandy-pattern/SKILL.md",
+        "reference": "v0.1.0-alpha.9",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/freesewing-sandy-pattern/SKILL.md",
         "search": "gh skill search sandy",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.1",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.1 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@v0.1.0-alpha.9",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@v0.1.0-alpha.9 --agent codex --scope project"
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "garment",
-        "url": "https://github.com/agent-domain-platforms/garment-patterns",
-        "commit": "f149bbbbe7703c54cc69bd692025c926b130540b",
-        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/f149bbbbe7703c54cc69bd692025c926b130540b/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.3",
-          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
-          "path": "packages/garment"
-        },
-        "description": "FreeSewing Sandy CLI for a half-circle skirt with straight waistband. Regenerate measurements, check seams, and export SVG/JSON; includes a native Sandy/pluginTheme redraft comparison.",
-        "topics": [
-          "sewing-pattern",
-          "patternmaking",
-          "garment-patterns",
-          "parametric-design",
-          "freesewing",
-          "svg",
-          "nodejs",
-          "cli",
-          "agent-skills",
-          "agent-domain-platforms",
-          "freesewing-sandy"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/garment",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       },
       "integration_example": {
         "title": "FreeSewing Sandy pattern workflow",
@@ -352,33 +310,33 @@
     {
       "domain": "packaging",
       "name": "agent-domain-packaging",
-      "title": "Edit SVG label text and check the PDF safe area and EAN-13 barcode",
+      "title": "Inspect EAN-13 quiet zones and generate two approved SKU labels",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
-      "description": "Compose approved label copy, placement and font-size edits, render PDF, check safety margins and EAN-13, then commit.",
-      "version": "0.1.0a3",
+      "description": "Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
+      "version": "0.1.0a4",
       "license": "Apache-2.0",
       "cli": "adp-packaging",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/packaging/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/packaging/capability.json",
       "release_assets": [
         {
-          "filename": "agent_domain_packaging-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3-py3-none-any.whl",
-          "sha256": "c06c02e5081863d0fa012e6699a87fc69bbffcd65da59c43295b25a8002fb82e",
-          "size_bytes": 43853
+          "filename": "agent_domain_packaging-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl",
+          "sha256": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478",
+          "size_bytes": 51596
         },
         {
-          "filename": "agent_domain_packaging-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3.tar.gz",
-          "sha256": "6d0fc4590f3264d18045f8100c06a7199fc47a9ad78061b75ace84e872a9372d",
-          "size_bytes": 60692
+          "filename": "agent_domain_packaging-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4.tar.gz",
+          "sha256": "83ec8bfba519fc98a711aebe3c3df3dc7a3d3d49535de1a70dd28a8199af281b",
+          "size_bytes": 73762
         }
       ],
       "capability_argv": [
@@ -394,6 +352,8 @@
       ],
       "selection_hints": {
         "task_phrases": [
+          "Check left and right EAN-13 quiet zones in the rendered label PDF",
+          "Generate two SKU variants from one template and check each approval separately",
           "Update approved wording on an editable SVG label",
           "Fit Helvetica label text while keeping its anchor fixed",
           "Check minimum text size in a label and its PDF export",
@@ -402,53 +362,35 @@
         ],
         "accepted_inputs": [
           "Single-label SVG in millimetres with an axis-aligned rounded rectangular dieline, editable Helvetica text and one EAN-13 region",
-          "External ApprovalSpec v1 JSON with approved wording, geometry and expected barcode"
+          "External ApprovalSpec v1 JSON with approved wording, geometry and expected barcode",
+          "A horizontal EAN-13 with explicit quiet-zone checks or two separately approved SKU records"
         ],
         "outputs": [
           "One-page PDF exported from the active label revision",
-          "JSON command responses with inspection data, verdicts, artifact references and receipts"
+          "JSON command responses with inspection data, verdicts, artifact references and receipts",
+          "Quiet-zone measurements or separate label outputs for the two SKUs"
         ],
         "choose_other_route_when": [
           "Missing external approval specification or expected barcode",
           "PDF-only artwork, outlined or raster text, or SVG with external resources, clipping, hidden or transparent content, or stylesheets",
-          "Requests to edit the dieline or barcode, or handle multiple panels or SKU batches",
+          "Freeform barcode editing, multiple panels or batches beyond the two-SKU profile",
           "Spot-colour or ICC workflows, physical barcode grading, or production approval"
         ],
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "optional_agent_skill": {
         "name": "ean13-label-editing",
-        "reference": "skills-v0.1.1",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/ean13-label-editing/SKILL.md",
+        "reference": "v0.1.0-alpha.9",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/ean13-label-editing/SKILL.md",
         "search": "gh skill search ean13",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.1",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.1 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@v0.1.0-alpha.9",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@v0.1.0-alpha.9 --agent codex --scope project"
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "packaging",
-        "url": "https://github.com/agent-domain-platforms/packaging-labels",
-        "commit": "520b6bffaa8aaaaf602d054ff5579edbe141a21e",
-        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/520b6bffaa8aaaaf602d054ff5579edbe141a21e/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.3",
-          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
-          "path": "packages/packaging"
-        },
-        "description": "SVG label copy edits and checked PDF output with EAN-13. Includes a runnable independent PyMuPDF raster and ZXing-C++ barcode readback example for the limited label profile.",
-        "topics": [
-          "packaging",
-          "svg",
-          "pdf",
-          "label-design",
-          "ean-13",
-          "barcode",
-          "python",
-          "cli",
-          "agent-skills",
-          "agent-domain-platforms",
-          "zxing-cpp",
-          "pymupdf"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/packaging",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       },
       "integration_example": {
         "title": "PyMuPDF and ZXing label readback",
@@ -459,33 +401,33 @@
     {
       "domain": "stained-glass",
       "name": "agent-domain-stained-glass",
-      "title": "Edit a stained-glass seam, check material area, and derive an SVG cut guide",
+      "title": "Inspect vector PDF paths and split rectangular stained-glass pieces",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/",
-      "description": "Compose seam, scale and material edits, validate design areas, and export SVG/DXF designs or a separate verified SVG guide with an explicit shared-seam gap.",
-      "version": "0.1.0a4",
+      "description": "Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.",
+      "version": "0.1.0a5",
       "license": "Apache-2.0",
       "cli": "adp-stained-glass",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.5/packages/stained-glass/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.5/packages/stained-glass/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/stained-glass/capability.json",
       "release_assets": [
         {
-          "filename": "agent_domain_stained_glass-0.1.0a4-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4-py3-none-any.whl",
-          "sha256": "6301d84664eb999dc47c11d0fb87de25cc53589044f175f6d89f5f20866fa0f0",
-          "size_bytes": 45555
+          "filename": "agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
+          "sha256": "0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6",
+          "size_bytes": 53713
         },
         {
-          "filename": "agent_domain_stained_glass-0.1.0a4.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4.tar.gz",
-          "sha256": "79e354616bca778c0f9024cba9121ba342e3acd0ceba69ea75241f81507adf19",
-          "size_bytes": 69537
+          "filename": "agent_domain_stained_glass-0.1.0a5.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5.tar.gz",
+          "sha256": "d9a90c05e4fb2dcceddbc8a1e28fdc843924bc9253141e902cce63717003dd44",
+          "size_bytes": 82756
         }
       ],
       "capability_argv": [
@@ -501,6 +443,8 @@
       ],
       "selection_hints": {
         "task_phrases": [
+          "Inspect straight PDF paths for open ends, closed contours and scale discrepancies",
+          "Split a rectangular piece vertically and track the resulting three pieces",
           "Move the vertical seam in a two-piece stained glass panel",
           "Reassign existing glass material after an area-limit rejection",
           "Scale a two-piece millimeter panel and export SVG or DXF",
@@ -508,17 +452,19 @@
           "Export a separate SVG cutting guide with a specified gap at the shared straight seam"
         ],
         "accepted_inputs": [
-          "Structured JSON with explicit mm units, two tiling rectangular pieces, one full-height vertical shared seam, and declared material IDs"
+          "Structured JSON with explicit mm units, two tiling rectangular pieces, one full-height vertical shared seam, and declared material IDs",
+          "Vector PDF page or area for inspection only, or a two-piece design for splitting"
         ],
         "outputs": [
           "JSON state, validation, and operation receipts",
           "SVG in millimeters with piece and material IDs",
           "DXF in millimeters with piece and material IDs",
-          "SVG cut guide with explicit total gap, source revision and model hash, and independent readback evidence"
+          "SVG cut guide with explicit total gap, source revision and model hash, and independent readback evidence",
+          "Read-only PDF report or a three-piece design with material and lineage checks"
         ],
         "choose_other_route_when": [
-          "Native PDF or generic SVG/DXF input",
-          "Implicit units, curves, holes, voids, or layouts outside the two-rectangle profile",
+          "PDF-to-model conversion, unrestricted multi-piece editing or arbitrary SVG and DXF import",
+          "Implicit units, curved panel pieces, holes, voids or shapes outside the specified rectangular profiles",
           "New material registration, stock nesting, process-specific gap recommendations, or DXF cut guides",
           "Physical fabrication or safety verification"
         ],
@@ -526,34 +472,17 @@
       },
       "optional_agent_skill": {
         "name": "stained-glass-panels",
-        "reference": "skills-v0.1.1",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/stained-glass-panels/SKILL.md",
+        "reference": "v0.1.0-alpha.9",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/skills/stained-glass-panels/SKILL.md",
         "search": "gh skill search stained-glass",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.1",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.1 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@v0.1.0-alpha.9",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@v0.1.0-alpha.9 --agent codex --scope project"
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "stained-glass",
-        "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "7a877cba544c960290b7da1fee7d0988335bde9f",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7a877cba544c960290b7da1fee7d0988335bde9f/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.5",
-          "commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
-          "path": "packages/stained-glass"
-        },
-        "description": "CLI for two-piece stained-glass panels: compose seam and material edits, check design areas, export SVG/DXF, or derive a verified SVG cut guide with an explicit shared-seam gap.",
-        "topics": [
-          "stained-glass",
-          "svg",
-          "dxf",
-          "geometry",
-          "python",
-          "cli",
-          "agent-skills",
-          "agent-domain-platforms",
-          "ezdxf"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/stained-glass",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       },
       "integration_example": {
         "title": "ezdxf stained-glass readback",
@@ -564,33 +493,33 @@
     {
       "domain": "quilting",
       "name": "agent-domain-quilting",
-      "title": "Audit quilt cutting tables and resize one quilt",
+      "title": "Resize a quilt grid and check cutting rows against a text PDF",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/",
-      "description": "Reconcile quilt assembly counts, cutting quantities and fabric purchases. Resize one size while preserving the central panel, seam allowance and other size.",
-      "version": "0.1.0a1",
+      "description": "Recalculate cuts, assembly counts and purchases from a new quilt grid. Extract cutting rows from a text PDF with page and line evidence for review.",
+      "version": "0.1.0a2",
       "license": "Apache-2.0",
       "cli": "adp-quilting",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.7/packages/quilting/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_quilting-0.1.0a1-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.7/packages/quilting/src/adp_quilting/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/quilting/src/adp_quilting/capabilities.json",
       "release_assets": [
         {
-          "filename": "agent_domain_quilting-0.1.0a1-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_quilting-0.1.0a1-py3-none-any.whl",
-          "sha256": "ef5b052b5405351eeb7905fcb3085aecff3d122150b336e522eb0390d16a0147",
-          "size_bytes": 19169
+          "filename": "agent_domain_quilting-0.1.0a2-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl",
+          "sha256": "13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad",
+          "size_bytes": 24458
         },
         {
-          "filename": "agent_domain_quilting-0.1.0a1.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_quilting-0.1.0a1.tar.gz",
-          "sha256": "75dfa85219768ed40faf0cc4488cb263862846043a9560c69fc21264d126d6ce",
-          "size_bytes": 23221
+          "filename": "agent_domain_quilting-0.1.0a2.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2.tar.gz",
+          "sha256": "720c62285b71757a32c961e354e5726f4cbe7c5a8e3b2f199d06e4ebe03c8a6a",
+          "size_bytes": 33889
         }
       ],
       "capability_argv": [
@@ -606,83 +535,73 @@
         {
           "kind": "filesystem",
           "requirement": "Writable local directory and a single writer per state file"
+        },
+        {
+          "kind": "optional-dependency",
+          "requirement": "Install the pdf extra for text PDF inspection."
         }
       ],
       "selection_hints": {
         "task_phrases": [
+          "Recalculate cuts, assembly counts and purchases from a new quilt grid",
+          "Extract cutting rows from a text PDF with page and line evidence for review",
           "Audit quilt cutting tables and resize one quilt",
           "Reconcile quilt assembly counts, cutting quantities and fabric purchases. Resize one size while preserving the central panel, seam allowance and other size."
         ],
         "accepted_inputs": [
           "Structured rectangular quilt tables with two sizes, a fixed center panel and quarter-inch seams",
-          "Strip cuts with explicit fabric width and direction"
+          "Strip cuts with explicit fabric width and direction",
+          "Selected size and grid dimensions or supported text-based PDF cutting tables"
         ],
         "outputs": [
-          "Row-level findings, resize candidate, committed kit and cutting tables"
+          "Row-level findings, resize candidate, committed kit and cutting tables",
+          "Proposed resize with quantities or reviewable PDF rows"
         ],
         "choose_other_route_when": [
-          "A pattern PDF or an image needs extraction",
+          "Scanned images, OCR or automatic approval of uncertain quantities",
           "Curves, motif matching or a global fabric nesting solution are required"
         ],
         "contract": "Check the versioned capability file before installation."
       },
       "optional_agent_skill": null,
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "quilting",
-        "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-        "commit": "a6dfbb85cbc37441e34c0caa2ff545c236eb773d",
-        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/a6dfbb85cbc37441e34c0caa2ff545c236eb773d/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.7",
-          "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
-          "path": "packages/quilting"
-        },
-        "description": "Audit quilt pattern cutting lists, fabric yardage and seam allowances by size. Resize a rectangular patchwork design and verify a JSON cutting kit with a Python CLI.",
-        "topics": [
-          "quilting",
-          "quilt",
-          "patchwork",
-          "quilt-patterns",
-          "sewing",
-          "fabric",
-          "yardage",
-          "python",
-          "cli",
-          "agent-domain-platforms"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/quilting",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       },
       "integration_example": null
     },
     {
       "domain": "subtitles",
       "name": "agent-domain-subtitles",
-      "title": "Retime Korean and English SRT files after a video recut",
+      "title": "Retime SRT tracks from video cuts and diagnose subtitle drift",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
-      "description": "Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.",
-      "version": "0.1.0a2",
+      "description": "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.",
+      "version": "0.1.0a3",
       "license": "Apache-2.0",
       "cli": "adp-subtitles",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.8/packages/subtitles/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/agent_domain_subtitles-0.1.0a2-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.8/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
       "release_assets": [
         {
-          "filename": "agent_domain_subtitles-0.1.0a2-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/agent_domain_subtitles-0.1.0a2-py3-none-any.whl",
-          "sha256": "6881169c7aa6343ff35c33013c71ba770346d99eb7323ce6c0010cf2eb29ab89",
-          "size_bytes": 19531
+          "filename": "agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
+          "sha256": "83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82",
+          "size_bytes": 26144
         },
         {
-          "filename": "agent_domain_subtitles-0.1.0a2.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/agent_domain_subtitles-0.1.0a2.tar.gz",
-          "sha256": "7d756e115ee841649562d83bf74f31ca64a454dbf8d9d11f9e162b418093bf38",
-          "size_bytes": 23887
+          "filename": "agent_domain_subtitles-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3.tar.gz",
+          "sha256": "801327bb3b55f17163aac5e475f22496e014ed57bceea708d2219428d833833e",
+          "size_bytes": 34189
         }
       ],
       "capability_argv": [
@@ -706,46 +625,32 @@
       ],
       "selection_hints": {
         "task_phrases": [
+          "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review",
+          "Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches",
           "Retime Korean and English SRT files after a video recut",
           "Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks."
         ],
         "accepted_inputs": [
           "Two UTF-8 SRT tracks with independent cue numbers and line breaks",
-          "One or more ordered, non-overlapping deletion intervals in original milliseconds"
+          "One or more ordered, non-overlapping deletion intervals in original milliseconds",
+          "Video-only non-drop 25 fps cuts from one source or explicit SRT cue correspondences"
         ],
         "outputs": [
-          "Per-cue review with boundary decisions and a verified ZIP containing the retimed subtitles"
+          "Per-cue review with boundary decisions and a verified ZIP containing the retimed subtitles",
+          "Source-clock cut evidence or a read-only timing diagnosis, including inconclusive results"
         ],
         "choose_other_route_when": [
-          "You need translation, audio alignment, insertions, speed changes or other subtitle formats"
+          "You need translation, audio alignment, insertions, speed changes or other subtitle formats",
+          "Reordered clips, variable speed, ambiguous timecode or automatic correction from timing diagnostics"
         ],
         "contract": "Check the versioned capability file before installation."
       },
       "optional_agent_skill": null,
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "subtitles",
-        "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-        "commit": "38de139ca74364eafab9bcf24e3d661e51270590",
-        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/38de139ca74364eafab9bcf24e3d661e51270590/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.8",
-          "commit": "b941999cbf5794ce137f3d6576ff121037353f95",
-          "path": "packages/subtitles"
-        },
-        "description": "Retime Korean and English SRT subtitles after video cuts. Apply a shared cut list to multiple subtitle tracks, review cues crossing each deletion, and export both SRTs and a review report with a Python CLI.",
-        "topics": [
-          "subtitles",
-          "srt",
-          "subrip",
-          "subtitle-editor",
-          "subtitle-sync",
-          "video-editing",
-          "retiming",
-          "captions",
-          "python",
-          "cli",
-          "agent-domain-platforms"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/subtitles",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       },
       "integration_example": {
         "title": "pysubs2 bilingual SRT readback",
@@ -756,33 +661,33 @@
     {
       "domain": "lighting",
       "name": "agent-domain-lighting",
-      "title": "Compare an MVR lighting design with a venue patch CSV",
+      "title": "Reconcile Patch2PDF and MVR fixtures and check GDTF channel widths",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
-      "description": "Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.",
-      "version": "0.1.0a1",
+      "description": "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
+      "version": "0.1.0a2",
       "license": "Apache-2.0",
       "cli": "adp-lighting",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.7/packages/lighting/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_lighting-0.1.0a1-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.7/packages/lighting/src/adp_lighting/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/lighting/src/adp_lighting/capabilities.json",
       "release_assets": [
         {
-          "filename": "agent_domain_lighting-0.1.0a1-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_lighting-0.1.0a1-py3-none-any.whl",
-          "sha256": "0dc411d502a5154e187ceff0ad0f75ce02b5908c5762f5c0fd9460550fdd241c",
-          "size_bytes": 21647
+          "filename": "agent_domain_lighting-0.1.0a2-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl",
+          "sha256": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0",
+          "size_bytes": 27473
         },
         {
-          "filename": "agent_domain_lighting-0.1.0a1.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_lighting-0.1.0a1.tar.gz",
-          "sha256": "93891c948edf3b74ea07d1f93c30e2cd199ef5e92a26a411d8b4e0f117192f1f",
-          "size_bytes": 27572
+          "filename": "agent_domain_lighting-0.1.0a2.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2.tar.gz",
+          "sha256": "3b73ed356b769dbfe604321672a932dc5b7f18dd2173d7e6957a61176214f272",
+          "size_bytes": 39031
         }
       ],
       "capability_argv": [
@@ -806,46 +711,31 @@
       ],
       "selection_hints": {
         "task_phrases": [
+          "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping",
+          "Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps",
           "Compare an MVR lighting design with a venue patch CSV",
           "Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff."
         ],
         "accepted_inputs": [
           "MVR 1.6 scene fixtures in the supported single-break profile",
-          "UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping"
+          "UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping",
+          "Supported Patch2PDF CSV and explicit mapping with compatible MVR fixture types and modes"
         ],
         "outputs": [
-          "Identity review, validation findings and committed handoff CSV"
+          "Identity review, validation findings and committed handoff CSV",
+          "Per-row mapping and footprint evidence with unresolved conflicts blocking commit"
         ],
         "choose_other_route_when": [
-          "The task requires a physical transform merge, multipatch fixtures, extracting a GDTF footprint or live console control"
+          "Physical transform merging, multi-break or multi-patch fixtures, unsupported modes or live console control"
         ],
         "contract": "Check the versioned capability file before installation."
       },
       "optional_agent_skill": null,
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "lighting",
-        "url": "https://github.com/agent-domain-platforms/lighting-patch",
-        "commit": "8300b83d6c61e442c98ce12f07d26cde410a4e8b",
-        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/8300b83d6c61e442c98ce12f07d26cde410a4e8b/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.7",
-          "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
-          "path": "packages/lighting"
-        },
-        "description": "Compare an MVR stage lighting design with a DMX fixture patch CSV, match fixture UUIDs and review address conflicts before exporting a verified handoff. Offline Python CLI.",
-        "topics": [
-          "stage-lighting",
-          "lighting-design",
-          "mvr",
-          "dmx",
-          "dmx512",
-          "lighting",
-          "fixtures",
-          "csv",
-          "python",
-          "cli",
-          "agent-domain-platforms"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/lighting",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       },
       "integration_example": null
     }

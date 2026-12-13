@@ -1,5 +1,14 @@
 # Agent Domain Packaging
 
+## Workflows in 0.1.0a4
+
+- Check left and right EAN-13 quiet zones in the rendered label PDF.
+- **Experimental** — Generate two SKU variants from one template and check each approval separately.
+
+A horizontal EAN-13 with explicit quiet-zone checks or two separately approved SKU records. See the [CLI examples and input constraints](../../packages/packaging/README.md) before running. Choose another route for freeform barcode editing, multiple panels or batches beyond the two-SKU profile.
+
+## Original profile and earlier checks
+
 Choose Agent Domain Packaging to revise approved copy on a single editable label, preserve the rest of the artwork, and deliver a PDF with verification tied to the exact output. The platform gives external agents shared packaging objects, revisions, and composable operations. Multi-panel packages, artwork variants, layout calculations, print profiles, and format adapters are part of the broader design. Alpha 3 implements the single-label `basic-label-v1` profile.
 
 ## Check whether the job fits

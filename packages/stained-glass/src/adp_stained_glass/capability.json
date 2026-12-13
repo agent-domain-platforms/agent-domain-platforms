@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "agent-domain-stained-glass",
-  "version": "0.1.0a4",
+  "version": "0.1.0a5",
   "license": "Apache-2.0",
   "status": "alpha",
   "intent": "Compose local operations on versioned stained-glass piece, panel, material and shared-seam objects.",
@@ -38,7 +38,7 @@
       "native PDF and original SVG or DXF import",
       "curves",
       "holes and voids",
-      "general seam editing and split/merge",
+      "general seam editing, repeated splitting and merging",
       "automatic kerf or process allowance, default gap and DXF cut guide",
       "sheet yield",
       "physical fabrication or safety judgement",
@@ -48,10 +48,33 @@
     "materials": "Material IDs are registered from initial piece assignments. Registered IDs persist with zero assigned area; new material creation is unsupported.",
     "candidate_composition": "reassign-material accepts a current committed revision or a candidate whose committed base is current. It preserves geometry and base_revision and records source_candidate; scale and move-seam accept revisions only."
   },
+  "additional_profiles": {
+    "straight-vector-pdf-preflight-v1": {
+      "state_effect": "none",
+      "input": "Unencrypted PDF, one unrotated page with matching MediaBox and CropBox, caller-specified region in scaled mm from its lower-left corner",
+      "scope": "Straight painted path centerline coordinates, open and explicitly closed contours, page scale and caller-supplied outline reference comparison",
+      "unsupported": ["native pattern import", "OCR", "curve flattening", "clip reconstruction", "form XObject traversal", "printer calibration"],
+      "limits": {"max_document_bytes": 33554432, "max_page_operations": 100000}
+    },
+    "three-vertical-rectangles-mm-v1": {
+      "status": "experimental",
+      "activation": "split-piece on a current two-rectangle mm revision, followed by validate and commit",
+      "accepted_state": "Exactly three full-height rectangular strips and two vertical shared seams; both children initially inherit the source material.",
+      "supported": ["inspect", "validate", "commit", "scale", "reassign-material", "area", "design SVG export", "design DXF export"],
+      "unsupported": ["direct init", "repeat split", "merge", "move-seam", "export-cut-guide", "physical fabrication judgement"]
+    }
+  },
   "commands": {
     "capabilities": {
       "effect": "Read installed card",
       "store_required": false
+    },
+    "inspect-pdf": {
+      "input": ["pdf", "page (one-based)", "region-mm X0 Y0 X1 Y1", "scale (optional, default 1)", "outline and reference-mm WIDTH HEIGHT (optional pair)"],
+      "output": ["document_sha256", "page_size_mm", "input_scale", "pdf_user_unit", "mm_per_user_unit", "region_mm", "closed_outlines", "open_paths", "reader_warnings", "findings", "reference", "target.fit"],
+      "effect": "Read the selected PDF page and region without opening a store or modifying the source. Repeating identical inputs yields identical diagnostics.",
+      "store_required": false,
+      "geometry_fit": ["requires_piece_and_material_mapping", "outside_profile", "inconclusive"]
     },
     "init": {
       "input": [
@@ -104,6 +127,14 @@
         "model_hash"
       ],
       "effect": "Create candidate, preserve outer panel and materials"
+    },
+    "split-piece": {
+      "status": "experimental",
+      "input": ["base (current committed two-rectangle revision)", "piece", "x (absolute mm, strictly inside the piece)", "left-id", "right-id", "seam-id", "operation-id"],
+      "output": ["candidate", "base_revision", "model_hash", "changed_pieces", "operation.source_piece", "operation.child_pieces", "operation.seam", "operation.material_id"],
+      "effect": "Create a three-strip candidate with two new child IDs, a new seam ID and retained original seam coordinates. The parent revision and its artifacts are retained.",
+      "retry": "Replay the exact request with its original operation ID to receive the same candidate. A new or changed request needs a fresh operation ID and current base.",
+      "next_action": "Inspect the candidate profile and geometry, validate the exact candidate, commit it, then read area or export a design SVG or DXF."
     },
     "reassign-material": {
       "input": [
@@ -232,6 +263,8 @@
     "INVALID_CUT_GAP": "Supply a finite nonnegative decimal total gap in mm. If present, use details.max_gap_mm_exclusive and details.piece_widths_mm to choose a smaller gap with a fresh operation ID.",
     "CUT_GUIDE_PRECISION": "Choose a gap that keeps both widths and both requested positive offsets distinguishable, then use a fresh operation ID.",
     "OUTPUT_VERIFICATION_FAILED": "Inspect the independent reader errors. No new artifact was stored. Treat repeatable discrepancies as a producer or verifier failure.",
+    "PDF_READ_FAILED": "Read the parser diagnostic and select a supported, valid PDF page.",
+    "UNSUPPORTED_PDF": "Use an unrotated, unencrypted page whose crop and media boxes agree, within the input limits.",
     "LOCAL_IO_ERROR": "If receipt_saved is true, resolve the output path problem and retry the same export arguments with the reported operation_id.",
     "VALIDATION_MISMATCH": "Validate the exact candidate before commit.",
     "VALIDATION_FAILED": "Inspect violations. If an authorized material change can preserve the proposed geometry, reassign from that candidate while its base is current and revalidate with the intended limits.",
@@ -256,7 +289,9 @@
   "examples": [
     "examples/two-rectangles.json",
     "examples/material-recovery-task.md",
-    "examples/cut-guide.py"
+    "examples/cut-guide.py",
+    "examples/pdf-preflight.py",
+    "examples/split-piece.py"
   ],
   "verification": {
     "reproduction": "python -m unittest discover -s tests -v",

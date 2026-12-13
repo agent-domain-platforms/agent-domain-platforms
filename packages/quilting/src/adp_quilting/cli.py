@@ -9,6 +9,7 @@ import sys
 
 from .audit import audit, verify_export
 from .contract import QuiltError, parse_json
+from .pdf_review import MAX_PDF_BYTES, review_pdf
 from .store import QuiltStore
 
 
@@ -23,9 +24,18 @@ def parser():
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities", help="show the installed capability card")
     commands.add_parser("audit", help="recompute and compare the three tables").add_argument("pattern")
+    review = commands.add_parser("review-pdf", help="compare text-PDF cutting rows to a reference pattern")
+    review.add_argument("pdf", help="local unencrypted text PDF")
+    review.add_argument("pattern", help="reference pattern JSON file, or - for stdin")
     commands.add_parser("verify-export", help="check an exported JSON bundle").add_argument("export_file")
     commands.add_parser("inspect", help="read the head or a saved object").add_argument("ref", nargs="?")
     commands.add_parser("status", help="read an operation receipt").add_argument("operation_id")
+    grid = commands.add_parser("propose-grid", help="derive a candidate by resizing a single size's grid")
+    grid.add_argument("base", help="current committed revision reference")
+    grid.add_argument("size_id")
+    grid.add_argument("columns", type=int)
+    grid.add_argument("rows", type=int)
+    grid.add_argument("--operation-id", required=True)
     for command, inputs in (
         ("init", ("pattern",)),
         ("propose", ("base", "size")),
@@ -57,6 +67,10 @@ def dispatch(args):
         return parse_json(files("adp_quilting").joinpath("capabilities.json").read_text(encoding="utf-8"))
     if command == "audit":
         return audit(read_json(args.pattern))
+    if command == "review-pdf":
+        with Path(args.pdf).open("rb") as stream:
+            data = stream.read(MAX_PDF_BYTES + 1)
+        return review_pdf(data, read_json(args.pattern))
     if command == "verify-export":
         return verify_export(read_json(args.export_file))
     if not store_path:

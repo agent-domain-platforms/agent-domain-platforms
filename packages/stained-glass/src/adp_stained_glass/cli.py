@@ -35,6 +35,13 @@ def parser():
     move.add_argument("--base", required=True)
     move.add_argument("--seam", required=True)
     move.add_argument("--x", type=float, required=True)
+    split = commands.add_parser("split-piece", help="propose one full-height vertical split of a two-rectangle revision")
+    split.add_argument("--base", metavar="REV", required=True)
+    split.add_argument("--piece", required=True)
+    split.add_argument("--x", type=float, required=True, help="absolute split x coordinate in mm")
+    split.add_argument("--left-id", required=True)
+    split.add_argument("--right-id", required=True)
+    split.add_argument("--seam-id", required=True)
     reassign = commands.add_parser("reassign-material", help="create a candidate changing one piece to an existing material")
     reassign.add_argument("--base", metavar="REV_OR_CAND", required=True)
     reassign.add_argument("--piece", required=True)
@@ -54,8 +61,17 @@ def parser():
     cut_guide.add_argument("--ref", metavar="REV", required=True)
     cut_guide.add_argument("--gap-mm", metavar="G", required=True, type=normalize_gap,
                            help="total gap in mm, applied as half to each facing edge")
-    for command in (init, scale, move, reassign, validate, commit, export, cut_guide):
+    for command in (init, scale, move, split, reassign, validate, commit, export, cut_guide):
         command.add_argument("--operation-id", required=True)
+    pdf = commands.add_parser("inspect-pdf", help="read selected straight vector paths in a PDF without a project store")
+    pdf.add_argument("--pdf", type=Path, required=True)
+    pdf.add_argument("--page", type=int, required=True, help="one-based page number")
+    pdf.add_argument("--region-mm", nargs=4, type=float, required=True, metavar=("X0", "Y0", "X1", "Y1"),
+                     help="axis-aligned region in scaled page mm, measured from its lower-left corner")
+    pdf.add_argument("--scale", type=float, default=1.0, help="caller-specified multiplier on PDF physical size, default 1")
+    pdf.add_argument("--outline", metavar="CLOSED_ID", help="closed outline ID for the optional reference comparison")
+    pdf.add_argument("--reference-mm", type=float, nargs=2, metavar=("WIDTH", "HEIGHT"),
+                     help="caller-supplied comparison dimensions, with --outline")
     status = commands.add_parser("status", help="read current head/artifact freshness or an immutable request receipt")
     status.add_argument("--operation-id")
     return cli
@@ -105,6 +121,9 @@ def execute(args):
     if command == "capabilities":
         card = files("adp_stained_glass").joinpath("capability.json").read_text(encoding="utf-8")
         return {"ok": True, "result": json.loads(card)}
+    if command == "inspect_pdf":
+        from .pdf_preflight import inspect_pdf
+        return {"ok": True, "result": inspect_pdf(**values)}
     if path is None:
         raise ContractError("INVALID_REQUEST", "Set --store to a local project directory before the command.")
     store = Store(path)

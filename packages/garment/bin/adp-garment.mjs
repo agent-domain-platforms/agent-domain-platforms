@@ -10,13 +10,15 @@ const schemas = {
   capability: { required: [] },
   version: { required: [] },
   init: { required: ['state', 'input', 'operation-id'] },
-  inspect: { required: ['state'], optional: ['candidate', 'revision'] },
+  inspect: { required: ['state'], optional: ['candidate', 'revision', 'grade'] },
   status: { required: ['state', 'operation-id'] },
   edit: { required: ['state', 'base', 'field', 'value', 'operation-id'] },
   regenerate: { required: ['state', 'candidate', 'operation-id'] },
   validate: { required: ['state', 'candidate', 'operation-id'], optional: ['artifact'] },
   commit: { required: ['state', 'candidate', 'validation', 'operation-id'] },
   export: { required: ['state', 'out', 'operation-id'], optional: ['revision'] },
+  grade: { required: ['state', 'base', 'input', 'operation-id'] },
+  'export-grade': { required: ['state', 'grade', 'out', 'operation-id'] },
 };
 
 function parseArgs(command, args) {
@@ -45,7 +47,7 @@ function readInput(file) {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
   } catch (error) {
-    throw new DomainError('INVALID_INPUT', 'Could not read the settings JSON.', { reason: error.message });
+    throw new DomainError('INVALID_INPUT', 'Could not read the input JSON.', { reason: error.message });
   }
 }
 
@@ -58,7 +60,7 @@ function dispatch(command, flags) {
   const { state, 'operation-id': operationId, ...args } = flags;
   const statePath = path.resolve(state);
   if (command === 'inspect') {
-    requireThat(!(args.candidate && args.revision), 'INVALID_ARGUMENT', 'Choose either --candidate or --revision.');
+    requireThat(Object.keys(args).length <= 1, 'INVALID_ARGUMENT', 'Choose at most one of --candidate, --revision or --grade.');
     return success(command, queryState(statePath, data => inspect(data, args)));
   }
   if (command === 'status') {
@@ -74,7 +76,11 @@ function dispatch(command, flags) {
       if (Number.isFinite(numeric)) args.value = numeric;
     }
   }
-  if (command === 'export') args.out = path.resolve(args.out);
+  if (command === 'grade') {
+    args.table = readInput(args.input);
+    delete args.input;
+  }
+  if (command === 'export' || command === 'export-grade') args.out = path.resolve(args.out);
   return transact(statePath, command, operationId, args, data => runOperation(data, command, args, operationId));
 }
 

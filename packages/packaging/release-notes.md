@@ -1,5 +1,12 @@
 # Packaging release notes
 
+## Alpha.4 · Python 0.1.0a4
+
+- `validate` can check approved digital EAN-13 side clearances in the exact rendered PDF while independently preserving the decoded-data check. Results give the required strip and observed intrusion in page millimetres. Intrusion or an unmeasurable required strip cannot authorize a commit.
+- Experimental `derive-sku` generates an unconfirmed label from a canonical template and an external SKU approval spec. Each SKU has a separate state, receipt, output and validation. The declared visible SKU and approved copy are checked against SVG and PDF. Barcode data is decoded from the final PDF.
+- Existing specs without opt-in rules and prior local state remain readable. New commits require fresh evidence under `basic-label-v1@0.1.0a4+quiet-zone.1`; older receipts are historical.
+- The [two CLI examples](README.md#alpha4-cli-examples) use original synthetic files. The [regression suite](tests/test_cli_workflows.py) covers same-value decode with clear and obstructed zones, insufficient raster resolution, SKU proof isolation, swapped inputs, retries and preservation. The profile does not certify physical printing, arbitrary external PDFs, or production/GS1 approval.
+
 ## Alpha.3 · Python 0.1.0a3
 
 An approved copy field can declare a positive `min_font_size_mm` in ApprovalSpec v1. Validation now compares the source field and the exported PDF glyphs with that floor. It emits `FONT_TOO_SMALL` for a measured violation and withholds confirmation if the PDF measurement is unavailable. Existing specs with no floor keep their prior checks. Validation evidence from the earlier rule set is still readable. A new commit requires fresh evidence.

@@ -10,10 +10,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 import hashlib
+from itertools import product
 import re
 
 
 PROFILE_VERSION = 'preserving-4shaft-v0.1'
+PROFILES = {4: PROFILE_VERSION, 8: 'preserving-8shaft-v0.1'}
+MAX_SEARCH_PICKS = 3
+MAX_TREADLE_CHOICES = 4
 MAX_INPUT_BYTES = 1024 * 1024
 TRUE = {'true', 'on', 'yes', '1'}
 FALSE = {'false', 'off', 'no', '0'}
@@ -96,6 +100,10 @@ class Domain:
     palette: tuple[tuple[int, int, int], ...]
     warp_colors: tuple[int, ...]
     weft_colors: tuple[int, ...]
+
+    @property
+    def profile(self) -> str:
+        return PROFILES[self.shafts]
 
 
 @dataclass(frozen=True)
@@ -241,8 +249,8 @@ def load(raw: bytes) -> Loaded:
         raise Rejected('UNSUPPORTED_LIFTPLAN_OR_DUAL', kind='unsupported')
 
     shafts = _integer(required('WEAVING', 'shafts'), 'WEAVING', 'shafts', 1, 32)
-    if shafts != 4:
-        raise Rejected('UNSUPPORTED_SHAFT_COUNT', kind='unsupported', actual=shafts, allowed=[4])
+    if shafts not in PROFILES:
+        raise Rejected('UNSUPPORTED_SHAFT_COUNT', kind='unsupported', actual=shafts, allowed=list(PROFILES))
     treadles = _integer(required('WEAVING', 'treadles'), 'WEAVING', 'treadles', 1, 8)
     ends = _integer(required('WARP', 'threads'), 'WARP', 'threads')
     picks = _integer(required('WEFT', 'threads'), 'WEFT', 'threads')
@@ -325,12 +333,40 @@ def drawdown(domain: Domain) -> list[list[int]]:
     391fd1e962642045432e129e28a665b62355117f) in the earlier validation. Its
     general NumPy engine and serializer are not included.
     """
-    shafts_per_treadle = [set(shafts) for shafts in domain.tieup]
-    rows = []
-    for treadle in domain.treadling:
-        moved_shafts = shafts_per_treadle[treadle - 1]
-        rows.append([int((shaft in moved_shafts) == domain.rising) for shaft in domain.threading])
-    return rows
+    rows = _treadle_rows(domain)
+    return [rows[treadle - 1].copy() for treadle in domain.treadling]
+
+
+def _treadle_rows(domain: Domain) -> list[list[int]]:
+    return [
+        [int((shaft in moved) == domain.rising) for shaft in domain.threading]
+        for moved in map(set, domain.tieup)
+    ]
+
+
+def _line_runs(line, periodic):
+    size = len(line)
+    if periodic and all(value == line[0] for value in line):
+        yield 0, None
+        return
+    for start, value in enumerate(line):
+        if (periodic or start > 0) and value == line[start - 1]:
+            continue
+        length = 1
+        while length < size and (periodic or start + length < size):
+            if line[(start + length) % size] != value:
+                break
+            length += 1
+        yield start, length
+
+
+def _run_record(kind, thread, line, start, length):
+    face_value = 1 if kind == 'warp' else 0
+    return {
+        'kind': kind, 'side': 'face' if line[start] == face_value else 'back',
+        'thread': thread, 'start': start, 'length': length,
+        'wraps': length is None or start + length > len(line), 'unbound': length is None,
+    }
 
 
 def float_runs(matrix, periodic_ends: bool = False, periodic_picks: bool = False) -> list[dict]:
@@ -342,32 +378,76 @@ def float_runs(matrix, periodic_ends: bool = False, periodic_picks: bool = False
     if any(type(value) not in (int, bool) or value not in (0, 1) for row in matrix for value in row):
         raise Rejected('INVALID_DRAWDOWN', reason='binary cells required')
 
-    output = []
     directions = (('warp', zip(*matrix), periodic_picks), ('weft', matrix, periodic_ends))
+    return [
+        _run_record(kind, thread, line, start, length)
+        for kind, lines, periodic in directions
+        for thread, line in enumerate(lines)
+        for start, length in _line_runs(line, periodic)
+    ]
+
+
+def _search_result(matrix, policy, line_cache):
+    """Return the longest run or the first violation. Identical lanes share work."""
+    longest = 0
+    directions = (('warp', zip(*matrix), policy['periodic_picks']), ('weft', matrix, policy['periodic_ends']))
     for kind, lines, periodic in directions:
-        face_value = 1 if kind == 'warp' else 0
         for thread, line in enumerate(lines):
-            size = len(line)
-            if periodic and all(value == line[0] for value in line):
-                output.append({
-                    'kind': kind, 'side': 'face' if line[0] == face_value else 'back',
-                    'thread': thread, 'start': 0, 'length': None, 'wraps': True, 'unbound': True,
-                })
-                continue
-            for start, value in enumerate(line):
-                if (periodic or start > 0) and value == line[start - 1]:
-                    continue
-                length = 1
-                while length < size and (periodic or start + length < size):
-                    if line[(start + length) % size] != value:
+            cache_key = (tuple(line), periodic)
+            if cache_key not in line_cache:
+                maximum = 0
+                violation = None
+                for start, length in _line_runs(line, periodic):
+                    if length is None or length > policy['max_float']:
+                        violation = start, length
                         break
-                    length += 1
-                output.append({
-                    'kind': kind, 'side': 'face' if value == face_value else 'back',
-                    'thread': thread, 'start': start, 'length': length,
-                    'wraps': start + length > size, 'unbound': False,
-                })
-    return output
+                    maximum = max(maximum, length)
+                line_cache[cache_key] = maximum, violation
+            maximum, violation = line_cache[cache_key]
+            if violation is not None:
+                return {'first_violation': _run_record(kind, thread, line, *violation)}
+            longest = max(longest, maximum)
+    return {'longest_float': longest}
+
+
+def search_treadling(domain: Domain, choices: dict[int, list[int]], policy: dict) -> dict:
+    """Exhaustively rank allowed treadling choices without editing any WIF bytes."""
+    if not 1 <= len(choices) <= MAX_SEARCH_PICKS:
+        raise Rejected('INVALID_SEARCH_SIZE', max_picks=MAX_SEARCH_PICKS)
+    if policy['max_float'] < 1:
+        raise Rejected('INVALID_FLOAT_LIMIT')
+    picks = sorted(choices)
+    for pick in picks:
+        if not 1 <= pick <= domain.picks:
+            raise Rejected('INVALID_PICK', pick=pick, allowed=[1, domain.picks])
+        options = choices[pick]
+        if not 1 <= len(options) <= MAX_TREADLE_CHOICES or len(set(options)) != len(options):
+            raise Rejected('INVALID_TREADLE_CHOICES', pick=pick, maximum=MAX_TREADLE_CHOICES)
+        for treadle in options:
+            if not 1 <= treadle <= domain.treadles:
+                raise Rejected('INVALID_TREADLE', pick=pick, treadle=treadle, allowed=[1, domain.treadles])
+
+    rows = _treadle_rows(domain)
+    base = [rows[treadle - 1] for treadle in domain.treadling]
+    passing = []
+    rejected = []
+    line_cache = {}
+    for assignments in product(*(sorted(choices[pick]) for pick in picks)):
+        edits = {pick: treadle for pick, treadle in zip(picks, assignments) if domain.treadling[pick - 1] != treadle}
+        matrix = base.copy()
+        changed_cells = 0
+        for pick, treadle in edits.items():
+            row = rows[treadle - 1]
+            changed_cells += sum(old != new for old, new in zip(base[pick - 1], row))
+            matrix[pick - 1] = row
+        outcome = _search_result(matrix, policy, line_cache)
+        if 'first_violation' in outcome:
+            rejected.append({'edits': edits, **outcome})
+        else:
+            passing.append({'edits': edits, 'changed_picks': len(edits), 'changed_cells': changed_cells, **outcome})
+    # Python's stable sort retains lexicographic full assignments for ties.
+    passing.sort(key=lambda item: (item['changed_picks'], item['changed_cells']))
+    return {'evaluated': len(passing) + len(rejected), 'passing': passing, 'rejected': rejected, 'index_base': 0}
 
 
 def edit(
@@ -469,7 +549,7 @@ def _edit_assignments(
         if old != new
     ]
     return candidate_bytes, {
-        'status': 'EDITED' if changed else 'NO_OP', 'profile': PROFILE_VERSION,
+        'status': 'EDITED' if changed else 'NO_OP', 'profile': loaded.domain.profile,
         'before_sha256': original_hash, 'after_sha256': sha(candidate_bytes),
         'edits': changed, 'changes': changes, 'changed_cells': changed_cells, 'float_runs': runs,
         'float_coordinates': '0-based', 'policy': policy, 'manufacturing_validation': 'NOT_PERFORMED',

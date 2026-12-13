@@ -4,7 +4,7 @@
 
 ## Install
 
-From this package directory, run `python -m pip install .`. You can also install a locally built wheel with `python -m pip install path/to/agent_domain_quilting-0.1.0a1-py3-none-any.whl`. The installed CLI and Python API run offline with the standard library. The examples are included in the source distribution.
+From this package directory, run `python -m pip install .`. You can also install a locally built wheel with `python -m pip install path/to/agent_domain_quilting-0.1.0a2-py3-none-any.whl`. Install `python -m pip install ".[pdf]"` for PDF review. The base CLI and Python API use the standard library. PDF review uses pypdf and runs offline after installation. The examples are included in the source distribution.
 
 ## Audit the tables
 
@@ -26,7 +26,7 @@ This shell example uses a new local SQLite file. Each receipt supplies a referen
 field() { python -c "import json,sys; print(json.load(sys.stdin)[sys.argv[1]])" "$1"; }
 adp-quilting --store quilt.sqlite init examples/valid-original.json --operation-id init > init.json
 base=$(field revision < init.json)
-adp-quilting --store quilt.sqlite propose "$base" examples/resize-small.json --operation-id resize > candidate.json
+adp-quilting --store quilt.sqlite propose-grid "$base" small 6 4 --operation-id resize > candidate.json
 candidate=$(field candidate < candidate.json)
 adp-quilting --store quilt.sqlite validate "$candidate" --operation-id audit-resize > validation.json
 validation=$(field validation < validation.json)
@@ -38,13 +38,29 @@ adp-quilting --store quilt.sqlite export "$revision" --operation-id export-resiz
 adp-quilting verify-export kit.json
 ```
 
-Resize by replacing one size row, including its published tables. Leave the shared block and panel dimensions, fabric definitions and seam allowance in the base pattern. Use a candidate's audit findings and derived tables to prepare a corrected replacement with a new operation ID. Compare candidates from the same committed base, select one that passed validation, and commit it. The commit records its parent, candidate, validation, and changed size. Other sizes remain identical. Use `inspect [ref]` with the store to retrieve historical records or omit the reference to read the head.
+`propose-grid BASE SIZE_ID COLUMNS ROWS --operation-id ID` generates the assembly, cutting and purchase tables for one size. Its `generation` record shows the before/after tables, pieces per strip, strip counts, fabric widths and purchase increments, seam allowance, and center panel. In the example the block count goes from 12 to 20 and the block fabric purchase from 22½ to 36 inches. A candidate must still pass validation and be selected before commit.
+
+Use `propose "$base" examples/resize-small.json --operation-id manual-resize` with the same `--store` prefix if you have an independently authored replacement row. The commit records its parent, candidate, validation, and changed size. The shared panel, blocks, fabrics and seam allowance and the other size are preserved. Use `inspect [ref]` with the store to retrieve historical records or omit the reference to read the head.
 
 Retry a request with the same operation ID and JSON payload to get its original result or rejection. Use a new ID for an altered request. A validation against an older base cannot be used after the head advances. An invalid candidate cannot enter the committed history.
 
 The export contains the committed pattern and per-size assembly, cut, strip and purchase tables. `verify-export` reopens the JSON, recomputes the tables, and checks the revision and artifact content IDs. It checks internal consistency. Provenance from a specific local store can be checked by retrieving the artifact reference with `inspect`.
 
-The same operations are available in Python through `from adp_quilting import audit, QuiltStore, verify_export`. Call `QuiltStore(path).run("init", "operation-id", pattern=pattern)` and pass the named references to later commands.
+The same operations are available in Python through `from adp_quilting import audit, QuiltStore, review_pdf, verify_export`. Call `QuiltStore(path).run("init", "operation-id", pattern=pattern)` and pass the named references to later commands.
+
+## Review cuts from a text PDF
+
+```sh
+python -m pip install ".[pdf]"
+adp-quilting review-pdf examples/cuts-pipe.pdf examples/valid-original.json > pipe-review.json
+adp-quilting review-pdf examples/cuts-columns.pdf examples/valid-original.json > column-review.json
+```
+
+The pipe fixture starts with `Size | Piece | Fabric | Count | Width (in) | Length (in)`, with the size on each row. The fixed-column fixture starts each page with `Size: small` (or another exact size ID), then `Units: in`, then `Piece  Fabric  Count  Width  Length` across visually separate columns. Use one table per page and repeat its header on continuation pages. Size, piece and fabric IDs must match the pattern. Inches may be integers, decimals or fractions on the eighth-inch grid.
+
+Each result includes the original PDF and reference-pattern fingerprints, a 1-based page and extracted line, raw row text, and the header for recognized tables. Extraction line numbers can include layout spacers. The pipe fixture matches four reference rows. The column fixture reports a wrong block count on page 1 and holds pages 3–5 for ambiguous size, units and header. Check `rows[].status`, `rows[].differences` and `missing_rows`; a successful command can return mismatches or held rows and always returns `requires_review: true`.
+
+Compare the flagged row to the visible PDF and the reference cuts. After a person resolves the discrepancy, use an explicitly authored JSON input with `audit` or a replacement size with `propose` and `validate`. Review creates no candidate and writes neither a store nor the source PDF. Coverage is limited to upright unencrypted text PDFs up to 8 MiB and 32 pages. OCR, scanned or rotated tables, merged headers, and arbitrary PDF layouts are outside the profile.
 
 ## Profile and calculation
 
@@ -52,7 +68,7 @@ The same operations are available in Python through `from adp_quilting import au
 - All lengths are integer eighth-inches. Width runs across the bolt and length runs along it. The quarter-inch seam allowance is `2` per edge. For a 40-inch usable bolt width use `320`, and for a one-eighth-yard purchase increment use `36`.
 - The panel replaces a centered rectangle of whole grid cells with at least one block to each side. Block count is total grid cells minus the cells replaced by the panel. Cut dimensions add the fixed seam allowance on both sides of each axis.
 - Each piece group has its own full-width strips. Divide usable width by cut width and round down to get pieces per strip. Round required strip count up, multiply by cut length, sum lengths by fabric, and round the sum up to the declared purchase increment. The purchase table is checked against that exact result. Sizes represent alternative builds with separate requirements.
-- The inputs are authored tables. The profile covers quilt tops with whole-cloth rectangular blocks and a single rectangular panel. PDF/image extraction, quilting-tool import, rotation, multi-piece blocks, curved cuts, print matching, shrinkage, scrap reuse, backing and binding are outside its scope. Physical cutting, sewing feasibility and compatibility with other quilting products have not been measured.
+- The revision workflow uses authored or generated structured tables. The profile covers quilt tops with whole-cloth rectangular blocks and a single rectangular panel. Quilting-tool import, rotated cuts, multi-piece blocks, curved cuts, print matching, shrinkage, scrap reuse, backing and binding are outside its scope. Physical cutting, sewing feasibility and compatibility with other quilting products have not been measured.
 
 ## Reproduce the checks
 
@@ -62,4 +78,4 @@ python -m pytest -q
 python -m build
 ```
 
-The original and resized patterns and the three deliberately incorrect patterns are original synthetic fixtures. They are redistributable under Apache-2.0.
+The JSON patterns and the two text PDFs are original synthetic fixtures. They are redistributable under Apache-2.0.

@@ -14,7 +14,7 @@ from . import __version__, profile
 
 
 # Require fresh evidence across the rule change, even before a package version bump.
-VALIDATOR = f"basic-label-v1@{__version__}+font-floor.1"
+VALIDATOR = f"basic-label-v1@{__version__}+quiet-zone.1"
 SCHEMA = """
 CREATE TABLE job (label TEXT, spec TEXT, spec_sha TEXT, head TEXT, candidate TEXT);
 CREATE TABLE revision (id TEXT PRIMARY KEY, parent TEXT, sha TEXT, svg BLOB, confirmation TEXT);
@@ -76,7 +76,7 @@ class Store:
         if not re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}", operation_id):
             raise Rejected("INVALID_OPERATION_ID", "Use 1–128 letters, digits, or _.:-")
         fingerprint = digest(canonical([command, request]).encode("utf-8"))
-        with self.connect(initialize=command == "init") as db:
+        with self.connect(initialize=command in ("init", "derive-sku")) as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT * FROM receipt WHERE id=?", (operation_id,)).fetchone()
             if row:
@@ -138,6 +138,26 @@ class Store:
         return {"label": label, "revision": revision, "revision_sha256": svg_sha,
                 "spec_sha256": spec_sha, "confirmation": "imported",
                 "committed_revision": revision, "current_candidate": None}
+
+    def derive_sku(self, db, template, spec, sku):
+        if db.execute("SELECT 1 FROM job").fetchone():
+            raise Rejected("ALREADY_INITIALIZED", "Use an unused state directory for this SKU")
+        try:
+            candidate, changed = profile.derive_svg(template, spec)
+        except ValueError as exc:
+            raise Rejected("UNSUPPORTED_INPUT", str(exc)) from exc
+        if spec["sku"]["id"] != sku:
+            raise Rejected("SKU_MISMATCH", "Requested SKU differs from the external ApprovalSpec",
+                           requested_sku=sku, approved_sku=spec["sku"]["id"])
+        imported = self.init(db, template, spec)
+        parent = imported["revision"]
+        svg_sha = digest(candidate)
+        revision = identifier("rev", imported["label"], parent, svg_sha)
+        db.execute("INSERT INTO revision VALUES (?,?,?,?,?)", (revision, parent, svg_sha, candidate, None))
+        db.execute("UPDATE job SET candidate=?", (revision,))
+        return {**imported, "sku_id": sku, "revision": revision, "revision_sha256": svg_sha,
+                "parent_revision": parent, "template_sha256": imported["revision_sha256"],
+                "confirmation": None, "current_candidate": revision, "changed_objects": changed}
 
     def inspect(self, revision=None):
         with self.connect() as db:
@@ -230,7 +250,8 @@ class Store:
         if artifact is None or artifact["revision"] != revision:
             raise Rejected("STALE_ARTIFACT", "Select a PDF exported from the requested revision", revision=revision)
         pdf = self.check_materialized(artifact)
-        report = profile.validate_pair(row["svg"], pdf, json.loads(job["spec"]))
+        spec = json.loads(job["spec"])
+        report = profile.validate_pair(row["svg"], pdf, spec)
         if report["source_sha256"] != row["sha"] or report["pdf_sha256"] != artifact["sha"]:
             raise Rejected("EVIDENCE_MISMATCH", "Validator inspected bytes other than the recorded source and output")
         report.pop("binding", None)
@@ -238,7 +259,8 @@ class Store:
         validation_id = identifier("check", *binding, report)
         db.execute("INSERT OR IGNORE INTO validation VALUES (?,?,?,?,?,?,?,?)",
                    (validation_id, *binding, canonical(report)))
-        return {**report, "validation": validation_id, "revision": revision, "revision_sha256": row["sha"],
+        sku_ref = {"sku_id": spec["sku"]["id"]} if "sku" in spec else {}
+        return {**report, **sku_ref, "validation": validation_id, "revision": revision, "revision_sha256": row["sha"],
                 "artifact": artifact_id, "artifact_sha256": artifact["sha"],
                 "spec_sha256": job["spec_sha"], "validator": VALIDATOR}
 

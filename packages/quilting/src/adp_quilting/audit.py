@@ -115,6 +115,15 @@ def audit(pattern):
     Raises QuiltError for structurally unsupported input. An auditable pattern
     with disagreements or infeasible geometry returns valid=False.
     """
+    return _evaluate(pattern, compare_declared=True)
+
+
+def derive_tables(pattern):
+    """Compute tables from geometry and fabrics without comparing published rows."""
+    return _evaluate(pattern, compare_declared=False)
+
+
+def _evaluate(pattern, *, compare_declared):
     pattern_shape(pattern)
     block, panel, fabrics = (pattern[name] for name in ("block", "panel", "fabrics"))
     findings = []
@@ -157,7 +166,8 @@ def audit(pattern):
             "finished_width": columns * block["width"],
             "finished_height": rows * block["height"],
         }
-        compare_row(size["assembly"], assembly, f"{path}/assembly", issue)
+        if compare_declared:
+            compare_row(size["assembly"], assembly, f"{path}/assembly", issue)
         cuts, strip_plan = [], []
         fabric_lengths = defaultdict(int)
         unavailable = set()
@@ -182,7 +192,8 @@ def audit(pattern):
                 "strips": strips, "consumed_length": consumed_length,
             })
             fabric_lengths[fabric_id] += consumed_length
-        compare_table(size["cuts"], cuts, "piece", f"{path}/cuts", issue)
+        if compare_declared:
+            compare_table(size["cuts"], cuts, "piece", f"{path}/cuts", issue)
 
         purchases = []
         for fabric_id, length in sorted(fabric_lengths.items()):
@@ -193,7 +204,8 @@ def audit(pattern):
                 "size_id": size_id, "fabric_id": fabric_id,
                 "length": ceil_div(length, increment) * increment,
             })
-        compare_table(size["purchases"], purchases, "fabric_id", f"{path}/purchases", issue, unavailable)
+        if compare_declared:
+            compare_table(size["purchases"], purchases, "fabric_id", f"{path}/purchases", issue, unavailable)
         tables.append({
             "size_id": size_id, "assembly": assembly, "cuts": cuts,
             "strips": strip_plan, "purchases": purchases,

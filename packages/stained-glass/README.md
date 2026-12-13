@@ -12,14 +12,14 @@ The intended platform lets external agents reuse domain objects and compose obse
 | --- | --- | --- |
 | Input adapters | Explicit JSON for the declared profile | PDF and source SVG/DXF adapters with unit, topology and conversion-loss diagnostics |
 | Common domain objects | Panel, pieces, shared seam, a stable registry of material IDs, and revision/candidate references | Rich materials and a general `ShapeConstraint`/`Profile` model; today constraints are the fixed profile and caller-supplied area maxima |
-| Edit, validate, material, export operations | Uniform scale, one vertical seam move, material reassignment, geometry checks, projected material area, checked SVG/DXF design output, and a separate SVG shared-seam cut guide | Curved boundaries, general local edits, piece split/merge, and maker-validated process profiles |
+| Edit, validate, material, export operations | Uniform scale, one vertical seam move, material reassignment, geometry checks, projected material area, checked SVG/DXF design output, a separate SVG shared-seam cut guide, and an experimental vertical split | Curved boundaries, general local edits, arbitrary splits and merges, and maker-validated process profiles |
 | State and receipts | Candidate-bound validation, optimistic commit, durable retry receipts and artifact freshness | Broader adapter and operation composition; no distributed collaboration promise |
 
 Adding adapters or operations must preserve these shared objects, expose unsupported cases, and carry conversion/provenance information. An API or MCP wrapper alone is not the product goal. Agent discovery and autonomous tool selection have not been evaluated in this release.
 
 ## Current alpha profile
 
-`two-rectilinear-pieces-mm-v1` accepts exactly two axis-aligned rectangles tiling one rectangular panel, one full-height vertical shared seam, and explicit millimeter units. General polygons, curves, holes, original PDF import, split/merge and physical process constraints are not supported. This small profile exercises the reusable state and validation contract; it is not evidence of general stained-glass file compatibility.
+`two-rectilinear-pieces-mm-v1` accepts exactly two axis-aligned rectangles tiling one rectangular panel, one full-height vertical shared seam, and explicit millimeter units. General polygons, curves, holes, native pattern import, merging and physical process constraints are outside this profile.
 
 Alpha 2 introduced material reassignment from a committed revision or an existing candidate. An agent can retain an uncommitted seam edit, change one piece's assignment, obtain fresh validation, and commit the combined result once. The initial piece assignments register the available material IDs.
 
@@ -27,14 +27,16 @@ Alpha 3 adds delivery status and recovery to the same profile. An agent can chec
 
 Python `0.1.0a4` adds `export-cut-guide`. It applies a caller-specified total gap at the shared seam and provides a verified SVG artifact alongside the original design outputs.
 
+Python `0.1.0a5` adds a read-only straight-vector PDF report and an experimental split from a two-rectangle revision to a three-strip candidate. PDF measurements and editable project revisions use separate contracts.
+
 ## Install and inspect capabilities
 
-Use Python 3.11 or newer. The release tag for Python `0.1.0a4` is [v0.1.0-alpha.5 on GitHub](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5). Check the wheel's size and SHA-256 against the release's `release-manifest.json` and `SHA256SUMS` assets before installing. Run these commands from the download directory.
+Use Python 3.11 or newer. Select the Python `0.1.0a5` wheel from the matching [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases). Check its size and SHA-256 against that release's `release-manifest.json` and `SHA256SUMS` before installing. Run these commands from the download directory.
 
 ```sh
 python -m venv .venv
 # Activate .venv/bin/activate on POSIX, or .venv\Scripts\Activate.ps1 in PowerShell.
-python -m pip install ./agent_domain_stained_glass-0.1.0a4-py3-none-any.whl
+python -m pip install ./agent_domain_stained_glass-0.1.0a5-py3-none-any.whl
 adp-stained-glass --version
 adp-stained-glass capabilities
 ```
@@ -45,10 +47,12 @@ adp-stained-glass capabilities
 adp-stained-glass [--store PATH] COMMAND
 
 capabilities
+inspect-pdf --pdf FILE --page N --region-mm X0 Y0 X1 Y1 [--scale FACTOR] [--outline ID --reference-mm WIDTH HEIGHT]
 init --model FILE --operation-id ID
 inspect [--ref REV_OR_CAND]
 scale --base REV --factor FLOAT --operation-id ID
 move-seam --base REV --seam ID --x FLOAT --operation-id ID
+split-piece --base REV --piece ID --x FLOAT --left-id ID --right-id ID --seam-id ID --operation-id ID
 reassign-material --base REV_OR_CAND --piece ID --material ID --operation-id ID
 validate --candidate ID [--material-max MATERIAL=AREA] --operation-id ID
 commit --candidate ID --validation ID --operation-id ID
@@ -160,6 +164,33 @@ The sample commits the 100 × 60 mm input through `init` and requests a 2 mm tot
 The receipt and SVG metadata identify the source revision and model hash, seam, original piece and material IDs, and the guide profile `straight-shared-seam-cut-guide-v1`. The receipt includes `artifact_kind: cut_guide`, the file SHA-256 and the independent verification summary. `parameters.gap_mm` and `deduction_per_piece_mm` are decimal strings. The verification summary reports areas from the two actual contours and groups material area by assigned IDs. The design `area` operation and candidate material limits retain their original meaning.
 
 The guide uses the same durable delivery contract as the design export. For example, replaying a successful `2` request as `2.0` with the same revision and operation ID returns the same receipt and can restore a deleted or changed file. A fresh operation ID for an old revision returns `STALE_REVISION`. Replaying an already successful old request can restore its stored bytes, and artifact inspection still reports `current: false`.
+
+## Inspect a straight-vector PDF page and region
+
+`inspect-pdf` reads a local PDF without a project store. Select a one-based page and give the region in millimeters from the bottom-left of its MediaBox, after applying the caller's scale factor. The default factor is 1. The report includes the PDF user-unit conversion, document digest, path coordinates and their source operation indexes. These are the PDF's document coordinates. Printer output requires separate measurement.
+
+Run the [synthetic example](examples/pdf-preflight.py) from a source checkout or unpacked source distribution with `0.1.0a5` installed. Use a fresh directory.
+
+```sh
+python examples/pdf-preflight.py glass-pdf-example
+adp-stained-glass inspect-pdf --pdf glass-pdf-example/synthetic-panel.pdf --page 1 --region-mm 0 0 110 70 --outline closed-1 --reference-mm 51 50.8
+```
+
+The example has two neighboring 50.8 × 50.8 mm outlines. The first outline's reference minus measured width is 0.2 mm. In another document, get the outline ID from the report before asking for a reference comparison.
+
+`target.fit` reports `requires_piece_and_material_mapping` when the selected outlines match the geometry of two touching full-height rectangular strips. Use `outside_profile` for observed vector geometry outside that shape and `inconclusive` for unsupported content or reader warnings. The command reads explicit open and closed painted paths; it leaves open endpoints and nested shapes as drawn. Partial bounds at the region edge, painted curves, clipped paths and unread form objects can limit the report. Text and styling are outside the geometry check. Encrypted, rotated or differently cropped pages are refused. The input budget is 32 MiB and 100,000 operations on the selected page. Native import, OCR and fabrication checks are outside this operation.
+
+## Split one rectangle into two strips
+
+Run the [experimental split example](examples/split-piece.py) with a fresh store path.
+
+```sh
+python examples/split-piece.py glass-split-example
+```
+
+The example calls `split-piece` on the 100 × 60 mm model at x = 25 mm. The command returns a candidate with the retired parent piece ID, two caller-assigned child IDs, a new seam ID and the inherited material. The original seam's ID and coordinates stay attached to the adjacent child. The example repeats the request with the same operation ID, then validates, commits and exports the candidate. Expected piece areas are 1,500, 2,100 and 2,400 mm² with a total of 6,000 mm². A boundary or outside cut is rejected. Both child IDs must be new and distinct and the seam ID must be new within the seam list.
+
+The committed `three-vertical-rectangles-mm-v1` profile supports area reporting, checked design SVG/DXF export, scale and material reassignment. Use `inspect` on the revision and its candidate for lineage. Direct three-strip initialization, further splitting, merging, seam movement and cut-guide output for this profile are outside the experiment. The historical two-rectangle revision and artifacts remain available according to their existing freshness and replay rules.
 
 ## State, retries, and stale results
 

@@ -1,3 +1,3 @@
 include capabilities.json
-recursive-include examples *.py *.csv *.json *.mvr
+recursive-include examples *.py *.csv *.json *.mvr *.gdtf
 recursive-include tests *.py

@@ -11,6 +11,7 @@ import math
 import re
 import xml.etree.ElementTree as ET
 
+from .ean13 import modules, path_data
 from .inspect_svg import NS, NUMBER, scalar, document_nodes, cut_path_geometry, matrix_for, inspect_svg
 
 MAX_SVG_BYTES = 2_000_000
@@ -63,7 +64,7 @@ def _check_spec(spec):
         if not isinstance(spec,dict) or spec.get("schema_version")!="1":
             raise ValueError("Only profile schema_version '1' is supported")
         _keys(spec,{"schema_version","synthetic","provenance_note","units","canvas_mm","cut",
-                    "safe_inset_mm","copy","barcode","render_dpi"},"profile")
+                    "safe_inset_mm","copy","barcode","render_dpi","sku"},"profile")
         if "synthetic" in spec and not isinstance(spec["synthetic"],bool):
             raise ValueError("synthetic metadata must be boolean")
         if "provenance_note" in spec and not isinstance(spec["provenance_note"],str):
@@ -106,14 +107,35 @@ def _check_spec(spec):
                     raise ValueError("copy.min_font_size_mm must be greater than zero")
             regions.append(_box(field["region_mm"],"Copy region",canvas))
         barcode = spec["barcode"]
-        _keys(barcode,{"id","expected","symbology","region_mm"},"barcode")
+        _keys(barcode,{"id","expected","symbology","region_mm","quiet_zone","template"},"barcode")
         identifiers.append(barcode["id"])
-        if barcode["symbology"]!="EAN-13" or not re.fullmatch(r"[0-9]{13}",barcode["expected"]):
-            raise ValueError("Only a 13-digit EAN-13 payload is supported")
-        checksum = (10-sum(int(c)*(1 if i%2==0 else 3) for i,c in enumerate(barcode["expected"][:12]))%10)%10
-        if checksum!=int(barcode["expected"][-1]):
-            raise ValueError("Approved EAN-13 payload has an invalid check digit")
-        regions.append(_box(barcode["region_mm"],"Barcode region",canvas))
+        if barcode["symbology"] != "EAN-13":
+            raise ValueError("Only EAN-13 is supported")
+        modules(barcode["expected"])
+        barcode_region = _box(barcode["region_mm"],"Barcode region",canvas)
+        regions.append(barcode_region)
+        if "quiet_zone" in barcode:
+            zone = barcode["quiet_zone"]
+            _keys(zone, {"left_modules", "right_modules"}, "barcode.quiet_zone")
+            for side, minimum in (("left", 11), ("right", 7)):
+                value = zone[f"{side}_modules"]
+                if type(value) is not int or not minimum <= value <= 64:
+                    raise ValueError(f"barcode.quiet_zone.{side}_modules requires an integer {minimum}..64")
+        if "sku" in spec:
+            sku = spec["sku"]
+            _keys(sku, {"id", "copy_id"}, "sku")
+            if not isinstance(sku["id"], str) or not re.fullmatch(r"[A-Z0-9][A-Z0-9_-]{0,31}", sku["id"]):
+                raise ValueError("SKU ID requires 1..32 uppercase alphanumeric, hyphen or underscore characters")
+            if not any(field["id"] == sku["copy_id"] and field["expected"] == sku["id"] for field in fields):
+                raise ValueError("SKU ID must match the expected text of its declared copy field")
+        if "template" in barcode:
+            template = barcode["template"]
+            _keys(template, {"bars_id", "hri_id", "body_bbox_mm"}, "barcode.template")
+            identifiers.extend((template["bars_id"], template["hri_id"]))
+            x0, y0, x1, y1 = _box(template["body_bbox_mm"], "barcode.template.body_bbox_mm", canvas)
+            if (x0 < barcode_region[0] or y0 < barcode_region[1] or x1 > barcode_region[2]
+                    or y1 + (x1 - x0) * 5 / 95 > barcode_region[3]):
+                raise ValueError("Declared bars and guard extension must fit the barcode region")
         if any(not isinstance(v,str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]{0,127}",v) for v in identifiers):
             raise ValueError("Profile object IDs must be simple ASCII identifiers")
         if len(set(identifiers))!=len(identifiers):
@@ -326,10 +348,57 @@ def patch_svg(svg_bytes: bytes, spec: dict, field: str, text=None, x=None, y=Non
         node.set("x",format((_number(x,"x")-matrix[4])/matrix[0],".12g"))
     if y is not None:
         node.set("y",format((_number(y,"y")-matrix[5])/matrix[3],".12g"))
-    ET.register_namespace("",NS[1:-1])
-    candidate = ET.tostring(root,encoding="utf-8",xml_declaration=True)
+    candidate = _serialize(root)
     admit(candidate,spec)
     return candidate
+
+
+def _serialize(root):
+    ET.register_namespace("", NS[1:-1])
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def derive_svg(svg_bytes, spec):
+    """Replace only declared copy, a canonical bar path and its readable digits."""
+    admit(svg_bytes, spec)
+    barcode = spec["barcode"]
+    if "sku" not in spec or "template" not in barcode:
+        raise ValueError("SKU generation requires sku and barcode.template declarations")
+    root, _, _, nodes = _parse(svg_bytes)
+    template = barcode["template"]
+    try:
+        group = nodes[barcode["id"]][0]
+        bars, matrix, attrs = nodes[template["bars_id"]]
+        hri = nodes[template["hri_id"]][0]
+        copy = [(nodes[field["id"]][0], field["expected"]) for field in spec["copy"]]
+    except KeyError as exc:
+        raise ValueError(f"Declared SKU template object is missing: {exc}") from exc
+    if (group.tag != NS + "g" or list(group) != [bars, hri]
+            or bars.tag != NS + "path" or hri.tag != NS + "text"
+            or tuple(matrix) != (1, 0, 0, 1, 0, 0)
+            or attrs.get("fill-rule", "nonzero") != "nonzero"
+            or attrs.get("stroke", "none") != "none"
+            or _color(attrs.get("fill", "black")) != (0, 0, 0)):
+        raise ValueError("SKU template requires an untransformed solid black bar path and one text child")
+    body = template["body_bbox_mm"]
+    if bars.get("d") != path_data(hri.text or "", body):
+        raise ValueError("Declared SKU bar path does not match canonical template geometry and readable digits")
+    if any(node.tag != NS + "text" for node, _ in copy):
+        raise ValueError("Every declared SKU copy node must be a simple editable text field")
+    changed = []
+    for node, expected in copy:
+        if node.text != expected:
+            node.text = expected
+            changed.append(node.get("id"))
+    if hri.text != barcode["expected"]:
+        hri.text = barcode["expected"]
+        bars.set("d", path_data(hri.text, body))
+        changed.extend((bars.get("id"), hri.get("id")))
+    if not changed:
+        raise ValueError("The requested SKU does not change the template")
+    candidate = _serialize(root)
+    admit(candidate, spec)
+    return candidate, changed
 
 
 def render_svg(svg_bytes: bytes) -> bytes:

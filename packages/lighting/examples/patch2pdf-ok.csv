@@ -1,0 +1,4 @@
+type,fid,cid,isMultipatch,stage,universe,address,universeAddress,fixtureName,fixtureType,fixtureMode
+Fixture,0101,-,false,Tour,1,001,1.001,Wash,DemoFixture,Tour8
+Fixture,102,-,false,Tour,1,030,1.030,Wash,DemoFixture,Tour8
+Fixture,103,-,false,Tour,2,001,2.001,Profile,DemoFixture,Tour16

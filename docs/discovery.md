@@ -8,6 +8,21 @@ Start with the input constraints and the requested output. Eight experimental do
 | Recut translated subtitles and flag boundary cues | [Subtitles](tasks/subtitles.md) | Korean and English SRT tracks and one or more source-clock deletions |
 | Reconcile a lighting plot and a field patch | [Lighting](tasks/lighting.md) | Limited MVR 1.6, patch CSV and optional explicit mapping |
 
+## Alpha 9 workflows
+
+[GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Verification and limits](verification-alpha9.md) · [Machine-readable index](../capabilities.json)
+
+| Package | Version | Workflow | Experimental workflow |
+| --- | --- | --- | --- |
+| [agent-domain-publishing](../packages/publishing/README.md) | `0.1.0a5` | Reflow a four-column A4 product table while tracking row IDs and page changes | Compare approved copy and layout alternatives within a render budget |
+| [agent-domain-weaving](../packages/weaving/README.md) | `0.1.0a5` | Search for treadling changes that meet float limits across repeat boundaries | Edit a four- or eight-shaft WIF while preserving metadata and color assignments |
+| [agent-domain-garment](../packages/garment/README.md) | `0.1.0-alpha.4` | Change a Sandy waistband to 40 or 50 mm while preserving waist and total length | Check three explicit sizes together before exporting a pattern set |
+| [agent-domain-packaging](../packages/packaging/README.md) | `0.1.0a4` | Check left and right EAN-13 quiet zones in the rendered label PDF | Generate two SKU variants from one template and check each approval separately |
+| [agent-domain-stained-glass](../packages/stained-glass/README.md) | `0.1.0a5` | Inspect straight PDF paths for open ends, closed contours and scale discrepancies | Split a rectangular piece vertically and track the resulting three pieces |
+| [agent-domain-quilting](../packages/quilting/README.md) | `0.1.0a2` | Recalculate cuts, assembly counts and purchases from a new quilt grid | Extract cutting rows from a text PDF with page and line evidence for review |
+| [agent-domain-subtitles](../packages/subtitles/README.md) | `0.1.0a3` | Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review | Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches |
+| [agent-domain-lighting](../packages/lighting/README.md) | `0.1.0a2` | Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping | Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps |
+
 ## Search without a project name
 
 GitHub repository search is one available discovery route. Choose keywords from the input format and the operation you need. The examples below are maintainer-provided navigation aids, not evidence of independent discovery:
@@ -29,7 +44,7 @@ Our `skills/<name>/SKILL.md` paths are supported by GitHub CLI. A diagnostic aga
 ## Compare the supported profile before installation
 
 - [Publishing: fixed A4 product cards](tasks/publishing.md). Structured records and approved images; no arbitrary source-PDF editing or flowing multi-page tables.
-- [Weaving: four-shaft WIF edits](tasks/weaving.md). Explicit threading, tie-up and single-treadle picks, with byte-preserving edits and repeating floats; no eight-shaft or liftplan profile.
+- [Weaving: four- or eight-shaft WIF edits](tasks/weaving.md). Explicit threading, tie-up and single-treadle picks, with byte-preserving edits and repeating floats; no eight-shaft or liftplan profile.
 - [Garment: FreeSewing Sandy patterns](tasks/garment.md). Half-circle skirt with a straight waistband, regeneration and seam checks; no general CAD import or physical-fit certification.
 - [Packaging: one-panel EAN-13 labels](tasks/packaging.md). Supported Helvetica SVG and separate approval specification; rendered bounds and digital barcode verification, not print certification.
 - [Stained glass: two rectangular pieces](tasks/stained-glass.md). Shared seam and material-area checks with SVG/DXF export; no curved pieces or source-PDF import.
@@ -38,11 +53,11 @@ For automated routing, read the [JSON catalog](https://agent-domain-platforms.gi
 
 ## Preview a Skill or use the package directly
 
-The platform CLI works without installing a Skill. The five [Skill guides](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.2/skills) supply fit checks and operational guidance for compatible agent hosts. Current routes select skills-v0.1.2 for weaving 0.1.0a4 and skills-v0.1.1 for the other domains. The glass guide selects 0.1.0a4 and includes explicit-gap SVG cut guides. In skills-v0.1.2, only the weaving guide changed; the other four are byte-identical to skills-v0.1.1. A version-pinned example for Codex is:
+The five [optional Skill guides](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/skills) pair with the alpha 9 release. Preview a guide and review its supported inputs before installation.
 
 ```sh
-gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2
-gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.2 --agent codex --scope project
+gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.9
+gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.9 --agent codex --scope project
 ```
 
 Choose the matching host and project scope. Installing a Skill installs guidance; install the selected domain package and its prerequisites separately using that task's release instructions. Verify the archive SHA-256, query its capabilities, and use a fresh local workspace. Resolve the operation and evidence references returned by the CLI rather than inventing IDs. Keep the last accepted revision until the candidate has passed its required checks. Independently inspect the delivered output.

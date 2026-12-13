@@ -1,30 +1,35 @@
 # Agent Domain Packaging
 
-Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. In GitHub release `v0.1.0-alpha.3`, the Python package `0.1.0a3` adds an optional approved minimum font size to the single-label profile.
+Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. Python `0.1.0a4` adds opt-in digital EAN-13 quiet-zone inspection and experimental SKU-specific candidate generation from one SVG template.
 
-| Platform layer | First release | Extension boundary |
+| Platform layer | Alpha.4 profile | Extension boundary |
 |---|---|---|
-| Domain | One `Label` with a declared `Dieline`, `Copy` fields, one `Barcode`, and an external `ApprovalSpec` | `Package` and `Panel`, SKU variants, multiple `PrintProfile`s, and shared artwork |
+| Domain | One `Label` with a declared `Dieline`, `Copy` fields, one `Barcode`, and an external `ApprovalSpec`. A canonical template can create one candidate per SKU state. | `Package` and `Panel`, atomic multi-SKU batches, multiple `PrintProfile`s, and shared artwork |
 | Workflow | Inspect source objects, edit text, anchor position or font size in declared copy fields, export a PDF, validate that exact source/output pair, confirm or discard a revision | Packaging creation, layout calculations, reusable transformations, additional converters and rules |
 | State | Stable object, revision, artifact, and validation references. Local receipts and recovery | More production profiles and independently verified adapters |
 
 ## Installation and scope
 
-Use the [GitHub alpha.3 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3) to locate the packaging wheel or source distribution. Check the archive name, version, and SHA-256 against that release's `release-manifest.json` and `SHA256SUMS` before installing. From the directory containing the verified wheel, run:
+Find the packaging artifacts under [GitHub Releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases) or build them from this package directory. For a downloaded archive, match the name, version, and SHA-256 against that release's `release-manifest.json` and `SHA256SUMS`. Install the wheel from its directory:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .\agent_domain_packaging-0.1.0a3-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install .\agent_domain_packaging-0.1.0a4-py3-none-any.whl
 .\.venv\Scripts\adp-packaging.exe describe
 ```
 
-To install from the verified source distribution, substitute `agent_domain_packaging-0.1.0a3.tar.gz` in the install command. To build from a checkout, install `build` and run `python -m build` from this package directory, then install the wheel under `dist`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
+To install from the source distribution, substitute `agent_domain_packaging-0.1.0a4.tar.gz` in the install command. To build from a checkout, install `build` and run `python -m build` from this package directory, then install the wheel under `dist`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
 
 For installation on a disconnected machine, bring the wheel and compatible dependency wheels in an offline wheelhouse and install with `pip install --no-index --find-links WHEELHOUSE WHEEL`. `describe` returns the capability descriptor bundled with the installed build. See this checkout's [capability card](capability.json) for the latest documentation. Local workflow checks do not establish public discovery, autonomous selection, or task-level costs.
 
 The first profile accepts one local SVG in explicit millimetres with a one-to-one viewBox, one declared axis-aligned rounded rectangular cut path, simple editable Helvetica copy, and one declared EAN-13 region. The separate [approval specification](examples/approval.json) identifies the cut, required wording, safe inset, and expected barcode. ApprovalSpec schema version `"1"` is required. Unknown keys are rejected, including in cut, copy, and barcode objects. Coordinates are top-left millimetres. Only PDFs generated from supported SVG inputs by this package can bind to this job's validation. Ordinary SVG stylesheets, hidden or transparent content, external resources, imported PDF editing, outlined or rasterized copy, multiple panels, SKU batches, spot colors, ICC, and production or legal approval are outside this profile. A renderer failure, unsupported visibility, or unreadable barcode cannot authorize confirmation. Barcode data is read from rendered pixels. The check does not measure print grade or GS1 allocation.
 
 In alpha.3 a copy field can declare an optional `min_font_size_mm` in ApprovalSpec v1. Supply a finite positive number authorized by the work order. `validate` checks the effective size of the source field and the glyphs in the exported PDF separately, including supported scaling. An undersized field reports `FONT_TOO_SMALL`. An unmeasurable PDF size reports `FONT_SIZE_UNVERIFIABLE` and cannot authorize confirmation. A field with no minimum keeps its existing checks. A minimum written only in task prose still needs an independent task-level check. The alpha.2 archive predates this optional key and rejects it.
+
+### Optional barcode and SKU contracts
+
+- **Digital quiet zones.** Set `barcode.quiet_zone` to `{"left_modules": 11, "right_modules": 7}` or approved larger integer distances up to 64 modules per side. `validate` first requires a matching decode, locates one upright standalone solid-black bar path in the actual PDF, and verifies the module pattern against its rendered pixels. The complete side strips must fit within `barcode.region_mm`. The digital measurement requires a white background and at least four pixels per module. It examines complete pixel cells inside the strips, with vector edge smoothing disabled, and treats an RGB channel below 250 as ink. Subpixel marks and geometry outside the observed strips can escape detection. The result gives required strip bounds, module width and intrusion bounds. An intrusion yields `BARCODE_QUIET_ZONE_INTRUSION`; insufficient resolution or uncertain geometry yields `BARCODE_QUIET_ZONE_UNVERIFIABLE`. Both prevent confirmation. Keep the field absent to use the earlier decode-only rule. Physical print grade, ink behavior, scanner tolerances, add-ons and GS1 allocation are outside this contract.
+- **Experimental SKU derivation.** Supply `sku: {"id": "REFILL-A", "copy_id": "sku"}` and one declared copy field whose approval text is that SKU. The generator reads `barcode.template` with `bars_id`, `hri_id` and `body_bbox_mm: [left, top, right, body_bottom]`. The declared barcode group must contain a canonical black 95-module SVG path followed by a simple text node containing its current digits. Guard bars extend five modules below the body. See [the template preparation example](examples/alpha4/prepare.py) for the supported shape and JSON. Use a separate fresh state directory for each SKU, with independently approved copy and a valid EAN-13. The source template remains untouched, and only the declared copy, canonical bar path and human-readable barcode digits are replaced. The resulting PDF must independently validate the visible SKU field, other copy and decoded barcode against that job's spec. Use external authorization for these values. There is no bulk transaction or arbitrary barcode-artwork editor.
 
 ## JSON commands
 
@@ -36,6 +41,7 @@ On ordinary execution the exit status describes the command. `validate` can exit
 |---|---|
 | `describe` | Returns capabilities. No state directory needed. |
 | `init --svg PATH --spec PATH` | Imports one label and returns the label ID and baseline revision. An imported baseline has no passing evidence yet. |
+| `derive-sku --svg TEMPLATE --spec APPROVAL --sku ID` | Checks the requested SKU against its approval and creates one unconfirmed candidate in a fresh state. Returns SKU, template and spec hashes, baseline and candidate revisions, and changed object IDs. |
 | `inspect [--revision REV]` | Returns source objects, approval spec, active and committed revisions. Declared semantic fields include anchor position and effective `font_size_mm`. A historical revision remains inspectable. |
 | `patch --base-revision REV --field ID [--text TEXT] [--x MM] [--y MM] [--font-size-mm MM]` | Changes one declared copy field in the active revision and returns a candidate revision. Size is a finite, positive number in page millimetres after transforms. A size-only patch preserves the anchor and other objects. |
 | `export --revision REV` | Renders the active candidate, or the committed revision when no candidate is active. Returns an artifact ID, SHA-256 and PDF path. |
@@ -46,9 +52,57 @@ On ordinary execution the exit status describes the command. `validate` can exit
 
 An edit produces a new revision, so existing PDFs and validation results still refer to the prior revision. An abandoned or failed candidate cannot advance the committed revision. Repeating an operation with the same ID and normalized arguments returns its original result. Reusing an ID for different arguments returns `OPERATION_CONFLICT`. `STALE_REVISION`, `STALE_ARTIFACT`, and `STALE_VALIDATION` call for a fresh inspection and evidence tied to the current revision. If the export response or its materialized file is lost, replay the same export to redeliver the recorded bytes. `status` itself only reads the receipt. Keep the same state directory at the same path across runs. The SQLite state and PDF artifacts form one local job.
 
-Existing state, source revisions, and receipts remain readable. The alpha.3 validator is `basic-label-v1@0.1.0a3+font-floor.1`. To commit after upgrading, validate the current revision and its PDF with a new operation ID. Replaying an old validation retrieves its historical result, and a commit with that evidence returns `STALE_VALIDATION`.
+Existing state, source revisions, and receipts remain readable. The alpha.4 validator is `basic-label-v1@0.1.0a4+quiet-zone.1`. To commit after upgrading, validate the current revision and its PDF with a new operation ID. Replaying an old validation retrieves its historical result, and a commit with that evidence returns `STALE_VALIDATION`.
 
-## Two composable workflows
+## Alpha.4 CLI examples
+
+Run from this package directory in PowerShell after installing the wheel. First prepare the independently specified synthetic inputs. Choose a new output directory for each run:
+
+```powershell
+$cli = (Resolve-Path .\.venv\Scripts\adp-packaging.exe).Path
+$demo = Join-Path (Get-Location) 'label-alpha4-demo'
+python examples/alpha4/prepare.py $demo
+function Invoke-Alpha4Label($job) {
+  $reply = & $cli --state (Join-Path $demo $job) @args | ConvertFrom-Json
+  if (-not $reply.ok) { throw ($reply.error | ConvertTo-Json -Depth 8 -Compress) }
+  $reply.result
+}
+```
+
+**1. Detect ink in the quiet zones even when the two PDFs decode to the same EAN-13.** The approved clean file can be committed. The marked file requires a corrected source SVG and a fresh validation.
+
+```powershell
+foreach ($case in 'blocked','clean') {
+  $job = "quiet-$case"
+  $r = (Invoke-Alpha4Label $job init --svg "$demo/$job.svg" --spec "$demo/quiet-approval.json" --operation-id init).revision
+  $a = Invoke-Alpha4Label $job export --revision $r --operation-id export
+  $v = Invoke-Alpha4Label $job validate --revision $r --artifact $a.artifact --operation-id check
+  $v.status
+  $v.pdf.observations.barcode_decoding.decoded
+  $v.pdf.observations.barcode_quiet_zone
+  if ($v.status -eq 'pass') {
+    Invoke-Alpha4Label $job commit --revision $r --validation $v.validation --operation-id confirm
+  }
+}
+```
+
+**2. Generate and validate separate proofs from a shared template.** The two generated PDFs and their approval evidence are stored in their respective SKU states.
+
+```powershell
+foreach ($code in 'a','b') {
+  $sku = "REFILL-$($code.ToUpperInvariant())"
+  $r = (Invoke-Alpha4Label $sku derive-sku --svg "$demo/sku-template.svg" --spec "$demo/approval-$code.json" --sku $sku --operation-id derive).revision
+  $a = Invoke-Alpha4Label $sku export --revision $r --operation-id export
+  $v = Invoke-Alpha4Label $sku validate --revision $r --artifact $a.artifact --operation-id check
+  if ($v.status -ne 'pass') { $v.issues; continue }
+  Invoke-Alpha4Label $sku commit --revision $r --validation $v.validation --operation-id confirm
+  $a.path
+}
+```
+
+If a response is lost, query `status --operation-id derive` in the same SKU state or replay the exact request. Cross-SKU artifact and validation references are rejected. A failed candidate leaves the previous revisions and other SKU proofs intact.
+
+## Existing copy workflows
 
 The example uses independently authored synthetic wording, dimensions, and barcode data. Use a fresh directory and operation IDs per job. In PowerShell, define a helper from the package directory. If the virtual environment is elsewhere, set `$cli` to its installed executable.
 

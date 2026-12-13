@@ -17,6 +17,8 @@ import pypdfium2 as pdfium
 import pypdfium2.raw as pdfium_raw
 import zxingcpp
 
+from .quiet_zone import measure as measure_quiet_zone
+
 PT_PER_MM=72/25.4
 # Only accommodates PDF decimal serialization / float32 matrix roundoff. This is
 # deliberately independent of the much larger cut geometry tolerance.
@@ -140,7 +142,7 @@ def inspect_pdf(data: bytes, spec: dict) -> dict:
     result={'input_sha256':hashlib.sha256(data).hexdigest(),'format':'PDF','coordinate_system':'mm; top-left; bbox=[x0,y0,x1,y1]','status':'pass','issues':[],'observations':{},'limitations':['single-page nonrotated simple PDF only','cut role from explicitly configured stroke RGB, not a universal red-line rule','rounded-rectangle safe-box contract only; path bounds use control-point envelope','no production approval, color/ICC, PDF/X certification or physical barcode grade']}
     def issue(code,element,bbox,expected,observed,severity='error',basis='Actual PDF + external spec'):
         result['issues'].append({'code':code,'severity':severity,'element_id':element,'bbox_mm':bbox,'expected':expected,'observed':observed,'evidence':basis})
-    doc=None;pdfpage=None;textpage=None
+    doc=None;pdfpage=None;textpage=None;bitmap=None;image=None
     try:
         reader=PdfReader(io.BytesIO(data))
         if reader.is_encrypted or len(reader.pages)!=1:raise ValueError('Only one unencrypted page supported')
@@ -198,9 +200,13 @@ def inspect_pdf(data: bytes, spec: dict) -> dict:
             if 'min_font_size_mm' in field:
                 text_observation['font_size_check']=check_field_font_size(textpage,visible,field,textbox,issue)
         dpi=spec.get('render_dpi',600);pixel_scale=dpi/25.4
-        image=pdfpage.render(scale=dpi/72).to_pil().convert('RGB')
-        barcode=spec['barcode'];region=barcode['region_mm'];crop=image.crop(tuple(round(x*pixel_scale) for x in region))
-        decoded=zxingcpp.read_barcodes(crop,formats=zxingcpp.BarcodeFormat.EAN13,return_errors=True)
+        bitmap=pdfpage.render(scale=dpi/72)
+        image=bitmap.to_pil().convert('RGB')
+        barcode=spec['barcode'];region=barcode['region_mm']
+        crop_box=tuple(round(x*pixel_scale) for x in region)
+        options={"ean_add_on_symbol": zxingcpp.EanAddOnSymbol.Read} if "quiet_zone" in barcode else {}
+        with image.crop(crop_box) as crop:
+            decoded=zxingcpp.read_barcodes(crop,formats=zxingcpp.BarcodeFormat.EAN13,return_errors=True,**options)
         observations=[]
         for symbol in decoded:
             pos=symbol.position;points=[pos.top_left,pos.top_right,pos.bottom_right,pos.bottom_left]
@@ -211,10 +217,41 @@ def inspect_pdf(data: bytes, spec: dict) -> dict:
         if not valid:issue('BARCODE_UNREADABLE',barcode['id'],region,barcode['expected'],'No valid EAN-13 decoded from final PDF pixels','unknown','Final PDF pixel decode')
         elif len(valid)!=1:issue('BARCODE_AMBIGUOUS',barcode['id'],region,barcode['expected'],valid,'unknown','Final PDF pixel decode')
         elif valid[0]['text']!=barcode['expected']:issue('BARCODE_MISMATCH',barcode['id'],valid[0]['bbox_mm'],barcode['expected'],valid[0]['text'],basis='ZXing decoded actual final PDF pixels + external spec')
+        elif "quiet_zone" in barcode:
+            symbol = next(item for item in decoded if item.valid)
+            pos = symbol.position
+            vertices = [pos.top_left, pos.top_right, pos.bottom_right, pos.bottom_left]
+            bounds = box([((p.x + crop_box[0]) / pixel_scale, (p.y + crop_box[1]) / pixel_scale) for p in vertices])
+            try:
+                if symbol.extra:
+                    raise ValueError("EAN add-ons and extended decoder results are outside the quiet-zone profile")
+                # Disable vector edge smoothing for the measurement raster so a
+                # PDFium antialias halo at the bar itself is not treated as ink.
+                measurement_bitmap = pdfpage.render(scale=dpi/72, no_smoothpath=True)
+                try:
+                    with measurement_bitmap.to_pil().convert("RGB") as pixels:
+                        measurement = measure_quiet_zone(pixels, pixel_scale, bounds, symbol.rotation, paths, barcode)
+                finally:
+                    measurement_bitmap.close()
+            except ValueError as exc:
+                result["observations"]["barcode_quiet_zone"] = {"status": "unknown", "reason": str(exc)}
+                issue("BARCODE_QUIET_ZONE_UNVERIFIABLE", barcode["id"], region, barcode["quiet_zone"],
+                      str(exc), "unknown", "Actual PDF bar bounds and rendered RGB pixels")
+            else:
+                status = "pass"
+                for side, band in measurement["sides"].items():
+                    if band["intrusion_bbox_mm"]:
+                        status = "fail"
+                        issue("BARCODE_QUIET_ZONE_INTRUSION", barcode["id"], band["intrusion_bbox_mm"],
+                              {"side": side, "required_modules": band["required_modules"],
+                               "required_mm": band["required_mm"], "required_bbox_mm": band["required_bbox_mm"]},
+                              {"side": side, "nonwhite_bbox_mm": band["intrusion_bbox_mm"]},
+                              basis="Nonwhite pixels inside the required strip in the actual final PDF render")
+                result["observations"]["barcode_quiet_zone"] = {"status": status, **measurement}
     except Exception as exc:
         issue('UNSUPPORTED_INPUT',None,None,'Supported bounded PDF subset',str(exc),'unknown')
     finally:
-        for resource in (textpage,pdfpage,doc):
+        for resource in (image,bitmap,textpage,pdfpage,doc):
             if resource is not None:
                 try: resource.close()
                 except Exception: pass

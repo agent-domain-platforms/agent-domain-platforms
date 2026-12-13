@@ -3,6 +3,8 @@
 `agent-domain-lighting` compares a design MVR with a field patch CSV. It
 uses the MVR's logical layer and position and the field table's universe,
 start address and channel footprint. The resulting CSV is an offline handoff.
+With GDTF checking enabled, the MVR's embedded fixture mode also supplies
+independent footprint evidence.
 
 ## Quick start
 
@@ -18,6 +20,48 @@ The demo uses a fresh output directory and writes `review-ok.json`,
 `handoff.csv`, `review-rejected.json` and `receipts.json`. The original
 synthetic inputs are in `examples/`. Regenerate them with
 `python examples/make_fixtures.py`.
+
+### Read a grandMA3 Patch2PDF CSV directly
+
+```sh
+python examples/run_upgrade_demo.py patch2pdf patch2pdf-output
+```
+
+For your own inputs start with these commands, then pass the revision
+references to `propose --mapping` and continue with validation and export
+as shown below.
+
+```sh
+adp-lighting --store patch2pdf.sqlite import-mvr --with-gdtf --file examples/design-with-gdtf.mvr --operation-id design-1
+adp-lighting --store patch2pdf.sqlite import-patch --profile ma3-patch2pdf-v1 --file examples/patch2pdf-ok.csv --operation-id patch-1
+```
+
+`examples/patch2pdf-mapping.json` maps normalized decimal FIDs to design
+UUIDs. The review JSON preserves the original column names, physical line
+number, parsed cell values, source SHA-256 and conversion rules. For example,
+source FID `0101` becomes explicit mapping key `101`. The address columns
+must agree. Since the export has no width column, the profile requires
+embedded GDTF evidence and exact fixture type and mode names.
+
+### Check a field CSV against GDTF
+
+```sh
+adp-lighting inspect-gdtf --file "examples/ADP@DemoFixture.gdtf" --mode Tour8
+python examples/run_upgrade_demo.py gdtf gdtf-output
+```
+
+The first command reports physical offsets `[1, 2, 8]` and a reserved
+footprint of `8`. The demo first commits a valid field CSV and then
+checks a candidate declaring four slots where the GDTF mode reserves eight.
+The review identifies the two-slot overlap at addresses 7–8 and blocks
+commit. The previous handoff is verified again.
+
+Use `import-mvr --with-gdtf` to opt into this check on a new design revision.
+Use the regular field profile to compare its declared widths. The check
+uses the larger declared or derived span for overlap reporting and blocks
+any width disagreement, missing resource or unknown mode. A default
+`import-mvr` and `import-patch` retain the original field CSV behavior and
+can recover receipts from an existing store.
 
 ### Reconcile, review and hand off
 
@@ -84,21 +128,37 @@ existing output and rejects different existing output.
   explicit mapping and a supplied CSV UUID must agree. Names are for review
   only, even when a name is unique. Every design fixture and field record
   must have exactly one counterpart to commit.
+- The `ma3-patch2pdf-v1` profile accepts the
+  [grandMA3 Patch2PDF CSV layout](https://github.com/leonreucher/grandma3-patch2pdf/blob/f2e902f823b7888296856c7bdd27d5fc1ff2cf89/patch2pdf.lua)
+  for patched single fixtures with positive integer FIDs and one address.
+  Unpatched rows, multipatch and delimiter-damaged rows are rejected.
+  Type and mode labels must match the embedded GDTF and MVR exactly.
+  The included CSVs reproduce the published layout with synthetic data.
+- `inspect-gdtf` and `--with-gdtf` support a single physical GDTF 1.2
+  DMX break numbered 1. Fine offsets contribute to the maximum, virtual
+  channels contribute no slots, and sparse offsets reserve the entire
+  contiguous span. Selected modes with geometry references, unknown
+  geometry, break overrides or duplicate physical offsets are outside the
+  profile. Embedded lookup uses the exact root resource name in `GDTFSpec`
+  and exact mode in `GDTFMode`.
+  [GDTF 1.2 specification](https://gdtf-development.com/help/developers/gdtf_1_2/file-format-definition/index.html)
 - The review reports unpaired objects, identity conflicts, duplicate UUIDs
   and field IDs, same-name records, and address changes. Overlap includes
   unpaired field records. Each reported overlapping row has an overlapping
   witness, so the report stays bounded even for a densely conflicting patch.
 - Caps are 5,000 records per input, 128 MiB archive, 8 MiB scene XML,
   512 ZIP entries and 4 MiB each for input CSV and mapping. The reader rejects
-  unsafe ZIP entries, DTD/entity declarations and formula-like cell prefixes.
-  Archive resources are never extracted or interpreted.
+  unsafe ZIP entries, DTD/entity declarations and formula-like prefixes in
+  consumed label cells. GDTF is bounded to 16 MiB per archive, 64 MiB total
+  embedded GDTF archives and 4 MiB per GDTF XML. The reader opens only the
+  scene XML and requested fixture descriptions in memory.
 
 Multi-break and multipatch fixtures, patched non-Fixture objects, world
-coordinates and transforms, GDTF footprints, vendor-specific CSV formats,
-console import, show editing and device control are outside this profile.
-The synthetic examples exercise the exchange structure. External vendor
-exports, console import, and comparisons with other products have yet to
-be verified.
+coordinates and transforms, general GDTF validation, other venue CSV
+formats, console import, show editing and device control are outside this
+profile. The full workflows have synthetic coverage. Public BlenderDMX GDTF
+files have been checked separately. A venue's exported CSV paired with its
+own design MVR, and console interoperability, are still unverified.
 
 ## Build and verify
 
@@ -106,5 +166,5 @@ be verified.
 python -m pip install build pytest
 python -m pytest -q
 python -m build
-python -m pip install --no-deps dist/agent_domain_lighting-0.1.0a1-py3-none-any.whl
+python -m pip install --no-deps dist/agent_domain_lighting-0.1.0a2-py3-none-any.whl
 ```

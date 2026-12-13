@@ -9,7 +9,9 @@ from importlib.resources import files
 from pathlib import Path
 
 from . import __version__
+from .edl import import_edl
 from .recut import ReviewError
+from .timing import diagnose_timing
 from .workspace import MUTATIONS, Workspace
 
 
@@ -24,6 +26,22 @@ def _parser():
     parser.add_argument("--state", type=Path, help="Local SQLite workspace path")
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("capabilities", help="Print the installed capability description")
+
+    edl = commands.add_parser("import-edl", help="Propose original-time deletions from a Premiere CMX 3600 EDL")
+    edl.add_argument("--edl", type=Path, required=True, help="UTF-8 video-only cut list")
+    edl.add_argument("--fps", type=int, choices=[25], required=True, help="Explicit non-drop frame rate")
+    edl.add_argument("--source-start", required=True, help="Source HH:MM:SS:FF at subtitle time zero")
+    edl.add_argument("--source-end", required=True, help="Exclusive end of the full source video")
+    edl.add_argument("--record-start", required=True, help="First timecode of the complete edited video")
+    edl.add_argument("--record-end", required=True, help="Exclusive end of the complete edited video")
+    edl.add_argument("--reel", required=True, help="Expected source reel token")
+    edl.add_argument("--clip-name", required=True, help="Expected source clip name in every event comment")
+
+    timing = commands.add_parser("diagnose-timing", help="Compare SRT timing using manually paired cue ranges")
+    timing.add_argument("--reference", type=Path, required=True, help="Reference SRT")
+    timing.add_argument("--candidate", type=Path, required=True, help="Candidate SRT")
+    timing.add_argument("--anchors", type=Path, required=True, help="JSON list of paired inclusive cue ranges")
+    timing.add_argument("--tolerance-ms", type=int, default=40, help="Allowed residual in milliseconds (default 40)")
 
     propose = commands.add_parser("propose", help="Classify source cues against one or more cuts")
     propose.add_argument("--video-version", required=True)
@@ -99,6 +117,16 @@ def _run(args):
     state = parameters.pop("state")
     if action == "capabilities":
         return json.loads(files(__package__).joinpath("capabilities.json").read_text(encoding="utf-8"))
+    if action in {"import-edl", "diagnose-timing"} and state is not None:
+        raise ReviewError("INVALID_ARGUMENT", f"{action} does not use --state")
+    if action == "import-edl":
+        data = parameters.pop("edl").read_bytes()
+        return import_edl(data, **parameters)
+    if action == "diagnose-timing":
+        parameters["anchors"] = _read_json(parameters["anchors"])
+        for track in ("reference", "candidate"):
+            parameters[track] = parameters[track].read_bytes().decode("utf-8")
+        return diagnose_timing(**parameters)
     if state is None:
         raise ReviewError("INVALID_ARGUMENT", "--state is required for this command")
 

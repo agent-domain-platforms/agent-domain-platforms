@@ -13,7 +13,6 @@ import uuid
 
 from . import wif
 
-PROFILE = wif.PROFILE_VERSION
 OPERATION_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}\Z")
 
 
@@ -55,7 +54,7 @@ def source_bytes(path: str) -> bytes:
 def preflight(path: str) -> dict:
     raw = source_bytes(path)
     loaded = wif.load(raw)
-    return {"profile": PROFILE, "sha256": wif.sha(raw), "domain": asdict(loaded.domain),
+    return {"profile": loaded.domain.profile, "sha256": wif.sha(raw), "domain": asdict(loaded.domain),
             "diagnostics": loaded.diagnostics}
 
 
@@ -115,14 +114,14 @@ class Workspace:
         return self._row("SELECT head FROM drafts WHERE id=?", draft, "DRAFT_NOT_FOUND")["head"]
 
     @staticmethod
-    def snapshot_result(snapshot) -> dict:
+    def snapshot_result(snapshot, profile: str) -> dict:
         return {"ref": snapshot["id"], "draft_id": snapshot["draft"], "kind": snapshot["kind"],
-                "parent_revision": snapshot["parent"], "sha256": snapshot["sha256"], "profile": PROFILE}
+                "parent_revision": snapshot["parent"], "sha256": snapshot["sha256"], "profile": profile}
 
     def inspect(self, ref: str | None, draft: str | None) -> dict:
         snapshot = self.snapshot(ref if ref is not None else self.head(draft))
         loaded = wif.load(snapshot["raw"])
-        return {**self.snapshot_result(snapshot), "head_revision": self.head(snapshot["draft"]),
+        return {**self.snapshot_result(snapshot, loaded.domain.profile), "head_revision": self.head(snapshot["draft"]),
                 "domain": asdict(loaded.domain), "diagnostics": loaded.diagnostics}
 
     def artifact(self, artifact_id: str) -> dict:
@@ -188,12 +187,13 @@ class Workspace:
         digest = wif.sha(raw)
         if sha256 is not None and sha256 != digest:
             raise RequestError("SOURCE_HASH_MISMATCH", "Input bytes changed or do not match the requested hash.", actual=digest)
-        wif.load(raw)
-        draft = identifier("draft", PROFILE, digest)
+        profile = wif.load(raw).domain.profile
+        draft = identifier("draft", profile, digest)
         ref = identifier("rev", draft, None, digest)
         self.db.execute("INSERT OR IGNORE INTO snapshots VALUES (?, ?, 'revision', NULL, ?, ?)", (ref, draft, digest, raw))
         self.db.execute("INSERT OR IGNORE INTO drafts VALUES (?, ?)", (draft, ref))
-        return {**self.snapshot_result(self.snapshot(ref)), "head_revision": self.head(draft), "source_name": Path(input_path).name}
+        return {**self.snapshot_result(self.snapshot(ref), profile), "head_revision": self.head(draft),
+                "source_name": Path(input_path).name}
 
     def _patch(self, ref: str, edits: dict) -> dict:
         patch = {int(pick): treadle for pick, treadle in edits.items()}
@@ -202,17 +202,20 @@ class Workspace:
     def _rethread(self, ref: str, end: int, shaft: int) -> dict:
         return self._make_candidate(ref, wif.rethread, end, shaft)
 
-    def _make_candidate(self, input_ref: str, edit, *edit_args) -> dict:
+    def _current_base(self, input_ref: str):
         source = self.snapshot(input_ref)
-        draft = source["draft"]
         parent = input_ref if source["kind"] == "revision" else source["parent"]
-        head = self.head(draft)
+        head = self.head(source["draft"])
         if parent != head:
             raise RequestError(
                 "STALE_REVISION", "Read the current head and prepare a fresh candidate.",
                 input_ref=input_ref, parent_revision=parent, current_head=head,
             )
+        return source, parent
 
+    def _make_candidate(self, input_ref: str, edit, *edit_args) -> dict:
+        source, parent = self._current_base(input_ref)
+        draft = source["draft"]
         raw, report = edit(wif.load(source["raw"]), *edit_args, expected_sha256=source["sha256"])
         digest = wif.sha(raw)
         # Identity binds the content to its committed base. Record the chain's immediate
@@ -220,9 +223,17 @@ class Workspace:
         candidate = identifier("candidate", draft, parent, digest)
         self.db.execute("INSERT OR IGNORE INTO snapshots VALUES (?, ?, 'candidate', ?, ?, ?)",
                         (candidate, draft, parent, digest, raw))
-        return {**self.snapshot_result(self.snapshot(candidate)), "input_ref": input_ref,
+        return {**self.snapshot_result(self.snapshot(candidate), report["profile"]), "input_ref": input_ref,
                 "changes": report["changes"], "changed_cells": report["changed_cells"],
                 "no_op": raw == source["raw"]}
+
+    def _search(self, ref: str, choices: dict, max_float: int, periodic_ends: bool, periodic_picks: bool) -> dict:
+        source, parent = self._current_base(ref)
+        domain = wif.load(source["raw"]).domain
+        policy = {"max_float": max_float, "periodic_ends": periodic_ends, "periodic_picks": periodic_picks}
+        ranked = wif.search_treadling(domain, {int(pick): values for pick, values in choices.items()}, policy)
+        return {"input_ref": ref, "parent_revision": parent, "sha256": source["sha256"],
+                "profile": domain.profile, "policy": policy, **ranked}
 
     def _derive(self, ref: str) -> dict:
         snapshot = self.snapshot(ref)
@@ -259,11 +270,12 @@ class Workspace:
         head = self.head(candidate["draft"])
         if candidate["parent"] != head:
             raise RequestError("STALE_REVISION", "The candidate's parent is no longer the head.", current_head=head)
+        profile = wif.load(candidate["raw"]).domain.profile
         revision = identifier("rev", candidate["draft"], head, candidate["sha256"])
         self.db.execute("INSERT INTO snapshots VALUES (?, ?, 'revision', ?, ?, ?)",
                         (revision, candidate["draft"], head, candidate["sha256"], candidate["raw"]))
         self.db.execute("UPDATE drafts SET head=? WHERE id=?", (revision, candidate["draft"]))
-        return {**self.snapshot_result(self.snapshot(revision)), "candidate_ref": ref, "evidence": evidence}
+        return {**self.snapshot_result(self.snapshot(revision), profile), "candidate_ref": ref, "evidence": evidence}
 
     def _export_payload(self, request: dict):
         if request["ref"] is not None:

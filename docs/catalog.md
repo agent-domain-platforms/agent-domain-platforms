@@ -6,14 +6,29 @@ The intended platforms cover whole domains. The current alpha supports the expli
 
 | Task that fits the current profile | Choose | Decline or use another tool when |
 | --- | --- | --- |
-| Check quilt piece counts and fabric quantities by size | [Quilting](../packages/quilting/README.md) | The source is an unstructured PDF or the design needs curved pieces |
+| Check quilt piece counts and fabric quantities by size | [Quilting](../packages/quilting/README.md) | The source needs OCR or the design needs curved pieces |
 | Apply deleted video intervals to multilingual SRT files and flag boundary cues | [Subtitles](../packages/subtitles/README.md) | Audio alignment, translation or speed changes are required |
 | Review fixture identity and patch conflicts between MVR and CSV | [Lighting](../packages/lighting/README.md) | The task requires a console connection or modifying a live show |
-| Revise text and approved RGB PNGs in two fixed A4 product cards, exchange their positions and recover from overflow | [Publishing](platforms/publishing.md) | The task needs arbitrary templates, page flow, tables or print certification |
-| Change threading and treadling in an accepted four-shaft WIF, check repeating floats and preserve untouched bytes | [Weaving](platforms/weaving.md) | The draft requires liftplan, another shaft count, structural conversion or physical loom control |
+| Revise text and approved RGB PNGs in two fixed A4 product cards, exchange their positions and recover from overflow | [Publishing](platforms/publishing.md) | The task needs arbitrary templates, unrestricted page flow or print certification |
+| Change threading and treadling in an accepted four- or eight-shaft WIF, check repeating floats and preserve untouched bytes | [Weaving](platforms/weaving.md) | The draft requires liftplan, another shaft count, structural conversion or physical loom control |
 | Revise waist, waist-to-floor and allowed seam allowance in a constrained Sandy pattern, regenerate and check SVG/JSON | [Garment patterns](platforms/garment.md) | The task needs another pattern, arbitrary CAD import, unsupported allowances, sewing or fit approval |
 | Change approved text, position or Helvetica size in a simple label and check an explicit size floor, the rendered PDF and synthetic EAN-13 | [Packaging labels](platforms/packaging.md) | The task needs general artwork, multiple panels, PDF/X, physical barcode grading or production approval |
 | Move a two-piece shared seam, check material caps, export SVG/DXF design output or derive an SVG guide with a specified gap | [Stained glass](platforms/stained-glass.md) | The task needs curves, general import, new material registration or fabrication approval |
+
+## Alpha 9 workflows
+
+[GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Verification and limits](verification-alpha9.md) · [Machine-readable index](../capabilities.json)
+
+| Package | Version | Workflow | Experimental workflow |
+| --- | --- | --- | --- |
+| [agent-domain-publishing](../packages/publishing/README.md) | `0.1.0a5` | Reflow a four-column A4 product table while tracking row IDs and page changes | Compare approved copy and layout alternatives within a render budget |
+| [agent-domain-weaving](../packages/weaving/README.md) | `0.1.0a5` | Search for treadling changes that meet float limits across repeat boundaries | Edit a four- or eight-shaft WIF while preserving metadata and color assignments |
+| [agent-domain-garment](../packages/garment/README.md) | `0.1.0-alpha.4` | Change a Sandy waistband to 40 or 50 mm while preserving waist and total length | Check three explicit sizes together before exporting a pattern set |
+| [agent-domain-packaging](../packages/packaging/README.md) | `0.1.0a4` | Check left and right EAN-13 quiet zones in the rendered label PDF | Generate two SKU variants from one template and check each approval separately |
+| [agent-domain-stained-glass](../packages/stained-glass/README.md) | `0.1.0a5` | Inspect straight PDF paths for open ends, closed contours and scale discrepancies | Split a rectangular piece vertically and track the resulting three pieces |
+| [agent-domain-quilting](../packages/quilting/README.md) | `0.1.0a2` | Recalculate cuts, assembly counts and purchases from a new quilt grid | Extract cutting rows from a text PDF with page and line evidence for review |
+| [agent-domain-subtitles](../packages/subtitles/README.md) | `0.1.0a3` | Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review | Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches |
+| [agent-domain-lighting](../packages/lighting/README.md) | `0.1.0a2` | Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping | Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps |
 
 ## Inspect before selecting
 
@@ -29,9 +44,9 @@ The operations introduced in alpha 2 connect card placement, warp threading, wai
 
 ## Evidence and distribution
 
-[Alpha 8](verification-alpha8.md) supplies subtitles `0.1.0a2` for one or more ordered deletion intervals. [Alpha 7](verification-alpha7.md) supplies quilting and lighting `0.1.0a1`. Exporting subtitle ZIPs and writing lighting artifacts require an existing output directory on a filesystem that supports hard links.
+**Release history.** [Alpha 8](verification-alpha8.md) supplies subtitles `0.1.0a2` for one or more ordered deletion intervals. [Alpha 7](verification-alpha7.md) supplies quilting and lighting `0.1.0a1`. Exporting subtitle ZIPs and writing lighting artifacts require an existing output directory on a filesystem that supports hard links.
 
-Publishing uses Python `0.1.0a4` from the targeted [alpha 4 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4). Stained glass uses Python `0.1.0a4` from the targeted [alpha 5 cut-guide release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5). Weaving uses Python `0.1.0a4` from the targeted [alpha 6 compatibility release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.6). Packaging retains `0.1.0a3`, and garment retains `0.1.0-alpha.3`, from [alpha 3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Install only the package needed. Use its exact index entry and verify its archive against the manifest and SHA256SUMS belonging to that archive’s release. Source is public in this repository; registry publication is not claimed.
+The alpha 9 table gives the current package versions. The links below document earlier results.
 
 [Alpha 3 verification](verification-alpha3.md), [historical alpha 2 consumer trial results](alpha2-consumer-results.md) and the [evaluation protocol](alpha2-evaluation-protocol.md) separate internal checks, installed-package usability and public discovery. Named-package consumer trials do not show that an agent can find or prefer the project on the open web. Manufacturing suitability and general interchange require separate evidence.
 

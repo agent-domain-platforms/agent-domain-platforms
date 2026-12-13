@@ -33,16 +33,19 @@ export const jsonText = (value) => JSON.stringify(value, null, 2) + '\n';
 
 const limits = { waist: [400, 1600], hips: [400, 2000], waistToFloor: [900, 1200], waistToHips: [100, 400] };
 
-function requireKeys(object, keys, field) {
+function requireKeys(object, keys, field, optional = []) {
   requireThat(
     object && typeof object === 'object' && !Array.isArray(object) &&
-      Object.keys(object).length === keys.length && keys.every(key => Object.hasOwn(object, key)),
-    'INVALID_INPUT', `Expected exact fields for ${field}.`, { field, required: keys },
+      Object.keys(object).every(key => keys.includes(key) || optional.includes(key)) &&
+      keys.every(key => Object.hasOwn(object, key)),
+    'INVALID_INPUT', `Expected supported fields for ${field}.`,
+    { field, required: keys, ...(optional.length ? { optional } : {}) },
   );
 }
 
 export function checkSettings(settings) {
-  requireKeys(settings, ['profile', 'unit', 'measurements', 'seam_allowance_mm', 'waistband_overlap_ratio'], 'settings');
+  requireKeys(settings, ['profile', 'unit', 'measurements', 'seam_allowance_mm', 'waistband_overlap_ratio'],
+    'settings', ['waistband_finished_height_mm']);
   requireThat(settings.profile === PROFILE, 'UNSUPPORTED_PROFILE', 'The declared pattern profile is unsupported.', {
     supported: PROFILE, received: settings.profile,
   });
@@ -55,19 +58,28 @@ export function checkSettings(settings) {
   }
   requireThat([0, 10].includes(settings.seam_allowance_mm), 'UNSUPPORTED_PROFILE', 'Supported seam allowances are 0 and 10 mm.');
   requireThat([0, 0.03].includes(settings.waistband_overlap_ratio), 'UNSUPPORTED_PROFILE', 'Supported overlap ratios are 0 and 0.03.');
+  if (Object.hasOwn(settings, 'waistband_finished_height_mm')) {
+    requireThat([40, 50].includes(settings.waistband_finished_height_mm), 'UNSUPPORTED_PROFILE',
+      'Supported explicit finished waistband heights are 40 and 50 mm.');
+  }
+  // Absence selects the legacy automatic height without changing canonical settings.
   return settings;
 }
 
 export function settingsAfterEdit(settings, field, suppliedValue) {
   const editableMeasurements = ['waist', 'waistToFloor'];
   const isMeasurement = editableMeasurements.includes(field);
-  requireThat(isMeasurement || field === 'seam_allowance_mm',
+  requireThat(isMeasurement || ['seam_allowance_mm', 'waistband_finished_height_mm'].includes(field),
     'INVALID_INPUT', 'The requested field is not editable.', { field });
+  const result = structuredClone(settings);
+  if (field === 'waistband_finished_height_mm' && suppliedValue === 'auto') {
+    delete result.waistband_finished_height_mm;
+    return checkSettings(result);
+  }
   const value = typeof suppliedValue === 'number' ? suppliedValue : NaN;
   requireThat(Number.isFinite(value), 'INVALID_INPUT', 'A finite number in mm is required.', { field });
-  const result = structuredClone(settings);
   if (isMeasurement) result.measurements[field] = value;
-  else result.seam_allowance_mm = value;
+  else result[field] = value;
   return checkSettings(result);
 }
 

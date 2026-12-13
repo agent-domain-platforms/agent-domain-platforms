@@ -1,4 +1,54 @@
-# agent-domain-garment 0.1.0-alpha.3
+# agent-domain-garment 0.1.0-alpha.4 candidate
+
+This local candidate adds optional finished waistband height and an experimental
+three-size generation workflow for the existing Sandy profile. This document
+describes that package candidate without assigning a public tag URL or digest.
+
+## Install this candidate
+
+Use the exact locally built or supplied `agent-domain-garment-0.1.0-alpha.4.tgz`
+with `npm install ./agent-domain-garment-0.1.0-alpha.4.tgz`, then run
+`npm exec --offline -- adp-garment capability`. `--help` returns the same JSON
+card. Check a downloaded archive against its accompanying release manifest and
+checksums. Node.js 22+ is required at runtime; source pnpm 11.25.0 requires Node.js
+22.13+. The alpha.3 links below identify historical artifacts, not this candidate.
+
+## Optional finished waistband height
+
+Settings may include numeric `waistband_finished_height_mm` of 40 or 50.
+Omission keeps the legacy automatic choice and does not add a default key to
+existing settings or change their identifiers. Editing that field to `auto`
+removes the key; `auto` is not accepted as a settings JSON value. Explicit
+height keeps nominal length at half of waist-to-floor and adjusts skirt radial
+length and dependent geometry. Existing waist, length and allowance edits remain.
+
+## Experimental three-size batches
+
+`grade` takes one committed base and a table containing exactly three complete
+measurement rows. It inherits allowance, overlap and height policy from that
+base, preserves submitted order and leaves HEAD unchanged. The report binds
+`grade_id`, base revision, per-size settings/artifacts/validations and signed
+adjacent measurement and validated-geometry deltas. Failed sizes remain reviewable;
+`export-grade` rejects an incomplete set with `GRADE_VALIDATION_FAILED`.
+Corrected payloads need new operation IDs; exact retries replay recorded results.
+
+Passing exports contain flat `size-<id>.pattern.json` and `size-<id>.pattern.svg`
+files plus a manifest with references and hashes. The new
+[synthetic size table](examples/size-table.json) uses waist 760/780/800 mm.
+The unchanged [public task](examples/public-task.json) is the historical alpha.3
+fixture and intentionally retains that version. Dependencies and licenses are
+unchanged; the new size table is original synthetic Apache-2.0 material.
+
+## Candidate acceptance scope
+
+Acceptance covers legacy omission/IDs, explicit 40/50 mm and automatic height,
+dependent geometry, per-size failure retention, adjacent signed deltas, retry
+and unchanged HEAD. The included tests and their actual results determine the
+checked cases; the historical counts below are not alpha.4 results. Three supplied
+sizes do not establish a sizing standard, general grading rules, fit, sewing or
+production readiness. See [README.md](README.md) for two consumer workflows.
+
+## Historical alpha.3 release and earlier records
 
 Alpha.3 checks committed revision contents and their binding to the candidate
 before fresh revision inspection, edits, commits and exports. Damaged revision
@@ -12,7 +62,7 @@ recorded result. Continue supported alpha.1/alpha.2 projects with the same
 trusted state file, use fresh operation IDs for new checks, and keep prior
 exports and receipts. See [README.md](README.md) for recovery boundaries.
 
-## Installation
+### Installation
 
 Download the [alpha.3 npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz)
 from the [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3).
@@ -39,7 +89,7 @@ For source checks, run `pnpm install --frozen-lockfile` and `pnpm test` in this
 package directory. Build with `pnpm pack`, or create `dist` and run
 `npm pack --pack-destination dist`.
 
-## Verified preflight for the revision fix
+### Verified preflight for the revision fix
 
 [GitHub Actions run 48456367237](https://github.com/agent-domain-platforms/agent-domain-platforms/actions/runs/48456367237)
 verified the source at [commit f02e1f1](https://github.com/agent-domain-platforms/agent-domain-platforms/commit/f02e1f1),
@@ -55,7 +105,7 @@ public archives also re-exported byte-identically from a copy of the handed-off
 state in the local source-fix check. Historical receipt replay remains separate
 from a fresh integrity check.
 
-## Retained alpha.1 and alpha.2 behavior
+### Retained alpha.1 and alpha.2 behavior
 
 The alpha.1 waist and seam-allowance operations remain supported. Alpha.2 added
 `edit --field waistToFloor` for `sandy-straight-v1`, accepting finite values
@@ -74,7 +124,7 @@ The [public synthetic task](examples/public-task.json) supplies the input,
 requested changes and submission criteria. The [capability card](capability.json)
 describes editable fields, command results and recovery actions.
 
-## Historical alpha.2 verification and archive
+### Historical alpha.2 verification and archive
 
 The following records concern alpha.2 and earlier archives, not the alpha.3
 download or its digest.
@@ -112,7 +162,7 @@ SHA-256 `3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490`.
 The [alpha.1 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.1)
 is retained as the earlier handoff source.
 
-## Scope and discovery evidence
+### Scope and discovery evidence
 
 This release covers one explicit-mm Sandy profile with a straight waistband
 and half-circle skirt. Arbitrary CAD import, complete notch pairing, printing

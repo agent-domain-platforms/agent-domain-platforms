@@ -36,6 +36,10 @@ def parser():
     init = commands.add_parser("init", help="Import one editable SVG plus approval specification")
     init.add_argument("--svg", type=Path, required=True)
     init.add_argument("--spec", type=Path, required=True)
+    derive = commands.add_parser("derive-sku", help="Derive an unconfirmed SKU candidate from a label template")
+    derive.add_argument("--svg", type=Path, required=True, help="Readonly canonical SVG template")
+    derive.add_argument("--spec", type=Path, required=True, help="External ApprovalSpec for exactly this SKU")
+    derive.add_argument("--sku", required=True, help="Expected SKU identifier, matched against ApprovalSpec")
     patch = commands.add_parser("patch", help="Change text, position, or font size in one named copy field")
     patch.add_argument("--base-revision", required=True)
     patch.add_argument("--field", required=True)
@@ -51,7 +55,7 @@ def parser():
     discard = commands.add_parser("discard", help="Return to the last committed revision")
     for command in (export, validate, commit, discard):
         command.add_argument("--revision", required=True)
-    for command in (init, patch, export, validate, commit, discard):
+    for command in (init, derive, patch, export, validate, commit, discard):
         command.add_argument("--operation-id", required=True)
     return root
 
@@ -91,10 +95,14 @@ def dispatch(args):
         return {"ok": True, "result": store.inspect(args.revision)}
     if args.command == "status":
         return {"ok": True, "result": store.status(args.operation_id)}
-    if args.command == "init":
+    if args.command in ("init", "derive-sku"):
         svg, spec = input_files(args)
         request = {"svg_sha256": digest(svg), "spec": spec}
-        action = lambda db: store.init(db, svg, spec)
+        if args.command == "derive-sku":
+            request["sku"] = args.sku
+            action = lambda db: store.derive_sku(db, svg, spec, args.sku)
+        else:
+            action = lambda db: store.init(db, svg, spec)
     elif args.command == "patch":
         request = {"base_revision": args.base_revision, "field": args.field,
                    "text": args.text, "x": args.x, "y": args.y}

@@ -1,6 +1,6 @@
 # Packaging: provenance and third-party notices
 
-Reviewed 2026-12-10. This is a source release. Dependencies are installed as separate packages; their source trees, wheels, native libraries, fonts, and research corpora are not vendored here. Their licenses remain applicable when installed or redistributed. The repository's Apache-2.0 license does not relicense those dependencies.
+Dependency licenses reviewed 2026-12-10; alpha.4 adds no runtime dependency. This is a source release. Dependencies are installed as separate packages; their source trees, wheels, native libraries, fonts, and research corpora are not vendored here. Their licenses remain applicable when installed or redistributed. The repository's Apache-2.0 license does not relicense those dependencies.
 
 ## Original project material
 
@@ -11,6 +11,8 @@ The package's original code, including inspection logic previously developed by 
 The external approval JSON is independently authored synthetic input. It is not a commercial approval, regulatory approval, production standard, or output inferred from the validator. Examples are a bounded file/workflow demonstration, not physical-print certification.
 
 The separate alpha.2 consumer task and inputs under `examples/consumer/` are original synthetic material under Apache-2.0. Its [provenance](examples/consumer/PROVENANCE.md) records how the label and EAN-13 vector were generated.
+
+Alpha.4's [input preparation script](examples/alpha4/prepare.py) derives its synthetic labels from this project's existing example and uses synthetic SKU IDs, approved copy and EAN-13 digits. The barcode encoder reuses this project's original module encoding. No Zint source, barcode image, actual producer material or font file is distributed in the new code or examples. The original additions are Apache-2.0.
 
 ## Direct dependencies: actual versions inspected
 

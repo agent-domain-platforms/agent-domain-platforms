@@ -1,3 +1,4 @@
 include capabilities.json
 recursive-include examples *.json
+recursive-include examples *.pdf
 recursive-include tests *.py

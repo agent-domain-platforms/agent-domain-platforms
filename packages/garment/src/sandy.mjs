@@ -11,12 +11,13 @@ const LIMITS = { waist: [400, 1600], hips: [400, 2000], waistToFloor: [900, 1200
 const plain = (x) => JSON.parse(JSON.stringify(x));
 function fail(code, message) { throw Object.assign(new Error(message), { code }); }
 function object(x) { return x !== null && typeof x === 'object' && !Array.isArray(x); }
-function exactKeys(x, keys, label) {
-  if (!object(x) || Object.keys(x).some(k => !keys.includes(k)) || keys.some(k => !Object.hasOwn(x, k)))
-    fail('INVALID_SETTINGS', `${label} requires exactly: ${keys.join(', ')}`);
+function exactKeys(x, keys, label, optional = []) {
+  if (!object(x) || Object.keys(x).some(k => !keys.includes(k) && !optional.includes(k)) || keys.some(k => !Object.hasOwn(x, k)))
+    fail('INVALID_SETTINGS', `${label} requires: ${keys.join(', ')}${optional.length ? `; optional: ${optional.join(', ')}` : ''}`);
 }
 function input(settings) {
-  exactKeys(settings, ['profile', 'unit', 'measurements', 'seam_allowance_mm', 'waistband_overlap_ratio'], 'settings');
+  exactKeys(settings, ['profile', 'unit', 'measurements', 'seam_allowance_mm', 'waistband_overlap_ratio'],
+    'settings', ['waistband_finished_height_mm']);
   if (settings.profile !== PROFILE || settings.unit !== 'mm') fail('UNSUPPORTED_PROFILE', 'Only sandy-straight-v1 with explicit mm is supported');
   exactKeys(settings.measurements, Object.keys(LIMITS), 'measurements');
   for (const [key, [min, max]] of Object.entries(LIMITS)) {
@@ -26,6 +27,8 @@ function input(settings) {
   }
   if (![0, 10].includes(settings.seam_allowance_mm) || ![0, 0.03].includes(settings.waistband_overlap_ratio))
     fail('UNSUPPORTED_OPTION', 'Supported seam allowances: 0, 10 mm; overlap ratios: 0, 0.03');
+  if (Object.hasOwn(settings, 'waistband_finished_height_mm') && ![40, 50].includes(settings.waistband_finished_height_mm))
+    fail('UNSUPPORTED_OPTION', 'Supported explicit finished waistband heights: 40, 50 mm');
   return settings;
 }
 
@@ -37,7 +40,9 @@ export function generate(settings) {
       sa: settings.seam_allowance_mm, measurements: { ...settings.measurements },
       options: { waistbandPosition: 0, waistbandShape: 'straight', gathering: 0,
         seamlessFullCircle: false, circleRatio: 0.5, panels: 1,
-        waistbandOverlap: settings.waistband_overlap_ratio, waistbandWidth: 0.04,
+        waistbandOverlap: settings.waistband_overlap_ratio,
+        waistbandWidth: Object.hasOwn(settings, 'waistband_finished_height_mm')
+          ? settings.waistband_finished_height_mm / settings.measurements.waistToFloor : 0.04,
         lengthBonus: 0.5, hemWidth: 0.02 },
     }).use(pluginTheme).draft();
     const logs = draft.getLogs();
@@ -225,7 +230,9 @@ export function verify(settings, pattern, svg) {
     const W = settings.measurements.waist, F = settings.measurements.waistToFloor;
     // Within F=900..1200, the metric 4%-elastic snap is 40 up to the
     // inclusive 45 mm midpoint, then 50. This is an independent profile rule.
-    const bw = F <= 1125 ? 40 : 50, nominal = F / 2, radial = nominal - bw;
+    const bw = Object.hasOwn(settings, 'waistband_finished_height_mm')
+      ? settings.waistband_finished_height_mm : (F <= 1125 ? 40 : 50);
+    const nominal = F / 2, radial = nominal - bw;
     const r = W / Math.PI, R = r + radial, sa = settings.seam_allowance_mm;
     const overlap = W * settings.waistband_overlap_ratio, c = point(sp.center), arcTol = Math.max(0.2, W * 0.0005);
     const seam = skirt.paths.seam?.ops, bandSeam = band.paths.seam?.ops;

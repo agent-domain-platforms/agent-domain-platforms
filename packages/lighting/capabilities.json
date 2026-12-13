@@ -2,7 +2,7 @@
   "schema_version": 1,
   "domain": "lighting-patch",
   "package": "agent-domain-lighting",
-  "version": "0.1.0a1",
+  "version": "0.1.0a2",
   "license": "Apache-2.0",
   "status": "alpha",
   "entrypoint": "adp-lighting",
@@ -11,15 +11,27 @@
   "profile": {
     "id": "mvr-1.6-single-break-field-csv-v1",
     "design": "MVR 1.6, XML scene Fixture nodes, logical layer and Position reference, optional single DMX address.",
-    "field": "UTF-8 comma CSV with exact header field_id,uuid,name,universe,address,footprint.",
+    "field": "Default field-v1: UTF-8 comma CSV with exact header field_id,uuid,name,universe,address,footprint.",
     "mapping": "Optional JSON object of field_id keys to MVR UUID values.",
     "field_authority": {"identity": "UUID or explicit mapping", "location": "MVR", "patch": "CSV"},
-    "unsupported": ["multi-break and multipatch fixtures", "physical transform reconciliation", "GDTF footprint extraction", "vendor-specific CSV", "show-file editing and device control"]
+    "patch2pdf": {
+      "id": "ma3-patch2pdf-v1",
+      "columns": ["type", "fid", "cid", "isMultipatch", "stage", "universe", "address", "universeAddress", "fixtureName", "fixtureType", "fixtureMode"],
+      "requires": ["single patched fixtures", "explicit mapping of normalized decimal FIDs to MVR UUIDs", "MVR imported with --with-gdtf", "exact GDTF fixture type and mode names"],
+      "report": ["patch_source source digest, columns and conversion rules", "original input cells and line number on each patch record", "matched GDTF footprint and source digest"]
+    },
+    "gdtf": {
+      "input": "GDTF 1.2 standalone ZIP or exact embedded .gdtf resource referenced by MVR GDTFSpec and GDTFMode.",
+      "range": "Conservative contiguous span of offsets 1 through the maximum physical offset in DMXBreak 1.",
+      "blocking": ["missing or unknown modes", "missing or unsupported GDTF evidence", "CSV width differs from mode footprint", "DMX span conflicts or universe overflow"]
+    },
+    "unsupported": ["multi-break or multipatch fixtures", "GDTF geometry references and break overrides", "physical transform reconciliation", "other venue CSV formats", "show-file editing and device control"]
   },
   "commands": {
     "capabilities": {"output": ["domain", "profile", "commands"]},
-    "import-mvr": {"flags": ["--file", "--operation-id"], "output": ["revision", "source_sha256"]},
-    "import-patch": {"flags": ["--file", "--operation-id"], "output": ["revision", "source_sha256"]},
+    "import-mvr": {"flags": ["--file", "--operation-id", "--with-gdtf (optional)"], "output": ["revision", "source_sha256"]},
+    "import-patch": {"flags": ["--file", "--operation-id", "--profile (optional)"], "output": ["revision", "source_sha256"]},
+    "inspect-gdtf": {"flags": ["--file", "--mode"], "output": ["fixture_type", "mode", "footprint", "offsets", "source_sha256"]},
     "propose": {"flags": ["--design", "--patch", "--operation-id", "--base (optional)", "--mapping (optional)"], "output": ["candidate", "base_revision"]},
     "validate": {"flags": ["--candidate", "--operation-id"], "output": ["validation", "valid", "counts", "error_count"]},
     "commit": {"flags": ["--candidate", "--validation", "--operation-id"], "output": ["revision"]},
@@ -29,5 +41,5 @@
     "verify-csv": {"flags": ["--revision", "--file"], "output": ["revision", "rows", "sha256"]},
     "status": {"flags": ["--operation-id (optional)"], "output": ["head", "receipt (when requested)"]}
   },
-  "global_flags": {"--store": "Path to a local SQLite store. Required for all commands except capabilities."}
+  "global_flags": {"--store": "Path to a local SQLite store. Required for all commands except capabilities and inspect-gdtf."}
 }

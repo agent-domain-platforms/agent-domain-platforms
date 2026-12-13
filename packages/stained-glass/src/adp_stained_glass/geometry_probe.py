@@ -94,9 +94,12 @@ def validate_model(model, profile=None):
     union=unary_union(polygons)
     area_sum=sum(p.area for p in polygons)
     if len(polygons)==2:
-        # The supported release profile has two pieces. Measure intersection
-        # directly: subtracting two large rounded areas can invent overlap.
+        # Measure intersections directly: subtracting rounded areas can invent overlap.
         overlap=polygons[0].intersection(polygons[1]).area
+    elif len(polygons)==3:
+        first,second,third=polygons
+        pair=first.intersection(second)
+        overlap=pair.area+first.intersection(third).area+second.intersection(third).area-pair.intersection(third).area
     else:
         overlap=max(0.0,area_sum-union.area)
     metrics.update(sum_area_mm2=float(area_sum),union_area_mm2=float(union.area),overlap_area_mm2=float(overlap))

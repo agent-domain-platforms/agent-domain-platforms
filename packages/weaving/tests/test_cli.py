@@ -2,10 +2,13 @@
 """Black-box checks using a synthetic draft and hand-traced expected outputs."""
 
 import hashlib
+from itertools import groupby, product
+from contextlib import closing
 import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -14,6 +17,7 @@ import unittest
 
 PACKAGE = Path(__file__).resolve().parents[1]
 FIXTURE = PACKAGE / "examples" / "repeat-boundary.wif"
+EIGHT_SHAFT = PACKAGE / "examples" / "eight-shaft-twill.wif"
 ORIGINAL_DRAWDOWN = [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1], [1, 0, 0, 1]]
 EDITED_DRAWDOWN = [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]]
 WARP_COLORS = b"[WARP COLORS]\n1=1\n2=2\n3=1\n4=2\n"
@@ -26,6 +30,13 @@ def with_complete_color_lists(raw):
     raw = raw.replace(b"[CONTENTS]\n", b"[CONTENTS]\nWARP COLORS=true\nWEFT COLORS=true\n")
     raw = raw.replace(b"\nColor=1\n", b"\n").replace(b"\nColor=2\n", b"\n")
     return raw.rstrip(b"\n") + b"\n\n" + WARP_COLORS + b"\n" + WEFT_COLORS
+
+
+def repeated_longest(matrix):
+    lanes = [*matrix, *zip(*matrix)]
+    if any(len(set(lane)) == 1 for lane in lanes):
+        return float("inf")
+    return max(sum(1 for _ in run) for lane in lanes for _, run in groupby(lane * 2))
 
 
 class WeavingCliTests(unittest.TestCase):
@@ -380,6 +391,121 @@ class WeavingCliTests(unittest.TestCase):
         self.assertEqual(status["state"], "failed")
         self.assertEqual(unsupported.read_bytes(), payload)
         self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_bounded_search_ranks_exhaustive_choices_and_commits_only_selected_edit(self):
+        original = self.import_source()
+        base = original["ref"]
+        threaded = self.operation("rethread", "search-threading", "--ref", base, "--end", 3, "--shaft", 1)["result"]
+        ref = threaded["ref"]
+        policy = ("--periodic-ends", "--periodic-picks", "--max-float", "3")
+        args = ("--ref", ref, "--choices", '{"4":[4,3,2,1],"2":[4,3,2,1],"3":[4,3,2,1]}', *policy)
+        actual = self.operation("search", "all-choices", *args)
+        result = actual["result"]
+        self.assertEqual(result["input_ref"], ref)
+        self.assertEqual(result["sha256"], threaded["sha256"])
+        self.assertEqual(result["evaluated"], 64)
+        self.assertEqual(self.operation("search", "all-choices", *args), {**actual, "replayed": True})
+        self.operation("search", "all-choices", *args[:-1], "4", error="OPERATION_ID_CONFLICT")
+
+        # Hand-derived rows after threading end 3 on shaft 1. A doubled lane
+        # gives the circular longest run without using the production analyzer.
+        rows = ((1, 0, 1, 1), (0, 1, 0, 0), (0, 1, 0, 1), (1, 0, 1, 0))
+        start = (2, 3, 1)
+        passing, rejected = [], []
+        for values in product(range(1, 5), repeat=3):
+            edits = {str(pick): after for pick, (before, after) in enumerate(zip(start, values), 2) if before != after}
+            longest = repeated_longest([rows[0], *(rows[treadle - 1] for treadle in values)])
+            if longest <= 3:
+                changed = sum(a != b for before, after in zip(start, values)
+                              for a, b in zip(rows[before - 1], rows[after - 1]))
+                passing.append(dict(edits=edits, changed_picks=len(edits), changed_cells=changed, longest_float=longest))
+            else:
+                rejected.append(edits)
+        passing.sort(key=lambda choice: (choice["changed_picks"], choice["changed_cells"]))
+        self.assertEqual(result["passing"], passing)
+        self.assertEqual([item["edits"] for item in result["rejected"]], rejected)
+
+        no_solution = self.operation("search", "only-failing-choice", "--ref", ref, "--choices", '{"2":[1]}', *policy)["result"]
+        self.assertEqual(no_solution["passing"], [])
+        self.assertEqual(no_solution["rejected"][0]["first_violation"], {
+            "kind": "warp", "side": "face", "thread": 3, "start": 0, "length": None, "wraps": True, "unbound": True,
+        })
+        finite = self.operation("search", "finite-only", "--ref", ref, "--choices", '{"2":[1]}', "--max-float", 4)["result"]
+        self.assertEqual(finite["passing"][0]["longest_float"], 4)
+        for index, (bad, code) in enumerate((
+            ('{"5":[1]}', "INVALID_PICK"), ('{"2":[5]}', "INVALID_TREADLE"),
+            ('{"2":[1,1]}', "INVALID_TREADLE_CHOICES"), ('{"2":[1,2,3,4,5]}', "INVALID_TREADLE_CHOICES"),
+            ('{"2":[true]}', "INVALID_SEARCH_CHOICES"), ('{"2":[1],"2":[4]}', "DUPLICATE_EDIT"),
+            ('{"1":[1],"2":[1],"3":[1],"4":[1]}', "INVALID_SEARCH_SIZE"),
+        )):
+            with self.subTest(bad=bad):
+                self.operation("search", f"bad-search-{index}", "--ref", ref, "--choices", bad, *policy, error=code)
+        self.operation("search", "zero-limit", "--ref", ref, "--choices", '{"2":[1]}', "--max-float", 0,
+                       error="INVALID_FLOAT_LIMIT")
+        with closing(sqlite3.connect(self.state / "workspace.sqlite3")) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM snapshots").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM artifacts").fetchone()[0], 0)
+        self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], base)
+
+        reviewed = self.operation("search", "example-search", "--ref", ref, "--choices", '{"2":[1,4]}', *policy)["result"]
+        self.assertEqual(reviewed["passing"], [{"edits": {"2": 4}, "changed_picks": 1, "changed_cells": 3, "longest_float": 3}])
+        chosen = self.operation("patch", "choose", "--ref", reviewed["input_ref"], "--edits",
+                                json.dumps(reviewed["passing"][0]["edits"]))["result"]
+        proof = self.verify("choose-proof", chosen["ref"], *policy)
+        self.assertTrue(proof["data"]["passed"])
+        committed = self.operation("commit", "finish-search", "--ref", chosen["ref"], "--evidence", proof["artifact_id"])["result"]
+        self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], committed["ref"])
+        self.operation("search", "stale-search", "--ref", ref, "--choices", '{"2":[4]}', *policy, error="STALE_REVISION")
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_eight_shafts_preserve_colors_metadata_and_untouched_bytes(self):
+        self.source = EIGHT_SHAFT.read_bytes()
+        self.source_path.write_bytes(self.source)
+        original = self.import_source()
+        profile = "preserving-8shaft-v0.1"
+        self.assertEqual(original["profile"], profile)
+        self.operation("rethread", "shaft-outside-profile", "--ref", original["ref"], "--end", 8, "--shaft", 9,
+                       error="INVALID_SHAFT")
+        untouched = self.sandbox / "unmodified8.wif"
+        self.operation("export", "eight-noop", "--ref", original["ref"], "--out", untouched)
+        self.assertEqual(untouched.read_bytes(), self.source)
+        threaded = self.operation("rethread", "eight-rethread", "--ref", original["ref"], "--end", 8, "--shaft", 7)["result"]
+        patched = self.operation("patch", "eight-pick", "--ref", threaded["ref"], "--edits", '{"2":3}')["result"]
+        self.assertEqual(patched["profile"], profile)
+        drawdown = self.operation("derive", "eight-drawdown", "--ref", patched["ref"])["result"]
+        rows = ("11110000", "00111100", "00111100", "00011111", "00001111", "10000111", "11000011", "11100000")
+        matrix = [list(map(int, row)) for row in rows]
+        self.assertEqual(drawdown["data"]["matrix"], matrix)
+        self.assertEqual(repeated_longest(matrix), 5)
+        evidence = self.verify("eight-proof", patched["ref"], "--drawdown", drawdown["artifact_id"],
+                               "--periodic-ends", "--periodic-picks", "--max-float", 5)
+        self.assertTrue(evidence["data"]["passed"])
+        self.assertEqual(max(run["length"] for run in evidence["data"]["runs"]), 5)
+        commit = self.operation("commit", "eight-commit", "--ref", patched["ref"], "--evidence", evidence["artifact_id"])["result"]
+        self.assertEqual(commit["profile"], profile)
+        exported = self.sandbox / "edited8.wif"
+        self.operation("export", "eight-export", "--ref", commit["ref"], "--out", exported)
+        expected = self.source.replace(b"8 = 8  ; warp assignment", b"8 = 7  ; warp assignment")
+        expected = expected.replace(b"2 = 2  ; pick assignment", b"2 = 3  ; pick assignment")
+        self.assertEqual(exported.read_bytes(), expected)
+        self.assertEqual(sum(a != b for a, b in zip(self.source, expected)), 2)
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+        domain = self.cli("inspect", "--input", exported)["result"]["domain"]
+        self.assertEqual(domain["warp_colors"], [1, 1, 1, 3, 1, 1, 1, 3])
+        self.assertEqual(domain["weft_colors"], [2, 3, 2, 2, 2, 2, 2, 2])
+
+        for index, (previous, invalid, code) in enumerate((
+            (b"Shafts=8", b"Shafts=6", "UNSUPPORTED_SHAFT_COUNT"),
+            (b"Treadles=8", b"Treadles=9", "VALUE_OUT_OF_RANGE"),
+            (b"Developers=Agent Domain Platforms contributors", b"; omitted header", "MISSING_FIELD"),
+        )):
+            payload = self.source.replace(previous, invalid)
+            self.assertNotEqual(payload, self.source)
+            invalid_path = self.sandbox / f"invalid8-{index}.wif"
+            invalid_path.write_bytes(payload)
+            self.operation("import", f"reject8-{index}", "--input", invalid_path, error=code)
+            self.assertEqual(invalid_path.read_bytes(), payload)
+        self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], commit["ref"])
 
     def test_retry_recovers_when_process_exits_after_publishing(self):
         original = self.import_source()

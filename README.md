@@ -10,6 +10,21 @@ Open-source libraries for quilt pattern audits, multilingual subtitle retiming, 
 
 This is an experimental alpha. The **platform architecture is broader than the first supported profiles**. A profile limits what is currently implemented and verified; it does not turn the platform into a single-purpose tool. An API, MCP wrapper, or a single end-to-end automation is not the definition of this project.
 
+## Alpha 9 workflows
+
+[GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Verification and limits](docs/verification-alpha9.md) · [Machine-readable index](capabilities.json)
+
+| Package | Version | Workflow | Experimental workflow |
+| --- | --- | --- | --- |
+| [agent-domain-publishing](packages/publishing/README.md) | `0.1.0a5` | Reflow a four-column A4 product table while tracking row IDs and page changes | Compare approved copy and layout alternatives within a render budget |
+| [agent-domain-weaving](packages/weaving/README.md) | `0.1.0a5` | Search for treadling changes that meet float limits across repeat boundaries | Edit a four- or eight-shaft WIF while preserving metadata and color assignments |
+| [agent-domain-garment](packages/garment/README.md) | `0.1.0-alpha.4` | Change a Sandy waistband to 40 or 50 mm while preserving waist and total length | Check three explicit sizes together before exporting a pattern set |
+| [agent-domain-packaging](packages/packaging/README.md) | `0.1.0a4` | Check left and right EAN-13 quiet zones in the rendered label PDF | Generate two SKU variants from one template and check each approval separately |
+| [agent-domain-stained-glass](packages/stained-glass/README.md) | `0.1.0a5` | Inspect straight PDF paths for open ends, closed contours and scale discrepancies | Split a rectangular piece vertically and track the resulting three pieces |
+| [agent-domain-quilting](packages/quilting/README.md) | `0.1.0a2` | Recalculate cuts, assembly counts and purchases from a new quilt grid | Extract cutting rows from a text PDF with page and line evidence for review |
+| [agent-domain-subtitles](packages/subtitles/README.md) | `0.1.0a3` | Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review | Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches |
+| [agent-domain-lighting](packages/lighting/README.md) | `0.1.0a2` | Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping | Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps |
+
 ## New Python packages
 
 Choose a task and read the package's example before installing. Each package targets Python 3.11 or later. Run the install command from the repository root in a virtual environment.
@@ -56,7 +71,7 @@ These runnable integrations use the published release archives and preserve thei
 
 | Task keywords | Task guide | Agent Skill |
 | --- | --- | --- |
-| WIF weaving, threading, treadling, repeating floats, metadata preservation | [Four-shaft WIF editing](docs/tasks/weaving.md) | [wif-weaving](skills/wif-weaving/SKILL.md) |
+| WIF weaving, threading, treadling, repeating floats, metadata preservation | [Four- or eight-shaft WIF editing](docs/tasks/weaving.md) | [wif-weaving](skills/wif-weaving/SKILL.md) |
 | FreeSewing Sandy, skirt SVG, waistband seam length | [Pattern regeneration and checks](docs/tasks/garment.md) | [freesewing-sandy-pattern](skills/freesewing-sandy-pattern/SKILL.md) |
 | PDF product cards, approved images, text overflow, layout swap | [A4 catalog editing](docs/tasks/publishing.md) | [pdf-product-cards](skills/pdf-product-cards/SKILL.md) |
 | SVG label, Helvetica, safe area, EAN-13 PDF verification | [Label editing and checks](docs/tasks/packaging.md) | [ean13-label-editing](skills/ean13-label-editing/SKILL.md) |
@@ -69,7 +84,7 @@ The skills help an agent decide whether the current profile fits and operate the
 | Platform | Shared domain model and intended scope | First supported profile |
 | --- | --- | --- |
 | [Publishing](packages/publishing/) | Sources, documents, records, assets, layouts, templates, editions and output | Fixed A4 cards: text/image changes, complete-card slot exchange, rendering, overflow checks, commit and PDF export |
-| [Weaving](packages/weaving/) | Drafts, threading, tie-up, treadling, drawdown, yarn and loom policies | Explicit four-shaft WIF: byte-preserving threading/treadling edits, drawdown and finite/repeating float checks |
+| [Weaving](packages/weaving/) | Drafts, threading, tie-up, treadling, drawdown, yarn and loom policies | Explicit four- or eight-shaft WIF: byte-preserving threading/treadling edits, drawdown and finite/repeating float checks |
 | [Garment](packages/garment/) | Measurements, patterns, pieces, seams, notches, allowances and output | FreeSewing Sandy: constrained waist, waist-to-floor and allowance edits, recalculation, seam geometry and SVG/JSON |
 | [Packaging](packages/packaging/) | Packages, labels, panels, dielines, copy, barcodes, approval specs and output | One simple label: approved copy, position and Helvetica size edits, explicit minimum size, safety margins, EAN-13 and rendered PDF checks |
 | [Stained glass](packages/stained-glass/) | Panels, pieces, shared seams, materials, constraints and output | Two rectangular pieces in mm: scale, shared-seam edits, existing-material reassignment, geometry, material area and SVG/DXF |
@@ -121,11 +136,11 @@ python -m venv .venv
 python -m pip install ./packages/weaving
 ```
 
-Garment is a separate Node package; follow [its instructions](packages/garment/README.md). Weaving uses Python `0.1.0a4` from the targeted [alpha 6 compatibility release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.6). Stained glass retains Python `0.1.0a4` from [alpha 5](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5), publishing retains [alpha 4](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4), and garment/packaging retain their [alpha 3 archives](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). The index supplies the exact archive and tagged contract for each platform. Verify against the manifest and checksums of the release that contains the selected archive; the newest top-level release does not replace every package. Download the required archive and check its digest before installing. This project does not claim publication on PyPI or npm.
+Garment uses Node.js. Follow the [package instructions](packages/garment/README.md). The table above links to the current versions for all eight packages.
 
 ## Verification and boundaries
 
-[Alpha 8](docs/verification-alpha8.md) updates subtitles to `0.1.0a2`. The profile now accepts one or more ordered, non-overlapping deletions. Quilting and lighting retain their [alpha 7 archives](docs/verification-alpha7.md).
+**Release history.** [Alpha 8](docs/verification-alpha8.md) updates subtitles to `0.1.0a2`. The profile now accepts one or more ordered, non-overlapping deletions. Quilting and lighting retain their [alpha 7 archives](docs/verification-alpha7.md).
 
 The release gate is composable workflows per domain, explicit unsupported cases, stale-evidence rejection, last-committed-state preservation, retry behavior, and artifact checks that do not merely trust the writer's success flag. Package READMEs record exact commands and evidence. [Alpha 3 verification](docs/verification-alpha3.md) separates source preflight from exact release-archive checks; the [alpha 2 report](docs/verification.md) retains its historical results. [Public alpha 3 independent consumer results](docs/alpha3-consumer-results.md) retain four passed tasks and the publishing boundary defect; [alpha 4 verification](docs/verification-alpha4.md) records its correction separately. [Alpha 5 verification](docs/verification-alpha5.md) records the separate SVG cut guide and old-state compatibility. [Earlier consumer results](docs/alpha2-consumer-results.md) preserve the alpha 2 candidate trials. [Architecture and first validation scope](docs/architecture.md) explains the distinction between the final platform and this gate.
 

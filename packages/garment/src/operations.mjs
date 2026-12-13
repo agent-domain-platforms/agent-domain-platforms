@@ -146,7 +146,8 @@ export function initialize(settings, operationId) {
   return { state, result: summarizeRevision(state, revision) };
 }
 
-export function inspect(state, { candidate, revision }) {
+export function inspect(state, { candidate, revision, grade }) {
+  if (grade !== undefined) return getGrade(state, grade).result;
   if (candidate !== undefined) {
     const value = objectById(state.candidates, candidate, 'CANDIDATE');
     const validation = state.validations[value.validation_id];
@@ -297,9 +298,128 @@ function exportRevision(state, { revision: requestedRevision, out }) {
   return { ...manifest, out };
 }
 
+function checkGradeTable(table) {
+  requireThat(table && Object.keys(table).length === 2 && table.unit === 'mm' &&
+    Array.isArray(table.sizes) && table.sizes.length === 3,
+    'INVALID_INPUT', 'Supply a table with unit mm and exactly three sizes.');
+  const used = new Set();
+  for (const [index, row] of table.sizes.entries()) {
+    const id = row?.id;
+    requireThat(typeof id === 'string' && /^[a-z0-9][a-z0-9_-]{0,31}$/i.test(id),
+      'INVALID_INPUT', 'Each size needs a safe ID of 1–32 characters.', { index });
+    const normalized = id.toLowerCase();
+    requireThat(!used.has(normalized), 'INVALID_INPUT', 'Size IDs must be unique ignoring case.', { index, id });
+    used.add(normalized);
+  }
+}
+
+const gradeGeometryChecks = {
+  stitched_waist: 'skirt.assembled_waist_mm',
+  waistband_attachment: 'waistband.attachment_mm',
+  nominal_length: 'skirt.nominal_length_mm',
+  skirt_radial_length: 'skirt.side_length_mm',
+};
+
+function gradeRow(state, base, row, operationId) {
+  const { id, measurements } = row;
+  const settings = { ...base.settings, measurements };
+  try {
+    requireThat(Object.keys(row).length === 2 && Object.hasOwn(row, 'measurements'), 'INVALID_INPUT',
+      'Supply exactly id and measurements for this size.');
+    checkSettings(settings);
+    const rowOperation = identifier('grade-row', { operationId, id });
+    const candidate = createCandidate(state.project_id, base.revision_id, settings, rowOperation);
+    const artifact = createArtifact(candidate);
+    const validation = createValidation(candidate, artifact);
+    candidate.artifact_id = artifact.artifact_id;
+    candidate.validation_id = validation.validation_id;
+    const geometry = validation.passed
+      ? Object.fromEntries(Object.entries(gradeGeometryChecks).map(([field, checkId]) =>
+        [field, validation.checks.find(check => check.id === checkId).observed]))
+      : null;
+    return {
+      candidate, artifact, validation,
+      summary: { id, settings, passed: validation.passed, artifact_id: artifact.artifact_id,
+        validation_id: validation.validation_id, geometry_mm: geometry,
+        failures: validation.checks.filter(check => !check.passed) },
+    };
+  } catch (error) {
+    if (!(error instanceof DomainError)) throw error;
+    return {
+      summary: { id, settings, passed: false, artifact_id: null, validation_id: null, geometry_mm: null, failures: [],
+        error: { code: error.code, message: error.message, details: error.details } },
+    };
+  }
+}
+
+const subtractDimensions = (left, right) => Object.fromEntries(
+  Object.entries(right).map(([key, value]) => [key, value - left[key]]),
+);
+
+function gradeSizes(state, { base: baseId, table }, operationId) {
+  const base = getRevision(state, baseId);
+  checkGradeTable(table);
+  const records = table.sizes.map(row => gradeRow(state, base, row, operationId));
+  const sizes = records.map(record => record.summary);
+  const adjacent_deltas_mm = sizes.slice(1).map((right, index) => {
+    const left = sizes[index];
+    const comparable = left.passed && right.passed;
+    return {
+      from: left.id, to: right.id,
+      measurements: comparable ? subtractDimensions(left.settings.measurements, right.settings.measurements) : null,
+      geometry: comparable ? subtractDimensions(left.geometry_mm, right.geometry_mm) : null,
+    };
+  });
+  const report = { project_id: state.project_id, base_revision: baseId, input_sha256: digest(table),
+    passed: sizes.every(row => row.passed), sizes, adjacent_deltas_mm };
+  const grade_id = identifier('grade', report);
+  const result = { grade_id, ...report };
+  state.grade_sets ??= {};
+  state.grade_sets[grade_id] = { result, records };
+  return result;
+}
+
+function getGrade(state, id) {
+  const entry = objectById(state.grade_sets ?? {}, id, 'GRADE');
+  const { grade_id, ...report } = entry?.result ?? {};
+  requireThat(grade_id === id && id === identifier('grade', report) && report.project_id === state.project_id,
+    'INVALID_STATE', 'Size set no longer matches its recorded ID.', { grade_id: id });
+  getRevision(state, report.base_revision);
+  return entry;
+}
+
+function exportGrade(state, { grade: id, out }) {
+  const { result, records } = getGrade(state, id);
+  requireThat(result.passed, 'GRADE_VALIDATION_FAILED', 'All three sizes must pass before export.',
+    { grade_id: id, failed_size_ids: result.sizes.filter(row => !row.passed).map(row => row.id), next: 'grade' });
+  requireThat(Array.isArray(records) && records.length === result.sizes.length, 'INVALID_STATE',
+    'Size set records do not match the report.', { grade_id: id });
+  const files = {}, hashes = {};
+  for (const [index, record] of records.entries()) {
+    const { candidate, artifact, validation } = record ?? {};
+    const row = result.sizes[index];
+    requireThat(candidate?.base_revision === result.base_revision && digest(candidate.settings) === digest(row.settings) &&
+      artifact?.artifact_id === row.artifact_id && validation?.validation_id === row.validation_id,
+      'INVALID_STATE', 'Size record references do not match the report.', { grade_id: id, size_id: row.id });
+    assertCandidate(state, candidate);
+    assertArtifact(candidate, artifact);
+    assertValidation(candidate, artifact, validation);
+    const prefix = `size-${row.id}.pattern`;
+    files[`${prefix}.json`] = jsonText(artifact.pattern);
+    files[`${prefix}.svg`] = artifact.svg;
+    hashes[`${prefix}.json`] = artifact.pattern_sha256;
+    hashes[`${prefix}.svg`] = artifact.svg_sha256;
+  }
+  const manifest = { ...result, engine_version: ENGINE_VERSION, ruleset: RULESET, files: hashes };
+  writeBundle(out, { ...files, 'manifest.json': jsonText(manifest) });
+  return { ...manifest, out };
+}
+
 export function runOperation(state, command, args, operationId) {
   if (command === 'edit') return edit(state, args, operationId);
   if (command === 'export') return exportRevision(state, args);
+  if (command === 'grade') return gradeSizes(state, args, operationId);
+  if (command === 'export-grade') return exportGrade(state, args);
   const candidate = objectById(state.candidates, args.candidate, 'CANDIDATE');
   if (command === 'regenerate') return regenerate(state, candidate);
   if (command === 'validate') return validate(state, candidate, args.artifact);

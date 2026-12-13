@@ -1,11 +1,12 @@
 """Transactional local state for quilt audit and revision operations."""
 
 from contextlib import closing
+from copy import deepcopy
 from pathlib import Path
 import sqlite3
 
-from .audit import audit, revision_ref, size_shape, verify_export
-from .contract import DOMAIN, QuiltError, canonical, digest, fields, identifier, parse_json, ref, reference
+from .audit import audit, derive_tables, revision_ref, size_shape, verify_export
+from .contract import DOMAIN, QuiltError, canonical, digest, fields, identifier, integer, parse_json, ref, reference
 
 
 class QuiltStore:
@@ -19,6 +20,7 @@ class QuiltStore:
         operations = {
             "init": ("pattern", self._init),
             "propose": ("base size", self._propose),
+            "propose-grid": ("base size_id columns rows", self._propose_grid),
             "validate": ("candidate", self._validate),
             "select": ("candidate validation", self._select),
             "commit": ("candidate validation", self._commit),
@@ -149,18 +151,57 @@ class QuiltStore:
         self._check_base(db, base)
         size_shape(size, "/size")
         pattern = self._get(db, base)["pattern"]
-        for index, existing in enumerate(pattern["sizes"]):
-            if existing["id"] == size["id"]:
-                break
-        else:
-            raise QuiltError("unknown_size", f"Unknown size: {size['id']}.")
-        if size == existing:
+        index = self._size_index(pattern, size["id"])
+        if size == pattern["sizes"][index]:
             raise QuiltError("no_change", "The size already matches the base revision.")
         pattern["sizes"][index] = size
-        record = {"base": base, "changed_size": size["id"], "pattern": pattern}
+        return self._save_candidate(db, base, size["id"], pattern)
+
+    @staticmethod
+    def _size_index(pattern, size_id):
+        for index, size in enumerate(pattern["sizes"]):
+            if size["id"] == size_id:
+                return index
+        raise QuiltError("unknown_size", f"Unknown size: {size_id}.")
+
+    def _propose_grid(self, db, base, size_id, columns, rows):
+        self._check_base(db, base)
+        identifier(size_id, "/size_id")
+        integer(columns, "/columns")
+        integer(rows, "/rows")
+        pattern = self._get(db, base)["pattern"]
+        index = self._size_index(pattern, size_id)
+        before = deepcopy(pattern["sizes"][index])
+        grid = {"columns": columns, "rows": rows}
+        if before["grid"] == grid:
+            raise QuiltError("no_change", "The grid already matches the base revision.")
+        previous_strips = derive_tables(pattern)["tables"][index]["strips"]
+        after = pattern["sizes"][index]
+        after["grid"] = grid
+        derived = derive_tables(pattern)
+        if not derived["valid"]:
+            raise QuiltError("grid_invalid", "This grid cannot preserve the profile constraints.",
+                             findings=derived["findings"])
+        target = derived["tables"][index]
+        for table in ("assembly", "cuts", "purchases"):
+            after[table] = target[table]
+        size_shape(after, f"/sizes/{index}")
+        generation = {
+            "method": "grid",
+            "units": pattern["units"],
+            "fabric_constraints": pattern["fabrics"],
+            "seam_allowance": pattern["seam_allowance"],
+            "panel": pattern["panel"],
+            "before": {**before, "strips": previous_strips},
+            "after": {**after, "strips": target["strips"]},
+        }
+        return self._save_candidate(db, base, size_id, pattern, generation=generation)
+
+    def _save_candidate(self, db, base, size_id, pattern, **evidence):
+        record = {"base": base, "changed_size": size_id, "pattern": pattern, **evidence}
         candidate = ref("candidate", record)
         self._put(db, candidate, record)
-        return {"candidate": candidate, "base": base, "changed_size": size["id"]}
+        return {"candidate": candidate, "base": base, "changed_size": size_id, **evidence}
 
     def _current_candidate(self, db, candidate):
         record = self._require(db, candidate, "candidate")

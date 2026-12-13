@@ -10,8 +10,8 @@ import tempfile
 from importlib.resources import files
 from pathlib import Path
 
-from . import __version__, workflow
-from .inputs import MAX_ARCHIVE, MAX_TABLE, InputError, read_limited
+from . import __version__, gdtf, workflow
+from .inputs import FIELD_PROFILE, MA3_PROFILE, MAX_ARCHIVE, MAX_TABLE, InputError, read_limited
 from .reconcile import verify_csv
 from .store import StateError, digest, open_store
 
@@ -39,8 +39,13 @@ def arguments(argv):
         return subparser
 
     command("capabilities")
-    command("import-mvr", write=True, paths=("file",))
-    command("import-patch", write=True, paths=("file",))
+    mvr = command("import-mvr", write=True, paths=("file",))
+    mvr.add_argument("--with-gdtf", action="store_true",
+                     help="Check matched fixtures using their embedded GDTF 1.2 modes")
+    patch = command("import-patch", write=True, paths=("file",))
+    patch.add_argument("--profile", choices=(FIELD_PROFILE, MA3_PROFILE), default=FIELD_PROFILE,
+                       help="Field CSV (default) or single-patch grandMA3 Patch2PDF CSV")
+    command("inspect-gdtf", refs=("mode",), paths=("file",))
     propose = command("propose", write=True, refs=("design", "patch"))
     propose.add_argument("--base")
     propose.add_argument("--mapping", type=Path)
@@ -81,7 +86,14 @@ def mutation(args):
             design = args.command == "import-mvr"
             kind = "design" if design else "patch"
             data = read_limited(args.file, MAX_ARCHIVE if design else MAX_TABLE)
-            return {"sha256": digest(data)}, lambda store: workflow.import_source(store, kind, data)
+            options = {}
+            if design and args.with_gdtf:
+                options["with_gdtf"] = True
+            elif not design and args.profile != FIELD_PROFILE:
+                options["profile"] = args.profile
+            return {"sha256": digest(data), **options}, lambda store: workflow.import_source(
+                store, kind, data, **options
+            )
         case "propose":
             data = read_limited(args.mapping, MAX_TABLE) if args.mapping else b"{}"
             payload = {
@@ -113,6 +125,8 @@ def execute(args):
     if args.command == "capabilities":
         card = files("adp_lighting").joinpath("capabilities.json").read_text(encoding="utf-8")
         return {"ok": True, **json.loads(card)}
+    if args.command == "inspect-gdtf":
+        return {"ok": True, **gdtf.inspect(read_limited(args.file, gdtf.MAX_GDTF), args.mode)}
     if args.store is None:
         raise InputError("--store is required before the command")
     operation_id = getattr(args, "operation_id", None)

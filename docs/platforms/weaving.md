@@ -1,5 +1,14 @@
 # Edit and verify a four-shaft WIF draft
 
+## Workflows in 0.1.0a5
+
+- Search for treadling changes that meet float limits across repeat boundaries.
+- **Experimental** — Edit a four- or eight-shaft WIF while preserving metadata and color assignments.
+
+Up to three selected picks and four allowed treadles per pick for bounded search. See the [CLI examples and input constraints](../../packages/weaving/README.md) before running. Choose another route for shaft counts other than four or eight, sparse assignments or multiple assignments per end or pick.
+
+## Original profile and earlier checks
+
 Use `agent-domain-weaving` when an agent needs to change a shaft assignment or specific picks, check the resulting floats, and return a new WIF with its original metadata and formatting intact. It also supports drawdown and float audits without editing the draft. The `derive` and `verify` commands save their reports in the workspace. [Capability card](../../packages/weaving/src/agent_domain_weaving/capability.json)
 
 The broader platform is designed around a shared draft state that connects threading, tie-up, treadling, yarn and color, loom profiles, and provenance. Generation, structural conversion, further loom profiles, and production rules are expansion areas. Alpha 4 (`0.1.0a4`, repository alpha.6) exercises that design through local edits and analysis of an existing draft.

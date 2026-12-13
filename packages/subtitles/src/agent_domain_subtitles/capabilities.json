@@ -2,14 +2,16 @@
   "$schema_version": 1,
   "name": "agent-domain-subtitles",
   "domain_id": "subtitles-recut",
-  "version": "0.1.0a2",
+  "version": "0.1.0a3",
   "maturity": "alpha",
   "license": "Apache-2.0",
   "profile": "ko-en-srt-deletion-v1",
   "task_intents": [
     "apply one or more source-clock deletions to independently segmented Korean and English SRT tracks",
     "review cues intersecting cut boundaries before committing a paired subtitle revision",
-    "export and verify the subtitles and a source-to-output review table"
+    "export and verify the subtitles and a source-to-output review table",
+    "derive cut proposals from a video-only 25 fps Premiere CMX 3600 edit decision list",
+    "diagnose fixed delay, linear drift or one timing step from manually matched SRT cue ranges"
   ],
   "interface": {
     "command": "adp-subtitles",
@@ -30,10 +32,22 @@
     "tracks": {"format": "SRT", "encoding": "UTF-8, optional BOM", "languages": ["ko", "en"]},
     "cuts": {"min_count": 1, "coordinates": "sorted nonoverlapping half-open source milliseconds"},
     "boundary_decisions": {"key": "language:source-cue-number", "values": ["keep", "drop"]},
+    "edl": {"profile": "premiere-cmx3600-video-25-ndf-v1", "encoding": "UTF-8, optional BOM",
+      "requirements": ["one matching reel and source clip name", "video-only cuts at 25 fps non-drop", "explicit source and record half-open bounds", "source order and contiguous record coverage"],
+      "unsupported": ["other frame rates", "timecode wrap", "audio", "filler", "effects", "speed changes", "record gaps", "unrecognized directives"]},
+    "timing_diagnostic": {"profile": "srt-manual-anchor-timing-v1", "anchor_fields": ["reference", "candidate"],
+      "anchor_value": "inclusive [first cue number, last cue number] in file order",
+      "minimum_anchors_for_fit": 4, "minimum_anchors_per_step_side": 2, "default_tolerance_ms": 40},
     "unsupported": ["audio alignment", "translation", "video editing", "insertions", "reordering", "other subtitle formats", "SRT timestamp extensions"]
   },
   "commands": {
     "capabilities": {"result": "this description"},
+    "import-edl": {"state": false, "requires": ["--edl", "--fps", "--source-start", "--source-end", "--record-start", "--record-end", "--reel", "--clip-name"],
+      "returns": ["profile", "edl_sha256", "fps", "milliseconds_per_frame", "rounding", "reel", "clip_name", "source_bounds_frames", "record_bounds_frames", "events", "cuts"],
+      "compose": "Write result.cuts as JSON and pass it to propose --cuts"},
+    "diagnose-timing": {"state": false, "requires": ["--reference", "--candidate", "--anchors"], "optional": ["--tolerance-ms"],
+      "returns": ["profile", "tolerance_ms", "classification", "observations", "model-specific values or hold reason"],
+      "classifications": ["fixed_offset", "linear_drift", "single_step", "hold"]},
     "propose": {"requires": ["--request-id", "--video-version", "--ko", "--en", "--cuts"], "optional": ["--base-revision"], "returns": ["candidate_id", "source_id", "rows", "pending"]},
     "resolve": {"requires": ["--request-id", "--candidate", "--decisions"], "returns": ["candidate_id", "predecessor", "rows", "pending"]},
     "validate": {"requires": ["--request-id", "--candidate"], "returns": ["validation_id", "candidate_id", "valid", "pending"]},

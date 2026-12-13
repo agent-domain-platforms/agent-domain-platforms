@@ -23,6 +23,7 @@ def index_by(rows: list[dict], key: str) -> dict[str, list[dict]]:
 def compare(design: list[dict], patch: list[dict], mapping: dict[str, str]) -> dict:
     issues = []
     matched = []
+    widths = {row["record"]: row["footprint"] for row in patch}
 
     def issue(code, severity="error", **details):
         issues.append({"code": code, "severity": severity, **details})
@@ -84,7 +85,13 @@ def compare(design: list[dict], patch: list[dict], mapping: dict[str, str]) -> d
     for fixture, field, basis in provisional:
         if len(claimed[fixture["uuid"]]) != 1:
             continue
-        matched.append({"design": fixture, "patch": field, "basis": basis})
+        match = {"design": fixture, "patch": field, "basis": basis}
+        matched.append(match)
+        if "gdtf" in fixture or field["footprint"] is None:
+            finding = check_footprint(fixture, field, issue)
+            if finding is not None:
+                match["footprint_check"] = finding
+                widths[field["record"]] = max(field["footprint"] or 0, finding["gdtf_footprint"])
         previous = (fixture["universe"], fixture["address"])
         current = (field["universe"], field["address"])
         if previous != current:
@@ -103,12 +110,18 @@ def compare(design: list[dict], patch: list[dict], mapping: dict[str, str]) -> d
     # The prior interval with the greatest endpoint is a conflict witness.
     # Keeping one witness per new interval bounds the report for dense patches.
     active = None
+    active_end = None
     for field in sorted(patch, key=lambda row: (row["universe"], row["address"], row["record"])):
-        end = field["address"] + field["footprint"] - 1
-        if active is None or field["universe"] != active["universe"]:
-            active = field
+        width = widths[field["record"]]
+        if width is None:
             continue
-        active_end = active["address"] + active["footprint"] - 1
+        end = field["address"] + width - 1
+        if end > 512:
+            issue("footprint_crosses_universe", patch_record=field["record"],
+                  universe=field["universe"], address=field["address"], footprint=width)
+        if active is None or field["universe"] != active["universe"]:
+            active, active_end = field, end
+            continue
         if field["address"] <= active_end:
             issue(
                 "address_conflict", universe=field["universe"],
@@ -116,7 +129,7 @@ def compare(design: list[dict], patch: list[dict], mapping: dict[str, str]) -> d
                 overlap=[field["address"], min(end, active_end)],
             )
         if end > active_end:
-            active = field
+            active, active_end = field, end
 
     return {
         "valid": not any(item["severity"] == "error" for item in issues),
@@ -125,6 +138,40 @@ def compare(design: list[dict], patch: list[dict], mapping: dict[str, str]) -> d
         "unpaired_design": [row for row in design if row["uuid"] not in paired],
         "unpaired_patch": [row for row in patch if row["record"] not in paired_records],
         "issues": issues,
+    }
+
+
+def check_footprint(fixture: dict, field: dict, issue) -> dict | None:
+    context = {"uuid": fixture["uuid"], "patch_record": field["record"]}
+    evidence = fixture.get("gdtf")
+    if evidence is None:
+        issue("gdtf_check_required", **context, message="Import the MVR with --with-gdtf")
+        return None
+    if "source_mode" in field and field["source_mode"] != fixture["gdtf_mode"]:
+        issue("gdtf_mode_mismatch", **context, csv_mode=field["source_mode"],
+              design_mode=fixture["gdtf_mode"])
+        return None
+    if "error" in evidence:
+        issue(evidence["error"], **context, mode=fixture["gdtf_mode"],
+              resource=fixture["gdtf_resource"], message=evidence["message"])
+        return None
+    if "source_fixture_type" in field and field["source_fixture_type"] != evidence["fixture_type"]:
+        issue("gdtf_fixture_type_mismatch", **context, csv_type=field["source_fixture_type"],
+              gdtf_type=evidence["fixture_type"])
+        return None
+    declared = field["footprint"]
+    expected = evidence["footprint"]
+    if declared is not None and declared != expected:
+        issue("gdtf_footprint_mismatch", **context, declared=declared, derived=expected,
+              mode=fixture["gdtf_mode"])
+    return {
+        "mode": fixture["gdtf_mode"],
+        "resource": fixture["gdtf_resource"],
+        "fixture_type": evidence["fixture_type"],
+        "source_sha256": evidence["source_sha256"],
+        "csv_footprint": declared,
+        "gdtf_footprint": expected,
+        "overlap_checked_footprint": max(declared or 0, expected),
     }
 
 
@@ -137,7 +184,9 @@ def handoff_rows(matches: list[dict]) -> list[dict]:
             "layer_uuid": design["layer_uuid"], "layer": design["layer"],
             "position_uuid": design["position_uuid"], "position": design["position"],
             "field_id": field["field_id"], "universe": field["universe"],
-            "address": field["address"], "footprint": field["footprint"],
+            "address": field["address"],
+            "footprint": (match["footprint_check"]["gdtf_footprint"]
+                          if "footprint_check" in match else field["footprint"]),
         })
     return rows
 

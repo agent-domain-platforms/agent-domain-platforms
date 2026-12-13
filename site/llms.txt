@@ -4,14 +4,14 @@
 
 ## Task guides
 
-- [Update two product cards in an A4 catalog PDF and check text overflow](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/)
-- [Edit a four-shaft WIF draft and check repeating floats without losing metadata](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/)
-- [Regenerate a FreeSewing Sandy skirt SVG and check waistband seam length](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/)
-- [Edit SVG label text and check the PDF safe area and EAN-13 barcode](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/)
-- [Edit a stained-glass seam, check material area, and derive an SVG cut guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/)
-- [Audit quilt cutting tables and resize one quilt](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/)
-- [Retime Korean and English SRT files after a video recut](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/)
-- [Compare an MVR lighting design with a venue patch CSV](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/)
+- [Reflow a catalog table or edit two A4 product cards with Typst](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/)
+- [Edit four- or eight-shaft WIF drafts and search for shorter floats](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/)
+- [Check Sandy waistband height and export three skirt sizes](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/)
+- [Inspect EAN-13 quiet zones and generate two approved SKU labels](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/)
+- [Inspect vector PDF paths and split rectangular stained-glass pieces](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/)
+- [Resize a quilt grid and check cutting rows against a text PDF](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/)
+- [Retime SRT tracks from video cuts and diagnose subtitle drift](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/)
+- [Reconcile Patch2PDF and MVR fixtures and check GDTF channel widths](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/)
 
 ## Existing-tool examples
 

@@ -40,10 +40,17 @@ def _parser():
     patch.add_argument("--ref", required=True)
     patch.add_argument("--edits", required=True, help='JSON object such as {"4":4} (one-based picks and treadles)')
 
+    search = commands.add_parser("search", help="rank allowed treadling alternatives under a float limit")
+    search.add_argument("--ref", required=True)
+    search.add_argument("--choices", required=True, help='JSON picks to allowed treadles, such as {"2":[1,4]} (one-based)')
+    search.add_argument("--max-float", required=True, type=int, help="maximum float length in crossings")
+    search.add_argument("--periodic-ends", action="store_true")
+    search.add_argument("--periodic-picks", action="store_true")
+
     rethread = commands.add_parser("rethread", help="change the shaft of one warp end from the head or a current candidate")
     rethread.add_argument("--ref", required=True)
     rethread.add_argument("--end", type=int, required=True, help="existing warp end (one-based)")
-    rethread.add_argument("--shaft", type=int, required=True, help="target shaft (1-4)")
+    rethread.add_argument("--shaft", type=int, required=True, help="existing target shaft (one-based)")
 
     derive = commands.add_parser("derive", help="persist the drawdown of an exact revision or candidate")
     derive.add_argument("--ref", required=True)
@@ -69,12 +76,12 @@ def _parser():
     export.add_argument("--out", type=Path, required=True)
 
     status = commands.add_parser("status", help="read the receipt of an operation ID")
-    for command in (import_command, patch, rethread, derive, verify, commit, export, status):
+    for command in (import_command, patch, search, rethread, derive, verify, commit, export, status):
         command.add_argument("--operation-id", required=True)
     return parser
 
 
-def _parse_edits(source: str) -> dict:
+def _parse_pick_map(source: str, error_code: str, message: str) -> dict:
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -84,14 +91,31 @@ def _parse_edits(source: str) -> dict:
         return result
 
     try:
-        edits = json.loads(source, object_pairs_hook=unique)
+        values = json.loads(source, object_pairs_hook=unique)
     except (ValueError, RecursionError) as error:
         if isinstance(error, RequestError):
             raise
-        raise RequestError("INVALID_EDITS", "Provide edits as a JSON object of positive pick keys and integer treadles.") from None
-    if not isinstance(edits, dict) or any(not re.fullmatch(r"[1-9][0-9]{0,8}", pick) or type(treadle) is not int for pick, treadle in edits.items()):
-        raise RequestError("INVALID_EDITS", "Provide edits as a JSON object of positive pick keys and integer treadles.")
+        raise RequestError(error_code, message) from None
+    if not isinstance(values, dict) or any(not re.fullmatch(r"[1-9][0-9]{0,8}", pick) for pick in values):
+        raise RequestError(error_code, message)
+    return values
+
+
+def _parse_edits(source: str) -> dict:
+    message = "Provide edits as a JSON object of positive pick keys and integer treadles."
+    edits = _parse_pick_map(source, "INVALID_EDITS", message)
+    if any(type(treadle) is not int for treadle in edits.values()):
+        raise RequestError("INVALID_EDITS", message)
     return edits
+
+
+def _parse_choices(source: str) -> dict:
+    message = "Provide choices as a JSON object of positive pick keys and integer treadle arrays."
+    choices = _parse_pick_map(source, "INVALID_SEARCH_CHOICES", message)
+    if any(not isinstance(options, list) or any(type(treadle) is not int for treadle in options)
+           for options in choices.values()):
+        raise RequestError("INVALID_SEARCH_CHOICES", message)
+    return choices
 
 
 def _execute(args):
@@ -113,6 +137,8 @@ def _execute(args):
             raise RequestError("INVALID_SHA256", "Expected a lowercase 64-digit SHA-256 value.")
     if args.command == "patch":
         request["edits"] = _parse_edits(request["edits"])
+    if args.command == "search":
+        request["choices"] = _parse_choices(request["choices"])
     if args.command == "export":
         output = request["out"]
         request["out"] = str(output.parent.resolve() / output.name)

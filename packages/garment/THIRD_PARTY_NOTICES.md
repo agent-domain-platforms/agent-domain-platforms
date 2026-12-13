@@ -1,6 +1,6 @@
 # Third-party notices
 
-Original release code and the synthetic settings example are licensed under Apache-2.0; see LICENSE. Dependencies keep their original licenses. This package references npm dependencies and does not vendor their source, research corpora, pattern PDFs, photographs, body datasets, or upstream binaries. Generated FreeSewing output is not a transfer of upstream authorship or an assurance of physical fit.
+Original release code and the synthetic settings examples are licensed under Apache-2.0; see LICENSE. Dependencies keep their original licenses. This package references npm dependencies and does not vendor their source, research corpora, pattern PDFs, photographs, body datasets, or upstream binaries. Generated FreeSewing output is not a transfer of upstream authorship or an assurance of physical fit.
 
 License inspection date: 2026-12-10. The installed package manifests and available license/README notices were inspected. The FreeSewing repository license was also retrieved directly from its upstream URL below. Version numbers below describe the pinned dependency resolution; reinstall with the repository lockfile. npm installation without that lockfile may resolve allowed transitive ranges differently.
 
@@ -119,4 +119,4 @@ terms above.
 
 ```
 
-No GarmentCode, GarmentCodeData, Valentina, Purl Soho, Peppermint, or FabricLove source patterns or assets are bundled. Their appearance in earlier research does not grant rights to reuse them in this release. All settings in examples/sandy.json are synthetic.
+No GarmentCode, GarmentCodeData, Valentina, Purl Soho, Peppermint, or FabricLove source patterns or assets are bundled. Their appearance in earlier research does not grant rights to reuse them in this release. All settings in examples/sandy.json and examples/size-table.json are synthetic. The S/M/L labels in the size table are illustrative identifiers, not a published sizing standard or personal measurement records. The unchanged examples/public-task.json is the historical alpha.3 synthetic task. No dependency or third-party license changes accompany these examples.

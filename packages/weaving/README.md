@@ -13,11 +13,11 @@ A local, composable weaving platform for external agents. An agent chooses which
 
 The platform design connects draft input and generation, editing and conversion, derived drawdown and float analysis, loom and production checks, and export with provenance. A Draft groups threading, tie-up, treadling, yarn and color information with a loom profile. Derived artifacts belong to a particular revision and policy. Individual operations can share this state across workflows.
 
-**Current scope (Python package `0.1.0a4`).** The profile supports WIF input, reassigning one warp end to an existing shaft, editing treadling, and composing those operations on a shared candidate. Drawdown, float checks, commit and export use the resulting snapshot. Generation, conversion, additional loom profiles and production rules are expansion areas. See the [release notes](release-notes.md) for version history and the bounded public search trial.
+**Current scope (Python package `0.1.0a5`).** Four- and eight-shaft WIF drafts share the same revision, candidate, drawdown, verification, and export commands. The experimental `search` command ranks caller-specified treadling alternatives before editing. See the [release notes](release-notes.md) for version history and the bounded public search trial.
 
 ## Supported profile
 
-- WIF 1.1 encoded as ASCII or UTF-8, with an optional UTF-8 BOM. The supported profile uses 4 shafts, 1–8 treadles, up to 400 ends and 400 picks, and files up to 1 MiB.
+- WIF 1.1 encoded as ASCII or UTF-8, with an optional UTF-8 BOM. The profiles accept exactly 4 or 8 shafts, 1–8 treadles, up to 400 ends and 400 picks, and files up to 1 MiB. `inspect` reports the profile selected from the shaft count. The header requires `Version`, `Date`, `Developers` and `Source Program`.
 - Explicit rising or sinking shed, consistent `CONTENTS`, dense threading, tie-up and treadling, one shaft per end and one treadle per pick. The palette uses RGB in range `0,255`. Spaces and tabs may surround the range values and comma. Digits within each value must stay together. A missing obsolete `Form` is accepted.
 - Each axis can omit its `Color` default when the corresponding `[WARP COLORS]` or `[WEFT COLORS]` list assigns a valid palette index to every end or pick. A supplied default is validated even with a complete list and fills any unlisted items. An incomplete list without a default returns `MISSING_FIELD`.
 - Edits replace numeric tokens on existing `THREADING` or `TREADLING` entries. Other bytes, including original line endings, whitespace, comments and accepted opaque metadata, are preserved. A no-op preserves all bytes. Opaque metadata has no manufacturing interpretation in this profile.
@@ -29,15 +29,15 @@ The float report covers both faces and finite or repeated boundaries. The caller
 
 From `packages/weaving`, use CPython 3.10 or newer in a local virtual environment. The installed CLI uses the standard library only and runs offline. The examples use PowerShell 7.3 or newer. On POSIX, use `.venv/bin/python` and `.venv/bin/adp-weaving`.
 
-For a release install, locate the `agent_domain_weaving-0.1.0a4-py3-none-any.whl` asset in the release archive list. Check its filename and version against that release's manifest and compare the downloaded file's SHA-256 with the matching entry in `SHA256SUMS` before installing. You can also build the wheel from this checkout. [GitHub releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases)
+For a release install, locate the `agent_domain_weaving-0.1.0a5-py3-none-any.whl` asset in the release archive list. Check its filename and version against that release's manifest and compare the downloaded file's SHA-256 with the matching entry in `SHA256SUMS` before installing. You can also build the wheel from this checkout. [GitHub releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases)
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\agent_domain_weaving-0.1.0a4-py3-none-any.whl
+Get-FileHash -Algorithm SHA256 .\agent_domain_weaving-0.1.0a5-py3-none-any.whl
 ```
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install --no-index --no-deps .\agent_domain_weaving-0.1.0a4-py3-none-any.whl
+.\.venv\Scripts\python -m pip install --no-index --no-deps .\agent_domain_weaving-0.1.0a5-py3-none-any.whl
 .\.venv\Scripts\adp-weaving --version
 ```
 
@@ -55,7 +55,7 @@ Build the source archive and wheel locally, then install the wheel into a fresh 
 .\.venv\Scripts\python -m pip install build
 .\.venv\Scripts\python -m build
 python -m venv .release-validation/wheel
-.\.release-validation\wheel\Scripts\python -m pip install --no-index --no-deps .\dist\agent_domain_weaving-0.1.0a4-py3-none-any.whl
+.\.release-validation\wheel\Scripts\python -m pip install --no-index --no-deps .\dist\agent_domain_weaving-0.1.0a5-py3-none-any.whl
 .\.release-validation\wheel\Scripts\adp-weaving capabilities
 ```
 
@@ -69,6 +69,7 @@ Read the [capability card](src/agent_domain_weaving/capability.json) or run `adp
 | `import` | Store a supported source WIF as a committed revision. Optionally pin the source SHA-256. |
 | `rethread` | Create a candidate with `--ref REF --end N --shaft N`. The end must already exist and the shaft must be in the draft. |
 | `patch` | Create a candidate with `--ref REF --edits JSON`. The JSON object maps 1-based picks to treadles. |
+| `search` (experimental) | Rank allowed treadling alternatives with `--ref REF --choices JSON --max-float N`. The JSON maps up to three 1-based picks to arrays of up to four unique treadles each. |
 | `derive` · `artifact` | Store a drawdown for a revision or candidate, then read the artifact by ID. |
 | `verify` | Check a revision or candidate under a float policy and store evidence tied to the input bytes. An optional drawdown artifact must refer to the same input revision. |
 | `commit` | Make a candidate current with `--evidence ARTIFACT_ID`. The evidence must come from a passing `verify --max-float N` for that exact candidate. A stale or invalid commit preserves the current head. |
@@ -89,7 +90,9 @@ State lives in a local SQLite workspace selected by `--state`. Operations that s
 
 Use a local filesystem that supports hard links and an existing parent directory for output. Original source files and existing output files remain intact. An interrupted export can be retried with its original arguments. A damaged staging file requires a fresh operation ID. Concurrent external changes and power-loss durability remain unverified. In a drawdown or verification artifact, `sha256` identifies the input snapshot. In an export receipt, it identifies the exported bytes.
 
-## Two workflows
+`search` checks up to 64 combinations on both faces. By default both boundaries are finite. `--periodic-ends` joins the first and last warp ends, and `--periodic-picks` joins the first and last picks. Passing results rank by fewest changed picks, then fewest changed drawdown cells relative to `input_ref`. Ties use numeric treadle order by increasing pick. Rejected choices report their first violation with zero-based coordinates. An empty `passing` list means no allowed assignment passed. The search records a receipt and leaves the draft unchanged. An agent can apply a passing `edits` object to the exact `input_ref` with `patch`, then obtain candidate-bound evidence with `verify` and commit. If the head has advanced, start again from the current head.
+
+## Workflows
 
 Start a fresh local workspace. The bundled WIF is synthetic and small enough to check by hand.
 
@@ -134,6 +137,45 @@ $repeat = Invoke-Weave verify --operation-id audit-repeat --ref $origin.ref --dr
 $finite.data.passed
 $repeat.data.passed
 Invoke-Weave export --operation-id export-audit --artifact $repeat.artifact_id --out "$demo/repeat-audit.json"
+```
+
+### Search for a treadling alternative
+
+Run the common setup above first. This example starts a separate workspace and uses the same input file. Treadle 1 at pick 2 leaves warp end 4 unbounded. Treadle 4 passes at three crossings.
+
+```powershell
+$demo = Join-Path $PWD ('runtime-state/search-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Force -Path $demo | Out-Null
+$originSearch = Invoke-Weave import --operation-id import-search --input examples/repeat-boundary.wif
+$base = Invoke-Weave rethread --operation-id thread-search --ref $originSearch.ref --end 3 --shaft 1
+$plan = Invoke-Weave search --operation-id search-pick --ref $base.ref --choices '{"2":[1,4]}' --max-float 3 --periodic-ends --periodic-picks
+if ($plan.passing.Count -eq 0) { throw 'No passing treadling choice' }
+$plan.rejected
+$edits = $plan.passing[0].edits | ConvertTo-Json -Compress
+$chosen = Invoke-Weave patch --operation-id apply-choice --ref $plan.input_ref --edits $edits
+$checked = Invoke-Weave verify --operation-id verify-choice --ref $chosen.ref --max-float 3 --periodic-ends --periodic-picks
+if (-not $checked.data.passed) { throw 'Selected candidate failed verification' }
+$saved = Invoke-Weave commit --operation-id commit-choice --ref $chosen.ref --evidence $checked.artifact_id
+Invoke-Weave export --operation-id export-choice --ref $saved.ref --out "$demo/selected.wif"
+```
+
+### Preserve an eight-shaft WIF
+
+With the same common setup, use the [synthetic eight-shaft twill](examples/eight-shaft-twill.wif). The combined edit changes warp end 8 to shaft 7 and pick 2 to treadle 3. It passes a repeated limit of five crossings. The resulting WIF changes only those two numeric tokens.
+
+```powershell
+$demo = Join-Path $PWD ('runtime-state/eight-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Force -Path $demo | Out-Null
+$eight = 'examples/eight-shaft-twill.wif'
+$info = Invoke-Weave inspect --input $eight
+$origin = Invoke-Weave import --operation-id import-eight --input $eight --sha256 $info.sha256
+$threaded = Invoke-Weave rethread --operation-id thread-eight --ref $origin.ref --end 8 --shaft 7
+$candidate = Invoke-Weave patch --operation-id pick-eight --ref $threaded.ref --edits '{"2":3}'
+$drawdown = Invoke-Weave derive --operation-id draw-eight --ref $candidate.ref
+$proof = Invoke-Weave verify --operation-id check-eight --ref $candidate.ref --drawdown $drawdown.artifact_id --max-float 5 --periodic-ends --periodic-picks
+if (-not $proof.data.passed) { throw 'Eight-shaft candidate failed verification' }
+$saved = Invoke-Weave commit --operation-id commit-eight --ref $candidate.ref --evidence $proof.artifact_id
+Invoke-Weave export --operation-id export-eight --ref $saved.ref --out "$demo/edited-eight.wif"
 ```
 
 ## Verify the package

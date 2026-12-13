@@ -1,5 +1,14 @@
 # Stained glass pattern editing for agents
 
+## Workflows in 0.1.0a5
+
+- Inspect straight PDF paths for open ends, closed contours and scale discrepancies.
+- **Experimental** — Split a rectangular piece vertically and track the resulting three pieces.
+
+Vector PDF page or area for inspection only, or a two-piece design for splitting. See the [CLI examples and input constraints](../../packages/stained-glass/README.md) before running. Choose another route for pDF-to-model conversion, unrestricted multi-piece editing or arbitrary SVG and DXF import.
+
+## Original profile and earlier checks
+
 Choose this platform when the task starts with a structured two-piece panel and asks you to resize it, move its shared seam, or reassign existing glass material before checking and exporting the result.
 
 The platform is designed to let agents compose design, editing, material calculation, validation, and export over shared panel, piece, seam, material, and revision references. Glass package `0.1.0a4`, in the targeted repository alpha.5 release, retains the `two-rectilinear-pieces-mm-v1` input profile and adds the derived `straight-shared-seam-cut-guide-v1` output profile.

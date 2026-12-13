@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -219,6 +220,154 @@ class PackagingCLIWorkflows(unittest.TestCase):
             for origin, old_value, new_value in zip(anchor_mm * 2, old_box, new_box):
                 self.assertAlmostEqual(new_value, origin + (old_value - origin) * scale,
                                        delta=0.03, msg="Actual PDF glyphs must scale about the preserved anchor")
+
+    def alpha4_inputs(self):
+        inputs = self.work / "inputs"
+        subprocess.run([sys.executable, str(EXAMPLES / "alpha4" / "prepare.py"), str(inputs)],
+                       check=True, timeout=30)
+        return inputs
+
+    def test_ean13_quiet_zones_distinguish_decodable_outputs_and_gate_commit(self):
+        inputs = self.alpha4_inputs()
+        self.spec_path = inputs / "quiet-approval.json"
+        self.spec = json.loads(self.spec_path.read_text(encoding="utf-8"))
+        clean = self.init(inputs / "quiet-clean.svg")
+        clean_art, clean_result = self.export_validate(clean)
+        self.assertEqual(clean_result["status"], "pass", clean_result["issues"])
+        measurement = clean_result["pdf"]["observations"]["barcode_quiet_zone"]
+        self.assertAlmostEqual(measurement["module_width_mm"], 0.5, delta=0.001)
+        self.assertAlmostEqual(measurement["sides"]["left"]["required_mm"], 5.5, delta=0.001)
+        self.assertAlmostEqual(measurement["sides"]["right"]["required_mm"], 3.5, delta=0.001)
+        self.assert_final_pdf(clean_art)
+        self.commit(clean, clean_result["validation"])
+
+        for name in ("blocked", "low-resolution", "invalid-rule", "legacy-without-rule"):
+            with self.subTest(name=name):
+                self.state = self.work / name
+                self.spec = json.loads((inputs / "quiet-approval.json").read_text(encoding="utf-8"))
+                if name == "low-resolution":
+                    self.spec["render_dpi"] = 150  # Still decodes, but 0.5 mm < 4 pixels.
+                elif name == "invalid-rule":
+                    self.spec["barcode"]["quiet_zone"]["left_modules"] = True
+                elif name == "legacy-without-rule":
+                    del self.spec["barcode"]["quiet_zone"]
+                self.spec_path = self.work / f"{name}.json"
+                self.spec_path.write_text(json.dumps(self.spec), encoding="utf-8")
+                source = inputs / f"quiet-{'clean' if name == 'low-resolution' else 'blocked'}.svg"
+                if name == "invalid-rule":
+                    self.reject("UNSUPPORTED_INPUT", "init", "--svg", source, "--spec", self.spec_path,
+                                "--operation-id", "invalid-rule")
+                    self.assertEqual(self.success("status", "--operation-id", "invalid-rule")["status"], "failed")
+                    continue
+                revision = self.init(source)
+                # Check that an actual candidate cannot acquire a new confirmed HEAD.
+                candidate = self.patch(revision, "product", "--x", "36")
+                artifact, verdict = self.export_validate(candidate)
+                self.assert_final_pdf(artifact)
+                if name == "legacy-without-rule":
+                    self.assertEqual(verdict["status"], "pass", verdict["issues"])
+                    self.assertNotIn("barcode_quiet_zone", verdict["pdf"]["observations"])
+                    continue
+                quiet = verdict["pdf"]["observations"]["barcode_quiet_zone"]
+                if name == "low-resolution":
+                    self.assertEqual(verdict["status"], "unknown", verdict["issues"])
+                    self.assertEqual(quiet["status"], "unknown")
+                    self.assertIn("BARCODE_QUIET_ZONE_UNVERIFIABLE", [item["code"] for item in verdict["issues"]])
+                else:
+                    self.assertEqual(verdict["status"], "fail", verdict["issues"])
+                    intrusions = {item["observed"]["side"]: item for item in verdict["issues"]
+                                  if item["code"] == "BARCODE_QUIET_ZONE_INTRUSION"}
+                    self.assertEqual(set(intrusions), {"left", "right"})
+                    for side, expected in (("left", (23, 71, 25, 72)), ("right", (76, 71, 77, 72))):
+                        for actual, coordinate in zip(intrusions[side]["bbox_mm"], expected):
+                            self.assertAlmostEqual(actual, coordinate, delta=0.08)
+                self.reject("VALIDATION_FAILED", "commit", "--revision", candidate,
+                            "--validation", verdict["validation"], "--operation-id", "blocked-confirm")
+                self.assertEqual(self.success("status")["committed_revision"], revision)
+
+    def test_two_generated_skus_bind_distinct_approval_output_and_evidence(self):
+        inputs = self.alpha4_inputs()
+        template = inputs / "sku-template.svg"
+        original = template.read_bytes()
+        facts = {"a": ("REFILL-A", "LEMON REFILL", "100 g", "1234567890135"),
+                 "b": ("REFILL-B", "MINT REFILL", "120 g", "1234567890142")}
+        outcomes = {}
+        for key, (sku, copy, quantity, barcode) in facts.items():
+            self.state = self.work / sku
+            self.spec_path = inputs / f"approval-{key}.json"
+            self.spec = json.loads(self.spec_path.read_text(encoding="utf-8"))
+            if key == "b":
+                self.reject("SKU_MISMATCH", "derive-sku", "--svg", template, "--spec", self.spec_path,
+                            "--sku", "REFILL-A", "--operation-id", "wrong-sku")
+                self.assertEqual(self.success("status", "--operation-id", "wrong-sku")["status"], "failed")
+            request = ("derive-sku", "--svg", template, "--spec", self.spec_path,
+                       "--sku", sku, "--operation-id", "derive")
+            result = self.success(*request)
+            self.assertEqual(self.success(*request), result)
+            self.assertEqual(self.success("status", "--operation-id", "derive")["result"], result)
+            self.reject("OPERATION_CONFLICT", *request[:-3], "OTHER-SKU", *request[-2:])
+            self.assertEqual(result["sku_id"], sku)
+            self.assertEqual(result["current_candidate"], result["revision"])
+            self.assertNotEqual(result["committed_revision"], result["revision"])
+            self.assertEqual(result["template_sha256"], hashlib.sha256(original).hexdigest())
+            if key == "b":
+                _, previous_art, previous_verdict, _ = outcomes["a"]
+                self.reject("STALE_ARTIFACT", "validate", "--revision", result["revision"],
+                            "--artifact", previous_art["artifact"], "--operation-id", "wrong-artifact")
+                self.reject("STALE_VALIDATION", "commit", "--revision", result["revision"],
+                            "--validation", previous_verdict["validation"], "--operation-id", "wrong-evidence")
+                wrong = self.patch(result["revision"], "sku", "--text", "REFILL-A")
+                _, wrong_verdict = self.export_validate(wrong)
+                self.assertEqual(wrong_verdict["status"], "fail")
+                self.assertTrue(any(issue["code"] == "COPY_MISMATCH" and issue["element_id"] == "sku"
+                                    for issue in wrong_verdict["issues"]))
+                self.reject("VALIDATION_FAILED", "commit", "--revision", wrong,
+                            "--validation", wrong_verdict["validation"], "--operation-id", "wrong-copy")
+                self.assertEqual(self.success("status")["committed_revision"], result["committed_revision"])
+                revision = self.patch(wrong, "sku", "--text", sku)
+            else:
+                revision = result["revision"]
+            artifact, verdict = self.export_validate(revision)
+            self.assertEqual(verdict["status"], "pass", verdict["issues"])
+            self.assertEqual(verdict["spec_sha256"], result["spec_sha256"])
+            self.gold["barcode_payload"] = barcode
+            self.assert_final_pdf(artifact)
+            from pypdf import PdfReader
+            extracted = PdfReader(artifact["path"]).pages[0].extract_text()
+            for expected in (sku, copy, quantity, barcode):
+                self.assertIn(expected, extracted)
+            commit_id = self.operation_id("confirm")
+            self.assertEqual(self.commit(revision, verdict["validation"], commit_id),
+                             self.commit(revision, verdict["validation"], commit_id))
+            outcomes[key] = (self.state, artifact, verdict, revision)
+        self.assertEqual(template.read_bytes(), original)
+        self.assertNotEqual(outcomes["a"][1]["artifact_sha256"], outcomes["b"][1]["artifact_sha256"])
+        for key, (directory, artifact, _, revision) in outcomes.items():
+            self.state = directory
+            self.assertEqual(self.success("status")["committed_revision"], revision)
+            self.assertEqual(hashlib.sha256(Path(artifact["path"]).read_bytes()).hexdigest(), artifact["artifact_sha256"])
+
+        # Deliberately import an independently produced wrong output: B has its
+        # own visible SKU and copy, but its artwork carries A's valid barcode.
+        root = ET.fromstring(original)
+        barcode_path = runpy.run_path(str(EXAMPLES / "generate_fixture.py"))["barcode_path"]
+        by_id = {node.get("id"): node for node in root.iter() if node.get("id")}
+        by_id["sku"].text = "REFILL-B"
+        by_id["quantity"].text = "120 g"
+        by_id["barcode_hri"].text = facts["a"][3]
+        by_id["barcode_bars"].set("d", barcode_path(facts["a"][3]))
+        wrong_source = self.work / "swapped-barcode.svg"
+        wrong_source.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True))
+        self.state = self.work / "misbound-b"
+        old = self.init(wrong_source)
+        wrong = self.patch(old, "product", "--text", "MINT REFILL")
+        _, rejected = self.export_validate(wrong)
+        self.assertEqual(rejected["status"], "fail")
+        mismatch = next(issue for issue in rejected["issues"] if issue["code"] == "BARCODE_MISMATCH")
+        self.assertEqual((mismatch["expected"], mismatch["observed"]), (facts["b"][3], facts["a"][3]))
+        self.reject("VALIDATION_FAILED", "commit", "--revision", wrong,
+                    "--validation", rejected["validation"], "--operation-id", "swapped-barcode")
+        self.assertEqual(self.success("status")["committed_revision"], old)
 
     def test_copy_fix_requires_font_size_repair_and_new_validation(self):
         imported = self.init()

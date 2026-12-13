@@ -22,6 +22,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, NameObject
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -171,9 +173,9 @@ class CLIWorkflowTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), response)
                 check = reader(path, expected)
                 self.assertIs(check["ok"], True, check)
-                self.assertEqual(check["metrics"]["contour_count"], 2)
+                self.assertEqual(check["metrics"]["contour_count"], len(expected["pieces"]))
                 self.assertAlmostEqual(check["metrics"]["net_area_mm2"], expected["panel_size"][0] * expected["panel_size"][1], places=6)
-                self.assertEqual(set(check["metrics"]["piece_areas_mm2"]), {"left", "right"})
+                self.assertEqual(set(check["metrics"]["piece_areas_mm2"]), {piece["id"] for piece in expected["pieces"]})
                 material_areas = {}
                 for piece in expected["pieces"]:
                     xs, ys = zip(*piece["outer"])
@@ -182,7 +184,8 @@ class CLIWorkflowTests(unittest.TestCase):
                     material_areas[material] = material_areas.get(material, 0) + area
                 self.assertEqual(check["metrics"]["material_areas_mm2"], material_areas)
                 # Guard against treating an exporter's own metadata as geometry truth.
-                wrong = self.expected(expected["panel_size"][0], expected["panel_size"][1], expected["shared_seams"][0]["points_mm"][0][0] + 1)
+                wrong = copy.deepcopy(expected)
+                wrong["pieces"][0]["outer"][1][0] += 1
                 self.assertIs(reader(path, wrong)["ok"], False)
                 artifacts.append(response["result"])
         return artifacts
@@ -1009,6 +1012,145 @@ class CLIWorkflowTests(unittest.TestCase):
             self.assertEqual(connection.execute("SELECT request_hash, body FROM receipts WHERE operation_id = 'legacy-export'").fetchone(),
                              (export_request, encode(old_export)))
             self.assertEqual(json.loads(connection.execute("SELECT value FROM meta WHERE key = 'material_ids'").fetchone()[0]), ["amber", "blue"])
+
+    def pdf_fixture(self, content, *, rotate=0):
+        path = self.directory / f"{self.operation('input')}.pdf"
+        writer = PdfWriter()
+        page = writer.add_blank_page(width=432, height=360)
+        page.rotate(rotate)
+        stream = DecodedStreamObject()
+        stream.set_data(content)
+        page[NameObject("/Contents")] = stream
+        writer.write(path)
+        return path
+
+    def test_pdf_preflight_reads_scaled_source_geometry_without_opening_store(self):
+        path = self.pdf_fixture(
+            b"q 2 0 0 1 10 20 cm 1 0 0 1 5 5 cm "
+            b"0 0 72 72 re S 72 0 m 144 0 l 144 72 l 72 72 l h S Q "
+            b"q 0 0 1 1 re W n Q 400 350 m 410 350 l S"
+        )
+        before = path.read_bytes()
+        args = ("inspect-pdf", "--pdf", path, "--page", 1, "--region-mm", 0, 0, 230, 75,
+                "--scale", 2, "--outline", "closed-1", "--reference-mm", 102, 51)
+        result = self.cli(*args)["result"]
+        self.assertEqual(result, self.cli(*args)["result"])
+        self.assertFalse(self.store.exists())
+        self.assertEqual(path.read_bytes(), before)
+        self.assertEqual(result["document_sha256"], hashlib.sha256(before).hexdigest())
+        self.assertEqual(result["target"]["fit"], "requires_piece_and_material_mapping")
+        self.assertEqual(result["open_paths"], [])
+        self.assertEqual(len(result["closed_outlines"]), 2)
+        left, right = result["closed_outlines"]
+        conversion = 50.8 / 72
+        expected = ([20, 25, 164, 97], [164, 25, 308, 97])
+        for measured, truth in zip((left, right), expected):
+            for actual, nominal in zip(measured["bounds_mm"], truth):
+                self.assertAlmostEqual(actual, nominal * conversion)
+        for delta, expected_delta in zip(result["reference"]["reference_minus_measured_mm"], (0.4, 0.2)):
+            self.assertAlmostEqual(delta, expected_delta)
+
+    def test_pdf_preflight_retains_open_path_and_reports_unknown_region_content(self):
+        path = self.pdf_fixture(
+            b"0 50 m 410 50 l S 40 50 m 70 50 l S "
+            b"50 90 m 55 60 65 60 70 90 c S "
+            b"q 30 30 60 60 re W n 40 40 20 20 re S Q"
+        )
+        args = ("inspect-pdf", "--pdf", path, "--page", 1, "--region-mm", 5, 5, 80, 80)
+        result = self.cli(*args)["result"]
+        self.assertEqual(result["target"]["fit"], "inconclusive")
+        self.assertEqual(result["closed_outlines"], [])
+        self.assertEqual(len(result["open_paths"]), 1)
+        self.assertEqual(len(result["open_paths"][0]["vertices_mm"]), 2)
+        self.assertEqual({item["code"] for item in result["findings"]},
+                         {"PATH_CROSSES_REGION", "CURVED_PATH", "CLIPPED_PATH"})
+        self.cli(*args, "--outline", "closed-1", "--reference-mm", 1, 2, error="REFERENCE_NOT_FOUND")
+        self.cli("inspect-pdf", "--pdf", path, "--page", 1, "--region-mm", 0, 0, 153, 80, error="INVALID_REQUEST")
+        rotated = self.pdf_fixture(b"10 10 30 30 re S", rotate=90)
+        self.cli("inspect-pdf", "--pdf", rotated, "--page", 1, "--region-mm", 0, 0, 40, 40, error="UNSUPPORTED_PDF")
+        self.assertFalse(self.store.exists())
+
+    def split_args(self, revision, *, piece="left", x=25, op="split"):
+        return ("split-piece", "--base", revision, "--piece", piece, "--x", x,
+                "--left-id", "child-left", "--right-id", "child-right", "--seam-id", "split-seam", "--operation-id", op)
+
+    def test_split_piece_commits_verified_three_strip_model_with_lineage_and_replay(self):
+        before = self.initialize()
+        prior = self.cli("inspect", "--ref", before)["result"]["model"]
+        existing_export = self.cli("export", "--ref", before, "--format", "svg", "--operation-id", "old-export")
+        previous_bytes = Path(existing_export["result"]["path"]).read_bytes()
+        args = self.split_args(before)
+        response = self.cli(*args)
+        candidate = response["result"]["candidate"]
+        self.assertEqual(self.cli(*args), response)
+        self.cli(*self.split_args(before, x=30), error="OPERATION_ID_CONFLICT")
+        self.cli(*self.split_args(before, x=60, op="boundary"), error="EDIT_REJECTED")
+        self.assertEqual(self.head(), before)
+        operation = response["result"]["operation"]
+        self.assertEqual((operation["source_piece"], operation["child_pieces"], operation["material_id"]),
+                         ("left", ["child-left", "child-right"], "amber"))
+        invalid = self.validate(candidate, maximum={"amber": 3599})
+        self.assertFalse(invalid["valid"])
+        self.commit(candidate, invalid["validation"], error="VALIDATION_FAILED")
+        self.assertEqual(self.head(), before)
+
+        alternate = self.cli(*self.split_args(before, piece="right", x=80, op="split-right"))["result"]["candidate"]
+        alternate_model = self.cli("inspect", "--ref", alternate)["result"]["model"]
+        original_seam = next(s for s in alternate_model["shared_seams"] if s["id"] == "seam-1")
+        self.assertEqual((original_seam["left_piece"], original_seam["right_piece"]), ("left", "child-left"))
+        alternate_validation = self.validate(alternate)["validation"]
+        validation = self.validate(candidate)
+        self.assertEqual(validation["profile"], "three-vertical-rectangles-mm-v1")
+        metrics = validation["metrics"]
+        self.assertEqual((metrics["union_area_mm2"], metrics["gap_area_mm2"], metrics["overlap_area_mm2"]), (6000, 0, 0))
+        self.commit(candidate, alternate_validation, error="VALIDATION_MISMATCH")
+        after = self.commit(candidate, validation["validation"])["result"]["revision"]
+        self.commit(alternate, alternate_validation, error="STALE_BASE")
+        self.assertEqual(self.cli(*args), response)
+        self.assertEqual(self.cli("inspect", "--ref", before)["result"]["model"], prior)
+        self.assertEqual(self.cli("export", "--ref", before, "--format", "svg", "--operation-id", "old-export"), existing_export)
+        self.assertEqual(Path(existing_export["result"]["path"]).read_bytes(), previous_bytes)
+        self.assertEqual(self.assert_areas(after, amber=3600, blue=2400)["piece_areas_mm2"],
+                         {"child-left": 1500, "child-right": 2100, "right": 2400})
+
+        expected = copy.deepcopy(self.original)
+        expected["pieces"] = [
+            {"id": "child-left", "material_id": "amber", "outer": [[0,0], [25,0], [25,60], [0,60]]},
+            {"id": "child-right", "material_id": "amber", "outer": [[25,0], [60,0], [60,60], [25,60]]},
+            expected["pieces"][1],
+        ]
+        expected["shared_seams"][0]["left_piece"] = "child-right"
+        expected["shared_seams"].append({"id": "split-seam", "left_piece": "child-left", "right_piece": "child-right",
+                                         "points_mm": [[25,0], [25,60]]})
+        self.assert_exports(after, expected)
+        self.cli(*self.split_args(after, piece="child-left", x=5, op="split-again"), error="UNSUPPORTED_PROFILE")
+        self.cut_guide(after, "2", error="UNSUPPORTED_PROFILE")
+        scaled = self.validate(self.scale(after, 2))
+        self.assertTrue(scaled["valid"])
+        self.assertEqual(scaled["metrics"]["piece_areas_mm2"],
+                         {"child-left": 6000, "child-right": 8400, "right": 9600})
+        reassigned = self.reassign(after, "child-right")["result"]["candidate"]
+        checked_reassignment = self.validate(reassigned)
+        self.assertTrue(checked_reassignment["valid"])
+        self.assertEqual(checked_reassignment["metrics"]["material_areas_mm2"], {"amber": 1500, "blue": 4500})
+        self.assertEqual(self.head(), after)
+
+    def test_split_piece_exports_distinct_narrow_child_contours(self):
+        parent_x, split_x = 99.9999995, 99.99999975
+        model = self.expected(seam=parent_x)
+        fixture = self.directory / "narrow.json"
+        fixture.write_text(json.dumps(model), encoding="utf-8")
+        parent = self.cli("init", "--model", fixture, "--operation-id", "narrow")["result"]["revision"]
+        candidate = self.cli(*self.split_args(parent, piece="right", x=split_x))["result"]["candidate"]
+        revision = self.checked_commit(candidate)
+        model["pieces"][1:] = [
+            {"id": "child-left", "material_id": "blue", "outer": [[parent_x,0], [split_x,0], [split_x,60], [parent_x,60]]},
+            {"id": "child-right", "material_id": "blue", "outer": [[split_x,0], [100,0], [100,60], [split_x,60]]},
+        ]
+        model["shared_seams"][0]["right_piece"] = "child-left"
+        model["shared_seams"].append({"id": "split-seam", "left_piece": "child-left", "right_piece": "child-right",
+                                      "points_mm": [[split_x,0], [split_x,60]]})
+        self.assert_exports(revision, model)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,9 @@
-# Weaving · 0.1.0a4
+# Weaving · 0.1.0a5
+
+## Alpha 5 changes
+
+- The experimental `search` command evaluates up to 64 caller-selected treadling combinations and reports passing edits in order of changed picks and drawdown cells. It keeps the source and head intact. Apply a chosen edit through `patch`, then verify and commit it through the existing workflow.
+- The `preserving-8shaft-v0.1` profile extends the same token-preserving commands to WIF 1.1 drafts with eight shafts and up to eight treadles. The existing four-shaft profile ID, SQLite schema and operation receipts remain compatible. The eight-shaft example and independent drawdown checks use synthetic material.
 
 ## Alpha 4 changes
 
@@ -29,7 +34,7 @@ An independent consumer completed the [public task](examples/shaft-reassignment-
 
 ## Supported scope
 
-The supported profile is local WIF 1.1 with four shafts, dense single assignments, and the limits in the [capability card](src/agent_domain_weaving/capability.json). Export requires an existing output directory on a filesystem with hard-link support. Unknown accepted metadata is preserved as bytes. Liftplan, other shaft counts, structural conversion, and physical loom operation are outside this release. Power-loss durability remains unverified.
+The supported profiles are local WIF 1.1 with four or eight shafts, dense single assignments, and the limits in the [capability card](src/agent_domain_weaving/capability.json). Export requires an existing output directory on a filesystem with hard-link support. Unknown accepted metadata is preserved as bytes. Liftplan, other shaft counts, structural conversion, and physical loom operation are outside this release. Power-loss durability remains unverified.
 
 On December 10, 2026, five bounded public-web search trials ran without giving the agents the project name or URL. The trials covered five domains, with one trial for weaving. The platform appeared in 0/5 reported candidate sets and was selected in 0/5 trials. With no reported exposure, the exercise provides no evidence about selection after comparison. General discovery and selection rates, reuse, and real-world adoption remain unmeasured. [Trial record](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json)
 
@@ -41,9 +46,9 @@ A separate color-range check found that the Alpha 2 wheel accepted `0,2 55` by j
 
 ## Installation
 
-The `0.1.0a4` wheel requires Python 3.10 or newer and has no third-party runtime dependencies. For a downloaded archive, check the filename and version against its release manifest and its SHA-256 against that release's `SHA256SUMS` before installing in a virtual environment. [GitHub releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases) · [Local build instructions](README.md#install-and-build)
+The `0.1.0a5` wheel requires Python 3.10 or newer and has no third-party runtime dependencies. For a downloaded archive, check the filename and version against its release manifest and its SHA-256 against that release's `SHA256SUMS` before installing in a virtual environment. [GitHub releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases) · [Local build instructions](README.md#install-and-build)
 
 ```powershell
-python -m pip install --no-index --no-deps ./agent_domain_weaving-0.1.0a4-py3-none-any.whl
+python -m pip install --no-index --no-deps ./agent_domain_weaving-0.1.0a5-py3-none-any.whl
 adp-weaving --version
 ```

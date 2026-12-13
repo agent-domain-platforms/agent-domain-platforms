@@ -1,12 +1,22 @@
 """Domain operations applied within one store transaction."""
 
-from .inputs import parse_mapping, parse_mvr, parse_patch
+from .gdtf import attach_footprints
+from .inputs import FIELD_PROFILE, MA3_PROFILE, parse_ma3_patch, parse_mapping, parse_mvr, parse_patch
 from .reconcile import compare, handoff_rows, render_csv, verify_csv
 from .store import StateError, Store, digest, encode
 
 
-def import_source(store: Store, kind: str, data: bytes) -> dict:
-    parsed = parse_mvr(data) if kind == "design" else {"rows": parse_patch(data)}
+def import_source(
+    store: Store, kind: str, data: bytes, *, with_gdtf: bool = False, profile: str = FIELD_PROFILE
+) -> dict:
+    if kind == "design":
+        parsed = parse_mvr(data, with_gdtf=with_gdtf)
+        if with_gdtf:
+            attach_footprints(data, parsed["fixtures"])
+    elif profile == MA3_PROFILE:
+        parsed = parse_ma3_patch(data)
+    else:
+        parsed = {"rows": parse_patch(data)}
     source_hash = digest(data)
     ref = store.put(kind, {"source_sha256": source_hash, **parsed})
     return {"revision": ref, "source_sha256": source_hash}
@@ -28,6 +38,8 @@ def validate(store: Store, candidate_ref: str) -> dict:
     design = store.get(candidate["design"], "design")
     patch = store.get(candidate["patch"], "patch")
     report = compare(design["fixtures"], patch["rows"], candidate["mapping"])
+    if "profile" in patch:
+        report["patch_source"] = {key: value for key, value in patch.items() if key != "rows"}
     validation = store.put("validation", {
         "candidate": candidate_ref, "inputs": candidate, "report": report,
     })

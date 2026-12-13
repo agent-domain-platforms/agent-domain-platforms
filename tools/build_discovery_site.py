@@ -14,8 +14,8 @@ from markdown.treeprocessors import Treeprocessor
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 BASE = "https://agent-domain-platforms.github.io/agent-domain-platforms/"
-SKILL_REF = "skills-v0.1.1"
-SKILL_REFS = {"weaving": "skills-v0.1.2"}
+SKILL_REF = "v0.1.0-alpha.9"
+SKILL_REFS = {}
 OWNER_REPO = "agent-domain-platforms/agent-domain-platforms"
 REPO = f"https://github.com/{OWNER_REPO}"
 REPORT_URL = f"{REPO}/issues/new?template=workflow.yml"
@@ -207,6 +207,12 @@ def write_task(platform, skill_ref):
         'Its original package name, version and release archives are unchanged. '
         'Contribute source changes to the canonical monorepo.</p></section>'
     )
+    if distribution.get("kind") == "monorepo":
+        source_section = (
+            '<section><h2>Tagged package source</h2>'
+            f'<p><a href="{escape(distribution["url"])}">Source, tests and examples</a>'
+            f' · <a href="{escape(distribution["manifest_url"])}">Release manifest</a></p></section>'
+        )
     integration_section = ""
     if domain in INTEGRATIONS:
         integration_slug, integration_title = INTEGRATIONS[domain]
@@ -355,6 +361,21 @@ def main():
     distribution_index = json.loads((ROOT / "domain-distributions.json").read_text(encoding="utf-8"))
     distributions = {item["domain"]: item for item in distribution_index["repositories"]}
     for item in index["platforms"]:
+        source = item["source_distribution"]
+        if source.get("kind") == "monorepo":
+            # A tag can identify its own source before downstream commits exist.
+            tag = "v" + index["release"]
+            base = f"{REPO}/releases/download/{tag}/"
+            expected = {
+                "kind": "monorepo", "domain": item["domain"],
+                "url": f"{REPO}/tree/{tag}/{item['source']}",
+                "manifest_url": base + "release-manifest.json",
+            }
+            if source != expected or not item["release_assets"] or any(
+                asset["url"] != base + asset["filename"] for asset in item["release_assets"]
+            ):
+                raise ValueError(f"{item['domain']}: inconsistent tagged package source")
+            continue
         distribution = distributions[item["domain"]]
         for field in ("domain", "url", "commit", "manifest_url", "canonical_source"):
             if item["source_distribution"][field] != distribution[field]:

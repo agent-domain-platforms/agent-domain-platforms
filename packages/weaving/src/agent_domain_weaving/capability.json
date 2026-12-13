@@ -1,13 +1,14 @@
 {
   "$schema_version": 1,
   "name": "agent-domain-weaving",
-  "version": "0.1.0a4",
+  "version": "0.1.0a5",
   "maturity": "alpha",
   "license": "Apache-2.0",
   "task_intents": [
     "check whether a WIF file supports preservation-aware editing",
     "reassign one warp end to an existing shaft and combine the candidate with a treadling edit",
     "change specified treadling values and verify the result before committing",
+    "rank caller-authorized treadling alternatives under a float limit before choosing an edit",
     "derive and compare finite and repeating float reports for a fixed revision"
   ],
   "interface": {
@@ -31,8 +32,10 @@
     "format": "WIF 1.1",
     "encodings": ["ASCII", "UTF-8", "UTF-8 with BOM"],
     "profile": "preserving-4shaft-v0.1",
-    "limits": {"shafts": 4, "max_treadles": 8, "max_ends": 400, "max_picks": 400, "max_input_bytes": 1048576},
-    "requires": ["explicit shed direction", "consistent CONTENTS", "dense single assignments", "RGB range 0,255", "a valid default color or a complete explicit color list on each axis"],
+    "profiles": {"preserving-4shaft-v0.1": 4, "preserving-8shaft-v0.1": 8},
+    "profile_selection": "inspect or import chooses the profile from the declared shaft count; profile and limits.shafts report the historical default here",
+    "limits": {"shafts": 4, "allowed_shaft_counts": [4, 8], "max_treadles": 8, "max_ends": 400, "max_picks": 400, "max_input_bytes": 1048576},
+    "requires": ["WIF Version, Date, Developers and Source Program", "explicit shed direction", "consistent CONTENTS", "dense single assignments", "RGB range 0,255", "a valid default color or a complete explicit color list on each axis"],
     "color_assignment": {
       "warp": {"default": "[WARP] Color", "list": "[WARP COLORS] indexed by end"},
       "weft": {"default": "[WEFT] Color", "list": "[WEFT COLORS] indexed by pick"},
@@ -73,6 +76,21 @@
     "import": {"required": ["--input PATH"], "optional": ["--sha256 SHA256"], "operation_id_required": true, "effects": "store a source revision"},
     "rethread": {"required": ["--ref REF", "--end N", "--shaft N"], "ref_accepts": ["current head revision", "candidate based on current head"], "operation_id_required": true, "effects": "store a candidate with one existing warp end reassigned; leave head unchanged"},
     "patch": {"required": ["--ref REF", "--edits JSON"], "ref_accepts": ["current head revision", "candidate based on current head"], "operation_id_required": true, "effects": "store a candidate with the requested pick-to-treadle assignments; leave head unchanged"},
+    "search": {
+      "maturity": "experimental",
+      "required": ["--ref REF", "--choices JSON", "--max-float N"],
+      "optional": ["--periodic-ends", "--periodic-picks"],
+      "ref_accepts": ["current head revision", "candidate based on current head"],
+      "operation_id_required": true,
+      "choices": "JSON object of 1-based pick keys to nonempty arrays of unique allowed 1-based treadles",
+      "limits": {"max_picks": 3, "max_choices_per_pick": 4, "max_combinations": 64},
+      "result_fields": ["input_ref", "parent_revision", "sha256", "profile", "policy", "evaluated", "passing", "rejected", "index_base"],
+      "passing_fields": ["edits", "changed_picks", "changed_cells", "longest_float"],
+      "rank_order": ["fewest changed picks", "fewest changed drawdown cells", "lexicographic full assignments in pick order"],
+      "rejected_fields": ["edits", "first_violation"],
+      "effects": "record a search receipt; leave snapshots, artifacts and head unchanged, including when passing is empty",
+      "follow_up": "use a passing edits object and input_ref with patch, then verify the selected candidate before commit"
+    },
     "derive": {"required": ["--ref REF"], "operation_id_required": true, "effects": "store a drawdown artifact for a revision or candidate"},
     "artifact": {"required": ["--artifact ARTIFACT_ID"], "effects": "read an existing artifact"},
     "verify": {"required": ["--ref REF"], "optional": ["--drawdown ARTIFACT_ID", "--periodic-ends", "--periodic-picks", "--max-float N"], "operation_id_required": true, "effects": "store validation tied to the exact reference and input hash; inspect data.passed"},
@@ -97,6 +115,7 @@
   },
   "examples": {
     "source": "examples/repeat-boundary.wif",
+    "eight_shaft_source": "examples/eight-shaft-twill.wif",
     "origin": "synthetic",
     "worked_example": "README.md",
     "consumer_task": "examples/shaft-reassignment-task.md",

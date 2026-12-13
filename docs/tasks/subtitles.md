@@ -1,6 +1,13 @@
-# Retime Korean and English SRT files after a video recut
+# Retime SRT tracks from video cuts and diagnose subtitle drift
 
 Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.
+
+## Workflows in 0.1.0a3
+
+- Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review.
+- **Experimental** — Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.
+
+Video-only non-drop 25 fps cuts from one source or explicit SRT cue correspondences. See the [CLI examples and input constraints](../../packages/subtitles/README.md) before running. Choose another route for reordered clips, variable speed, ambiguous timecode or automatic correction from timing diagnostics.
 
 ## Check the inputs
 
@@ -22,4 +29,4 @@ Read the pending cues in the proposal. Make a keep or drop decision for each aff
 
 The four-cut example flags six cues. Check `result.valid` on the validation response. Resolve all six cues and validate the new candidate before committing. On a [commit retry](../../packages/subtitles/README.md#retry-the-commit), compare the parsed result and revision ID. JSON key order can change. Verify the exported ZIP separately. The [pysubs2 example](../integrations/pysubs2-subtitles.md) checks the resulting timestamps and text with a second reader.
 
-For a versioned installation, use the [release archives](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.8) and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.
+For a versioned installation, use the [release archives](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.

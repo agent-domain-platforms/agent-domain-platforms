@@ -1,0 +1,93 @@
+; Synthetic project example. SPDX-License-Identifier: Apache-2.0
+[WIF]
+Version=1.1
+Date=2026-12-13
+Developers=Agent Domain Platforms contributors
+Source Program=Synthetic eight-shaft example
+
+[CONTENTS]
+WEAVING=true
+WARP=true
+WEFT=true
+COLOR PALETTE=true
+COLOR TABLE=true
+WARP COLORS=true
+WEFT COLORS=true
+THREADING=true
+TIEUP=true
+TREADLING=true
+TEXT=true
+PRIVATE SYNTHETIC=true
+LIFTPLAN=false
+
+[WEAVING]
+Shafts=8
+Treadles=8
+Rising Shed=yes
+
+[WARP]
+Threads=8
+Color=1
+Units=centimeters
+Spacing=0.25
+Thickness=0.08
+
+[WEFT]
+Threads=8
+Color=2
+Units=centimeters
+Spacing=0.24
+Thickness=0.09
+
+[COLOR PALETTE]
+Entries=3
+Range=0,255
+
+[COLOR TABLE]
+1=30,50,80
+2=250,245,230
+3=180,70,45
+
+[WARP COLORS]
+4=3
+8=3
+
+[WEFT COLORS]
+2=3
+
+[THREADING]
+1=1
+2=2
+3=3
+4=4
+5=5
+6=6
+7=7
+8 = 8  ; warp assignment
+
+[TIEUP]
+1=1,2,3,4
+2=2,3,4,5
+3=3,4,5,6
+4=4,5,6,7
+5=5,6,7,8
+6=6,7,8,1
+7=7,8,1,2
+8=8,1,2,3
+
+[TREADLING]
+1=1
+2 = 2  ; pick assignment
+3=3
+4=4
+5=5
+6=6
+7=7
+8=8
+
+[TEXT]
+Title=Eight-shaft synthetic cyclic twill
+Notes=Retain the tie-up, colors and production fields.
+
+[PRIVATE SYNTHETIC]
+Opaque notes are preserved with the original bytes.

@@ -1,0 +1,6 @@
+[
+  {"reference": [1, 1], "candidate": [11, 12]},
+  {"reference": [2, 2], "candidate": [13, 13]},
+  {"reference": [3, 3], "candidate": [14, 14]},
+  {"reference": [4, 4], "candidate": [15, 16]}
+]

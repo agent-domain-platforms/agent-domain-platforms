@@ -11,7 +11,7 @@ import tempfile
 
 from . import geometry_probe as geometry
 from . import cut_guide, io_probe, verify_outputs
-from .contract import PROFILE, ContractError, canonical, digest, geometry_report, identifier, require_profile
+from .contract import PROFILE, SPLIT_PROFILE, ContractError, canonical, digest, geometry_report, identifier, require_profile
 
 
 def _is_regular_delivery_file(entry):
@@ -145,7 +145,8 @@ class Store:
             info = json.loads(body)
             artifacts.append({"artifact": ref, **info, "current": info["revision"] == head,
                               "path": str(self.artifact_path(ref, info["format"]))})
-        return {"head": head, "profile": PROFILE, "artifacts": artifacts}
+        profile = self.get(connection, head, "rev")[1]["profile"] if head else PROFILE
+        return {"head": head, "profile": profile, "artifacts": artifacts}
 
     def read_inspect(self, connection, ref):
         head = self.head(connection)
@@ -162,7 +163,10 @@ class Store:
         if kind == "rev":
             operations = ["area"]
             if ref == head:
-                operations = ["scale", "move-seam", "reassign-material", "area", "export", "export-cut-guide"]
+                if body["profile"] == PROFILE:
+                    operations = ["scale", "move-seam", "reassign-material", "area", "export", "export-cut-guide", "split-piece"]
+                else:
+                    operations = ["scale", "reassign-material", "area", "export"]
             result.update(current=ref == head, available_operations=operations)
         elif kind == "cand":
             valid_refs = []
@@ -200,27 +204,32 @@ class Store:
         current = self.head(connection)
         if current != base:
             raise ContractError("STALE_BASE", "The requested base is no longer current.", base_revision=base, head=current)
-        return body["model"]
+        return body
 
-    def _candidate(self, connection, base, operation, model, changed_pieces, **lineage):
-        require_profile(model)
+    def _candidate(self, connection, base, operation, model, changed_pieces, *, profile=PROFILE, **lineage):
+        require_profile(model, profile)
         model_hash = digest(model)
         result = {"base_revision": base, "model_hash": model_hash, "changed_pieces": changed_pieces,
                   "operation": operation, **lineage}
-        candidate = self.put(connection, "cand", {"model": model, "profile": PROFILE, **result})
+        candidate = self.put(connection, "cand", {"model": model, "profile": profile, **result})
         return {"candidate": candidate, **result}
 
     def write_scale(self, connection, base, factor):
-        model = self._current_base(connection, base)
+        body = self._current_base(connection, base)
+        model = body["model"]
         try:
             scaled = geometry.scale_model(model, factor)
         except ValueError as exc:
             raise ContractError("EDIT_REJECTED", str(exc), base_revision=base) from exc
         return self._candidate(connection, base, {"command": "scale", "factor": factor}, scaled,
-                               [piece["id"] for piece in model["pieces"]])
+                               [piece["id"] for piece in model["pieces"]], profile=body["profile"])
 
     def write_move_seam(self, connection, base, seam, x):
-        model = self._current_base(connection, base)
+        body = self._current_base(connection, base)
+        if body["profile"] != PROFILE:
+            raise ContractError("UNSUPPORTED_PROFILE", "Seam movement requires the two-rectangle profile.",
+                                profile=body["profile"])
+        model = body["model"]
         source = model["shared_seams"][0]
         if seam != source["id"]:
             raise ContractError("REFERENCE_NOT_FOUND", "No matching shared seam exists in this model.", ref=seam)
@@ -230,6 +239,45 @@ class Store:
             raise ContractError("EDIT_REJECTED", str(exc), base_revision=base, seam=seam) from exc
         return self._candidate(connection, base, {"command": "move-seam", "seam": seam, "x_mm": x}, moved,
                                [source["left_piece"], source["right_piece"]])
+
+    def write_split_piece(self, connection, base, piece, x, left_id, right_id, seam_id):
+        body = self._current_base(connection, base)
+        if body["profile"] != PROFILE:
+            raise ContractError("UNSUPPORTED_PROFILE", "A single vertical split requires a two-rectangle revision.",
+                                profile=body["profile"])
+        model = body["model"]
+        pieces = {item["id"]: item for item in model["pieces"]}
+        target = pieces.get(piece)
+        if target is None:
+            raise ContractError("REFERENCE_NOT_FOUND", "No matching piece exists in this model.", ref=piece)
+        if not all(identifier(value) for value in (left_id, right_id, seam_id)):
+            raise ContractError("INVALID_REQUEST", "Supply valid new IDs for both children and the shared seam.")
+        if left_id == right_id or left_id in pieces or right_id in pieces or seam_id == model["shared_seams"][0]["id"]:
+            raise ContractError("EDIT_REJECTED", "Child IDs must be distinct and unused, and the new seam ID must be unused.")
+
+        xs = [point[0] for point in target["outer"]]
+        minimum, maximum = min(xs), max(xs)
+        if not minimum < x < maximum:
+            raise ContractError("EDIT_REJECTED", "Place the split strictly within the selected piece.",
+                                piece=piece, exclusive_x_range_mm=[minimum, maximum])
+        _, height = model["panel_size"]
+        children = []
+        for child_id, x0, x1 in ((left_id, minimum, x), (right_id, x, maximum)):
+            children.append({**target, "id": child_id, "outer": [[x0, 0], [x1, 0], [x1, height], [x0, height]]})
+        index = model["pieces"].index(target)
+        model["pieces"][index:index + 1] = children
+        original_seam = model["shared_seams"][0]
+        # The original boundary stays in place; only its incident child changes.
+        if original_seam["left_piece"] == piece:
+            original_seam["left_piece"] = right_id
+        else:
+            original_seam["right_piece"] = left_id
+        model["shared_seams"].append({"id": seam_id, "points_mm": [[x, 0], [x, height]],
+                                       "left_piece": left_id, "right_piece": right_id})
+        operation = {"command": "split-piece", "source_piece": piece, "child_pieces": [left_id, right_id],
+                     "material_id": target["material_id"], "seam": seam_id, "x_mm": x}
+        return self._candidate(connection, base, operation, model, [piece, left_id, right_id],
+                               profile=SPLIT_PROFILE)
 
     def write_reassign_material(self, connection, base, piece, material):
         kind, source, _ = self.get(connection, base, "rev", "cand")
@@ -250,11 +298,12 @@ class Store:
         operation = {"command": "reassign-material", "piece": piece,
                      "from_material": previous, "to_material": material}
         return self._candidate(connection, revision, operation, model, [piece],
-                               source_candidate=base if kind == "cand" else None)
+                               profile=source["profile"], source_candidate=base if kind == "cand" else None)
 
     def write_validate(self, connection, candidate, material_max):
         _, body, _ = self.get(connection, candidate, "cand")
-        report = geometry_report(body["model"], material_max, material_ids=self.material_ids(connection))
+        report = geometry_report(body["model"], material_max, material_ids=self.material_ids(connection),
+                                 profile=body["profile"])
         evidence = {"candidate": candidate, "base_revision": body["base_revision"],
                     "model_hash": body["model_hash"], **report}
         ref = self.put(connection, "val", evidence)
@@ -263,7 +312,7 @@ class Store:
     def write_commit(self, connection, candidate, validation):
         _, body, _ = self.get(connection, candidate, "cand")
         _, evidence, _ = self.get(connection, validation, "val")
-        expected = (candidate, digest(body["model"]), body["base_revision"], PROFILE)
+        expected = (candidate, digest(body["model"]), body["base_revision"], body["profile"])
         observed = (evidence["candidate"], evidence["model_hash"], evidence["base_revision"], evidence["profile"])
         if expected != observed:
             raise ContractError("VALIDATION_MISMATCH", "Validate this exact candidate before committing it.", candidate=candidate, validation=validation)
@@ -271,7 +320,7 @@ class Store:
             raise ContractError("VALIDATION_FAILED", "Commit requires a passing validation receipt.", validation=validation, violations=evidence["violations"])
         self._current_base(connection, body["base_revision"])
         model_hash = body["model_hash"]
-        revision = self.put(connection, "rev", {"model": body["model"], "model_hash": model_hash, "profile": PROFILE,
+        revision = self.put(connection, "rev", {"model": body["model"], "model_hash": model_hash, "profile": body["profile"],
                                                  "parent_revision": body["base_revision"], "candidate": candidate, "validation": validation})
         # Persist the catalog before advancing an Alpha 1 head that has no catalog.
         self.save_material_ids(connection, self.material_ids(connection))
@@ -280,7 +329,7 @@ class Store:
 
     def read_area(self, connection, ref):
         _, body, _ = self.get(connection, ref, "rev")
-        report = geometry_report(body["model"], {}, material_ids=self.material_ids(connection))
+        report = geometry_report(body["model"], {}, material_ids=self.material_ids(connection), profile=body["profile"])
         return {"revision": ref, "model_hash": body["model_hash"], "units": "mm2", "current": self.head(connection) == ref,
                 "material_areas_mm2": report["metrics"]["material_areas_mm2"],
                 "piece_areas_mm2": report["metrics"]["piece_areas_mm2"]}
@@ -367,6 +416,9 @@ class Store:
 
     def write_export_cut_guide(self, connection, ref, gap_mm):
         body = self._export_revision(connection, ref)
+        if body["profile"] != PROFILE:
+            raise ContractError("UNSUPPORTED_PROFILE", "A cut guide requires the two-rectangle profile.",
+                                profile=body["profile"])
         parameters = {"gap_mm": gap_mm}
         existing = self._find_artifact(connection, ref, "svg", "cut_guide",
                                        guide_profile=cut_guide.PROFILE, parameters=parameters)

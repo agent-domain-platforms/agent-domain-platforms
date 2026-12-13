@@ -1,4 +1,11 @@
-# Stained glass platform 0.1.0a4
+# Stained glass platform 0.1.0a5
+
+## Alpha 5 package changes
+
+- `inspect-pdf` reads straight, painted PDF paths from a selected page and mm region. It reports scale and source geometry, preserves open endpoints, and can compare an identified outline with caller-supplied dimensions. Curve, clipping and unsupported-content diagnostics limit the report. See the [PDF example](README.md#inspect-a-straight-vector-pdf-page-and-region).
+- The experimental `split-piece` creates a three-strip candidate from a two-rectangle revision. It tracks parent and child IDs, preserves the outer panel and initial material totals, and works with existing validation, commit, export and replay. See the [split example](README.md#split-one-rectangle-into-two-strips).
+- Install the matching `agent_domain_stained_glass-0.1.0a5-py3-none-any.whl` or `agent_domain_stained_glass-0.1.0a5.tar.gz` in Python 3.11 or newer. The PDF command adds the separately installed BSD-3-Clause dependency pypdf 6.21.4. [Installation](README.md#install-and-inspect-capabilities) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+- The fixtures check document and design geometry. Manufacturing judgment, native PDF import and repeated topology edits on split revisions are outside their scope.
 
 ## Alpha 4 installation
 

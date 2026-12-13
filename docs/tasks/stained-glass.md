@@ -1,10 +1,17 @@
-# Edit a stained-glass seam, check material area, and derive an SVG cut guide
+# Inspect vector PDF paths and split rectangular stained-glass pieces
 
 Use `adp-stained-glass` to move the shared seam in a two-piece stained-glass pattern, check how much glass each material uses, and export the accepted panel with piece and material identities.
 
+## Workflows in 0.1.0a5
+
+- Inspect straight PDF paths for open ends, closed contours and scale discrepancies.
+- **Experimental** — Split a rectangular piece vertically and track the resulting three pieces.
+
+Vector PDF page or area for inspection only, or a two-piece design for splitting. See the [CLI examples and input constraints](../../packages/stained-glass/README.md) before running. Choose another route for pDF-to-model conversion, unrestricted multi-piece editing or arbitrary SVG and DXF import.
+
 ## Inputs and limits
 
-The `two-rectilinear-pieces-mm-v1` profile accepts structured JSON in explicit millimetres. Two axis-aligned rectangles tile a rectangular panel along one full-height vertical seam, and material IDs are declared in the input. Supported edits are uniform scaling, moving the seam to an absolute x-coordinate, and assigning a piece to an existing material. Output includes projected design areas, explicit-mm SVG/DXF design drawings, and a separate SVG cut guide with a caller-specified shared-seam gap. Choose another route for PDF or arbitrary SVG/DXF input, other panel shapes, curves, holes, new material registration, stock nesting, DXF cut guides, or fabrication checks.
+The `two-rectilinear-pieces-mm-v1` profile accepts structured JSON in explicit millimetres. Two axis-aligned rectangles tile a rectangular panel along one full-height vertical seam, and material IDs are declared in the input. Supported edits are uniform scaling, moving the seam to an absolute x-coordinate, and assigning a piece to an existing material. Output includes projected design areas, explicit-mm SVG/DXF design drawings, and a separate SVG cut guide with a caller-specified shared-seam gap. Choose another route for converting a PDF or arbitrary SVG/DXF to a panel model, other panel shapes, curves, holes, new material registration, stock nesting, DXF cut guides, or fabrication checks.
 
 ## Compose and check the edit
 
@@ -16,18 +23,18 @@ The CLI connects rectangular geometry, material accounting, and SVG/DXF export. 
 
 After committing the intended design, call `export-cut-guide --ref REV --gap-mm G --operation-id ID`. The total gap is supplied by the task; the platform does not recommend a process allowance. For a 100 × 60 mm panel with a seam at x = 60 mm, a 2 mm gap gives facing edges at x = 59 and 61 mm. Guide area is 5,880 mm², while `area` still reports the original 6,000 mm² design. The SVG retains the source revision, model hash, piece/material identities, seam and gap. The returned artifact includes its verified digest and independent readback results.
 
-The guide uses `straight-shared-seam-cut-guide-v1` and has a separate identity even for a zero gap. Requests must leave both pieces with positive width and preserve any positive gap at coordinate precision. Reusing the same operation ID and normalized gap replays the original receipt and can restore deleted or altered output. Changing the request requires a new ID. A new request for an old revision is refused; replaying its existing receipt remains possible. [Runnable guide example](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.5/packages/stained-glass/examples/cut-guide.py)
+The guide uses `straight-shared-seam-cut-guide-v1` and has a separate identity even for a zero gap. Requests must leave both pieces with positive width and preserve any positive gap at coordinate precision. Reusing the same operation ID and normalized gap replays the original receipt and can restore deleted or altered output. Changing the request requires a new ID. A new request for an old revision is refused; replaying its existing receipt remains possible. [Runnable guide example](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/cut-guide.py)
 
-## Install glass 0.1.0a4 from the targeted alpha.5 release
+## Install 0.1.0a5 from alpha 9
 
-Use Python 3.11 or later in a local environment. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/agent_domain_stained_glass-0.1.0a4-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.5/SHA256SUMS)
+Use Python 3.11 or later in a local environment. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
 
 ```sh
-python -m pip install ./agent_domain_stained_glass-0.1.0a4-py3-none-any.whl
+python -m pip install ./agent_domain_stained_glass-0.1.0a5-py3-none-any.whl
 adp-stained-glass capabilities
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.5/packages/stained-glass/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.5/packages/stained-glass/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.5/packages/stained-glass/examples/material-recovery-task.md) · [Platform overview](../platforms/stained-glass.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/stained-glass/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/material-recovery-task.md) · [Platform overview](../platforms/stained-glass.md)
 
 ## Verification and historical consumer evidence
 

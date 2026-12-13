@@ -2,19 +2,23 @@
   "schema_version": "1.0",
   "package": {
     "name": "agent-domain-garment",
-    "version": "0.1.0-alpha.3",
+    "version": "0.1.0-alpha.4",
     "license": "Apache-2.0",
-    "maturity": "alpha"
+    "maturity": "alpha-candidate"
   },
-  "description": "Local candidate edits, regeneration, geometry validation, revision commits and JSON/SVG export for one restricted FreeSewing Sandy profile.",
+  "description": "Local Sandy candidate edits with optional finished waistband height, independent geometry validation and an experimental three-size batch with reviewable failures.",
   "platform_direction": {
     "future_domain_objects": ["Measurements", "Pattern", "Piece", "Seam", "Notch", "Allowance", "GradingRule"],
-    "future_capabilities": ["material constraints", "general layout/export adapters", "general seam graph", "grading"],
-    "alpha_scope": "one measurement schema, two generated piece IDs, profile-specific checks and local candidate/revision lifecycle"
+    "future_capabilities": ["material constraints", "general layout/export adapters", "general seam graph", "rule-based grading beyond supplied size tables"],
+    "alpha_scope": "one Sandy measurement schema, optional 40/50 mm band height, two generated pieces, local revisions and exactly three supplied size rows"
   },
   "runtime": { "node": ">=22", "python_required": false, "execution": "local-headless", "model_provider_required": false },
   "source_toolchain": { "package_manager": "pnpm@11.25.0", "node": ">=22.13" },
-  "compatibility": {"previous_release": "0.1.0-alpha.2", "retained": ["waist edits", "waistToFloor edits within 900-1200 mm", "seam_allowance_mm edits", "input bounds", "CLI command shapes", "schema-1 state and recorded receipts"], "added": ["committed revision content and candidate-reference integrity checks before inspection, editing, commit and export"]},
+  "compatibility": {
+    "previous_release": "0.1.0-alpha.3",
+    "retained": ["existing waist, waistToFloor and seam allowance edits", "legacy input bounds", "schema-1 state and recorded receipts", "omitted-height settings and their existing identifiers"],
+    "added": ["optional finished waistband height of 40 or 50 mm", "auto height reset by removing the optional key", "reviewable three-size generation and bound batch export"]
+  },
   "interface": {
     "kind": "cli",
     "executable": "adp-garment",
@@ -23,7 +27,8 @@
     "failure_envelope": { "ok": false, "command": "<command>", "error": { "code": "<code>", "message": "<message>", "details": {} } },
     "failure_exit_status": "nonzero",
     "sdk": false,
-    "mcp": false
+    "mcp": false,
+    "capability_aliases": ["--help"]
   },
   "profile": {
     "id": "sandy-straight-v1",
@@ -47,43 +52,43 @@
           }
         },
         "seam_allowance_mm": { "type": "number", "enum": [0, 10] },
-        "waistband_overlap_ratio": { "type": "number", "enum": [0, 0.03] }
+        "waistband_overlap_ratio": { "type": "number", "enum": [0, 0.03] },
+        "waistband_finished_height_mm": { "type": "number", "enum": [40, 50] }
       }
     },
-    "fixed_recipe": {
-      "waistbandShape": "straight",
-      "waistbandPosition": 0,
-      "gathering": 0,
-      "circleRatio": 0.5,
-      "panels": 1,
-      "seamlessFullCircle": false,
-      "waistbandWidth": 0.04,
-      "lengthBonus": 0.5,
-      "hemWidth": 0.02,
-      "expand": true,
-      "complete": true,
-      "paperless": false
-    },
+    "fixed_recipe": { "waistbandShape": "straight", "waistbandPosition": 0, "gathering": 0, "circleRatio": 0.5, "panels": 1, "seamlessFullCircle": false, "lengthBonus": 0.5, "hemWidth": 0.02, "expand": true, "complete": true, "paperless": false },
     "editable_fields": {
       "waist": { "settings_path": "measurements.waist", "type": "number", "unit": "mm", "minimum": 400, "maximum": 1600 },
       "waistToFloor": { "settings_path": "measurements.waistToFloor", "type": "number", "unit": "mm", "minimum": 900, "maximum": 1200 },
-      "seam_allowance_mm": { "settings_path": "seam_allowance_mm", "type": "number", "unit": "mm", "enum": [0, 10] }
+      "seam_allowance_mm": { "settings_path": "seam_allowance_mm", "type": "number", "unit": "mm", "enum": [0, 10] },
+      "waistband_finished_height_mm": { "settings_path": "waistband_finished_height_mm", "type": ["number", "string"], "enum": [40, 50, "auto"], "unit": "mm", "auto_effect": "remove the optional settings key; settings JSON itself accepts only numeric 40 or 50 when present" }
     },
-    "length_edit_note": "waistToFloor affects nominal length, resolved waistband width and hem allowance; the pinned profile's band-width snap changes above 1125 mm, so do not reuse old-band geometry",
+    "length_edit_note": "waistToFloor changes nominal length and hem allowance; automatic band height changes above 1125 mm, whereas an explicit height remains fixed. Regenerate all dependent geometry.",
     "regeneration": "full FreeSewing draft from candidate settings; no incremental geometry mutation",
-    "example": "examples/sandy.json"
+    "example": "examples/sandy.json",
+    "waistband_height_policy": {
+      "unit": "mm",
+      "explicit_values": [40, 50],
+      "omitted": "legacy automatic 4% ratio with pinned FreeSewing snapping; no default key inserted",
+      "automatic_within_supported_range": "40 mm when waistToFloor <= 1125, otherwise 50 mm",
+      "reset": "edit --field waistband_finished_height_mm --value auto removes the optional key",
+      "length_relation": "nominal length = waistToFloor / 2; skirt radial length = nominal length - finished waistband height"
+    },
+    "size_table_example": "examples/size-table.json"
   },
   "commands": {
-    "capability": { "state_required": false, "effect": "read this machine card" },
+    "capability": { "state_required": false, "effect": "read this machine card", "aliases": ["--help"] },
     "version": { "state_required": false, "effect": "read package version" },
     "init": { "state_required": true, "required_arguments": ["--input", "--operation-id"], "effect": "create a new state with validated committed baseline", "result_fields": ["revision_id"] },
-    "inspect": { "state_required": true, "optional_arguments": ["--candidate", "--revision"], "default": "head revision", "effect": "read state summary or selected object" },
+    "inspect": { "state_required": true, "optional_arguments": ["--candidate", "--revision", "--grade"], "default": "head revision", "effect": "read state summary or selected object", "selector_rule": "At most one selector; omitted means current committed head." },
     "edit": { "state_required": true, "required_arguments": ["--base", "--field", "--value", "--operation-id"], "result_fields": ["candidate_id", "candidate_hash", "base_revision"] },
     "regenerate": { "state_required": true, "required_arguments": ["--candidate", "--operation-id"], "result_fields": ["artifact_id", "candidate_hash"] },
     "validate": { "state_required": true, "required_arguments": ["--candidate", "--operation-id"], "optional_arguments": ["--artifact"], "default_artifact": "candidate current artifact", "result_fields": ["validation_id", "passed", "checks"] },
     "commit": { "state_required": true, "required_arguments": ["--candidate", "--validation", "--operation-id"], "result_fields": ["revision_id"] },
     "export": { "state_required": true, "required_arguments": ["--out", "--operation-id"], "optional_arguments": ["--revision"], "default_revision": "head", "files": ["pattern.json", "pattern.svg", "manifest.json"], "existing_directory": "accepted only for the identical saved bundle" },
-    "status": { "state_required": true, "required_arguments": ["--operation-id"], "effect": "read a stored operation receipt, including recorded failures" }
+    "status": { "state_required": true, "required_arguments": ["--operation-id"], "effect": "read a stored operation receipt, including recorded failures" },
+    "grade": { "state_required": true, "required_arguments": ["--base", "--input", "--operation-id"], "effect": "generate and validate exactly three supplied sizes against one intact committed base without moving HEAD", "result_fields": ["grade_id", "project_id", "base_revision", "input_sha256", "passed", "sizes", "adjacent_deltas_mm"], "partial_failure": "the command can succeed with result.passed=false; inspect per-size error/failures" },
+    "export-grade": { "state_required": true, "required_arguments": ["--grade", "--out", "--operation-id"], "effect": "export only an entirely passing set after reference and hash checks", "files": ["size-<id>.pattern.json", "size-<id>.pattern.svg", "manifest.json"], "existing_directory": "accepted only for the identical complete saved bundle" }
   },
   "objects": {
     "piece": { "references": ["sandy.skirt", "sandy.waistband"], "role": "stable part IDs in generated pattern geometry" },
@@ -91,7 +96,8 @@
     "candidate": { "reference": "candidate_id", "binding": ["candidate_hash", "base_revision"], "role": "uncommitted requested change" },
     "artifact": { "reference": "artifact_id", "binding": ["candidate_hash"], "role": "regenerated geometry" },
     "validation": { "reference": "validation_id", "role": "evidence for the candidate and its artifact" },
-    "operation": { "reference": "operation_id", "role": "retry receipt bound to the original command payload" }
+    "operation": { "reference": "operation_id", "role": "retry receipt bound to the original command payload" },
+    "grade": { "reference": "grade_id", "binding": ["project_id", "base_revision", "input_sha256"], "role": "persisted size-set report and per-row candidate/artifact/validation records; not a committed revision" }
   },
   "state_rules": {
     "init_requires_new_state": true,
@@ -103,15 +109,18 @@
     "lost_stdout_after_saved_receipt": "retry the original operation ID and payload",
     "receipt_is_historical": true,
     "status_record_outcome": "Read result.response.ok for the recorded outcome. The outer ok reports the lookup.",
-    "upgrade": "Continue schema-1 alpha.1 or alpha.2 projects using the original state file. Inspection checks committed-record integrity; recover damaged state from a trusted backup. An export manifest cannot resume a project.",
-    "current_head_source": "inspect without --candidate or --revision",
+    "upgrade": "Continue intact schema-1 projects with their original state. Omitted height is not materialized or normalized; existing settings and IDs retain their legacy meaning. Batch records are additive. An export manifest cannot resume a project.",
+    "current_head_source": "inspect without --candidate, --revision or --grade",
     "old_receipt_replay": "return original references; do not roll back head or treat the receipt as current state",
     "context_recovery": "recover references from retained records/status, inspect current head/candidate phase, then obtain evidence for the candidate being committed",
     "record_retention": "retain state, successful/failed operation receipts, command transcripts and exports for audit; do not recreate a project to satisfy later targets",
     "receipt_limits": "I/O failures before receipt persistence may leave no receipt; failed first initialization before a state write leaves no state to read",
     "lock_recovery": "a terminated writer may leave <state.json>.lock; remove only after confirming its owner is inactive; no automatic recovery",
     "recovery": "inspect/status, create or regenerate the correct candidate, validate, then commit; no automatic input repair",
-    "measurement_storage": "local state and exports; no built-in telemetry or hosted measurement service"
+    "measurement_storage": "local state and exports; no built-in telemetry or hosted measurement service",
+    "grade_preserves_head": true,
+    "failed_grade_rows_remain_reviewable": true,
+    "grade_retry": "same operation ID and payload return the original report; corrections need a new operation ID and retain earlier sets"
   },
   "errors": {
     "INVALID_INPUT": "Correct the input using the declared schema; use a new operation ID for a changed payload.",
@@ -128,7 +137,9 @@
     "EXPORT_DESTINATION_EXISTS": "Use a new output directory or the exact previously saved bundle destination.",
     "INVALID_STATE": "Stop mutation and inspect the state integrity error. Recover damaged committed state from a trusted backup.",
     "ENGINE_FAILED": "Inspect engine error details; generation did not produce a committable artifact.",
-    "IO_ERROR": "Inspect filesystem access and the operation receipt before retrying."
+    "IO_ERROR": "Inspect filesystem access and the operation receipt before retrying.",
+    "GRADE_VALIDATION_FAILED": "Inspect the set, correct failed rows and submit the corrected table with a new operation ID; incomplete sets cannot export.",
+    "GRADE_NOT_FOUND": "Use a grade_id from this state or inspect the recorded grade operation receipt."
   },
   "evidence": {
     "fixture_kind": "synthetic measurements",
@@ -140,24 +151,42 @@
     "fit_guarantee": false,
     "valentina_val": "prior static inspection only; no .val runtime/import/export support",
     "agent_discovery": "See discovery_evidence for the bounded alpha2 trial; general discovery rates remain unmeasured",
-    "agent_selection_or_performance_evaluation": "No selection after exposure or adoption demonstrated; bounded trial recorded separately"
+    "agent_selection_or_performance_evaluation": "No selection after exposure or adoption demonstrated; bounded trial recorded separately",
+    "public_task_status": "examples/public-task.json is the unchanged historical alpha.3 task, not the current batch acceptance specification",
+    "size_table": "examples/size-table.json",
+    "candidate_acceptance_scope": [
+      "legacy omission and identifier compatibility",
+      "explicit 40/50 mm height and auto reset",
+      "dependent seam/cut/notch/SVG geometry",
+      "three synthetic rows with waists 760/780/800 mm",
+      "per-size categorized failures and signed adjacent deltas",
+      "batch bindings, replay, failed-export rejection and unchanged HEAD"
+    ],
+    "acceptance_status": "Synthetic acceptance scope; test outputs determine which cases passed. No physical sewing or production grading validation is claimed."
   },
   "distribution": {
-    "channel": "github-releases",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
-    "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS",
-    "install_command": "npm install ./agent-domain-garment-0.1.0-alpha.3.tgz",
+    "channel": "local-candidate",
+    "status": "candidate",
+    "candidate_archive": "agent-domain-garment-0.1.0-alpha.4.tgz",
+    "release_url": null,
+    "archive_url": null,
+    "install_command": "npm install ./agent-domain-garment-0.1.0-alpha.4.tgz",
     "verify_command": "npm exec --offline -- adp-garment capability",
-    "catalog_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/capabilities.json",
-    "availability": "Check the release URL and external manifest. This versioned package definition is not a publication or installation receipt."
+    "availability": "Use the exact locally built or supplied archive and its accompanying release manifest/checksums. This card does not infer a public garment download URL from a repository tag.",
+    "historical_release": {
+      "package_version": "0.1.0-alpha.3",
+      "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
+      "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz",
+      "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
+      "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS"
+    }
   },
   "limits": [
     "No arbitrary pattern import, PDF/DXF/.val conversion or garment-family generalization.",
     "No 3D cloth simulation, stretch-fabric model, automatic fit guarantee or physical sewing certification.",
     "No generalized seam/notch matching, plugin runtime, GUI or hosted service.",
-    "No public SDK or MCP transport in this release."
+    "No public SDK or MCP transport in this release.",
+    "Exactly three supplied measurement rows; no inferred size standards, interpolation, general grading rules or per-row shared-option overrides."
   ],
   "dependencies": {
     "@freesewing/config": "4.10.2",
@@ -179,6 +208,54 @@
     "target_reported_exposures": 0,
     "target_selections": 0,
     "cross_domain_trials": 5,
-    "interpretation": "One bounded historical observation, not an alpha3 result, general rate, rejection after comparison or evidence of adoption."
+    "interpretation": "One bounded historical alpha.2 observation, not evidence about this candidate, a general selection rate or adoption."
+  },
+  "grade": {
+    "experimental": true,
+    "size_count": 3,
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "sizes"],
+      "properties": {
+        "unit": { "const": "mm" },
+        "sizes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "measurements"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$" },
+              "measurements": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["waist", "hips", "waistToFloor", "waistToHips"],
+                "properties": { "waist": { "type": "number", "minimum": 400, "maximum": 1600 }, "hips": { "type": "number", "minimum": 400, "maximum": 2000 }, "waistToFloor": { "type": "number", "minimum": 900, "maximum": 1200 }, "waistToHips": { "type": "number", "minimum": 100, "maximum": 400 } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schema_interpretation": "schema describes a fully valid table; malformed table shape or IDs reject the request, while row measurement/input/generation/verification failures are retained for review",
+    "id_uniqueness": "case-insensitive",
+    "order": "submitted order preserved; no sorting or interpolation",
+    "inherit_from_base": ["profile", "unit", "seam_allowance_mm", "waistband_overlap_ratio", "waistband_finished_height_mm policy, including omission"],
+    "size_result_fields": ["id", "settings", "passed", "artifact_id", "validation_id", "geometry_mm", "failures"],
+    "geometry_mm_fields": ["stitched_waist", "waistband_attachment", "nominal_length", "skirt_radial_length"],
+    "failed_row": "geometry_mm is null; input/generation failure has categorized error and may lack artifact/validation; verification failure has failures entries",
+    "adjacent_deltas_mm": {
+      "fields": ["from", "to", "measurements", "geometry"],
+      "direction": "signed to minus from",
+      "measurements": "per-key mm differences for adjacent passing rows, otherwise null",
+      "geometry": "per-key mm differences from validated geometry for adjacent passing rows, otherwise null"
+    },
+    "export_requires": "all three rows pass and their stored references/content match",
+    "head_changes": false,
+    "example": "examples/size-table.json"
   }
 }
