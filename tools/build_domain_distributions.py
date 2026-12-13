@@ -13,10 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / ".release-validation/unassisted-recovery/distributions"
 REPOSITORY = "https://github.com/agent-domain-platforms/agent-domain-platforms"
 RELEASE = "v0.1.0-alpha.9"
-PINS = {RELEASE: "4b6ef1711a040f9af9815b120792714997d471dc"}
+GUIDES = "skills-v0.1.3"
+PINS = {
+    RELEASE: "4b6ef1711a040f9af9815b120792714997d471dc",
+    GUIDES: "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+}
 DOMAINS = {
     "quilting": {
         "repo": "quilting-patterns",
+        "skill": "quilt-cutting-list",
         "title": "Check a quilt pattern cutting list and fabric yardage by size",
         "tag": RELEASE,
         "summary": "Recalculate cuts, assembly counts and purchases from a new quilt grid. Extract cutting rows from a text PDF with page and line evidence for review.",
@@ -31,6 +36,7 @@ DOMAINS = {
     },
     "subtitles": {
         "repo": "subtitles-recut",
+        "skill": "retime-srt-cuts",
         "title": "Retime Korean and English SRT subtitles after multiple video cuts",
         "tag": RELEASE,
         "integration": "pysubs2-subtitles",
@@ -49,6 +55,7 @@ DOMAINS = {
     },
     "lighting": {
         "repo": "lighting-patch",
+        "skill": "mvr-dmx-patch",
         "title": "Compare an MVR stage lighting design with a DMX patch CSV",
         "tag": RELEASE,
         "export_requirement": "Writing an artifact requires an existing local output directory with hard link support.",
@@ -185,7 +192,29 @@ def bullets(items):
     return "\n".join(f"- {item}" for item in items)
 
 
-def readme(platform, config, release, skill_path):
+def worked_example(platform, config, task):
+    domain = platform["domain"]
+    card = task["worked_example"]
+    if (task["domain"] != domain or task["version"] != platform["version"]
+            or task["release_assets"] != platform["release_assets"]
+            or task["optional_agent_skill"]["name"] != config["skill"]
+            or task["optional_agent_skill"]["reference"] != GUIDES
+            or card["input_kind"] != "synthetic"):
+        raise ValueError(f"Example and package disagree for {domain}")
+    example = f"examples/verified/{domain}"
+    sample = f"{example}/sample"
+    fields = ("question", "before", "after", "input_kind", "runner", "side_effects",
+              "plan_argv", "run_argv", "verify_argv", "verify_sample_argv")
+    return {
+        **{k: card[k] for k in fields},
+        "guide": f"{example}/README.md",
+        "receipt": f"{sample}/workflow-result.json",
+        "artifacts": [f"{sample}/{p}" for p in card["summary_files"] if p != "workflow-result.json"],
+        "sha256": {f"{sample}/{k}": v["sha256"] for k, v in card["files"].items()},
+    }
+
+
+def readme(platform, config, release, skill_path, demo):
     hints = platform["selection_hints"]
     docs = platform["readme"]
     capability = platform["capability"]
@@ -229,16 +258,53 @@ cd {source}
 [{config['integration_title']}](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/{config['integration']}/) provides runnable source, tested versions and explicit interoperability limits. The maintainers publish the [example source]({REPOSITORY}/tree/main/integrations/{config['integration']}) separately from this release snapshot.
 
 """
-    skill_note = f" See the [optional Skill]({skill_path}) for agent guidance." if skill_path else ""
+    links = " · ".join(f"[{Path(f).name}]({f})" for f in demo["artifacts"])
+    setup = {
+        "publishing": "Install Typst 0.15.1 on PATH and set ADP_FONT_DIR as described in the package guide.",
+        "garment": "Install Node.js 22+ and npm first.",
+        "packaging": "Check the native PDF and barcode requirements in the package guide.",
+    }.get(platform["domain"], "")
+    run_note = " ".join(filter(None, (
+        setup, "Use a fresh output directory. The run downloads and checks the archive, "
+        "installs dependencies temporarily and writes local files. It uploads nothing.",
+    )))
     asset_rows = "\n".join(
         f"| [{asset['filename']}]({asset['url']}) | {chr(96)}{asset['sha256']}{chr(96)} |"
         for asset in platform["release_assets"]
     )
     return f"""# {config['title']}
 
+## {demo['question']}
+
+{demo['before']}. {demo['after']}. This example uses synthetic inputs.
+
+{links} · [Check results]({demo['receipt']}) · [How it works]({demo['guide']})
+
 {config['summary']}
 
 {platform['name']} {platform['version']} is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo]({REPOSITORY}) and uses the same package and public release archives.
+
+[Input limits and commands]({docs}) · [Agent guide]({skill_path}) · [Machine-readable index](capabilities.json)
+
+## Check the example offline
+
+Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
+
+{code_fence}sh
+{' '.join(demo['plan_argv'])}
+{' '.join(demo['verify_sample_argv'])}
+{code_fence}
+
+### Repeat the workflow
+
+{run_note}
+
+{code_fence}sh
+{' '.join(demo['run_argv'])}
+{' '.join(demo['verify_argv'])}
+{code_fence}
+
+If you tried it, you can [report an outcome or a blocker]({REPOSITORY}/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 {example}{integration}## Supported inputs
 
@@ -280,7 +346,7 @@ cd {source}
 {tests}
 {code_fence}
 
-See the [package README]({docs}) for setup and the [domain index](capabilities.json) for machine-readable release information.{skill_note}
+See the [package README]({docs}) for setup and the [domain index](capabilities.json) for machine-readable release information.
 
 ## Source and contributions
 
@@ -296,13 +362,14 @@ The generated checkout is under {config['repo']} in the output directory. Genera
 """.encode("utf-8")
 
 
-def materialize(output, platform, config):
+def materialize(output, platform, config, task):
     tag = config["tag"]
-    skill_tag = tag
+    demo = worked_example(platform, config, task)
     commit = PINS[tag]
     source = platform["source"]
-    skill_dir = f"skills/{config['skill']}" if config.get("skill") else None
-    skill_path = f"{skill_dir}/SKILL.md" if skill_dir else None
+    skill_dir = f"skills/{config['skill']}"
+    skill_path = f"{skill_dir}/SKILL.md"
+    example_dir = f"examples/verified/{platform['domain']}"
     catalog_tag = tag
     download = f"{REPOSITORY}/releases/download/{tag}"
     for asset in platform["release_assets"]:
@@ -332,6 +399,7 @@ def materialize(output, platform, config):
         "distribution": release,
         "platforms": [platform],
         "optional_skill": skill_path,
+        "worked_example": demo,
     }
     destination = output / config["repo"]
     manifest = {
@@ -339,16 +407,17 @@ def materialize(output, platform, config):
         "canonical_repository": REPOSITORY,
         "package": {"tag": tag, "commit": commit, "path": source},
         "catalog": {"tag": catalog_tag, "commit": PINS[catalog_tag], "path": "capabilities.json"},
+        "skill": {"tag": GUIDES, "commit": PINS[GUIDES], "path": skill_dir},
+        "example": {"tag": GUIDES, "commit": PINS[GUIDES], "path": example_dir, "catalog": "site/catalog.json"},
         "generator": {"path": "tools/build_domain_distributions.py", "sha256": digest(Path(__file__).read_bytes().replace(b"\r\n", b"\n"))},
         "files": {},
     }
     files = manifest["files"]
-    groups = [(tag, ("LICENSE", ".gitignore", ".gitattributes", source))]
-    required = [platform["readme"], platform["capability"], f"{source}/THIRD_PARTY_NOTICES.md"]
-    if skill_dir:
-        manifest["skill"] = {"tag": skill_tag, "commit": PINS[skill_tag], "path": skill_dir}
-        groups.append((skill_tag, (skill_dir,)))
-        required.append(skill_path)
+    groups = [(tag, ("LICENSE", ".gitignore", source)),
+              (GUIDES, (".gitattributes", "tools/try_workflow.py", example_dir, skill_dir))]
+    required = [platform["readme"], platform["capability"], f"{source}/THIRD_PARTY_NOTICES.md",
+                skill_path, "tools/try_workflow.py", f"{example_dir}/run.py", demo["guide"],
+                demo["receipt"], *demo["artifacts"]]
     for ref, paths in groups:
         for path, content, executable in tracked_files(PINS[ref], *paths):
             write_file(destination, path, content, executable)
@@ -356,8 +425,11 @@ def materialize(output, platform, config):
     for expected in required:
         if expected not in files:
             raise ValueError(f"Missing tagged file: {expected}")
+    for path, expected in demo["sha256"].items():
+        if path not in files or files[path]["sha256"] != expected:
+            raise ValueError(f"Example digest mismatch for {path}")
     for path, content in (
-        ("README.md", readme(platform, config, release, skill_path)),
+        ("README.md", readme(platform, config, release, skill_path, demo)),
         ("capabilities.json", json_bytes(index)),
     ):
         write_file(destination, path, content)
@@ -378,6 +450,8 @@ def main():
             if actual != expected:
                 raise ValueError(f"{tag} resolves to {actual}, expected {expected}")
         catalogs = {}
+        site = json.loads(git("show", f"{PINS[GUIDES]}:site/catalog.json"))
+        tasks = {item["domain"]: item for item in site["tasks"]}
         args.output.mkdir(parents=True)
         for domain in dict.fromkeys(args.domain or DOMAINS):
             config = DOMAINS[domain]
@@ -386,7 +460,7 @@ def main():
                 catalog = json.loads(git("show", f"{PINS[tag]}:capabilities.json"))
                 catalogs[tag] = {item["domain"]: item for item in catalog["platforms"]}
             platforms = catalogs[tag]
-            count = materialize(args.output, platforms[domain], config)
+            count = materialize(args.output, platforms[domain], config, tasks[domain])
             print(f"{config['repo']}: {count} files plus source manifest")
     except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")

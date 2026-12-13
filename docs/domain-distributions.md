@@ -12,7 +12,9 @@ Develop and review code in this monorepo. The [generator](../tools/build_domain_
 | --- | --- | --- |
 | All eight packages | alpha.9 | alpha.9 |
 
-The five optional Skill guides come from the same alpha.9 release as the packages. Earlier versions remain in Git history.
+All eight checkouts include an optional Skill, a Python launcher, a domain-specific example and its synthetic outputs from `skills-v0.1.3`. The same tag pins the site catalog used for the example and the Git attributes that preserve sample bytes. The package source and release assets still come from alpha.9.
+
+The local `capabilities.json` gives the relative paths and command arguments under `worked_example`. Start with `plan_argv` and `verify_sample_argv` from the checkout root. They need Python 3.12 and run offline. With permission to install dependencies, use `run_argv` and then `verify_argv` to recheck new outputs. The local receipt verifies file consistency. It cannot establish who ran an example.
 
 Each generated `source-manifest.json` records the canonical package, catalog and any included Skill commits, the generator digest and the digest of every copied or generated file except the manifest itself. The package code, tests and fixtures are copied without alteration. Source tags are verified against fixed commit IDs before generation. The output directory must be new, so generation cannot silently overwrite a checkout.
 
