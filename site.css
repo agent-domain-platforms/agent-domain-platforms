@@ -1,4 +1,7 @@
 html { color-scheme: light; }
+html[lang="ko"] article { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang="ko"] pre { white-space: pre-wrap; }
+html[lang="ko"] pre code { overflow-wrap: anywhere; }
 body { background: #f6f7f4; color: #232c27; font: 1rem/1.65 system-ui, sans-serif; margin: 0; }
 a { color: #155441; text-underline-offset: .18em; }
 a:focus-visible { outline: 2px solid #155441; outline-offset: 3px; }

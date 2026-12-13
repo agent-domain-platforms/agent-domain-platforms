@@ -4,6 +4,7 @@
 
 ## Task guides
 
+- [한국어 가이드 · 여덟 가지 작업과 오프라인 실행](https://agent-domain-platforms.github.io/agent-domain-platforms/ko/)
 - [Reflow a catalog table or edit two A4 product cards with Typst](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/)
 - [Edit four- or eight-shaft WIF drafts and search for shorter floats](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/)
 - [Check Sandy waistband height and export three skirt sizes](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/)
