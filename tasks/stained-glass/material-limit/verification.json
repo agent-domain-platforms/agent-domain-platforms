@@ -1,0 +1,120 @@
+{
+  "domain": "stained-glass",
+  "release": "v0.1.0-alpha.9",
+  "package_version": "0.1.0a5",
+  "synthetic": true,
+  "panel_mm": [
+    100,
+    60
+  ],
+  "seam_before_x_mm": 60,
+  "seam_after_x_mm": 80,
+  "limits_mm2": {
+    "amber": 4200,
+    "blue": 6000
+  },
+  "seam_only": {
+    "valid": false,
+    "violation": {
+      "area_mm2": 4800.0,
+      "code": "MATERIAL_AREA_LIMIT",
+      "material_id": "amber",
+      "maximum_mm2": 4200.0
+    }
+  },
+  "repair": {
+    "piece_id": "left",
+    "from_material": "amber",
+    "to_material": "blue",
+    "used_rejected_candidate_as_base": true,
+    "valid": true
+  },
+  "piece_areas_mm2": {
+    "left": 4800,
+    "right": 1200
+  },
+  "registered_material_areas_mm2": {
+    "amber": 0.0,
+    "blue": 6000.0
+  },
+  "outputs": {
+    "svg": {
+      "piece_material_ids": {
+        "left": "blue",
+        "right": "blue"
+      },
+      "shared_seam_metadata": [
+        {
+          "id": "seam-1",
+          "left_piece": "left",
+          "points_mm": [
+            [
+              80.0,
+              0
+            ],
+            [
+              80.0,
+              60
+            ]
+          ],
+          "right_piece": "right"
+        }
+      ],
+      "piece_areas_mm2": {
+        "left": 4800.0,
+        "right": 1200.0
+      },
+      "assigned_material_areas_mm2": {
+        "blue": 6000.0
+      }
+    },
+    "dxf": {
+      "piece_material_ids": {
+        "left": "blue",
+        "right": "blue"
+      },
+      "shared_seam_entities": [
+        {
+          "id": "seam-1",
+          "left_piece": "left",
+          "right_piece": "right",
+          "points_mm": [
+            [
+              80.0,
+              0.0
+            ],
+            [
+              80.0,
+              60.0
+            ]
+          ]
+        }
+      ],
+      "insunits": 4,
+      "piece_areas_mm2": {
+        "left": 4800.0,
+        "right": 1200.0
+      },
+      "assigned_material_areas_mm2": {
+        "blue": 6000.0
+      }
+    }
+  },
+  "artifacts": {
+    "svg": {
+      "path": "panel.svg",
+      "sha256": "652d9c64158027bc129b0df5836606b27ed01996d94a5b153f0834cb6b219371",
+      "reader": "stdlib_XML_and_independent_MLZ_parser"
+    },
+    "dxf": {
+      "path": "panel.dxf",
+      "sha256": "f15bd4ecd54ab2eb4ed6f40db072f94cf4fc5b8dc3619f316cd62d88341bfba6",
+      "reader": "stdlib_ASCII_DXF_group_code_parser"
+    }
+  },
+  "checks": {
+    "invalid_commit_refused": true,
+    "other_candidate_validation_refused": true,
+    "parent_and_fixture_preserved": true
+  }
+}

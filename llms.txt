@@ -45,9 +45,14 @@ Use the installed version check before opening a file. Read input limits and con
 
 ## Limits and edge cases
 
+- [How do I keep a card swap and new image when the copy overflows?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/)
+- [Which WIF bytes change when I fix a repeating float?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/)
 - [What happens when a six-pick repeat starts over?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/)
 - [Will the planned warp bouts cover all 72 ends?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/)
+- [Does the skirt stitching line still match the resized waistband?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/)
 - [Why can the scale box shrink when the page size stays the same?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/)
+- [Will longer label text fit without moving the barcode?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/)
+- [Can I keep the new seam when one glass color runs short?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/)
 
 ## Existing-tool examples
 

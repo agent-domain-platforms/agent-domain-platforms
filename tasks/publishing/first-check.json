@@ -47,5 +47,22 @@
   "inspect": "After init returns ok=true, inspect pagination.page_count and pagination.row_pages. On ok=false, use error.code and error.path or the row_id and field in error.diagnostics to correct the JSON copy. Retry init with a fresh operation_id.",
   "writes": "Creates a local catalog-preview workspace. A passing init stores revision 0 and its checked PDF in the workspace database. The input JSON stays unchanged.",
   "limit": "Use fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.",
-  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+  "fixed_card_input_check": {
+    "profile": "fixed-card-a4@2",
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/#inputs",
+    "cwd": "central repository root",
+    "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/check_input.py",
+    "argv_template": [
+      "python",
+      "examples/decisions/publishing/check_input.py",
+      "--input-dir",
+      "card-input"
+    ],
+    "requires": "Python environment with the Alpha 9 publishing package and Pillow",
+    "accept": "eligible_for_init",
+    "blocked": "blocked",
+    "writes_request_by_default": false,
+    "limit": "Use literal SKU-A and SKU-B with approved 700 × 300 RGB PNGs. The CLI checks layout."
+  }
 }

@@ -1,0 +1,63 @@
+{
+  "domain": "publishing",
+  "package_version": "0.1.0a5",
+  "release": "v0.1.0-alpha.9",
+  "ok": true,
+  "profile": "fixed-card-a4@2",
+  "validation_policy": "fixed-card-ink@1",
+  "fixture": "synthetic-catalog-slot-swap-1",
+  "rejected": {
+    "diagnostic": "DESCRIPTION_OVERFLOW",
+    "sku": "SKU-A",
+    "field": "description",
+    "slot_id": "card-B",
+    "input_length": 100,
+    "unbreakable_width_pt": 790.2,
+    "allowed_width_pt": 198.425,
+    "commit_error": "VALIDATION_FAILED"
+  },
+  "approved": {
+    "name": "데일리 샘플 컵",
+    "description": "손에 편하게 잡히는 샘플 컵입니다.",
+    "image": "sku-a-alt.png"
+  },
+  "before": {
+    "revision": 0,
+    "revision_id": "rev-91244d2091103e5305a821c6bdf1b9e9dbe355c5e710f37d67f5ec4920e8f642",
+    "artifact_id": "pdf-67bb120bd2ab5289e6fad3968847966a0ad36875e5bdd02fb958437d9db7a2c9",
+    "pdf_sha256": "67bb120bd2ab5289e6fad3968847966a0ad36875e5bdd02fb958437d9db7a2c9",
+    "file": "before.pdf",
+    "slot_assignments": {
+      "card-A": "SKU-A",
+      "card-B": "SKU-B"
+    },
+    "pages": 1,
+    "text_regions_checked": 10,
+    "source_rgb_images_checked": 2
+  },
+  "after": {
+    "revision": 1,
+    "revision_id": "rev-d4d2d09d3893df5645f4311e850bf5c81216ad85f8e0354668b622bbe49ea26e",
+    "artifact_id": "pdf-d5bb96af580e3f8e968b720d877a3ab301ca6341f1ed43a59c829cc52b48d0a7",
+    "pdf_sha256": "d5bb96af580e3f8e968b720d877a3ab301ca6341f1ed43a59c829cc52b48d0a7",
+    "file": "after.pdf",
+    "slot_assignments": {
+      "card-A": "SKU-B",
+      "card-B": "SKU-A"
+    },
+    "pages": 1,
+    "text_regions_checked": 10,
+    "source_rgb_images_checked": 2,
+    "candidate_sha256": "c83d192ceb3418a1b919cc251bfb1e5c9d0e06d806a6061103b9ea5280904bb0",
+    "validation_id": "val-03a0c854c88335270217faa1668f28512329f4145e5842770d29d16ac8f0c55d"
+  },
+  "checks": {
+    "prior_pdf_bytes_preserved": true,
+    "fallback_preserved_other_edits": true,
+    "untouched_card_translated_95_mm": true,
+    "validation_leaves_head_unchanged": true,
+    "exact_commit_retry_matches": true,
+    "export_matches_passing_validation": true,
+    "before_and_after_pdf_read_independently": true
+  }
+}

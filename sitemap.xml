@@ -55,12 +55,27 @@
     <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/</loc>
   </url>
   <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/</loc>
+  </url>
+  <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/</loc>
+  </url>
+  <url>
     <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/</loc>
   </url>
   <url>
     <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/</loc>
   </url>
   <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/</loc>
+  </url>
+  <url>
     <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/</loc>
+  </url>
+  <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/</loc>
+  </url>
+  <url>
+    <loc>https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/</loc>
   </url>
 </urlset>
