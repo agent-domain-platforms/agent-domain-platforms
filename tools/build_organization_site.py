@@ -1,7 +1,11 @@
 """Build the GitHub Pages site for the organization root."""
 
 import argparse
+import hashlib
+from html import escape
+import json
 from pathlib import Path
+import re
 
 
 OUTPUT = Path(__file__).resolve().parents[1] / "organization-site"
@@ -9,9 +13,11 @@ ORG = "agent-domain-platforms"
 ROOT = f"https://{ORG}.github.io/"
 SOURCE = f"https://github.com/{ORG}/"
 PORTAL = f"{ROOT}{ORG}/"
+DISCOVERY = ".well-known/agent-skills"
+SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
 DOMAINS = (
-    ("publishing", "publishing-pdf", "Publishing PDF", "Edit fixed product cards and check text fit."),
-    ("weaving", "weaving-wif", "Weaving WIF", "Edit four-shaft WIF drafts and check repeating floats."),
+    ("publishing", "publishing-pdf", "PDF catalogs", "Reflow product rows or check two A4 product cards in Typst."),
+    ("weaving", "weaving-wif", "Weaving drafts", "Edit four- or eight-shaft WIF drafts and check floats across repeat boundaries."),
     ("garment", "garment-patterns", "Garment patterns", "Regenerate FreeSewing Sandy patterns and check seams."),
     ("packaging", "packaging-labels", "Packaging labels", "Edit label copy and check PDF margins and EAN-13."),
     ("stained-glass", "stained-glass-design", "Stained-glass design", "Edit shared seams and check material areas."),
@@ -21,12 +27,58 @@ DOMAINS = (
 )
 
 
+def skill_files(tasks):
+    """Produce the single-file profile of the Agent Skills Discovery draft."""
+    files, skills = {}, []
+    for item in tasks:
+        name = item["optional_agent_skill"]["name"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
+            raise ValueError(f"Invalid skill name {name}")
+        path = OUTPUT.parent / "skills" / name / "SKILL.md"
+        if path.is_symlink() or path.parent.is_symlink() or set(path.parent.iterdir()) != {path}:
+            raise ValueError(f"Expected a single-file skill for {name}")
+        content = path.read_bytes().replace(b"\r\n", b"\n")
+        # This repository uses unquoted single-line metadata for each field.
+        header = re.match(r"---\nname: ([^\n]+)\ndescription: ([^\n]+)\nlicense: Apache-2.0\n---\n",
+                          content.decode("utf-8"))
+        if not header or header[1] != name or not 1 <= len(header[2].strip()) <= 1024:
+            raise ValueError(f"Unexpected skill header for {name}")
+        target = f"{DISCOVERY}/{name}/SKILL.md"
+        if target in files:
+            raise ValueError(f"Duplicate skill {name}")
+        files[target] = content
+        skills.append({
+            "name": name, "description": header[2], "type": "skill-md",
+            "url": ROOT + target, "digest": "sha256:" + hashlib.sha256(content).hexdigest(),
+        })
+    index = {"$schema": SCHEMA, "skills": skills}
+    files[f"{DISCOVERY}/index.json"] = (json.dumps(index, ensure_ascii=False, indent=2) + "\n").encode()
+    return files
+
+
 def build_files():
+    tasks = json.loads((OUTPUT.parent / "site/catalog.json").read_text(encoding="utf-8"))["tasks"]
+    domains = {t["domain"]: t for t in tasks}
+    if len(tasks) != len(DOMAINS) or set(domains) != {row[0] for row in DOMAINS}:
+        raise ValueError("The task portal and organization domain list must agree")
+    guides = skill_files(tasks)
+    index_url = f"{ROOT}{DISCOVERY}/index.json"
+    lines = [
+        "# Agent Domain Platforms", "",
+        "> Eight experimental command-line libraries for local file workflows.", "",
+        f"- [Agent Skills Discovery index]({index_url})",
+        f"- [CLI versions, supported inputs, commands and checked examples]({PORTAL}catalog.json)",
+        f"- [Task guides and existing-tool examples]({PORTAL}llms.txt)", "",
+        "## Check your inputs", "",
+        *(f"- [{t['title']}]({t['first_check']['json_url']})" for t in tasks),
+        "", "Review each guide, its limits and side effects before choosing a tool.", "",
+    ]
     entries = "\n".join(
         f"""    <li>
       <h2>{title}</h2>
       <p>{description}</p>
-      <p><a href="{SOURCE}{repo}">{title} source</a> · <a href="{PORTAL}tasks/{domain}/">{title} task guide</a></p>
+      <p><a href="{PORTAL}tasks/{domain}/#example">{escape(domains[domain]["worked_example"]["question"])}</a></p>
+      <p><a href="{PORTAL}tasks/{domain}/#your-files">Check your inputs</a> · <a href="{SOURCE}{repo}">Source</a> · <a href="/{DISCOVERY}/{domains[domain]['optional_agent_skill']['name']}/SKILL.md">Skill guide</a></p>
     </li>"""
         for domain, repo, title, description in DOMAINS
     )
@@ -38,6 +90,7 @@ def build_files():
   <title>Agent Domain Platforms | Organization</title>
   <meta name="description" content="Source code and task guides for eight open-source domain libraries.">
   <link rel="canonical" href="{ROOT}">
+  <link rel="alternate" type="application/json" href="{index_url}" title="Agent Skills Discovery">
   <style>
     body {{ font: 1rem/1.6 system-ui, sans-serif; color: #18302a; background: #f8fbf9; margin: 0; }}
     main {{ box-sizing: border-box; max-width: 47rem; margin: auto; padding: 2rem 1.25rem; }}
@@ -54,7 +107,8 @@ def build_files():
 <main>
   <h1>Agent Domain Platforms</h1>
   <p>Eight open-source libraries for agents that edit, validate, and export files in specific domains.</p>
-  <p>These experimental alpha releases support limited input formats and operations. Each task guide lists the supported profile, prerequisites, and release archive.</p>
+  <p>Each experimental alpha has a checked example with synthetic inputs. See the result, check the input limits and review the commands before installing.</p>
+  <p><a href="{index_url}">Skill index (JSON)</a> · <a href="{PORTAL}catalog.json">Task catalog (JSON)</a> · <a href="/llms.txt">Agent reading list</a></p>
   <ul>
 {entries}
   </ul>
@@ -64,6 +118,8 @@ def build_files():
 </html>
 """
     return {
+        **guides,
+        "llms.txt": "\n".join(lines).encode("utf-8"),
         ".nojekyll": b"",
         "index.html": html.encode("utf-8"),
         "robots.txt": (
@@ -86,7 +142,15 @@ def main():
 
     if OUTPUT.is_symlink() or (OUTPUT.exists() and not OUTPUT.is_dir()):
         parser.exit(1, f"{OUTPUT.name} must be a directory.\n")
-    actual = {path.name: path for path in OUTPUT.iterdir()} if OUTPUT.exists() else {}
+    actual = {}
+    allowed_dirs = {part for key in expected for part in Path(key).parents}
+    for path in OUTPUT.rglob("*"):
+        relative = path.relative_to(OUTPUT)
+        if path.is_symlink():
+            parser.exit(1, f"Refusing linked output {relative}\n")
+        if path.is_dir() and relative in allowed_dirs:
+            continue
+        actual[relative.as_posix()] = path
     extra = sorted(actual.keys() - expected.keys())
     if extra:
         parser.exit(1, f"Unexpected entries in {OUTPUT.name}: {', '.join(extra)}\n")
@@ -103,6 +167,7 @@ def main():
 
     OUTPUT.mkdir(exist_ok=True)
     for name, data in expected.items():
+        (OUTPUT / name).parent.mkdir(parents=True, exist_ok=True)
         (OUTPUT / name).write_bytes(data)
     print(f"Generated {len(expected)} files in {OUTPUT.name}/.")
 

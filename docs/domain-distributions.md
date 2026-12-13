@@ -36,6 +36,20 @@ Deploy the contents of `organization-site/` as the organization Pages repository
 
 `tools/notify_indexnow.py` is an optional, dry-run-by-default submission helper. No IndexNow submission was made in this change: the command preparing its public ownership proof was blocked by automatic approval review. Sitemap publication and anonymous accessibility are recorded separately from submission or search visibility.
 
+## Listing skills from the organization domain
+
+The [organization index](https://agent-domain-platforms.github.io/.well-known/agent-skills/index.json) follows the single-file format in the [Agent Skills Discovery draft](https://github.com/cloudflare/agent-skills-discovery-rfc). It lists the eight optional guides with HTTPS locations and SHA-256 digests. The [root reading list](https://agent-domain-platforms.github.io/llms.txt) links to input limits, version checks and example results.
+
+With the [skills CLI](https://github.com/vercel-labs/skills) available, list the guides from the organization domain without installing them.
+
+```sh
+skills add https://agent-domain-platforms.github.io/ --list
+```
+
+Inspect the matching guide and verify its bytes against the published digest. The [task catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json) links to versioned guides and package archives. A domain-based lookup starts with a known address and cannot measure discovery from a task alone.
+
+Regenerate the project portal before running the organization generator. Publish the complete organization tree, including its hidden directories and `.nojekyll`. Check the index and each served guide against the expected digests. A skill that needs additional files requires a different distribution format.
+
 ## Measuring the outcome
 
 The [unassisted retest protocol](unassisted-discovery-protocol-2026-12-10.json) supplies only the task and neutral public-research instructions to fresh Agents. Names, search terms, recommended channels and candidate links are not supplied. Maintainer diagnostics, registration requests, indexing receipts and successful installations are not counted as autonomous discovery or selection.

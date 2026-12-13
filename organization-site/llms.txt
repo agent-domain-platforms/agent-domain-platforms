@@ -1,0 +1,20 @@
+# Agent Domain Platforms
+
+> Eight experimental command-line libraries for local file workflows.
+
+- [Agent Skills Discovery index](https://agent-domain-platforms.github.io/.well-known/agent-skills/index.json)
+- [CLI versions, supported inputs, commands and checked examples](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json)
+- [Task guides and existing-tool examples](https://agent-domain-platforms.github.io/agent-domain-platforms/llms.txt)
+
+## Check your inputs
+
+- [Reflow a catalog table or edit two A4 product cards with Typst](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json)
+- [Edit four- or eight-shaft WIF drafts and search for shorter floats](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json)
+- [Check Sandy waistband height and export three skirt sizes](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json)
+- [Inspect EAN-13 quiet zones and generate two approved SKU labels](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json)
+- [Inspect vector PDF paths and split rectangular stained-glass pieces](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json)
+- [Audit a quilt cutting list and fabric yardage by size](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json)
+- [Retime Korean and English SRT subtitles after video cuts](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json)
+- [Compare an MVR lighting design with a DMX patch CSV](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json)
+
+Review each guide, its limits and side effects before choosing a tool.

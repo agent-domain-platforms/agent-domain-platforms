@@ -1,0 +1,17 @@
+---
+name: retime-srt-cuts
+description: Retime independently segmented Korean and English SRTs after known video deletions and review cues crossing cuts before export. Also diagnose timing differences from manually matched SRT passages. Use a different route for translation, audio alignment, automatic cue matching, or reordered edits.
+license: Apache-2.0
+---
+
+# Retime subtitle tracks after cuts
+
+Use the user's chosen tool. If `adp-subtitles` fits and installation is needed, use Python 3.11+ and install the [Alpha 9 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl) in an approved environment after comparing its SHA-256 with [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS). Use `adp-subtitles capabilities` and the [pinned CLI contract](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/src/agent_domain_subtitles/capabilities.json) to confirm the version and arguments.
+
+- Pass two UTF-8 SRTs and ordered, non-overlapping `[start_ms, end_ms)` deletions on the original clock to `propose --ko … --en … --cuts …`. For Premiere CMX 3600, `import-edl` requires one source, video-only straight cuts, 25 fps non-drop, matching reel and clip name, and explicit source and record bounds. Pass its `/result/cuts` array as JSON to `propose --cuts`. JSON cuts have no 25 fps requirement. See the [pinned CLI guide](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/README.md).
+- In one `--state` workspace, read `/result/rows` and `/result/pending`. Obtain an authorized `keep` or `drop` for each boundary. Pass `/result/candidate_id` to `resolve --candidate` with `--decisions`, then `validate` the returned candidate. Commit only if `/result/valid` is `true`, using that candidate and its `/result/validation_id`. On `STALE_REVISION`, start a new proposal with `--base-revision` from `status` at `/result/current_revision`.
+- Retry the exact command with the original `--request-id` and payload. Compare the parsed commit result with `/result/result` from `status --request`. Export using `/result/revision_id` to a local directory with hard-link support. Verify the ZIP using `/result/artifact_id`. Check `/result/verified` and read back `ko.srt`, `en.srt` and `review.json`.
+
+`diagnose-timing` uses manually paired cue ranges. Treat `/result/classification` of `hold` as inconclusive and preserve both files. Diagnostics do not apply timing changes.
+
+The [optional four-cut example](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/subtitles) has six pending boundaries and verifies both exported tracks.
