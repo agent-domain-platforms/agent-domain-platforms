@@ -209,6 +209,17 @@ def write_task(platform, skill_ref):
         }
     notes = observed_checks.build_notes(domain, BASE, render_guide, page, write)
     links = "".join(f'<li><a href="{escape(n["url"])}">{escape(n["title"])}</a></li>' for n in notes)
+    if domain == "publishing":
+        cards = next(n["url"] for n in notes if n["url"].endswith("/card-overflow/"))
+        intake["fixed_card_input_check"] = {
+            "profile": "fixed-card-a4@2", "guide": cards + "#inputs", "cwd": "central repository root",
+            "script": github_file("examples/decisions/publishing/check_input.py"),
+            "argv_template": ["python", "examples/decisions/publishing/check_input.py", "--input-dir", "card-input"],
+            "requires": "Python environment with the Alpha 9 publishing package and Pillow",
+            "accept": "eligible_for_init", "blocked": "blocked", "writes_request_by_default": False,
+            "limit": "Use literal SKU-A and SKU-B with approved 700 × 300 RGB PNGs. The CLI checks layout.",
+        }
+        links += f'<li><a href="{cards}#inputs">Check two product rows and their approved images</a></li>'
     write(f"tasks/{domain}/first-check.json", json_text(intake) + "\n")
     write(f"tasks/{domain}/result.json", json_text(evidence) + "\n")
     body = "\n".join(filter(None, (

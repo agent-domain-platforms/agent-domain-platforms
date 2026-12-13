@@ -79,8 +79,86 @@ def scale_diagram(data):
 </figure>"""
 
 
+# These notes use the same measurements as the reproducible examples. A receipt
+# describes one synthetic run. It never stands for an external user's work.
+RECOVERY = {
+    "publishing": ("How do I keep a card swap and new image when the copy overflows?", "card-overflow"),
+    "weaving": ("Which WIF bytes change when I fix a repeating float?", "preserve-wif"),
+    "garment": ("Does the skirt stitching line still match the resized waistband?", "waist-seam"),
+    "packaging": ("Will longer label text fit without moving the barcode?", "label-fit"),
+    "stained-glass": ("Can I keep the new seam when one glass color runs short?", "material-limit"),
+}
+
+
+def measurement_summary(domain, record):
+    if domain == "publishing":
+        fail = record["rejected"]
+        if not record["ok"] or not all(record["checks"].values()):
+            raise ValueError("Check the card measurements")
+        return (("Line width", f'{fail["unbreakable_width_pt"]:g} pt'),
+                ("Available", f'{fail["allowed_width_pt"]:.3f} pt'),
+                ("Shorter copy", "Swap kept"))
+    if domain == "weaving":
+        if not all(record["checks"].values()):
+            raise ValueError("Check the WIF receipt")
+        after = record["after"]
+        return (("Failed treadle", str(after["rejected_treadle"])),
+                ("Passing treadle", str(after["treadle"])),
+                ("Longest float", f'{after["max_float_crossings"]} crossings'))
+    if domain == "garment":
+        after = record["after"]
+        return (("Skirt in JSON", f'{after["skirt_waist_json_mm"]:.3f} mm'),
+                ("Skirt in SVG", f'{after["skirt_waist_svg_mm"]:.3f} mm'),
+                ("Band", f'{after["waistband_attachment_mm"]:g} mm'))
+    if domain == "packaging":
+        orig, final = record["original_size_trial"], record["accepted"]
+        if orig["validation"] != "fail" or final["validation"] != "pass":
+            raise ValueError("Check the label measurements")
+        return (("Right edge before", f'{orig["pdf_glyph_bbox_mm"][2]:.3f} mm'),
+                ("Maximum", f'{record["safe_bbox_mm"][2]:.3f} mm'),
+                ("Right edge after", f'{final["pdf_glyph_bbox_mm"][2]:.3f} mm'))
+    if domain == "stained-glass":
+        return (("Left piece", f'{record["piece_areas_mm2"]["left"]:,} mm²'),
+                ("Amber limit", f'{record["limits_mm2"]["amber"]:,} mm²'),
+                ("Final seam", f'x = {record["seam_after_x_mm"]} mm'))
+    raise ValueError(domain)
+
+
+def build_recovery(domain, base, render_guide, page, write):
+    title, slug = RECOVERY[domain]
+    folder = Path("examples/decisions") / domain
+    path = f"tasks/{domain}/{slug}/"
+    url = base + path
+    name, body = render_guide(folder / "README.md")
+    file = folder / "public-result.json"
+    if domain == "weaving":
+        file = Path("examples/verified/weaving/sample/workflow-result.json")
+    proof = (ROOT / file).read_bytes()
+    metrics = measurement_summary(domain, json.loads(proof))
+    items = "".join(f"<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>" for label, value in metrics)
+    companion = ""
+    action = ""
+    if domain == "publishing":
+        heading, guide = render_guide(folder / "fit.md")
+        companion = f'<section id="inputs"><h2>{escape(heading)}</h2>{guide}</section>'
+        action = '<a href="#inputs">Check my product data and images</a> · '
+    content = f"""<article class="measurement">
+<p class="eyebrow">Alpha 9 · Synthetic input · {escape(domain)}</p>
+<h1>{escape(title)}</h1>
+<dl class="readings">{items}</dl>
+<p>{action}<a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
+{body}
+{companion}
+<p><a href="../#your-files">Check your own inputs</a> · <a href="../">All {escape(domain)} workflows</a></p>
+</article>"""
+    write(path + "index.html", page(title, name, url, content, "../../../"))
+    write(path + "verification.json", proof)
+    return {"title": title, "url": url, "input_kind": "synthetic", "evidence_url": url + "verification.json",
+            "files": [{"url": url + "verification.json", "sha256": hashlib.sha256(proof).hexdigest()}]}
+
+
 def build_notes(domain, base, render_guide, page, write):
-    notes = []
+    notes = [build_recovery(domain, base, render_guide, page, write)] if domain in RECOVERY else []
     for slug, title in NOTES.get(domain, {}).items():
         root = Path("docs/first-checks") / f"{domain}-{slug}"
         path = f"tasks/{domain}/{slug}/"
@@ -114,7 +192,11 @@ def build_notes(domain, base, render_guide, page, write):
     return notes
 
 
-STYLE = """.reading { margin: 1.5rem 0; padding: clamp(.7rem,3vw,1.4rem); background: #e9efea; border-radius: .65rem; }
+STYLE = """.readings { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+.readings div { padding: .85rem 1rem; background: #e7efe9; color: #1c483c; border-radius: .6rem; }
+.readings dt { font-size: .9rem; }
+.readings dd { margin: .15rem 0 0; font-size: 1.26rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.reading { margin: 1.5rem 0; padding: clamp(.7rem,3vw,1.4rem); background: #e9efea; border-radius: .65rem; }
 .reading figcaption { font-weight: 650; }
 .reading p { margin-bottom: .4rem; }
 .crossings, .bouts, .scale { display: flex; list-style: none; margin: 1rem 0; padding: 0; text-align: center; gap: 3px; }

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I keep a card swap and new image when the copy overflows?</title>
+<meta name="description" content="Update approved copy and an image, swap the cards, and recover from overflow">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../../">Agent Domain Platforms</a>
+  <a href="../../../catalog.json">JSON catalog</a>
+  <a href="../../../discovery/">Find and install</a>
+  <a href="../../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article class="measurement">
+<p class="eyebrow">Alpha 9 · Synthetic input · publishing</p>
+<h1>How do I keep a card swap and new image when the copy overflows?</h1>
+<dl class="readings"><div><dt>Line width</dt><dd>790.2 pt</dd></div><div><dt>Available</dt><dd>198.425 pt</dd></div><div><dt>Shorter copy</dt><dd>Swap kept</dd></div></dl>
+<p><a href="#inputs">Check my product data and images</a> · <a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
+<p>In the released synthetic example, a 100-character description exceeded the right card's text width. Replacing just that description with the approved fallback preserved the approved name, alternate PNG and card swap. The final PDF puts SKU-B on the left and SKU-A on the right.</p>
+<h2>When this workflow fits</h2>
+<p>Use <code>fixed-card-a4@2</code> for version-1 structured product JSON with <code>SKU-A</code> followed by <code>SKU-B</code>, two fixed slots on one A4 page, and separately approved 700 × 300 RGB PNGs. The published <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/examples/slot-swap-task.json">slot-swap fixture</a> provides the exact preferred and fallback text, replacement name, alternate image ID, and approval condition. The built-in example registers and approves the existing synthetic PNGs. For custom data, register PNG bytes and hashes and use the SKU's <code>approved_assets</code> entry.</p>
+<p>This workflow does not convert image formats or resize assets. Choose a different workflow for arbitrary SKU sets, arbitrary layouts, existing PDFs or InDesign sources. The checks here cover digital output for the supplied fixture. Print certification and external adoption were not measured.</p>
+<h2>Try your own fixed cards</h2>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/fit.md">Check the product JSON and approved images locally</a> before creating a project. This checks input structure. The CLI renders the cards and decides whether their contents fit.</p>
+<h2>Reproduce</h2>
+<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md#install-locally">tagged publishing setup</a>. This run used the Alpha 9 wheel for <code>0.1.0a5</code>, Python 3.12, Typst CLI 0.15.1 and the pinned Noto Sans KR font in <code>ADP_FONT_DIR</code>. Run in the same environment as the installed CLI so Python can use its existing PDF inspection dependencies. The script reads the tagged example, assets and independent test oracle from the package checkout.</p>
+<p>Run from the root of the central repository at <code>skills-v0.1.4</code> with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/reproduce.py">reproduction script</a>. Start with an unused output directory.</p>
+<pre><code class="language-sh">adp-publishing --version
+python -B examples/decisions/publishing/reproduce.py --package packages/publishing --out trial-publishing-cards
+</code></pre>
+<p>The script writes <code>before.pdf</code>, <code>after.pdf</code> and <code>public-result.json</code> beneath the output directory. Its working database is temporary. The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/public-result.json">recorded result</a> includes the expected fields, artifact hashes and checks. The command requires no network access after setup.</p>
+<h2>Observed sequence and checks</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What to check</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inspect and stage</td>
+<td>From <code>init --example</code>, inspect <code>approved_assets</code>. Use <code>reference.request_field</code> and <code>reference.id</code> to patch the approved name, image and preferred description, then swap the complete cards.</td>
+<td>The original PDF was one A4 page with SKU-A left and SKU-B right. The edit candidate used the registered <code>sku-a-alt.png</code>.</td>
+</tr>
+<tr>
+<td>Reject overflow</td>
+<td>Validate the swapped candidate and read <code>diagnostics[].code</code>, <code>sku</code>, <code>field</code> and <code>slot_id</code>. A failing validation cannot authorize a commit.</td>
+<td><code>DESCRIPTION_OVERFLOW</code> identified <code>SKU-A.description</code> in <code>card-B</code>. The 100 W characters measured 790.2 pt against 198.425 pt available. Commit returned <code>VALIDATION_FAILED</code>. The head and re-exported revision 0 PDF were unchanged.</td>
+</tr>
+<tr>
+<td>Repair and validate</td>
+<td>Patch only the description from the failed swapped candidate using its candidate reference. Validate the repaired candidate. Check <code>passed</code>, <code>validation_policy</code>, <code>candidate_sha256</code>, <code>slot_assignments</code> and <code>artifact_id</code>.</td>
+<td>The fallback passed <code>fixed-card-ink@1</code>. The name, alternate PNG and swap were still in the candidate. The committed head was still revision 0.</td>
+</tr>
+<tr>
+<td>Commit and export</td>
+<td>Submit the exact <code>candidate_id</code> and its passing <code>validation_id</code> to <code>commit</code>. Pass the committed <code>revision_id</code> to <code>export</code> and compare its <code>artifact_id</code> and <code>sha256</code> with the checked PDF.</td>
+<td>Commit advanced to revision 1 once. An exact retry returned the saved receipt. The exported bytes matched the passing validation. A fresh export of revision 0 still matched the original bytes.</td>
+</tr>
+<tr>
+<td>Read back the PDFs</td>
+<td>Verify the actual slot text and compare decoded RGB samples with the original PNG assets. Check paint containment separately from the CLI's geometry evidence.</td>
+<td>Both PDFs had one A4 page. Each passed checks for 10 text regions and 2 source images. SKU-B's glyphs and image retained their card-relative placement after a 95 mm shift. SKU-A retained its original price and specification.</td>
+</tr>
+</tbody>
+</table>
+<p>The final PDF SHA-256 was <code>d5bb96af580e3f8e968b720d877a3ab301ca6341f1ed43a59c829cc52b48d0a7</code>. It matched the published <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha4-consumer-results.md">Alpha 4 fixture result</a>. The current run rechecked the same path with the Alpha 9 wheel. The independent reader uses PDF text extraction, 576 dpi field raster checks and decoded image pixels. Its raster comparison allows one sampling pixel, 0.125 pt. The product's glyph-coordinate allowance is 0.005 pt.</p>
+<section id="inputs"><h2>Can Alpha 9 use my fixed-card inputs?</h2><p>Use this local check when you already have two product rows, approved copy, and the PNGs cleared for each SKU. It checks the <code>fixed-card-a4@2</code> inputs used by Alpha 9 (<code>agent-domain-publishing</code> 0.1.0a5). Use the Python environment where that release is installed so the check can use its Pillow dependency. The check runs offline and reads from one local folder.</p>
+<h2>Prepare the input folder</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Required contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>document.json</code></td>
+<td>UTF-8 JSON with <code>"schema_version": 1</code> and a <code>products</code> list of exactly two rows, <code>SKU-A</code> first and <code>SKU-B</code> second. Each row contains the six strings <code>sku</code>, <code>name</code>, <code>price</code>, <code>spec</code>, <code>description</code>, and <code>image</code>. Use approved copy, a quoted price in whole KRW digits such as <code>"14900"</code>, and the selected PNG basename in <code>image</code>.</td>
+</tr>
+<tr>
+<td><code>approved-assets.json</code></td>
+<td>Explicit approval for both SKUs. For example, <code>{"SKU-A":["sku-a.png","sku-a-alt.png"],"SKU-B":["sku-b.png"]}</code>. Each SKU can instead use an object mapping each approved basename to its lowercase SHA-256. Include the selected image in its SKU's approvals.</td>
+</tr>
+<tr>
+<td>Approved PNGs</td>
+<td>Put each listed image directly in the same folder. The combined approvals must reference 2–16 distinct files. Each must be a single-frame 700 × 300 pixel RGB PNG of at most 8 MiB. Use lowercase letters, digits, hyphens, and underscores in basenames. Start with a letter or digit. The check rejects path components, links, and malformed PNGs.</td>
+</tr>
+</tbody>
+</table>
+<p>The two SKU strings are printed on the cards. Choose another workflow for different product IDs, table profiles, or editing an existing PDF. Supply approved PNGs that already match the profile. The checker preserves the text, SKUs, and image bytes. It reads only the two named JSON files and approved basenames. Each JSON file can be up to 1 MiB, and the assembled request must fit the CLI's 48 MiB limit. Use a folder under your control while the check runs.</p>
+<h2>Check, then try the actual CLI</h2>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/check_input.py">input checker</a> and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/test_input.py">test script</a>. Run the check from the central repository root with your prepared folder at <code>card-input</code>.</p>
+<pre><code class="language-sh">python examples/decisions/publishing/check_input.py --input-dir ./card-input
+</code></pre>
+<p><code>decision: "eligible_for_init"</code> means the local input checks passed. Exit 1 returns <code>decision: "blocked"</code> and the first blocking code and field under <code>reasons</code>. Exit 2 indicates invalid arguments. An <code>/assets/&lt;index&gt;</code> location refers to the zero-based index in the sorted set of approved basenames. The report omits input values, filenames supplied by the caller, image bytes, and local paths.</p>
+<p>To build a local request and run the release's actual fit check, use a fresh request filename and state location. Install Typst 0.15.1 and configure the pinned Noto Sans KR font directory as described in the tagged package guide. The request directory must support same-directory hard links so the checker can write a complete request without replacing another file. Keep the request and state in a private directory. The request contains the original product values and base64-encoded PNG bytes. Windows file permissions follow the destination directory. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md#install-locally">Tagged publishing guide</a></p>
+<pre><code class="language-sh">python examples/decisions/publishing/check_input.py --input-dir ./card-input --emit-request ./card-init.private.json
+adp-publishing --state ./card-local-check init --request ./card-init.private.json
+adp-publishing --state ./card-local-check inspect
+</code></pre>
+<p>Run <code>init</code> after <code>request_written: true</code>. A successful <code>init</code> establishes revision 0. For <code>INITIAL_VALIDATION_FAILED</code>, read <code>error.diagnostics</code> locally and use approved replacement copy if appropriate. A failed initialization can leave local state files. <code>inspect</code> returns <code>NOT_INITIALIZED</code> when no revision was committed. The CLI makes the final determination for this profile, including actual layout and overflow. Inspect the result before publication.</p>
+<h2>Reproduce with bundled synthetic inputs</h2>
+<p>With the same installed Python and CLI on <code>PATH</code>, run this from the repository root. The output directory must be new. The test copies the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/publishing/src/agent_domain_publishing/resources/example.json">bundled synthetic product rows</a> and their images and checks both acceptance and refusal. It also sends a structurally eligible long description to the CLI and expects <code>DESCRIPTION_OVERFLOW</code>.</p>
+<pre><code class="language-sh">python -B -O examples/decisions/publishing/test_input.py --package packages/publishing --out trial-card-fit
+</code></pre></section>
+<p><a href="../#your-files">Check your own inputs</a> · <a href="../">All publishing workflows</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../../llms.txt">Plain-text index</a>
+  <a href="../../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

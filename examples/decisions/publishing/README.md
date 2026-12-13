@@ -8,6 +8,10 @@ Use `fixed-card-a4@2` for version-1 structured product JSON with `SKU-A` followe
 
 This workflow does not convert image formats or resize assets. Choose a different workflow for arbitrary SKU sets, arbitrary layouts, existing PDFs or InDesign sources. The checks here cover digital output for the supplied fixture. Print certification and external adoption were not measured.
 
+## Try your own fixed cards
+
+[Check the product JSON and approved images locally](fit.md) before creating a project. This checks input structure. The CLI renders the cards and decides whether their contents fit.
+
 ## Reproduce
 
 Use the [tagged publishing setup](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md#install-locally). This run used the Alpha 9 wheel for `0.1.0a5`, Python 3.12, Typst CLI 0.15.1 and the pinned Noto Sans KR font in `ADP_FONT_DIR`. Run in the same environment as the installed CLI so Python can use its existing PDF inspection dependencies. The script reads the tagged example, assets and independent test oracle from the package checkout.

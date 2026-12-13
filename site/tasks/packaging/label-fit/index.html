@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will longer label text fit without moving the barcode?</title>
+<meta name="description" content="Verify longer copy on an editable EAN-13 label">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../../">Agent Domain Platforms</a>
+  <a href="../../../catalog.json">JSON catalog</a>
+  <a href="../../../discovery/">Find and install</a>
+  <a href="../../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article class="measurement">
+<p class="eyebrow">Alpha 9 · Synthetic input · packaging</p>
+<h1>Will longer label text fit without moving the barcode?</h1>
+<dl class="readings"><div><dt>Right edge before</dt><dd>110.345 mm</dd></div><div><dt>Maximum</dt><dd>106.000 mm</dd></div><div><dt>Right edge after</dt><dd>98.743 mm</dd></div></dl>
+<p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
+<p>On the Alpha 9 packaging build (<code>0.1.0a4</code>), the approved line overflowed at its original 5.0 mm size and passed at 4.25 mm with its original anchor. A later overflowing candidate could not replace the confirmed proof.</p>
+<p>The tagged synthetic work order supplies the exact text, one 120 × 100 mm SVG, an approved EAN-13, and a 4.25 mm minimum. The reproduction writes the stated minimum to <code>copy[].min_font_size_mm</code> in a new copy of ApprovalSpec. The same approval applies throughout this job. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/packaging/examples/consumer">Tagged work order and inputs</a></p>
+<h2>What changed</h2>
+<table>
+<thead>
+<tr>
+<th>Trial for <code>BOTANICAL HAND SOAP REFILL</code></th>
+<th>Actual PDF evidence and outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original 5.0 mm</td>
+<td>The rightmost glyph ink reached x=110.345 mm against the safe right edge of 106 mm. Validation returned <code>fail</code> with <code>TEXT_UNSAFE</code>.</td>
+</tr>
+<tr>
+<td>4.0 mm</td>
+<td>The SVG and PDF both returned <code>FONT_TOO_SMALL</code> against the approved 4.25 mm floor.</td>
+</tr>
+<tr>
+<td>Caller-selected 4.25 mm</td>
+<td>The PDF ink bounds were [33.310, 24.902, 98.743, 28.047] mm. The nominal effective PDF font size was 4.2500005 mm. The CLI returned <code>pass</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The same accepted one-page PDF was read independently with PyMuPDF. Its Helvetica span ran from [33.000, 23.431] to [98.892, 29.271] mm at the original (33, 28) mm anchor. Span extents and PDFium glyph ink bounds describe different geometries. ZXing-C++ read <code>2345678901234</code> from the 600 dpi PyMuPDF raster of the approved barcode region. At 300 dpi, the pixels outside the product field were identical before and after. The comparison covers the quantity, barcode, and unmasked parts of the dieline and background.</p>
+<p>After confirming the 4.25 mm proof, the reproduction set the same approved line back to 5.0 mm in a new candidate and rendered it again. Validation failed and <code>commit</code> returned <code>VALIDATION_FAILED</code>. The earlier confirmed revision and PDF SHA-256 remained identical. Discarding the failed candidate restored the confirmed revision as the active one. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/packaging/public-result.json">Machine-readable result</a></p>
+<h2>Reproduce and decide</h2>
+<p>Use the installed packaging CLI from the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">pinned Alpha 9 distribution</a> and a Python 3.12 environment with PyMuPDF, Pillow and <code>zxing-cpp</code> available for the independent readback. From the root of the central repository at <code>skills-v0.1.4</code>, run the PowerShell example in a fresh output folder.</p>
+<pre><code class="language-powershell">$cli = (Get-Command adp-packaging -CommandType Application).Source
+&amp; $cli describe
+python examples/decisions/packaging/reproduce.py --repo . --cli $cli --out label-fit-trial
+</code></pre>
+<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/packaging/reproduce.py">reproduction script</a> uses the exact approved line from the fixture. The CLI sequence to adapt to a supported input is:</p>
+<ol>
+<li><code>init --svg INPUT.svg --spec APPROVAL.json --operation-id import</code>. Call <code>inspect --revision REV</code> and read <code>objects.copy_fields</code> for <code>x_mm</code>, <code>y_mm</code> and <code>font_size_mm</code>. Use the work order's minimum in <code>copy[].min_font_size_mm</code>.</li>
+<li><code>patch --base-revision REV --field product --text "BOTANICAL HAND SOAP REFILL" --operation-id approved-copy</code>. Use the returned revision in <code>export --revision REV --operation-id pdf-long</code> and <code>validate --revision REV --artifact ARTIFACT --operation-id check-long</code>. Read <code>result.status</code>, even when validation exits zero. For overflow read <code>issues[].bbox_mm</code> and <code>pdf.observations.safe_bbox_mm</code>.</li>
+<li>Choose a size outside the CLI. For this start-aligned line, a horizontal trial ceiling is <code>5.0 × (106 − 33) / (110.345 − 33) ≈ 4.72 mm</code>. This estimates right-edge fit at a fixed anchor, so the caller still checks the complete box after rendering. Here the caller chose the approved 4.25 mm floor as the trial. Use <code>patch --base-revision REV --field product --font-size-mm 4.25 --operation-id fit-copy</code> with no coordinate flags. Export and validate its new revision and artifact, with fresh operation IDs.</li>
+<li>Read <code>pdf.observations.text[].bbox_mm</code> and <code>font_size_check</code> for the selected field and <code>pdf.observations.barcode_decoding.decoded</code> for the rendered crop. Confirm with <code>commit --revision REV --validation CHECK --operation-id confirm</code> only after <code>result.status=pass</code>. Use <code>status</code> to verify the confirmed revision before and after a failed candidate.</li>
+</ol>
+<p>Pass <code>--state DIRECTORY</code> before each stateful command and use that same state directory throughout. Revision, artifact and validation IDs come from the preceding JSON responses. The CLI provides explicit edits and validation evidence. It has no automatic font-size search or guarantee that any allowed size fits. If the line still fails at the approved minimum, ask for approved wording or a layout change.</p>
+<h2>Profile limits</h2>
+<p>Use one self-contained SVG in millimetres, one axis-aligned rounded rectangular cut path, ordinary editable Helvetica and an external ApprovalSpec v1. The package renders its supported SVG subset with svglib and ReportLab, and its validator binds the PDF generated from the exact source revision. Unsupported fonts or transforms, outlined or hidden copy, and arbitrary external or multi-page PDFs require a different workflow. The font floor measures effective em size, while legibility depends on more than glyph bounds. The barcode result is a digital decode inside the declared region at the configured resolution. Quiet-zone measurement is a separately enabled rule and was outside this fitting trial, as were physical print grade, GS1 allocation, and production approval.</p>
+
+<p><a href="../#your-files">Check your own inputs</a> · <a href="../">All packaging workflows</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../../llms.txt">Plain-text index</a>
+  <a href="../../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

@@ -47,6 +47,10 @@ pre code { overflow-wrap: normal; }
 .own li + li { margin-top: .45rem; }
 .own a, .own summary { text-underline-offset: .18em; }
 .own summary:focus-visible { outline: 2px solid #155441; outline-offset: 3px; }
+.readings { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+.readings div { padding: .85rem 1rem; background: #e7efe9; color: #1c483c; border-radius: .6rem; }
+.readings dt { font-size: .9rem; }
+.readings dd { margin: .15rem 0 0; font-size: 1.26rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .reading { margin: 1.5rem 0; padding: clamp(.7rem,3vw,1.4rem); background: #e9efea; border-radius: .65rem; }
 .reading figcaption { font-weight: 650; }
 .reading p { margin-bottom: .4rem; }

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the skirt stitching line still match the resized waistband?</title>
+<meta name="description" content="Resize a Sandy waist and length with revision-bound checks">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../../">Agent Domain Platforms</a>
+  <a href="../../../catalog.json">JSON catalog</a>
+  <a href="../../../discovery/">Find and install</a>
+  <a href="../../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article class="measurement">
+<p class="eyebrow">Alpha 9 · Synthetic input · garment</p>
+<h1>Does the skirt stitching line still match the resized waistband?</h1>
+<dl class="readings"><div><dt>Skirt in JSON</dt><dd>800.002 mm</dd></div><div><dt>Skirt in SVG</dt><dd>799.979 mm</dd></div><div><dt>Band</dt><dd>800 mm</dd></div></dl>
+<p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
+<p>A synthetic Sandy pattern resized from <strong>760 to 800 mm at the waist</strong> and <strong>1030 to 1160 mm waist-to-floor</strong>. The final skirt stitching arc measured <strong>800.001747 mm in JSON</strong> and <strong>799.979228 mm in SVG</strong>. It joins the <strong>800 mm waistband attachment</strong>. The nominal skirt length changed from <strong>515 to 580 mm</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Independent measurement</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skirt waist stitching arc, JSON</td>
+<td style="text-align: right;">760.001659 mm</td>
+<td style="text-align: right;">800.001747 mm</td>
+</tr>
+<tr>
+<td>Skirt waist stitching arc, SVG</td>
+<td style="text-align: right;">760.010661 mm</td>
+<td style="text-align: right;">799.979228 mm</td>
+</tr>
+<tr>
+<td>Waistband attachment</td>
+<td style="text-align: right;">760 mm</td>
+<td style="text-align: right;">800 mm</td>
+</tr>
+<tr>
+<td>Nominal skirt length, including finished band</td>
+<td style="text-align: right;">515 mm</td>
+<td style="text-align: right;">580 mm</td>
+</tr>
+<tr>
+<td>Radial skirt length / finished band height</td>
+<td style="text-align: right;">475 / 40 mm</td>
+<td style="text-align: right;">530 / 50 mm</td>
+</tr>
+</tbody>
+</table>
+<p>The geometry reader integrated the two inner cubic segments of the <strong>stitching</strong> path and doubled the result for the fold. The waistband attachment ends at <code>buttonNotch</code>, with the closure overlap beyond that point. The independent reader also verified both bundle hashes, dimensions and the 10 mm allowance geometry. The length edit crossed Sandy's automatic band-height boundary. Both body measurements were retained in the final revision through two single-field commits.</p>
+<h2>Replay and refusal observed on the installed CLI</h2>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validate the length candidate with the preceding revision's artifact or a different candidate's artifact</td>
+<td><code>ok:false</code>, <code>ARTIFACT_STALE</code></td>
+</tr>
+<tr>
+<td>Commit the length candidate using the preceding revision's validation or a different candidate's validation</td>
+<td><code>ok:false</code>, <code>VALIDATION_MISMATCH</code></td>
+</tr>
+<tr>
+<td>Replay the successful length commit with the original operation ID and identical request</td>
+<td>Same receipt and byte-identical state. The successful commit added one revision.</td>
+</tr>
+<tr>
+<td>Reuse the commit ID with a different validation or commit the other candidate after HEAD changed</td>
+<td><code>OPERATION_ID_CONFLICT</code> or <code>REVISION_CONFLICT</code></td>
+</tr>
+</tbody>
+</table>
+<p>The failed requests preserved the committed revisions and the original export. These are observed behaviors for the requests above. Replay returns the saved receipt. Use <code>status</code> and <code>inspect</code> to see the recorded outcome and current HEAD.</p>
+<h2>Reproduce locally</h2>
+<p>Use Node.js 22+ and the installed <code>agent-domain-garment 0.1.0-alpha.4</code> from Alpha 9. Run from the folder containing <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/garment/run.mjs">run.mjs</a>. See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/garment/public-result.json">recorded result</a>. If the package is installed in a different project, substitute that project's absolute package path. Choose a new output directory.</p>
+<pre><code class="language-sh">node run.mjs --package &quot;$PWD/node_modules/agent-domain-garment&quot; --out &quot;$PWD/choice-output&quot;
+</code></pre>
+<p>The script copies the shipped synthetic input, drives the installed CLI, and uses the installed archive's independent Node geometry reader for JSON, SVG and the manifest. It writes the two bundles and a compact <code>public-result.json</code>. The <code>verification.json</code> transcript contains local command paths and should remain local. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/garment">Pinned package instructions and fixture</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/test/geometry-oracle.mjs">Independent geometry reader</a></p>
+<p>The checked profile is a single half-circle Sandy panel at the natural waist, with a straight waistband and millimetre inputs. Use another workflow for a different pattern or raw CAD/PDF/SVG import. The measurements establish digital geometry for this fixture. Fabric behavior, physical fit and external-agent adoption are outside the test.</p>
+
+<p><a href="../#your-files">Check your own inputs</a> · <a href="../">All garment workflows</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../../llms.txt">Plain-text index</a>
+  <a href="../../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

@@ -106,8 +106,8 @@
       "source_distribution": {
         "domain": "publishing",
         "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-        "commit": "2ba6e734bbcbfdcd2c63db4495b27016f94acbac",
-        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/2ba6e734bbcbfdcd2c63db4495b27016f94acbac/source-manifest.json",
+        "commit": "f074adc0db79dcdce8aa54b30d8ec76644cc7f83",
+        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/f074adc0db79dcdce8aa54b30d8ec76644cc7f83/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -248,9 +248,39 @@
         "inspect": "After init returns ok=true, inspect pagination.page_count and pagination.row_pages. On ok=false, use error.code and error.path or the row_id and field in error.diagnostics to correct the JSON copy. Retry init with a fresh operation_id.",
         "writes": "Creates a local catalog-preview workspace. A passing init stores revision 0 and its checked PDF in the workspace database. The input JSON stays unchanged.",
         "limit": "Use fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.",
-        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+        "fixed_card_input_check": {
+          "profile": "fixed-card-a4@2",
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/#inputs",
+          "cwd": "central repository root",
+          "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/check_input.py",
+          "argv_template": [
+            "python",
+            "examples/decisions/publishing/check_input.py",
+            "--input-dir",
+            "card-input"
+          ],
+          "requires": "Python environment with the Alpha 9 publishing package and Pillow",
+          "accept": "eligible_for_init",
+          "blocked": "blocked",
+          "writes_request_by_default": false,
+          "limit": "Use literal SKU-A and SKU-B with approved 700 × 300 RGB PNGs. The CLI checks layout."
+        }
       },
-      "additional_checks": []
+      "additional_checks": [
+        {
+          "title": "How do I keep a card swap and new image when the copy overflows?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/verification.json",
+              "sha256": "2bb01275889578f884b8b4ac53a861c14c9f4c4bd1cabbd650691a3c72547cf2"
+            }
+          ]
+        }
+      ]
     },
     {
       "domain": "weaving",
@@ -338,8 +368,8 @@
       "source_distribution": {
         "domain": "weaving",
         "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "5e35fbc2009c1f58ba3469408a6021cc902d0a29",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/5e35fbc2009c1f58ba3469408a6021cc902d0a29/source-manifest.json",
+        "commit": "6bf37503bd80b84e4fa5244df27f84e94c9a6058",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/6bf37503bd80b84e4fa5244df27f84e94c9a6058/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -577,6 +607,18 @@
       },
       "additional_checks": [
         {
+          "title": "Which WIF bytes change when I fix a repeating float?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json",
+              "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+            }
+          ]
+        },
+        {
           "title": "What happens when a six-pick repeat starts over?",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/",
           "input_kind": "synthetic",
@@ -697,8 +739,8 @@
       "source_distribution": {
         "domain": "garment",
         "url": "https://github.com/agent-domain-platforms/garment-patterns",
-        "commit": "4a5a5ba906c4660c4594329c31f63cd8e953c4e0",
-        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/4a5a5ba906c4660c4594329c31f63cd8e953c4e0/source-manifest.json",
+        "commit": "7a6fe8d441d0bd2db4947c45974de1622cb98acd",
+        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/7a6fe8d441d0bd2db4947c45974de1622cb98acd/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -875,6 +917,18 @@
       },
       "additional_checks": [
         {
+          "title": "Does the skirt stitching line still match the resized waistband?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/verification.json",
+              "sha256": "4becfd642ca5c76cb7ab2151feca9534a0fc1002017e230eda56b5ad9549fd23"
+            }
+          ]
+        },
+        {
           "title": "Why can the scale box shrink when the page size stays the same?",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/",
           "input_kind": "synthetic",
@@ -965,8 +1019,8 @@
       "source_distribution": {
         "domain": "packaging",
         "url": "https://github.com/agent-domain-platforms/packaging-labels",
-        "commit": "9684ffd38a430b4a1e82726c7b2973d9fefd84b1",
-        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/9684ffd38a430b4a1e82726c7b2973d9fefd84b1/source-manifest.json",
+        "commit": "0908b4f4dae43a1ff34a71b38c1e9a31f53421ce",
+        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/0908b4f4dae43a1ff34a71b38c1e9a31f53421ce/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -1114,7 +1168,20 @@
         "limit": "Use an editable source SVG for this profile. If you only have a final PDF, need outlined text or an arbitrary die shape, or need spot-color or physical print checks, use a separate preflight workflow.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       },
-      "additional_checks": []
+      "additional_checks": [
+        {
+          "title": "Will longer label text fit without moving the barcode?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/verification.json",
+              "sha256": "072f334d028fdaf53bee6bc7610d922090c306782e530e01d341e266a925874d"
+            }
+          ]
+        }
+      ]
     },
     {
       "domain": "stained-glass",
@@ -1199,8 +1266,8 @@
       "source_distribution": {
         "domain": "stained-glass",
         "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "e7aa76b34bc39ca6c696a285e7549218880d3cd4",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/e7aa76b34bc39ca6c696a285e7549218880d3cd4/source-manifest.json",
+        "commit": "2400d93f45f82ec6c77533403054a89b6974fd8b",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/2400d93f45f82ec6c77533403054a89b6974fd8b/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -1370,7 +1437,20 @@
         "limit": "Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       },
-      "additional_checks": []
+      "additional_checks": [
+        {
+          "title": "Can I keep the new seam when one glass color runs short?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json",
+              "sha256": "ef03f0ada8b95cf64b1db5af5db9547d1b71dd30658c118eba0c07a2c915dc92"
+            }
+          ]
+        }
+      ]
     },
     {
       "domain": "quilting",
@@ -1456,8 +1536,8 @@
       "source_distribution": {
         "domain": "quilting",
         "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-        "commit": "73b4b894e6ce101a139f0a5f5cc364050b0c377f",
-        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/73b4b894e6ce101a139f0a5f5cc364050b0c377f/source-manifest.json",
+        "commit": "e4761aee3566ebcfe1176e6469f4d5f98297098a",
+        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/e4761aee3566ebcfe1176e6469f4d5f98297098a/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -1762,8 +1842,8 @@
       "source_distribution": {
         "domain": "subtitles",
         "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-        "commit": "764c1814fbf8874f34ca58c33f7737ffdd8def1a",
-        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/764c1814fbf8874f34ca58c33f7737ffdd8def1a/source-manifest.json",
+        "commit": "acf4a5ab26bc618f3cdb3e28dfcb24e37dbbee24",
+        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/acf4a5ab26bc618f3cdb3e28dfcb24e37dbbee24/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -2069,8 +2149,8 @@
       "source_distribution": {
         "domain": "lighting",
         "url": "https://github.com/agent-domain-platforms/lighting-patch",
-        "commit": "3c05b30f573f8a3c96af4e776e73b8a50879a15c",
-        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/3c05b30f573f8a3c96af4e776e73b8a50879a15c/source-manifest.json",
+        "commit": "741d712694c2d69d51f8ca32f970bb3c82d5933e",
+        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/741d712694c2d69d51f8ca32f970bb3c82d5933e/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",

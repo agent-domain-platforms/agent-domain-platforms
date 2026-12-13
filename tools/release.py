@@ -55,6 +55,12 @@ def check(package: Path) -> None:
         target = ".[test]" if "test" in extras else "."
         run(str(python), "-m", "pip", "install", "-e", target, "pytest", cwd=package)
         run(str(python), "-m", "pytest", cwd=package)
+        # The two-card example reads the Alpha 9 command and fixture contracts.
+        if package.name == "publishing" and metadata["project"]["version"] == "0.1.0a5":
+            example = ROOT / "examples/decisions/publishing/test_input.py"
+            cli = python.with_name("adp-publishing.exe" if os.name == "nt" else "adp-publishing")
+            run(str(python), "-B", "-O", str(example), "--package", str(package),
+                "--cli", str(cli), "--out", str(environment / "card-fit"), cwd=ROOT)
 
 
 def build(package: Path) -> None:
