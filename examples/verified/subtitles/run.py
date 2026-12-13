@@ -31,9 +31,9 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def call_cli(cli, out, *arguments, error=None):
+def call_cli(cli_command, out, *arguments, error=None):
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
-    reply = subprocess.run([cli, *arguments], cwd=out, env=env, shell=False,
+    reply = subprocess.run([*cli_command, *arguments], cwd=out, env=env, shell=False,
                            capture_output=True, check=False, timeout=30)
     expected = 2 if error else 0
     require(reply.returncode == expected, "Unexpected subtitle CLI exit status")
@@ -106,7 +106,7 @@ def read_bundle(bundle, artifact, resolved, revision):
     return emitted
 
 
-def run(package, out, cli):
+def run(package, out, cli_command):
     fixture = package / "examples"
     originals = {name: (fixture / name).read_bytes()
                  for name in ("ko.srt", "en.srt", "cuts.json", "decisions.json")}
@@ -117,14 +117,14 @@ def run(package, out, cli):
     source_counts = {language: len(cues) for language, cues in sources.items()}
     require(source_counts == {"ko": 6, "en": 7}, "Unexpected source cue counts")
 
-    capabilities = call_cli(cli, out, "capabilities")
+    capabilities = call_cli(cli_command, out, "capabilities")
     version = capabilities["version"]
     package_capabilities = read_json(package / "src/agent_domain_subtitles/capabilities.json")
     require(capabilities["domain_id"] == "subtitles-recut" and capabilities == package_capabilities
             and isinstance(version, str), "Installed CLI differs from the package capability")
 
     def command(*arguments, error=None):
-        return call_cli(cli, out, "--state", "review.db", *arguments, error=error)
+        return call_cli(cli_command, out, "--state", "review.db", *arguments, error=error)
 
     plan = command("propose", "--request-id", "plan", "--video-version", "demo-v1",
                    "--ko", fixture / "ko.srt", "--en", fixture / "en.srt", "--cuts", fixture / "cuts.json")
@@ -182,15 +182,22 @@ def run(package, out, cli):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("package", "out", "cli"):
-        parser.add_argument(f"--{name}", type=Path, required=True, help="absolute path")
+    parser.add_argument("--package", type=Path, required=True, help="absolute package directory")
+    parser.add_argument("--out", type=Path, required=True, help="absolute path to a new output directory")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--cli", type=Path, help="absolute path to the installed adp-subtitles executable")
+    mode.add_argument("--source-cli", type=Path, help="absolute path to tools/source_cli.py in a trusted checkout")
     args = parser.parse_args()
     try:
-        require(all(path.is_absolute() for path in (args.package, args.out, args.cli)), "Use absolute paths")
-        require(args.package.is_dir() and args.cli.is_file(), "Missing package directory or installed CLI")
+        cli_path = args.cli if args.cli is not None else args.source_cli
+        require(all(path.is_absolute() for path in (args.package, args.out, cli_path)), "Use absolute paths")
+        require(args.package.is_dir() and cli_path.is_file(), "Missing package directory or CLI path")
+        cli_command = [str(cli_path)] if args.cli is not None else [
+            sys.executable, "-I", "-S", "-B", str(cli_path), "subtitles",
+        ]
         require(not args.out.resolve().is_relative_to(args.package.resolve()), "Output must be outside the package")
         args.out.mkdir()
-        result = run(args.package, args.out, args.cli)
+        result = run(args.package, args.out, cli_command)
     except FileExistsError:
         print("Output directory already exists", file=sys.stderr)
         return 2

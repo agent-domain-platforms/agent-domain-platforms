@@ -13,7 +13,29 @@ Each example uses synthetic files and the published CLI. The table links to file
 | [Which subtitles cross a cut?](subtitles/README.md) | Four cuts leave six cues to review across two SRT tracks | After those decisions the Korean cue at 9.000 s starts at 5.800 s | [workflow-result.json](subtitles/sample/workflow-result.json) · [recut.zip](subtitles/sample/recut.zip) |
 | [Which DMX slots collide?](lighting/README.md) | Three fixtures match by UUID or an explicit mapping | The update overlaps slots 5–8 in universe 1, so the original handoff stays intact | [handoff.csv](lighting/sample/handoff.csv) · [review-rejected.json](lighting/sample/review-rejected.json) |
 
-## Try the subtitle example
+## Run from a local copy without installing packages
+
+Use Python 3.12 and a trusted copy of this repository that contains `tools/source_cli.py`. Start at its root. The following example uses only the Python standard library and the source files in your checkout. It needs no network connection.
+
+```sh
+python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
+python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
+```
+
+Substitute `weaving`, `quilting` or `lighting` and use a fresh output folder for each run. The output records `package_source` as `local-checkout`. This mode follows your local files, including any edits. To verify a published archive, follow the installation route below.
+
+For your own files, the source CLI takes one domain followed by its regular CLI arguments. These are read-only checks from the repository root.
+
+```sh
+python -I -S -B tools/source_cli.py weaving inspect --input docs/first-checks/weaving-repeat/eight-shaft-seam.wif
+python -I -S -B tools/source_cli.py quilting audit packages/quilting/examples/wrong-yardage.json
+python -I -S -B tools/source_cli.py subtitles capabilities
+python -I -S -B tools/source_cli.py lighting capabilities
+```
+
+Use `--version` after the domain to read the local project version. Review the [input limits and command templates](../../docs/first-checks/README.md) before replacing a filename. Paths are relative to your current directory. The quilting example compares structured tables. PDF table review requires the installed package with its PDF extra. Publishing, garment, packaging and stained glass require their own dependencies.
+
+## Try the subtitle example with a published archive
 
 ```sh
 python tools/try_workflow.py subtitles --plan

@@ -1,4 +1,4 @@
-"""Exercise the installed lighting CLI with the bundled synthetic rig."""
+"""Exercise the lighting CLI with the bundled synthetic rig."""
 
 import argparse
 import csv
@@ -15,10 +15,12 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def workflow(package: Path, out: Path, cli: Path) -> dict:
+def workflow(package: Path, out: Path, cli: Path, *, from_source: bool = False) -> dict:
     examples = package / "examples"
     fixtures = ("design.mvr", "field-ok.csv", "field-rejected.csv", "mapping.json")
-    require(cli.is_file(), "--cli must point to the installed lighting executable")
+    mode = "--source-cli" if from_source else "--cli"
+    require(cli.is_file(), f"{mode} must point to an existing file")
+    prefix = [sys.executable, "-I", "-S", "-B", str(cli), "lighting"] if from_source else [str(cli)]
     require(all((examples / name).is_file() for name in fixtures),
             "--package must contain the bundled lighting examples")
     try:
@@ -34,8 +36,8 @@ def workflow(package: Path, out: Path, cli: Path) -> dict:
     }
 
     def call(command, *arguments, operation=None, expected=0):
-        argv = [str(cli), command] if command == "capabilities" else [
-            str(cli), "--store", "rig.sqlite", command,
+        argv = [*prefix, command] if command == "capabilities" else [
+            *prefix, "--store", "rig.sqlite", command,
         ]
         argv.extend(map(str, arguments))
         if operation is not None:
@@ -136,10 +138,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--package", type=absolute_path, required=True)
     parser.add_argument("--out", type=absolute_path, required=True)
-    parser.add_argument("--cli", type=absolute_path, required=True)
+    launch = parser.add_mutually_exclusive_group(required=True)
+    launch.add_argument("--cli", type=absolute_path, help="installed lighting CLI executable")
+    launch.add_argument("--source-cli", type=absolute_path, help="trusted tools/source_cli.py launcher")
     args = parser.parse_args()
     try:
-        result = workflow(args.package, args.out, args.cli)
+        result = workflow(args.package, args.out, args.source_cli or args.cli,
+                          from_source=args.source_cli is not None)
     except RuntimeError as error:
         print(str(error), file=sys.stderr)
         return 1

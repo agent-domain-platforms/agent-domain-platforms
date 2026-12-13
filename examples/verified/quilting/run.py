@@ -1,4 +1,4 @@
-"""Run the published quilting example against an installed local CLI."""
+"""Run the published quilting example with a local binary or source launcher."""
 
 import argparse
 import json
@@ -24,9 +24,15 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def run(package, out, cli):
-    if not cli.is_file():
-        raise WorkflowError("The installed CLI must be a file.")
+def run(package, out, cli, source_cli=None):
+    if source_cli is not None:
+        if not source_cli.is_file():
+            raise WorkflowError("The source CLI launcher must be a file.")
+        cli_prefix = [sys.executable, "-I", "-S", "-B", str(source_cli), "quilting"]
+    else:
+        if not cli.is_file():
+            raise WorkflowError("The installed CLI must be a file.")
+        cli_prefix = [str(cli)]
     version = tomllib.loads((package / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
     original_file = package / "examples/valid-original.json"
     wrong_file = package / "examples/wrong-yardage.json"
@@ -49,7 +55,7 @@ def run(package, out, cli):
         checks[name] = True
 
     def invoke(*args, state=False, artifact=None):
-        argv = [str(cli)]
+        argv = cli_prefix.copy()
         if state:
             argv.extend(("--store", database))
         argv.extend(map(str, args))
@@ -134,10 +140,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--package", required=True, type=absolute_path)
     parser.add_argument("--out", required=True, type=absolute_path)
-    parser.add_argument("--cli", required=True, type=absolute_path)
+    cli_mode = parser.add_mutually_exclusive_group(required=True)
+    cli_mode.add_argument("--cli", type=absolute_path, help="absolute path to the installed CLI binary")
+    cli_mode.add_argument("--source-cli", type=absolute_path, help="absolute path to tools/source_cli.py")
     args = parser.parse_args()
     try:
-        outcome = run(args.package, args.out, args.cli)
+        outcome = run(args.package, args.out, args.cli, args.source_cli)
     except WorkflowError as exc:
         print(str(exc), file=sys.stderr)
         return 1

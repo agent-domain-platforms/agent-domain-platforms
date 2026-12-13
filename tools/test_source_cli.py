@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0
+"""End-to-end checks for the four dependency-free checkout workflows."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import source_cli
+import try_workflow
+
+
+ROOT = source_cli.ROOT
+
+
+class SourceWorkflowTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="local check ")
+        self.addCleanup(temporary.cleanup)
+        self.scratch = Path(temporary.name)
+        self.env = dict(os.environ, PATH=str(self.scratch), PIP_NO_INDEX="1")
+
+    def execute(self, launcher, *args, isolated=True, ok=True):
+        flags = ["-I", "-B", "-S", "-X", "utf8"] if isolated else []
+        result = subprocess.run(
+            [sys.executable, *flags, ROOT / "tools" / launcher, *args],
+            cwd=self.scratch, capture_output=True, timeout=90, env=self.env,
+        )
+        if ok:
+            self.assertEqual(result.returncode, 0, result.stderr[-500:])
+            return json.loads(result.stdout)
+        self.assertNotEqual(result.returncode, 0)
+        return result.stderr.decode("utf-8", "replace")
+
+    def test_contracts_with_empty_path(self):
+        self.assertEqual(set(source_cli.MODULES), try_workflow.CHECKOUT_DOMAINS)
+        for name in sorted(source_cli.MODULES):
+            with self.subTest(domain=name):
+                definition = try_workflow.platforms()[name]
+                identity = self.execute("source_cli.py", name, "--version")["result"]
+                self.assertEqual(identity, {"name": definition["name"], "version": definition["version"],
+                                            "source": "local-checkout"})
+                contract = json.loads((ROOT / definition["capability"]).read_text(encoding="utf-8"))
+                data = self.execute("source_cli.py", name, "capabilities")
+                if definition["capability_response_pointer"] == "/result":
+                    data = data["result"]
+                if name == "lighting":
+                    self.assertIs(data.pop("ok"), True)
+                self.assertEqual(data, contract)
+        regular = self.execute("source_cli.py", "weaving", "--version", isolated=False)
+        self.assertEqual(regular["result"]["version"], try_workflow.platforms()["weaving"]["version"])
+
+    def test_local_runs_preserve_results_and_match_the_published_checks(self):
+        for name in sorted(source_cli.MODULES):
+            with self.subTest(domain=name):
+                plan = self.execute("try_workflow.py", name, "--plan")
+                self.assertTrue(plan["checkout_available"])
+                argv = plan["checkout_argv"]
+                self.assertEqual(argv[4:8], ["tools/try_workflow.py", name, "--checkout", "--out"])
+                run = self.execute("try_workflow.py", *argv[5:])
+                self.assertEqual(run["package_source"], "local-checkout")
+                sample = ROOT / "examples" / "verified" / name / "sample" / try_workflow.RECEIPT
+                self.assertEqual(run["checks"], json.loads(sample.read_text(encoding="utf-8"))["checks"])
+                self.assertIn("already exists", self.execute("try_workflow.py", *argv[5:], ok=False))
+                check = self.execute("try_workflow.py", name, "--verify", argv[-1])
+                self.assertTrue(check["verified"])
+
+    def test_unsupported_profiles_stop_before_creating_output(self):
+        for name in set(try_workflow.platforms()) - set(source_cli.MODULES):
+            self.assertIn("--checkout", self.execute("try_workflow.py", name, "--checkout", "--out", "x", ok=False))
+        self.assertIn("PDF extra", self.execute("source_cli.py", "quilting", "review-pdf", ok=False))
+        self.execute("try_workflow.py", "lighting", "--checkout", "--cli", "x", "--out", "x", ok=False)
+        self.assertFalse((self.scratch / "x").exists())

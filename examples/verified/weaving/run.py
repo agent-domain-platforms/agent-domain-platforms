@@ -69,12 +69,17 @@ def repeated_longest(matrix):
     return max(sum(1 for _ in run) for lane in lanes for _, run in groupby(lane * 2))
 
 
-def run(package, output, cli):
+def run(package, output, cli, *, from_source=False):
     require(not output.exists() and not output.is_symlink(), "Output already exists. Choose a new directory.")
     package = package.resolve(strict=True)
     require(not output.resolve().is_relative_to(package), "Choose an output directory outside the package.")
     cli = cli.resolve(strict=True)
-    require(cli.is_file(), "The CLI path must refer to the installed executable.")
+    if from_source:
+        require(cli.is_file(), "The source CLI path must refer to the shared launcher script.")
+        cli_prefix = [sys.executable, "-I", "-S", "-B", str(cli), "weaving"]
+    else:
+        require(cli.is_file(), "The CLI path must refer to the installed executable.")
+        cli_prefix = [str(cli)]
     with (package / "pyproject.toml").open("rb") as input_metadata:
         project = tomllib.load(input_metadata)["project"]
     require(project["name"] == "agent-domain-weaving", "The package root must be the weaving package.")
@@ -97,18 +102,21 @@ def run(package, output, cli):
         environment = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8"}
 
         def invoke(*args, use_state=True):
-            command = [str(cli), *(["--state", str(state)] if use_state else []), *map(str, args)]
+            command = [*cli_prefix, *(["--state", str(state)] if use_state else []), *map(str, args)]
             result = subprocess.run(command, cwd=output, env=environment, shell=False, capture_output=True,
                                     encoding="utf-8", timeout=60, check=False)
             response = json.loads(result.stdout)
-            require(isinstance(response, dict), "The installed CLI did not return a JSON object.")
+            require(isinstance(response, dict), "The CLI did not return a JSON object.")
             if result.returncode != 0 or response.get("ok") is not True:
                 code = response.get("error", {}).get("code", "CLI_ERROR")
                 raise WorkflowError(f"The {args[0]} command failed ({code}).")
             return response["result"]
 
-        identity = invoke("--version", use_state=False)
+        # Source checkouts do not need installed distribution metadata. The
+        # capability card carries the selected source package's version.
+        identity = invoke("capabilities" if from_source else "--version", use_state=False)
         require(identity["name"] == project["name"] and identity["version"] == project["version"],
+                "The CLI version must match the supplied package root." if from_source else
                 "The installed CLI version must match the supplied package root.")
         origin = invoke("import", "--input", source, "--sha256", digest(original), "--operation-id", "load")
         branch = invoke("rethread", "--ref", origin["ref"], "--end", 3, "--shaft", 1, "--operation-id", "thread")
@@ -176,10 +184,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--package", required=True, type=absolute_path, help="absolute weaving package root")
     parser.add_argument("--out", required=True, type=absolute_path, help="absolute path to a new output directory")
-    parser.add_argument("--cli", required=True, type=absolute_path, help="absolute installed adp-weaving executable")
+    runner = parser.add_mutually_exclusive_group(required=True)
+    runner.add_argument("--cli", type=absolute_path, help="absolute installed adp-weaving executable")
+    runner.add_argument("--source-cli", type=absolute_path, help="absolute tools/source_cli.py launcher script")
     args = parser.parse_args()
     try:
-        result = run(args.package, args.out, args.cli)
+        result = run(args.package, args.out, args.source_cli or args.cli, from_source=args.source_cli is not None)
     except WorkflowError as error:
         print(str(error), file=sys.stderr)
         return 1
