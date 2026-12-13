@@ -193,6 +193,11 @@ def execute(item, out, cli=None, cache=None, checkout=False):
 
 
 def main():
+    # Piped JSON must have the same encoding as the receipt, including
+    # bilingual cue text on Windows installations with a legacy code page.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     index = platforms()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("domain", choices=sorted(index))
