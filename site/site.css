@@ -20,3 +20,16 @@ code { font-size: .92em; }
 footer { border-top: 1px solid #c9d4cc; font-size: .9rem; }
 .skip { background: white; position: absolute; inset-inline-start: .5rem; top: .5rem; padding: .5rem; }
 .skip:not(:focus) { clip-path: inset(50%); }
+
+.worked { background: #fff; border: 1px solid #c7d6cd; border-radius: .8rem; padding: clamp(1rem, 3vw, 1.6rem); margin-bottom: 1.6rem; }
+.worked h2 { margin: .35rem 0 1rem; letter-spacing: -.02em; font-size: 1.45rem; }
+.eyebrow, .contrast dt { font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; color: #365949; margin: 0; }
+.contrast { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin: 0; }
+.contrast div { padding: .9rem 1rem; border-radius: .5rem; background: #f0f1ed; }
+.contrast div + div { background: #e3f3e8; }
+.contrast dd { margin: .35rem 0 0; font-weight: 520; line-height: 1.45; }
+.filelinks { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .94rem; }
+.worked summary { cursor: pointer; color: #134c38; font-weight: 650; border-top: 1px solid #d6dfd9; padding-top: .75rem; }
+.worked summary:focus-visible { outline: 2px solid #155441; }
+article, th, td, code, .tasks a { overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }

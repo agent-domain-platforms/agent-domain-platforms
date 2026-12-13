@@ -12,6 +12,8 @@ from xml.etree import ElementTree
 from markdown import Markdown
 from markdown.treeprocessors import Treeprocessor
 
+import workflow_examples
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 BASE = "https://agent-domain-platforms.github.io/agent-domain-platforms/"
@@ -187,6 +189,9 @@ def write_task(platform, skill_ref):
     domain = platform["domain"]
     title, body = task_guide(domain)
     url = f"{BASE}tasks/{domain}/"
+    example, evidence = workflow_examples.example_for(platform, BASE)
+    write(f"tasks/{domain}/result.json", json_text(evidence) + "\n")
+    body = workflow_examples.render_example(example, domain) + "\n" + body
     skill = skill_data(domain, skill_ref) if domain in SKILLS else None
     app = {
         "@context": "https://schema.org",
@@ -195,6 +200,9 @@ def write_task(platform, skill_ref):
         "url": url,
         "description": f"Experimental alpha. {platform['intent']}",
         "softwareVersion": platform["version"],
+        "applicationCategory": "DeveloperApplication",
+        "downloadUrl": platform["release_assets"][0]["url"],
+        "softwareHelp": example["guide_url"],
         "license": LICENSE,
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
@@ -231,7 +239,7 @@ def write_task(platform, skill_ref):
     )
     content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
-    return task_entry(platform, title, url, skill)
+    return {**task_entry(platform, title, url, skill), "worked_example": example}
 
 
 def write_home(entries):
@@ -243,12 +251,13 @@ def write_home(entries):
     items = "\n".join(
         f'<li><h2><a href="tasks/{entry["domain"]}/">{escape(entry["title"])}</a></h2>'
         f'<p>{escape(entry["description"])}</p>'
-        f'<p><a href="{escape(entry["source_distribution"]["url"])}">Domain source repository</a></p></li>'
+        f'<p><a href="tasks/{entry["domain"]}/#example">{escape(entry["worked_example"]["question"])}</a>'
+        f' · <a href="{escape(entry["source_distribution"]["url"])}">Source</a></p></li>'
         for entry in entries
     )
     body = f"""<h1>{NAME}</h1>
 <p class="intro">{escape(description)}</p>
-<p>Each experimental alpha supports a defined profile. Choose a task to see its accepted inputs, prerequisites, release archive, and validation evidence.</p>
+<p>See the input, checked output and limitations for each task before installing. Each guide includes a reproducible example with synthetic data.</p>
 <ul class="tasks">
 {items}
 </ul>"""
@@ -306,6 +315,12 @@ def write_indexes(index, entries, integrations):
         "## Task guides",
         "",
         *(f"- [{entry['title']}]({entry['url']})" for entry in entries),
+        "",
+        "## Verified outputs from synthetic inputs",
+        "",
+        *(f"- [{entry['worked_example']['question']}]({entry['worked_example']['evidence_url']}) {entry['worked_example']['after']}." for entry in entries),
+        "",
+        f"[Get the matching source and examples]({workflow_examples.ARCHIVE})",
         "",
         "## Existing-tool examples",
         "",
@@ -422,7 +437,7 @@ def main():
     ))
     integrations = write_integrations()
     write_indexes(index, entries, integrations)
-    write("site.css", STYLE)
+    write("site.css", STYLE + workflow_examples.STYLE)
     if args.check:
         actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}
         stale = [path for path, data in OUTPUTS.items() if path not in actual or (SITE / path).read_bytes() != data]

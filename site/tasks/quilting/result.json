@@ -1,0 +1,57 @@
+{
+  "after": {
+    "blocks": 20,
+    "fabric_purchase_inches": 36.0,
+    "grid": {
+      "columns": 6,
+      "rows": 4
+    },
+    "size": "small"
+  },
+  "artifacts": [
+    "audit-original.json",
+    "audit-wrong-yardage.json",
+    "candidate.json",
+    "kit.json",
+    "verified-kit.json"
+  ],
+  "before": {
+    "blocks": 12,
+    "fabric_purchase_inches": 22.5,
+    "grid": {
+      "columns": 4,
+      "rows": 4
+    },
+    "incorrect_purchase_inches": 18.0,
+    "size": "small"
+  },
+  "checks": {
+    "after_matches_cutting_calculation": true,
+    "before_matches_cutting_calculation": true,
+    "candidate_selected": true,
+    "candidate_validated": true,
+    "committed_cutting_list_checked": true,
+    "committed_small_size_matches_candidate": true,
+    "export_verified": true,
+    "installed_version_matches_package": true,
+    "large_size_unchanged": true,
+    "only_small_size_proposed": true,
+    "original_audit_passed": true,
+    "original_revision_preserved": true,
+    "shared_pattern_fields_unchanged": true,
+    "small_size_committed": true,
+    "wrong_yardage_flagged": true
+  },
+  "domain": "quilting",
+  "ok": true,
+  "version": "0.1.0a2",
+  "sha256": {
+    "audit-original.json": "0a16af049dcb89edec4a52c3d98648e3f71b8b2726ee059170cc828139f660a5",
+    "audit-wrong-yardage.json": "3d423f6e39dd1087cbaadcb85c1fa011507cfde5b4df484c301761d8d133cab6",
+    "candidate.json": "1ce09046430c5c67c5ecd0595db7e13c5fc8a89a91139e3fd36f029c3f4d044d",
+    "kit.json": "91973f919b8bfd087fd69065b6aeebfb77f1e120250d4f2198d91e9a815b4dc2",
+    "verified-kit.json": "f4f404014aeb624fa572cfff934f1854f333137f017b50544ba569fd6495ed15"
+  },
+  "package_source": "13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad",
+  "input_kind": "synthetic"
+}

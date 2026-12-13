@@ -15,6 +15,9 @@
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
   "description": "Experimental alpha. Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.",
   "softwareVersion": "0.1.0a5",
+  "applicationCategory": "DeveloperApplication",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -37,6 +40,22 @@
 <main class="shell" id="main">
 <article>
 <h1>Reflow a catalog table or edit two A4 product cards with Typst</h1>
+<section class="worked" aria-labelledby="example">
+<p class="eyebrow">Verified example · synthetic input</p>
+<h2 id="example">Where did the last catalog row go?</h2>
+<dl class="contrast">
+<div><dt>Before</dt><dd>One A4 page with 11 rows</dd></div>
+<div><dt>After</dt><dd>SKU-011 starts page 2 with all four headings repeated</dd></div>
+</dl>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing/sample/before.pdf">before.pdf</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing/sample/after.pdf">after.pdf</a> <a href="result.json">Checked result (JSON)</a></p>
+<details><summary>Run this example locally</summary>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Provide Typst 0.15.1 and the pinned font via ADP_FONT_DIR first.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing/README.md">example guide</a> and review the plan before running.</p>
+<pre><code>python tools/try_workflow.py publishing --plan
+python tools/try_workflow.py publishing --out trial-publishing
+python tools/try_workflow.py publishing --verify trial-publishing</code></pre>
+<p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details></section>
 <p>Use <code>adp-publishing</code> for a fixed-layout product sheet made from structured product data and approved images. Revise catalog copy or replace a SKU’s image, swap the complete cards, and check the resulting text and images before accepting a new PDF edition.</p>
 <h2>Workflows in 0.1.0a5</h2>
 <ul>

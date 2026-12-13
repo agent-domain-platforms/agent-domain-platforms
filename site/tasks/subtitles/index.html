@@ -15,6 +15,9 @@
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
   "description": "Experimental alpha. Retime Korean and English SRT subtitles after multiple video cuts. Review cues crossing deleted intervals, import single-source 25 fps CMX 3600 EDL files and diagnose timing drift.",
   "softwareVersion": "0.1.0a3",
+  "applicationCategory": "DeveloperApplication",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/subtitles/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -37,6 +40,22 @@
 <main class="shell" id="main">
 <article>
 <h1>Retime Korean and English SRT subtitles after video cuts</h1>
+<section class="worked" aria-labelledby="example">
+<p class="eyebrow">Verified example · synthetic input</p>
+<h2 id="example">Which subtitles cross a cut?</h2>
+<dl class="contrast">
+<div><dt>Before</dt><dd>Four cuts leave six cues to review across two SRT tracks</dd></div>
+<div><dt>After</dt><dd>After those decisions the Korean cue at 9.000 s starts at 5.800 s</dd></div>
+</dl>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/subtitles/sample/workflow-result.json">workflow-result.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/subtitles/sample/recut.zip">recut.zip</a> <a href="result.json">Checked result (JSON)</a></p>
+<details><summary>Run this example locally</summary>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/subtitles/README.md">example guide</a> and review the plan before running.</p>
+<pre><code>python tools/try_workflow.py subtitles --plan
+python tools/try_workflow.py subtitles --out trial-subtitles
+python tools/try_workflow.py subtitles --verify trial-subtitles</code></pre>
+<p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details></section>
 <p>Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.</p>
 <h2>Workflows in 0.1.0a3</h2>
 <ul>

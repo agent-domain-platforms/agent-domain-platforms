@@ -1,0 +1,41 @@
+{
+  "after": {
+    "max_float_crossings": 3,
+    "pick": 2,
+    "rejected_reason": "unbounded face warp float at end 4",
+    "rejected_treadle": 1,
+    "shaft": 1,
+    "treadle": 4,
+    "warp_end": 3
+  },
+  "artifacts": [
+    "edited.wif",
+    "float-check.json",
+    "byte-check.json"
+  ],
+  "before": {
+    "fixture": "examples/repeat-boundary.wif",
+    "pick": 2,
+    "shaft": 3,
+    "treadle": 2,
+    "warp_end": 3
+  },
+  "checks": {
+    "float_policy_passed": true,
+    "independent_drawdown_matches": true,
+    "only_target_bytes_changed": true,
+    "original_unchanged": true,
+    "search_left_head_unchanged": true,
+    "selected_candidate_committed": true
+  },
+  "domain": "weaving",
+  "ok": true,
+  "version": "0.1.0a5",
+  "sha256": {
+    "edited.wif": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66",
+    "float-check.json": "f635b824d90228c9d5195291a35a255185205d5e5a63ffc825678b3dcc481e5a",
+    "byte-check.json": "3bf93a40376af7502442837446c1f65fcb9fe967e2ac580e35d98df1e77aad7e"
+  },
+  "package_source": "8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0",
+  "input_kind": "synthetic"
+}
