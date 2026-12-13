@@ -70,7 +70,8 @@ def profile(tasks):
         "",
         "## What can I check?",
         "",
-        "Each result below comes from a synthetic example. Follow a task link for the input files and checks.",
+        "Each result comes from a synthetic example. Open the task for instructions or inspect "
+        "the files directly on GitHub.",
         "",
         "| Library source | Task | Checked result |",
         "| --- | --- | --- |",
@@ -82,14 +83,21 @@ def profile(tasks):
             raise ValueError(f"Review the profile links for {domain}")
         if any("|" in card[k] or "\n" in card[k] for k in ("question", "before", "after")):
             raise ValueError(f"Review the profile cells for {domain}")
+        revision = card["source_commit"]
+        if not re.fullmatch(r"[0-9a-f]{40}", revision):
+            raise ValueError(f"Check the sample revision for {domain}")
+        samples = f"{SOURCE}{ORG}/tree/{revision}/examples/verified/{domain}/sample"
         output.append(f"| [{title}]({SOURCE}{repo}) | [{card['question']}]({item['url']}#example) "
-                      f"| {card['before']}. {card['after']}. |")
+                      f"| {card['before']}. {card['after']}. [Files]({samples}) |")
     receipt = tasks["subtitles"]["worked_example"]["local_source"]
     available = {d for d, v in tasks.items() if v["worked_example"]["local_source"]}
     if available != {"weaving", "quilting", "subtitles", "lighting"}:
         raise ValueError("Review the offline instructions for the current source set")
     output += [
         "", "## Try a subtitle recut offline", "",
+        f"[Follow a cut list across Korean and English SRT tracks]"
+        f"({SOURCE}{ORG}/blob/main/examples/decisions/subtitles/README.md). "
+        "See why one cue shifts by one second and another needs a decision.", "",
         f"Extract the [tested source ZIP]({receipt['source']}). From the extracted root, "
         "run these commands with Python 3.12 and a fresh output directory.",
         "", "```sh", " ".join(receipt["run_argv"]), " ".join(receipt["verify_argv"]), "```", "",
