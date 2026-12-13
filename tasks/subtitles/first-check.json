@@ -56,7 +56,7 @@
   "limit": "Use known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.",
   "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
   "local_alternative": {
-    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip",
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
     "cwd": "packages/subtitles",
     "replace_installed_cli_with": [
       "python",
