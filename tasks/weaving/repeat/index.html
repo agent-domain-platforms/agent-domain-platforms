@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens when a six-pick repeat starts over?</title>
+<meta name="description" content="Eight-shaft WIF repeat-boundary check">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../../">Agent Domain Platforms</a>
+  <a href="../../../catalog.json">JSON catalog</a>
+  <a href="../../../discovery/">Find and install</a>
+  <a href="../../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article class="measurement">
+<p class="eyebrow">Synthetic input · Eight-shaft WIF repeat-boundary check</p>
+<h1>What happens when a six-pick repeat starts over?</h1>
+<figure class="reading">
+<figcaption>Warp end 6 · pick numbers from the synthetic WIF</figcaption>
+<p>One pass through the six rows</p>
+<ol class="crossings"><li class="top"><b>1</b><span>Up</span></li><li class="top"><b>2</b><span>Up</span></li><li class="below"><b>3</b><span>Down</span></li><li class="below"><b>4</b><span>Down</span></li><li class="top"><b>5</b><span>Up</span></li><li class="top"><b>6</b><span>Up</span></li></ol>
+<p>Across the join, four consecutive picks put this thread on top.</p>
+<ol class="crossings"><li class="below"><b>4</b><span>Down</span></li><li class="top marked"><b>5</b><span>Up</span></li><li class="top marked"><b>6</b><span>Up</span></li><li class="top marked join"><b>1</b><span>Up</span></li><li class="top marked"><b>2</b><span>Up</span></li><li class="below"><b>3</b><span>Down</span></li></ol>
+<p>The dashed line marks the repeat. The chosen limit is three crossings.</p>
+</figure>
+<p><a download href="eight-shaft-seam.wif">eight-shaft-seam.wif</a> · <a href="verification.json">Checked data (JSON)</a></p>
+<p>The same synthetic WIF passes a limit of three crossings with finite edges and fails when the last pick joins the first pick. The only violation is a four-crossing face float on warp end 6.</p>
+<table>
+<thead>
+<tr>
+<th>Boundary policy</th>
+<th style="text-align: right;">Longest float</th>
+<th><code>result.data.passed</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finite</td>
+<td style="text-align: right;">3</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>Repeat across warp ends only</td>
+<td style="text-align: right;">3</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>Repeat across picks only</td>
+<td style="text-align: right;">4</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>Repeat across both axes</td>
+<td style="text-align: right;">4</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p>Read the rising-shed drawdown with picks as rows and warp ends as columns. A <code>1</code> is warp on the face. The six rows are <code>10101110</code>, <code>01010101</code>, <code>10101010</code>, <code>01010001</code>, <code>10101110</code>, and <code>01010101</code>. End <strong>6</strong> reads <code>1 1 0 0 1 1</code>. On the finite draft, its face runs are picks <strong>1–2</strong> and <strong>5–6</strong>, each two crossings. Repeating the picks puts <strong>5 → 6 → 1 → 2</strong> in one four-crossing run. Repeating the warp ends joins the width edges along the weft, so that option alone does not join these two runs on the warp.</p>
+<p>The repeating-picks record has <code>kind: "warp"</code>, <code>side: "face"</code>, <code>thread: 5</code>, <code>start: 4</code>, <code>length: 4</code>, <code>wraps: true</code>, and <code>unbound: false</code>. <code>thread</code> and <code>start</code> are zero-based and refer here to end 6 and pick 5. The <code>verify</code> process exited 0 even on the failed check. Inspect <code>result.data.passed</code> for the verdict.</p>
+<p>Verified on the retained public Alpha 9 <code>adp-weaving 0.1.0a5</code> wheel. An independent parser expanded the tie-up into the drawdown and grouped each rotated periodic lane. All records agreed with the CLI under all four policies. The same revision and drawdown were used for every check. The source and committed revision stayed intact.</p>
+<p>With <code>adp-weaving</code> on PATH, run from this folder in PowerShell using a fresh state directory.</p>
+<pre><code class="language-powershell">$rev = adp-weaving --state seam-check import --input eight-shaft-seam.wif --operation-id load-eight | ConvertFrom-Json
+$draw = adp-weaving --state seam-check derive --ref $rev.result.ref --operation-id derive-eight | ConvertFrom-Json
+adp-weaving --state seam-check verify --ref $rev.result.ref --drawdown $draw.result.artifact_id --max-float 3 --operation-id finite
+adp-weaving --state seam-check verify --ref $rev.result.ref --drawdown $draw.result.artifact_id --max-float 3 --periodic-ends --operation-id ends-only
+adp-weaving --state seam-check verify --ref $rev.result.ref --drawdown $draw.result.artifact_id --max-float 3 --periodic-picks --operation-id picks-only
+adp-weaving --state seam-check verify --ref $rev.result.ref --drawdown $draw.result.artifact_id --max-float 3 --periodic-ends --periodic-picks --operation-id both-axes
+</code></pre>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/first-checks/weaving-repeat/eight-shaft-seam.wif">Eight-shaft synthetic WIF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/first-checks/weaving-repeat/verification.json">Wheel and file hashes, drawdown and check results</a></p>
+<p>This is a digital WIF check using an original Apache-2.0 synthetic draft. The limit is a count of crossings. Physical weaving, yarn behavior, and loom control were outside this check.</p>
+<p><a href="../#your-files">Check your own inputs</a> · <a href="../">All weaving workflows</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../../llms.txt">Plain-text index</a>
+  <a href="../../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

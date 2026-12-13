@@ -1,0 +1,150 @@
+{
+  "package_version": "0.1.0-alpha.4",
+  "expected_mm": [
+    100,
+    50
+  ],
+  "scope": "Synthetic shipped Sandy profile, intrinsic SVG document geometry only.",
+  "baseline": {
+    "svg_viewport_mm": [
+      1538.02,
+      741.22
+    ],
+    "viewBox": [
+      0.0,
+      0.0,
+      1538.02,
+      741.22
+    ],
+    "user_units_per_mm": [
+      1.0,
+      1.0
+    ],
+    "metric_path_d": "M -50,430.67 L -50,480.67 L 50,480.67 L 50,430.67 L -50,430.67 z",
+    "metric_path_vertices": [
+      [
+        -50.0,
+        430.67
+      ],
+      [
+        -50.0,
+        480.67
+      ],
+      [
+        50.0,
+        480.67
+      ],
+      [
+        50.0,
+        430.67
+      ]
+    ],
+    "metric_box_user_units": [
+      100.0,
+      50.0
+    ],
+    "metric_box_document_mm": [
+      100.0,
+      50.0
+    ],
+    "sha256": "b242cd40dc89569a850241acf0986827402db7191283736ccec7ba3766df0ee9",
+    "verifier": {
+      "passed": true,
+      "scale": [
+        {
+          "id": "svg.scale_x",
+          "passed": true,
+          "observed": 1,
+          "expected": 1,
+          "tolerance_mm": 1e-08,
+          "absolute_error": 0
+        },
+        {
+          "id": "svg.scale_y",
+          "passed": true,
+          "observed": 1,
+          "expected": 1,
+          "tolerance_mm": 1e-08,
+          "absolute_error": 0
+        }
+      ],
+      "failed": []
+    }
+  },
+  "counterexample": {
+    "svg_viewport_mm": [
+      1538.02,
+      741.22
+    ],
+    "viewBox": [
+      0.0,
+      0.0,
+      3076.04,
+      1482.44
+    ],
+    "user_units_per_mm": [
+      2.0,
+      2.0
+    ],
+    "metric_path_d": "M -50,430.67 L -50,480.67 L 50,480.67 L 50,430.67 L -50,430.67 z",
+    "metric_path_vertices": [
+      [
+        -50.0,
+        430.67
+      ],
+      [
+        -50.0,
+        480.67
+      ],
+      [
+        50.0,
+        480.67
+      ],
+      [
+        50.0,
+        430.67
+      ]
+    ],
+    "metric_box_user_units": [
+      100.0,
+      50.0
+    ],
+    "metric_box_document_mm": [
+      50.0,
+      25.0
+    ],
+    "sha256": "3f18d2f4decdb59d27a778e2959defe91e3be25cffaa52c20f44a2a625f2a7ac",
+    "verifier": {
+      "passed": false,
+      "scale": [
+        {
+          "id": "svg.scale_x",
+          "passed": false,
+          "observed": 2,
+          "expected": 1,
+          "tolerance_mm": 1e-08,
+          "absolute_error": 1
+        },
+        {
+          "id": "svg.scale_y",
+          "passed": false,
+          "observed": 2,
+          "expected": 1,
+          "tolerance_mm": 1e-08,
+          "absolute_error": 1
+        }
+      ],
+      "failed": [
+        "svg.scale_x",
+        "svg.scale_y"
+      ]
+    }
+  },
+  "unverified": [
+    "external editor rendering or import",
+    "PDF conversion",
+    "viewer zoom",
+    "projector calibration",
+    "physical size or device accuracy"
+  ]
+}

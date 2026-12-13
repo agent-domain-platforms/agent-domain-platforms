@@ -39,6 +39,12 @@ Use the installed version check before opening a file. Read input limits and con
 - [Retime Korean and English SRT subtitles after video cuts](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json)
 - [Compare an MVR lighting design with a DMX patch CSV](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json)
 
+## Limits and edge cases
+
+- [What happens when a six-pick repeat starts over?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/)
+- [Will the planned warp bouts cover all 72 ends?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/)
+- [Why can the scale box shrink when the page size stays the same?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/)
+
 ## Existing-tool examples
 
 - [Insert a validated A4 catalog edition into Typst](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/)

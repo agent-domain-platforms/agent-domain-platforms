@@ -1,0 +1,76 @@
+{
+  "release": "v0.1.0-alpha.9",
+  "version": {
+    "name": "agent-domain-weaving",
+    "profile": "preserving-4shaft-v0.1",
+    "version": "0.1.0a5"
+  },
+  "draft": {
+    "path": "eight-shaft-72-ends.wif",
+    "sha256": "767dd5111bdf24953f0e22f3926c18db5e119c0cf180f6fbaf7f3b0739fee811",
+    "bytes": 942,
+    "cli_field": "result.domain.ends",
+    "count": 72,
+    "independent_wif_field": "[WARP] Threads",
+    "complete_threading_count": 72,
+    "provenance": "Original synthetic WIF with 72 ends in nine repeats of straight threading across eight shafts"
+  },
+  "negative_fixture": {
+    "path": "eight-shaft-missing-end.wif",
+    "sha256": "83b6e88c907b2d04f04e6cc7e3b8b0d81be4f8a3b10c112522b041c2e8e523f2",
+    "error": {
+      "code": "UNSUPPORTED_SPARSE_OR_EXTRA",
+      "details": {
+        "kind": "unsupported",
+        "section": "THREADING"
+      },
+      "message": "WIF profile or edit validation rejected the request."
+    },
+    "one_difference": "Removed THREADING entry 72 while leaving [WARP] Threads=72"
+  },
+  "manual_plan_comparisons": [
+    {
+      "label": "eight_short",
+      "entered_bout_ends": [
+        24,
+        24,
+        16
+      ],
+      "draft_ends": 72,
+      "entered_total_ends": 64,
+      "planned_minus_design_ends": -8,
+      "totals_match": false
+    },
+    {
+      "label": "equal_total",
+      "entered_bout_ends": [
+        24,
+        24,
+        24
+      ],
+      "draft_ends": 72,
+      "entered_total_ends": 72,
+      "planned_minus_design_ends": 0,
+      "totals_match": true
+    },
+    {
+      "label": "different_distribution_same_total",
+      "entered_bout_ends": [
+        28,
+        20,
+        24
+      ],
+      "draft_ends": 72,
+      "entered_total_ends": 72,
+      "planned_minus_design_ends": 0,
+      "totals_match": true
+    }
+  ],
+  "sources_preserved": true,
+  "workspace_created": false,
+  "native_bout_count_command": false,
+  "limits": [
+    "The plan values are hypothetical operator entries. Addition is independent of the CLI.",
+    "Equal totals say nothing about bout allocation or physically wound, threaded, sleyed or tensioned ends."
+  ]
+}

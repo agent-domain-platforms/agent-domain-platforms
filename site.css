@@ -40,3 +40,23 @@ pre code { overflow-wrap: normal; }
 .own li + li { margin-top: .45rem; }
 .own a, .own summary { text-underline-offset: .18em; }
 .own summary:focus-visible { outline: 2px solid #155441; outline-offset: 3px; }
+.reading { margin: 1.5rem 0; padding: clamp(.7rem,3vw,1.4rem); background: #e9efea; border-radius: .65rem; }
+.reading figcaption { font-weight: 650; }
+.reading p { margin-bottom: .4rem; }
+.crossings, .bouts, .scale { display: flex; list-style: none; margin: 1rem 0; padding: 0; text-align: center; gap: 3px; }
+.crossings li { flex: 1; padding: .45rem 0; background: #fff; color: #344a41; border-radius: .25rem; }
+.crossings li span { display: block; font-size: .78rem; }
+.crossings .top, .bouts span { background: #235949; color: white; }
+.crossings .marked { background: #0f5447; box-shadow: inset 0 -.35rem #f6bc50; }
+.crossings .join { position: relative; margin-left: .5rem; }
+.join::before { content: ""; position: absolute; inset: -.4rem auto -.4rem -.42rem; border-left: 2px dashed #946423; }
+.bouts span { padding-block: .7rem; font-weight: 600; }
+.bouts .gap { background: #f9dfaa; color: #653d09; border: 1px dashed #85602c; }
+.scale { align-items: flex-end; gap: 1rem; }
+.scale > div { flex: 1; }
+.scale .box { box-sizing: border-box; width: 100%; aspect-ratio: 2; border: 2px solid #235949; background: #c2dbd1; margin: 0 auto .5rem; }
+.scale .half { width: 50%; background: #f9dfaa; border-color: #85602c; }
+.measurement { overflow-wrap: anywhere; }
+.measurement table { display: block; overflow-x: auto; }
+.measurement th, .measurement td { padding: .4rem; }
+.measurement pre { white-space: pre-wrap; }

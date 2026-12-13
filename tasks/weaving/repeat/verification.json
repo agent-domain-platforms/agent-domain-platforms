@@ -1,0 +1,182 @@
+{
+  "release": "v0.1.0-alpha.9",
+  "cli_version": {
+    "name": "agent-domain-weaving",
+    "profile": "preserving-4shaft-v0.1",
+    "version": "0.1.0a5"
+  },
+  "archive": {
+    "domain": "weaving",
+    "version": "0.1.0a5",
+    "filename": "agent_domain_weaving-0.1.0a5-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl",
+    "sha256": "8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0",
+    "size_bytes": 32657
+  },
+  "fixture": {
+    "file": "eight-shaft-seam.wif",
+    "kind": "original synthetic Apache-2.0",
+    "sha256": "d9101ba20014171665fba3c2284bf81b43219ac79109fe4bc67d01f0cb6306c3",
+    "bytes": 629,
+    "source_unchanged": true,
+    "committed_revision_unchanged": true
+  },
+  "independent": {
+    "method": "Parse WIF using configparser, expand tie-up memberships, rotate each periodic lane to a transition, and group equal bits.",
+    "drawdown_picks_by_ends": [
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "target_warp_end_1_based": 6,
+    "finite_target_run_picks": [
+      [
+        1,
+        2
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "repeated_target_run_picks": [
+      5,
+      6,
+      1,
+      2
+    ],
+    "target_face_bits": "110011",
+    "independent_runs_match_all_reports": true
+  },
+  "results": [
+    {
+      "case": "finite",
+      "passed": true,
+      "longest_crossings": 3,
+      "independent_run_count": 87,
+      "violations": [],
+      "policy": {
+        "max_float": 3,
+        "periodic_ends": false,
+        "periodic_picks": false
+      }
+    },
+    {
+      "case": "ends-only",
+      "passed": true,
+      "longest_crossings": 3,
+      "independent_run_count": 87,
+      "violations": [],
+      "policy": {
+        "max_float": 3,
+        "periodic_ends": true,
+        "periodic_picks": false
+      }
+    },
+    {
+      "case": "picks-only",
+      "passed": false,
+      "longest_crossings": 4,
+      "independent_run_count": 86,
+      "violations": [
+        {
+          "kind": "warp",
+          "length": 4,
+          "side": "face",
+          "start": 4,
+          "thread": 5,
+          "unbound": false,
+          "wraps": true
+        }
+      ],
+      "policy": {
+        "max_float": 3,
+        "periodic_ends": false,
+        "periodic_picks": true
+      }
+    },
+    {
+      "case": "both-axes",
+      "passed": false,
+      "longest_crossings": 4,
+      "independent_run_count": 86,
+      "violations": [
+        {
+          "kind": "warp",
+          "length": 4,
+          "side": "face",
+          "start": 4,
+          "thread": 5,
+          "unbound": false,
+          "wraps": true
+        }
+      ],
+      "policy": {
+        "max_float": 3,
+        "periodic_ends": true,
+        "periodic_picks": true
+      }
+    }
+  ],
+  "limits": [
+    "new synthetic eight-shaft WIF only",
+    "no real woven cloth, loom control, or external file qualification"
+  ]
+}
