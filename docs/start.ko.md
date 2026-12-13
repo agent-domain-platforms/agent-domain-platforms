@@ -4,7 +4,7 @@
 
 ## 예제부터 실행하기
 
-Python 3.12가 있으면 [검증한 소스 ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip)을 풀고 최상위 폴더에서 다음 두 명령을 실행하세요. 첫 명령은 한영 자막 예제를 처리합니다. 두 번째 명령은 저장된 파일이 실행 기록과 일치하는지 확인합니다. 새 결과 폴더 이름을 사용하세요.
+Python 3.12가 있으면 [검증한 소스 ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip)을 풀고 최상위 폴더에서 다음 두 명령을 실행하세요. 첫 명령은 한영 자막 예제를 처리합니다. 두 번째 명령은 저장된 파일이 실행 기록과 일치하는지 확인합니다. 새 결과 폴더 이름을 사용하세요.
 
 ```sh
 python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
@@ -55,4 +55,14 @@ python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 
 [작업별 JSON 목록](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json)에서 `selection_hints`로 지원 조건을 비교하고 `first_check`로 실제 입력과 설치 버전을 점검하세요. `worked_example.local_source`에 실행 정보가 있는 분야는 소스에서 예제를 바로 실행할 수 있습니다. 명령 종료 코드가 0이어도 결과에 검토 항목이 남을 수 있습니다.
 
-[스킬 목록](https://agent-domain-platforms.github.io/.well-known/agent-skills/index.json)에는 각 안내 파일의 URL과 SHA-256 해시가 있습니다. [결과나 막힌 지점 알리기](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml)는 선택 사항입니다. 공개 제보에는 개인 자료와 원본 파일을 넣지 마세요. Agent는 사용자 허가를 받은 뒤에만 게시하세요.
+[스킬 목록](https://agent-domain-platforms.github.io/.well-known/agent-skills/index.json)에는 각 안내 파일의 URL과 SHA-256 해시가 있습니다.
+
+## 실행 결과 요약하기
+
+위의 자막 예제를 실행했다면 다음 명령으로 로컬 파일을 대조한 뒤 검사 수와 일치한 파일 수를 볼 수 있습니다. 원문, 파일 경로와 식별자를 출력하지 않으며 아무것도 전송하지 않습니다.
+
+```sh
+python -I -S -B tools/try_workflow.py subtitles --summary local-subtitles
+```
+
+[결과나 막힌 지점 알리기](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml)는 선택 사항입니다. 공개할 때는 `summary` 항목만 검토해 복사하고 직접 확인한 내용을 덧붙이세요. 예제 열람, 예제 실행, 본인 작업 완료와 다른 작업에서의 재사용을 구분하세요. 개인정보와 원본 파일은 올리지 마세요. Agent는 사용자 허가를 받은 뒤에만 게시하세요.

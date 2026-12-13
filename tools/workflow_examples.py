@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-SOURCE = "734f6da5136c4b25d203883f515865a08ec18a11"
+SOURCE = "49b4cd13403150aca9add0789d34ffb72c9a55a0"
 OWNER = "agent-domain-platforms/agent-domain-platforms"
 REPO = "https://github.com/" + OWNER
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{SOURCE}"
@@ -103,6 +103,7 @@ def example_for(item, base):
             "cwd": "extracted repository root", "source": ARCHIVE, "python": "3.12",
             "run_argv": [*local, "--checkout", "--out", f"local-{domain}"],
             "verify_argv": [*local, "--verify", f"local-{domain}"],
+            "summary_argv": [*local, "--summary", f"local-{domain}"],
             "cli_prefix": ["python", "-I", "-S", "-B", "tools/source_cli.py", domain],
             "package_install": False, "network_after_extraction": False,
             "notes": "Uses local source. Creates a fresh output directory.",
@@ -118,6 +119,7 @@ def example_for(item, base):
         "local_source": checkout,
         "runner": "Python 3.12", "plan_argv": [*args, "--plan"],
         "run_argv": [*args, "--out", result], "verify_argv": [*args, "--verify", result],
+        "summary_argv": [*args, "--summary", result],
         "verify_sample_argv": [*args, "--verify", f"{prefix}/sample"],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
         "feedback": "No automatic uploads. Obtain permission before posting any optional public report.",
@@ -135,8 +137,9 @@ def render_example(card, domain):
         "publishing": " Provide Typst 0.15.1 and the pinned font via ADP_FONT_DIR first.",
         "garment": " Also install Node.js 22+ and npm.",
     }.get(domain, "")
-    offline = ""
+    offline, summary = "", escape(" ".join(card["summary_argv"]))
     if local := card.get("local_source"):
+        summary = escape(" ".join(local["summary_argv"]))
         exception = " Quilt PDF review requires the installed PDF extra." if domain == "quilting" else ""
         offline = f"""<details class="local-example">
 <summary>Run offline with Python 3.12</summary>
@@ -163,6 +166,14 @@ Read the <a href="{card['guide_url']}">example guide</a> and review the plan bef
 {escape(run)}
 {escape(verify)}</code></pre>
 <p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details>
+<details class="share-example"><summary>Check or share your result</summary>
+<p>Use the output folder from your run. This local check prints a short summary and sends nothing.</p>
+<pre><code>{summary}</code></pre>
+<p>Replace the last argument if your folder has a different name.
+You can <a href="{REPO}/issues/new?template=workflow.yml">report a blocker or result</a> on GitHub.
+Copy just the <code>summary</code> field and add what you observed. Reports are optional and public.
+Leave out source files and private details. Agents need user permission to post.</p>
 </details></section>"""
 
 

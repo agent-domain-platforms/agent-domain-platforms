@@ -332,7 +332,12 @@ def write_indexes(index, entries, integrations):
         "name": index["name"],
         "status": index["status"],
         "source_capability_index_url": INDEX,
-        "optional_feedback": {"url": REPORT_URL, "visibility": "public", "requires_user_permission": True},
+        "optional_feedback": {
+            "url": REPORT_URL, "visibility": "public", "requires_user_permission": True,
+            "automatic_upload": False,
+            "local_summary": "Use the summary_argv for your chosen example route. Review the summary field locally.",
+            "scope": "Record viewing, running the synthetic example, a separate task and later reuse separately.",
+        },
         "selection_instructions": index["selection_instructions"],
         "tasks": entries,
         "integration_examples": integrations,

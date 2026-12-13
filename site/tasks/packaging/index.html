@@ -17,7 +17,7 @@
   "softwareVersion": "0.1.0a4",
   "applicationCategory": "DeveloperApplication",
   "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/packaging/README.md",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,15 +48,23 @@
 <div><dt>Before</dt><dd>Both label PDFs decode to the same EAN-13</dd></div>
 <div><dt>After</dt><dd>The marked PDF fails both quiet zones and cannot be committed</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/packaging/sample/clean.pdf">clean.pdf</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/packaging/sample/blocked.pdf">blocked.pdf</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/sample/clean.pdf">clean.pdf</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/sample/blocked.pdf">blocked.pdf</a> <a href="result.json">Checked result (JSON)</a></p>
 
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/packaging/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py packaging --plan
 python tools/try_workflow.py packaging --out trial-packaging
 python tools/try_workflow.py packaging --verify trial-packaging</code></pre>
 <p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details>
+<details class="share-example"><summary>Check or share your result</summary>
+<p>Use the output folder from your run. This local check prints a short summary and sends nothing.</p>
+<pre><code>python tools/try_workflow.py packaging --summary trial-packaging</code></pre>
+<p>Replace the last argument if your folder has a different name.
+You can <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">report a blocker or result</a> on GitHub.
+Copy just the <code>summary</code> field and add what you observed. Reports are optional and public.
+Leave out source files and private details. Agents need user permission to post.</p>
 </details></section>
 <section class="own" aria-labelledby="your-files">
 <h2 id="your-files">Use your own files</h2>
