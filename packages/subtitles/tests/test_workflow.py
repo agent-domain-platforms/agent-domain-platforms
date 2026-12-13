@@ -58,14 +58,16 @@ def _decide_and_commit(cli):
 
 def test_bilingual_review_and_export(cli, tmp_path):
     plan = propose(cli)
-    assert plan["pending"] == ["ko:3", "ko:5", "en:2", "en:5"]
+    assert plan["pending"] == ["ko:3", "ko:5", "ko:6", "en:2", "en:5", "en:7"]
     rows = {row["cue_id"]: row for row in plan["rows"]}
     assert rows["ko:1"]["classification"] == "kept"
     assert rows["ko:2"]["classification"] == "deleted"
     assert rows["ko:3"]["classification"] == "boundary"
     assert rows["ko:3"]["output_time_ms"] is None
     assert rows["ko:4"]["classification"] == "moved"
-    assert rows["ko:6"]["output_time_ms"] == [5800, 6800]
+    assert rows["ko:6"]["proposed_time_ms"] == [5800, 6650]
+    assert rows["en:7"]["proposed_time_ms"] == [5800, 6350]
+    assert rows["ko:6"]["output_time_ms"] is rows["en:7"]["output_time_ms"] is None
     assert rows["en:3"]["output_time_ms"] == [2000, 3600]
     assert rows["en:5"]["proposed_time_ms"] == [4000, 5800]
 
@@ -95,17 +97,17 @@ def test_bilingual_review_and_export(cli, tmp_path):
             "1\n00:00:01,000 --> 00:00:02,000\n도서관 문이 열립니다.\n\n"
             "2\n00:00:02,000 --> 00:00:02,500\n오늘 전시는\n이층에서 열립니다.\n\n"
             "3\n00:00:02,550 --> 00:00:03,100\n계단은 오른쪽에 있습니다.\n\n"
-            "4\n00:00:05,800 --> 00:00:06,800\n관람해 주셔서 감사합니다.\n"
+            "4\n00:00:05,800 --> 00:00:06,650\n관람해 주셔서 감사합니다.\n"
         )
         assert archive.read("en.srt").decode("utf-8") == (
             "1\n00:00:00,900 --> 00:00:01,900\nThe library is opening.\n\n"
             "2\n00:00:02,000 --> 00:00:03,600\nToday's exhibition is upstairs.\n"
             "Take the stairs on the right.\n\n"
-            "3\n00:00:04,000 --> 00:00:05,800\nThe exhibition is free.\n\n"
-            "4\n00:00:05,800 --> 00:00:06,500\nThank you for visiting.\n"
+            "3\n00:00:04,000 --> 00:00:05,800\nThe exhibition is free.\n"
         )
         report = json.loads(archive.read("review.json"))
     assert report["rows"] == resolved["rows"]
+    assert report["cuts"][-1] == {"start_ms": 9200, "end_ms": 9350}
     assert report["revision_id"] == revision
     assert cli("verify", "--artifact", export["artifact_id"], "--bundle", out)["verified"]
     out.write_bytes(out.read_bytes() + b"extra")
@@ -157,11 +159,21 @@ def test_export_recovers_from_blocked_delivery(cli, tmp_path):
     assert cli("verify", "--artifact", exported["artifact_id"], "--bundle", out)["verified"]
 
 
-def test_reject_invalid_inputs_without_initializing_source(cli, tmp_path):
+@pytest.mark.parametrize("invalid", [
+    [], {"start_ms": 0, "end_ms": 1}, ["0-1"],
+    [{"start_ms": True, "end_ms": 2}], [{"start_ms": 0, "end_ms": 2.0}],
+    [{"start_ms": 2, "end_ms": 2}],
+    [{"start_ms": 0, "end_ms": 2}, {"start_ms": 1, "end_ms": 3}],
+    [{"start_ms": 5, "end_ms": 6}, {"start_ms": 1, "end_ms": 2}],
+], ids=["empty", "not-list", "not-object", "boolean", "float", "zero-length", "overlap", "unsorted"])
+def test_reject_invalid_cuts_without_initializing_source(cli, tmp_path, invalid):
     cuts = tmp_path / "invalid-cuts.json"
-    cuts.write_text('[{"start_ms":0,"end_ms":2},{"start_ms":1,"end_ms":3},'
-                    '{"start_ms":9,"end_ms":10}]', encoding="utf-8")
+    cuts.write_text(json.dumps(invalid), encoding="utf-8")
     propose(cli, cuts=cuts, error="INVALID_CUTS")
+    cli("status", error="UNKNOWN_WORKSPACE")
+
+
+def test_reject_invalid_srt_without_initializing_source(cli, tmp_path):
     srt = tmp_path / "invalid.srt"
     srt.write_text("1\n00:00:01,000 --> 00:00:01,000\nZero duration\n", encoding="utf-8")
     propose(cli, en=srt, error="INVALID_SRT")
@@ -183,3 +195,38 @@ def test_adjacent_cuts_and_cue_spanning_multiple_cuts(cli, tmp_path):
     assert first["proposed_time_ms"] == [500, 2500]
     assert first["source"]["lines"] == [" Line A ", "Line B"]
     assert second["classification"] == "deleted"
+
+
+def test_single_cut_can_delete_both_tracks(cli, tmp_path):
+    cuts = tmp_path / "cuts.json"
+    cuts.write_text('[{"start_ms":0,"end_ms":10000}]', encoding="utf-8")
+    plan = propose(cli, cuts=cuts)
+    assert not plan["pending"]
+    assert {row["classification"] for row in plan["rows"]} == {"deleted"}
+    evidence = validate(cli, plan["candidate_id"])
+    assert evidence["valid"] is True
+    revision = commit(cli, plan["candidate_id"], evidence["validation_id"])["revision_id"]
+    out = tmp_path / "empty.zip"
+    artifact = cli("export", "--request-id", "deliver", "--revision", revision, "--out", out)
+    with zipfile.ZipFile(out) as archive:
+        assert archive.read("ko.srt") == archive.read("en.srt") == b""
+        report = json.loads(archive.read("review.json"))
+    assert report["rows"] == plan["rows"]
+    assert cli("verify", "--artifact", artifact["artifact_id"], "--bundle", out)["verified"]
+
+
+def test_many_cuts_map_endpoints_across_the_full_timeline(cli, tmp_path):
+    cuts = tmp_path / "cuts.json"
+    cuts.write_text(json.dumps([
+        {"start_ms": start, "end_ms": start + 2} for start in range(1, 32768, 4)
+    ]), encoding="utf-8")
+    track = tmp_path / "test.srt"
+    track.write_text("1\n00:00:00,000 --> 00:00:32,768\nAcross every cut\n\n"
+                     "2\n00:00:32,768 --> 00:00:33,000\nAfter the cuts\n", encoding="utf-8")
+    plan = propose(cli, cuts=cuts, ko=track, en=track)
+    assert len(plan["cuts"]) == 8192
+    assert plan["pending"] == ["ko:1", "en:1"]
+    for long_cue, later_cue in (plan["rows"][:2], plan["rows"][2:]):
+        assert long_cue["proposed_time_ms"] == [0, 16384]
+        assert later_cue["output_time_ms"] == [16384, 16616]
+    assert propose(cli, cuts=cuts, ko=track, en=track) == plan

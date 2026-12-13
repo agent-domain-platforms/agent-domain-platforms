@@ -2,12 +2,12 @@
   "$schema_version": 1,
   "name": "agent-domain-subtitles",
   "domain_id": "subtitles-recut",
-  "version": "0.1.0a1",
+  "version": "0.1.0a2",
   "maturity": "alpha",
   "license": "Apache-2.0",
   "profile": "ko-en-srt-deletion-v1",
   "task_intents": [
-    "apply three source-clock deletions to independently segmented Korean and English SRT tracks",
+    "apply one or more source-clock deletions to independently segmented Korean and English SRT tracks",
     "review cues intersecting cut boundaries before committing a paired subtitle revision",
     "export and verify the subtitles and a source-to-output review table"
   ],
@@ -28,7 +28,7 @@
   },
   "inputs": {
     "tracks": {"format": "SRT", "encoding": "UTF-8, optional BOM", "languages": ["ko", "en"]},
-    "cuts": {"count": 3, "coordinates": "sorted nonoverlapping half-open source milliseconds"},
+    "cuts": {"min_count": 1, "coordinates": "sorted nonoverlapping half-open source milliseconds"},
     "boundary_decisions": {"key": "language:source-cue-number", "values": ["keep", "drop"]},
     "unsupported": ["audio alignment", "translation", "video editing", "insertions", "reordering", "other subtitle formats", "SRT timestamp extensions"]
   },

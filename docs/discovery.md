@@ -5,7 +5,7 @@ Start with the input constraints and the requested output. Eight experimental do
 | Task | Package guide | Supported starting point |
 | --- | --- | --- |
 | Resize a quilt and reconcile material requirements | [Quilting](tasks/quilting.md) | Two-size JSON tables and a fixed seam allowance |
-| Recut translated subtitles and flag boundary cues | [Subtitles](tasks/subtitles.md) | Korean and English SRT tracks and three source-clock deletions |
+| Recut translated subtitles and flag boundary cues | [Subtitles](tasks/subtitles.md) | Korean and English SRT tracks and one or more source-clock deletions |
 | Reconcile a lighting plot and a field patch | [Lighting](tasks/lighting.md) | Limited MVR 1.6, patch CSV and optional explicit mapping |
 
 ## Search without a project name

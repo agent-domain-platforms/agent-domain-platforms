@@ -1,6 +1,8 @@
 {
   "ko:3": "keep",
   "ko:5": "drop",
+  "ko:6": "keep",
   "en:2": "drop",
-  "en:5": "keep"
+  "en:5": "keep",
+  "en:7": "drop"
 }

@@ -35,6 +35,7 @@ INTEGRATIONS = {
     "garment": ("freesewing-sandy", "FreeSewing Sandy pattern workflow"),
     "packaging": ("pymupdf-zxing-label", "PyMuPDF and ZXing label readback"),
     "stained-glass": ("ezdxf-stained-glass", "ezdxf stained-glass readback"),
+    "subtitles": ("pysubs2-subtitles", "pysubs2 bilingual SRT readback"),
 }
 OUTPUTS = {}
 
@@ -279,7 +280,7 @@ def write_integrations():
     )
     write("integrations/index.html", page(
         f"Integration examples | {NAME}",
-        "Runnable Typst, FreeSewing Sandy, WIF, PyMuPDF, ZXing and ezdxf integration examples.",
+        "Runnable Typst, FreeSewing Sandy, WIF, PyMuPDF, ZXing, ezdxf and pysubs2 integration examples.",
         f"{BASE}integrations/", content, "../",
     ))
     return guide_entries

@@ -8,7 +8,7 @@
     "visibility": "public",
     "requires_user_permission": true
   },
-  "selection_instructions": "Match the input profile, prerequisites and unsupported cases before installation. Each package keeps its own version and release tag. Verify its checksum against the manifest for the tag in its download URL. The top-level release targets quilting, subtitles and lighting. Refer to released_capability_url and capability_response_pointer for the command contract.",
+  "selection_instructions": "Match the input profile, prerequisites and unsupported cases before installation. Each package keeps its own version and release tag. Verify its checksum against the manifest for the tag in its download URL. The top-level release targets subtitles. Refer to released_capability_url and capability_response_pointer for the command contract.",
   "tasks": [
     {
       "domain": "publishing",
@@ -640,31 +640,31 @@
       "name": "agent-domain-subtitles",
       "title": "Retime Korean and English SRT files after a video recut",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
-      "description": "Apply three deletions on the original timeline to independently segmented Korean and English SRT tracks. Review cut boundaries before committing and exporting a new subtitle bundle.",
-      "version": "0.1.0a1",
+      "description": "Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.",
+      "version": "0.1.0a2",
       "license": "Apache-2.0",
       "cli": "adp-subtitles",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.7/packages/subtitles/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.8/packages/subtitles/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_subtitles-0.1.0a1-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/agent_domain_subtitles-0.1.0a2-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.7/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.8/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
       "release_assets": [
         {
-          "filename": "agent_domain_subtitles-0.1.0a1-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_subtitles-0.1.0a1-py3-none-any.whl",
-          "sha256": "c50adb5a3bd04e8921efeb6ac6c8ac03b34c1385e240898ef1be799dc5499f68",
-          "size_bytes": 18796
+          "filename": "agent_domain_subtitles-0.1.0a2-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/agent_domain_subtitles-0.1.0a2-py3-none-any.whl",
+          "sha256": "6881169c7aa6343ff35c33013c71ba770346d99eb7323ce6c0010cf2eb29ab89",
+          "size_bytes": 19531
         },
         {
-          "filename": "agent_domain_subtitles-0.1.0a1.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_subtitles-0.1.0a1.tar.gz",
-          "sha256": "5770a3233cdeb6540bffb53a9c2d7b08d96fee71d505f503ee72aa915b349c29",
-          "size_bytes": 22007
+          "filename": "agent_domain_subtitles-0.1.0a2.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/agent_domain_subtitles-0.1.0a2.tar.gz",
+          "sha256": "7d756e115ee841649562d83bf74f31ca64a454dbf8d9d11f9e162b418093bf38",
+          "size_bytes": 23887
         }
       ],
       "capability_argv": [
@@ -685,11 +685,11 @@
       "selection_hints": {
         "task_phrases": [
           "Retime Korean and English SRT files after a video recut",
-          "Apply three deletions on the original timeline to independently segmented Korean and English SRT tracks. Review cut boundaries before committing and exporting a new subtitle bundle."
+          "Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks."
         ],
         "accepted_inputs": [
           "Two UTF-8 SRT tracks with independent cue numbers and line breaks",
-          "Exactly three ordered non-overlapping deletion intervals in original milliseconds"
+          "One or more ordered, non-overlapping deletion intervals in original milliseconds"
         ],
         "outputs": [
           "Per-cue review with boundary decisions and a verified ZIP containing the retimed subtitles"
@@ -703,10 +703,14 @@
       "source_distribution": {
         "kind": "monorepo",
         "domain": "subtitles",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/subtitles",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.8/packages/subtitles",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/release-manifest.json"
       },
-      "integration_example": null
+      "integration_example": {
+        "title": "pysubs2 bilingual SRT readback",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pysubs2-subtitles"
+      }
     },
     {
       "domain": "lighting",
@@ -812,6 +816,12 @@
       "title": "Read a stained-glass DXF with ezdxf",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
       "slug": "ezdxf-stained-glass"
+    },
+    {
+      "domain": "subtitles",
+      "title": "Check Korean and English SRT timings with pysubs2 after a recut",
+      "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
+      "slug": "pysubs2-subtitles"
     }
   ]
 }

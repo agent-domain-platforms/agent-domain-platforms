@@ -25,11 +25,12 @@ def _parser():
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("capabilities", help="Print the installed capability description")
 
-    propose = commands.add_parser("propose", help="Classify source cues against three cuts")
+    propose = commands.add_parser("propose", help="Classify source cues against one or more cuts")
     propose.add_argument("--video-version", required=True)
     propose.add_argument("--ko", type=Path, required=True)
     propose.add_argument("--en", type=Path, required=True)
-    propose.add_argument("--cuts", type=Path, required=True)
+    propose.add_argument("--cuts", type=Path, required=True,
+                         help="JSON file of one or more ordered, non-overlapping source intervals in ms")
     propose.add_argument("--base-revision")
 
     resolve = commands.add_parser("resolve", help="Record decisions for pending boundary cues")

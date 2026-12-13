@@ -1,6 +1,6 @@
 # Subtitle recut review
 
-Apply the same three source-clock deletions to independently segmented Korean
+Apply one or more source-clock deletions to independently segmented Korean
 and English subtitles. Review every cue that straddles a cut, then commit the
 paired revision and export the two SRTs with a cue-by-cue review table.
 
@@ -13,14 +13,16 @@ profile. The library runs locally on Python 3.11+ and uses the standard library.
 
 From `packages/subtitles`, install in an active virtual environment with
 `python -m pip install .`. For a locally built wheel, install
-`agent_domain_subtitles-0.1.0a1-py3-none-any.whl` with `python -m pip install`.
+`agent_domain_subtitles-0.1.0a2-py3-none-any.whl` with `python -m pip install`.
 Use a fresh path for `review.db` when trying this example for the first time.
 `adp-subtitles capabilities` returns the installed capability description.
 
 ### Review and commit a recut
 
-The example uses a POSIX shell. Each reference comes from a JSON response and
-can also be copied into the following command in any shell.
+The example uses a POSIX shell and four source-clock cuts. The fourth cut
+(`9200–9350` ms) crosses one cue in each track. The example keeps `ko:6` and
+drops `en:7`. Each reference comes from a JSON response and can also be copied
+into the following command in any shell.
 
 ```sh
 field() { python -c 'import json,sys; print(json.load(sys.stdin)["result"][sys.argv[1]])' "$1"; }
@@ -95,6 +97,8 @@ that supports hard links. An existing file with different bytes is preserved.
 
 ## Revisions and retries
 
+- Version `0.1.0a2` opens `0.1.0a1` workspaces and reuses existing receipts
+  and artifact checksums. Retry an earlier request with its original inputs.
 - Subsequent cut plans use the original SRTs and video version in the same
   workspace. Pass `--base-revision` with the current committed head, and use
   fresh request IDs for the next sequence. Old revisions remain exportable.
@@ -112,7 +116,7 @@ that supports hard links. An existing file with different bytes is preserved.
 
 ## Supported input
 
-- Exactly three ordered, non-overlapping deletion intervals in original video
+- One or more ordered, non-overlapping deletion intervals in original video
   milliseconds. Intervals are half-open `[start_ms, end_ms)` and can touch.
   Times must fall within the SRT range of `00:00:00,000` through `99:59:59,999`.
 - Two nonempty UTF-8 SRT tracks, with an optional BOM and LF or CRLF line

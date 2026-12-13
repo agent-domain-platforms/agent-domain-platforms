@@ -45,6 +45,7 @@ These runnable integrations use the published release archives and preserve thei
 | FreeSewing Sandy | [Redraft committed settings with the native API and compare SVG](docs/integrations/freesewing-sandy.md) |
 | PyMuPDF and ZXing-C++ | [Read PDF text geometry and decode the rendered EAN-13](docs/integrations/pymupdf-zxing-label.md) |
 | ezdxf | [Read native DXF entities, identifiers and material areas](docs/integrations/ezdxf-stained-glass.md) |
+| pysubs2 | [Check both SRT tracks after four cuts and six boundary decisions](docs/integrations/pysubs2-subtitles.md) |
 
 [Public integration guides](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/) · [Predeclared ecosystem discovery retest](docs/ecosystem-discovery-protocol-2026-12-10.json)
 
@@ -117,6 +118,8 @@ python -m pip install ./packages/weaving
 Garment is a separate Node package; follow [its instructions](packages/garment/README.md). Weaving uses Python `0.1.0a4` from the targeted [alpha 6 compatibility release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.6). Stained glass retains Python `0.1.0a4` from [alpha 5](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5), publishing retains [alpha 4](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4), and garment/packaging retain their [alpha 3 archives](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). The index supplies the exact archive and tagged contract for each platform. Verify against the manifest and checksums of the release that contains the selected archive; the newest top-level release does not replace every package. Download the required archive and check its digest before installing. This project does not claim publication on PyPI or npm.
 
 ## Verification and boundaries
+
+[Alpha 8](docs/verification-alpha8.md) updates subtitles to `0.1.0a2`. The profile now accepts one or more ordered, non-overlapping deletions. Quilting and lighting retain their [alpha 7 archives](docs/verification-alpha7.md).
 
 The release gate is composable workflows per domain, explicit unsupported cases, stale-evidence rejection, last-committed-state preservation, retry behavior, and artifact checks that do not merely trust the writer's success flag. Package READMEs record exact commands and evidence. [Alpha 3 verification](docs/verification-alpha3.md) separates source preflight from exact release-archive checks; the [alpha 2 report](docs/verification.md) retains its historical results. [Public alpha 3 independent consumer results](docs/alpha3-consumer-results.md) retain four passed tasks and the publishing boundary defect; [alpha 4 verification](docs/verification-alpha4.md) records its correction separately. [Alpha 5 verification](docs/verification-alpha5.md) records the separate SVG cut guide and old-state compatibility. [Earlier consumer results](docs/alpha2-consumer-results.md) preserve the alpha 2 candidate trials. [Architecture and first validation scope](docs/architecture.md) explains the distinction between the final platform and this gate.
 

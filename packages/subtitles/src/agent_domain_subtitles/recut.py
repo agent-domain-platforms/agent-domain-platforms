@@ -5,6 +5,7 @@ import io
 import json
 import re
 import zipfile
+from bisect import bisect_right
 
 LANGUAGES = ("ko", "en")
 PROFILE = "ko-en-srt-deletion-v1"
@@ -76,8 +77,8 @@ def parse_srt(text, language, *, allow_empty=False):
 
 
 def validate_cuts(cuts):
-    if not isinstance(cuts, list) or len(cuts) != 3:
-        raise ReviewError("INVALID_CUTS", "Expected exactly three deletion intervals")
+    if not isinstance(cuts, list) or not cuts:
+        raise ReviewError("INVALID_CUTS", "Expected a nonempty list of deletion intervals")
     previous_end = 0
     for index, cut in enumerate(cuts, 1):
         if not isinstance(cut, dict) or set(cut) != {"start_ms", "end_ms"}:
@@ -90,22 +91,42 @@ def validate_cuts(cuts):
         previous_end = end
 
 
+class _CutTimeline:
+    """Index the removed time before each cut for endpoint lookup."""
+
+    def __init__(self, cuts):
+        self.cuts = cuts
+        self.starts = []
+        self.removed_before = []
+        removed = 0
+        for cut in cuts:
+            self.starts.append(cut["start_ms"])
+            self.removed_before.append(removed)
+            removed += cut["end_ms"] - cut["start_ms"]
+
+    def map_time(self, time):
+        index = bisect_right(self.starts, time) - 1
+        if index < 0:
+            return time
+        cut = self.cuts[index]
+        removed_in_cut = min(time, cut["end_ms"]) - cut["start_ms"]
+        return time - self.removed_before[index] - removed_in_cut
+
+
 def review_rows(source, cuts, decisions):
+    timeline = _CutTimeline(cuts)
     rows = []
     for language in LANGUAGES:
         for cue in source["tracks"][language]:
-            rows.append(_review_cue(language, cue, cuts, decisions))
+            rows.append(_review_cue(language, cue, timeline, decisions))
     return rows
 
 
-def _review_cue(language, cue, cuts, decisions):
+def _review_cue(language, cue, timeline, decisions):
     start, end = cue["start_ms"], cue["end_ms"]
     cue_id = f"{language}:{cue['number']}"
-    output_time = []
-    for time in (start, end):
-        removed = sum(max(0, min(time, cut["end_ms"]) - cut["start_ms"]) for cut in cuts)
-        output_time.append(time - removed)
-    out_start, out_end = output_time
+    out_start, out_end = timeline.map_time(start), timeline.map_time(end)
+    output_time = [out_start, out_end]
     if out_start == out_end:
         classification = "deleted"
     elif out_end - out_start < end - start:

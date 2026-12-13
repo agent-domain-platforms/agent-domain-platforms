@@ -1,11 +1,11 @@
 # Retime Korean and English SRT files after a video recut
 
-Apply three deletions on the original timeline to independently segmented Korean and English SRT tracks. Review cut boundaries before committing and exporting a new subtitle bundle.
+Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.
 
 ## Check the inputs
 
 - Two UTF-8 SRT tracks with independent cue numbers and line breaks.
-- Exactly three ordered non-overlapping deletion intervals in original milliseconds.
+- One or more ordered, non-overlapping deletion intervals in original milliseconds. Each interval includes its start and excludes its end.
 - Use another workflow if you need translation, audio alignment, insertions, speed changes or other subtitle formats.
 
 ## Try the example
@@ -20,6 +20,6 @@ adp-subtitles --state review.db propose --request-id plan-1 --video-version demo
 
 Read the pending cues in the proposal. Make a keep or drop decision for each affected boundary using the original text. Apply the example decisions only to the supplied demonstration tracks.
 
-Check `result.valid` on the validation response. The initial check can succeed while four cues still need decisions. Resolve those cues and validate the new candidate before committing. On a [commit retry](../../packages/subtitles/README.md#retry-the-commit), compare the parsed result and revision ID. JSON key order can change. Verify the exported ZIP separately.
+The four-cut example flags six cues. Check `result.valid` on the validation response. Resolve all six cues and validate the new candidate before committing. On a [commit retry](../../packages/subtitles/README.md#retry-the-commit), compare the parsed result and revision ID. JSON key order can change. Verify the exported ZIP separately. The [pysubs2 example](../integrations/pysubs2-subtitles.md) checks the resulting timestamps and text with a second reader.
 
-For a versioned installation, use the [release archives](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.7) and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.
+For a versioned installation, use the [release archives](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.8) and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.
