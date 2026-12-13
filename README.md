@@ -2,7 +2,7 @@
 
 Open-source libraries for quilt pattern audits, multilingual subtitle retiming, stage lighting patch reconciliation, WIF weaving edits, product-card PDFs, FreeSewing Sandy patterns, EAN-13 labels and stained-glass SVG/DXF. Agents can validate edits against a saved revision and recover from failed candidates.
 
-[Public task portal](https://agent-domain-platforms.github.io/agent-domain-platforms/) · [Find, compare and install](docs/discovery.md) · [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
+[Eight checked examples](examples/verified/README.md) · [Public task portal](https://agent-domain-platforms.github.io/agent-domain-platforms/) · [Find, compare and install](docs/discovery.md) · [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
 
 [Report a workflow result or blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml) for any package. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.
 
@@ -14,7 +14,7 @@ This is an experimental alpha. The **platform architecture is broader than the f
 
 ## Try a task before adopting the CLI
 
-**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip). From its root, try a subtitle recut offline.
+**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip). From its root, apply a [video cut list to Korean and English SRT subtitles](examples/decisions/subtitles/README.md) offline.
 
 ```sh
 python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
@@ -37,7 +37,7 @@ python tools/try_workflow.py subtitles --out trial-subtitles
 python tools/try_workflow.py subtitles --verify trial-subtitles
 ~~~
 
-Choose a domain in the [public catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json). Each worked_example entry includes the exact argument lists, sample result, artifacts, hashes and source revision. Examples use synthetic data. No data is uploaded.
+Choose a domain in the [repository catalog](site/catalog.json) or the [public catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json). Each worked_example entry includes the exact argument lists, sample result, artifacts, hashes and source revision. Examples use synthetic data. No data is uploaded.
 
 To check a bundled run and prepare a local summary, use `python tools/try_workflow.py subtitles --summary local-subtitles` with your output folder. It sends nothing. If you report a result, select whether you viewed a sample, ran an example or used your own files.
 

@@ -10,4 +10,6 @@ Each row links to a reproducible example. Start with the input requirements. The
 | [Fit a longer line on an EAN-13 label](packaging/README.md) | The 5 mm line ran past the safe edge. A 4 mm line fell below the approved minimum. | At 4.25 mm the anchor stayed fixed and the exported PDF barcode decoded. |
 | [Keep a moved stained-glass seam](stained-glass/README.md) | The left piece exceeded its amber allowance by 600 mm². | An approved material reassignment kept the seam at 80 mm. SVG and DXF retained the same piece and seam IDs. |
 
+For subtitle recuts, [see why one cue shifts and another needs review](subtitles/README.md) when the same cut list is applied to two SRT files.
+
 For installation, CLI contracts and the other domains, see the [eight worked examples](../verified/README.md) and the [task directory](https://agent-domain-platforms.github.io/agent-domain-platforms/).
