@@ -17,7 +17,7 @@ The intended platforms cover whole domains. The current alpha supports the expli
 
 ## Inspect before selecting
 
-Start with the [machine-readable index](../capabilities.json), then the chosen capability card and package README. The index's `selection_hints` let an agent compare task intents, accepted inputs, outputs and unsuitable tasks across all five profiles. Each entry also includes the exact public install asset, digest, installation arguments, capability query, response JSON Pointer and non-language prerequisites. Follow its `released_capability_url` to the contract for the selected version. The cards specify accepted inputs, operations, evidence, error behavior and unsupported cases. The five packages have separate state stores and implementations; this release does not provide a cross-domain runtime.
+Start with the [machine-readable index](../capabilities.json), then the selected capability card and package README. Compare tasks, accepted inputs, outputs and unsupported cases across all eight profiles using `selection_hints`. Each entry includes the public install asset, digest, installation arguments, capability query, response JSON Pointer and prerequisites. Follow `released_capability_url` to the contract for the selected version. The [source distribution index](../domain-distributions.json) links each standalone checkout to a pinned manifest. The calling agent coordinates the eight independent state stores.
 
 Each package has a public outcome-based task linked from its introduction. Those tasks supply input and constraints without prescribing a CLI sequence. The package walkthroughs provide executable examples. Reusing a published task tests documented use; it is not a hidden benchmark.
 
@@ -28,6 +28,8 @@ Inspect the current revision, make an edit candidate, derive or render its depen
 The operations introduced in alpha 2 connect card placement, warp threading, waist-to-floor measurement, label font size and material assignment to that existing workflow. Alpha 3 adds clearer edit references and recovery diagnostics, committed-state integrity checks, an explicit label font floor and current output-delivery observations. These operate on the same domain state.
 
 ## Evidence and distribution
+
+[Alpha 8](verification-alpha8.md) supplies subtitles `0.1.0a2` for one or more ordered deletion intervals. [Alpha 7](verification-alpha7.md) supplies quilting and lighting `0.1.0a1`. Exporting subtitle ZIPs and writing lighting artifacts require an existing output directory on a filesystem that supports hard links.
 
 Publishing uses Python `0.1.0a4` from the targeted [alpha 4 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4). Stained glass uses Python `0.1.0a4` from the targeted [alpha 5 cut-guide release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.5). Weaving uses Python `0.1.0a4` from the targeted [alpha 6 compatibility release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.6). Packaging retains `0.1.0a3`, and garment retains `0.1.0-alpha.3`, from [alpha 3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3). Install only the package needed. Use its exact index entry and verify its archive against the manifest and SHA256SUMS belonging to that archive’s release. Source is public in this repository; registry publication is not claimed.
 

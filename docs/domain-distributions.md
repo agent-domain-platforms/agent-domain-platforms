@@ -1,14 +1,25 @@
 # Domain source distributions
 
-The five domain repositories publish real, independently usable source checkouts of the selected releases. They expose a domain name, description, topics, README, capability contract, tests and examples as one searchable repository record. They are maintained distributions of the same project, not independent projects or evidence of adoption.
+The eight domain repositories provide independently usable source checkouts of the selected releases. Each has a searchable name, description and topics alongside a README, capability contract, tests and examples. All eight share this project's release archives and contribution process.
 
 [Published repositories and pinned snapshots](../domain-distributions.json)
 
 ## Source of truth
 
-Develop and review code in this monorepo. The [generator](../tools/build_domain_distributions.py) reads pinned local Git objects: weaving from alpha.6, stained glass from alpha.5, publishing from alpha.4, and garment/packaging from alpha.3. The optional weaving guide comes from skills-v0.1.2; other guides come from skills-v0.1.1. The catalog is pinned to alpha.6. It preserves package paths so existing relative command and example paths work. Root installation instructions name the original public archive and SHA-256. No new package names, versions or binary releases are introduced by source distribution. The weaving and glass snapshots include the matching guides for their 0.1.0a4 packages. The published publishing, garment and packaging snapshots retain their recorded skills-v0.1.0 provenance; those Skill contents are unchanged in skills-v0.1.1 and skills-v0.1.2.
+Develop and review code in this monorepo. The [generator](../tools/build_domain_distributions.py) reads pinned local Git objects. It preserves package paths so relative commands and examples work. Each checkout names the original archive and SHA-256.
 
-Each generated `source-manifest.json` records the canonical package, catalog and Skill commits, the generator digest and the digest of every copied or generated file except the manifest itself. The package code, tests and fixtures are copied without alteration. Source tags are verified against fixed commit IDs before generation. The output directory must be new, so generation cannot silently overwrite a checkout.
+| Domains | Package tag | Catalog tag used by the current generator |
+| --- | --- | --- |
+| Subtitles | alpha.8 | alpha.8 |
+| Quilting and lighting | alpha.7 | alpha.7 |
+| Weaving | alpha.6 | alpha.6 |
+| Stained glass | alpha.5 | alpha.6 |
+| Publishing | alpha.4 | alpha.6 |
+| Garment and packaging | alpha.3 | alpha.6 |
+
+Use the [pinned generator](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/61419c7dc3ee94000e8aa5f7a16f7b88a576062b/tools/build_domain_distributions.py) to reproduce the initial quilting, subtitles and lighting snapshots. They include a CLI walkthrough and ship without a separate Skill. The optional weaving guide comes from skills-v0.1.2 and the other four guides from skills-v0.1.1. Previously published snapshots retain their own recorded revisions and generator digests.
+
+Each generated `source-manifest.json` records the canonical package, catalog and any included Skill commits, the generator digest and the digest of every copied or generated file except the manifest itself. The package code, tests and fixtures are copied without alteration. Source tags are verified against fixed commit IDs before generation. The output directory must be new, so generation cannot silently overwrite a checkout.
 
 ## Regeneration and publication
 

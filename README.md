@@ -22,7 +22,7 @@ Choose a task and read the package's example before installing. Each package tar
 
 ## Domain source distributions
 
-The five packages below also have separate source repositories with release snapshots. The quilt, subtitle and lighting packages live in this monorepo. Submit source changes here for all eight packages.
+Each repository below contains the selected release's source code, tests, examples and CLI contract. Submit source changes here for all eight packages.
 
 | Domain | Source repository |
 | --- | --- |
@@ -31,6 +31,9 @@ The five packages below also have separate source repositories with release snap
 | Parametric sewing patterns and seam geometry | [garment-patterns](https://github.com/agent-domain-platforms/garment-patterns) |
 | SVG packaging labels and checked PDF output | [packaging-labels](https://github.com/agent-domain-platforms/packaging-labels) |
 | Stained glass panel design and SVG/DXF export | [stained-glass-design](https://github.com/agent-domain-platforms/stained-glass-design) |
+| Quilt cutting lists and fabric yardage by size | [quilting-patterns](https://github.com/agent-domain-platforms/quilting-patterns) |
+| Retime two SRT subtitle tracks and review cues across cuts | [subtitles-recut](https://github.com/agent-domain-platforms/subtitles-recut) |
+| MVR fixture matching and DMX patch CSV validation | [lighting-patch](https://github.com/agent-domain-platforms/lighting-patch) |
 
 Each distribution's `source-manifest.json` identifies its canonical release commit and file hashes. [Generation tool](tools/build_domain_distributions.py) · [Organization navigation](https://agent-domain-platforms.github.io/)
 
@@ -70,6 +73,9 @@ The skills help an agent decide whether the current profile fits and operate the
 | [Garment](packages/garment/) | Measurements, patterns, pieces, seams, notches, allowances and output | FreeSewing Sandy: constrained waist, waist-to-floor and allowance edits, recalculation, seam geometry and SVG/JSON |
 | [Packaging](packages/packaging/) | Packages, labels, panels, dielines, copy, barcodes, approval specs and output | One simple label: approved copy, position and Helvetica size edits, explicit minimum size, safety margins, EAN-13 and rendered PDF checks |
 | [Stained glass](packages/stained-glass/) | Panels, pieces, shared seams, materials, constraints and output | Two rectangular pieces in mm: scale, shared-seam edits, existing-material reassignment, geometry, material area and SVG/DXF |
+| [Quilting](packages/quilting/) | Pattern sizes, cutting instructions, materials, purchase quantities and kits | Audit two structured rectangular quilt tables, resize one size and verify the cutting kit |
+| [Subtitles](packages/subtitles/) | Source versions, tracks, edit timelines, review decisions and paired revisions | Apply ordered deletions to Korean and English SRTs, review each partial cue and verify the ZIP |
+| [Lighting](packages/lighting/) | Designs, venue patches, fixture identities, proposals and handoffs | Match MVR 1.6 and a field CSV, flag ambiguous or overlapping assignments and verify the approved CSV |
 
 The shared model column describes the long-term domain boundary, not a claim that every object or operation is implemented. Read each package's supported/unsupported profile before choosing it.
 
@@ -99,7 +105,7 @@ flowchart LR
   Commit <--> Store
 ```
 
-The agent supplies the plan and decides the next operation. There is no required internal language model, hosted account, GUI, or MCP server. CLI JSON is the first access path; other adapters can reuse the same contracts later. The five domains have separate implementations and stores. Cross-domain orchestration and a common runtime are not part of this release.
+The agent supplies the plan and decides the next operation. Each of the eight domains has its own JSON CLI and state store. No internal language model, hosted account, GUI or MCP server is required. The calling agent coordinates operations across domains.
 
 ## Install and try
 

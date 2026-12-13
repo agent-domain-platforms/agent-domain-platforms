@@ -86,6 +86,17 @@
           "The deliverable requires print certification"
         ],
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "source_distribution": {
+        "domain": "publishing",
+        "url": "https://github.com/agent-domain-platforms/publishing-pdf",
+        "commit": "e9743bb85f186f907f58da8e1e3aab58f9a2c8be",
+        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/e9743bb85f186f907f58da8e1e3aab58f9a2c8be/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.4",
+          "commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+          "path": "packages/publishing"
+        }
       }
     },
     {
@@ -160,6 +171,17 @@
           "Tasks requiring new draft generation, structural conversion, or physical loom control"
         ],
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "source_distribution": {
+        "domain": "weaving",
+        "url": "https://github.com/agent-domain-platforms/weaving-wif",
+        "commit": "d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.6",
+          "commit": "50ef91f22600faefcc280af56d37a431d22a3446",
+          "path": "packages/weaving"
+        }
       }
     },
     {
@@ -239,6 +261,17 @@
           "A manifest supplied as resumable state, damaged state, stale evidence, or mismatched revision/candidate references."
         ],
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "source_distribution": {
+        "domain": "garment",
+        "url": "https://github.com/agent-domain-platforms/garment-patterns",
+        "commit": "f149bbbbe7703c54cc69bd692025c926b130540b",
+        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/f149bbbbe7703c54cc69bd692025c926b130540b/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.3",
+          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+          "path": "packages/garment"
+        }
       }
     },
     {
@@ -309,6 +342,17 @@
           "Spot-colour or ICC workflows, physical barcode grading, or production approval"
         ],
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "source_distribution": {
+        "domain": "packaging",
+        "url": "https://github.com/agent-domain-platforms/packaging-labels",
+        "commit": "520b6bffaa8aaaaf602d054ff5579edbe141a21e",
+        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/520b6bffaa8aaaaf602d054ff5579edbe141a21e/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.3",
+          "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+          "path": "packages/packaging"
+        }
       }
     },
     {
@@ -380,6 +424,17 @@
           "Physical fabrication or safety verification"
         ],
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "source_distribution": {
+        "domain": "stained-glass",
+        "url": "https://github.com/agent-domain-platforms/stained-glass-design",
+        "commit": "7a877cba544c960290b7da1fee7d0988335bde9f",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7a877cba544c960290b7da1fee7d0988335bde9f/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.5",
+          "commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
+          "path": "packages/stained-glass"
+        }
       }
     },
     {
@@ -450,10 +505,15 @@
         "contract": "Check the versioned capability file before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "quilting",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/quilting",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/quilting-patterns",
+        "commit": "a6dfbb85cbc37441e34c0caa2ff545c236eb773d",
+        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/a6dfbb85cbc37441e34c0caa2ff545c236eb773d/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.7",
+          "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+          "path": "packages/quilting"
+        }
       }
     },
     {
@@ -502,6 +562,10 @@
         {
           "kind": "filesystem",
           "requirement": "Writable local directory and a single writer per state file"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "ZIP export requires an existing local output directory with hard link support."
         }
       ],
       "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.8/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
@@ -523,10 +587,15 @@
         "contract": "Check the versioned capability file before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "subtitles",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.8/packages/subtitles",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/subtitles-recut",
+        "commit": "38de139ca74364eafab9bcf24e3d661e51270590",
+        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/38de139ca74364eafab9bcf24e3d661e51270590/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.8",
+          "commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+          "path": "packages/subtitles"
+        }
       }
     },
     {
@@ -575,6 +644,10 @@
         {
           "kind": "filesystem",
           "requirement": "Writable local directory and a single writer per state file"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Writing an artifact requires an existing local output directory with hard link support."
         }
       ],
       "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.7/packages/lighting/src/adp_lighting/capabilities.json",
@@ -596,10 +669,15 @@
         "contract": "Check the versioned capability file before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "lighting",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.7/packages/lighting",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/lighting-patch",
+        "commit": "8300b83d6c61e442c98ce12f07d26cde410a4e8b",
+        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/8300b83d6c61e442c98ce12f07d26cde410a4e8b/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.7",
+          "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+          "path": "packages/lighting"
+        }
       }
     }
   ],

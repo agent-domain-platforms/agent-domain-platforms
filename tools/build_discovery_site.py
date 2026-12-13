@@ -207,12 +207,6 @@ def write_task(platform, skill_ref):
         'Its original package name, version and release archives are unchanged. '
         'Contribute source changes to the canonical monorepo.</p></section>'
     )
-    if distribution.get("kind") == "monorepo":
-        source_section = (
-            '<section><h2>Source and verification</h2>'
-            f'<p><a href="{escape(distribution["url"])}">Package source, tests and examples</a>'
-            f' · <a href="{escape(distribution["manifest_url"])}">Release manifest</a></p></section>'
-        )
     integration_section = ""
     if domain in INTEGRATIONS:
         integration_slug, integration_title = INTEGRATIONS[domain]
@@ -361,8 +355,14 @@ def main():
     distribution_index = json.loads((ROOT / "domain-distributions.json").read_text(encoding="utf-8"))
     distributions = {item["domain"]: item for item in distribution_index["repositories"]}
     for item in index["platforms"]:
-        if item.get("source_distribution", {}).get("kind") != "monorepo":
-            item["source_distribution"] = distributions[item["domain"]]
+        distribution = distributions[item["domain"]]
+        for field in ("domain", "url", "commit", "manifest_url", "canonical_source"):
+            if item["source_distribution"][field] != distribution[field]:
+                raise ValueError(f"{item['domain']}: inconsistent source distribution {field}")
+        for asset in item["release_assets"]:
+            if distribution["canonical_source"]["tag"] != asset["url"].split("/download/")[1].split("/")[0]:
+                raise ValueError(f"{item['domain']}: source tag differs from the package release")
+        item["source_distribution"] = distribution
     entries = [write_task(platform, args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(platform["domain"], SKILL_REF)) for platform in index["platforms"]]
     write_home(entries)
     title, body = render_guide(Path("docs/discovery.md"))

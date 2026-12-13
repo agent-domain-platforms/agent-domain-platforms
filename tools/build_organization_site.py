@@ -15,9 +15,9 @@ DOMAINS = (
     ("garment", "garment-patterns", "Garment patterns", "Regenerate FreeSewing Sandy patterns and check seams."),
     ("packaging", "packaging-labels", "Packaging labels", "Edit label copy and check PDF margins and EAN-13."),
     ("stained-glass", "stained-glass-design", "Stained-glass design", "Edit shared seams and check material areas."),
-    ("quilting", f"{ORG}/tree/main/packages/quilting", "Quilt patterns", "Audit cutting counts and material quantities by size."),
-    ("subtitles", f"{ORG}/tree/main/packages/subtitles", "Subtitle recuts", "Retime Korean and English SRT files and review boundary cues."),
-    ("lighting", f"{ORG}/tree/main/packages/lighting", "Stage lighting", "Check MVR fixtures against a venue patch CSV."),
+    ("quilting", "quilting-patterns", "Quilt patterns", "Audit cutting lists and fabric yardage by size."),
+    ("subtitles", "subtitles-recut", "Subtitle recuts", "Retime Korean and English SRT files after multiple video cuts and review crossing cues."),
+    ("lighting", "lighting-patch", "Stage lighting", "Check MVR fixtures against a venue DMX patch CSV."),
 )
 
 

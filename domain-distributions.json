@@ -123,6 +123,80 @@
         "agent-domain-platforms",
         "ezdxf"
       ]
+    },
+    {
+      "domain": "quilting",
+      "url": "https://github.com/agent-domain-platforms/quilting-patterns",
+      "commit": "a6dfbb85cbc37441e34c0caa2ff545c236eb773d",
+      "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/a6dfbb85cbc37441e34c0caa2ff545c236eb773d/source-manifest.json",
+      "canonical_source": {
+        "tag": "v0.1.0-alpha.7",
+        "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+        "path": "packages/quilting"
+      },
+      "description": "Audit quilt pattern cutting lists, fabric yardage and seam allowances by size. Resize a rectangular patchwork design and verify a JSON cutting kit with a Python CLI.",
+      "topics": [
+        "quilting",
+        "quilt",
+        "patchwork",
+        "quilt-patterns",
+        "sewing",
+        "fabric",
+        "yardage",
+        "python",
+        "cli",
+        "agent-domain-platforms"
+      ]
+    },
+    {
+      "domain": "subtitles",
+      "url": "https://github.com/agent-domain-platforms/subtitles-recut",
+      "commit": "38de139ca74364eafab9bcf24e3d661e51270590",
+      "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/38de139ca74364eafab9bcf24e3d661e51270590/source-manifest.json",
+      "canonical_source": {
+        "tag": "v0.1.0-alpha.8",
+        "commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+        "path": "packages/subtitles"
+      },
+      "description": "Retime Korean and English SRT subtitles after video cuts. Apply a shared cut list to multiple subtitle tracks, review cues crossing each deletion, and export both SRTs and a review report with a Python CLI.",
+      "topics": [
+        "subtitles",
+        "srt",
+        "subrip",
+        "subtitle-editor",
+        "subtitle-sync",
+        "video-editing",
+        "retiming",
+        "captions",
+        "python",
+        "cli",
+        "agent-domain-platforms"
+      ]
+    },
+    {
+      "domain": "lighting",
+      "url": "https://github.com/agent-domain-platforms/lighting-patch",
+      "commit": "8300b83d6c61e442c98ce12f07d26cde410a4e8b",
+      "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/8300b83d6c61e442c98ce12f07d26cde410a4e8b/source-manifest.json",
+      "canonical_source": {
+        "tag": "v0.1.0-alpha.7",
+        "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+        "path": "packages/lighting"
+      },
+      "description": "Compare an MVR stage lighting design with a DMX fixture patch CSV, match fixture UUIDs and review address conflicts before exporting a verified handoff. Offline Python CLI.",
+      "topics": [
+        "stage-lighting",
+        "lighting-design",
+        "mvr",
+        "dmx",
+        "dmx512",
+        "lighting",
+        "fixtures",
+        "csv",
+        "python",
+        "cli",
+        "agent-domain-platforms"
+      ]
     }
   ]
 }
