@@ -152,10 +152,46 @@ def checked_files(root, result, item):
 
 def verify(item, out):
     result = json.loads((out / RECEIPT).read_text(encoding="utf-8"))
+    return verify_result(result, item, out)
+
+
+def verify_result(result, item, out):
     hashes = checked_files(out, result, item)
     require(hashes == result.get("sha256"), "Artifact bytes differ from the local receipt")
     return {"domain": item["domain"], "version": item["version"], "verified": True,
             "matched_files": len(hashes), "scope": "Local receipt and file consistency only"}
+
+
+def safe_summary(item, out):
+    """Summarize a bundled workflow without forwarding local free text."""
+    receipt = out / RECEIPT
+    require(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_size <= 1024 * 1024,
+            "Expected a regular workflow receipt up to 1 MiB")
+    actual = json.loads(receipt.read_text(encoding="utf-8"))
+    sample_dir = EXAMPLES / item["domain"] / "sample"
+    expected = json.loads((sample_dir / RECEIPT).read_text(encoding="utf-8"))
+    require(isinstance(actual, dict) and actual.get("input_kind") == "synthetic"
+            and actual.get("artifacts") == expected["artifacts"]
+            and actual.get("checks") == expected["checks"],
+            "Expected the complete bundled synthetic example")
+    sources = {item["release_assets"][0]["sha256"]: "release archive",
+               "local-checkout": "local source", "existing-cli": "existing CLI"}
+    key = actual.get("package_source")
+    require(isinstance(key, str) and key in sources, "Unrecognized example source")
+    checked = verify_result(actual, item, out)
+    count = len(expected["checks"])
+    matches = checked["matched_files"]
+    match_text = ("One local file matches its recorded hash." if matches == 1
+                  else f"All {matches} local files match their recorded hashes.")
+    return {
+        "domain": item["domain"], "version": item["version"], "input_kind": "synthetic",
+        "reported_source": sources[key], "checks_recorded": count, "files_matched": matches,
+        "summary": (f"{item['domain']} {item['version']} bundled synthetic example ({sources[key]}). "
+                    f"The receipt records {count} passing checks. "
+                    f"{match_text}"),
+        "scope": "A consistent receipt cannot prove who ran the example or confirm independent use.",
+        "sharing": "No upload. Review locally. Public reports are optional and require user permission.",
+    }
 
 
 def execute(item, out, cli=None, cache=None, checkout=False):
@@ -205,6 +241,7 @@ def main():
     action.add_argument("--plan", action="store_true", help="Print the task, input limits and setup without installing")
     action.add_argument("--out", type=Path, help="Run the example and create this new directory")
     action.add_argument("--verify", type=Path, help="Recheck saved artifacts without installing or rerunning")
+    action.add_argument("--summary", type=Path, help="Check a bundled run and print a short local summary. No upload.")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--checkout", action="store_true",
                         help="Use local source for weaving, quilting (JSON), subtitles or lighting")
@@ -221,11 +258,15 @@ def main():
             result = plan(item)
         elif args.verify:
             result = verify(item, args.verify)
+        elif args.summary:
+            result = safe_summary(item, args.summary)
         else:
             result = execute(item, args.out, args.cli, args.archive_dir, args.checkout)
         print(dump(result))
     except (OSError, ValueError, ExampleError, subprocess.SubprocessError) as error:
-        print(dump({"ok": False, "domain": args.domain, "error": str(error)}), file=sys.stderr)
+        reason = ("Could not summarize this folder. Inspect the receipt locally with --verify."
+                  if args.summary else str(error))
+        print(dump({"ok": False, "domain": args.domain, "error": reason}), file=sys.stderr)
         return 1
     return 0
 

@@ -4,12 +4,58 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
 from unittest import mock
 
 import try_workflow as runner
+
+
+class SummaryTests(unittest.TestCase):
+    def test_bundled_results_stay_local_and_domain_specific(self):
+        with mock.patch.object(runner, "urlopen", side_effect=AssertionError("unexpected HTTP")), \
+                mock.patch.object(runner, "install", side_effect=AssertionError("unexpected install")):
+            for name, item in runner.platforms().items():
+                with self.subTest(domain=name):
+                    folder = runner.EXAMPLES / name / "sample"
+                    result = runner.safe_summary(item, folder)
+                    self.assertEqual(result["input_kind"], "synthetic")
+                    self.assertEqual(result["files_matched"], len(json.loads(
+                        (folder / runner.RECEIPT).read_text(encoding="utf-8"))["artifacts"]))
+                    self.assertNotIn(str(folder), json.dumps(result))
+
+    def test_receipt_free_text_and_local_names_are_never_forwarded(self):
+        item = runner.platforms()["subtitles"]
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = "private-detail-911"
+            folder = Path(tmp) / marker
+            shutil.copytree(runner.EXAMPLES / "subtitles" / "sample", folder)
+            path = folder / runner.RECEIPT
+            receipt = json.loads(path.read_text(encoding="utf-8"))
+            receipt["after"]["ko_6_text"] = marker
+            receipt["untrusted"] = {"url": "https://example.org/" + marker}
+            path.write_text(json.dumps(receipt), encoding="utf-8")
+            self.assertNotIn(marker, json.dumps(runner.safe_summary(item, folder)))
+            for field, value in (("checks", {marker: True}), ("input_kind", "production"),
+                                 ("artifacts", ["../" + marker]), ("package_source", marker)):
+                path.write_text(json.dumps({**receipt, field: value}), encoding="utf-8")
+                with self.assertRaises(runner.ExampleError):
+                    runner.safe_summary(item, folder)
+            path.write_text(json.dumps(receipt), encoding="utf-8")
+            (folder / receipt["artifacts"][0]).write_bytes(b"modified")
+            with self.assertRaises(runner.ExampleError):
+                runner.safe_summary(item, folder)
+
+    def test_missing_report_cannot_echo_a_private_folder(self):
+        error = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(error):
+            folder = str(Path(tmp) / "do-not-share")
+            with mock.patch.object(sys, "argv", ["try_workflow.py", "weaving", "--summary", folder]):
+                self.assertEqual(runner.main(), 1)
+        self.assertNotIn("do-not-share", error.getvalue())
+        self.assertFalse(json.loads(error.getvalue())["ok"])
 
 
 class TrialTests(unittest.TestCase):

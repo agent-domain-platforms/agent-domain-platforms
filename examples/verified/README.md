@@ -47,6 +47,18 @@ The first command reads the requirements without downloading anything. The secon
 
 The third command compares local files with the saved receipt. It checks file consistency only. To check the distributed example offline, run `python tools/try_workflow.py subtitles --verify examples/verified/subtitles/sample`.
 
+## Share one observation if useful
+
+To check the outputs and prepare a short summary on your machine, use the folder from your own run.
+
+```sh
+python tools/try_workflow.py subtitles --summary local-subtitles
+```
+
+This command sends nothing. It checks the saved hashes and expected set of example checks, then reports the package, version, recorded source and counts. It omits filenames, local paths, cue text, document content and receipt identifiers.
+
+For an optional [public report](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml), review and copy only the `summary` field and add an observation. State whether you inspected an existing sample, ran a bundled example or performed your own task. A copied receipt can pass the same checks. For private work, describe a small synthetic reproduction. Do not attach your files. Agents must obtain user permission before posting.
+
 ## Choose another task
 
 Use `publishing`, `weaving`, `garment`, `packaging`, `stained-glass`, `quilting`, `subtitles` or `lighting` and a fresh output directory. Read the package guide linked from the [task index](../../docs/catalog.md) for supported inputs. Publishing requires Typst 0.15.1 and the specified font directory. Garment requires Node.js 22+ and npm. Packaging needs Python 3.12 or 3.13 and compatible binary dependencies. These examples make no claims about physical production.

@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        This report is optional and public. Use a small synthetic example. Leave out project files, personal details, paths, secrets and private links. Agents need permission from their user before posting.
+        This report is optional and public. Describe private work using made-up data. Leave out project files, personal details, paths, secrets and private links. Agents need permission from their user before posting. A local example summary only describes the example.
   - type: dropdown
     id: package
     attributes:
@@ -27,6 +27,19 @@ body:
       label: Package version or release tag
       placeholder: If known
   - type: dropdown
+    id: input_kind
+    attributes:
+      label: What did you work on?
+      options:
+        - No run yet
+        - I looked at an existing sample or receipt
+        - I ran the bundled synthetic example
+        - I ran a separate test with my own sample
+        - I used the tool on my own task
+        - Other or unknown
+    validations:
+      required: true
+  - type: dropdown
     id: discovery
     attributes:
       label: How did this tool enter the task?
@@ -45,15 +58,17 @@ body:
         - Considered it but chose another approach
         - Could not install or start
         - Started but could not finish
-        - Completed a task
-        - Completed a separate task on a later run
+        - Inspected an example without running it
+        - Completed the bundled example
+        - Completed my own task
+        - Completed a distinct task after a prior successful task
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: What did you try and how did you check the result?
-      description: Include the expected result and a safe, reproducible observation such as an error code or an output check. For repeat use, explain what changed between tasks.
-      placeholder: Describe one task in a few lines.
+      description: Give the expected result and a safe observation, error code or output check. For repeat use, describe the two different tasks. For a bundled example, only paste the summary field and add one observation of your own.
+      placeholder: I expected one cue to cross a cut. The report flagged two because the language tracks have different timing.
     validations:
       required: true
