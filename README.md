@@ -10,6 +10,8 @@ Open-source libraries for quilt pattern audits, multilingual subtitle retiming, 
 
 This is an experimental alpha. The **platform architecture is broader than the first supported profiles**. A profile limits what is currently implemented and verified; it does not turn the platform into a single-purpose tool. An API, MCP wrapper, or a single end-to-end automation is not the definition of this project.
 
+[한국어로 입력 조건과 실행 방법 보기](https://agent-domain-platforms.github.io/agent-domain-platforms/ko/)
+
 ## Try a task before adopting the CLI
 
 **Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip). From its root, try a subtitle recut offline.

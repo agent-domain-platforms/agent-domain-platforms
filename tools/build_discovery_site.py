@@ -92,7 +92,8 @@ def json_text(value):
     return json.dumps(value, ensure_ascii=False, indent=2)
 
 
-def page(title, description, url, content, relative_root, app=None):
+def page(title, description, url, content, relative_root, app=None, language="en"):
+    ko = language == "ko"
     structured_data = ""
     if app is not None:
         structured_data = (
@@ -101,7 +102,7 @@ def page(title, description, url, content, relative_root, app=None):
             + "\n</script>\n"
         )
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{language}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -111,12 +112,12 @@ def page(title, description, url, content, relative_root, app=None):
 <link rel="stylesheet" href="{relative_root}site.css">
 {structured_data}</head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="shell"><nav aria-label="Main navigation">
+<a class="skip" href="#main">{"본문으로 이동" if ko else "Skip to content"}</a>
+<header class="shell"><nav aria-label="{'주 메뉴' if ko else 'Main navigation'}">
   <a href="{relative_root}">{NAME}</a>
-  <a href="{relative_root}catalog.json">JSON catalog</a>
-  <a href="{relative_root}discovery/">Find and install</a>
-  <a href="{relative_root}integrations/">Integration examples</a>
+  <a href="{relative_root}catalog.json">{"JSON 목록" if ko else "JSON catalog"}</a>
+  <a href="{relative_root}discovery/">{"검색과 설치" if ko else "Find and install"}</a>
+  <a href="{relative_root}integrations/">{"연동 예제" if ko else "Integration examples"}</a>
   <a href="{REPO}">GitHub</a>
 </nav></header>
 <main class="shell" id="main">
@@ -124,8 +125,8 @@ def page(title, description, url, content, relative_root, app=None):
 </main>
 <footer class="shell">
   <a href="{LICENSE}">Apache-2.0</a>
-  <a href="{relative_root}llms.txt">Plain-text index</a>
-  <a href="{relative_root}sitemap.xml">Sitemap</a>
+  <a href="{relative_root}llms.txt">{"텍스트 목록" if ko else "Plain-text index"}</a>
+  <a href="{relative_root}sitemap.xml">{"사이트맵" if ko else "Sitemap"}</a>
 </footer>
 </body>
 </html>
@@ -283,6 +284,7 @@ def write_home(entries):
     )
     body = f"""<h1>{NAME}</h1>
 <p class="intro">{escape(description)}</p>
+<p><a lang="ko" href="ko/">한국어 가이드 · 입력 파일과 실행 방법</a></p>
 <p>See the input, checked output and limitations for each task before installing. Each guide includes a reproducible example with synthetic data.</p>
 <ul class="tasks">
 {items}
@@ -342,6 +344,7 @@ def write_indexes(index, entries, integrations):
         "",
         "## Task guides",
         "",
+        f"- [한국어 가이드 · 여덟 가지 작업과 오프라인 실행]({BASE}ko/)",
         *(f"- [{entry['title']}]({entry['url']})" for entry in entries),
         "",
         "## Verified outputs from synthetic inputs",
@@ -377,7 +380,7 @@ def write_indexes(index, entries, integrations):
     ]
     write("llms.txt", "\n".join(lines) + "\n")
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for url in [BASE, f"{BASE}discovery/", f"{BASE}integrations/", *(entry["url"] for entry in entries),
+    for url in [BASE, f"{BASE}ko/", f"{BASE}discovery/", f"{BASE}integrations/", *(entry["url"] for entry in entries),
                 *(entry["url"] for entry in integrations),
                 *(case["url"] for item in entries for case in item["additional_checks"])]:
         ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = url
@@ -387,6 +390,9 @@ def write_indexes(index, entries, integrations):
 
 
 STYLE = """html { color-scheme: light; }
+html[lang="ko"] article { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang="ko"] pre { white-space: pre-wrap; }
+html[lang="ko"] pre code { overflow-wrap: anywhere; }
 body { background: #f6f7f4; color: #232c27; font: 1rem/1.65 system-ui, sans-serif; margin: 0; }
 a { color: #155441; text-underline-offset: .18em; }
 a:focus-visible { outline: 2px solid #155441; outline-offset: 3px; }
@@ -479,6 +485,12 @@ def main():
         item["source_distribution"] = distribution
     entries = [write_task(platform, args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(platform["domain"], SKILL_REF)) for platform in index["platforms"]]
     write_home(entries)
+    ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
+    write("ko/index.html", page(
+        f"{ko_title} | {NAME}",
+        "한영 SRT 삭제 구간, 직조 WIF, 퀼트 재단표, 조명 패치, 출판과 의복, 라벨, 유리 도안의 실제 검증 예제와 사용 조건.",
+        f"{BASE}ko/", f"<article><h1>{escape(ko_title)}</h1>{ko_body}</article>", "../", language="ko",
+    ))
     title, body = render_guide(Path("docs/discovery.md"))
     write("discovery/index.html", page(
         f"{title} | {NAME}",

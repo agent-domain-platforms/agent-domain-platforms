@@ -15,9 +15,9 @@ The final product in each domain is a composable platform selected and operated 
 | Recovery | Preserve committed state and make retries inspectable | Operation IDs and request-payload conflict rejection; no claim of general distributed or power-loss safety |
 | Extension | Add profiles, engines, formats and rules without hiding losses | Document boundaries now; no universal plugin system or shared runtime yet |
 
-The invariant is shared state **within a domain**. Identical command names, a single implementation language, or one runtime spanning all five domains are not prerequisites. Adapters must not hide unsupported inputs, conversion loss, or stale evidence.
+The invariant is shared state **within a domain**. The eight packages can differ in command names, implementation language and runtime. Adapters must disclose unsupported inputs, conversion loss and stale evidence.
 
-## First validation versus later expansion
+## First validation for the original five domains
 
 | Domain | First workflow A | First workflow B | Later scope |
 | --- | --- | --- | --- |
@@ -43,13 +43,23 @@ The second alpha extends each existing domain model and exercises the extension 
 
 Composition does not imply every operation accepts an uncommitted candidate. Garment composes successive committed revisions; other packages expose candidate chaining only where their capability cards declare it. These differences are part of the contract an agent must inspect.
 
+## Additional workflows in the current catalog
+
+| Domain | First check | Next operation | Key limit |
+| --- | --- | --- | --- |
+| Quilting | Audit the assembly, cutting and fabric purchase tables | Resize one grid and check the other size before exporting | Rectangular blocks and a fixed panel |
+| Subtitles | Propose cuts against the original timeline for two SRT tracks | Resolve boundary cues, validate the revisions and recheck the exported pair | Known deletions and Korean and English tracks |
+| Lighting | Match MVR fixtures and venue patch rows by UUID or explicit mapping | Validate DMX ranges, inspect collisions and preserve a previous handoff on failure | Offline, single-break fixtures |
+
+Review the [first checks](first-checks/README.md) and [verified examples](../examples/verified/README.md) for the current input requirements.
+
 ## Release form
 
-One public source repository contains five independently installable packages. Python packages produce wheels and source distributions; the Node package produces a tarball. GitHub prerelease assets, versioned capability cards, reproducible examples and build checks form the initial distribution. Registry publication and hosted services are later decisions.
+The canonical repository contains eight independently installable packages. The seven Python packages provide wheels and source distributions. The Node package provides a tarball. GitHub prerelease assets, versioned capability cards, reproducible examples and build checks accompany the [domain source distributions](domain-distributions.md).
 
 ## Immediate completion criteria
 
-- All five packages build from the public source tree without research-workspace dependencies.
+- All eight packages build from the public source tree without research-workspace dependencies.
 - Each package can be installed in a fresh environment and execute its documented first workflows.
 - Candidate/evidence linkage, failure preservation and operation-ID retries are observed, not only described.
 - Unsupported cases and domain limitations are published alongside the capability claims.

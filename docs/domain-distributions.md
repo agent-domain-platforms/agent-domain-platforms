@@ -50,6 +50,8 @@ Inspect the matching guide and verify its bytes against the published digest. Th
 
 Regenerate the project portal before running the organization generator. Publish the complete organization tree, including its hidden directories and `.nojekyll`. Check the index and each served guide against the expected digests. A skill that needs additional files requires a different distribution format.
 
+The same generator prints the [organization profile](https://github.com/agent-domain-platforms/.github/blob/main/profile/README.md) with `python tools/build_organization_site.py --profile`. Review it against the latest public catalog before updating the profile in the organization repository.
+
 ## Measuring the outcome
 
 The [unassisted retest protocol](unassisted-discovery-protocol-2026-12-10.json) supplies only the task and neutral public-research instructions to fresh Agents. Names, search terms, recommended channels and candidate links are not supplied. Maintainer diagnostics, registration requests, indexing receipts and successful installations are not counted as autonomous discovery or selection.

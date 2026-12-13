@@ -6,6 +6,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import sys
 
 
 OUTPUT = Path(__file__).resolve().parents[1] / "organization-site"
@@ -54,6 +55,60 @@ def skill_files(tasks):
     index = {"$schema": SCHEMA, "skills": skills}
     files[f"{DISCOVERY}/index.json"] = (json.dumps(index, ensure_ascii=False, indent=2) + "\n").encode()
     return files
+
+
+def profile(tasks):
+    """Render the GitHub organization profile from the same catalog as the site."""
+    output = [
+        "# Agent Domain Platforms",
+        "",
+        "Eight open-source libraries for editing and checking files. Start with a result, "
+        "compare your input with the supported profile, then choose the CLI or its optional agent guide.",
+        "",
+        f"[Task guides]({PORTAL}) · [한국어 실행 가이드]({PORTAL}ko/) · "
+        f"[Task catalog]({PORTAL}catalog.json) · [Eight agent skills]({ROOT}{DISCOVERY}/index.json)",
+        "",
+        "## What can I check?",
+        "",
+        "Each result below comes from a synthetic example. Follow a task link for the input files and checks.",
+        "",
+        "| Library source | Task | Checked result |",
+        "| --- | --- | --- |",
+    ]
+    for domain, repo, title, _ in DOMAINS:
+        item = tasks[domain]
+        card = item["worked_example"]
+        if item["source_distribution"]["url"] != SOURCE + repo or card["input_kind"] != "synthetic":
+            raise ValueError(f"Review the profile links for {domain}")
+        if any("|" in card[k] or "\n" in card[k] for k in ("question", "before", "after")):
+            raise ValueError(f"Review the profile cells for {domain}")
+        output.append(f"| [{title}]({SOURCE}{repo}) | [{card['question']}]({item['url']}#example) "
+                      f"| {card['before']}. {card['after']}. |")
+    receipt = tasks["subtitles"]["worked_example"]["local_source"]
+    available = {d for d, v in tasks.items() if v["worked_example"]["local_source"]}
+    if available != {"weaving", "quilting", "subtitles", "lighting"}:
+        raise ValueError("Review the offline instructions for the current source set")
+    output += [
+        "", "## Try a subtitle recut offline", "",
+        f"Extract the [tested source ZIP]({receipt['source']}). From the extracted root, "
+        "run these commands with Python 3.12 and a fresh output directory.",
+        "", "```sh", " ".join(receipt["run_argv"]), " ".join(receipt["verify_argv"]), "```", "",
+        "The subtitle example uses known cuts, prepared review decisions and two SRT tracks. "
+        "The WIF, quilt-table and lighting examples also run without package installation. "
+        "PDF table review requires the quilting PDF extra.",
+        "", "## Choose a workflow for your own files", "",
+        f"- [First checks]({SOURCE}{ORG}/blob/main/docs/first-checks/README.md) list supported inputs, "
+        "version checks and what the commands will write.",
+        f"- [Browse the skills]({SOURCE}{ORG}/tree/main/skills) or use the skills CLI to list them without installing.",
+        f"- [Releases]({SOURCE}{ORG}/releases) and [capability index]({SOURCE}{ORG}/blob/main/capabilities.json) "
+        "provide versioned archives, SHA-256 hashes, constraints and command arguments.",
+        "", "```sh", f"skills add {ROOT} --list", "```", "",
+        f"[Source and contributions]({SOURCE}{ORG}) · [Alpha 9 verification]({SOURCE}{ORG}/blob/v0.1.0-alpha.9/docs/verification-alpha9.md) "
+        f"· [Report a result or blocker]({SOURCE}{ORG}/issues/new?template=workflow.yml)", "",
+        "Reports are optional and public. Use a synthetic example and omit private information. "
+        "Agents need user permission before posting.", "",
+    ]
+    return "\n".join(output).encode("utf-8")
 
 
 def build_files():
@@ -137,8 +192,14 @@ def build_files():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check exact bytes and reject extra entries.")
+    parser.add_argument("--profile", action="store_true", help="Print the GitHub organization README as UTF-8.")
     args = parser.parse_args()
     expected = build_files()
+    tasks = json.loads((OUTPUT.parent / "site/catalog.json").read_text(encoding="utf-8"))["tasks"]
+    rendered = profile({item["domain"]: item for item in tasks})
+    if args.profile:
+        sys.stdout.buffer.write(rendered)
+        return
 
     if OUTPUT.is_symlink() or (OUTPUT.exists() and not OUTPUT.is_dir()):
         parser.exit(1, f"{OUTPUT.name} must be a directory.\n")
