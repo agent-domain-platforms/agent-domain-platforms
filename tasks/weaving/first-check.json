@@ -1,0 +1,71 @@
+{
+  "domain": "weaving",
+  "version": "0.1.0a5",
+  "release_tag": "v0.1.0-alpha.9",
+  "task": "Check whether your WIF draft fits this tool and where floats exceed your chosen limit.",
+  "inputs": [
+    "A WIF 1.1 draft such as sampler-draft.wif in the weaving package folder. Substitute your filename in both input commands.",
+    "A maximum float length in crossings. This example uses 2.",
+    "Your repeat edges. Keep --periodic-ends if the first and last warp ends meet, and --periodic-picks if the first and last picks meet. Omit each flag for a finite edge.",
+    "A new local state directory. If sampler-float-check already exists, choose an unused name in both state commands."
+  ],
+  "steps": [
+    {
+      "argv_template": [
+        "adp-weaving",
+        "inspect",
+        "--input",
+        "sampler-draft.wif"
+      ]
+    },
+    {
+      "argv_template": [
+        "adp-weaving",
+        "--state",
+        "sampler-float-check",
+        "import",
+        "--input",
+        "sampler-draft.wif",
+        "--operation-id",
+        "import-sampler"
+      ],
+      "condition": "Continue only if the draft is supported."
+    },
+    {
+      "argv_template": [
+        "adp-weaving",
+        "--state",
+        "sampler-float-check",
+        "verify",
+        "--ref",
+        "IMPORT_REF",
+        "--max-float",
+        "2",
+        "--periodic-ends",
+        "--periodic-picks",
+        "--operation-id",
+        "verify-sampler"
+      ],
+      "condition": "Replace IMPORT_REF with result.ref from import. Choose the repeat edges and float limit."
+    }
+  ],
+  "cwd": "packages/weaving",
+  "requires_installed_cli": true,
+  "version_check": {
+    "argv": [
+      "adp-weaving",
+      "capabilities"
+    ],
+    "json_pointer": "/result/version",
+    "expected": "0.1.0a5",
+    "stop_on_mismatch": true
+  },
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/README.md",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#your-files",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
+  "inspect": "Check result.profile after inspect and stop on error.code. Replace IMPORT_REF with import result.ref. Read verify result.data.passed even when ok is true. In result.data.violations, warp thread/start is end/pick and weft is pick/end, both zero-based. Read side and length in crossings. wraps crosses a repeat edge and unbound marks a float without a break.",
+  "writes": "Inspect writes nothing. Import and verify store the source revision, drawdown, float report, and receipts in the new local SQLite workspace. The source WIF stays unchanged.",
+  "limit": "Accepts 4 or 8 shafts and 1 to 8 treadles, with one shaft per warp end and one treadle per pick. Use a compatible editor for liftplans, multiple assignments, or other loom profiles. Check physical weaving and loom control separately.",
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+}

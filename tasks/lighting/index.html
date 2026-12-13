@@ -40,6 +40,7 @@
 <main class="shell" id="main">
 <article>
 <h1>Compare an MVR lighting design with a DMX patch CSV</h1>
+<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a></p>
 <section class="worked" aria-labelledby="example">
 <p class="eyebrow">Verified example · synthetic input</p>
 <h2 id="example">Which DMX slots collide?</h2>
@@ -55,6 +56,24 @@ Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platfor
 python tools/try_workflow.py lighting --out trial-lighting
 python tools/try_workflow.py lighting --verify trial-lighting</code></pre>
 <p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details></section>
+<section class="own" aria-labelledby="your-files">
+<h2 id="your-files">Use your own files</h2>
+<p>Compare a lighting design with the venue&#x27;s DMX patch and flag fixture mismatches or address overlaps before handoff.</p>
+<p><strong>Check the fit first.</strong> This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.</p>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md">Set up version 0.1.0a2</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv">Reference file</a> ·
+<a href="first-check.json">First check (JSON)</a></p>
+<details><summary>Inputs, commands and what to check</summary>
+<p>Start in <code>packages/lighting</code> with the package installed. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
+<p>Check which installation your shell uses before opening your files.</p>
+<pre><code>adp-lighting capabilities</code></pre>
+<p>Read <code>/version</code> in the JSON response.
+If it is missing or differs from <code>0.1.0a2</code>, stop and check your environment and PATH.</p>
+<ul><li>Use venue-design.mvr for an MVR 1.6 design with single-break fixtures.</li><li>Supply venue-patch.csv as a UTF-8 comma CSV with header field_id,uuid,name,universe,address,footprint.</li><li>Use one-based universes 1-63999 and slots 1-512. Footprint is a contiguous slot count that must fit in one universe.</li><li>Provide a matching UUID or an explicit JSON map from field_id to MVR UUID. Fixture names are review hints.</li></ul>
+<p><strong>Local changes.</strong> Use a fresh lighting-check.sqlite path. Imports store local snapshots and receipts without editing either input or committing a handoff.</p>
+<pre><code>adp-lighting --store lighting-check.sqlite import-mvr --file venue-design.mvr --operation-id import-design</code></pre><pre><code>adp-lighting --store lighting-check.sqlite import-patch --file venue-patch.csv --operation-id import-patch</code></pre>
+<p><strong>Read the result.</strong> Each import returns ok and a revision. Pass both revisions to propose, with --mapping if needed, then validate the candidate. An import can succeed even when addresses overlap. Use valid to decide whether to proceed. If valid is false, export-review and write-artifact expose report.issues without committing.</p>
 </details></section>
 <p>Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.</p>
 <h2>Workflows in 0.1.0a2</h2>
@@ -79,11 +98,11 @@ python examples/run_demo.py demo-output
 <p>The default workflow matches an MVR 1.6 single-break scene to a UTF-8 CSV by UUID or an explicit mapping. The CSV uses <code>field_id,uuid,name,universe,address,footprint</code>. Addresses are one-based DMX slots, and footprint counts contiguous slots. The demo writes a verified three-row <code>demo-output/handoff.csv</code>. The design layer and position are retained, and <code>front-02</code> moves from universe 1 slot 25 to slot 30.</p>
 <p>Open <code>demo-output/review-rejected.json</code>. CSV records 2 and 3 overlap at universe 1 slots 5–8. The validation command exits 0 with <code>ok: true</code> and <code>valid: false</code> in <code>receipts.json</code>. Commit only with <code>valid: true</code>. The rejected update leaves the earlier handoff intact.</p>
 <p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#reconcile-review-and-hand-off">command sequence</a> for your own files. Keep a single writer per state file and reuse operation IDs only for identical requests. The separate <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#read-a-grandma3-patch2pdf-csv-directly">Patch2PDF profile</a> requires explicit mapping and matching embedded GDTF type and mode. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#check-a-field-csv-against-gdtf">GDTF checking</a> is optional for the default CSV. Multipatch, multiple breaks, physical transforms and console control are outside scope.</p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/lighting-patch">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/lighting-patch/blob/d9a47344be26d76fbcf0e4beb5f8ff9a7625526e/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/lighting-patch">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/lighting-patch/blob/3c05b30f573f8a3c96af4e776e73b8a50879a15c/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/mvr-dmx-patch/SKILL.md">skill guide</a> describes how to check fit and call the CLI. GitHub CLI skill search can surface other options. Preview the guide. If it fits your task, use the install command. The example targets Codex at project scope; choose the corresponding --agent value for another host.</p>
+<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/mvr-dmx-patch/SKILL.md">skill guide</a> describes how to check fit and call the CLI. Search results vary. The preview command works directly with the tagged guide even when search misses it. Install only if appropriate and authorized. This example targets Codex at project scope.</p>
 <pre><code>gh skill search mvr-dmx-patch
 gh skill preview agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.3
 gh skill install agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.3 --agent codex --scope project</code></pre>

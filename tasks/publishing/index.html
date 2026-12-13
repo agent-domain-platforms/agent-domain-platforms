@@ -40,6 +40,7 @@
 <main class="shell" id="main">
 <article>
 <h1>Reflow a catalog table or edit two A4 product cards with Typst</h1>
+<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a></p>
 <section class="worked" aria-labelledby="example">
 <p class="eyebrow">Verified example · synthetic input</p>
 <h2 id="example">Where did the last catalog row go?</h2>
@@ -55,6 +56,24 @@ Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platfor
 python tools/try_workflow.py publishing --out trial-publishing
 python tools/try_workflow.py publishing --verify trial-publishing</code></pre>
 <p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details></section>
+<section class="own" aria-labelledby="your-files">
+<h2 id="your-files">Use your own files</h2>
+<p>Check whether your product rows fit a four-column A4 catalog and see which page each row lands on.</p>
+<p><strong>Check the fit first.</strong> Use fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.</p>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md">Set up version 0.1.0a5</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json">Reference file</a> ·
+<a href="first-check.json">First check (JSON)</a></p>
+<details><summary>Inputs, commands and what to check</summary>
+<p>Start in <code>packages/publishing</code> with the package installed. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
+<p>Check which installation your shell uses before opening your files.</p>
+<pre><code>adp-publishing capabilities</code></pre>
+<p>Read <code>/version</code> in the JSON response.
+If it is missing or differs from <code>0.1.0a5</code>, stop and check your environment and PATH.</p>
+<ul><li>Create catalog-table.request.json as UTF-8 JSON with operation_id set to preview-1, profile set to catalog-table-a4@1, and data copied from the fixture object.</li><li>Keep data.schema_version at 1 and put 1 to 100 ordered rows in data.rows. Each row has id, name, price and spec strings.</li><li>Use unique ASCII IDs of 1 to 16 characters, starting with a letter or digit and using only letters, digits, hyphens or underscores. Use approved name and spec text and quote 1 to 12 ASCII price digits, including leading zeros.</li><li>Use Typst CLI 0.15.1 and set ADP_FONT_DIR to the pinned Noto Sans KR font directory. Use an unused catalog-preview state directory.</li></ul>
+<p><strong>Local changes.</strong> Creates a local catalog-preview workspace. A passing init stores revision 0 and its checked PDF in the workspace database. The input JSON stays unchanged.</p>
+<pre><code>adp-publishing --state catalog-preview init --request catalog-table.request.json</code></pre><pre><code>adp-publishing --state catalog-preview inspect</code></pre>
+<p><strong>Read the result.</strong> After init returns ok=true, inspect pagination.page_count and pagination.row_pages. On ok=false, use error.code and error.path or the row_id and field in error.diagnostics to correct the JSON copy. Retry init with a fresh operation_id.</p>
 </details></section>
 <p>Use <code>adp-publishing</code> for a fixed-layout product sheet made from structured product data and approved images. Revise catalog copy or replace a SKU’s image, swap the complete cards, and check the resulting text and images before accepting a new PDF edition.</p>
 <h2>Workflows in 0.1.0a5</h2>
@@ -76,11 +95,11 @@ adp-publishing capabilities
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/examples/slot-swap-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/publishing.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.4 wheel and completed one supplied synthetic task. It independently checked approved image pixels, card placement, and measured ink within all ten final text fields. The earlier alpha.3 trial remains partial because description ink crossed a field boundary. These trials measure execution with a supplied package. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha4-consumer-results.md">Alpha.4 results and PDF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#publishing-accepted-output-failed-the-strict-boundary-condition">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/publishing-pdf">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/publishing-pdf/blob/45969759e43f9e15f42ece0f844ff09b21d803a0/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/publishing-pdf">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/publishing-pdf/blob/2ba6e734bbcbfdcd2c63db4495b27016f94acbac/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/typst-publishing/">Typst product-card PDF workflow</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/pdf-product-cards/SKILL.md">skill guide</a> describes how to check fit and call the CLI. GitHub CLI skill search can surface other options. Preview the guide. If it fits your task, use the install command. The example targets Codex at project scope; choose the corresponding --agent value for another host.</p>
+<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/pdf-product-cards/SKILL.md">skill guide</a> describes how to check fit and call the CLI. Search results vary. The preview command works directly with the tagged guide even when search misses it. Install only if appropriate and authorized. This example targets Codex at project scope.</p>
 <pre><code>gh skill search product-cards
 gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.3
 gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.3 --agent codex --scope project</code></pre>

@@ -1,0 +1,79 @@
+{
+  "domain": "stained-glass",
+  "version": "0.1.0a5",
+  "release_tag": "v0.1.0-alpha.9",
+  "task": "Check your glass-pattern PDF for straight outlines, open lines, and the intended dimensions.",
+  "inputs": [
+    "A local vector PDF and the page number, starting at 1.",
+    "Region X0 Y0 X1 Y1 in scaled mm from the lower-left corner of the page.",
+    "A positive scale factor. Use 1 for the PDF's document size.",
+    "Optional closed outline ID from the first report and reference width and height in mm."
+  ],
+  "steps": [
+    {
+      "argv_template": [
+        "adp-stained-glass",
+        "--version"
+      ]
+    },
+    {
+      "argv_template": [
+        "adp-stained-glass",
+        "inspect-pdf",
+        "--pdf",
+        "my-pattern.pdf",
+        "--page",
+        "1",
+        "--region-mm",
+        "0",
+        "0",
+        "110",
+        "70",
+        "--scale",
+        "1"
+      ]
+    },
+    {
+      "argv_template": [
+        "adp-stained-glass",
+        "inspect-pdf",
+        "--pdf",
+        "my-pattern.pdf",
+        "--page",
+        "1",
+        "--region-mm",
+        "0",
+        "0",
+        "110",
+        "70",
+        "--scale",
+        "1",
+        "--outline",
+        "closed-1",
+        "--reference-mm",
+        "51",
+        "50.8"
+      ],
+      "condition": "Optional. Use an outline ID returned above and your actual reference dimensions."
+    }
+  ],
+  "cwd": "packages/stained-glass",
+  "requires_installed_cli": true,
+  "version_check": {
+    "argv": [
+      "adp-stained-glass",
+      "capabilities"
+    ],
+    "json_pointer": "/result/version",
+    "expected": "0.1.0a5",
+    "stop_on_mismatch": true
+  },
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
+  "inspect": "Confirm version 0.1.0a5 in the active environment. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
+  "writes": "Prints a JSON report to stdout. The command preserves the PDF bytes and creates no project store.",
+  "limit": "Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.",
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+}

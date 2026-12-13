@@ -1,0 +1,48 @@
+{
+  "domain": "quilting",
+  "version": "0.1.0a2",
+  "release_tag": "v0.1.0-alpha.9",
+  "task": "Check whether the piece counts, cut lengths, and fabric you plan to buy are right for each quilt size.",
+  "inputs": [
+    "quilt-pattern.json with two named sizes, their block grids, a fixed rectangular center panel, and separate assembly, cutting, and fabric purchase tables.",
+    "Use integer eighth-inches for dimensions, usable fabric width, and purchase increments in JSON. For example, 8.5 in is 68 and 40 in is 320.",
+    "Optional cutting-list.pdf with an upright text table, explicit size IDs and inch units, and the same JSON reference. Install the PDF extra (.[pdf]) if needed."
+  ],
+  "steps": [
+    {
+      "argv_template": [
+        "adp-quilting",
+        "audit",
+        "quilt-pattern.json"
+      ]
+    },
+    {
+      "argv_template": [
+        "adp-quilting",
+        "review-pdf",
+        "cutting-list.pdf",
+        "quilt-pattern.json"
+      ],
+      "condition": "Optional. Supply a supported text PDF and install the PDF extra first."
+    }
+  ],
+  "cwd": "packages/quilting",
+  "requires_installed_cli": true,
+  "version_check": {
+    "argv": [
+      "adp-quilting",
+      "capabilities"
+    ],
+    "json_pointer": "/version",
+    "expected": "0.1.0a2",
+    "stop_on_mismatch": true
+  },
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/README.md",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#your-files",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
+  "inspect": "Exit 0 means the audit ran. A passing audit has valid=true. If false, compare findings[].path, observed, and expected, then correct the source and rerun. In PDF review, use requires_review, rows[].status, rows[].source, and missing_rows to resolve mismatched or held rows before transcribing.",
+  "writes": "Both commands print read-only JSON reports to stdout and preserve the input files. No store is required.",
+  "limit": "The JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.",
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+}

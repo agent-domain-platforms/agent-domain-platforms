@@ -103,8 +103,8 @@
       "source_distribution": {
         "domain": "publishing",
         "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-        "commit": "45969759e43f9e15f42ece0f844ff09b21d803a0",
-        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/45969759e43f9e15f42ece0f844ff09b21d803a0/source-manifest.json",
+        "commit": "2ba6e734bbcbfdcd2c63db4495b27016f94acbac",
+        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/2ba6e734bbcbfdcd2c63db4495b27016f94acbac/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -187,6 +187,57 @@
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
         "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+      },
+      "first_check": {
+        "domain": "publishing",
+        "version": "0.1.0a5",
+        "release_tag": "v0.1.0-alpha.9",
+        "task": "Check whether your product rows fit a four-column A4 catalog and see which page each row lands on.",
+        "inputs": [
+          "Create catalog-table.request.json as UTF-8 JSON with operation_id set to preview-1, profile set to catalog-table-a4@1, and data copied from the fixture object.",
+          "Keep data.schema_version at 1 and put 1 to 100 ordered rows in data.rows. Each row has id, name, price and spec strings.",
+          "Use unique ASCII IDs of 1 to 16 characters, starting with a letter or digit and using only letters, digits, hyphens or underscores. Use approved name and spec text and quote 1 to 12 ASCII price digits, including leading zeros.",
+          "Use Typst CLI 0.15.1 and set ADP_FONT_DIR to the pinned Noto Sans KR font directory. Use an unused catalog-preview state directory."
+        ],
+        "steps": [
+          {
+            "argv_template": [
+              "adp-publishing",
+              "--state",
+              "catalog-preview",
+              "init",
+              "--request",
+              "catalog-table.request.json"
+            ]
+          },
+          {
+            "argv_template": [
+              "adp-publishing",
+              "--state",
+              "catalog-preview",
+              "inspect"
+            ]
+          }
+        ],
+        "cwd": "packages/publishing",
+        "requires_installed_cli": true,
+        "version_check": {
+          "argv": [
+            "adp-publishing",
+            "capabilities"
+          ],
+          "json_pointer": "/version",
+          "expected": "0.1.0a5",
+          "stop_on_mismatch": true
+        },
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#your-files",
+        "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
+        "inspect": "After init returns ok=true, inspect pagination.page_count and pagination.row_pages. On ok=false, use error.code and error.path or the row_id and field in error.diagnostics to correct the JSON copy. Retry init with a fresh operation_id.",
+        "writes": "Creates a local catalog-preview workspace. A passing init stores revision 0 and its checked PDF in the workspace database. The input JSON stays unchanged.",
+        "limit": "Use fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.",
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       }
     },
     {
@@ -275,8 +326,8 @@
       "source_distribution": {
         "domain": "weaving",
         "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "eac937856e2c0be4964475afcf274efa8c6365c0",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/eac937856e2c0be4964475afcf274efa8c6365c0/source-manifest.json",
+        "commit": "5e35fbc2009c1f58ba3469408a6021cc902d0a29",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/5e35fbc2009c1f58ba3469408a6021cc902d0a29/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -362,6 +413,77 @@
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
         "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+      },
+      "first_check": {
+        "domain": "weaving",
+        "version": "0.1.0a5",
+        "release_tag": "v0.1.0-alpha.9",
+        "task": "Check whether your WIF draft fits this tool and where floats exceed your chosen limit.",
+        "inputs": [
+          "A WIF 1.1 draft such as sampler-draft.wif in the weaving package folder. Substitute your filename in both input commands.",
+          "A maximum float length in crossings. This example uses 2.",
+          "Your repeat edges. Keep --periodic-ends if the first and last warp ends meet, and --periodic-picks if the first and last picks meet. Omit each flag for a finite edge.",
+          "A new local state directory. If sampler-float-check already exists, choose an unused name in both state commands."
+        ],
+        "steps": [
+          {
+            "argv_template": [
+              "adp-weaving",
+              "inspect",
+              "--input",
+              "sampler-draft.wif"
+            ]
+          },
+          {
+            "argv_template": [
+              "adp-weaving",
+              "--state",
+              "sampler-float-check",
+              "import",
+              "--input",
+              "sampler-draft.wif",
+              "--operation-id",
+              "import-sampler"
+            ],
+            "condition": "Continue only if the draft is supported."
+          },
+          {
+            "argv_template": [
+              "adp-weaving",
+              "--state",
+              "sampler-float-check",
+              "verify",
+              "--ref",
+              "IMPORT_REF",
+              "--max-float",
+              "2",
+              "--periodic-ends",
+              "--periodic-picks",
+              "--operation-id",
+              "verify-sampler"
+            ],
+            "condition": "Replace IMPORT_REF with result.ref from import. Choose the repeat edges and float limit."
+          }
+        ],
+        "cwd": "packages/weaving",
+        "requires_installed_cli": true,
+        "version_check": {
+          "argv": [
+            "adp-weaving",
+            "capabilities"
+          ],
+          "json_pointer": "/result/version",
+          "expected": "0.1.0a5",
+          "stop_on_mismatch": true
+        },
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/README.md",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#your-files",
+        "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
+        "inspect": "Check result.profile after inspect and stop on error.code. Replace IMPORT_REF with import result.ref. Read verify result.data.passed even when ok is true. In result.data.violations, warp thread/start is end/pick and weft is pick/end, both zero-based. Read side and length in crossings. wraps crosses a repeat edge and unbound marks a float without a break.",
+        "writes": "Inspect writes nothing. Import and verify store the source revision, drawdown, float report, and receipts in the new local SQLite workspace. The source WIF stays unchanged.",
+        "limit": "Accepts 4 or 8 shafts and 1 to 8 treadles, with one shaft per warp end and one treadle per pick. Use a compatible editor for liftplans, multiple assignments, or other loom profiles. Check physical weaving and loom control separately.",
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       }
     },
     {
@@ -455,8 +577,8 @@
       "source_distribution": {
         "domain": "garment",
         "url": "https://github.com/agent-domain-platforms/garment-patterns",
-        "commit": "62a52d68efdf2c55e7f9b3bc787225728dd1d220",
-        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/62a52d68efdf2c55e7f9b3bc787225728dd1d220/source-manifest.json",
+        "commit": "4a5a5ba906c4660c4594329c31f63cd8e953c4e0",
+        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/4a5a5ba906c4660c4594329c31f63cd8e953c4e0/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -464,17 +586,18 @@
         },
         "description": "Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
         "topics": [
-          "sewing-pattern",
-          "patternmaking",
-          "garment-patterns",
-          "parametric-design",
-          "freesewing",
-          "svg",
-          "nodejs",
-          "cli",
-          "agent-skills",
           "agent-domain-platforms",
-          "freesewing-sandy"
+          "agent-skills",
+          "cli",
+          "freesewing",
+          "freesewing-sandy",
+          "garment-patterns",
+          "nodejs",
+          "parametric-design",
+          "patternmaking",
+          "sewing-pattern",
+          "sewing-patterns",
+          "svg"
         ]
       },
       "integration_example": {
@@ -556,6 +679,71 @@
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
         "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+      },
+      "first_check": {
+        "domain": "garment",
+        "version": "0.1.0-alpha.4",
+        "release_tag": "v0.1.0-alpha.9",
+        "task": "Start a Sandy half-circle skirt project with your own measurements and check the starting settings.",
+        "inputs": [
+          "Copy examples/sandy.json to my-sandy.json. Keep profile sandy-straight-v1 and unit mm.",
+          "Enter measurements in mm. Provide waist and hip circumferences (400-1600 and 400-2000), vertical waistToFloor (900-1200) and waistToHips (100-400).",
+          "Set seam_allowance_mm to 0 or 10 and waistband_overlap_ratio to 0 or 0.03.",
+          "Set optional waistband_finished_height_mm to the number 40 or 50, or omit it for automatic height."
+        ],
+        "steps": [
+          {
+            "argv_template": [
+              "npm",
+              "exec",
+              "--offline",
+              "--",
+              "adp-garment",
+              "init",
+              "--state",
+              "my-sandy-state.json",
+              "--input",
+              "my-sandy.json",
+              "--operation-id",
+              "sandy-entry-init"
+            ]
+          },
+          {
+            "argv_template": [
+              "npm",
+              "exec",
+              "--offline",
+              "--",
+              "adp-garment",
+              "inspect",
+              "--state",
+              "my-sandy-state.json"
+            ]
+          }
+        ],
+        "cwd": "packages/garment",
+        "requires_installed_cli": true,
+        "version_check": {
+          "argv": [
+            "npm",
+            "exec",
+            "--offline",
+            "--",
+            "adp-garment",
+            "capability"
+          ],
+          "json_pointer": "/result/package/version",
+          "expected": "0.1.0-alpha.4",
+          "stop_on_mismatch": true
+        },
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files",
+        "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
+        "inspect": "Check ok=true, result.head_revision and result.settings to confirm the requested measurements and height. An absent height means automatic. On error, read error.code, correct the JSON, and initialize a fresh state path.",
+        "writes": "Init saves a validated starting revision and measurements in the new local my-sandy-state.json. Inspect reads state. The input JSON is preserved.",
+        "limit": "Only the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.",
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       }
     },
     {
@@ -640,8 +828,8 @@
       "source_distribution": {
         "domain": "packaging",
         "url": "https://github.com/agent-domain-platforms/packaging-labels",
-        "commit": "3af7c4b1937aeec254e1999f0a30f096a50d32f9",
-        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/3af7c4b1937aeec254e1999f0a30f096a50d32f9/source-manifest.json",
+        "commit": "9684ffd38a430b4a1e82726c7b2973d9fefd84b1",
+        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/9684ffd38a430b4a1e82726c7b2973d9fefd84b1/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -726,6 +914,60 @@
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
         "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+      },
+      "first_check": {
+        "domain": "packaging",
+        "version": "0.1.0a4",
+        "release_tag": "v0.1.0-alpha.9",
+        "task": "Open your editable label and see whether its wording and layout are ready for a barcode proof.",
+        "inputs": [
+          "Provide refill-label.svg as one self-contained editable label at 1 mm per viewBox unit, with an axis-aligned rounded rectangular cut path and simple Helvetica text with IDs.",
+          "Prepare refill-approval.json as an ApprovalSpec with schema_version \"1\", canvas dimensions, cut path ID, stroke RGB as three 0-1 fractions, and cut bounds, corner radius, tolerance, and safe inset in mm.",
+          "From the work order, supply approved wording and field IDs plus the expected 13-digit EAN-13 and its ID. Give each text and barcode region as [x0,y0,x1,y1] in top-left mm."
+        ],
+        "steps": [
+          {
+            "argv_template": [
+              "adp-packaging",
+              "--state",
+              "refill-intake",
+              "init",
+              "--svg",
+              "refill-label.svg",
+              "--spec",
+              "refill-approval.json",
+              "--operation-id",
+              "import-label"
+            ]
+          },
+          {
+            "argv_template": [
+              "adp-packaging",
+              "--state",
+              "refill-intake",
+              "inspect"
+            ]
+          }
+        ],
+        "cwd": "packages/packaging",
+        "requires_installed_cli": true,
+        "version_check": {
+          "argv": [
+            "adp-packaging",
+            "describe"
+          ],
+          "json_pointer": "/result/version",
+          "expected": "0.1.0a4",
+          "stop_on_mismatch": true
+        },
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/approval.json",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files",
+        "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
+        "inspect": "An ok result with confirmation=imported means the source opened. Compare objects.copy_fields[].content_kind and text with approval_spec.copy[] by id and review objects.safe_bbox_mm. Missing fields or differing wording need review. Barcode data is decoded only after export and validate.",
+        "writes": "Use a new refill-intake directory. The import stores the source, approval spec, and receipt in local state and leaves both input files untouched. These commands create no PDF.",
+        "limit": "Use an editable source SVG for this profile. If you only have a final PDF, need outlined text or an arbitrary die shape, or need spot-color or physical print checks, use a separate preflight workflow.",
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       }
     },
     {
@@ -811,8 +1053,8 @@
       "source_distribution": {
         "domain": "stained-glass",
         "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "7862c3d2f3008ca8d878454b295b55a08b3f34d4",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7862c3d2f3008ca8d878454b295b55a08b3f34d4/source-manifest.json",
+        "commit": "e7aa76b34bc39ca6c696a285e7549218880d3cd4",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/e7aa76b34bc39ca6c696a285e7549218880d3cd4/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -894,6 +1136,85 @@
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
         "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+      },
+      "first_check": {
+        "domain": "stained-glass",
+        "version": "0.1.0a5",
+        "release_tag": "v0.1.0-alpha.9",
+        "task": "Check your glass-pattern PDF for straight outlines, open lines, and the intended dimensions.",
+        "inputs": [
+          "A local vector PDF and the page number, starting at 1.",
+          "Region X0 Y0 X1 Y1 in scaled mm from the lower-left corner of the page.",
+          "A positive scale factor. Use 1 for the PDF's document size.",
+          "Optional closed outline ID from the first report and reference width and height in mm."
+        ],
+        "steps": [
+          {
+            "argv_template": [
+              "adp-stained-glass",
+              "--version"
+            ]
+          },
+          {
+            "argv_template": [
+              "adp-stained-glass",
+              "inspect-pdf",
+              "--pdf",
+              "my-pattern.pdf",
+              "--page",
+              "1",
+              "--region-mm",
+              "0",
+              "0",
+              "110",
+              "70",
+              "--scale",
+              "1"
+            ]
+          },
+          {
+            "argv_template": [
+              "adp-stained-glass",
+              "inspect-pdf",
+              "--pdf",
+              "my-pattern.pdf",
+              "--page",
+              "1",
+              "--region-mm",
+              "0",
+              "0",
+              "110",
+              "70",
+              "--scale",
+              "1",
+              "--outline",
+              "closed-1",
+              "--reference-mm",
+              "51",
+              "50.8"
+            ],
+            "condition": "Optional. Use an outline ID returned above and your actual reference dimensions."
+          }
+        ],
+        "cwd": "packages/stained-glass",
+        "requires_installed_cli": true,
+        "version_check": {
+          "argv": [
+            "adp-stained-glass",
+            "capabilities"
+          ],
+          "json_pointer": "/result/version",
+          "expected": "0.1.0a5",
+          "stop_on_mismatch": true
+        },
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files",
+        "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
+        "inspect": "Confirm version 0.1.0a5 in the active environment. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
+        "writes": "Prints a JSON report to stdout. The command preserves the PDF bytes and creates no project store.",
+        "limit": "Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.",
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       }
     },
     {
@@ -980,8 +1301,8 @@
       "source_distribution": {
         "domain": "quilting",
         "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-        "commit": "c4a0ec4ba8677818423e9709d133a8e4827c6fc9",
-        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/c4a0ec4ba8677818423e9709d133a8e4827c6fc9/source-manifest.json",
+        "commit": "73b4b894e6ce101a139f0a5f5cc364050b0c377f",
+        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/73b4b894e6ce101a139f0a5f5cc364050b0c377f/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -989,16 +1310,17 @@
         },
         "description": "Audit a quilt pattern by size. Check a cutting list, block counts and fabric yardage, resize one grid without changing the other size and review rows from a text PDF.",
         "topics": [
-          "quilting",
-          "quilt",
-          "patchwork",
-          "quilt-patterns",
-          "sewing",
-          "fabric",
-          "yardage",
-          "python",
+          "agent-domain-platforms",
+          "agent-skills",
           "cli",
-          "agent-domain-platforms"
+          "fabric",
+          "patchwork",
+          "python",
+          "quilt",
+          "quilt-patterns",
+          "quilting",
+          "sewing",
+          "yardage"
         ]
       },
       "integration_example": null,
@@ -1072,6 +1394,54 @@
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
         "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+      },
+      "first_check": {
+        "domain": "quilting",
+        "version": "0.1.0a2",
+        "release_tag": "v0.1.0-alpha.9",
+        "task": "Check whether the piece counts, cut lengths, and fabric you plan to buy are right for each quilt size.",
+        "inputs": [
+          "quilt-pattern.json with two named sizes, their block grids, a fixed rectangular center panel, and separate assembly, cutting, and fabric purchase tables.",
+          "Use integer eighth-inches for dimensions, usable fabric width, and purchase increments in JSON. For example, 8.5 in is 68 and 40 in is 320.",
+          "Optional cutting-list.pdf with an upright text table, explicit size IDs and inch units, and the same JSON reference. Install the PDF extra (.[pdf]) if needed."
+        ],
+        "steps": [
+          {
+            "argv_template": [
+              "adp-quilting",
+              "audit",
+              "quilt-pattern.json"
+            ]
+          },
+          {
+            "argv_template": [
+              "adp-quilting",
+              "review-pdf",
+              "cutting-list.pdf",
+              "quilt-pattern.json"
+            ],
+            "condition": "Optional. Supply a supported text PDF and install the PDF extra first."
+          }
+        ],
+        "cwd": "packages/quilting",
+        "requires_installed_cli": true,
+        "version_check": {
+          "argv": [
+            "adp-quilting",
+            "capabilities"
+          ],
+          "json_pointer": "/version",
+          "expected": "0.1.0a2",
+          "stop_on_mismatch": true
+        },
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/README.md",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#your-files",
+        "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
+        "inspect": "Exit 0 means the audit ran. A passing audit has valid=true. If false, compare findings[].path, observed, and expected, then correct the source and rerun. In PDF review, use requires_review, rows[].status, rows[].source, and missing_rows to resolve mismatched or held rows before transcribing.",
+        "writes": "Both commands print read-only JSON reports to stdout and preserve the input files. No store is required.",
+        "limit": "The JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.",
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       }
     },
     {
@@ -1158,26 +1528,30 @@
       "source_distribution": {
         "domain": "subtitles",
         "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-        "commit": "6066d6cf8caaf17b1762895393053c80a1a5bf7e",
-        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/6066d6cf8caaf17b1762895393053c80a1a5bf7e/source-manifest.json",
+        "commit": "764c1814fbf8874f34ca58c33f7737ffdd8def1a",
+        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/764c1814fbf8874f34ca58c33f7737ffdd8def1a/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
           "path": "packages/subtitles"
         },
-        "description": "Retime Korean and English SRT subtitles after multiple video cuts. Review cues crossing deleted intervals, import single-source 25 fps CMX 3600 EDL files and diagnose timing drift.",
+        "description": "Retime Korean and English SRT subtitles after multiple video cuts. Review subtitle cues at each cut boundary on the original timeline. Export a recut or check drift. Supports 25 fps CMX 3600 EDL.",
         "topics": [
-          "subtitles",
+          "agent-domain-platforms",
+          "agent-skills",
+          "captions",
+          "cli",
+          "edl",
+          "pysubs2",
+          "python",
+          "retiming",
           "srt",
+          "srt-editor",
           "subrip",
           "subtitle-editor",
           "subtitle-sync",
-          "video-editing",
-          "retiming",
-          "captions",
-          "python",
-          "cli",
-          "agent-domain-platforms"
+          "subtitles",
+          "video-editing"
         ]
       },
       "integration_example": {
@@ -1239,6 +1613,64 @@
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
         "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+      },
+      "first_check": {
+        "domain": "subtitles",
+        "version": "0.1.0a3",
+        "release_tag": "v0.1.0-alpha.9",
+        "task": "Check which Korean and English subtitles cross the cuts before retiming both tracks for an edited video.",
+        "inputs": [
+          "Provide interview.ko.srt and interview.en.srt as two UTF-8 subtitle tracks for the same original video, with independent cue numbers and line breaks.",
+          "Use interview-cuts.json to list one or more sorted, non-overlapping objects with integer start_ms and end_ms on the original video clock. Start is included and end is excluded.",
+          "Use interview-original as a label for the original video version. Choose a fresh local interview-review.db for this check."
+        ],
+        "steps": [
+          {
+            "argv_template": [
+              "adp-subtitles",
+              "--state",
+              "interview-review.db",
+              "propose",
+              "--request-id",
+              "first-review",
+              "--video-version",
+              "interview-original",
+              "--ko",
+              "interview.ko.srt",
+              "--en",
+              "interview.en.srt",
+              "--cuts",
+              "interview-cuts.json"
+            ]
+          },
+          {
+            "argv_template": [
+              "adp-subtitles",
+              "--state",
+              "interview-review.db",
+              "status"
+            ]
+          }
+        ],
+        "cwd": "packages/subtitles",
+        "requires_installed_cli": true,
+        "version_check": {
+          "argv": [
+            "adp-subtitles",
+            "capabilities"
+          ],
+          "json_pointer": "/result/version",
+          "expected": "0.1.0a3",
+          "stop_on_mismatch": true
+        },
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/README.md",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files",
+        "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
+        "inspect": "If ok is true, inspect result.rows for source and proposed times and result.pending for boundary cue IDs. Review each pending cue before choosing keep or drop. If ok is false, read error.code and correct the inputs. Status should report result.current_revision as null for this fresh review.",
+        "writes": "The proposal and request receipt are saved to the local SQLite workspace. The SRTs and cuts JSON are preserved. Neither command commits a revision or exports subtitles.",
+        "limit": "Use known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.",
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       }
     },
     {
@@ -1324,8 +1756,8 @@
       "source_distribution": {
         "domain": "lighting",
         "url": "https://github.com/agent-domain-platforms/lighting-patch",
-        "commit": "d9a47344be26d76fbcf0e4beb5f8ff9a7625526e",
-        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/d9a47344be26d76fbcf0e4beb5f8ff9a7625526e/source-manifest.json",
+        "commit": "3c05b30f573f8a3c96af4e776e73b8a50879a15c",
+        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/3c05b30f573f8a3c96af4e776e73b8a50879a15c/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -1333,17 +1765,19 @@
         },
         "description": "Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
         "topics": [
-          "stage-lighting",
-          "lighting-design",
-          "mvr",
+          "agent-domain-platforms",
+          "agent-skills",
+          "cli",
+          "csv",
           "dmx",
           "dmx512",
-          "lighting",
           "fixtures",
-          "csv",
+          "gdtf",
+          "lighting",
+          "lighting-design",
+          "mvr",
           "python",
-          "cli",
-          "agent-domain-platforms"
+          "stage-lighting"
         ]
       },
       "integration_example": null,
@@ -1409,6 +1843,63 @@
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
         "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+      },
+      "first_check": {
+        "domain": "lighting",
+        "version": "0.1.0a2",
+        "release_tag": "v0.1.0-alpha.9",
+        "task": "Compare a lighting design with the venue's DMX patch and flag fixture mismatches or address overlaps before handoff.",
+        "inputs": [
+          "Use venue-design.mvr for an MVR 1.6 design with single-break fixtures.",
+          "Supply venue-patch.csv as a UTF-8 comma CSV with header field_id,uuid,name,universe,address,footprint.",
+          "Use one-based universes 1-63999 and slots 1-512. Footprint is a contiguous slot count that must fit in one universe.",
+          "Provide a matching UUID or an explicit JSON map from field_id to MVR UUID. Fixture names are review hints."
+        ],
+        "steps": [
+          {
+            "argv_template": [
+              "adp-lighting",
+              "--store",
+              "lighting-check.sqlite",
+              "import-mvr",
+              "--file",
+              "venue-design.mvr",
+              "--operation-id",
+              "import-design"
+            ]
+          },
+          {
+            "argv_template": [
+              "adp-lighting",
+              "--store",
+              "lighting-check.sqlite",
+              "import-patch",
+              "--file",
+              "venue-patch.csv",
+              "--operation-id",
+              "import-patch"
+            ]
+          }
+        ],
+        "cwd": "packages/lighting",
+        "requires_installed_cli": true,
+        "version_check": {
+          "argv": [
+            "adp-lighting",
+            "capabilities"
+          ],
+          "json_pointer": "/version",
+          "expected": "0.1.0a2",
+          "stop_on_mismatch": true
+        },
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#your-files",
+        "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
+        "inspect": "Each import returns ok and a revision. Pass both revisions to propose, with --mapping if needed, then validate the candidate. An import can succeed even when addresses overlap. Use valid to decide whether to proceed. If valid is false, export-review and write-artifact expose report.issues without committing.",
+        "writes": "Use a fresh lighting-check.sqlite path. Imports store local snapshots and receipts without editing either input or committing a handoff.",
+        "limit": "This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.",
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
       }
     }
   ],

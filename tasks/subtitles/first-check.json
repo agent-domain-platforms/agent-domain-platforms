@@ -1,0 +1,58 @@
+{
+  "domain": "subtitles",
+  "version": "0.1.0a3",
+  "release_tag": "v0.1.0-alpha.9",
+  "task": "Check which Korean and English subtitles cross the cuts before retiming both tracks for an edited video.",
+  "inputs": [
+    "Provide interview.ko.srt and interview.en.srt as two UTF-8 subtitle tracks for the same original video, with independent cue numbers and line breaks.",
+    "Use interview-cuts.json to list one or more sorted, non-overlapping objects with integer start_ms and end_ms on the original video clock. Start is included and end is excluded.",
+    "Use interview-original as a label for the original video version. Choose a fresh local interview-review.db for this check."
+  ],
+  "steps": [
+    {
+      "argv_template": [
+        "adp-subtitles",
+        "--state",
+        "interview-review.db",
+        "propose",
+        "--request-id",
+        "first-review",
+        "--video-version",
+        "interview-original",
+        "--ko",
+        "interview.ko.srt",
+        "--en",
+        "interview.en.srt",
+        "--cuts",
+        "interview-cuts.json"
+      ]
+    },
+    {
+      "argv_template": [
+        "adp-subtitles",
+        "--state",
+        "interview-review.db",
+        "status"
+      ]
+    }
+  ],
+  "cwd": "packages/subtitles",
+  "requires_installed_cli": true,
+  "version_check": {
+    "argv": [
+      "adp-subtitles",
+      "capabilities"
+    ],
+    "json_pointer": "/result/version",
+    "expected": "0.1.0a3",
+    "stop_on_mismatch": true
+  },
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/README.md",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
+  "inspect": "If ok is true, inspect result.rows for source and proposed times and result.pending for boundary cue IDs. Review each pending cue before choosing keep or drop. If ok is false, read error.code and correct the inputs. Status should report result.current_revision as null for this fresh review.",
+  "writes": "The proposal and request receipt are saved to the local SQLite workspace. The SRTs and cuts JSON are preserved. Neither command commits a revision or exports subtitles.",
+  "limit": "Use known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.",
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+}

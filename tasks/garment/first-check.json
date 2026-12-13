@@ -1,0 +1,65 @@
+{
+  "domain": "garment",
+  "version": "0.1.0-alpha.4",
+  "release_tag": "v0.1.0-alpha.9",
+  "task": "Start a Sandy half-circle skirt project with your own measurements and check the starting settings.",
+  "inputs": [
+    "Copy examples/sandy.json to my-sandy.json. Keep profile sandy-straight-v1 and unit mm.",
+    "Enter measurements in mm. Provide waist and hip circumferences (400-1600 and 400-2000), vertical waistToFloor (900-1200) and waistToHips (100-400).",
+    "Set seam_allowance_mm to 0 or 10 and waistband_overlap_ratio to 0 or 0.03.",
+    "Set optional waistband_finished_height_mm to the number 40 or 50, or omit it for automatic height."
+  ],
+  "steps": [
+    {
+      "argv_template": [
+        "npm",
+        "exec",
+        "--offline",
+        "--",
+        "adp-garment",
+        "init",
+        "--state",
+        "my-sandy-state.json",
+        "--input",
+        "my-sandy.json",
+        "--operation-id",
+        "sandy-entry-init"
+      ]
+    },
+    {
+      "argv_template": [
+        "npm",
+        "exec",
+        "--offline",
+        "--",
+        "adp-garment",
+        "inspect",
+        "--state",
+        "my-sandy-state.json"
+      ]
+    }
+  ],
+  "cwd": "packages/garment",
+  "requires_installed_cli": true,
+  "version_check": {
+    "argv": [
+      "npm",
+      "exec",
+      "--offline",
+      "--",
+      "adp-garment",
+      "capability"
+    ],
+    "json_pointer": "/result/package/version",
+    "expected": "0.1.0-alpha.4",
+    "stop_on_mismatch": true
+  },
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
+  "inspect": "Check ok=true, result.head_revision and result.settings to confirm the requested measurements and height. An absent height means automatic. On error, read error.code, correct the JSON, and initialize a fresh state path.",
+  "writes": "Init saves a validated starting revision and measurements in the new local my-sandy-state.json. Inspect reads state. The input JSON is preserved.",
+  "limit": "Only the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.",
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+}

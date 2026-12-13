@@ -33,3 +33,10 @@ footer { border-top: 1px solid #c9d4cc; font-size: .9rem; }
 .worked summary:focus-visible { outline: 2px solid #155441; }
 article, th, td, code, .tasks a { overflow-wrap: anywhere; }
 pre code { overflow-wrap: normal; }
+.own { border-block: 1px solid #c9d4cc; margin: 2rem 0; padding-block: 1.25rem; overflow-wrap: anywhere; }
+.own h2 { margin-top: 0; }
+.own summary { font-weight: 650; cursor: pointer; color: #155441; }
+.own pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.own li + li { margin-top: .45rem; }
+.own a, .own summary { text-underline-offset: .18em; }
+.own summary:focus-visible { outline: 2px solid #155441; outline-offset: 3px; }
