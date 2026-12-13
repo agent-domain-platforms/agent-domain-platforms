@@ -18,7 +18,7 @@
   <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
 </nav></header>
 <main class="shell" id="main">
-<article><h1>Check Korean and English SRT timings with pysubs2 after a recut</h1><p>An editor removed four sections from a video. The Korean and English captions have different cue boundaries. The fourth deletion runs from 9,200 to 9,350 ms and crosses the final cue in both tracks. Keeping those two cues should leave them with a shared start at 5,800 ms but different end times.</p>
+<article><h1>Check Korean and English SRT timings with pysubs2 after a recut</h1><p><a href="../../tasks/subtitles/#example">See the checked example</a> · <a href="../../tasks/subtitles/#your-files">Try your own files</a></p><p>An editor removed four sections from a video. The Korean and English captions have different cue boundaries. The fourth deletion runs from 9,200 to 9,350 ms and crosses the final cue in both tracks. Keeping those two cues should leave them with a shared start at 5,800 ms but different end times.</p>
 <h2>Run the check</h2>
 <p>Use a fresh Python 3.11+ virtual environment. Download the subtitle wheel and the repository source ZIP from <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.8">alpha 8</a>. Check both files against <code>SHA256SUMS</code>, extract the ZIP and place the wheel in the extracted repository root. From that directory run</p>
 <pre><code class="language-sh">python -m pip install ./agent_domain_subtitles-0.1.0a2-py3-none-any.whl pysubs2==1.9.1

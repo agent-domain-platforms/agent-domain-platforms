@@ -1,0 +1,19 @@
+{
+  "domain": "stained-glass",
+  "task": "Check your glass-pattern PDF for straight outlines, open lines, and the intended dimensions.",
+  "inputs": [
+    "A local vector PDF and the page number, starting at 1.",
+    "Region X0 Y0 X1 Y1 in scaled mm from the lower-left corner of the page.",
+    "A positive scale factor. Use 1 for the PDF's document size.",
+    "Optional closed outline ID from the first report and reference width and height in mm."
+  ],
+  "commands": [
+    "adp-stained-glass --version",
+    "adp-stained-glass inspect-pdf --pdf my-pattern.pdf --page 1 --region-mm 0 0 110 70 --scale 1",
+    "adp-stained-glass inspect-pdf --pdf my-pattern.pdf --page 1 --region-mm 0 0 110 70 --scale 1 --outline closed-1 --reference-mm 51 50.8"
+  ],
+  "inspect": "Confirm version 0.1.0a5 in the active environment. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
+  "writes": "Prints a JSON report to stdout. The command preserves the PDF bytes and creates no project store.",
+  "limit": "Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.",
+  "fixture": "examples/pdf-preflight.py"
+}

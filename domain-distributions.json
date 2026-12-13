@@ -6,8 +6,8 @@
     {
       "domain": "publishing",
       "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-      "commit": "45969759e43f9e15f42ece0f844ff09b21d803a0",
-      "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/45969759e43f9e15f42ece0f844ff09b21d803a0/source-manifest.json",
+      "commit": "2ba6e734bbcbfdcd2c63db4495b27016f94acbac",
+      "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/2ba6e734bbcbfdcd2c63db4495b27016f94acbac/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.9",
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -30,8 +30,8 @@
     {
       "domain": "weaving",
       "url": "https://github.com/agent-domain-platforms/weaving-wif",
-      "commit": "eac937856e2c0be4964475afcf274efa8c6365c0",
-      "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/eac937856e2c0be4964475afcf274efa8c6365c0/source-manifest.json",
+      "commit": "5e35fbc2009c1f58ba3469408a6021cc902d0a29",
+      "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/5e35fbc2009c1f58ba3469408a6021cc902d0a29/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.9",
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -53,8 +53,8 @@
     {
       "domain": "garment",
       "url": "https://github.com/agent-domain-platforms/garment-patterns",
-      "commit": "62a52d68efdf2c55e7f9b3bc787225728dd1d220",
-      "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/62a52d68efdf2c55e7f9b3bc787225728dd1d220/source-manifest.json",
+      "commit": "4a5a5ba906c4660c4594329c31f63cd8e953c4e0",
+      "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/4a5a5ba906c4660c4594329c31f63cd8e953c4e0/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.9",
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -62,24 +62,25 @@
       },
       "description": "Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
       "topics": [
-        "sewing-pattern",
-        "patternmaking",
-        "garment-patterns",
-        "parametric-design",
-        "freesewing",
-        "svg",
-        "nodejs",
-        "cli",
-        "agent-skills",
         "agent-domain-platforms",
-        "freesewing-sandy"
+        "agent-skills",
+        "cli",
+        "freesewing",
+        "freesewing-sandy",
+        "garment-patterns",
+        "nodejs",
+        "parametric-design",
+        "patternmaking",
+        "sewing-pattern",
+        "sewing-patterns",
+        "svg"
       ]
     },
     {
       "domain": "packaging",
       "url": "https://github.com/agent-domain-platforms/packaging-labels",
-      "commit": "3af7c4b1937aeec254e1999f0a30f096a50d32f9",
-      "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/3af7c4b1937aeec254e1999f0a30f096a50d32f9/source-manifest.json",
+      "commit": "9684ffd38a430b4a1e82726c7b2973d9fefd84b1",
+      "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/9684ffd38a430b4a1e82726c7b2973d9fefd84b1/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.9",
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -104,8 +105,8 @@
     {
       "domain": "stained-glass",
       "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-      "commit": "7862c3d2f3008ca8d878454b295b55a08b3f34d4",
-      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7862c3d2f3008ca8d878454b295b55a08b3f34d4/source-manifest.json",
+      "commit": "e7aa76b34bc39ca6c696a285e7549218880d3cd4",
+      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/e7aa76b34bc39ca6c696a285e7549218880d3cd4/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.9",
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -127,8 +128,8 @@
     {
       "domain": "quilting",
       "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-      "commit": "c4a0ec4ba8677818423e9709d133a8e4827c6fc9",
-      "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/c4a0ec4ba8677818423e9709d133a8e4827c6fc9/source-manifest.json",
+      "commit": "73b4b894e6ce101a139f0a5f5cc364050b0c377f",
+      "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/73b4b894e6ce101a139f0a5f5cc364050b0c377f/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.9",
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -136,48 +137,53 @@
       },
       "description": "Audit a quilt pattern by size. Check a cutting list, block counts and fabric yardage, resize one grid without changing the other size and review rows from a text PDF.",
       "topics": [
-        "quilting",
-        "quilt",
-        "patchwork",
-        "quilt-patterns",
-        "sewing",
-        "fabric",
-        "yardage",
-        "python",
+        "agent-domain-platforms",
+        "agent-skills",
         "cli",
-        "agent-domain-platforms"
+        "fabric",
+        "patchwork",
+        "python",
+        "quilt",
+        "quilt-patterns",
+        "quilting",
+        "sewing",
+        "yardage"
       ]
     },
     {
       "domain": "subtitles",
       "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-      "commit": "6066d6cf8caaf17b1762895393053c80a1a5bf7e",
-      "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/6066d6cf8caaf17b1762895393053c80a1a5bf7e/source-manifest.json",
+      "commit": "764c1814fbf8874f34ca58c33f7737ffdd8def1a",
+      "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/764c1814fbf8874f34ca58c33f7737ffdd8def1a/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.9",
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/subtitles"
       },
-      "description": "Retime Korean and English SRT subtitles after multiple video cuts. Review cues crossing deleted intervals, import single-source 25 fps CMX 3600 EDL files and diagnose timing drift.",
+      "description": "Retime Korean and English SRT subtitles after multiple video cuts. Review subtitle cues at each cut boundary on the original timeline. Export a recut or check drift. Supports 25 fps CMX 3600 EDL.",
       "topics": [
-        "subtitles",
+        "agent-domain-platforms",
+        "agent-skills",
+        "captions",
+        "cli",
+        "edl",
+        "pysubs2",
+        "python",
+        "retiming",
         "srt",
+        "srt-editor",
         "subrip",
         "subtitle-editor",
         "subtitle-sync",
-        "video-editing",
-        "retiming",
-        "captions",
-        "python",
-        "cli",
-        "agent-domain-platforms"
+        "subtitles",
+        "video-editing"
       ]
     },
     {
       "domain": "lighting",
       "url": "https://github.com/agent-domain-platforms/lighting-patch",
-      "commit": "d9a47344be26d76fbcf0e4beb5f8ff9a7625526e",
-      "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/d9a47344be26d76fbcf0e4beb5f8ff9a7625526e/source-manifest.json",
+      "commit": "3c05b30f573f8a3c96af4e776e73b8a50879a15c",
+      "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/3c05b30f573f8a3c96af4e776e73b8a50879a15c/source-manifest.json",
       "canonical_source": {
         "tag": "v0.1.0-alpha.9",
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -185,17 +191,19 @@
       },
       "description": "Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
       "topics": [
-        "stage-lighting",
-        "lighting-design",
-        "mvr",
+        "agent-domain-platforms",
+        "agent-skills",
+        "cli",
+        "csv",
         "dmx",
         "dmx512",
-        "lighting",
         "fixtures",
-        "csv",
+        "gdtf",
+        "lighting",
+        "lighting-design",
+        "mvr",
         "python",
-        "cli",
-        "agent-domain-platforms"
+        "stage-lighting"
       ]
     }
   ]

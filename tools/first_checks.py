@@ -1,0 +1,118 @@
+"""Package-specific first checks, kept separate from synthetic replay commands."""
+from __future__ import annotations
+
+from html import escape
+import json
+from pathlib import Path, PurePosixPath
+import re
+from urllib.parse import quote
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FIELDS = {"domain", "task", "inputs", "commands", "inspect", "writes", "limit", "fixture"}
+# A step may require a decision or the preceding response. Never concatenate steps.
+CONDITIONS = {
+    "stained-glass": {2: "Optional. Use an outline ID returned above and your actual reference dimensions."},
+    "quilting": {1: "Optional. Supply a supported text PDF and install the PDF extra first."},
+    "weaving": {1: "Continue only if the draft is supported.",
+                2: "Replace IMPORT_REF with result.ref from import. Choose the repeat edges and float limit."},
+}
+
+
+def prepare(item, entry, repo, base):
+    domain = item["domain"]
+
+    def check(ok, field):
+        if not ok:
+            raise ValueError(f"{domain} has an invalid first check field {field}")
+
+    check(set(entry) == FIELDS and entry["domain"] == domain, "domain or schema")
+    for field, count in [("inputs", 4), ("commands", 3)]:
+        check(isinstance(entry[field], list) and 0 < len(entry[field]) <= count, field)
+    for key, value in entry.items():
+        for text in value if key in ("inputs", "commands") else [value]:
+            check(isinstance(text, str) and text.strip() == text and text and text.isprintable(), key)
+    fixture = PurePosixPath(entry["fixture"])
+    check(not fixture.is_absolute() and ".." not in fixture.parts and "\\" not in str(fixture)
+          and not re.search(r"[:#?]", str(fixture)), "fixture")
+    folder = (ROOT / item["source"]).resolve()
+    path = (folder / fixture).resolve()
+    check(path.is_relative_to(folder) and path.is_file(), "fixture")
+    prefix = (["npm", "exec", "--offline", "--"] if domain == "garment" else []) + [item["cli"]]
+    steps = []
+    conditions = CONDITIONS.get(domain, {})
+    for i, command in enumerate(entry["commands"]):
+        args = command.split()
+        check(args[:len(prefix)] == prefix and len(args) > len(prefix)
+              and all(re.fullmatch(r"[\w.-]+", part, re.ASCII) and part not in (".", "..") for part in args),
+              "commands")
+        step = {"argv_template": args}
+        if i in conditions:
+            step["condition"] = conditions[i]
+        steps.append(step)
+    check(all(i < len(steps) for i in conditions), "conditional steps")
+    tag = item["release_assets"][0]["url"].split("/download/")[1].split("/")[0]
+    version_path = ["package", "version"] if domain == "garment" else ["version"]
+    actual = json.loads((ROOT / item["capability"]).read_text(encoding="utf-8"))
+    for key in version_path:
+        actual = actual[key]
+    check(actual == item["version"], "version")
+    pointer = item["capability_response_pointer"] + "/" + "/".join(version_path)
+    return {
+        "domain": domain, "version": item["version"], "release_tag": tag,
+        "task": entry["task"], "inputs": entry["inputs"], "steps": steps,
+        "cwd": item["source"], "requires_installed_cli": True,
+        "version_check": {"argv": item["capability_argv"], "json_pointer": pointer,
+                          "expected": actual, "stop_on_mismatch": True},
+        "setup_url": f"{repo}/blob/{tag}/{item['readme']}",
+        "fixture_url": f"{repo}/blob/{tag}/{item['source']}/{quote(str(fixture))}",
+        "url": f"{base}tasks/{domain}/#your-files",
+        "json_url": f"{base}tasks/{domain}/first-check.json",
+        "inspect": entry["inspect"], "writes": entry["writes"], "limit": entry["limit"],
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. "
+                        "Stop on errors. Review each step and its conditions before proceeding.",
+    }
+
+
+def first_check(item, repo, base):
+    path = ROOT / "docs" / "first-checks" / (item["domain"] + ".json")
+    return prepare(item, json.loads(path.read_text(encoding="utf-8")), repo, base)
+
+
+def render(card):
+    fields = "".join(f"<li>{escape(text)}</li>" for text in card["inputs"])
+    version = card["version_check"]
+    parts = []
+    for step in card["steps"]:
+        if step.get("condition"):
+            parts.append(f'<p>{escape(step["condition"])}</p>')
+        command = escape(" ".join(step["argv_template"]))
+        parts.append(f"<pre><code>{command}</code></pre>")
+    return f"""<section class="own" aria-labelledby="your-files">
+<h2 id="your-files">Use your own files</h2>
+<p>{escape(card["task"])}</p>
+<p><strong>Check the fit first.</strong> {escape(card["limit"])}</p>
+<p><a href="{escape(card["setup_url"])}">Set up version {escape(card["version"])}</a> ·
+<a href="{escape(card["fixture_url"])}">Reference file</a> ·
+<a href="first-check.json">First check (JSON)</a></p>
+<details><summary>Inputs, commands and what to check</summary>
+<p>Start in <code>{escape(card["cwd"])}</code> with the package installed. {escape(card["instructions"])}</p>
+<p>Check which installation your shell uses before opening your files.</p>
+<pre><code>{escape(" ".join(version["argv"]))}</code></pre>
+<p>Read <code>{escape(version["json_pointer"])}</code> in the JSON response.
+If it is missing or differs from <code>{escape(version["expected"])}</code>, stop and check your environment and PATH.</p>
+<ul>{fields}</ul>
+<p><strong>Local changes.</strong> {escape(card["writes"])}</p>
+{''.join(parts)}
+<p><strong>Read the result.</strong> {escape(card["inspect"])}</p>
+</details></section>"""
+
+
+STYLE = """.own { border-block: 1px solid #c9d4cc; margin: 2rem 0; padding-block: 1.25rem; overflow-wrap: anywhere; }
+.own h2 { margin-top: 0; }
+.own summary { font-weight: 650; cursor: pointer; color: #155441; }
+.own pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.own li + li { margin-top: .45rem; }
+.own a, .own summary { text-underline-offset: .18em; }
+.own summary:focus-visible { outline: 2px solid #155441; outline-offset: 3px; }
+"""

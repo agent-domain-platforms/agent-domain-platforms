@@ -26,6 +26,19 @@
 
 [Get the matching source and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip)
 
+## First checks for local files
+
+Use the installed version check before opening a file. Read input limits and conditions before attempting each command.
+
+- [Reflow a catalog table or edit two A4 product cards with Typst](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json)
+- [Edit four- or eight-shaft WIF drafts and search for shorter floats](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json)
+- [Check Sandy waistband height and export three skirt sizes](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json)
+- [Inspect EAN-13 quiet zones and generate two approved SKU labels](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json)
+- [Inspect vector PDF paths and split rectangular stained-glass pieces](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json)
+- [Audit a quilt cutting list and fabric yardage by size](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json)
+- [Retime Korean and English SRT subtitles after video cuts](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json)
+- [Compare an MVR lighting design with a DMX patch CSV](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json)
+
 ## Existing-tool examples
 
 - [Insert a validated A4 catalog edition into Typst](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/)

@@ -22,6 +22,8 @@ python tools/try_workflow.py subtitles --verify trial-subtitles
 
 Choose a domain in the [public catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json). Each worked_example entry includes the exact argument lists, sample result, artifacts, hashes and source revision. Examples use synthetic data. No data is uploaded.
 
+Have files ready? Use the [first checks for local files](first-checks/README.md). Each `first_check` in the public catalog lists input requirements, an installed version check, commands with example filenames and fields to inspect before proceeding.
+
 ## Alpha 9 workflows
 
 [GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Verification and limits](verification-alpha9.md) · [Machine-readable index](../capabilities.json)

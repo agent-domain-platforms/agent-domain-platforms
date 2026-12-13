@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 from markdown import Markdown
 from markdown.treeprocessors import Treeprocessor
 
+import first_checks
 import workflow_examples
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,7 +147,7 @@ def skill_section(skill):
     commands = "\n".join([skill["search"], skill["preview"], skill["install"]])
     return f"""<section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>The <a href="{escape(skill['url'])}">skill guide</a> describes how to check fit and call the CLI. GitHub CLI skill search can surface other options. Preview the guide. If it fits your task, use the install command. The example targets Codex at project scope; choose the corresponding --agent value for another host.</p>
+<p>The <a href="{escape(skill['url'])}">skill guide</a> describes how to check fit and call the CLI. Search results vary. The preview command works directly with the tagged guide even when search misses it. Install only if appropriate and authorized. This example targets Codex at project scope.</p>
 <pre><code>{escape(commands)}</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>"""
@@ -193,8 +194,13 @@ def write_task(platform, skill_ref):
     title, body = task_guide(domain)
     url = f"{BASE}tasks/{domain}/"
     example, evidence = workflow_examples.example_for(platform, BASE)
+    intake = first_checks.first_check(platform, REPO, BASE)
+    write(f"tasks/{domain}/first-check.json", json_text(intake) + "\n")
     write(f"tasks/{domain}/result.json", json_text(evidence) + "\n")
-    body = workflow_examples.render_example(example, domain) + "\n" + body
+    body = "\n".join((
+        '<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a></p>',
+        workflow_examples.render_example(example, domain), first_checks.render(intake), body,
+    ))
     skill = skill_data(domain, skill_ref) if domain in SKILLS else None
     app = {
         "@context": "https://schema.org",
@@ -242,7 +248,7 @@ def write_task(platform, skill_ref):
     )
     content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
-    return {**task_entry(platform, title, url, skill), "worked_example": example}
+    return {**task_entry(platform, title, url, skill), "worked_example": example, "first_check": intake}
 
 
 def write_home(entries):
@@ -255,6 +261,7 @@ def write_home(entries):
         f'<li><h2><a href="tasks/{entry["domain"]}/">{escape(entry["title"])}</a></h2>'
         f'<p>{escape(entry["description"])}</p>'
         f'<p><a href="tasks/{entry["domain"]}/#example">{escape(entry["worked_example"]["question"])}</a>'
+        f' · <a href="tasks/{entry["domain"]}/#your-files">Use your files</a>'
         f' · <a href="{escape(entry["source_distribution"]["url"])}">Source</a></p></li>'
         for entry in entries
     )
@@ -275,7 +282,9 @@ def write_integrations():
         write(f"integrations/{slug}/index.html", page(
             f"{title} | {NAME}",
             f"{label}: runnable example, supported profile and recorded verification limits.",
-            url, f"<article><h1>{escape(title)}</h1>{body}</article>", "../../",
+            url, f'<article><h1>{escape(title)}</h1>'
+            f'<p><a href="../../tasks/{domain}/#example">See the checked example</a> · '
+            f'<a href="../../tasks/{domain}/#your-files">Try your own files</a></p>{body}</article>', "../../",
         ))
         guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug})
     items = "\n".join(
@@ -324,6 +333,12 @@ def write_indexes(index, entries, integrations):
         *(f"- [{entry['worked_example']['question']}]({entry['worked_example']['evidence_url']}) {entry['worked_example']['after']}." for entry in entries),
         "",
         f"[Get the matching source and examples]({workflow_examples.ARCHIVE})",
+        "",
+        "## First checks for local files",
+        "",
+        "Use the installed version check before opening a file. Read input limits and conditions before attempting each command.",
+        "",
+        *(f"- [{entry['title']}]({entry['first_check']['json_url']})" for entry in entries),
         "",
         "## Existing-tool examples",
         "",
@@ -447,7 +462,7 @@ def main():
     ))
     integrations = write_integrations()
     write_indexes(index, entries, integrations)
-    write("site.css", STYLE + workflow_examples.STYLE)
+    write("site.css", STYLE + workflow_examples.STYLE + first_checks.STYLE)
     if args.check:
         actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}
         stale = [path for path, data in OUTPUTS.items() if path not in actual or (SITE / path).read_bytes() != data]

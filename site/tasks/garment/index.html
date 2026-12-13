@@ -40,6 +40,7 @@
 <main class="shell" id="main">
 <article>
 <h1>Check Sandy waistband height and export three skirt sizes</h1>
+<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a></p>
 <section class="worked" aria-labelledby="example">
 <p class="eyebrow">Verified example · synthetic input</p>
 <h2 id="example">Can a taller waistband keep the same skirt length?</h2>
@@ -55,6 +56,24 @@ Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platfor
 python tools/try_workflow.py garment --out trial-garment
 python tools/try_workflow.py garment --verify trial-garment</code></pre>
 <p>The middle command downloads the package, checks its digest, installs dependencies temporarily and creates a new local folder. Plan and verify work offline. Nothing is uploaded.</p>
+</details></section>
+<section class="own" aria-labelledby="your-files">
+<h2 id="your-files">Use your own files</h2>
+<p>Start a Sandy half-circle skirt project with your own measurements and check the starting settings.</p>
+<p><strong>Check the fit first.</strong> Only the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.</p>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md">Set up version 0.1.0-alpha.4</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json">Reference file</a> ·
+<a href="first-check.json">First check (JSON)</a></p>
+<details><summary>Inputs, commands and what to check</summary>
+<p>Start in <code>packages/garment</code> with the package installed. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
+<p>Check which installation your shell uses before opening your files.</p>
+<pre><code>npm exec --offline -- adp-garment capability</code></pre>
+<p>Read <code>/result/package/version</code> in the JSON response.
+If it is missing or differs from <code>0.1.0-alpha.4</code>, stop and check your environment and PATH.</p>
+<ul><li>Copy examples/sandy.json to my-sandy.json. Keep profile sandy-straight-v1 and unit mm.</li><li>Enter measurements in mm. Provide waist and hip circumferences (400-1600 and 400-2000), vertical waistToFloor (900-1200) and waistToHips (100-400).</li><li>Set seam_allowance_mm to 0 or 10 and waistband_overlap_ratio to 0 or 0.03.</li><li>Set optional waistband_finished_height_mm to the number 40 or 50, or omit it for automatic height.</li></ul>
+<p><strong>Local changes.</strong> Init saves a validated starting revision and measurements in the new local my-sandy-state.json. Inspect reads state. The input JSON is preserved.</p>
+<pre><code>npm exec --offline -- adp-garment init --state my-sandy-state.json --input my-sandy.json --operation-id sandy-entry-init</code></pre><pre><code>npm exec --offline -- adp-garment inspect --state my-sandy-state.json</code></pre>
+<p><strong>Read the result.</strong> Check ok=true, result.head_revision and result.settings to confirm the requested measurements and height. An absent height means automatic. On error, read error.code, correct the JSON, and initialize a fresh state path.</p>
 </details></section>
 <p>Use <code>adp-garment</code> to resize a half-circle skirt with a straight waistband from body measurements. Change the waist or the waist-to-floor measurement, regenerate both pattern pieces, and compare the waistband-to-skirt seam relationship before exporting SVG and geometry JSON.</p>
 <h2>Workflows in 0.1.0-alpha.4</h2>
@@ -76,11 +95,11 @@ npm exec --offline -- adp-garment capability
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/public-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/garment.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.3 npm archive and completed one supplied synthetic pattern task. It independently compared SVG seam geometry and JSON, checked the manifest, and confirmed rejection of stale references. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/garment-patterns">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/garment-patterns/blob/62a52d68efdf2c55e7f9b3bc787225728dd1d220/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/garment-patterns">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/garment-patterns/blob/4a5a5ba906c4660c4594329c31f63cd8e953c4e0/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/freesewing-sandy/">FreeSewing Sandy pattern workflow</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/freesewing-sandy-pattern/SKILL.md">skill guide</a> describes how to check fit and call the CLI. GitHub CLI skill search can surface other options. Preview the guide. If it fits your task, use the install command. The example targets Codex at project scope; choose the corresponding --agent value for another host.</p>
+<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.3/skills/freesewing-sandy-pattern/SKILL.md">skill guide</a> describes how to check fit and call the CLI. Search results vary. The preview command works directly with the tagged guide even when search misses it. Install only if appropriate and authorized. This example targets Codex at project scope.</p>
 <pre><code>gh skill search sandy
 gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.3
 gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.3 --agent codex --scope project</code></pre>

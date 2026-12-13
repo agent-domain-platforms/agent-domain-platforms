@@ -1,0 +1,54 @@
+{
+  "domain": "packaging",
+  "version": "0.1.0a4",
+  "release_tag": "v0.1.0-alpha.9",
+  "task": "Open your editable label and see whether its wording and layout are ready for a barcode proof.",
+  "inputs": [
+    "Provide refill-label.svg as one self-contained editable label at 1 mm per viewBox unit, with an axis-aligned rounded rectangular cut path and simple Helvetica text with IDs.",
+    "Prepare refill-approval.json as an ApprovalSpec with schema_version \"1\", canvas dimensions, cut path ID, stroke RGB as three 0-1 fractions, and cut bounds, corner radius, tolerance, and safe inset in mm.",
+    "From the work order, supply approved wording and field IDs plus the expected 13-digit EAN-13 and its ID. Give each text and barcode region as [x0,y0,x1,y1] in top-left mm."
+  ],
+  "steps": [
+    {
+      "argv_template": [
+        "adp-packaging",
+        "--state",
+        "refill-intake",
+        "init",
+        "--svg",
+        "refill-label.svg",
+        "--spec",
+        "refill-approval.json",
+        "--operation-id",
+        "import-label"
+      ]
+    },
+    {
+      "argv_template": [
+        "adp-packaging",
+        "--state",
+        "refill-intake",
+        "inspect"
+      ]
+    }
+  ],
+  "cwd": "packages/packaging",
+  "requires_installed_cli": true,
+  "version_check": {
+    "argv": [
+      "adp-packaging",
+      "describe"
+    ],
+    "json_pointer": "/result/version",
+    "expected": "0.1.0a4",
+    "stop_on_mismatch": true
+  },
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/approval.json",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
+  "inspect": "An ok result with confirmation=imported means the source opened. Compare objects.copy_fields[].content_kind and text with approval_spec.copy[] by id and review objects.safe_bbox_mm. Missing fields or differing wording need review. Barcode data is decoded only after export and validate.",
+  "writes": "Use a new refill-intake directory. The import stores the source, approval spec, and receipt in local state and leaves both input files untouched. These commands create no PDF.",
+  "limit": "Use an editable source SVG for this profile. If you only have a final PDF, need outlined text or an arbitrary die shape, or need spot-color or physical print checks, use a separate preflight workflow.",
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+}

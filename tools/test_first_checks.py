@@ -1,0 +1,50 @@
+"""Check the public first-use instructions without invoking user commands."""
+import copy
+import json
+import unittest
+
+import first_checks
+
+
+ROOT = first_checks.ROOT
+PLATFORMS = json.loads((ROOT / "capabilities.json").read_text(encoding="utf-8"))["platforms"]
+BASE = "https://example.org/"
+
+
+class FirstChecks(unittest.TestCase):
+    def test_version_and_fixtures(self):
+        for item in PLATFORMS:
+            with self.subTest(domain=item["domain"]):
+                result = first_checks.first_check(item, BASE.rstrip("/"), BASE)
+                self.assertEqual(result["version_check"]["argv"], item["capability_argv"])
+                self.assertTrue(result["version_check"]["stop_on_mismatch"])
+                self.assertEqual(result["version_check"]["expected"], item["version"])
+                self.assertIn("/blob/" + result["release_tag"] + "/", result["fixture_url"])
+                rendered = first_checks.render(result)
+                for step in result["steps"]:
+                    self.assertIn(" ".join(step["argv_template"]), rendered)
+                    if "condition" in step:
+                        self.assertIn(step["condition"], rendered)
+                self.assertIn(result["version_check"]["json_pointer"], rendered)
+
+    def test_step_conditions(self):
+        for domain, token in (("weaving", "IMPORT_REF"), ("quilting", "review-pdf"),
+                              ("stained-glass", "--outline")):
+            item = next(x for x in PLATFORMS if x["domain"] == domain)
+            card = first_checks.first_check(item, BASE.rstrip("/"), BASE)
+            step, = [s for s in card["steps"] if token in s["argv_template"]]
+            self.assertTrue(step["condition"])
+            self.assertNotIn("condition", card["steps"][0])
+
+    def test_reject_wrong_versions_paths_and_shell_fragments(self):
+        item = next(x for x in PLATFORMS if x["domain"] == "subtitles")
+        sample = json.loads((ROOT / "docs/first-checks/subtitles.json").read_text(encoding="utf-8"))
+        for field, value in (("fixture", "../README.md"), ("domain", "lighting"),
+                             ("commands", ["adp-subtitles status && echo test"]),
+                             ("commands", ["adp-lighting capabilities"])):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                first_checks.prepare(item, {**sample, field: value}, BASE, BASE)
+        wrong = copy.deepcopy(item)
+        wrong["version"] = "0.0"
+        with self.assertRaises(ValueError):
+            first_checks.prepare(wrong, sample, BASE, BASE)

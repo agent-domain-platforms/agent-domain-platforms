@@ -1,0 +1,18 @@
+{
+  "domain": "lighting",
+  "task": "Compare a lighting design with the venue's DMX patch and flag fixture mismatches or address overlaps before handoff.",
+  "inputs": [
+    "Use venue-design.mvr for an MVR 1.6 design with single-break fixtures.",
+    "Supply venue-patch.csv as a UTF-8 comma CSV with header field_id,uuid,name,universe,address,footprint.",
+    "Use one-based universes 1-63999 and slots 1-512. Footprint is a contiguous slot count that must fit in one universe.",
+    "Provide a matching UUID or an explicit JSON map from field_id to MVR UUID. Fixture names are review hints."
+  ],
+  "commands": [
+    "adp-lighting --store lighting-check.sqlite import-mvr --file venue-design.mvr --operation-id import-design",
+    "adp-lighting --store lighting-check.sqlite import-patch --file venue-patch.csv --operation-id import-patch"
+  ],
+  "inspect": "Each import returns ok and a revision. Pass both revisions to propose, with --mapping if needed, then validate the candidate. An import can succeed even when addresses overlap. Use valid to decide whether to proceed. If valid is false, export-review and write-artifact expose report.issues without committing.",
+  "writes": "Use a fresh lighting-check.sqlite path. Imports store local snapshots and receipts without editing either input or committing a handoff.",
+  "limit": "This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.",
+  "fixture": "examples/field-ok.csv"
+}
