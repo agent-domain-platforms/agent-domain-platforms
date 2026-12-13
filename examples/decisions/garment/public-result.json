@@ -1,0 +1,45 @@
+{
+  "domain": "garment",
+  "package_version": "0.1.0-alpha.4",
+  "profile": "sandy-straight-v1",
+  "synthetic": true,
+  "before": {
+    "waist_mm": 760,
+    "waist_to_floor_mm": 1030,
+    "nominal_length_mm": 515,
+    "radial_skirt_mm": 475,
+    "finished_waistband_height_mm": 40,
+    "waistband_attachment_mm": 760,
+    "skirt_waist_json_mm": 760.001659,
+    "skirt_waist_svg_mm": 760.010661,
+    "sewn_pair_residual_json_mm": 0.001659,
+    "sewn_pair_residual_svg_mm": 0.010661
+  },
+  "after": {
+    "waist_mm": 800,
+    "waist_to_floor_mm": 1160,
+    "nominal_length_mm": 580,
+    "radial_skirt_mm": 530,
+    "finished_waistband_height_mm": 50,
+    "waistband_attachment_mm": 800,
+    "skirt_waist_json_mm": 800.001747,
+    "skirt_waist_svg_mm": 799.979228,
+    "sewn_pair_residual_json_mm": 0.001747,
+    "sewn_pair_residual_svg_mm": -0.020772
+  },
+  "rejections": {
+    "prior_revision_artifact": "ARTIFACT_STALE",
+    "other_candidate_artifact": "ARTIFACT_STALE",
+    "prior_revision_validation": "VALIDATION_MISMATCH",
+    "other_candidate_validation": "VALIDATION_MISMATCH",
+    "changed_payload_same_id": "OPERATION_ID_CONFLICT",
+    "stale_candidate_base": "REVISION_CONFLICT"
+  },
+  "preserved_committed_revisions_on_rejection": true,
+  "exact_commit_replay_added_no_revision": true,
+  "limits": [
+    "Two successive single-field commits",
+    "Digital geometry only",
+    "No projector, fabric or fit verification"
+  ]
+}

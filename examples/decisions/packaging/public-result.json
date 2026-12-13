@@ -1,0 +1,94 @@
+{
+  "task_id": "alpha9-packaging-example",
+  "release": "v0.1.0-alpha.9",
+  "package_version": "0.1.0a4",
+  "profile": "basic-label-v1",
+  "task_source": "packages/packaging/examples/consumer",
+  "copy": "BOTANICAL HAND SOAP REFILL",
+  "page_mm": [
+    120,
+    100
+  ],
+  "anchor_mm": [
+    33,
+    28
+  ],
+  "safe_bbox_mm": [
+    14.000001166666665,
+    12.00000093333333,
+    106.00001283333332,
+    88.00001073333333
+  ],
+  "original_size_trial": {
+    "size_mm": 5.0,
+    "validation": "fail",
+    "issue": "TEXT_UNSAFE",
+    "pdf_glyph_bbox_mm": [
+      33.365004242791066,
+      24.35500040059408,
+      110.34500885009764,
+      28.05500065490723
+    ]
+  },
+  "below_floor_trial": {
+    "size_mm": 4.0,
+    "minimum_mm": 4.25,
+    "issue": "FONT_TOO_SMALL",
+    "origins": [
+      "svg",
+      "pdf"
+    ],
+    "validation": "fail"
+  },
+  "accepted": {
+    "size_mm": 4.25,
+    "validation": "pass",
+    "pdf_glyph_bbox_mm": [
+      33.310254139370386,
+      24.901753203125004,
+      98.74326222737629,
+      28.046753957587352
+    ],
+    "pdf_observed_em_size_mm": 4.250000475678179,
+    "independent_pdf_readback": {
+      "text_fields": {
+        "product": {
+          "text": "BOTANICAL HAND SOAP REFILL",
+          "size_mm": 4.25,
+          "origin_mm": [
+            33.0,
+            28.0
+          ],
+          "span_bbox_mm": [
+            33.0,
+            23.431,
+            98.892,
+            29.271
+          ]
+        },
+        "quantity": {
+          "text": "250 ml",
+          "size_mm": 4.75,
+          "origin_mm": [
+            20.0,
+            43.0
+          ],
+          "span_bbox_mm": [
+            20.0,
+            37.894,
+            34.255,
+            44.42
+          ]
+        }
+      },
+      "ean13": "2345678901234",
+      "dpi": 600
+    },
+    "pdf_sha256": "cecb668d08166769eb77bea0ec9bee567f615d5546eec9d36b7c4230cc74454f"
+  },
+  "outside_product_pixels_unchanged_at_dpi": 300,
+  "original_input_and_work_order_bytes_unchanged": true,
+  "regression_commit_error": "VALIDATION_FAILED",
+  "prior_confirmed_revision_and_pdf_preserved": true,
+  "approved_copy_size_selected_by_caller": true
+}

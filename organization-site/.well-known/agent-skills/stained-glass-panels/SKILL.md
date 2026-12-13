@@ -19,6 +19,14 @@ Use Python 3.11 or newer (3.12 tested). If this platform fits and installation i
 
 Inspect the local store and current revision. Choose a scale, seam or existing-material edit. Validate the exact candidate geometry and material areas before committing. Export the committed revision and independently inspect SVG or DXF units, geometry and material IDs. After interrupted delivery, query `status --operation-id ID` for `result.delivery.state` and the current path. Resolve the path issue and replay the exact export request and ID to restore the stored bytes.
 
+## Keep a moved seam when a material limit fails
+
+This route fits two axis-aligned rectangles, one full-height vertical seam and an explicitly authorised reassignment to an existing material. Run `move-seam` and inspect `result.valid` and `result.violations` from `validate`. A completed check can return exit 0 with `result.valid: false`. For a material-only failure, use `reassign-material --base MOVED_CANDIDATE --piece PIECE --material MATERIAL --operation-id ID` to retain the edit. Choose the material from `inspect` at `result.objects.material_ids`. Check `result.source_candidate`, repeat the same caller-supplied caps on the repaired candidate, and commit with that candidate's passing validation.
+
+In the Alpha 9 synthetic example, moving `seam-1` from x = 60 to x = 80 mm gave amber 4,800 mm² against a 4,200 mm² limit. Changing `left` to the existing `blue` material kept the seam at x = 80. The repaired candidate passed with amber 0 and blue 6,000 mm². Independent readback of the ordinary SVG and DXF measured 4,800 mm² for `left` and 1,200 mm² for `right`.
+
+Read SVG piece `path` attributes `id` and `data-material-id`, and JSON `metadata.shared_seams` for seam identity and incidence. Read DXF `SGPROBE` XDATA on `SG_PIECE_OUTER` and `SG_SEAM`, and check the vertices and `$INSUNITS`. These labels are application metadata. Compare them with `inspect --ref REV`; use `area --ref REV` for registered materials with zero assigned area. Keep the receipts when validation history matters. Third-party re-export, generic file import and fabrication approval are outside the checked scope.
+
 ## Derive a shared-seam cut guide
 
 If the task supplies a total gap `G` in millimetres, confirm the installed capability lists `export-cut-guide`, then use `export-cut-guide --ref REV --gap-mm G --operation-id ID` on the current committed revision. Do not infer a suitable process gap when it is missing. Half of `G` is deducted from each facing edge. The original model, design area and ordinary SVG/DXF remain unchanged; the output is a separate `cut_guide` artifact with profile `straight-shared-seam-cut-guide-v1`, source revision/model hash, piece/material/seam identities, request parameters and verified SHA-256.
@@ -26,3 +34,5 @@ If the task supplies a total gap `G` in millimetres, confirm the installed capab
 Require positive remaining piece widths and a representable positive clearance when `G > 0`. Explicit zero is allowed and remains distinct from a design export. `INVALID_CUT_GAP` and `CUT_GUIDE_PRECISION` require a corrected task value and a new operation ID. The same ID and normalized gap replay the original receipt; changed parameters conflict. A new export request for an old revision is rejected, while replay of a saved successful request may recover its historical file with `current:false`. Inspect freshness and delivery separately. [Runnable 2 mm example](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/cut-guide.py) demonstrates the digital geometry contract, not physical cutting suitability.
 
 Inspect a [checked example and sample files](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/stained-glass) before installation if you need a concrete result. These files use synthetic inputs.
+
+[Reproduce the checks and review the limits](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/examples/decisions/stained-glass/README.md).

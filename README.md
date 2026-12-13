@@ -25,6 +25,8 @@ This checks four cuts in two tracks, holds six cues for review and exports the r
 
 ### See the outputs or check a published package
 
+See [what survives a failed edit](examples/decisions/README.md), including a rejected WIF treadle, a stale pattern export and an overflowing label.
+
 See [eight examples and their checked outputs](examples/verified/README.md). You can inspect the [two subtitle tracks and review report](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/sample) or [compare two checked label PDFs](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/sample) without installing software.
 
 From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
@@ -111,7 +113,7 @@ These runnable integrations use the published release archives and preserve thei
 | SVG label, Helvetica, safe area, EAN-13 PDF verification | [Label editing and checks](docs/tasks/packaging.md) | [ean13-label-editing](skills/ean13-label-editing/SKILL.md) |
 | Stained glass, shared seam, material area, SVG DXF | [Rectangular panel editing](docs/tasks/stained-glass.md) | [stained-glass-panels](skills/stained-glass-panels/SKILL.md) |
 
-The [eight optional Skills](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.3/skills) help an agent decide whether the current profile fits and operate the existing domain platform. They do not extend its supported inputs or require an internal LLM. Inspect the constraints before installing. GitHub CLI provides a public skill search, for example `gh skill search WIF --json repo,skillName,description,path`. Search visibility depends on indexing and relevance; publication alone does not establish discovery or adoption.
+The [eight optional Skills](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.4/skills) help an agent decide whether the current profile fits and operate the existing domain platform. They do not extend its supported inputs or require an internal LLM. Inspect the constraints before installing. GitHub CLI provides a public skill search, for example `gh skill search WIF --json repo,skillName,description,path`. Search visibility depends on indexing and relevance; publication alone does not establish discovery or adoption.
 
 ## Platforms and first profiles
 

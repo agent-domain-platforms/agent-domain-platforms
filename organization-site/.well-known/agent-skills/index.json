@@ -6,35 +6,35 @@
       "description": "Update approved product copy or images, swap complete cards, check text overflow, and export a two-card A4 catalog PDF from structured SKU data. Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/pdf-product-cards/SKILL.md",
-      "digest": "sha256:053c568cf0842860e23cd5b1b3d92906cbb88c0356e3f57d46881ae04c9fd5e3"
+      "digest": "sha256:e5e44339a567a5b1fde5613281f6048b0864477d25ef5ae46477189d3dcbae34"
     },
     {
       "name": "wif-weaving",
       "description": "Edit four- or eight-shaft WIF 1.1 threading and treadling while preserving metadata, derive a drawdown and check finite or repeat-boundary floats. Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/wif-weaving/SKILL.md",
-      "digest": "sha256:bf03bbc13e8ec6acac99c29ef0b5ab958b1cc8adedf52386d4645a0baebcfdce"
+      "digest": "sha256:17b8d9e0bd1f910496627ad8cd7c82c25a53c7a7f963661a94421f37622629e2"
     },
     {
       "name": "freesewing-sandy-pattern",
       "description": "Adjust waist, waist-to-floor length or 0/10 mm seam allowance for a FreeSewing Sandy skirt, then regenerate and validate the sandy-straight-v1 pattern for SVG and JSON export. Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/freesewing-sandy-pattern/SKILL.md",
-      "digest": "sha256:da98bdd96c33d3250eb5cfd027039d9e29d61175806664b590a21460d157d222"
+      "digest": "sha256:508698a2dd8663a2b485d1aab6e009bb5e0b163394f09f3b6a3a77805455edd8"
     },
     {
       "name": "ean13-label-editing",
       "description": "Update approved Helvetica copy, position or size on one editable SVG label, then check the dieline safety margin, minimum text size and EAN-13 in the rendered PDF against an ApprovalSpec. Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/ean13-label-editing/SKILL.md",
-      "digest": "sha256:410409ece7d0749fa363ed3579bb2d7d029d22a844ca7b5ce25569eb290f6b9c"
+      "digest": "sha256:1ea652ff670856e3c29003bcdb2c48de3e0b40e0e705c57c84a93f58984b52cf"
     },
     {
       "name": "stained-glass-panels",
       "description": "Edit a two-piece stained-glass panel, validate material areas and export SVG/DXF design drawings. Derive a separate SVG cut guide with an explicit total gap at the shared straight seam while preserving the design revision. Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/stained-glass-panels/SKILL.md",
-      "digest": "sha256:96a347dea02efdbb87b208be6464f6f78293ccdb1fdf5a00b70746731c33e002"
+      "digest": "sha256:01adf646f6c9a5a996baa11facfcb9d7ca30b91a69a3d93044ca49bdc409bed7"
     },
     {
       "name": "quilt-cutting-list",
