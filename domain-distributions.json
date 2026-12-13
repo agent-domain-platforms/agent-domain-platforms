@@ -6,14 +6,14 @@
     {
       "domain": "publishing",
       "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-      "commit": "e9743bb85f186f907f58da8e1e3aab58f9a2c8be",
-      "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/e9743bb85f186f907f58da8e1e3aab58f9a2c8be/source-manifest.json",
+      "commit": "45969759e43f9e15f42ece0f844ff09b21d803a0",
+      "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/45969759e43f9e15f42ece0f844ff09b21d803a0/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.4",
-        "commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+        "tag": "v0.1.0-alpha.9",
+        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/publishing"
       },
-      "description": "Typst-based PDF catalog CLI for fixed-layout A4 product cards. Edit approved copy and images, check overflow, and compose the accepted PDF in a native Typst publication example.",
+      "description": "Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.",
       "topics": [
         "pdf",
         "pdf-generation",
@@ -30,14 +30,14 @@
     {
       "domain": "weaving",
       "url": "https://github.com/agent-domain-platforms/weaving-wif",
-      "commit": "d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b",
-      "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/d7ba7ec8eb38dd3965e21c5e2fc438a2f6e7840b/source-manifest.json",
+      "commit": "eac937856e2c0be4964475afcf274efa8c6365c0",
+      "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/eac937856e2c0be4964475afcf274efa8c6365c0/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.6",
-        "commit": "50ef91f22600faefcc280af56d37a431d22a3446",
+        "tag": "v0.1.0-alpha.9",
+        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/weaving"
       },
-      "description": "Python CLI for four-shaft WIF weaving drafts. Preserve metadata, edit threading and treadling, and check repeating floats. Includes a bounded Weave Generator interoperability example.",
+      "description": "Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.",
       "topics": [
         "weaving",
         "wif",
@@ -53,14 +53,14 @@
     {
       "domain": "garment",
       "url": "https://github.com/agent-domain-platforms/garment-patterns",
-      "commit": "f149bbbbe7703c54cc69bd692025c926b130540b",
-      "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/f149bbbbe7703c54cc69bd692025c926b130540b/source-manifest.json",
+      "commit": "62a52d68efdf2c55e7f9b3bc787225728dd1d220",
+      "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/62a52d68efdf2c55e7f9b3bc787225728dd1d220/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.3",
-        "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+        "tag": "v0.1.0-alpha.9",
+        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/garment"
       },
-      "description": "FreeSewing Sandy CLI for a half-circle skirt with straight waistband. Regenerate measurements, check seams, and export SVG/JSON; includes a native Sandy/pluginTheme redraft comparison.",
+      "description": "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
       "topics": [
         "sewing-pattern",
         "patternmaking",
@@ -78,14 +78,14 @@
     {
       "domain": "packaging",
       "url": "https://github.com/agent-domain-platforms/packaging-labels",
-      "commit": "520b6bffaa8aaaaf602d054ff5579edbe141a21e",
-      "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/520b6bffaa8aaaaf602d054ff5579edbe141a21e/source-manifest.json",
+      "commit": "3af7c4b1937aeec254e1999f0a30f096a50d32f9",
+      "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/3af7c4b1937aeec254e1999f0a30f096a50d32f9/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.3",
-        "commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
+        "tag": "v0.1.0-alpha.9",
+        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/packaging"
       },
-      "description": "SVG label copy edits and checked PDF output with EAN-13. Includes a runnable independent PyMuPDF raster and ZXing-C++ barcode readback example for the limited label profile.",
+      "description": "Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
       "topics": [
         "packaging",
         "svg",
@@ -104,14 +104,14 @@
     {
       "domain": "stained-glass",
       "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-      "commit": "7a877cba544c960290b7da1fee7d0988335bde9f",
-      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7a877cba544c960290b7da1fee7d0988335bde9f/source-manifest.json",
+      "commit": "7862c3d2f3008ca8d878454b295b55a08b3f34d4",
+      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7862c3d2f3008ca8d878454b295b55a08b3f34d4/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.5",
-        "commit": "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
+        "tag": "v0.1.0-alpha.9",
+        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/stained-glass"
       },
-      "description": "CLI for two-piece stained-glass panels: compose seam and material edits, check design areas, export SVG/DXF, or derive a verified SVG cut guide with an explicit shared-seam gap.",
+      "description": "Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.",
       "topics": [
         "stained-glass",
         "svg",
@@ -127,14 +127,14 @@
     {
       "domain": "quilting",
       "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-      "commit": "a6dfbb85cbc37441e34c0caa2ff545c236eb773d",
-      "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/a6dfbb85cbc37441e34c0caa2ff545c236eb773d/source-manifest.json",
+      "commit": "c4a0ec4ba8677818423e9709d133a8e4827c6fc9",
+      "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/c4a0ec4ba8677818423e9709d133a8e4827c6fc9/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.7",
-        "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+        "tag": "v0.1.0-alpha.9",
+        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/quilting"
       },
-      "description": "Audit quilt pattern cutting lists, fabric yardage and seam allowances by size. Resize a rectangular patchwork design and verify a JSON cutting kit with a Python CLI.",
+      "description": "Recalculate cuts, assembly counts and purchases from a new quilt grid. Extract cutting rows from a text PDF with page and line evidence for review.",
       "topics": [
         "quilting",
         "quilt",
@@ -151,14 +151,14 @@
     {
       "domain": "subtitles",
       "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-      "commit": "38de139ca74364eafab9bcf24e3d661e51270590",
-      "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/38de139ca74364eafab9bcf24e3d661e51270590/source-manifest.json",
+      "commit": "6066d6cf8caaf17b1762895393053c80a1a5bf7e",
+      "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/6066d6cf8caaf17b1762895393053c80a1a5bf7e/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.8",
-        "commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+        "tag": "v0.1.0-alpha.9",
+        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/subtitles"
       },
-      "description": "Retime Korean and English SRT subtitles after video cuts. Apply a shared cut list to multiple subtitle tracks, review cues crossing each deletion, and export both SRTs and a review report with a Python CLI.",
+      "description": "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.",
       "topics": [
         "subtitles",
         "srt",
@@ -176,14 +176,14 @@
     {
       "domain": "lighting",
       "url": "https://github.com/agent-domain-platforms/lighting-patch",
-      "commit": "8300b83d6c61e442c98ce12f07d26cde410a4e8b",
-      "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/8300b83d6c61e442c98ce12f07d26cde410a4e8b/source-manifest.json",
+      "commit": "d9a47344be26d76fbcf0e4beb5f8ff9a7625526e",
+      "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/d9a47344be26d76fbcf0e4beb5f8ff9a7625526e/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.7",
-        "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+        "tag": "v0.1.0-alpha.9",
+        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/lighting"
       },
-      "description": "Compare an MVR stage lighting design with a DMX fixture patch CSV, match fixture UUIDs and review address conflicts before exporting a verified handoff. Offline Python CLI.",
+      "description": "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
       "topics": [
         "stage-lighting",
         "lighting-design",

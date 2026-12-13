@@ -10,14 +10,9 @@ Develop and review code in this monorepo. The [generator](../tools/build_domain_
 
 | Domains | Package tag | Catalog tag used by the current generator |
 | --- | --- | --- |
-| Subtitles | alpha.8 | alpha.8 |
-| Quilting and lighting | alpha.7 | alpha.7 |
-| Weaving | alpha.6 | alpha.6 |
-| Stained glass | alpha.5 | alpha.6 |
-| Publishing | alpha.4 | alpha.6 |
-| Garment and packaging | alpha.3 | alpha.6 |
+| All eight packages | alpha.9 | alpha.9 |
 
-Use the [pinned generator](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/61419c7dc3ee94000e8aa5f7a16f7b88a576062b/tools/build_domain_distributions.py) to reproduce the initial quilting, subtitles and lighting snapshots. They include a CLI walkthrough and ship without a separate Skill. The optional weaving guide comes from skills-v0.1.2 and the other four guides from skills-v0.1.1. Previously published snapshots retain their own recorded revisions and generator digests.
+The five optional Skill guides come from the same alpha.9 release as the packages. Earlier versions remain in Git history.
 
 Each generated `source-manifest.json` records the canonical package, catalog and any included Skill commits, the generator digest and the digest of every copied or generated file except the manifest itself. The package code, tests and fixtures are copied without alteration. Source tags are verified against fixed commit IDs before generation. The output directory must be new, so generation cannot silently overwrite a checkout.
 

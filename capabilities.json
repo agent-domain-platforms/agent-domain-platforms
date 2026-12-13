@@ -92,10 +92,15 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "publishing",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/publishing",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/publishing-pdf",
+        "commit": "45969759e43f9e15f42ece0f844ff09b21d803a0",
+        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/45969759e43f9e15f42ece0f844ff09b21d803a0/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.9",
+          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+          "path": "packages/publishing"
+        }
       }
     },
     {
@@ -176,10 +181,15 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "weaving",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/weaving",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/weaving-wif",
+        "commit": "eac937856e2c0be4964475afcf274efa8c6365c0",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/eac937856e2c0be4964475afcf274efa8c6365c0/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.9",
+          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+          "path": "packages/weaving"
+        }
       }
     },
     {
@@ -265,10 +275,15 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "garment",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/garment",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/garment-patterns",
+        "commit": "62a52d68efdf2c55e7f9b3bc787225728dd1d220",
+        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/62a52d68efdf2c55e7f9b3bc787225728dd1d220/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.9",
+          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+          "path": "packages/garment"
+        }
       }
     },
     {
@@ -345,10 +360,15 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "packaging",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/packaging",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/packaging-labels",
+        "commit": "3af7c4b1937aeec254e1999f0a30f096a50d32f9",
+        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/3af7c4b1937aeec254e1999f0a30f096a50d32f9/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.9",
+          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+          "path": "packages/packaging"
+        }
       }
     },
     {
@@ -426,10 +446,15 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "stained-glass",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/stained-glass",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/stained-glass-design",
+        "commit": "7862c3d2f3008ca8d878454b295b55a08b3f34d4",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/7862c3d2f3008ca8d878454b295b55a08b3f34d4/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.9",
+          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+          "path": "packages/stained-glass"
+        }
       }
     },
     {
@@ -508,10 +533,15 @@
         "contract": "Check the versioned capability file before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "quilting",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/quilting",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/quilting-patterns",
+        "commit": "c4a0ec4ba8677818423e9709d133a8e4827c6fc9",
+        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/c4a0ec4ba8677818423e9709d133a8e4827c6fc9/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.9",
+          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+          "path": "packages/quilting"
+        }
       }
     },
     {
@@ -590,10 +620,15 @@
         "contract": "Check the versioned capability file before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "subtitles",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/subtitles",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/subtitles-recut",
+        "commit": "6066d6cf8caaf17b1762895393053c80a1a5bf7e",
+        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/6066d6cf8caaf17b1762895393053c80a1a5bf7e/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.9",
+          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+          "path": "packages/subtitles"
+        }
       }
     },
     {
@@ -671,10 +706,15 @@
         "contract": "Check the versioned capability file before installation."
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "lighting",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/lighting",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/lighting-patch",
+        "commit": "d9a47344be26d76fbcf0e4beb5f8ff9a7625526e",
+        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/d9a47344be26d76fbcf0e4beb5f8ff9a7625526e/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.9",
+          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+          "path": "packages/lighting"
+        }
       }
     }
   ],

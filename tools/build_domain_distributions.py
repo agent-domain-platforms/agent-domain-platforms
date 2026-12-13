@@ -12,35 +12,17 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / ".release-validation/unassisted-recovery/distributions"
 REPOSITORY = "https://github.com/agent-domain-platforms/agent-domain-platforms"
-ALPHA3 = "v0.1.0-alpha.3"
-ALPHA4 = "v0.1.0-alpha.4"
-ALPHA5 = "v0.1.0-alpha.5"
-ALPHA6 = "v0.1.0-alpha.6"
-ALPHA7 = "v0.1.0-alpha.7"
-ALPHA8 = "v0.1.0-alpha.8"
-SKILLS_TAG = "skills-v0.1.1"
-PINS = {
-    ALPHA3: "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
-    ALPHA4: "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
-    ALPHA5: "5048ebf195ebd95cb10a65c9ea8b3ff9e309d1bb",
-    ALPHA6: "50ef91f22600faefcc280af56d37a431d22a3446",
-    ALPHA7: "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
-    ALPHA8: "b941999cbf5794ce137f3d6576ff121037353f95",
-    SKILLS_TAG: "ecec5faf74ed77b515f9fdfbeb12cc7b874fff85",
-    "skills-v0.1.2": "50ef91f22600faefcc280af56d37a431d22a3446",
-}
-CATALOG_TAG = ALPHA6
+RELEASE = "v0.1.0-alpha.9"
+PINS = {RELEASE: "4b6ef1711a040f9af9815b120792714997d471dc"}
 DOMAINS = {
     "quilting": {
         "repo": "quilting-patterns",
         "title": "Check a quilt pattern cutting list and fabric yardage by size",
-        "tag": ALPHA7,
-        "summary": (
-            "Audit a structured quilt pattern before cutting fabric. Compare piece counts, "
-            "finished dimensions and strip yardage across sizes with a local Python CLI. "
-            "In the included example, a purchase of 18 inches falls short of the required 22½ inches."
-        ),
+        "tag": RELEASE,
+        "summary": "Recalculate cuts, assembly counts and purchases from a new quilt grid. Extract cutting rows from a text PDF with page and line evidence for review.",
         "workflows": (
+            "Recalculate cuts, assembly counts and purchases from a new quilt grid.",
+            "Experimental — Extract cutting rows from a text PDF with page and line evidence for review.",
             "Audit a cutting table and inspect individual findings even when the CLI exits successfully.",
             "Resize one size, validate and select the candidate, commit and verify the exported kit.",
         ),
@@ -50,16 +32,14 @@ DOMAINS = {
     "subtitles": {
         "repo": "subtitles-recut",
         "title": "Retime Korean and English SRT subtitles after multiple video cuts",
-        "tag": ALPHA8,
+        "tag": RELEASE,
         "integration": "pysubs2-subtitles",
         "integration_title": "Read back both subtitle tracks with pysubs2",
         "export_requirement": "ZIP export requires an existing local output directory with hard link support.",
-        "summary": (
-            "Use one list of deleted time ranges to retime two subtitle tracks with different "
-            "cue boundaries. Review every line that crosses a cut. Export both SRT files and "
-            "a cue-by-cue JSON report from a local Python CLI."
-        ),
+        "summary": "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.",
         "workflows": (
+            "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review.",
+            "Experimental — Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.",
             "Apply one or more original-time deletions, review partial cues per language and validate the revised candidate.",
             "Commit the reviewed pair, retry the request with its original ID and verify the exported ZIP.",
         ),
@@ -70,14 +50,12 @@ DOMAINS = {
     "lighting": {
         "repo": "lighting-patch",
         "title": "Compare an MVR stage lighting design with a DMX patch CSV",
-        "tag": ALPHA7,
+        "tag": RELEASE,
         "export_requirement": "Writing an artifact requires an existing local output directory with hard link support.",
-        "summary": (
-            "Reconcile an MVR fixture list with a venue patch by UUID or explicit mapping. "
-            "Check DMX address conflicts and export a verified CSV with a local Python CLI. "
-            "The workflow runs offline and sends no commands to a console."
-        ),
+        "summary": "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
         "workflows": (
+            "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping.",
+            "Experimental — Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
             "Import both files, resolve fixture identity, inspect the proposed patch and export the review.",
             "Check a rejected update, recover the prior receipt and verify the committed CSV.",
         ),
@@ -86,17 +64,15 @@ DOMAINS = {
     },
     "publishing": {
         "repo": "publishing-pdf",
-        "title": "Fixed-layout A4 catalog PDF generation with Typst",
-        "tag": ALPHA4,
+        "title": "Generate multipage product tables and fixed-layout A4 cards with Typst",
+        "tag": RELEASE,
         "skill": "pdf-product-cards",
         "integration": "typst-publishing",
         "integration_title": "Typst native package and checked catalog PDF integration",
-        "summary": (
-            "Build and revise a one-page A4 product catalog PDF from two product "
-            "records and their approved PNG images. Compose copy edits, image "
-            "changes and whole-card swaps through a local JSON CLI and workspace."
-        ),
+        "summary": "Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.",
         "workflows": (
+            "Reflow a four-column A4 product table while tracking row IDs and page changes.",
+            "Experimental — Compare approved copy and layout alternatives within a render budget.",
             "Update approved copy and its image binding, validate the candidate PDF, then commit and export.",
             "Swap two product cards, check glyph bounds and apply approved shorter copy after an overflow diagnostic.",
         ),
@@ -105,36 +81,30 @@ DOMAINS = {
     "weaving": {
         "repo": "weaving-wif",
         "title": "WIF weaving draft editing, drawdown and float checks",
-        "tag": ALPHA6,
+        "tag": RELEASE,
         "skill": "wif-weaving",
-        "skill_tag": "skills-v0.1.2",
         "integration": "wif-interoperability",
         "integration_title": "Bounded WIF exchange with Weave Generator",
-        "summary": (
-            "Edit threading and treadling in an existing four-shaft WIF 1.1 draft "
-            "while preserving bytes outside the changed assignments. Derive a "
-            "drawdown, audit floats on either face, and export the committed draft "
-            "from a local JSON CLI."
-        ),
+        "summary": "Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.",
         "workflows": (
+            "Search for treadling changes that meet float limits across repeat boundaries.",
+            "Experimental — Edit a four- or eight-shaft WIF while preserving metadata and color assignments.",
             "Reassign the shaft for one warp end and update selected picks on the same candidate, then derive, validate and export.",
             "Check finite and repeat-boundary floats under a caller-defined policy before committing a treadling alternative.",
         ),
-        "runtime_note": "Use an existing local export directory on a filesystem that supports hard links. Each axis needs a valid default color or a complete explicit per-thread color list. The skills-v0.1.2 guide selects the same weaving 0.1.0a4 archive.",
+        "runtime_note": "Use an existing local export directory on a filesystem that supports hard links. Each axis needs a valid default color or a complete explicit per-thread color list.",
     },
     "garment": {
         "repo": "garment-patterns",
         "title": "FreeSewing Sandy skirt pattern editing and SVG export",
-        "tag": ALPHA3,
+        "tag": RELEASE,
         "skill": "freesewing-sandy-pattern",
         "integration": "freesewing-sandy",
         "integration_title": "Direct FreeSewing Sandy regeneration and SVG comparison",
-        "summary": (
-            "Regenerate a FreeSewing Sandy half-circle skirt pattern from millimetre "
-            "measurements. Compose waist, waist-to-floor and seam allowance edits, "
-            "check the skirt-to-waistband seam, and export pattern SVG and JSON."
-        ),
+        "summary": "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
         "workflows": (
+            "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length.",
+            "Experimental — Check three explicit sizes together before exporting a pattern set.",
             "Adjust the natural waist and waist-to-floor measurements in one project, validating and committing each change.",
             "Reopen saved state, change the seam allowance between 0 mm and 10 mm, check the geometry and export the revision.",
         ),
@@ -143,16 +113,14 @@ DOMAINS = {
     "packaging": {
         "repo": "packaging-labels",
         "title": "SVG label copy editing, PDF export and EAN-13 verification",
-        "tag": ALPHA3,
+        "tag": RELEASE,
         "skill": "ean13-label-editing",
         "integration": "pymupdf-zxing-label",
         "integration_title": "Independent PyMuPDF and ZXing-C++ PDF readback",
-        "summary": (
-            "Revise approved wording, position and font size on a single editable "
-            "SVG packaging label. Export PDF and verify dieline margins, minimum "
-            "text size, and the expected EAN-13 from rendered pixels."
-        ),
+        "summary": "Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
         "workflows": (
+            "Check left and right EAN-13 quiet zones in the rendered label PDF.",
+            "Experimental — Generate two SKU variants from one template and check each approval separately.",
             "Apply approved wording and placement, export a candidate PDF, and confirm the revision after the SVG and PDF checks pass.",
             "Check the approved minimum font size in source text and exported glyphs, then correct the candidate if validation fails.",
         ),
@@ -161,23 +129,19 @@ DOMAINS = {
     "stained-glass": {
         "repo": "stained-glass-design",
         "title": "Stained-glass panel geometry, material area and SVG/DXF export",
-        "tag": ALPHA5,
+        "tag": RELEASE,
         "skill": "stained-glass-panels",
         "integration": "ezdxf-stained-glass",
         "integration_title": "Native ezdxf entity and material-area readback",
-        "summary": (
-            "Edit a two-piece rectangular stained-glass panel in millimetres. "
-            "Scale the panel, move its full-height vertical seam, reassign an "
-            "existing material, and check coverage and material areas before "
-            "exporting SVG/DXF designs or deriving a separate SVG cut guide "
-            "with an explicit shared-seam gap."
-        ),
+        "summary": "Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.",
         "workflows": (
+            "Inspect straight PDF paths for open ends, closed contours and scale discrepancies.",
+            "Experimental — Split a rectangular piece vertically and track the resulting three pieces.",
             "Move the seam, inspect material area overages, and reassign an existing material on the candidate before validating and committing.",
             "Export to SVG and DXF, check delivery status, and retry the original export operation to recover a missing or altered file.",
             "Derive an SVG shared-seam cut guide from the committed design, verify the requested gap, and recover its immutable receipt and file.",
         ),
-        "runtime_note": "Use Python 3.11 or newer with the geometry and DXF dependencies. The bundled optional skills-v0.1.1 guide selects the same glass 0.1.0a4 archive and describes export-cut-guide.",
+        "runtime_note": "Use Python 3.11 or newer with the geometry and DXF dependencies.",
     },
 }
 
@@ -235,7 +199,7 @@ def readme(platform, config, release, skill_path):
     tests = (
         "pnpm install --frozen-lockfile\npnpm test"
         if is_garment
-        else "python -m pip install .\npython -m unittest discover -s tests -v"
+        else "python -m pip install . pytest\npython -m pytest -q"
     )
     environment = "an npm consumer project" if is_garment else "an activated virtual environment"
     code_fence = chr(96) * 3
@@ -244,7 +208,8 @@ def readme(platform, config, release, skill_path):
         runtime += " " + config["export_requirement"]
     example = ""
     if "example" in config:
-        tests = "python -m pip install . pytest\npython -m pytest -q"
+        if platform["domain"] == "quilting":
+            tests = 'python -m pip install ".[test]"\npython -m pytest -q'
         example = f"""## Try the included example
 
 After installation, start at the root of this checkout.
@@ -333,12 +298,12 @@ The generated checkout is under {config['repo']} in the output directory. Genera
 
 def materialize(output, platform, config):
     tag = config["tag"]
-    skill_tag = config.get("skill_tag", SKILLS_TAG)
+    skill_tag = tag
     commit = PINS[tag]
     source = platform["source"]
     skill_dir = f"skills/{config['skill']}" if config.get("skill") else None
     skill_path = f"{skill_dir}/SKILL.md" if skill_dir else None
-    catalog_tag = catalog_for(tag)
+    catalog_tag = tag
     download = f"{REPOSITORY}/releases/download/{tag}"
     for asset in platform["release_assets"]:
         if asset["url"] != f"{download}/{asset['filename']}":
@@ -402,10 +367,6 @@ def materialize(output, platform, config):
     return len(files)
 
 
-def catalog_for(tag):
-    return tag if tag in (ALPHA7, ALPHA8) else CATALOG_TAG
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--domain", action="append", choices=DOMAINS, help="Repeat to select several domains. Default: all.")
@@ -420,7 +381,7 @@ def main():
         args.output.mkdir(parents=True)
         for domain in dict.fromkeys(args.domain or DOMAINS):
             config = DOMAINS[domain]
-            tag = catalog_for(config["tag"])
+            tag = config["tag"]
             if tag not in catalogs:
                 catalog = json.loads(git("show", f"{PINS[tag]}:capabilities.json"))
                 catalogs[tag] = {item["domain"]: item for item in catalog["platforms"]}
