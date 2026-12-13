@@ -17,7 +17,7 @@
   "softwareVersion": "0.1.0a5",
   "applicationCategory": "DeveloperApplication",
   "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/stained-glass/README.md",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/stained-glass/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,10 +48,11 @@
 <div><dt>Before</dt><dd>Two rectangles total 6,000 mm²</dd></div>
 <div><dt>After</dt><dd>Three pieces of 1,500, 2,100 and 2,400 mm² keep both material totals</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/stained-glass/sample/panel.svg">panel.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/stained-glass/sample/panel.dxf">panel.dxf</a> <a href="result.json">Checked result (JSON)</a></p>
-<details><summary>Run this example locally</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/stained-glass/README.md">example guide</a> and review the plan before running.</p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/stained-glass/sample/panel.svg">panel.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/stained-glass/sample/panel.dxf">panel.dxf</a> <a href="result.json">Checked result (JSON)</a></p>
+
+<details class="archive-example"><summary>Run with the published package</summary>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/stained-glass/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py stained-glass --plan
 python tools/try_workflow.py stained-glass --out trial-stained-glass
 python tools/try_workflow.py stained-glass --verify trial-stained-glass</code></pre>
@@ -64,9 +65,10 @@ python tools/try_workflow.py stained-glass --verify trial-stained-glass</code></
 <p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md">Set up version 0.1.0a5</a> ·
 <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
-<details><summary>Inputs, commands and what to check</summary>
-<p>Start in <code>packages/stained-glass</code> with the package installed. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
-<p>Check which installation your shell uses before opening your files.</p>
+
+<details class="commands"><summary>Inputs, commands and what to check</summary>
+<p>Start in <code>packages/stained-glass</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
+<p>For an installed package, check which installation your shell uses before opening your files.</p>
 <pre><code>adp-stained-glass capabilities</code></pre>
 <p>Read <code>/result/version</code> in the JSON response.
 If it is missing or differs from <code>0.1.0a5</code>, stop and check your environment and PATH.</p>

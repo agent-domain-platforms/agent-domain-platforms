@@ -10,9 +10,20 @@ Start with the input constraints and the requested output. Eight experimental do
 
 ## Try a task before adopting the CLI
 
-See [eight examples and their checked outputs](../examples/verified/README.md). You can inspect the [two subtitle tracks and review report](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/subtitles/sample) or [compare two checked label PDFs](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/packaging/sample) without installing software.
+**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip). From its root, try a subtitle recut offline.
 
-From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
+```sh
+python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
+python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
+```
+
+This checks four cuts in two tracks, holds six cues for review and exports the reviewed pair using bundled synthetic decisions. To try `weaving`, `quilting` (JSON) or `lighting`, change the domain in both commands and choose a new folder. The local run uses the extracted sources. The published package route below checks the release archive.
+
+### See the outputs or check a published package
+
+See [eight examples and their checked outputs](../examples/verified/README.md). You can inspect the [two subtitle tracks and review report](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/subtitles/sample) or [compare two checked label PDFs](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/734f6da5136c4b25d203883f515865a08ec18a11/examples/verified/packaging/sample) without installing software.
+
+From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
 
 ~~~sh
 python tools/try_workflow.py subtitles --plan

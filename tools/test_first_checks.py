@@ -36,6 +36,25 @@ class FirstChecks(unittest.TestCase):
             self.assertTrue(step["condition"])
             self.assertNotIn("condition", card["steps"][0])
 
+    def test_offline_routes_match_local_examples(self):
+        import try_workflow
+        platforms = try_workflow.platforms()
+        entries = json.loads((ROOT / "site/catalog.json").read_text(encoding="utf-8"))["tasks"]
+        for entry in entries:
+            domain = entry["domain"]
+            example = entry["worked_example"]["local_source"]
+            local = entry["first_check"].get("local_alternative")
+            if domain not in try_workflow.CHECKOUT_DOMAINS:
+                self.assertIsNone(local)
+                self.assertIsNone(example)
+                continue
+            self.assertEqual(try_workflow.plan(platforms[domain])["checkout_argv"], example["run_argv"])
+            self.assertEqual(local["expected"], entry["version"])
+            self.assertEqual(local["source"], example["source"])
+            self.assertEqual(local["version_argv"][-2:], [domain, "--version"])
+            path = ROOT / local["cwd"] / local["version_argv"][4]
+            self.assertEqual(path.resolve(), ROOT / "tools/source_cli.py")
+
     def test_reject_wrong_versions_paths_and_shell_fragments(self):
         item = next(x for x in PLATFORMS if x["domain"] == "subtitles")
         sample = json.loads((ROOT / "docs/first-checks/subtitles.json").read_text(encoding="utf-8"))

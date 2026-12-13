@@ -196,6 +196,16 @@ def write_task(platform, skill_ref):
     url = f"{BASE}tasks/{domain}/"
     example, evidence = workflow_examples.example_for(platform, BASE)
     intake = first_checks.first_check(platform, REPO, BASE)
+    if example["local_source"]:
+        local = example["local_source"]
+        intake["local_alternative"] = {
+            "source": local["source"], "cwd": intake["cwd"],
+            "replace_installed_cli_with": ["python", "-I", "-S", "-B", "../../tools/source_cli.py", domain],
+            "version_argv": ["python", "-I", "-S", "-B", "../../tools/source_cli.py", domain, "--version"],
+            "version_pointer": "/result/version", "expected": platform["version"],
+            "limitations": ("Trusted source checkout only. Skip review-pdf for this route."
+                            if domain == "quilting" else "Use a trusted source checkout."),
+        }
     notes = observed_checks.build_notes(domain, BASE, render_guide, page, write)
     links = "".join(f'<li><a href="{escape(n["url"])}">{escape(n["title"])}</a></li>' for n in notes)
     write(f"tasks/{domain}/first-check.json", json_text(intake) + "\n")
@@ -340,6 +350,9 @@ def write_indexes(index, entries, integrations):
         "",
         f"[Get the matching source and examples]({workflow_examples.ARCHIVE})",
         "",
+        "The weaving, quilting (JSON), subtitle and lighting examples run offline after extraction with Python 3.12.",
+        "Use worked_example.local_source in the catalog. Review the selected task and choose a fresh output directory.",
+        "",
         "## First checks for local files",
         "",
         "Use the installed version check before opening a file. Read input limits and conditions before attempting each command.",
@@ -407,7 +420,7 @@ SEARCH_TERMS = {
     "packaging": "svg label ean-13",
     "stained-glass": "stained glass dxf",
     "quilting": "quilt pattern cutting yardage",
-    "subtitles": "srt subtitles cuts retime",
+    "subtitles": "srt subtitles cuts retime timeline boundary",
     "lighting": "mvr dmx patch csv",
 }
 

@@ -24,7 +24,10 @@
 - [Which subtitles cross a cut?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/result.json) After those decisions the Korean cue at 9.000 s starts at 5.800 s.
 - [Which DMX slots collide?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/result.json) The update overlaps slots 5–8 in universe 1, so the original handoff stays intact.
 
-[Get the matching source and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/44f8734b1ed72deddbf56b0de1e145ed1e56827e.zip)
+[Get the matching source and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip)
+
+The weaving, quilting (JSON), subtitle and lighting examples run offline after extraction with Python 3.12.
+Use worked_example.local_source in the catalog. Review the selected task and choose a fresh output directory.
 
 ## First checks for local files
 

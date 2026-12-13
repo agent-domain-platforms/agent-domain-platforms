@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-SOURCE = "44f8734b1ed72deddbf56b0de1e145ed1e56827e"
+SOURCE = "734f6da5136c4b25d203883f515865a08ec18a11"
 OWNER = "agent-domain-platforms/agent-domain-platforms"
 REPO = "https://github.com/" + OWNER
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{SOURCE}"
@@ -96,6 +96,17 @@ def example_for(item, base):
         files[name] = {"url": f"{RAW}/{prefix}/sample/{quote(name)}", "sha256": digest}
 
     args = ["python", "tools/try_workflow.py", domain]
+    checkout = None
+    if domain in ("weaving", "quilting", "subtitles", "lighting"):
+        local = ["python", "-I", "-S", "-B", "tools/try_workflow.py", domain]
+        checkout = {
+            "cwd": "extracted repository root", "source": ARCHIVE, "python": "3.12",
+            "run_argv": [*local, "--checkout", "--out", f"local-{domain}"],
+            "verify_argv": [*local, "--verify", f"local-{domain}"],
+            "cli_prefix": ["python", "-I", "-S", "-B", "tools/source_cli.py", domain],
+            "package_install": False, "network_after_extraction": False,
+            "notes": "Uses local source. Creates a fresh output directory.",
+        }
     result = f"trial-{domain}"
     return {
         "question": question, "before": before, "after": after,
@@ -104,6 +115,7 @@ def example_for(item, base):
         "input_kind": "synthetic", "source_commit": SOURCE,
         "guide_url": f"{REPO}/blob/{SOURCE}/{prefix}/README.md",
         "checkout_zip": ARCHIVE, "cwd": "extracted repository root",
+        "local_source": checkout,
         "runner": "Python 3.12", "plan_argv": [*args, "--plan"],
         "run_argv": [*args, "--out", result], "verify_argv": [*args, "--verify", result],
         "verify_sample_argv": [*args, "--verify", f"{prefix}/sample"],
@@ -123,6 +135,18 @@ def render_example(card, domain):
         "publishing": " Provide Typst 0.15.1 and the pinned font via ADP_FONT_DIR first.",
         "garment": " Also install Node.js 22+ and npm.",
     }.get(domain, "")
+    offline = ""
+    if local := card.get("local_source"):
+        exception = " Quilt PDF review requires the installed PDF extra." if domain == "quilting" else ""
+        offline = f"""<details class="local-example">
+<summary>Run offline with Python 3.12</summary>
+<p>Extract the <a href="{ARCHIVE}">tested source ZIP</a>. From its root, use a fresh output folder.
+These commands run the bundled example directly from local source and recheck the outputs.</p>
+<pre><code>{escape(" ".join(local['run_argv']))}
+{escape(" ".join(local['verify_argv']))}</code></pre>
+<p>No package installation or network connection is needed after extraction.{exception}
+The receipt identifies the source as <code>local-checkout</code>.</p>
+</details>"""
     return f"""<section class="worked" aria-labelledby="example">
 <p class="eyebrow">Verified example · synthetic input</p>
 <h2 id="example">{escape(card['question'])}</h2>
@@ -131,7 +155,8 @@ def render_example(card, domain):
 <div><dt>After</dt><dd>{escape(card['after'])}</dd></div>
 </dl>
 <p class="filelinks">{" ".join(links)} <a href="result.json">Checked result (JSON)</a></p>
-<details><summary>Run this example locally</summary>
+{offline}
+<details class="archive-example"><summary>Run with the published package</summary>
 <p>Extract the <a href="{ARCHIVE}">tested project ZIP</a>. Start in its root directory with Python 3.12.{extra}
 Read the <a href="{card['guide_url']}">example guide</a> and review the plan before running.</p>
 <pre><code>{escape(plan)}
@@ -152,6 +177,9 @@ STYLE = """
 .filelinks { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .94rem; }
 .worked summary { cursor: pointer; color: #134c38; font-weight: 650; border-top: 1px solid #d6dfd9; padding-top: .75rem; }
 .worked summary:focus-visible { outline: 2px solid #155441; }
+.worked details + details { margin-top: .75rem; }
+.worked pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.worked pre code { overflow-wrap: anywhere; }
 article, th, td, code, .tasks a { overflow-wrap: anywhere; }
 pre code { overflow-wrap: normal; }
 """

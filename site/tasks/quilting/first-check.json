@@ -44,5 +44,29 @@
   "inspect": "Exit 0 means the audit ran. A passing audit has valid=true. If false, compare findings[].path, observed, and expected, then correct the source and rerun. In PDF review, use requires_review, rows[].status, rows[].source, and missing_rows to resolve mismatched or held rows before transcribing.",
   "writes": "Both commands print read-only JSON reports to stdout and preserve the input files. No store is required.",
   "limit": "The JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.",
-  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+  "local_alternative": {
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/734f6da5136c4b25d203883f515865a08ec18a11.zip",
+    "cwd": "packages/quilting",
+    "replace_installed_cli_with": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "../../tools/source_cli.py",
+      "quilting"
+    ],
+    "version_argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "../../tools/source_cli.py",
+      "quilting",
+      "--version"
+    ],
+    "version_pointer": "/result/version",
+    "expected": "0.1.0a2",
+    "limitations": "Trusted source checkout only. Skip review-pdf for this route."
+  }
 }

@@ -88,6 +88,17 @@ def render(card):
             parts.append(f'<p>{escape(step["condition"])}</p>')
         command = escape(" ".join(step["argv_template"]))
         parts.append(f"<pre><code>{command}</code></pre>")
+    alternative = ""
+    if local := card.get("local_alternative"):
+        exception = " Skip the optional PDF command." if card["domain"] == "quilting" else ""
+        alternative = f"""<details class="source"><summary>Use the source ZIP without installing</summary>
+<p>Extract the <a href="{escape(local['source'])}">tested ZIP</a>. In <code>{escape(card['cwd'])}</code>,
+use Python 3.12 and run the following check.</p>
+<pre><code>{escape(" ".join(local["version_argv"]))}</code></pre>
+<p>Confirm <code>{escape(local['version_pointer'])}</code> is <code>{escape(local['expected'])}</code>.
+For the file commands below, replace the installed CLI name with this prefix.{exception}</p>
+<pre><code>{escape(" ".join(local['replace_installed_cli_with']))}</code></pre>
+</details>"""
     return f"""<section class="own" aria-labelledby="your-files">
 <h2 id="your-files">Use your own files</h2>
 <p>{escape(card["task"])}</p>
@@ -95,9 +106,10 @@ def render(card):
 <p><a href="{escape(card["setup_url"])}">Set up version {escape(card["version"])}</a> ·
 <a href="{escape(card["fixture_url"])}">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
-<details><summary>Inputs, commands and what to check</summary>
-<p>Start in <code>{escape(card["cwd"])}</code> with the package installed. {escape(card["instructions"])}</p>
-<p>Check which installation your shell uses before opening your files.</p>
+{alternative}
+<details class="commands"><summary>Inputs, commands and what to check</summary>
+<p>Start in <code>{escape(card["cwd"])}</code>. {escape(card["instructions"])}</p>
+<p>For an installed package, check which installation your shell uses before opening your files.</p>
 <pre><code>{escape(" ".join(version["argv"]))}</code></pre>
 <p>Read <code>{escape(version["json_pointer"])}</code> in the JSON response.
 If it is missing or differs from <code>{escape(version["expected"])}</code>, stop and check your environment and PATH.</p>
@@ -111,6 +123,7 @@ If it is missing or differs from <code>{escape(version["expected"])}</code>, sto
 STYLE = """.own { border-block: 1px solid #c9d4cc; margin: 2rem 0; padding-block: 1.25rem; overflow-wrap: anywhere; }
 .own h2 { margin-top: 0; }
 .own summary { font-weight: 650; cursor: pointer; color: #155441; }
+.own details + details { margin-top: .6rem; }
 .own pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .own li + li { margin-top: .45rem; }
 .own a, .own summary { text-underline-offset: .18em; }
