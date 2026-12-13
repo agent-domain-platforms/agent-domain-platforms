@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reconcile Patch2PDF and MVR fixtures and check GDTF channel widths | Agent Domain Platforms</title>
-<meta name="description" content="Experimental alpha. Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.">
+<title>Compare an MVR lighting design with a DMX patch CSV | Agent Domain Platforms</title>
+<meta name="description" content="Experimental alpha. Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/">
 <link rel="stylesheet" href="../../site.css">
 <script type="application/ld+json">
@@ -13,7 +13,7 @@
   "@type": "SoftwareApplication",
   "name": "agent-domain-lighting",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
-  "description": "Experimental alpha. Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
+  "description": "Experimental alpha. Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
   "softwareVersion": "0.1.0a2",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
@@ -36,14 +36,14 @@
 </nav></header>
 <main class="shell" id="main">
 <article>
-<h1>Reconcile Patch2PDF and MVR fixtures and check GDTF channel widths</h1>
+<h1>Compare an MVR lighting design with a DMX patch CSV</h1>
 <p>Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.</p>
 <h2>Workflows in 0.1.0a2</h2>
 <ul>
 <li>Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping.</li>
 <li><strong>Experimental</strong> — Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.</li>
 </ul>
-<p>Supported Patch2PDF CSV and explicit mapping with compatible MVR fixture types and modes. See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">CLI examples and input constraints</a> before running. Choose another route for physical transform merging, multi-break or multi-patch fixtures, unsupported modes or live console control.</p>
+<p>For Patch2PDF input, supply explicit mappings with compatible MVR fixture types and modes. See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">CLI examples and input constraints</a> before running. Choose another route for physical transform merging, multi-break or multi-patch fixtures, unsupported modes or live console control.</p>
 <h2>Check the inputs</h2>
 <ul>
 <li>MVR 1.6 scene fixtures in the supported single-break profile.</li>
@@ -51,15 +51,15 @@
 <li>Use another workflow if the task requires a physical transform merge, multipatch fixtures, multi-break fixtures or live console control.</li>
 </ul>
 <h2>Try the example</h2>
-<p>Use a new Python 3.11+ virtual environment. From the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">package directory</a> of the checkout, run the following commands.</p>
-<pre><code class="language-sh">python -m pip install .
+<p>Install <code>agent-domain-lighting 0.1.0a2</code> in a Python 3.11+ virtual environment. Match the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">release archive</a> digest against <code>SHA256SUMS</code>. Start at the checkout or extracted source distribution root. Use a fresh output directory on a local filesystem with hard-link support.</p>
+<pre><code class="language-sh">cd packages/lighting
 adp-lighting capabilities
-adp-lighting --store rig.sqlite import-mvr --file examples/design.mvr --operation-id design-1
-adp-lighting --store rig.sqlite import-patch --file examples/field-ok.csv --operation-id patch-1
+python examples/run_demo.py demo-output
 </code></pre>
-<p>Pass the two revision IDs to <code>propose</code> with the example mapping. Run <code>validate</code> and check <code>valid</code> before committing. With <code>field-rejected.csv</code>, the check returns <code>ok: true</code> and <code>valid: false</code>. Review the six errors with <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#reconcile-review-and-hand-off">export-review and write-artifact</a>. Two address ranges overlap on channels 5 through 8 in universe 1.</p>
-<p>For a valid candidate, verify the CSV against the committed revision and compare the layer and position of each fixture with the design.</p>
-<p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
+<p>For an extracted package source distribution, start in its root and skip the <code>cd</code>.</p>
+<p>The default workflow matches an MVR 1.6 single-break scene to a UTF-8 CSV by UUID or an explicit mapping. The CSV uses <code>field_id,uuid,name,universe,address,footprint</code>. Addresses are one-based DMX slots, and footprint counts contiguous slots. The demo writes a verified three-row <code>demo-output/handoff.csv</code>. The design layer and position are retained, and <code>front-02</code> moves from universe 1 slot 25 to slot 30.</p>
+<p>Open <code>demo-output/review-rejected.json</code>. CSV records 2 and 3 overlap at universe 1 slots 5–8. The validation command exits 0 with <code>ok: true</code> and <code>valid: false</code> in <code>receipts.json</code>. Commit only with <code>valid: true</code>. The rejected update leaves the earlier handoff intact.</p>
+<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#reconcile-review-and-hand-off">command sequence</a> for your own files. Keep a single writer per state file and reuse operation IDs only for identical requests. The separate <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#read-a-grandma3-patch2pdf-csv-directly">Patch2PDF profile</a> requires explicit mapping and matching embedded GDTF type and mode. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#check-a-field-csv-against-gdtf">GDTF checking</a> is optional for the default CSV. Multipatch, multiple breaks, physical transforms and console control are outside scope.</p>
 <section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/lighting-patch">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/lighting-patch/blob/d9a47344be26d76fbcf0e4beb5f8ff9a7625526e/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 
 

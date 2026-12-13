@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resize a quilt grid and check cutting rows against a text PDF | Agent Domain Platforms</title>
-<meta name="description" content="Experimental alpha. Recalculate cuts, assembly counts and purchases from a new quilt grid. Extract cutting rows from a text PDF with page and line evidence for review.">
+<title>Audit a quilt cutting list and fabric yardage by size | Agent Domain Platforms</title>
+<meta name="description" content="Experimental alpha. Audit a quilt pattern by size. Check a cutting list, block counts and fabric yardage, resize one grid without changing the other size and review rows from a text PDF.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/">
 <link rel="stylesheet" href="../../site.css">
 <script type="application/ld+json">
@@ -13,7 +13,7 @@
   "@type": "SoftwareApplication",
   "name": "agent-domain-quilting",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/",
-  "description": "Experimental alpha. Recalculate cuts, assembly counts and purchases from a new quilt grid. Extract cutting rows from a text PDF with page and line evidence for review.",
+  "description": "Experimental alpha. Audit a quilt pattern by size. Check a cutting list, block counts and fabric yardage, resize one grid without changing the other size and review rows from a text PDF.",
   "softwareVersion": "0.1.0a2",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
@@ -36,14 +36,14 @@
 </nav></header>
 <main class="shell" id="main">
 <article>
-<h1>Resize a quilt grid and check cutting rows against a text PDF</h1>
+<h1>Audit a quilt cutting list and fabric yardage by size</h1>
 <p>Reconcile quilt assembly counts, cutting quantities and fabric purchases. Resize one size while preserving the central panel, seam allowance and other size.</p>
 <h2>Workflows in 0.1.0a2</h2>
 <ul>
 <li>Recalculate cuts, assembly counts and purchases from a new quilt grid.</li>
 <li><strong>Experimental</strong> — Extract cutting rows from a text PDF with page and line evidence for review.</li>
 </ul>
-<p>Selected size and grid dimensions or supported text-based PDF cutting tables. See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md">CLI examples and input constraints</a> before running. Choose another route for scanned images, OCR or automatic approval of uncertain quantities.</p>
+<p>Choose a size and grid dimensions, or supply a supported text-based PDF cutting table for review. See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md">CLI examples and input constraints</a> before running. Choose another route for scanned images, OCR or automatic approval of uncertain quantities.</p>
 <h2>Check the inputs</h2>
 <ul>
 <li>Structured rectangular quilt tables with two sizes, a fixed center panel and quarter-inch seams.</li>
@@ -51,16 +51,18 @@
 <li>Use another workflow for scanned image extraction, curves, motif matching or global fabric nesting.</li>
 </ul>
 <p>For the optional PDF reader, install the wheel with its PDF extra or run <code>python -m pip install ".[pdf]"</code> from the package directory.</p>
+<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">alpha 9 release</a> for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.</p>
 <h2>Try the example</h2>
-<p>Use a new Python 3.11+ virtual environment. From the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md">package directory</a> of the checkout, run the following commands.</p>
-<pre><code class="language-sh">python -m pip install .
-adp-quilting capabilities
-adp-quilting audit examples/valid-original.json
+<p>Check the cutting list and fabric yardage for two quilt sizes, then resize only the small one. Use Python 3.11+ in a virtual environment with <code>agent-domain-quilting 0.1.0a2</code> installed. Start in <code>packages/quilting</code> in the checkout. The quilt pattern uses JSON, rectangular blocks, a fixed center panel, quarter-inch seams, and an explicit usable fabric width and cut direction.</p>
+<pre><code class="language-sh">adp-quilting audit examples/valid-original.json
 adp-quilting audit examples/wrong-yardage.json
 </code></pre>
-<p>Both checks exit with code 0. Read <code>valid</code> before using the table. In the second example, <code>valid</code> is false. The first entry in <code>findings</code> points to the small quilt's block fabric purchase. It lists 144 eighths of an inch (18 inches), while the cuts require 180 (22½ inches) after rounding to the purchase increment.</p>
-<p>Start the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md#resize-one-size-then-export">resize workflow</a> from the valid table. Check the exported kit and compare the entire unchanged size with its original record.</p>
-<p>For a versioned installation, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">release archives</a> and compare the archive digest with SHA256SUMS. Examples are included in the source distribution. Keep a single writer per local state file and reuse a request identifier only for the same operation and payload.</p>
+<p>Both commands exit with code 0. Read <code>valid</code> and <code>findings</code> to determine whether the audit passed. The original returns <code>valid: true</code>. The second returns <code>valid: false</code> at <code>/sizes/0/purchases/0/length</code>: the small size lists 18 inches of block fabric, but three 6½-inch strips round up to <strong>22½ inches</strong> in 4½-inch purchase increments.</p>
+<p>In a POSIX shell, use a fresh writable SQLite file with one writer. Reuse an operation ID only for the same request.</p>
+<pre><code class="language-sh">base=$(adp-quilting --store quilt-demo.sqlite init examples/valid-original.json --operation-id init | python -c 'import json,sys; print(json.load(sys.stdin)[&quot;revision&quot;])')
+adp-quilting --store quilt-demo.sqlite propose-grid &quot;$base&quot; small 6 4 --operation-id resize
+</code></pre>
+<p>The small grid grows from <strong>4×4 to 6×4</strong>, with <strong>12 → 20 blocks</strong> and <strong>22½ → 36 inches</strong> of block fabric. The large size stays at 32 blocks and 54 inches. Follow the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md#resize-one-size-then-export">package guide</a> to validate, select, commit, and verify the exported cutting list.</p>
 <section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/quilting-patterns">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/quilting-patterns/blob/c4a0ec4ba8677818423e9709d133a8e4827c6fc9/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 
 
