@@ -3,6 +3,125 @@
   "name": "agent-domain-platforms",
   "status": "experimental-alpha",
   "source_capability_index_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
+  "repository_catalog": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/catalog.json",
+  "data_copies": {
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/first-check.json",
+      "sha256": "655e30b5bb88763ed713d524a96465b958306c753d541fb86db6edfe787347ee"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/result.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/result.json",
+      "sha256": "ae5f5623d3bcb4f905fa084c99058d0a5e0aad8a01620317a7b3c71b43e32042"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/scale/verification.json",
+      "sha256": "f7780811eabc12cb18878baffcead56eb77f5b9828f53c134e02d6979477d087"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/waist-seam/verification.json",
+      "sha256": "4becfd642ca5c76cb7ab2151feca9534a0fc1002017e230eda56b5ad9549fd23"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/first-check.json",
+      "sha256": "134c2d30bc90220c53a89d74e77bc721d255a48f2b9381f85dc599f4d48578a1"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/gdtf-footprint/verification.json",
+      "sha256": "5c988310906ef67556fec921e25f8cec1eb07b5b4f63b617c8cc2d48110d2585"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/result.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/result.json",
+      "sha256": "965cf9454678976a5a31995fa45b9bfd6203cc80529d7b3f82fd62672f6321ab"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/first-check.json",
+      "sha256": "f24ceeca1f5ddf05700bcd89e8d155e9562e820afa0dab791424ccaca32cc13f"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/label-fit/verification.json",
+      "sha256": "072f334d028fdaf53bee6bc7610d922090c306782e530e01d341e266a925874d"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/result.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/result.json",
+      "sha256": "edfea4c47fd34713b00dc781662c9a453c59933060e64506a1e978e3c79f3670"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/card-overflow/verification.json",
+      "sha256": "2bb01275889578f884b8b4ac53a861c14c9f4c4bd1cabbd650691a3c72547cf2"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/first-check.json",
+      "sha256": "bc062cbef98c5ed81ec109378ea9c5d54285c3ebe0872a78f9f8d1480e73076f"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/result.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/result.json",
+      "sha256": "4f90390f06b4bb04bb8f84719554a00f54e9741ae1edaa02c4739de5c49d50f8"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/first-check.json",
+      "sha256": "45be4a50a0f702524c075338cd50ab3b6a92504e45aea7e528033e1fffe3866e"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/result.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/result.json",
+      "sha256": "e2aec81ce2c94053f4ab6cb1c5f994d0980c8194f82fd3e88bc3fa4f041a7bc6"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/first-check.json",
+      "sha256": "c1465c68813c07f3bf86620b26a290d4252e976e1342793fff5d7927c87d7a84"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/material-limit/verification.json",
+      "sha256": "ef03f0ada8b95cf64b1db5af5db9547d1b71dd30658c118eba0c07a2c915dc92"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/result.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/result.json",
+      "sha256": "8e4a61b3d6b37707886b6896d647031714397620a933558e4eb845aa40436b77"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/cut-list/verification.json",
+      "sha256": "237ffd1c0f42d9db9fce4d2780eef79f998720060a18c7cb34f51f265397c210"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/first-check.json",
+      "sha256": "a6859d8daac08dc7c46feafc5b52c66fbf4b871fa02d9fd40631511b65e40a25"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/result.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/result.json",
+      "sha256": "3eeb6419ca46d5b23f5d6a14862930e5c51e61eed277048ef11559b11fd0007e"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/eight-shaft-72-ends.wif": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/bouts/eight-shaft-72-ends.wif",
+      "sha256": "767dd5111bdf24953f0e22f3926c18db5e119c0cf180f6fbaf7f3b0739fee811"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/eight-shaft-missing-end.wif": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/bouts/eight-shaft-missing-end.wif",
+      "sha256": "83b6e88c907b2d04f04e6cc7e3b8b0d81be4f8a3b10c112522b041c2e8e523f2"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/bouts/verification.json",
+      "sha256": "980f53fec1555280529ceee2c6a8626b9f10eb708766c902ebcd8cba288b51d3"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/first-check.json",
+      "sha256": "6b6e0f7443d8f615463af8da1392f091c9b5de51175bb58f38555acc886fb3a6"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/preserve-wif/verification.json",
+      "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/eight-shaft-seam.wif": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/repeat/eight-shaft-seam.wif",
+      "sha256": "d9101ba20014171665fba3c2284bf81b43219ac79109fe4bc67d01f0cb6306c3"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/repeat/verification.json",
+      "sha256": "90d636ff8c7b8756dae8fc03bc93e7c7873c7d3e2164216fd41706757c04289c"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/result.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/result.json",
+      "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+    }
+  },
   "optional_feedback": {
     "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml",
     "visibility": "public",
@@ -280,7 +399,8 @@
             }
           ]
         }
-      ]
+      ],
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/publishing.md"
     },
     {
       "domain": "weaving",
@@ -646,7 +766,8 @@
             }
           ]
         }
-      ]
+      ],
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/weaving.md"
     },
     {
       "domain": "garment",
@@ -935,7 +1056,8 @@
           "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/verification.json",
           "files": []
         }
-      ]
+      ],
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/garment.md"
     },
     {
       "domain": "packaging",
@@ -1181,7 +1303,8 @@
             }
           ]
         }
-      ]
+      ],
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/packaging.md"
     },
     {
       "domain": "stained-glass",
@@ -1450,7 +1573,8 @@
             }
           ]
         }
-      ]
+      ],
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/stained-glass.md"
     },
     {
       "domain": "quilting",
@@ -1756,7 +1880,8 @@
           "limitations": "Trusted source checkout only. Skip review-pdf for this route."
         }
       },
-      "additional_checks": []
+      "additional_checks": [],
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/quilting.md"
     },
     {
       "domain": "subtitles",
@@ -2064,7 +2189,21 @@
           "limitations": "Use a trusted source checkout."
         }
       },
-      "additional_checks": []
+      "additional_checks": [
+        {
+          "title": "How does one video cut list retime two SRT tracks?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/verification.json",
+              "sha256": "237ffd1c0f42d9db9fce4d2780eef79f998720060a18c7cb34f51f265397c210"
+            }
+          ]
+        }
+      ],
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/subtitles.md"
     },
     {
       "domain": "lighting",
@@ -2372,7 +2511,21 @@
           "limitations": "Use a trusted source checkout."
         }
       },
-      "additional_checks": []
+      "additional_checks": [
+        {
+          "title": "Why did the CSV miss a DMX overlap in universe 1?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/verification.json",
+              "sha256": "5c988310906ef67556fec921e25f8cec1eb07b5b4f63b617c8cc2d48110d2585"
+            }
+          ]
+        }
+      ],
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/lighting.md"
     }
   ],
   "integration_examples": [
@@ -2380,37 +2533,43 @@
       "domain": "publishing",
       "title": "Insert a validated A4 catalog edition into Typst",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
-      "slug": "typst-publishing"
+      "slug": "typst-publishing",
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/typst-publishing.md"
     },
     {
       "domain": "weaving",
       "title": "Exchange four-shaft WIF with Weave Generator",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
-      "slug": "wif-interoperability"
+      "slug": "wif-interoperability",
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/wif-interoperability.md"
     },
     {
       "domain": "garment",
       "title": "Redraft a validated Sandy revision with FreeSewing",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
-      "slug": "freesewing-sandy"
+      "slug": "freesewing-sandy",
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/freesewing-sandy.md"
     },
     {
       "domain": "packaging",
       "title": "Read a checked label PDF with PyMuPDF and ZXing-C++",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
-      "slug": "pymupdf-zxing-label"
+      "slug": "pymupdf-zxing-label",
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/pymupdf-zxing-label.md"
     },
     {
       "domain": "stained-glass",
       "title": "Read a stained-glass DXF with ezdxf",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
-      "slug": "ezdxf-stained-glass"
+      "slug": "ezdxf-stained-glass",
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/ezdxf-stained-glass.md"
     },
     {
       "domain": "subtitles",
       "title": "Check Korean and English SRT timings with pysubs2 after a recut",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
-      "slug": "pysubs2-subtitles"
+      "slug": "pysubs2-subtitles",
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/pysubs2-subtitles.md"
     }
   ]
 }
