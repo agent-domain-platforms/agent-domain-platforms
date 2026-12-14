@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I turn a CSV price list into an A4 PDF catalog with Typst?</title>
+<meta name="description" content="Start a catalog table from CSV">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../../">Agent Domain Platforms</a>
+  <a href="../../../catalog.json">JSON catalog</a>
+  <a href="../../../discovery/">Find and install</a>
+  <a href="../../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article class="measurement">
+<p class="eyebrow">Alpha 9 · catalog-table-a4@1 · Synthetic data</p>
+<h1>How do I turn a CSV price list into an A4 PDF catalog with Typst?</h1>
+<p>Keep row IDs and prices as strings. The converter prepares an input request.
+The publishing CLI renders and checks the PDF.</p>
+<table><caption>Input from <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/sample.csv">sample.csv</a></caption>
+<thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th><th scope="col">spec</th></tr></thead><tbody><tr><td>Item-001</td><td>Cup, blue</td><td>001490</td><td>250 ml</td></tr><tr><td>007</td><td>Moss tray</td><td>002690</td><td>Glaze &quot;fern&quot;</td></tr><tr><td>item_003</td><td>Field bowl</td><td>000325</td><td>300 ml</td></tr></tbody></table>
+<p>In the second PDF, the price for row <code>007</code> changes from
+<code>002690</code> to <code>000790</code>. Both other prices and the
+original PDF stay unchanged.</p>
+<p><a href="before.pdf">Original PDF</a> · <a href="after.pdf">Revised PDF</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/csv_to_init.py">Inspect the converter</a> · <a href="verification.json">Read the test result</a></p>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/sample.csv">Sample CSV</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/before.pdf">Original PDF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/after.pdf">Revised PDF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/csv_to_init.py">Converter</a></p>
+<p>Use this example when you have ordered product rows with stable IDs and want a fixed four-column A4 table. It prepares local inputs for publishing's <code>catalog-table-a4@1</code> profile in Alpha 9 (<code>agent-domain-publishing</code> 0.1.0a5). The sample carries IDs such as <code>007</code> and prices such as <code>001490</code> through to PDF.</p>
+<h2>Input format</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Accepted value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>A unique, case-sensitive string of 1–16 ASCII letters, digits, underscores or hyphens, starting with a letter or digit.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Literal text up to 256 characters, with at least one non-whitespace character.</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td>1–12 ASCII digits. The converter preserves leading zeros and stores the value as a string.</td>
+</tr>
+<tr>
+<td><code>spec</code></td>
+<td>Literal text up to 256 characters, with at least one non-whitespace character.</td>
+</tr>
+</tbody>
+</table>
+<p>Use the exact header <code>id,name,price,spec</code> in that order and supply 1–100 rows. Save the file as comma-delimited UTF-8 CSV, with or without a BOM, up to 256 KiB. Quote fields that contain commas, and double any quotes inside a quoted field. The converter preserves field whitespace and row order. Use LF for any line break inside a quoted text field. Padded IDs and prices, missing or duplicate columns, duplicate IDs, and blank records fail the check.</p>
+<p>This profile renders 11 whole rows per A4 page with fixed-width columns and a repeated header. Use a different workflow for images, product cards, other layouts, or editing an existing PDF. Convert spreadsheet cells to literal CSV values first and confirm that your spreadsheet retains any leading zeros.</p>
+<h2>Prepare and check a local request</h2>
+<p>From this example directory, use Python 3.11 or newer. The converter uses the standard library and works offline.</p>
+<pre><code class="language-sh">python csv_to_init.py --input sample.csv --output catalog-init.json
+</code></pre>
+<p>Change only <code>--input</code> to try your own CSV. Choose a fresh <code>--output</code> in an existing directory that supports same-directory hard links. The converter reads the explicitly named input file and creates the JSON request without overwriting an existing destination. Keep the request private when it contains real product data.</p>
+<p>A <code>ready_for_init</code> report confirms the conversion and structure checks. A <code>blocked</code> report gives an error code and, when available, a logical CSV record number and field name. The header is record 1. The converter's report omits input values and local paths. If <code>OUTPUT_WRITTEN_CLEANUP_FAILED</code> appears, the output was created but its temporary sibling could not be removed. Check the destination directory before retrying.</p>
+<p>The actual CLI requires the installed Alpha 9 package, Typst 0.15.1, and the pinned Noto Sans KR TTF configured through <code>ADP_FONT_DIR</code>. Put Typst on <code>PATH</code> or set <code>ADP_TYPST</code>. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md#install-locally">Alpha 9 publishing setup</a></p>
+<pre><code class="language-sh">adp-publishing --version
+adp-publishing --state catalog-state init --request catalog-init.json
+adp-publishing --state catalog-state inspect
+</code></pre>
+<p>Use a fresh state location. The release checks rendered fit during <code>init</code>. If it returns <code>INITIAL_VALIDATION_FAILED</code>, review <code>error.diagnostics</code> locally. A wide value can pass CSV conversion and still overflow a PDF cell. Keep the CLI responses and state local when working with private inputs.</p>
+<h2>Reproduce the edit and check both PDFs</h2>
+<p>Run the synthetic test with the Python environment that has the publishing package installed. It uses that environment's PDFium binding to read exported files directly. Choose a new output directory.</p>
+<pre><code class="language-sh">python -B -O test_csv.py --out trial-table-csv
+</code></pre>
+<p>The test builds the request, initializes revision 0, changes row <code>007</code> using the returned revision reference, validates the candidate, commits revision 1, and exports both PDFs. It reads the four header cells and all 12 body cells from each A4 PDF and confirms that the earlier PDF stays unchanged. It also checks malformed inputs and a structurally valid CSV that the layout gate rejects. See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/public-result.json">recorded synthetic result</a>. The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/publishing/README.md#compose-the-json-commands">publishing guide</a> documents the individual CLI calls.</p>
+<p>Need photos? <a href="../card-overflow/#inputs">Check the two-card input requirements</a>.
+<a href="../">See all publishing workflows</a>.</p></article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../../llms.txt">Plain-text index</a>
+  <a href="../../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>
