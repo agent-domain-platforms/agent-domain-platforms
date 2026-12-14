@@ -1,0 +1,51 @@
+{
+  "cuts_ms": [
+    [
+      2000,
+      3000
+    ],
+    [
+      5000,
+      6200
+    ],
+    [
+      8000,
+      9000
+    ],
+    [
+      9200,
+      9350
+    ]
+  ],
+  "boundary_cue_count": 6,
+  "output_cue_counts": {
+    "ko": 4,
+    "en": 3
+  },
+  "cue_examples": {
+    "en:3": {
+      "original_ms": [
+        3000,
+        4600
+      ],
+      "output_ms": [
+        2000,
+        3600
+      ],
+      "deleted_before_cue_ms": 1000,
+      "deleted_inside_cue_ms": 0
+    },
+    "ko:6": {
+      "original_ms": [
+        9000,
+        10000
+      ],
+      "output_ms": [
+        5800,
+        6650
+      ],
+      "deleted_before_cue_ms": 3200,
+      "deleted_inside_cue_ms": 150
+    }
+  }
+}

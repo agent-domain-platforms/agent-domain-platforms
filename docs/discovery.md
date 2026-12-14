@@ -2,6 +2,8 @@
 
 Start with the input constraints and the requested output. Eight experimental domain platforms support composable operations over revisioned state. Each task page describes the supported profile.
 
+If a task page is unavailable, open the [GitHub catalog](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/catalog.json). Each task includes its first check, example commands and a `repository_guide` link. For an empty or unavailable task JSON or WIF file, look up its exact public URL in `data_copies`. Compare the downloaded bytes with the listed SHA-256. If the digest differs, refresh the catalog and verify again before using the file. These copies track the main branch. The release package and skill references have their own version pins.
+
 | Task | Package guide | Supported starting point |
 | --- | --- | --- |
 | Resize a quilt and reconcile material requirements | [Quilting](tasks/quilting.md) | Two-size JSON tables and a fixed seam allowance |

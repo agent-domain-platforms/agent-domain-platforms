@@ -82,6 +82,8 @@ def scale_diagram(data):
 # These notes use the same measurements as the reproducible examples. A receipt
 # describes one synthetic run. It never stands for an external user's work.
 RECOVERY = {
+    "lighting": ("Why did the CSV miss a DMX overlap in universe 1?", "gdtf-footprint"),
+    "subtitles": ("How does one video cut list retime two SRT tracks?", "cut-list"),
     "publishing": ("How do I keep a card swap and new image when the copy overflows?", "card-overflow"),
     "weaving": ("Which WIF bytes change when I fix a repeating float?", "preserve-wif"),
     "garment": ("Does the skirt stitching line still match the resized waistband?", "waist-seam"),
@@ -91,6 +93,21 @@ RECOVERY = {
 
 
 def measurement_summary(domain, record):
+    if domain == "lighting":
+        checked = record["gdtf_checked"]
+        size, collision = checked["footprint"], checked["collision"]
+        if (not record["declared_only"]["valid"] or checked["valid"] or collision["universe"] != 1
+                or not record["previous_handoff"]["preserved"] or not record["correction"]["repaired_valid"]):
+            raise ValueError("Review the declared and checked patch results")
+        first, last = collision["slots"]
+        return (("CSV width", f'{size["declared_slots"]} slots'),
+                ("GDTF width", f'{size["gdtf_slots"]} slots'),
+                ("Overlap", f"Slots {first}–{last}"))
+    if domain == "subtitles":
+        cue = record["cue_examples"]["ko:6"]
+        return (("Cuts", str(len(record["cuts_ms"]))),
+                ("Cues for review", str(record["boundary_cue_count"])),
+                ("Korean cue 6 start", f'{cue["original_ms"][0] / 1000:g} → {cue["output_ms"][0] / 1000:g} s'))
     if domain == "publishing":
         fail = record["rejected"]
         if not record["ok"] or not all(record["checks"].values()):

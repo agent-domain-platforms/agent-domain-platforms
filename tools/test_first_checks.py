@@ -1,5 +1,6 @@
 """Check the public first-use instructions without invoking user commands."""
 import copy
+import hashlib
 import json
 import unittest
 
@@ -12,6 +13,34 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_catalog_alternates_cover_all_published_inputs_and_results(self):
+        site = ROOT / "site"
+        owner = "agent-domain-platforms/agent-domain-platforms"
+        base = "https://agent-domain-platforms.github.io/agent-domain-platforms/"
+        raw = f"https://raw.githubusercontent.com/{owner}/main/site/"
+        source = f"https://github.com/{owner}/blob/main/"
+        catalog = json.loads((site / "catalog.json").read_bytes())
+        index = (site / "llms.txt").read_text(encoding="utf-8")
+        self.assertEqual(catalog["repository_catalog"], raw + "catalog.json")
+        self.assertIn(catalog["repository_catalog"], index)
+        for row in catalog["tasks"] + catalog["integration_examples"]:
+            path = (f"docs/integrations/{row['slug']}.md" if "slug" in row
+                    else f"docs/tasks/{row['domain']}.md")
+            self.assertTrue((ROOT / path).is_file())
+            self.assertEqual(row["repository_guide"], source + path)
+            self.assertIn(row["repository_guide"], index)
+        copies = catalog["data_copies"]
+        inputs = [p for p in (site / "tasks").rglob("*") if p.suffix in {".json", ".wif"}]
+        self.assertEqual(len(inputs), len(copies))
+        for file in inputs:
+            relative = file.relative_to(site).as_posix()
+            with self.subTest(file=relative):
+                self.assertGreater(file.stat().st_size, 0)
+                self.assertEqual(copies[base + relative], {
+                    "url": raw + relative,
+                    "sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
+                })
+
     def test_version_and_fixtures(self):
         for item in PLATFORMS:
             with self.subTest(domain=item["domain"]):

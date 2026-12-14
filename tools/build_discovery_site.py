@@ -1,6 +1,7 @@
 """Build the static discovery pages for Agent Domain Platforms."""
 
 import argparse
+import hashlib
 import json
 import posixpath
 import re
@@ -25,6 +26,7 @@ OWNER_REPO = "agent-domain-platforms/agent-domain-platforms"
 REPO = f"https://github.com/{OWNER_REPO}"
 REPORT_URL = f"{REPO}/issues/new?template=workflow.yml"
 INDEX = f"https://raw.githubusercontent.com/{OWNER_REPO}/main/capabilities.json"
+RAW_SITE = f"https://raw.githubusercontent.com/{OWNER_REPO}/main/site/"
 LICENSE = f"{REPO}/blob/main/LICENSE"
 NAME = "Agent Domain Platforms"
 SKILLS = {
@@ -276,7 +278,8 @@ def write_task(platform, skill_ref):
     content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
     return {**task_entry(platform, title, url, skill), "worked_example": example,
-            "first_check": intake, "additional_checks": notes}
+            "first_check": intake, "additional_checks": notes,
+            "repository_guide": github_file(f"docs/tasks/{domain}.md")}
 
 
 def write_home(entries):
@@ -290,6 +293,7 @@ def write_home(entries):
         f'<p>{escape(entry["description"])}</p>'
         f'<p><a href="tasks/{entry["domain"]}/#example">{escape(entry["worked_example"]["question"])}</a>'
         f' · <a href="tasks/{entry["domain"]}/#your-files">Use your files</a>'
+        f' · <a href="{escape(entry["repository_guide"])}">GitHub guide</a>'
         f' · <a href="{escape(entry["source_distribution"]["url"])}">Source</a></p></li>'
         for entry in entries
     )
@@ -315,9 +319,11 @@ def write_integrations():
             f'<p><a href="../../tasks/{domain}/#example">See the checked example</a> · '
             f'<a href="../../tasks/{domain}/#your-files">Try your own files</a></p>{body}</article>', "../../",
         ))
-        guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug})
+        guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug,
+                              "repository_guide": github_file(f"docs/integrations/{slug}.md")})
     items = "\n".join(
-        f'<li><a href="{entry["slug"]}/">{escape(entry["title"])}</a></li>'
+        f'<li><a href="{entry["slug"]}/">{escape(entry["title"])}</a>'
+        f' · <a href="{escape(entry["repository_guide"])}">GitHub guide</a></li>'
         for entry in guide_entries
     )
     content = (
@@ -338,11 +344,20 @@ def write_integrations():
 
 
 def write_indexes(index, entries, integrations):
+    # Only previously generated task data can be included. Hashing the catalog
+    # itself here would create a circular dependency.
+    copies = {
+        BASE + path: {"url": RAW_SITE + path, "sha256": hashlib.sha256(body).hexdigest()}
+        for path, body in sorted(OUTPUTS.items())
+        if path.startswith("tasks/") and path.endswith((".json", ".wif"))
+    }
     write("catalog.json", json_text({
         "schema_version": "1",
         "name": index["name"],
         "status": index["status"],
         "source_capability_index_url": INDEX,
+        "repository_catalog": RAW_SITE + "catalog.json",
+        "data_copies": copies,
         "optional_feedback": {
             "url": REPORT_URL, "visibility": "public", "requires_user_permission": True,
             "automatic_upload": False,
@@ -358,10 +373,14 @@ def write_indexes(index, entries, integrations):
         "",
         "> Task guides for open-source experimental alpha command-line tools.",
         "",
+        f"[GitHub catalog with first checks and file hashes]({RAW_SITE}catalog.json). "
+        "If a task file is empty or unavailable, look up its exact URL in data_copies. "
+        "Check the copy against the supplied SHA-256 before use.",
+        "",
         "## Task guides",
         "",
         f"- [한국어 가이드 · 여덟 가지 작업과 오프라인 실행]({BASE}ko/)",
-        *(f"- [{entry['title']}]({entry['url']})" for entry in entries),
+        *(f"- [{entry['title']}]({entry['url']}) · [GitHub guide]({entry['repository_guide']})" for entry in entries),
         "",
         "## Verified outputs from synthetic inputs",
         "",
@@ -384,7 +403,7 @@ def write_indexes(index, entries, integrations):
         "",
         "## Existing-tool examples",
         "",
-        *(f"- [{entry['title']}]({entry['url']})" for entry in integrations),
+        *(f"- [{entry['title']}]({entry['url']}) · [GitHub guide]({entry['repository_guide']})" for entry in integrations),
         "",
         "## Reference",
         "",

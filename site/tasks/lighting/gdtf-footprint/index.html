@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why did the CSV miss a DMX overlap in universe 1?</title>
+<meta name="description" content="Find a DMX patch overlap hidden by an understated GDTF footprint">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../../">Agent Domain Platforms</a>
+  <a href="../../../catalog.json">JSON catalog</a>
+  <a href="../../../discovery/">Find and install</a>
+  <a href="../../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article class="measurement">
+<p class="eyebrow">Alpha 9 · Synthetic input · lighting</p>
+<h1>Why did the CSV miss a DMX overlap in universe 1?</h1>
+<dl class="readings"><div><dt>CSV width</dt><dd>4 slots</dd></div><div><dt>GDTF width</dt><dd>8 slots</dd></div><div><dt>Overlap</dt><dd>Slots 7–8</dd></div></dl>
+<p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
+<p>The same MVR and patch CSV passed the declared-width check but failed with GDTF checking enabled. The fixture at universe 1, slot 1 was listed as four slots wide. Its embedded <code>Tour8</code> mode reserves eight, so it overlaps the next fixture on slots <strong>7–8</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Footprints in universe 1</th>
+<th>Alpha 9 result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use the CSV widths</td>
+<td>1–4 and 7–14</td>
+<td><code>valid: true</code>, 0 errors</td>
+</tr>
+<tr>
+<td>Check embedded GDTF 1.2</td>
+<td>1–8 and 7–14</td>
+<td><code>valid: false</code>, width mismatch and overlap</td>
+</tr>
+<tr>
+<td>Correct only the first width to 8</td>
+<td>1–8 and 7–14</td>
+<td><code>valid: false</code>, overlap remains</td>
+</tr>
+<tr>
+<td>Also move the second fixture to start at slot 9</td>
+<td>1–8 and 9–16</td>
+<td><code>valid: true</code>, 0 errors</td>
+</tr>
+</tbody>
+</table>
+<p>The first two checks use the same <code>design-with-gdtf.mvr</code> and <code>field-understated.csv</code>. The only difference is whether <code>import-mvr</code> receives <code>--with-gdtf</code>. Slots 7–8 were the missed overlap in this fixture. False-warning rates on other files remain unmeasured.</p>
+<p>For the checked conflict, <code>validate</code> returned a review successfully with <code>valid: false</code>. <code>commit</code> exited 2 and a retry with the same operation ID replayed that rejection. <code>status</code> and <code>verify-csv</code> confirmed that the earlier three-row handoff was preserved. The corrected candidate was validated and left uncommitted.</p>
+<p>From the repository root, run with Python 3.12 and a fresh output directory on a local filesystem that supports hard links.</p>
+<pre><code class="language-sh">python -I -S -B examples/decisions/lighting/reproduce.py --out lighting-decision
+</code></pre>
+<p>The command uses the checkout's <code>tools/source_cli.py</code> and prints the comparison as JSON. Read <code>lighting-decision/declared-review.json</code>, <code>lighting-decision/gdtf-review.json</code>, <code>lighting-decision/width-corrected-review.json</code> and <code>lighting-decision/repaired-review.json</code> for candidate evidence. <code>lighting-decision/handoff.csv</code> is the retained baseline.</p>
+<p>This offline example covers the default field CSV with synthetic MVR 1.6 single-break fixtures and a single physical GDTF break. Multipatch, geometry references, break overrides, and live console operations are outside scope. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/lighting/public-result.json">Checked result</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">Package inputs and limits</a></p>
+
+<p><a href="../#your-files">Check your own inputs</a> · <a href="../">All lighting workflows</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../../llms.txt">Plain-text index</a>
+  <a href="../../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

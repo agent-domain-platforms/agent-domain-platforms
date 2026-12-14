@@ -1,0 +1,45 @@
+{
+  "domain": "lighting",
+  "version": "0.1.0a2",
+  "declared_only": {
+    "valid": true,
+    "errors": 0,
+    "review": "declared-review.json"
+  },
+  "gdtf_checked": {
+    "valid": false,
+    "errors": 2,
+    "footprint": {
+      "declared_slots": 4,
+      "gdtf_slots": 8,
+      "mode": "Tour8"
+    },
+    "collision": {
+      "universe": 1,
+      "slots": [
+        7,
+        8
+      ],
+      "csv_records": [
+        2,
+        3
+      ]
+    },
+    "commit_exit": 2,
+    "retry_replayed": true,
+    "review": "gdtf-review.json"
+  },
+  "correction": {
+    "width_only_valid": false,
+    "width_only_review": "width-corrected-review.json",
+    "second_fixture_new_start_slot": 9,
+    "repaired_valid": true,
+    "repaired_review": "repaired-review.json",
+    "repaired_committed": false
+  },
+  "previous_handoff": {
+    "preserved": true,
+    "rows": 3,
+    "file": "handoff.csv"
+  }
+}
