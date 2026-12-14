@@ -2,6 +2,12 @@
 
 Reconcile quilt assembly counts, cutting quantities and fabric purchases. Resize one size while preserving the central panel, seam allowance and other size.
 
+### Can the panel stay centered?
+
+For a fixed center panel that replaces two columns of whole blocks, a five-column grid leaves three columns to divide between the sides. The CLI rejects that proposal before it changes either cutting chart. A six-column grid leaves two columns on each side.
+
+The [worked resize example](../../examples/decisions/quilting/README.md) shows how the quilt yardage calculator rounds five strips to one yard of block fabric with quarter-inch seams. Run the [offline check](../../examples/decisions/quilting/reproduce.py) from the source root and compare its [result](../../examples/decisions/quilting/public-result.json).
+
 ## Workflows in 0.1.0a2
 
 - Recalculate cuts, assembly counts and purchases from a new quilt grid.

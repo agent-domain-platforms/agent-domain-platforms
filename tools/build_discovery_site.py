@@ -211,6 +211,18 @@ def write_task(platform, skill_ref):
         }
     notes = observed_checks.build_notes(domain, BASE, render_guide, page, write)
     links = "".join(f'<li><a href="{escape(n["url"])}">{escape(n["title"])}</a></li>' for n in notes)
+    if domain == "quilting":
+        panel = next(n for n in notes if n["url"].endswith("/fixed-center-panel/"))
+        script = "examples/decisions/quilting/reproduce.py"
+        panel["reproduce"] = {
+            "cwd": "central repository root",
+            "runtime": "Python 3.12",
+            "argv": ["python", "-I", "-S", "-B", script],
+            "source": github_file(script),
+            "input": github_file("packages/quilting/examples/valid-original.json"),
+            "expected_json": panel["evidence_url"],
+            "limits": "Synthetic two-size pattern. Whole rectangular blocks and a fixed center panel.",
+        }
     if domain == "publishing":
         cards = next(n["url"] for n in notes if n["url"].endswith("/card-overflow/"))
         intake["fixed_card_input_check"] = {

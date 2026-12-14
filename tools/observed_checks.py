@@ -82,6 +82,7 @@ def scale_diagram(data):
 # These notes use the same measurements as the reproducible examples. A receipt
 # describes one synthetic run. It never stands for an external user's work.
 RECOVERY = {
+    "quilting": ("How can I resize a quilt around a fixed center panel?", "fixed-center-panel"),
     "lighting": ("Why did the CSV miss a DMX overlap in universe 1?", "gdtf-footprint"),
     "subtitles": ("How does one video cut list retime two SRT tracks?", "cut-list"),
     "publishing": ("How do I keep a card swap and new image when the copy overflows?", "card-overflow"),
@@ -92,7 +93,47 @@ RECOVERY = {
 }
 
 
+def quilt_comparison(record):
+    """Illustrate the same two-block-wide panel at a constant block scale."""
+    accepted, rejected = record["accepted"], record["rejected"]
+    before, after = accepted["before"], accepted["after"]
+    if (record["preserved"]["center_panel_inches"] != [16, 12]
+            or record["preserved"]["seam_allowance_inches"] != 0.25
+            or rejected["finding"] != "panel_not_centered"
+            or not all((rejected["head_preserved"], rejected["replayed"],
+                        accepted["validation_passed"], accepted["commit_replayed"],
+                        accepted["export_verified"], record["preserved"]["large_size"]))):
+        raise ValueError("Check the panel profile and revision receipts")
+    cards = []
+    for row, width, label in ((before, 4, "Original"), (rejected, 5, "Rejected"), (after, 6, "Committed")):
+        if row["grid"] != {"columns": width, "rows": 4}:
+            raise ValueError("The panel comparison needs the original 4, 5 and 6 column grids")
+        side, odd = divmod(width - 2, 2)
+        if odd:
+            detail = "Three spare columns cannot split evenly."
+        else:
+            if (row["margin_blocks_per_side"] != {"horizontal": side, "vertical": 1}
+                    or row["block_count"] != width * 4 - 4):
+                raise ValueError("The illustrated border disagrees with the cutting chart")
+            detail = f'{side} block{"s" if side != 1 else ""} on each side · {row["block_count"]} blocks'
+        # One finished 8 by 6 inch block occupies 32 by 24 SVG units.
+        cells = "".join(f'<rect x="{x * 32}" y="{y * 24}" width="32" height="24"/>'
+                        for y in range(4) for x in range(width))
+        panel = 'class="misaligned"' if odd else 'class="centered"'
+        cards.append(f"""<div><strong>{label} · {width} × 4</strong>
+<svg aria-hidden="true" viewBox="0 0 196 100"><g transform="translate({2 + (6-width)*16} 2)">
+{cells}<rect {panel} x="{(width-2)*16}" y="24" width="64" height="48"/></g></svg>
+<span>{detail}</span></div>""")
+    return ('<figure class="reading"><figcaption>Same 16 × 12 inch panel, three grid widths</figcaption>'
+            '<div class="panel-grids">' + "".join(cards) + '</div></figure>')
+
+
 def measurement_summary(domain, record):
+    if domain == "quilting":
+        before, after = (record["accepted"][key] for key in ("before", "after"))
+        return (("Blocks", f'{before["block_count"]} → {after["block_count"]}'),
+                ("Fabric strips", f'{before["strips"]} → {after["strips"]}'),
+                ("Buy for blocks", f'{before["purchase_length_inches"]:g} → {after["purchase_length_inches"]:g} in'))
     if domain == "lighting":
         checked = record["gdtf_checked"]
         size, collision = checked["footprint"], checked["collision"]
@@ -153,7 +194,9 @@ def build_recovery(domain, base, render_guide, page, write):
     # JSON files in the published tree use LF. A checkout can still contain
     # CRLF before its first refresh, so normalize before calculating digests.
     proof = (ROOT / file).read_text(encoding="utf-8").encode("utf-8")
-    metrics = measurement_summary(domain, json.loads(proof))
+    record = json.loads(proof)
+    metrics = measurement_summary(domain, record)
+    illustration = quilt_comparison(record) if domain == "quilting" else ""
     items = "".join(f"<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>" for label, value in metrics)
     companion = ""
     action = ""
@@ -166,7 +209,7 @@ def build_recovery(domain, base, render_guide, page, write):
 <h1>{escape(title)}</h1>
 <dl class="readings">{items}</dl>
 <p>{action}<a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
-{body}
+{illustration}{body}
 {companion}
 <p><a href="../#your-files">Check your own inputs</a> · <a href="../">All {escape(domain)} workflows</a></p>
 </article>"""
@@ -233,6 +276,11 @@ STYLE = """.readings { display: grid; gap: .6rem; grid-template-columns: repeat(
 .scale .half { width: 50%; background: #f9dfaa; border-color: #85602c; }
 .measurement { overflow-wrap: anywhere; }
 .measurement table { display: block; overflow-x: auto; }
+.panel-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.panel-grids svg { display: block; width: 100%; margin-block: .6rem; fill: #fff; stroke: #77958c; }
+.panel-grids .centered { fill: #235949; stroke: #164236; }
+.panel-grids .misaligned { fill: #f9dfaa; fill-opacity: .65; stroke: #85440a; stroke-width: 2; stroke-dasharray: 5 3; }
+.panel-grids span { font-size: .9rem; }
 .measurement th, .measurement td { padding: .4rem; }
 .measurement pre { white-space: pre-wrap; }
 """

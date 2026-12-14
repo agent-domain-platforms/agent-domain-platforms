@@ -2,9 +2,12 @@
 import copy
 import hashlib
 import json
+import subprocess
+import sys
 import unittest
 
 import first_checks
+import observed_checks
 
 
 ROOT = first_checks.ROOT
@@ -13,6 +16,36 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_quilt_decision_is_reproducible_from_catalog(self):
+        site = ROOT / "site"
+        catalog = json.loads((site / "catalog.json").read_bytes())
+        task = next(t for t in catalog["tasks"] if t["domain"] == "quilting")
+        note = next(n for n in task["additional_checks"] if n["url"].endswith("/fixed-center-panel/"))
+        recipe = note["reproduce"]
+        script = "examples/decisions/quilting/reproduce.py"
+        self.assertEqual(recipe["argv"], ["python", "-I", "-S", "-B", script])
+        self.assertEqual(recipe["expected_json"], note["url"] + "verification.json")
+        self.assertIn(recipe["expected_json"], catalog["data_copies"])
+        result = subprocess.check_output([sys.executable, "-I", "-S", "-B", script], cwd=ROOT, timeout=90)
+        expected = json.loads((site / "tasks/quilting/fixed-center-panel/verification.json").read_bytes())
+        self.assertEqual(json.loads(result), expected)
+        self.assertIn(note["url"], (site / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn(note["url"], (site / "llms.txt").read_text(encoding="utf-8"))
+
+    def test_grid_illustration_rejects_inconsistent_measurements(self):
+        evidence = json.loads((ROOT / "examples/decisions/quilting/public-result.json").read_bytes())
+        self.assertEqual(observed_checks.quilt_comparison(evidence).count("<svg "), 3)
+        for path, value in [(("accepted", "after", "block_count"), 21),
+                            (("rejected", "head_preserved"), False),
+                            (("preserved", "center_panel_inches"), [8, 6])]:
+            changed = copy.deepcopy(evidence)
+            node = changed
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                observed_checks.quilt_comparison(changed)
+
     def test_catalog_alternates_cover_all_published_inputs_and_results(self):
         site = ROOT / "site"
         owner = "agent-domain-platforms/agent-domain-platforms"

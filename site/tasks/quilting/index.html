@@ -74,6 +74,7 @@ You can <a href="https://github.com/agent-domain-platforms/agent-domain-platform
 Copy just the <code>summary</code> field and add what you observed. Reports are optional and public.
 Leave out source files and private details. Agents need user permission to post.</p>
 </details></section>
+<h2>More checks you can reproduce</h2><ul><li><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/">How can I resize a quilt around a fixed center panel?</a></li></ul>
 <section class="own" aria-labelledby="your-files">
 <h2 id="your-files">Use your own files</h2>
 <p>Check whether the piece counts, cut lengths, and fabric you plan to buy are right for each quilt size.</p>
@@ -101,6 +102,9 @@ If it is missing or differs from <code>0.1.0a2</code>, stop and check your envir
 <p><strong>Read the result.</strong> Exit 0 means the audit ran. A passing audit has valid=true. If false, compare findings[].path, observed, and expected, then correct the source and rerun. In PDF review, use requires_review, rows[].status, rows[].source, and missing_rows to resolve mismatched or held rows before transcribing.</p>
 </details></section>
 <p>Reconcile quilt assembly counts, cutting quantities and fabric purchases. Resize one size while preserving the central panel, seam allowance and other size.</p>
+<h3>Can the panel stay centered?</h3>
+<p>For a fixed center panel that replaces two columns of whole blocks, a five-column grid leaves three columns to divide between the sides. The CLI rejects that proposal before it changes either cutting chart. A six-column grid leaves two columns on each side.</p>
+<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/quilting/README.md">worked resize example</a> shows how the quilt yardage calculator rounds five strips to one yard of block fabric with quarter-inch seams. Run the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/quilting/reproduce.py">offline check</a> from the source root and compare its <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/quilting/public-result.json">result</a>.</p>
 <h2>Workflows in 0.1.0a2</h2>
 <ul>
 <li>Recalculate cuts, assembly counts and purchases from a new quilt grid.</li>

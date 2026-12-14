@@ -61,6 +61,10 @@
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/first-check.json",
       "sha256": "45be4a50a0f702524c075338cd50ab3b6a92504e45aea7e528033e1fffe3866e"
     },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/fixed-center-panel/verification.json",
+      "sha256": "1673b605b3fdcc69b1aa3113f95baac8e7c9bdd6984c9ee0e443ca7919d99b15"
+    },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/result.json",
       "sha256": "e2aec81ce2c94053f4ab6cb1c5f994d0980c8194f82fd3e88bc3fa4f041a7bc6"
@@ -1880,7 +1884,35 @@
           "limitations": "Trusted source checkout only. Skip review-pdf for this route."
         }
       },
-      "additional_checks": [],
+      "additional_checks": [
+        {
+          "title": "How can I resize a quilt around a fixed center panel?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json",
+              "sha256": "1673b605b3fdcc69b1aa3113f95baac8e7c9bdd6984c9ee0e443ca7919d99b15"
+            }
+          ],
+          "reproduce": {
+            "cwd": "central repository root",
+            "runtime": "Python 3.12",
+            "argv": [
+              "python",
+              "-I",
+              "-S",
+              "-B",
+              "examples/decisions/quilting/reproduce.py"
+            ],
+            "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/quilting/reproduce.py",
+            "input": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/examples/valid-original.json",
+            "expected_json": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json",
+            "limits": "Synthetic two-size pattern. Whole rectangular blocks and a fixed center panel."
+          }
+        }
+      ],
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/quilting.md"
     },
     {

@@ -69,5 +69,10 @@ pre code { overflow-wrap: normal; }
 .scale .half { width: 50%; background: #f9dfaa; border-color: #85602c; }
 .measurement { overflow-wrap: anywhere; }
 .measurement table { display: block; overflow-x: auto; }
+.panel-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.panel-grids svg { display: block; width: 100%; margin-block: .6rem; fill: #fff; stroke: #77958c; }
+.panel-grids .centered { fill: #235949; stroke: #164236; }
+.panel-grids .misaligned { fill: #f9dfaa; fill-opacity: .65; stroke: #85440a; stroke-width: 2; stroke-dasharray: 5 3; }
+.panel-grids span { font-size: .9rem; }
 .measurement th, .measurement td { padding: .4rem; }
 .measurement pre { white-space: pre-wrap; }
