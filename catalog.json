@@ -79,7 +79,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/cut-list/verification.json",
-      "sha256": "237ffd1c0f42d9db9fce4d2780eef79f998720060a18c7cb34f51f265397c210"
+      "sha256": "0bb907402022335792ebc19217ce95a18b4e94b18626150cc6229c6d081494b0"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/first-check.json",
@@ -2198,7 +2198,7 @@
           "files": [
             {
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/verification.json",
-              "sha256": "237ffd1c0f42d9db9fce4d2780eef79f998720060a18c7cb34f51f265397c210"
+              "sha256": "0bb907402022335792ebc19217ce95a18b4e94b18626150cc6229c6d081494b0"
             }
           ]
         }
