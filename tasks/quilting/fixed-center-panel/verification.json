@@ -1,0 +1,68 @@
+{
+  "accepted": {
+    "after": {
+      "block_count": 20,
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      },
+      "margin_blocks_per_side": {
+        "horizontal": 2,
+        "vertical": 1
+      },
+      "purchase_length_inches": 36.0,
+      "rounding_added_inches": 3.5,
+      "strips": 5,
+      "unrounded_length_inches": 32.5
+    },
+    "before": {
+      "block_count": 12,
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "margin_blocks_per_side": {
+        "horizontal": 1,
+        "vertical": 1
+      },
+      "purchase_length_inches": 22.5,
+      "rounding_added_inches": 3.0,
+      "strips": 3,
+      "unrounded_length_inches": 19.5
+    },
+    "commit_replayed": true,
+    "export_verified": true,
+    "validation_passed": true
+  },
+  "block_fabric": {
+    "purchase_increment_inches": 4.5,
+    "usable_width_inches": 40.0
+  },
+  "domain": "quilting",
+  "preserved": {
+    "center_panel_inches": [
+      16.0,
+      12.0
+    ],
+    "fabrics": true,
+    "large_size": true,
+    "prior_revision": true,
+    "seam_allowance_inches": 0.25,
+    "source_file": true
+  },
+  "rejected": {
+    "code": "grid_invalid",
+    "command": "propose-grid",
+    "exit": 2,
+    "finding": "panel_not_centered",
+    "grid": {
+      "columns": 5,
+      "rows": 4
+    },
+    "head_preserved": true,
+    "path": "/sizes/0/grid",
+    "replayed": true,
+    "spare_columns": 3
+  },
+  "version": "0.1.0a2"
+}

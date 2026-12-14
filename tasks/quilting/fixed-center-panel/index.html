@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How can I resize a quilt around a fixed center panel?</title>
+<meta name="description" content="Resize one quilt size around a fixed center panel">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../../">Agent Domain Platforms</a>
+  <a href="../../../catalog.json">JSON catalog</a>
+  <a href="../../../discovery/">Find and install</a>
+  <a href="../../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article class="measurement">
+<p class="eyebrow">Alpha 9 · Synthetic input · quilting</p>
+<h1>How can I resize a quilt around a fixed center panel?</h1>
+<dl class="readings"><div><dt>Blocks</dt><dd>12 → 20</dd></div><div><dt>Fabric strips</dt><dd>3 → 5</dd></div><div><dt>Buy for blocks</dt><dd>22.5 → 36 in</dd></div></dl>
+<p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
+<figure class="reading"><figcaption>Same 16 × 12 inch panel, three grid widths</figcaption><div class="panel-grids"><div><strong>Original · 4 × 4</strong>
+<svg aria-hidden="true" viewBox="0 0 196 100"><g transform="translate(34 2)">
+<rect x="0" y="0" width="32" height="24"/><rect x="32" y="0" width="32" height="24"/><rect x="64" y="0" width="32" height="24"/><rect x="96" y="0" width="32" height="24"/><rect x="0" y="24" width="32" height="24"/><rect x="32" y="24" width="32" height="24"/><rect x="64" y="24" width="32" height="24"/><rect x="96" y="24" width="32" height="24"/><rect x="0" y="48" width="32" height="24"/><rect x="32" y="48" width="32" height="24"/><rect x="64" y="48" width="32" height="24"/><rect x="96" y="48" width="32" height="24"/><rect x="0" y="72" width="32" height="24"/><rect x="32" y="72" width="32" height="24"/><rect x="64" y="72" width="32" height="24"/><rect x="96" y="72" width="32" height="24"/><rect class="centered" x="32" y="24" width="64" height="48"/></g></svg>
+<span>1 block on each side · 12 blocks</span></div><div><strong>Rejected · 5 × 4</strong>
+<svg aria-hidden="true" viewBox="0 0 196 100"><g transform="translate(18 2)">
+<rect x="0" y="0" width="32" height="24"/><rect x="32" y="0" width="32" height="24"/><rect x="64" y="0" width="32" height="24"/><rect x="96" y="0" width="32" height="24"/><rect x="128" y="0" width="32" height="24"/><rect x="0" y="24" width="32" height="24"/><rect x="32" y="24" width="32" height="24"/><rect x="64" y="24" width="32" height="24"/><rect x="96" y="24" width="32" height="24"/><rect x="128" y="24" width="32" height="24"/><rect x="0" y="48" width="32" height="24"/><rect x="32" y="48" width="32" height="24"/><rect x="64" y="48" width="32" height="24"/><rect x="96" y="48" width="32" height="24"/><rect x="128" y="48" width="32" height="24"/><rect x="0" y="72" width="32" height="24"/><rect x="32" y="72" width="32" height="24"/><rect x="64" y="72" width="32" height="24"/><rect x="96" y="72" width="32" height="24"/><rect x="128" y="72" width="32" height="24"/><rect class="misaligned" x="48" y="24" width="64" height="48"/></g></svg>
+<span>Three spare columns cannot split evenly.</span></div><div><strong>Committed · 6 × 4</strong>
+<svg aria-hidden="true" viewBox="0 0 196 100"><g transform="translate(2 2)">
+<rect x="0" y="0" width="32" height="24"/><rect x="32" y="0" width="32" height="24"/><rect x="64" y="0" width="32" height="24"/><rect x="96" y="0" width="32" height="24"/><rect x="128" y="0" width="32" height="24"/><rect x="160" y="0" width="32" height="24"/><rect x="0" y="24" width="32" height="24"/><rect x="32" y="24" width="32" height="24"/><rect x="64" y="24" width="32" height="24"/><rect x="96" y="24" width="32" height="24"/><rect x="128" y="24" width="32" height="24"/><rect x="160" y="24" width="32" height="24"/><rect x="0" y="48" width="32" height="24"/><rect x="32" y="48" width="32" height="24"/><rect x="64" y="48" width="32" height="24"/><rect x="96" y="48" width="32" height="24"/><rect x="128" y="48" width="32" height="24"/><rect x="160" y="48" width="32" height="24"/><rect x="0" y="72" width="32" height="24"/><rect x="32" y="72" width="32" height="24"/><rect x="64" y="72" width="32" height="24"/><rect x="96" y="72" width="32" height="24"/><rect x="128" y="72" width="32" height="24"/><rect x="160" y="72" width="32" height="24"/><rect class="centered" x="64" y="24" width="64" height="48"/></g></svg>
+<span>2 blocks on each side · 20 blocks</span></div></div></figure><p>A 5×4 grid leaves three columns to split around a fixed two-column center panel. <code>propose-grid</code> rejects it with exit code <code>2</code>, <code>grid_invalid</code>, and <code>panel_not_centered</code> at <code>/sizes/0/grid</code>. The original revision remains current. A 6×4 grid leaves two columns on each side and can be proposed, validated, selected, and committed.</p>
+<table>
+<thead>
+<tr>
+<th>Small quilt</th>
+<th style="text-align: right;">4×4 original</th>
+<th style="text-align: right;">6×4 committed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocks in the cutting chart</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Block-fabric strips</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Strip length before purchase rounding</td>
+<td style="text-align: right;">19.5 in</td>
+<td style="text-align: right;">32.5 in</td>
+</tr>
+<tr>
+<td>Fabric yardage expressed in inches</td>
+<td style="text-align: right;">22.5 in</td>
+<td style="text-align: right;">36 in</td>
+</tr>
+</tbody>
+</table>
+<p>Four blocks fit across 40 inches of usable fabric. Each strip uses 6½ inches, including the quarter-inch seam allowance on both edges. Purchasing in 4½-inch increments adds 3 inches before resizing and 3½ inches afterward. The large size, 16×12-inch center panel, fabric specifications, and previous revision are preserved. Repeating the rejected proposal or the successful commit with its original operation ID returns the same receipt.</p>
+<p>Run from the repository root with Python 3.12:</p>
+<pre><code class="language-sh">python -I -S -B examples/decisions/quilting/reproduce.py
+</code></pre>
+<p>The script uses <code>tools/source_cli.py quilting</code> with the synthetic <code>packages/quilting/examples/valid-original.json</code> and verifies the exported cutting list in a fresh temporary directory. Its JSON output matches <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/quilting/public-result.json">the checked result</a>. Use this route for a two-size rectangular block grid with a fixed center panel and quarter-inch seams. Scans, curved pieces, and fabric nesting require a different workflow. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md">Package inputs and limits</a></p>
+
+<p><a href="../#your-files">Check your own inputs</a> · <a href="../">All quilting workflows</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../../llms.txt">Plain-text index</a>
+  <a href="../../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

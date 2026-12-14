@@ -55,6 +55,7 @@ Use the installed version check before opening a file. Read input limits and con
 - [Why can the scale box shrink when the page size stays the same?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/)
 - [Will longer label text fit without moving the barcode?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/)
 - [Can I keep the new seam when one glass color runs short?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/)
+- [How can I resize a quilt around a fixed center panel?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/)
 - [How does one video cut list retime two SRT tracks?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/)
 - [Why did the CSV miss a DMX overlap in universe 1?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/)
 
