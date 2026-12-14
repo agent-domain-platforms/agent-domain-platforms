@@ -1,0 +1,122 @@
+{
+  "domain": "publishing",
+  "ok": true,
+  "version": "0.1.0a5",
+  "profile": "catalog-table-a4@1",
+  "synthetic": true,
+  "before": {
+    "revision": 0,
+    "pages": 1,
+    "a4": true,
+    "headers": 4,
+    "body_cells": 12,
+    "row_ids": [
+      "Item-001",
+      "007",
+      "item_003"
+    ],
+    "prices": [
+      "001490",
+      "002690",
+      "000325"
+    ]
+  },
+  "after": {
+    "revision": 1,
+    "pages": 1,
+    "a4": true,
+    "headers": 4,
+    "body_cells": 12,
+    "row_ids": [
+      "Item-001",
+      "007",
+      "item_003"
+    ],
+    "prices": [
+      "001490",
+      "000790",
+      "000325"
+    ]
+  },
+  "checks": {
+    "utf8_bom_crlf_equivalent": true,
+    "quotes_commas_and_literal_whitespace_preserved": true,
+    "rejected_input_outputs_absent": true,
+    "request_collision_preserved": true,
+    "csv_and_previous_pdf_unchanged": true,
+    "candidate_did_not_advance_head": true,
+    "export_matches_validation": true,
+    "independent_pdf_cells_match": true
+  },
+  "converter_rejections": {
+    "extra-photo-column": {
+      "code": "INVALID_HEADER",
+      "record": 1
+    },
+    "duplicate-header": {
+      "code": "INVALID_HEADER",
+      "record": 1
+    },
+    "padded-header": {
+      "code": "INVALID_HEADER",
+      "record": 1
+    },
+    "missing-column": {
+      "code": "WRONG_COLUMN_COUNT",
+      "record": 2
+    },
+    "extra-column": {
+      "code": "WRONG_COLUMN_COUNT",
+      "record": 2
+    },
+    "empty-spec": {
+      "code": "INVALID_TEXT",
+      "record": 2,
+      "field": "spec"
+    },
+    "padded-id": {
+      "code": "INVALID_ROW_ID",
+      "record": 2,
+      "field": "id"
+    },
+    "padded-price": {
+      "code": "INVALID_PRICE",
+      "record": 2,
+      "field": "price"
+    },
+    "duplicate-id": {
+      "code": "DUPLICATE_ROW_ID",
+      "record": 3,
+      "field": "id"
+    },
+    "invalid-encoding": {
+      "code": "INVALID_UTF8"
+    },
+    "unclosed-quote": {
+      "code": "MALFORMED_CSV"
+    },
+    "no-rows": {
+      "code": "ROW_COUNT_OUT_OF_RANGE"
+    },
+    "too-many-rows": {
+      "code": "ROW_COUNT_OUT_OF_RANGE",
+      "record": 102
+    },
+    "oversize": {
+      "code": "SOURCE_TOO_LARGE"
+    },
+    "output-collision": {
+      "code": "OUTPUT_EXISTS"
+    }
+  },
+  "layout_gate": {
+    "converter": "ready_for_init",
+    "init": "INITIAL_VALIDATION_FAILED",
+    "diagnostic": "TABLE_TEXT_OVERFLOW",
+    "inspect": "NOT_INITIALIZED"
+  },
+  "artifacts": {
+    "before.pdf": "60de701de4d959db45bd3729770350c2b80a86738d05277ad3d1d18fb900fa24",
+    "after.pdf": "dcc06dbfc8c7023f142b6e971fe834808317b342465ce045427a7f9c41589641"
+  }
+}

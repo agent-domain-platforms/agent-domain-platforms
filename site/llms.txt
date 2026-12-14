@@ -48,6 +48,7 @@ Use the installed version check before opening a file. Read input limits and con
 ## Limits and edge cases
 
 - [How do I keep a card swap and new image when the copy overflows?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/)
+- [How do I turn a CSV price list into an A4 PDF catalog with Typst?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/)
 - [Which WIF bytes change when I fix a repeating float?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/)
 - [What happens when a six-pick repeat starts over?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/)
 - [Will the planned warp bouts cover all 72 ends?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/)

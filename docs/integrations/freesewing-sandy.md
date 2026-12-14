@@ -1,10 +1,12 @@
 # Redraft a validated Sandy revision with FreeSewing
 
+This integration uses the Alpha 3 archive. To check a resized waist against the exported SVG with Alpha 9, [compare the skirt and band measurements](../../examples/decisions/garment/README.md).
+
 Use this example when an agent needs to resize the supported Sandy half-circle skirt, preserve an audit trail, and hand off the final settings to a JavaScript application that already uses FreeSewing. It exercises the published garment CLI and loads native FreeSewing modules in a separate npm consumer script.
 
 ## Run the example
 
-Use Node.js 22 or later and npm. Download `agent-domain-garment-0.1.0-alpha.3.tgz` and verify its SHA-256 against the release manifest and checksum file before installing. In a fresh consumer project, install both the verified archive and the two FreeSewing modules as direct pinned dependencies. Installation needs network access or a populated npm cache. [Release and checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3) · [Package capability](../../packages/garment/capability.json) · [Sandy on npm](https://www.npmjs.com/package/@freesewing/sandy/v/4.10.2) · [Theme plugin on npm](https://www.npmjs.com/package/@freesewing/plugin-theme/v/4.10.2)
+Use Node.js 22 or later and npm. Download `agent-domain-garment-0.1.0-alpha.3.tgz` and verify its SHA-256 against the release manifest and checksum file before installing. In a fresh consumer project, install both the verified archive and the two FreeSewing modules as direct pinned dependencies. Installation needs network access or a populated npm cache. [Release and checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3) · [Package capability](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/garment/capability.json) · [Sandy on npm](https://www.npmjs.com/package/@freesewing/sandy/v/4.10.2) · [Theme plugin on npm](https://www.npmjs.com/package/@freesewing/plugin-theme/v/4.10.2)
 
 Replace `/path/to/checkout` with the repository path and run from the consumer project containing the downloaded archive.
 

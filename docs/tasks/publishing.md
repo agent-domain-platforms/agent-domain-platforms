@@ -2,6 +2,15 @@
 
 Use `adp-publishing` for a fixed-layout product sheet made from structured product data and approved images. Revise catalog copy or replace a SKU’s image, swap the complete cards, and check the resulting text and images before accepting a new PDF edition.
 
+## Start with your source data
+
+| Source | Choose | First check |
+| --- | --- | --- |
+| A price list with stable product IDs and no images | Four-column A4 table | [Convert CSV to a local JSON request](../../examples/decisions/publishing/table-csv/README.md) with the header `id,name,price,spec`. Check the rendered PDF separately. |
+| Two cards with approved images and copy | Fixed A4 product cards | [Check the two required SKU values and the approved PNGs](../../examples/decisions/publishing/fit.md) before changing a committed edition. |
+
+Keep the original identifiers. The table accepts its own row IDs. The card template prints the two fixed SKU values, so substituting them can change the published content.
+
 ## Workflows in 0.1.0a5
 
 - Reflow a four-column A4 product table while tracking row IDs and page changes.

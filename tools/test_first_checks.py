@@ -2,8 +2,10 @@
 import copy
 import hashlib
 import json
+from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 import first_checks
@@ -16,6 +18,54 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_publishing_catalog_distinguishes_csv_and_photo_inputs(self):
+        site = ROOT / "site"
+        catalog = json.loads((site / "catalog.json").read_bytes())
+        task = next(t for t in catalog["tasks"] if t["domain"] == "publishing")
+        entry = next(n for n in task["additional_checks"] if n["url"].endswith("/csv-to-pdf/"))
+        instructions = json.loads((site / "tasks/publishing/first-check.json").read_bytes())
+        self.assertEqual(instructions["table_csv"], {"guide": entry["url"], **entry["prepare"]})
+        self.assertEqual(instructions["fixed_card_input_check"]["profile"], "fixed-card-a4@2")
+        self.assertEqual(entry["prepare"]["profile"], "catalog-table-a4@1")
+        proofs = {f["url"]: f["sha256"] for f in entry["files"]}
+        for name in ("before.pdf", "after.pdf"):
+            pdf = (site / "tasks/publishing/csv-to-pdf" / name).read_bytes()
+            self.assertTrue(pdf.startswith(b"%PDF-"))
+            self.assertEqual(hashlib.sha256(pdf).hexdigest(), proofs[entry["url"] + name])
+        self.assertIn(entry["url"], (site / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn(entry["url"], (site / "llms.txt").read_text(encoding="utf-8"))
+        self.assertIn(entry["evidence_url"], catalog["data_copies"])
+        base = "examples/decisions/publishing/table-csv/"
+        command = entry["prepare"]["argv_template"]
+        self.assertEqual(command, ["python", "-I", "-S", "-B", base + "csv_to_init.py",
+                                   "--input", "<csv>", "--output", "<new-request.json>"])
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "new request.json"
+            args = [sys.executable, *command[1:5], "--input", base + "sample.csv", "--output", output]
+            first = json.loads(subprocess.check_output(args, cwd=ROOT, timeout=30))
+            self.assertEqual(first["status"], entry["prepare"]["success"])
+            saved = output.read_bytes()
+            request = json.loads(saved)
+            self.assertEqual(request["profile"], entry["prepare"]["profile"])
+            rows = request["data"]["rows"]
+            self.assertEqual([r["id"] for r in rows], ["Item-001", "007", "item_003"])
+            self.assertEqual([r["price"] for r in rows], ["001490", "002690", "000325"])
+            retry = subprocess.run(args, cwd=ROOT, capture_output=True, timeout=30)
+            self.assertNotEqual(retry.returncode, 0)
+            self.assertEqual(json.loads(retry.stdout)["status"], entry["prepare"]["refusal"])
+            self.assertEqual(output.read_bytes(), saved)
+
+    def test_legacy_integrations_keep_release_matched_capabilities(self):
+        prefix = "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/"
+        for slug, version, path in (
+            ("typst-publishing", "4", "publishing/src/agent_domain_publishing/capability.json"),
+            ("freesewing-sandy", "3", "garment/capability.json"),
+        ):
+            html = (ROOT / "site" / "integrations" / slug / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f"{prefix}v0.1.0-alpha.{version}/packages/{path}", html)
+            self.assertNotIn(f"{prefix}main/packages/{path}", html)
+            self.assertIn(f"{prefix}main/examples/decisions/", html)
+
     def test_quilt_decision_is_reproducible_from_catalog(self):
         site = ROOT / "site"
         catalog = json.loads((site / "catalog.json").read_bytes())

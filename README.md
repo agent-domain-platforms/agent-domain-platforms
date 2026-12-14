@@ -27,6 +27,8 @@ This checks four cuts in two tracks, holds six cues for review and exports the r
 
 See [what survives a failed edit](examples/decisions/README.md), including a rejected WIF treadle, a stale pattern export and an overflowing label.
 
+**CSV to a Typst product catalog.** [Prepare a price list with stable row IDs](examples/decisions/publishing/table-csv/README.md) for the four-column A4 table. For a two-card sheet with approved photos, [check image dimensions and product IDs first](examples/decisions/publishing/fit.md).
+
 **Quilt pattern resize.** The [quilt yardage calculator example](examples/decisions/quilting/README.md) checks a cutting chart for two sizes around a fixed center panel. See why five columns fail, how six columns fit and why five strips round up to a yard of block fabric. [Compare the grids](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/).
 
 See [eight examples and their checked outputs](examples/verified/README.md). You can inspect the [two subtitle tracks and review report](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/sample) or [compare two checked label PDFs](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/sample) without installing software.

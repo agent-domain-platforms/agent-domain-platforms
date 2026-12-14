@@ -1,10 +1,12 @@
 # Insert a validated A4 catalog edition into Typst
 
+This integration uses the Alpha 4 card renderer. For a new project, [check the Alpha 9 card requirements](../../examples/decisions/publishing/fit.md). For a text-only price list, [start with a four-column CSV](../../examples/decisions/publishing/table-csv/README.md).
+
 Use this example when an agent needs to update two product cards from structured records and place the committed sheet in a larger Typst publication. The working integration includes a native local Typst package, `@local/adp-catalog-insert:0.1.0`, and a two-page publication that imports it.
 
 ## Run the example
 
-From a checkout of this repository, install Python 3.11 or later, Typst CLI **0.15.1**, the pinned Noto Sans KR font, and the public `agent-domain-publishing` **0.1.0a4** wheel in a virtual environment. Activate the environment so the `adp-publishing` console script is on PATH. Set `ADP_FONT_DIR` to the dedicated font directory and set `ADP_TYPST` if Typst is outside PATH. Verify the wheel and font against the documented SHA-256 values. [Tagged install instructions](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/README.md#install-locally) · [Release manifest and checksum assets](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4) · [Machine-readable capability](../../packages/publishing/src/agent_domain_publishing/capability.json)
+From a checkout of this repository, install Python 3.11 or later, Typst CLI **0.15.1**, the pinned Noto Sans KR font, and the public `agent-domain-publishing` **0.1.0a4** wheel in a virtual environment. Activate the environment so the `adp-publishing` console script is on PATH. Set `ADP_FONT_DIR` to the dedicated font directory and set `ADP_TYPST` if Typst is outside PATH. Verify the wheel and font against the documented SHA-256 values. [Tagged install instructions](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/README.md#install-locally) · [Release manifest and checksum assets](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4) · [Machine-readable capability](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.4/packages/publishing/src/agent_domain_publishing/capability.json)
 
 Run this command from the repository root with a fresh output directory whose parent exists.
 

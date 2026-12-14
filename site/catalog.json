@@ -49,9 +49,13 @@
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/card-overflow/verification.json",
       "sha256": "2bb01275889578f884b8b4ac53a861c14c9f4c4bd1cabbd650691a3c72547cf2"
     },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/verification.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/csv-to-pdf/verification.json",
+      "sha256": "7bbdb75d68ff0d4dc7805bd74bb7bc5a2a76632ac782361ea64681bd7eff08cf"
+    },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/first-check.json",
-      "sha256": "bc062cbef98c5ed81ec109378ea9c5d54285c3ebe0872a78f9f8d1480e73076f"
+      "sha256": "579806f2d215c690d09575fd14888c63f61b3185e0c266a84106f134e8543b8b"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/result.json",
@@ -372,6 +376,36 @@
         "writes": "Creates a local catalog-preview workspace. A passing init stores revision 0 and its checked PDF in the workspace database. The input JSON stays unchanged.",
         "limit": "Use fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+        "table_csv": {
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/",
+          "profile": "catalog-table-a4@1",
+          "header": [
+            "id",
+            "name",
+            "price",
+            "spec"
+          ],
+          "encoding": "UTF-8 with optional BOM",
+          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/csv_to_init.py",
+          "sample": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/sample.csv",
+          "cwd": "central repository root",
+          "argv_template": [
+            "python",
+            "-I",
+            "-S",
+            "-B",
+            "examples/decisions/publishing/table-csv/csv_to_init.py",
+            "--input",
+            "<csv>",
+            "--output",
+            "<new-request.json>"
+          ],
+          "success": "ready_for_init",
+          "refusal": "blocked",
+          "status_pointer": "/status",
+          "requirements": "Python 3.11+ standard library and a directory supporting hard links for the request.",
+          "limits": "Text table only. Requires a new local output path. Rendering and validation are separate."
+        },
         "fixed_card_input_check": {
           "profile": "fixed-card-a4@2",
           "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/#inputs",
@@ -402,6 +436,55 @@
               "sha256": "2bb01275889578f884b8b4ac53a861c14c9f4c4bd1cabbd650691a3c72547cf2"
             }
           ]
+        },
+        {
+          "title": "How do I turn a CSV price list into an A4 PDF catalog with Typst?",
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/",
+          "input_kind": "synthetic",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/verification.json",
+          "files": [
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/verification.json",
+              "sha256": "7bbdb75d68ff0d4dc7805bd74bb7bc5a2a76632ac782361ea64681bd7eff08cf"
+            },
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/before.pdf",
+              "sha256": "60de701de4d959db45bd3729770350c2b80a86738d05277ad3d1d18fb900fa24"
+            },
+            {
+              "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/after.pdf",
+              "sha256": "dcc06dbfc8c7023f142b6e971fe834808317b342465ce045427a7f9c41589641"
+            }
+          ],
+          "prepare": {
+            "profile": "catalog-table-a4@1",
+            "header": [
+              "id",
+              "name",
+              "price",
+              "spec"
+            ],
+            "encoding": "UTF-8 with optional BOM",
+            "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/csv_to_init.py",
+            "sample": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/sample.csv",
+            "cwd": "central repository root",
+            "argv_template": [
+              "python",
+              "-I",
+              "-S",
+              "-B",
+              "examples/decisions/publishing/table-csv/csv_to_init.py",
+              "--input",
+              "<csv>",
+              "--output",
+              "<new-request.json>"
+            ],
+            "success": "ready_for_init",
+            "refusal": "blocked",
+            "status_pointer": "/status",
+            "requirements": "Python 3.11+ standard library and a directory supporting hard links for the request.",
+            "limits": "Text table only. Requires a new local output path. Rendering and validation are separate."
+          }
         }
       ],
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/publishing.md"

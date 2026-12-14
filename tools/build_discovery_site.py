@@ -1,6 +1,7 @@
 """Build the static discovery pages for Agent Domain Platforms."""
 
 import argparse
+import csv
 import hashlib
 import json
 import posixpath
@@ -193,6 +194,76 @@ def task_entry(platform, title, url, skill):
     }
 
 
+def catalog_csv_example():
+    """Keep the table import distinct from the two fixed product cards."""
+    folder = Path("examples/decisions/publishing/table-csv")
+    path = "tasks/publishing/csv-to-pdf/"
+    url = BASE + path
+    title = "How do I turn a CSV price list into an A4 PDF catalog with Typst?"
+    summary, body = render_guide(folder / "README.md")
+    source = github_file((folder / "csv_to_init.py").as_posix())
+    sample = github_file((folder / "sample.csv").as_posix())
+    with (ROOT / folder / "sample.csv").open(encoding="utf-8-sig", newline="") as stream:
+        header, *rows = csv.reader(stream, strict=True)
+    if header != ["id", "name", "price", "spec"] or not rows or any(len(row) != 4 for row in rows):
+        raise ValueError("Expected the four-column catalog sample")
+    columns = "".join(f'<th scope="col">{escape(key)}</th>' for key in header)
+    cells = "".join("<tr>" + "".join(f"<td>{escape(field)}</td>" for field in row) + "</tr>"
+                    for row in rows)
+    proof = (ROOT / folder / "public-result.json").read_text(encoding="utf-8").encode("utf-8")
+    record = json.loads(proof)
+    old, new = record["before"], record["after"]
+    ids = [row[0] for row in rows]
+    if (not record["ok"] or not record["synthetic"] or record["profile"] != "catalog-table-a4@1"
+            or old["row_ids"] != ids or new["row_ids"] != ids
+            or old["prices"] != [row[2] for row in rows]
+            or new["prices"] != ["000790" if row[0] == "007" else row[2] for row in rows]
+            or not record["checks"]["csv_and_previous_pdf_unchanged"]
+            or not record["checks"]["independent_pdf_cells_match"]):
+        raise ValueError("Verify both PDF editions against the input rows")
+    index = ids.index("007")
+    initial_price, updated_price = escape(old["prices"][index]), escape(new["prices"][index])
+    editions = []
+    for filename in ("before.pdf", "after.pdf"):
+        pdf = (ROOT / folder / filename).read_bytes()
+        digest = hashlib.sha256(pdf).hexdigest()
+        if digest != record["artifacts"][filename]:
+            raise ValueError(f"CSV catalog evidence mismatch for {filename}")
+        write(path + filename, pdf)
+        editions.append({"url": url + filename, "sha256": digest})
+    write(path + "verification.json", proof)
+    content = f"""<article class="measurement">
+<p class="eyebrow">Alpha 9 · catalog-table-a4@1 · Synthetic data</p>
+<h1>{title}</h1>
+<p>Keep row IDs and prices as strings. The converter prepares an input request.
+The publishing CLI renders and checks the PDF.</p>
+<table><caption>Input from <a href="{sample}">sample.csv</a></caption>
+<thead><tr>{columns}</tr></thead><tbody>{cells}</tbody></table>
+<p>In the second PDF, the price for row <code>007</code> changes from
+<code>{initial_price}</code> to <code>{updated_price}</code>. Both other prices and the
+original PDF stay unchanged.</p>
+<p><a href="before.pdf">Original PDF</a> · <a href="after.pdf">Revised PDF</a> ·
+<a href="{source}">Inspect the converter</a> · <a href="verification.json">Read the test result</a></p>
+{body}
+<p>Need photos? <a href="../card-overflow/#inputs">Check the two-card input requirements</a>.
+<a href="../">See all publishing workflows</a>.</p></article>"""
+    write(path + "index.html", page(title, summary, url, content, "../../../"))
+    return {
+        "title": title, "url": url, "input_kind": "synthetic",
+        "evidence_url": url + "verification.json",
+        "files": [{"url": url + "verification.json", "sha256": hashlib.sha256(proof).hexdigest()}, *editions],
+        "prepare": {
+            "profile": "catalog-table-a4@1", "header": header, "encoding": "UTF-8 with optional BOM",
+            "source": source, "sample": sample, "cwd": "central repository root",
+            "argv_template": ["python", "-I", "-S", "-B", (folder / "csv_to_init.py").as_posix(),
+                              "--input", "<csv>", "--output", "<new-request.json>"],
+            "success": "ready_for_init", "refusal": "blocked", "status_pointer": "/status",
+            "requirements": "Python 3.11+ standard library and a directory supporting hard links for the request.",
+            "limits": "Text table only. Requires a new local output path. Rendering and validation are separate.",
+        },
+    }
+
+
 def write_task(platform, skill_ref):
     domain = platform["domain"]
     title, body = task_guide(domain)
@@ -210,6 +281,10 @@ def write_task(platform, skill_ref):
                             if domain == "quilting" else "Use a trusted source checkout."),
         }
     notes = observed_checks.build_notes(domain, BASE, render_guide, page, write)
+    if domain == "publishing":
+        table = catalog_csv_example()
+        notes.append(table)
+        intake["table_csv"] = {"guide": table["url"], **table["prepare"]}
     links = "".join(f'<li><a href="{escape(n["url"])}">{escape(n["title"])}</a></li>' for n in notes)
     if domain == "quilting":
         panel = next(n for n in notes if n["url"].endswith("/fixed-center-panel/"))

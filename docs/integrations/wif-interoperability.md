@@ -1,5 +1,7 @@
 # Exchange four-shaft WIF with Weave Generator
 
+This exchange uses the Alpha 3 WIF reader. For recent draft editing and byte preservation, see [the Alpha 9 worked example](../../examples/decisions/weaving/README.md).
+
 Use [the runnable recipe](../../integrations/wif-interoperability/check.py) to check a four-shaft treadled draft in both `adp-weaving` and Weave Generator 1.0.0. The recipe runs the released CLI and the upstream WIF reader, writer and drawdown engine.
 
 ## Run the recipe
