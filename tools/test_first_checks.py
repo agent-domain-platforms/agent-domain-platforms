@@ -36,6 +36,8 @@ class FirstChecks(unittest.TestCase):
             relative = file.relative_to(site).as_posix()
             with self.subTest(file=relative):
                 self.assertGreater(file.stat().st_size, 0)
+                if file.suffix == ".json":
+                    self.assertNotIn(b"\r", file.read_bytes())
                 self.assertEqual(copies[base + relative], {
                     "url": raw + relative,
                     "sha256": hashlib.sha256(file.read_bytes()).hexdigest(),

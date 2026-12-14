@@ -150,7 +150,9 @@ def build_recovery(domain, base, render_guide, page, write):
     file = folder / "public-result.json"
     if domain == "weaving":
         file = Path("examples/verified/weaving/sample/workflow-result.json")
-    proof = (ROOT / file).read_bytes()
+    # JSON files in the published tree use LF. A checkout can still contain
+    # CRLF before its first refresh, so normalize before calculating digests.
+    proof = (ROOT / file).read_text(encoding="utf-8").encode("utf-8")
     metrics = measurement_summary(domain, json.loads(proof))
     items = "".join(f"<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>" for label, value in metrics)
     companion = ""
