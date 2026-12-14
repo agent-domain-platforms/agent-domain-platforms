@@ -79,6 +79,21 @@ def first_check(item, repo, base):
     return prepare(item, json.loads(path.read_text(encoding="utf-8")), repo, base)
 
 
+def index_lines(tasks):
+    """Keep both plain-text entry points in sync with the file checks."""
+    yield ("Open a task to review supported inputs, working directory and side effects. "
+           "The package link gives installation instructions. Before using your files, "
+           "check the installed CLI with the listed argument array. Stop if the JSON "
+           "pointer is missing or its value differs from the package version.")
+    yield ""
+    for task in tasks:
+        card = task["first_check"]
+        check = card["version_check"]
+        yield (f"- [{task['title']}]({card['json_url']}) · "
+               f"[{task['name']} {check['expected']}]({card['setup_url']}) · "
+               f"`{json.dumps(check['argv'])}` → `{check['json_pointer']}`")
+
+
 def render(card):
     fields = "".join(f"<li>{escape(text)}</li>" for text in card["inputs"])
     version = card["version_check"]

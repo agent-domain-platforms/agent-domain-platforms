@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import sys
 
+import first_checks
+
 
 OUTPUT = Path(__file__).resolve().parents[1] / "organization-site"
 ORG = "agent-domain-platforms"
@@ -133,8 +135,7 @@ def build_files():
         f"- [CLI versions, supported inputs, commands and checked examples]({PORTAL}catalog.json)",
         f"- [Task guides and existing-tool examples]({PORTAL}llms.txt)", "",
         "## Check your inputs", "",
-        *(f"- [{t['title']}]({t['first_check']['json_url']})" for t in tasks),
-        "", "Review each guide, its limits and side effects before choosing a tool.", "",
+        *first_checks.index_lines(tasks), "",
     ]
     entries = "\n".join(
         f"""    <li>

@@ -18,6 +18,20 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_plain_text_indexes_pair_every_first_check_with_its_package(self):
+        tasks = json.loads((ROOT / "site/catalog.json").read_bytes())["tasks"]
+        for folder in ("site", "organization-site"):
+            lines = (ROOT / folder / "llms.txt").read_text(encoding="utf-8").splitlines()
+            for task in tasks:
+                with self.subTest(index=folder, domain=task["domain"]):
+                    card = task["first_check"]
+                    rows = [line for line in lines if card["json_url"] in line]
+                    self.assertEqual(len(rows), 1)
+                    check = card["version_check"]
+                    self.assertIn(f'[{task["name"]} {check["expected"]}]({card["setup_url"]})', rows[0])
+                    self.assertIn(json.dumps(check["argv"]), rows[0])
+                    self.assertIn(check["json_pointer"], rows[0])
+
     def test_each_measurement_identifies_the_current_package_and_setup(self):
         tasks = ROOT / "site/tasks"
         catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
