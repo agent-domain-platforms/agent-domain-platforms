@@ -182,7 +182,7 @@ def measurement_summary(domain, record):
     raise ValueError(domain)
 
 
-def build_recovery(domain, base, render_guide, page, write):
+def build_recovery(domain, base, render_guide, page, write, package_links):
     title, slug = RECOVERY[domain]
     folder = Path("examples/decisions") / domain
     path = f"tasks/{domain}/{slug}/"
@@ -207,6 +207,7 @@ def build_recovery(domain, base, render_guide, page, write):
     content = f"""<article class="measurement">
 <p class="eyebrow">Alpha 9 · Synthetic input · {escape(domain)}</p>
 <h1>{escape(title)}</h1>
+{package_links}
 <dl class="readings">{items}</dl>
 <p>{action}<a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
 {illustration}{body}
@@ -219,8 +220,8 @@ def build_recovery(domain, base, render_guide, page, write):
             "files": [{"url": url + "verification.json", "sha256": hashlib.sha256(proof).hexdigest()}]}
 
 
-def build_notes(domain, base, render_guide, page, write):
-    notes = [build_recovery(domain, base, render_guide, page, write)] if domain in RECOVERY else []
+def build_notes(domain, base, render_guide, page, write, package_links):
+    notes = [build_recovery(domain, base, render_guide, page, write, package_links)] if domain in RECOVERY else []
     for slug, title in NOTES.get(domain, {}).items():
         root = Path("docs/first-checks") / f"{domain}-{slug}"
         path = f"tasks/{domain}/{slug}/"
@@ -243,6 +244,7 @@ def build_notes(domain, base, render_guide, page, write):
         content = f"""<article class="measurement">
 <p class="eyebrow">Synthetic input · {escape(label)}</p>
 <h1>{escape(title)}</h1>
+{package_links}
 {diagram}
 <p>{links}<a href="verification.json">Checked data (JSON)</a></p>
 {body}

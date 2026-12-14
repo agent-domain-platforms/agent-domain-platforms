@@ -18,6 +18,28 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_each_measurement_identifies_the_current_package_and_setup(self):
+        tasks = ROOT / "site/tasks"
+        catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
+        visited = set()
+        for task in catalog["tasks"]:
+            root = tasks / task["domain"]
+            check = json.loads((root / "first-check.json").read_bytes())
+            self.assertEqual(check["version_check"]["expected"], task["version"])
+            self.assertEqual(check["setup_url"], task["readme_url"])
+            self.assertIn('id="your-files"', (root / "index.html").read_text(encoding="utf-8"))
+            self.assertTrue(task["additional_checks"])
+            for note in task["additional_checks"]:
+                path = root / note["url"].rstrip("/").split("/")[-1] / "index.html"
+                visited.add(path)
+                with self.subTest(path=path.relative_to(tasks)):
+                    html = path.read_text(encoding="utf-8")
+                    self.assertIn(f'Current package <code>{task["name"]} {task["version"]}</code>', html)
+                    self.assertIn(f'href="{check["setup_url"]}"', html)
+                    self.assertIn('href="../first-check.json"', html)
+                    self.assertIn('href="../#your-files"', html)
+        self.assertEqual(visited, set(tasks.glob("*/*/index.html")))
+
     def test_publishing_catalog_distinguishes_csv_and_photo_inputs(self):
         site = ROOT / "site"
         catalog = json.loads((site / "catalog.json").read_bytes())

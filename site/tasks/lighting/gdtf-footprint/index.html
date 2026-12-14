@@ -21,6 +21,7 @@
 <article class="measurement">
 <p class="eyebrow">Alpha 9 · Synthetic input · lighting</p>
 <h1>Why did the CSV miss a DMX overlap in universe 1?</h1>
+<p>Current package <code>agent-domain-lighting 0.1.0a2</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p>
 <dl class="readings"><div><dt>CSV width</dt><dd>4 slots</dd></div><div><dt>GDTF width</dt><dd>8 slots</dd></div><div><dt>Overlap</dt><dd>Slots 7–8</dd></div></dl>
 <p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
 <p>The same MVR and patch CSV passed the declared-width check but failed with GDTF checking enabled. The fixture at universe 1, slot 1 was listed as four slots wide. Its embedded <code>Tour8</code> mode reserves eight, so it overlaps the next fixture on slots <strong>7–8</strong>.</p>

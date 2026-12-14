@@ -194,7 +194,7 @@ def task_entry(platform, title, url, skill):
     }
 
 
-def catalog_csv_example():
+def catalog_csv_example(package_links):
     """Keep the table import distinct from the two fixed product cards."""
     folder = Path("examples/decisions/publishing/table-csv")
     path = "tasks/publishing/csv-to-pdf/"
@@ -235,6 +235,7 @@ def catalog_csv_example():
     content = f"""<article class="measurement">
 <p class="eyebrow">Alpha 9 · catalog-table-a4@1 · Synthetic data</p>
 <h1>{title}</h1>
+{package_links}
 <p>Keep row IDs and prices as strings. The converter prepares an input request.
 The publishing CLI renders and checks the PDF.</p>
 <table><caption>Input from <a href="{sample}">sample.csv</a></caption>
@@ -280,9 +281,16 @@ def write_task(platform, skill_ref):
             "limitations": ("Trusted source checkout only. Skip review-pdf for this route."
                             if domain == "quilting" else "Use a trusted source checkout."),
         }
-    notes = observed_checks.build_notes(domain, BASE, render_guide, page, write)
+    # The example's evidence may predate the package used for new input.
+    package_links = (
+        f'<p>Current package <code>{escape(platform["name"])} {escape(intake["version"])}</code>'
+        f' · <a href="{escape(intake["setup_url"])}">Installation guide</a>'
+        ' · <a href="../#your-files">Supported inputs</a>'
+        ' · <a href="../first-check.json">Version check (JSON)</a></p>'
+    )
+    notes = observed_checks.build_notes(domain, BASE, render_guide, page, write, package_links)
     if domain == "publishing":
-        table = catalog_csv_example()
+        table = catalog_csv_example(package_links)
         notes.append(table)
         intake["table_csv"] = {"guide": table["url"], **table["prepare"]}
     links = "".join(f'<li><a href="{escape(n["url"])}">{escape(n["title"])}</a></li>' for n in notes)
