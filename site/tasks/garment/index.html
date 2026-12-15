@@ -89,6 +89,10 @@ The package manager may fetch dependencies.</p>
 Stop if the field is missing or different.</p>
 </details>
 
+<details class="samples"><summary>Prepare the example files</summary>
+<p>Use synthetic inputs from <code>packages/garment</code>. Work with fresh copies.
+Each SHA-256 in the JSON guide covers the source file before preparation.</p>
+<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json"><code>examples/sandy.json</code></a> → <code>my-sandy.json</code><p>In a checkout, copy examples/sandy.json. In a consumer npm project, copy node_modules/agent-domain-garment/examples/sandy.json instead. Run the offline npm commands in the project with the installed package.</p></li></ul></details>
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>packages/garment</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
 <p>For an installed package, check which installation your shell uses before opening your files.</p>
@@ -120,7 +124,7 @@ npm exec --offline -- adp-garment capability
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/public-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/garment.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.3 npm archive and completed one supplied synthetic pattern task. It independently compared SVG seam geometry and JSON, checked the manifest, and confirmed rejection of stale references. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/garment-patterns">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/garment-patterns/blob/7a6fe8d441d0bd2db4947c45974de1622cb98acd/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/garment-patterns">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/garment-patterns/blob/b1c67881d599ff9691936d5aee5a7d7a5913013c/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/freesewing-sandy/">FreeSewing Sandy pattern workflow</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>

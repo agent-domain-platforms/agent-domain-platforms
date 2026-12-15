@@ -79,5 +79,20 @@
   "inspect": "Check ok=true, result.head_revision and result.settings to confirm the requested measurements and height. An absent height means automatic. On error, read error.code, correct the JSON, and initialize a fresh state path.",
   "writes": "Init saves a validated starting revision and measurements in the new local my-sandy-state.json. Inspect reads state. The input JSON is preserved.",
   "limit": "Only the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.",
-  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+  "sample_inputs": {
+    "relative_to": "packages/garment",
+    "synthetic": true,
+    "files": [
+      {
+        "source": "examples/sandy.json",
+        "target": "my-sandy.json",
+        "mode": "copy",
+        "required": true,
+        "note": "In a checkout, copy examples/sandy.json. In a consumer npm project, copy node_modules/agent-domain-garment/examples/sandy.json instead. Run the offline npm commands in the project with the installed package.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json",
+        "sha256": "0c927f85c5a84797a07780a4e5808092a859e0adc6b69b5c9e4c9f650df7af8a"
+      }
+    ]
+  }
 }

@@ -1,0 +1,12 @@
+{
+  "domain": "publishing",
+  "inputs": [
+    {
+      "source": "src/agent_domain_publishing/resources/table-example.json",
+      "target": "catalog-table.request.json",
+      "mode": "wrap",
+      "required": true,
+      "note": "Create a new UTF-8 JSON object with operation_id set to preview-1 and profile set to catalog-table-a4@1. Put the entire fixture object under data to preserve schema_version 1, row order and the digit strings in price."
+    }
+  ]
+}

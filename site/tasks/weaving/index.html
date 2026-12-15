@@ -104,6 +104,10 @@ use Python 3.12 and run the following check.</p>
 For the file commands below, replace the installed CLI name with this prefix.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py weaving</code></pre>
 </details>
+<details class="samples"><summary>Prepare the example files</summary>
+<p>Use synthetic inputs from <code>packages/weaving</code>. Work with fresh copies.
+Each SHA-256 in the JSON guide covers the source file before preparation.</p>
+<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif"><code>examples/repeat-boundary.wif</code></a> → <code>sampler-draft.wif</code><p>Copy this synthetic four-shaft WIF 1.1 file byte for byte as sampler-draft.wif for inspect and import. Stop on a version mismatch or CLI error and replace IMPORT_REF with result.ref from the successful import before verify.</p></li></ul></details>
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>packages/weaving</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
 <p>For an installed package, check which installation your shell uses before opening your files.</p>
@@ -137,7 +141,7 @@ adp-weaving capabilities
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic draft task. An independent parser confirmed the drawdown and repeating floats, and a byte comparison confirmed that only the requested numeric values changed. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
 <h2>Complete colors without a default</h2>
 <p>The current package accepts an omitted <code>WARP.Color</code> or <code>WEFT.Color</code> only when every corresponding end or pick has a valid explicit palette entry. It validates any supplied default and rejects an incomplete list without a default. It does not invent colors, add headers or loosen the four-shaft structural profile. Saved failed alpha3 requests replay their original failure; use a new operation ID for a new attempt after upgrading. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha6.md">Targeted archive and compatibility verification</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/weaving-wif">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/weaving-wif/blob/6bf37503bd80b84e4fa5244df27f84e94c9a6058/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/weaving-wif">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/weaving-wif/blob/97cc8458ee69aa2137191ced3ed0698998692f20/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/wif-interoperability/">WIF interoperability example</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>

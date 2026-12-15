@@ -4,6 +4,18 @@ The eight domain repositories provide independently usable source checkouts of t
 
 [Published repositories and pinned snapshots](../domain-distributions.json)
 
+## Start with a local input
+
+Open `capabilities.json` and verify the SHA-256 of the adjacent `first-check.json` against
+`first_check.sha256`. Check the installed version using the listed argument array and JSON pointer.
+Stop on a missing field or mismatch. Review the input restrictions and possible writes first.
+
+The `sample_inputs.files` entries name bundled synthetic source files relative to
+`sample_inputs.relative_to`. Check each source digest before preparing a fresh copy.
+For `copy`, preserve the bytes. For `wrap`, put the publishing fixture in the specified request.
+For `generate`, review the generator and obtain permission before running it. An optional input
+belongs to a conditional step. The lighting example uses its map at the proposal step after import.
+
 ## Source of truth
 
 Develop and review code in this monorepo. The [generator](../tools/build_domain_distributions.py) reads pinned local Git objects. It preserves package paths so relative commands and examples work. Each checkout names the original archive and SHA-256.
@@ -22,11 +34,11 @@ Each generated `source-manifest.json` records the canonical package, catalog and
 
 ## Regeneration and publication
 
-1. Verify the intended canonical release and its public archive before changing the generator's source pins and domain configuration. Update the release catalog consistently.
+1. Verify the intended canonical release and its public archive before changing the generator's source pins and domain configuration. Update the release catalog consistently. Keep the reviewed first-check base commit available locally. Verify the input maps under `docs/first-checks/inputs/` and compare every generated `first-check.json` against its corresponding project site file.
 2. Generate into a new directory with `python tools/build_domain_distributions.py --output NEW_DIRECTORY`. Use `--domain weaving`, for example, to generate one domain.
 3. Compare every generated file against its manifest and the pinned source. Check local documentation links and the advertised CLI contract. Exercise affected workflows when source or runtime assumptions change.
 4. Apply the reviewed generated tree to the matching domain repository, review added/changed/removed files, and make a normal commit. Preserve history. Never hand-edit generated domain code or force-push a replacement history.
-5. Update `domain-distributions.json` with the actual new distribution commit and manifest URL, then regenerate the project site. Verify anonymous access and archive bytes after publication.
+5. Update the commit and manifest URL in both `domain-distributions.json` and each matching `source_distribution` in `capabilities.json`. Regenerate the project site. Verify anonymous access and archive bytes after publication.
 
 CI validates the project and organization sites and checks that the pinned domain distributions can be generated. Contributions and issues remain centralized in the canonical repository. The domain repositories link back to that contribution route.
 

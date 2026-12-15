@@ -109,5 +109,20 @@
     "version_pointer": "/result/version",
     "expected": "0.1.0a5",
     "limitations": "Use a trusted source checkout."
+  },
+  "sample_inputs": {
+    "relative_to": "packages/weaving",
+    "synthetic": true,
+    "files": [
+      {
+        "source": "examples/repeat-boundary.wif",
+        "target": "sampler-draft.wif",
+        "mode": "copy",
+        "required": true,
+        "note": "Copy this synthetic four-shaft WIF 1.1 file byte for byte as sampler-draft.wif for inspect and import. Stop on a version mismatch or CLI error and replace IMPORT_REF with result.ref from the successful import before verify.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif",
+        "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
+      }
+    ]
   }
 }

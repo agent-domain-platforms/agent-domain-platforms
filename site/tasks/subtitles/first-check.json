@@ -96,5 +96,38 @@
     "version_pointer": "/result/version",
     "expected": "0.1.0a3",
     "limitations": "Use a trusted source checkout."
+  },
+  "sample_inputs": {
+    "relative_to": "packages/subtitles",
+    "synthetic": true,
+    "files": [
+      {
+        "source": "examples/ko.srt",
+        "target": "interview.ko.srt",
+        "mode": "copy",
+        "required": true,
+        "note": "Copy the Korean UTF-8 SRT byte for byte for --ko. Use its original video clock and preserve its own cue numbering and line breaks.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/ko.srt",
+        "sha256": "a5135e4bf04b7909db607b954dbd30aa336f14c2a886f1609603b3ed4f877243"
+      },
+      {
+        "source": "examples/en.srt",
+        "target": "interview.en.srt",
+        "mode": "copy",
+        "required": true,
+        "note": "Copy the English UTF-8 SRT byte for byte for --en. The video clock must match the Korean track. Cue counts and cue boundaries may differ.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/en.srt",
+        "sha256": "2605daf4aa139e88cee163c5c0f6618479132501a8d624e658fdaeca02c38641"
+      },
+      {
+        "source": "examples/cuts.json",
+        "target": "interview-cuts.json",
+        "mode": "copy",
+        "required": true,
+        "note": "Copy the deletion list byte for byte for --cuts. Its sorted, non-overlapping intervals use original-video milliseconds, with the start included and the end excluded.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json",
+        "sha256": "6b9dd99fa0a5e3a969fb07ae9631a9a94565b6f950852fb0c1d6e72a3156a71e"
+      }
+    ]
   }
 }

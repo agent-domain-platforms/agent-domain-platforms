@@ -68,5 +68,29 @@
   "inspect": "An ok result with confirmation=imported means the source opened. Compare objects.copy_fields[].content_kind and text with approval_spec.copy[] by id and review objects.safe_bbox_mm. Missing fields or differing wording need review. Barcode data is decoded only after export and validate.",
   "writes": "Use a new refill-intake directory. The import stores the source, approval spec, and receipt in local state and leaves both input files untouched. These commands create no PDF.",
   "limit": "Use an editable source SVG for this profile. If you only have a final PDF, need outlined text or an arbitrary die shape, or need spot-color or physical print checks, use a separate preflight workflow.",
-  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+  "sample_inputs": {
+    "relative_to": "packages/packaging",
+    "synthetic": true,
+    "files": [
+      {
+        "source": "examples/label.svg",
+        "target": "refill-label.svg",
+        "mode": "copy",
+        "required": true,
+        "note": "Copy this editable 100 × 120 mm SVG unchanged as refill-label.svg. Keep its object IDs and use the matching synthetic ApprovalSpec.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/label.svg",
+        "sha256": "dedbde5006546000088198dd1817366d9f25722df78696d7f8ad12903e99f98b"
+      },
+      {
+        "source": "examples/approval.json",
+        "target": "refill-approval.json",
+        "mode": "copy",
+        "required": true,
+        "note": "Copy this ApprovalSpec unchanged as refill-approval.json and pair it with examples/label.svg. Stop if the canvas or declared object IDs belong to a different label.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/approval.json",
+        "sha256": "cee5c9bb2fe358804fc8f317d8de2d6461dc1749369da7c30a38121ce17299e7"
+      }
+    ]
+  }
 }

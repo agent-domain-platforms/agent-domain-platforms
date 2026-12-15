@@ -1,6 +1,7 @@
 """Package-specific first checks, kept separate from synthetic replay commands."""
 from __future__ import annotations
 
+import hashlib
 from html import escape
 import json
 from pathlib import Path, PurePosixPath
@@ -98,9 +99,55 @@ def prepare(item, entry, repo, base):
     }
 
 
+def sample_inputs(card, checkout, spec=None):
+    """Bind reviewed sample files to template arguments without running any of them."""
+    domain = card["domain"]
+    path = ROOT / "docs" / "first-checks" / "inputs" / f"{domain}.json"
+    if spec is None:
+        spec = json.loads(path.read_bytes())
+    if spec.get("domain") != domain or not spec.get("inputs"):
+        raise ValueError(f"Missing input map for {domain}")
+    folder = (checkout / card["cwd"]).resolve()
+    expected = {}
+    for step in card["steps"]:
+        args = step["argv_template"]
+        for index, arg in enumerate(args):
+            if index and args[index - 1] in ("--state", "--store"):
+                continue
+            if arg.endswith((".json", ".srt", ".wif", ".pdf", ".svg", ".mvr", ".csv")):
+                # Optional follow-up commands can reuse a required primary input.
+                required = not step.get("condition", "").startswith("Optional")
+                expected[arg] = expected.get(arg, False) or required
+    if domain == "lighting":
+        # The example's front-02 row needs this map at propose, after both imports.
+        expected["fixture-map.json"] = True
+    seen = set()
+    records = []
+    for row in spec["inputs"]:
+        source, target = row["source"], row["target"]
+        if (not re.fullmatch(r"[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\.[a-z0-9]+", source)
+                or source in seen or target not in expected or row["required"] is not expected[target]
+                or not row["note"].isprintable() or not row["note"].strip()):
+            raise ValueError(f"Invalid sample mapping for {domain}: {source}")
+        del expected[target]
+        seen.add(source)
+        file = (folder / source).resolve()
+        mode = {"publishing": "wrap", "stained-glass": "generate"}.get(domain, "copy")
+        if (not file.is_relative_to(folder) or not file.is_file() or row["mode"] != mode
+                or (mode == "copy" and file.suffix != PurePosixPath(target).suffix)):
+            raise ValueError(f"Invalid sample source for {domain}: {source}")
+        location = card["release_readme_url"].rsplit("/", 1)[0] + "/" + quote(source)
+        records.append({**row, "url": location, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()})
+    if expected or not any(r["url"] == card["fixture_url"] for r in records):
+        raise ValueError(f"Incomplete reference inputs for {domain}")
+    return {"relative_to": card["cwd"], "synthetic": True, "files": records}
+
+
 def first_check(item, repo, base):
     path = ROOT / "docs" / "first-checks" / (item["domain"] + ".json")
-    return prepare(item, json.loads(path.read_text(encoding="utf-8")), repo, base)
+    card = prepare(item, json.loads(path.read_text(encoding="utf-8")), repo, base)
+    card["sample_inputs"] = sample_inputs(card, ROOT)
+    return card
 
 
 def index_lines(tasks):
@@ -120,6 +167,11 @@ def index_lines(tasks):
 
 def render(card):
     fields = "".join(f"<li>{escape(text)}</li>" for text in card["inputs"])
+    samples = "".join(
+        f'<li><a href="{escape(r["url"])}"><code>{escape(r["source"])}</code></a>'
+        f' → <code>{escape(r["target"])}</code>{" (optional)" if not r["required"] else ""}'
+        f'<p>{escape(r["note"])}</p></li>' for r in card["sample_inputs"]["files"]
+    )
     version = card["version_check"]
     install = card["release_install"]
     parts = []
@@ -161,6 +213,10 @@ The package manager may fetch dependencies.</p>
 Stop if the field is missing or different.</p>
 </details>
 {alternative}
+<details class="samples"><summary>Prepare the example files</summary>
+<p>Use synthetic inputs from <code>{escape(card["cwd"])}</code>. Work with fresh copies.
+Each SHA-256 in the JSON guide covers the source file before preparation.</p>
+<ul>{samples}</ul></details>
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>{escape(card["cwd"])}</code>. {escape(card["instructions"])}</p>
 <p>For an installed package, check which installation your shell uses before opening your files.</p>

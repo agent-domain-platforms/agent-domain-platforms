@@ -1,0 +1,19 @@
+{
+  "domain": "packaging",
+  "inputs": [
+    {
+      "source": "examples/label.svg",
+      "target": "refill-label.svg",
+      "mode": "copy",
+      "required": true,
+      "note": "Copy this editable 100 × 120 mm SVG unchanged as refill-label.svg. Keep its object IDs and use the matching synthetic ApprovalSpec."
+    },
+    {
+      "source": "examples/approval.json",
+      "target": "refill-approval.json",
+      "mode": "copy",
+      "required": true,
+      "note": "Copy this ApprovalSpec unchanged as refill-approval.json and pair it with examples/label.svg. Stop if the canvas or declared object IDs belong to a different label."
+    }
+  ]
+}

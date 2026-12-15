@@ -222,6 +222,46 @@ class FirstChecks(unittest.TestCase):
                 self.assertTrue((ROOT / "integrations" / slug).is_dir())
         self.assertEqual(first_checks.setup_ref("v1.2.3"), "v1.2.3")
 
+    def test_sample_inputs_are_local_and_complete(self):
+        catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
+        for task in catalog["tasks"]:
+            card = task["first_check"]
+            with self.subTest(domain=task["domain"]):
+                samples = card["sample_inputs"]
+                self.assertEqual(samples["relative_to"], card["cwd"])
+                self.assertTrue(samples["synthetic"])
+                page = (ROOT / "site/tasks" / task["domain"] / "index.html").read_text(encoding="utf-8")
+                for row in samples["files"]:
+                    source = ROOT / card["cwd"] / row["source"]
+                    self.assertEqual(row["sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
+                    self.assertIn(row["url"], page)
+                    self.assertIn(row["target"], page)
+                    self.assertIn("/blob/" + card["release_tag"] + "/", row["url"])
+                spec = {"domain": card["domain"], "inputs": samples["files"]}
+                broken = copy.deepcopy(spec)
+                broken["inputs"].pop()
+                with self.assertRaises(ValueError):
+                    first_checks.sample_inputs(card, ROOT, broken)
+                for key, value in (("source", "../README.md"), ("mode", "run"),
+                                   ("target", "wrong-input.json"), ("required", "true")):
+                    broken = copy.deepcopy(spec)
+                    broken["inputs"][0][key] = value
+                    with self.assertRaises(ValueError):
+                        first_checks.sample_inputs(card, ROOT, broken)
+
+    def test_companion_inputs_keep_their_roles(self):
+        def inputs(domain):
+            card = json.loads((ROOT / "site/tasks" / domain / "first-check.json").read_bytes())
+            return {r["target"]: r for r in card["sample_inputs"]["files"]}
+        subs = inputs("subtitles")
+        for lang in ("ko", "en"):
+            self.assertEqual(subs[f"interview.{lang}.srt"]["source"], f"examples/{lang}.srt")
+        self.assertEqual(inputs("lighting")["fixture-map.json"]["source"], "examples/mapping.json")
+        self.assertEqual(inputs("publishing")["catalog-table.request.json"]["mode"], "wrap")
+        self.assertEqual(inputs("stained-glass")["my-pattern.pdf"]["mode"], "generate")
+        self.assertNotIn("my-sandy-state.json", inputs("garment"))
+        self.assertFalse(inputs("quilting")["cutting-list.pdf"]["required"])
+
     def test_untrusted_release_install_is_rejected(self):
         for field, bad in (("filename", "../a.whl"), ("url", "https://example.org/a.whl"),
                            ("sha256", "0" * 63), ("size_bytes", 0)):

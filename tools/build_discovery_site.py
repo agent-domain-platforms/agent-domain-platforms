@@ -322,6 +322,9 @@ def write_task(platform, skill_ref):
             "limit": "Use literal SKU-A and SKU-B with approved 700 × 300 RGB PNGs. The CLI checks layout.",
         }
         links += f'<li><a href="{cards}#inputs">Check two product rows and their approved images</a></li>'
+    # Append the input map after all optional steps, just as the pinned snapshot does.
+    # The same file digest must verify a copy from either repository.
+    intake["sample_inputs"] = intake.pop("sample_inputs")
     write(f"tasks/{domain}/first-check.json", json_text(intake) + "\n")
     write(f"tasks/{domain}/result.json", json_text(evidence) + "\n")
     body = "\n".join(filter(None, (

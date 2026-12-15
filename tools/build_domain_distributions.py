@@ -9,11 +9,15 @@ import tarfile
 from pathlib import Path
 from urllib.parse import quote
 
+import first_checks
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / ".release-validation/unassisted-recovery/distributions"
 REPOSITORY = "https://github.com/agent-domain-platforms/agent-domain-platforms"
 RELEASE = "v0.1.0-alpha.9"
 GUIDES = "skills-v0.1.4"
+# Reviewed CLI and setup guidance. Package contents still come from RELEASE.
+CHECKS = "5eaaacf58e575ce589e3daa7192fdf0daaa77772"
 PINS = {
     RELEASE: "4b6ef1711a040f9af9815b120792714997d471dc",
     GUIDES: "179f7463e95366e89d1ffb6c6e530c9964080c50",
@@ -21,6 +25,8 @@ PINS = {
 DOMAINS = {
     "quilting": {
         "repo": "quilting-patterns",
+        "integration": "openpyxl-quilting",
+        "integration_title": "Compare an Excel cutting list with the accepted kit in openpyxl",
         "skill": "quilt-cutting-list",
         "title": "Check a quilt pattern cutting list and fabric yardage by size",
         "tag": RELEASE,
@@ -55,6 +61,8 @@ DOMAINS = {
     },
     "lighting": {
         "repo": "lighting-patch",
+        "integration": "pymvr-lighting",
+        "integration_title": "Match an MVR design to the handoff CSV with pymvr",
         "skill": "mvr-dmx-patch",
         "title": "Compare an MVR stage lighting design with a DMX patch CSV",
         "tag": RELEASE,
@@ -221,7 +229,7 @@ def worked_example(platform, config, task):
     }
 
 
-def readme(platform, config, release, skill_path, demo):
+def readme(platform, config, release, skill_path, demo, check):
     hints = platform["selection_hints"]
     docs = platform["readme"]
     capability = platform["capability"]
@@ -331,6 +339,19 @@ To work on your own inputs, use `{' '.join(local['cli_prefix'])} --help` and che
 {platform['name']} {platform['version']} is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo]({REPOSITORY}) and uses the same package and public release archives.
 
 [Input limits and commands]({docs}) · [Agent guide]({skill_path}) · [Machine-readable index](capabilities.json)
+
+## Check your inputs
+
+Use [first-check.json](first-check.json) to compare your files with this version's supported inputs.
+The [online guide]({check['url']}) also links to the release and examples.
+Before opening files, run the version check in the JSON guide. Stop if
+`{check['version_check']['json_pointer']}` is missing or differs from
+`{platform['version']}`.
+
+For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
+originals. Use fresh copies and review all conditions before running each command.
+
+{bullets([f"[{r['source']}]({source}/{r['source']}) → {r['target']}. " + ("" if r["required"] else "Optional. ") + r["note"] for r in check['sample_inputs']['files']])}
 
 ## Check the example offline
 
@@ -472,6 +493,29 @@ def materialize(output, platform, config, task):
         for path, content, executable in tracked_files(PINS[ref], *paths):
             write_file(destination, path, content, executable)
             files[path] = {"source_commit": PINS[ref], "source_path": path, "sha256": digest(content)}
+    check_path = f"site/tasks/{platform['domain']}/first-check.json"
+    check = json.loads(git("show", f"{CHECKS}:{check_path}"))
+    if (check["domain"] != platform["domain"] or check["cwd"] != source
+            or check["release_tag"] != tag or check["version"] != platform["version"]
+            or check["version_check"]["expected"] != platform["version"]
+            or check["version_check"]["argv"] != platform["capability_argv"]
+            or check["release_install"] != first_checks.release_install(platform, tag)):
+        raise ValueError(f"First check does not match the selected release for {source}")
+    check["sample_inputs"] = first_checks.sample_inputs(check, destination)
+    for row in check["sample_inputs"]["files"]:
+        item = files[f"{source}/{row['source']}"]
+        if item["sha256"] != row["sha256"] or item["source_commit"] != commit:
+            raise ValueError(f"Unexpected reference input in {source}")
+    check_bytes = json_bytes(check)
+    index["first_check"] = {"path": "first-check.json", "sha256": digest(check_bytes),
+                            "guide": check["url"], "version_check": check["version_check"]}
+    spec = f"docs/first-checks/inputs/{platform['domain']}.json"
+    manifest["first_check"] = {
+        "base_commit": CHECKS, "base_path": check_path,
+        "inputs_path": spec, "inputs_sha256": digest((ROOT / spec).read_bytes()),
+        "helper": "tools/first_checks.py",
+        "helper_sha256": digest(Path(first_checks.__file__).read_bytes().replace(b"\\r\\n", b"\\n")),
+    }
     for expected in required:
         if expected not in files:
             raise ValueError(f"Missing tagged file: {expected}")
@@ -479,7 +523,8 @@ def materialize(output, platform, config, task):
         if path not in files or files[path]["sha256"] != expected:
             raise ValueError(f"Example digest mismatch for {path}")
     for path, content in (
-        ("README.md", readme(platform, config, release, skill_path, demo)),
+        ("README.md", readme(platform, config, release, skill_path, demo, check)),
+        ("first-check.json", check_bytes),
         ("capabilities.json", json_bytes(index)),
     ):
         write_file(destination, path, content)

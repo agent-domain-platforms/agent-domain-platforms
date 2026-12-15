@@ -1,0 +1,12 @@
+{
+  "domain": "stained-glass",
+  "inputs": [
+    {
+      "source": "examples/pdf-preflight.py",
+      "target": "my-pattern.pdf",
+      "mode": "generate",
+      "required": true,
+      "note": "With approval, run the Python generator and its built-in check in the installed environment with a fresh directory argument. Copy the resulting straight-vector synthetic-panel.pdf as my-pattern.pdf for inspect-pdf."
+    }
+  ]
+}

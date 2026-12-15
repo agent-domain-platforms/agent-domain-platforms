@@ -112,5 +112,20 @@
     "blocked": "blocked",
     "writes_request_by_default": false,
     "limit": "Use literal SKU-A and SKU-B with approved 700 × 300 RGB PNGs. The CLI checks layout."
+  },
+  "sample_inputs": {
+    "relative_to": "packages/publishing",
+    "synthetic": true,
+    "files": [
+      {
+        "source": "src/agent_domain_publishing/resources/table-example.json",
+        "target": "catalog-table.request.json",
+        "mode": "wrap",
+        "required": true,
+        "note": "Create a new UTF-8 JSON object with operation_id set to preview-1 and profile set to catalog-table-a4@1. Put the entire fixture object under data to preserve schema_version 1, row order and the digit strings in price.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json",
+        "sha256": "1d2d9c466dd38f492da4f3a8d535bd8c9c3a12f87acab55b59fc920146c028be"
+      }
+    ]
   }
 }

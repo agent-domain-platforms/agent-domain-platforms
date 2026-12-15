@@ -1,0 +1,26 @@
+{
+  "domain": "lighting",
+  "inputs": [
+    {
+      "source": "examples/design.mvr",
+      "target": "venue-design.mvr",
+      "mode": "copy",
+      "required": true,
+      "note": "Copy the MVR 1.6 archive unchanged for import-mvr. It supplies the fixture UUIDs and design locations."
+    },
+    {
+      "source": "examples/field-ok.csv",
+      "target": "venue-patch.csv",
+      "mode": "copy",
+      "required": true,
+      "note": "Copy the UTF-8 field CSV unchanged for import-patch. The address and footprint are measured in DMX slots within one universe."
+    },
+    {
+      "source": "examples/mapping.json",
+      "target": "fixture-map.json",
+      "mode": "copy",
+      "required": true,
+      "note": "Keep the map for propose --mapping fixture-map.json after both imports. The sample's front-02 row has no UUID. Stop if a row cannot be matched to a unique MVR UUID."
+    }
+  ]
+}

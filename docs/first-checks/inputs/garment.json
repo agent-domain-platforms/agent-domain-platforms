@@ -1,0 +1,12 @@
+{
+  "domain": "garment",
+  "inputs": [
+    {
+      "source": "examples/sandy.json",
+      "target": "my-sandy.json",
+      "mode": "copy",
+      "required": true,
+      "note": "In a checkout, copy examples/sandy.json. In a consumer npm project, copy node_modules/agent-domain-garment/examples/sandy.json instead. Run the offline npm commands in the project with the installed package."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "domain": "weaving",
+  "inputs": [
+    {
+      "source": "examples/repeat-boundary.wif",
+      "target": "sampler-draft.wif",
+      "mode": "copy",
+      "required": true,
+      "note": "Copy this synthetic four-shaft WIF 1.1 file byte for byte as sampler-draft.wif for inspect and import. Stop on a version mismatch or CLI error and replace IMPORT_REF with result.ref from the successful import before verify."
+    }
+  ]
+}

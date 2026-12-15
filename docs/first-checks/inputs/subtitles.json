@@ -1,0 +1,26 @@
+{
+  "domain": "subtitles",
+  "inputs": [
+    {
+      "source": "examples/ko.srt",
+      "target": "interview.ko.srt",
+      "mode": "copy",
+      "required": true,
+      "note": "Copy the Korean UTF-8 SRT byte for byte for --ko. Use its original video clock and preserve its own cue numbering and line breaks."
+    },
+    {
+      "source": "examples/en.srt",
+      "target": "interview.en.srt",
+      "mode": "copy",
+      "required": true,
+      "note": "Copy the English UTF-8 SRT byte for byte for --en. The video clock must match the Korean track. Cue counts and cue boundaries may differ."
+    },
+    {
+      "source": "examples/cuts.json",
+      "target": "interview-cuts.json",
+      "mode": "copy",
+      "required": true,
+      "note": "Copy the deletion list byte for byte for --cuts. Its sorted, non-overlapping intervals use original-video milliseconds, with the start included and the end excluded."
+    }
+  ]
+}

@@ -93,5 +93,20 @@
   "inspect": "Confirm version 0.1.0a5 in the active environment. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
   "writes": "Prints a JSON report to stdout. The command preserves the PDF bytes and creates no project store.",
   "limit": "Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.",
-  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+  "sample_inputs": {
+    "relative_to": "packages/stained-glass",
+    "synthetic": true,
+    "files": [
+      {
+        "source": "examples/pdf-preflight.py",
+        "target": "my-pattern.pdf",
+        "mode": "generate",
+        "required": true,
+        "note": "With approval, run the Python generator and its built-in check in the installed environment with a fresh directory argument. Copy the resulting straight-vector synthetic-panel.pdf as my-pattern.pdf for inspect-pdf.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py",
+        "sha256": "159fe825125ce8421bc2cae310ab9f2bd57706ebe04672c79dea6e9b67ddfff9"
+      }
+    ]
+  }
 }

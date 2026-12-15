@@ -1,0 +1,19 @@
+{
+  "domain": "quilting",
+  "inputs": [
+    {
+      "source": "examples/valid-original.json",
+      "target": "quilt-pattern.json",
+      "mode": "copy",
+      "required": true,
+      "note": "Copy this two-size pattern byte for byte. Its dimensions are integer eighth-inches, and it serves as the reference for both commands."
+    },
+    {
+      "source": "examples/cuts-pipe.pdf",
+      "target": "cutting-list.pdf",
+      "mode": "copy",
+      "required": false,
+      "note": "Copy this upright text PDF only for the optional PDF review. It uses inch labels and explicit size IDs, and requires the installed quilting CLI with the PDF extra (.[pdf])."
+    }
+  ]
+}
