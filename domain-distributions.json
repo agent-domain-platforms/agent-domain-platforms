@@ -13,7 +13,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/publishing"
       },
-      "description": "Generate a Typst PDF catalog with a fixed four-column A4 table. The linked CSV example preserves leading zeros in product IDs and prices. Track rows across pages or check approved text and images on two product cards.",
+      "description": "Generate a Typst PDF catalog with a fixed four-column A4 table or two product cards. Check text overflow and approved images. The CSV example keeps leading zeros in product IDs and prices and tracks rows across page breaks.",
       "topics": [
         "pdf",
         "pdf-generation",
@@ -37,7 +37,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/weaving"
       },
-      "description": "Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.",
+      "description": "Edit threading and treadling in four- or eight-shaft WIF weaving drafts. Preserve metadata and colors, inspect the drawdown, and check for long floats across a repeat boundary. Use the Python CLI to search for treadling changes within a float limit.",
       "topics": [
         "weaving",
         "wif",
@@ -60,7 +60,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/garment"
       },
-      "description": "Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
+      "description": "Redraft a FreeSewing Sandy half-circle skirt pattern and export SVG. Check seam lengths at the waistband, adjust band height while keeping the same total length, and validate three sizes.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",
@@ -86,7 +86,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/packaging"
       },
-      "description": "Edit approved SVG label copy and decode the EAN-13 barcode in the rendered PDF. Check actual text bounds, minimum font size and barcode quiet zones. Compare two SKU variants with separate approvals.",
+      "description": "Edit SVG label copy and check text bounds, font size and barcode quiet zones in the PDF. A PyMuPDF and ZXing-C++ example verifies the rendered EAN-13 (EAN13) barcode. Compare two SKU variants with separate approvals.",
       "topics": [
         "packaging",
         "svg",
@@ -112,7 +112,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/stained-glass"
       },
-      "description": "The adp-stained-glass CLI (agent-domain-stained-glass) edits a stained glass panel in millimetres. Move a shared seam, check material area limits and inspect SVG and verify DXF with ezdxf. Split rectangular pieces and inspect straight paths, open ends and scale in vector PDF patterns.",
+      "description": "Use adp-stained-glass (agent-domain-stained-glass) to edit a two-piece stained glass panel in millimetres. Move a shared seam, check material area limits and export SVG and DXF. Verify DXF with ezdxf. Split rectangular pieces and inspect straight paths, open ends and scale in a vector PDF pattern.",
       "topics": [
         "stained-glass",
         "svg",
@@ -135,7 +135,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/quilting"
       },
-      "description": "Quilt yardage calculator and pattern audit for a rectangular grid around a fixed center panel. Check the cutting list, fabric purchases and block counts. Resize one grid and preserve the other size. Review cutting rows from a text PDF.",
+      "description": "Quilt yardage calculator for estimating fabric requirements from a rectangular grid with a fixed center panel. Resize one pattern size independently and check the cutting list, block counts and purchases. Review cutting rows from a text PDF. The Excel example checks saved cuts with openpyxl.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",
@@ -160,7 +160,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/subtitles"
       },
-      "description": "Retime Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks and check timing drift.",
+      "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks cue timing and drift.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",
@@ -189,7 +189,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/lighting"
       },
-      "description": "Detect DMX overlap and address collisions between fixtures. Compare an MVR lighting design with a patch CSV offline, match fixtures by UUID or explicit mapping, read grandMA3 Patch2PDF and check single-break GDTF footprints.",
+      "description": "Detect DMX overlap and address collisions. Compare an MVR lighting design with a patch CSV offline, read grandMA3 Patch2PDF and check single-break GDTF footprints. Match fixtures by UUID or explicit mapping. The pymvr example checks a saved CSV by UUID.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",

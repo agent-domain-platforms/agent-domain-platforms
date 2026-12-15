@@ -1,6 +1,7 @@
 """Check the public first-use instructions without invoking user commands."""
 import copy
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -8,6 +9,7 @@ import sys
 import tempfile
 import unittest
 
+import check_skill
 import first_checks
 import observed_checks
 import selection_guide
@@ -19,6 +21,53 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_skill_manifest_and_independent_references(self):
+        catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
+        self.assertEqual(catalog["skill_check"]["sha256"],
+                         hashlib.sha256((ROOT / "tools/check_skill.py").read_bytes()).hexdigest())
+        index = ROOT / "organization-site/.well-known/agent-skills/index.json"
+        served = {s["name"]: s["digest"] for s in json.loads(index.read_bytes())["skills"]}
+        for task in catalog["tasks"]:
+            domain = task["domain"]
+            with self.subTest(domain=domain):
+                ref = check_skill.reference(domain)
+                path = f"skills/{ref['name']}/SKILL.md"
+                source = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+                # CI has the full tag history. A regenerated hash must also match
+                # the pinned release, even if both generated indexes were edited.
+                if (ROOT / ".git").exists():
+                    pinned = subprocess.check_output(
+                        ["git", "show", f"{ref['reference']}:{path}"], cwd=ROOT)
+                    self.assertEqual(source, pinned)
+                self.assertEqual(check_skill.compare(io.BytesIO(source), ref["sha256"]), "match")
+                self.assertEqual(check_skill.compare(io.BytesIO(source + b" "), ref["sha256"]), "mismatch")
+                self.assertEqual(served.pop(ref["name"]), "sha256:" + ref["sha256"])
+                self.assertEqual(ref["source"], "https://raw.githubusercontent.com/agent-domain-platforms/"
+                                 f"agent-domain-platforms/{ref['reference']}/{path}")
+                page = (ROOT / "site/tasks" / domain / "index.html").read_text(encoding="utf-8")
+                self.assertIn(ref["sha256"], page)
+                self.assertIn(ref["source"], page)
+        self.assertFalse(served)
+
+    def test_skill_checker_reports_only_reference_data(self):
+        cmd = [sys.executable, "-I", "-B", str(ROOT / "tools/check_skill.py")]
+        for data, status, rc in [(b"", "invalid_input", 2),
+                                 (b"not-the-guide" * 100000, "invalid_input", 2),
+                                 (b"not-the-guide", "mismatch", 1)]:
+            p = subprocess.run(cmd + ["weaving", "--file", "-"], input=data, capture_output=True)
+            self.assertEqual((json.loads(p.stdout)["status"], p.returncode), (status, rc))
+            self.assertNotIn(b"not-the-guide", p.stdout + p.stderr)
+        p = subprocess.run(cmd + ["unknown"], capture_output=True)
+        self.assertEqual((json.loads(p.stdout), p.returncode), ({"status": "reference_unavailable"}, 2))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "SKILL.md"
+            path.write_bytes((ROOT / "skills/wif-weaving/SKILL.md").read_bytes().replace(b"\r\n", b"\n"))
+            p = subprocess.run(cmd + ["weaving", "--file", str(path)], capture_output=True)
+            self.assertEqual((json.loads(p.stdout)["status"], p.returncode), ("match", 0))
+            p = subprocess.run(cmd + ["quilting", "--file", str(path)], capture_output=True)
+            self.assertEqual((json.loads(p.stdout)["status"], p.returncode), ("mismatch", 1))
+            self.assertNotIn(str(path).encode(), p.stdout + p.stderr)
+
     def test_task_search_and_local_reporting_paths(self):
         catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
         report = catalog["optional_feedback"]["local_report"]
@@ -72,6 +121,7 @@ class FirstChecks(unittest.TestCase):
                 self.assertEqual(item["guide"], task["url"])
                 self.assertEqual(item["package"], task["name"])
                 self.assertEqual(item["skill_url"], task["optional_agent_skill"]["url"])
+                self.assertEqual(item["skill_sha256"], task["optional_agent_skill"]["sha256"])
                 recipe = task["integration_example"]
                 self.assertEqual(item["integration"], {k: recipe[k] for k in ("url", "mode")})
                 self.assertTrue(recipe["url"].startswith(base + "integrations/"))

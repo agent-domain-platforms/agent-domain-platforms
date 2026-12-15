@@ -3,11 +3,17 @@
   "name": "agent-domain-platforms",
   "status": "experimental-alpha",
   "source_capability_index_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
+  "skill_check": {
+    "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/check_skill.py",
+    "sha256": "83769abdaf4668a53109a81cad664a2100c2ae6bae8c4b6a01a9dfe038c3a659",
+    "guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-a-skill-from-a-directory",
+    "scope": "Offline byte comparison against a trusted checkout. No installation or upload."
+  },
   "repository_catalog": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/catalog.json",
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "80c751bb35529fbd4f72f9ed9a2f552877d8e5ecdf1febe8bb6c29da6db34d12"
+    "sha256": "ed7367212ad4d9e3be7ecae8203ebb867ee78172c13d19eefb01fb0259e4ecff"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -336,6 +342,8 @@
         "name": "pdf-product-cards",
         "reference": "skills-v0.1.4",
         "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/pdf-product-cards/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/pdf-product-cards/SKILL.md",
+        "sha256": "e5e44339a567a5b1fde5613281f6048b0864477d25ef5ae46477189d3dcbae34",
         "search": "gh skill search product-cards",
         "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.4",
         "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.4 --agent codex --scope project"
@@ -374,7 +382,7 @@
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
           "path": "packages/publishing"
         },
-        "description": "Generate a Typst PDF catalog with a fixed four-column A4 table. The linked CSV example preserves leading zeros in product IDs and prices. Track rows across pages or check approved text and images on two product cards.",
+        "description": "Generate a Typst PDF catalog with a fixed four-column A4 table or two product cards. Check text overflow and approved images. The CSV example keeps leading zeros in product IDs and prices and tracks rows across page breaks.",
         "topics": [
           "pdf",
           "pdf-generation",
@@ -740,6 +748,8 @@
         "name": "wif-weaving",
         "reference": "skills-v0.1.4",
         "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/wif-weaving/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/wif-weaving/SKILL.md",
+        "sha256": "17b8d9e0bd1f910496627ad8cd7c82c25a53c7a7f963661a94421f37622629e2",
         "search": "gh skill search wif",
         "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.4",
         "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.4 --agent codex --scope project"
@@ -777,7 +787,7 @@
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
           "path": "packages/weaving"
         },
-        "description": "Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.",
+        "description": "Edit threading and treadling in four- or eight-shaft WIF weaving drafts. Preserve metadata and colors, inspect the drawdown, and check for long floats across a repeat boundary. Use the Python CLI to search for treadling changes within a float limit.",
         "topics": [
           "weaving",
           "wif",
@@ -1173,6 +1183,8 @@
         "name": "freesewing-sandy-pattern",
         "reference": "skills-v0.1.4",
         "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/freesewing-sandy-pattern/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/freesewing-sandy-pattern/SKILL.md",
+        "sha256": "508698a2dd8663a2b485d1aab6e009bb5e0b163394f09f3b6a3a77805455edd8",
         "search": "gh skill search sandy",
         "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.4",
         "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.4 --agent codex --scope project"
@@ -1210,7 +1222,7 @@
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
           "path": "packages/garment"
         },
-        "description": "Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
+        "description": "Redraft a FreeSewing Sandy half-circle skirt pattern and export SVG. Check seam lengths at the waistband, adjust band height while keeping the same total length, and validate three sizes.",
         "topics": [
           "agent-domain-platforms",
           "agent-skills",
@@ -1515,6 +1527,8 @@
         "name": "ean13-label-editing",
         "reference": "skills-v0.1.4",
         "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/ean13-label-editing/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/ean13-label-editing/SKILL.md",
+        "sha256": "1ea652ff670856e3c29003bcdb2c48de3e0b40e0e705c57c84a93f58984b52cf",
         "search": "gh skill search ean13",
         "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.4",
         "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.4 --agent codex --scope project"
@@ -1553,7 +1567,7 @@
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
           "path": "packages/packaging"
         },
-        "description": "Edit approved SVG label copy and decode the EAN-13 barcode in the rendered PDF. Check actual text bounds, minimum font size and barcode quiet zones. Compare two SKU variants with separate approvals.",
+        "description": "Edit SVG label copy and check text bounds, font size and barcode quiet zones in the PDF. A PyMuPDF and ZXing-C++ example verifies the rendered EAN-13 (EAN13) barcode. Compare two SKU variants with separate approvals.",
         "topics": [
           "packaging",
           "svg",
@@ -1834,6 +1848,8 @@
         "name": "stained-glass-panels",
         "reference": "skills-v0.1.4",
         "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/stained-glass-panels/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/stained-glass-panels/SKILL.md",
+        "sha256": "01adf646f6c9a5a996baa11facfcb9d7ca30b91a69a3d93044ca49bdc409bed7",
         "search": "gh skill search stained-glass",
         "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.4",
         "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.4 --agent codex --scope project"
@@ -1872,7 +1888,7 @@
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
           "path": "packages/stained-glass"
         },
-        "description": "The adp-stained-glass CLI (agent-domain-stained-glass) edits a stained glass panel in millimetres. Move a shared seam, check material area limits and inspect SVG and verify DXF with ezdxf. Split rectangular pieces and inspect straight paths, open ends and scale in vector PDF patterns.",
+        "description": "Use adp-stained-glass (agent-domain-stained-glass) to edit a two-piece stained glass panel in millimetres. Move a shared seam, check material area limits and export SVG and DXF. Verify DXF with ezdxf. Split rectangular pieces and inspect straight paths, open ends and scale in a vector PDF pattern.",
         "topics": [
           "stained-glass",
           "svg",
@@ -2167,6 +2183,8 @@
         "name": "quilt-cutting-list",
         "reference": "skills-v0.1.4",
         "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/quilt-cutting-list/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/quilt-cutting-list/SKILL.md",
+        "sha256": "cadfbd26b043c80ade1cff02d7b146467b297aebf6319d8544bc6ea62ac9e4c7",
         "search": "gh skill search quilt-cutting-list",
         "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.4",
         "install": "gh skill install agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.4 --agent codex --scope project"
@@ -2204,7 +2222,7 @@
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
           "path": "packages/quilting"
         },
-        "description": "Quilt yardage calculator and pattern audit for a rectangular grid around a fixed center panel. Check the cutting list, fabric purchases and block counts. Resize one grid and preserve the other size. Review cutting rows from a text PDF.",
+        "description": "Quilt yardage calculator for estimating fabric requirements from a rectangular grid with a fixed center panel. Resize one pattern size independently and check the cutting list, block counts and purchases. Review cutting rows from a text PDF. The Excel example checks saved cuts with openpyxl.",
         "topics": [
           "agent-domain-platforms",
           "agent-skills",
@@ -2576,6 +2594,8 @@
         "name": "retime-srt-cuts",
         "reference": "skills-v0.1.4",
         "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/retime-srt-cuts/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/retime-srt-cuts/SKILL.md",
+        "sha256": "2077952ec0e605f1378aedd8df2bc17ef3b18ab0c9dfa1c0220bdfb4d4dd9123",
         "search": "gh skill search retime-srt-cuts",
         "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.4",
         "install": "gh skill install agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.4 --agent codex --scope project"
@@ -2614,7 +2634,7 @@
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
           "path": "packages/subtitles"
         },
-        "description": "Retime Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks and check timing drift.",
+        "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks cue timing and drift.",
         "topics": [
           "agent-domain-platforms",
           "agent-skills",
@@ -2977,6 +2997,8 @@
         "name": "mvr-dmx-patch",
         "reference": "skills-v0.1.4",
         "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/mvr-dmx-patch/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/mvr-dmx-patch/SKILL.md",
+        "sha256": "44e731dbab961eb93cbc838ea1e46327382de63da42877f234d2c089589e3eb6",
         "search": "gh skill search mvr-dmx-patch",
         "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.4",
         "install": "gh skill install agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.4 --agent codex --scope project"
@@ -3014,7 +3036,7 @@
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
           "path": "packages/lighting"
         },
-        "description": "Detect DMX overlap and address collisions between fixtures. Compare an MVR lighting design with a patch CSV offline, match fixtures by UUID or explicit mapping, read grandMA3 Patch2PDF and check single-break GDTF footprints.",
+        "description": "Detect DMX overlap and address collisions. Compare an MVR lighting design with a patch CSV offline, read grandMA3 Patch2PDF and check single-break GDTF footprints. Match fixtures by UUID or explicit mapping. The pymvr example checks a saved CSV by UUID.",
         "topics": [
           "agent-domain-platforms",
           "agent-skills",

@@ -62,6 +62,7 @@ def build(entries, outputs, base):
             **{k: row[k] for k in TEXT[:3]},
             "guide": task["url"],
             "skill_url": task["optional_agent_skill"]["url"],
+            "skill_sha256": task["optional_agent_skill"]["sha256"],
             "integration": {k: task["integration_example"][k] for k in ("url", "mode")},
             "first_check": {"url": base + first, "sha256": sha256(outputs[first]).hexdigest()},
             "example": {

@@ -134,6 +134,11 @@ adp-stained-glass capabilities
 <h2 id="skill">Optional agent skill</h2>
 <p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/stained-glass-panels/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
+<details><summary>Check a copy from another directory</summary>
+<p>Compare the SHA-256 of the unmodified SKILL.md file with the
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/stained-glass-panels/SKILL.md">pinned source</a> at <code>skills-v0.1.4</code>.
+If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
+<pre><code>01adf646f6c9a5a996baa11facfcb9d7ca30b91a69a3d93044ca49bdc409bed7</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 stained glass seam
 gh skill preview agent-domain-platforms/stained-glass-design stained-glass-panels@9ddcfc7db86d01a9669f689452f7dc0813aa80ce</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.

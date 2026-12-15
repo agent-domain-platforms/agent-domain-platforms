@@ -130,6 +130,11 @@ adp-packaging describe
 <h2 id="skill">Optional agent skill</h2>
 <p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/ean13-label-editing/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
+<details><summary>Check a copy from another directory</summary>
+<p>Compare the SHA-256 of the unmodified SKILL.md file with the
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/ean13-label-editing/SKILL.md">pinned source</a> at <code>skills-v0.1.4</code>.
+If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
+<pre><code>1ea652ff670856e3c29003bcdb2c48de3e0b40e0e705c57c84a93f58984b52cf</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 barcode quiet zone
 gh skill preview agent-domain-platforms/packaging-labels ean13-label-editing@eb75f3925732ce58da3abb319ecd4971195a408d</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.

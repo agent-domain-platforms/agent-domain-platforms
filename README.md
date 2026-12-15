@@ -8,6 +8,8 @@ Open-source libraries for quilt pattern audits, multilingual subtitle retiming, 
 
 [Find a repository by task](docs/discovery.md#search-without-a-project-name) if a Skill search misses it. The [local report helper](docs/workflow-report.md) prepares a short note for a single command or a blocker without uploading data.
 
+[Check a cached Skill](docs/discovery.md#check-a-skill-from-a-directory) against this checkout before relying on a directory listing. You can compare the raw file offline without installing it.
+
 [Report a workflow result or blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml) for any package. Reports are optional and public. Omit private data and raw CLI output. Agents need user permission before posting.
 
 [Experimental feature roadmap (한국어)](docs/experimental-roadmap.ko.md) describes planned extensions; it does not add supported capabilities to the current release.

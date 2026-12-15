@@ -67,6 +67,19 @@ Have files ready? Use the [first checks for local files](first-checks/README.md)
 | [agent-domain-subtitles](../packages/subtitles/README.md) | `0.1.0a3` | Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review | Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches |
 | [agent-domain-lighting](../packages/lighting/README.md) | `0.1.0a2` | Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping | Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps |
 
+## Check a Skill from a directory
+
+An external directory can still describe an older release. To compare a cached file, use a trusted, up-to-date checkout of this project. From the checkout root, inspect the reference, then check the original file without installing or running the Skill.
+
+```sh
+python -I -B tools/check_skill.py weaving
+python -I -B tools/check_skill.py weaving --file path/to/SKILL.md
+```
+
+The first command reports the reference only. With a file, `match` (exit 0) means the bytes match the guide pinned by this checkout. `mismatch` (exit 1) can indicate an older version, a different guide, or changed line endings. An unavailable reference or invalid input exits 2. Use the raw file, up to 1 MiB, rather than rendered HTML. The checker reads local data and sends nothing. A match cannot establish that the package is installed, current or safe to run.
+
+Without a checkout, compare the SHA-256 of the original file with `skill_sha256` in the [selection index](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json). Look up the same domain in the [catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json). If the hashes differ, review `optional_agent_skill.raw_url` and check the input limits before choosing a version. The Skill tag and package version identify different artifacts.
+
 ## Search without a project name
 
 Try a small set of task words. A repository search can find a tool even if its Skill is missing from GitHub code search. Pass the words as separate arguments to GitHub CLI. The `agent-skills` topic narrows the results to repositories that advertise Skills. Remove it to compare a broader set of tools.

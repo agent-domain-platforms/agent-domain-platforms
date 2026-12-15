@@ -153,6 +153,13 @@ python tools/try_workflow.py subtitles --verify trial-subtitles
 </tr>
 </tbody>
 </table>
+<h2>Check a Skill from a directory</h2>
+<p>An external directory can still describe an older release. To compare a cached file, use a trusted, up-to-date checkout of this project. From the checkout root, inspect the reference, then check the original file without installing or running the Skill.</p>
+<pre><code class="language-sh">python -I -B tools/check_skill.py weaving
+python -I -B tools/check_skill.py weaving --file path/to/SKILL.md
+</code></pre>
+<p>The first command reports the reference only. With a file, <code>match</code> (exit 0) means the bytes match the guide pinned by this checkout. <code>mismatch</code> (exit 1) can indicate an older version, a different guide, or changed line endings. An unavailable reference or invalid input exits 2. Use the raw file, up to 1 MiB, rather than rendered HTML. The checker reads local data and sends nothing. A match cannot establish that the package is installed, current or safe to run.</p>
+<p>Without a checkout, compare the SHA-256 of the original file with <code>skill_sha256</code> in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json">selection index</a>. Look up the same domain in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">catalog</a>. If the hashes differ, review <code>optional_agent_skill.raw_url</code> and check the input limits before choosing a version. The Skill tag and package version identify different artifacts.</p>
 <h2>Search without a project name</h2>
 <p>Try a small set of task words. A repository search can find a tool even if its Skill is missing from GitHub code search. Pass the words as separate arguments to GitHub CLI. The <code>agent-skills</code> topic narrows the results to repositories that advertise Skills. Remove it to compare a broader set of tools.</p>
 <pre><code class="language-sh">gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog

@@ -144,10 +144,14 @@ def page(title, description, url, content, relative_root, app=None, language="en
 
 def skill_data(domain, ref):
     name, term = SKILLS[domain]
+    path = f"skills/{name}/SKILL.md"
+    content = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
     return {
         "name": name,
         "reference": ref,
-        "url": github_file(f"skills/{name}/SKILL.md", ref),
+        "url": github_file(path, ref),
+        "raw_url": f"https://raw.githubusercontent.com/{OWNER_REPO}/{ref}/{path}",
+        "sha256": hashlib.sha256(content).hexdigest(),
         "search": f"gh skill search {term}",
         "preview": f"gh skill preview {OWNER_REPO} {name}@{ref}",
         "install": f"gh skill install {OWNER_REPO} {name}@{ref} --agent codex --scope project",
@@ -190,6 +194,11 @@ def skill_section(skill, commands):
 <h2 id="skill">Optional agent skill</h2>
 <p>Try a <a href="{escape(skill['url'])}">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
+<details><summary>Check a copy from another directory</summary>
+<p>Compare the SHA-256 of the unmodified SKILL.md file with the
+<a href="{escape(skill['raw_url'])}">pinned source</a> at <code>{escape(skill['reference'])}</code>.
+If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
+<pre><code>{skill['sha256']}</code></pre></details>
 <pre><code>{escape(search)}
 {escape(preview)}</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
@@ -571,6 +580,12 @@ def write_indexes(index, entries, integrations):
         "name": index["name"],
         "status": index["status"],
         "source_capability_index_url": INDEX,
+        "skill_check": {
+            "script": github_file("tools/check_skill.py"),
+            "sha256": hashlib.sha256((ROOT / "tools/check_skill.py").read_bytes()).hexdigest(),
+            "guide": github_file("docs/discovery.md") + "#check-a-skill-from-a-directory",
+            "scope": "Offline byte comparison against a trusted checkout. No installation or upload.",
+        },
         "repository_catalog": RAW_SITE + "catalog.json",
         "selection": {"url": BASE + "selection.json", "repository_copy": RAW_SITE + "selection.json",
                       "sha256": hashlib.sha256(OUTPUTS["selection.json"]).hexdigest()},
@@ -615,6 +630,9 @@ def write_indexes(index, entries, integrations):
         *(f"- [{entry['title']}]({entry['url']}) · [GitHub guide]({entry['repository_guide']})" for entry in entries),
         "",
         "## Find a repository by task",
+        "",
+        "Before using a cached Skill, compare the original SKILL.md bytes to skill_sha256 in selection.json. "
+        "Open optional_agent_skill.raw_url in catalog.json if they differ.",
         "",
         "Try separate keywords when Skill search misses a guide. Check the repository and its supported inputs.",
         *(f"- {entry['domain']}: `{' '.join(entry['discovery']['search_argv'])}`" for entry in entries),

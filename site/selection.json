@@ -12,6 +12,7 @@
       "check_before_accepting": "Confirm version 0.1.0a5, Typst 0.15.1 and pinned Noto Sans KR, then require validate to return passed as true for the exact candidate.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
       "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/pdf-product-cards/SKILL.md",
+      "skill_sha256": "e5e44339a567a5b1fde5613281f6048b0864477d25ef5ae46477189d3dcbae34",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
         "mode": "package_workflow"
@@ -38,6 +39,7 @@
       "check_before_accepting": "After inspect succeeds, compare result.domain.ends with the sum of the entered bout counts and treat equality as a check of the total only.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
       "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/wif-weaving/SKILL.md",
+      "skill_sha256": "17b8d9e0bd1f910496627ad8cd7c82c25a53c7a7f963661a94421f37622629e2",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
         "mode": "package_workflow"
@@ -64,6 +66,7 @@
       "check_before_accepting": "Compare the unfolded skirt stitching arc with the waistband attachment and require passing validation tied to the current candidate and artifact.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/",
       "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/freesewing-sandy-pattern/SKILL.md",
+      "skill_sha256": "508698a2dd8663a2b485d1aab6e009bb5e0b163394f09f3b6a3a77805455edd8",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
         "mode": "package_workflow"
@@ -90,6 +93,7 @@
       "check_before_accepting": "Require validate result.status=pass for the exact PDF and revision, with glyph ink inside the safe area, any approved font floor met, and matching EAN-13.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
       "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/ean13-label-editing/SKILL.md",
+      "skill_sha256": "1ea652ff670856e3c29003bcdb2c48de3e0b40e0e705c57c84a93f58984b52cf",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
         "mode": "package_workflow"
@@ -116,6 +120,7 @@
       "check_before_accepting": "Require result.valid=true for the exact candidate with every intended area cap, even if the validate command exits successfully.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/",
       "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/stained-glass-panels/SKILL.md",
+      "skill_sha256": "01adf646f6c9a5a996baa11facfcb9d7ca30b91a69a3d93044ca49bdc409bed7",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
         "mode": "package_workflow"
@@ -142,6 +147,7 @@
       "check_before_accepting": "Check audit or candidate validation for valid=true. Stop if grid_invalid prevents centering and distinguish rounded purchase length from cut length.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/",
       "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/quilt-cutting-list/SKILL.md",
+      "skill_sha256": "cadfbd26b043c80ade1cff02d7b146467b297aebf6319d8544bc6ea62ac9e4c7",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/openpyxl-quilting/",
         "mode": "sample_readback"
@@ -168,6 +174,7 @@
       "check_before_accepting": "Compare source and proposed times in result.rows, review every ID in result.pending, and commit only when validation returns result.valid as true.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
       "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/retime-srt-cuts/SKILL.md",
+      "skill_sha256": "2077952ec0e605f1378aedd8df2bc17ef3b18ab0c9dfa1c0220bdfb4d4dd9123",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
         "mode": "package_workflow"
@@ -194,6 +201,7 @@
       "check_before_accepting": "Use import-mvr --with-gdtf to check mode widths, then require valid to be true in the validate JSON before committing.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
       "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/mvr-dmx-patch/SKILL.md",
+      "skill_sha256": "44e731dbab961eb93cbc838ea1e46327382de63da42877f234d2c089589e3eb6",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymvr-lighting/",
         "mode": "sample_readback"
