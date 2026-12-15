@@ -1,5 +1,9 @@
 # Agent Domain Platform · Weaving
 
+Repository release `v0.1.0-alpha.9` ships Python package `agent-domain-weaving` version `0.1.0a5`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+
+After [installing the pinned wheel](#install-and-build), run `adp-weaving --version` from that virtual environment. Stop unless the JSON has `ok: true`, `result.name: "agent-domain-weaving"`, and `result.version: "0.1.0a5"`.
+
 **First result with the [synthetic four-shaft WIF](examples/repeat-boundary.wif)**
 
 - Reassign warp end 3 to shaft 1. Check both faces with both axes repeated and a float limit of 3 crossings.
@@ -13,7 +17,7 @@ A local, composable weaving platform for external agents. An agent chooses which
 
 The platform design connects draft input and generation, editing and conversion, derived drawdown and float analysis, loom and production checks, and export with provenance. A Draft groups threading, tie-up, treadling, yarn and color information with a loom profile. Derived artifacts belong to a particular revision and policy. Individual operations can share this state across workflows.
 
-**Current scope (Python package `0.1.0a5`).** Four- and eight-shaft WIF drafts share the same revision, candidate, drawdown, verification, and export commands. The experimental `search` command ranks caller-specified treadling alternatives before editing. See the [release notes](release-notes.md) for version history and the bounded public search trial.
+Four- and eight-shaft WIF drafts share the same revision, candidate, drawdown, verification, and export commands. Experimental `search` ranks caller-specified treadling alternatives. The older `0.1.0a3` supports only the four-shaft profile and has no `search` command. [Older capability card](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json) · [Release notes](release-notes.md)
 
 ## Supported profile
 
@@ -29,7 +33,7 @@ The float report covers both faces and finite or repeated boundaries. The caller
 
 From `packages/weaving`, use CPython 3.10 or newer in a local virtual environment. The installed CLI uses the standard library only and runs offline. The examples use PowerShell 7.3 or newer. On POSIX, use `.venv/bin/python` and `.venv/bin/adp-weaving`.
 
-For a release install, locate the `agent_domain_weaving-0.1.0a5-py3-none-any.whl` asset in the release archive list. Check its filename and version against that release's manifest and compare the downloaded file's SHA-256 with the matching entry in `SHA256SUMS` before installing. You can also build the wheel from this checkout. [GitHub releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases)
+For the pinned release above, match the wheel filename and package version to its manifest, then compare the downloaded wheel's SHA-256 with the manifest and `SHA256SUMS`. Stop if any value differs. For another tag, use that tag's assets and expected package version together.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\agent_domain_weaving-0.1.0a5-py3-none-any.whl
