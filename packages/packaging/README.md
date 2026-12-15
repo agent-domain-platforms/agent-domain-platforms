@@ -54,6 +54,7 @@ On ordinary execution the exit status describes the command. `validate` can exit
 | `derive-sku --svg TEMPLATE --spec APPROVAL --sku ID` | Checks the requested SKU against its approval and creates one unconfirmed candidate in a fresh state. Returns SKU, template and spec hashes, baseline and candidate revisions, and changed object IDs. |
 | `inspect [--revision REV]` | Returns source objects, approval spec, active and committed revisions. Declared semantic fields include anchor position and effective `font_size_mm`. A historical revision remains inspectable. |
 | `patch --base-revision REV --field ID [--text TEXT] [--x MM] [--y MM] [--font-size-mm MM]` | Changes one declared copy field in the active revision and returns a candidate revision. Size is a finite, positive number in page millimetres after transforms. A size-only patch preserves the anchor and other objects. |
+| `compare-font-sizes --revision REV --field ID --font-size-mm MM [--font-size-mm MM ...] --out DIR` | Compares caller-supplied sizes in a development build. Writes a separate receipt and passing proof PDFs while leaving the job unchanged. |
 | `export --revision REV` | Renders the active candidate, or the committed revision when no candidate is active. Returns an artifact ID, SHA-256 and PDF path. |
 | `validate --revision REV --artifact PDF_ID` | Returns status, issues, and a validation reference bound to the exact source, PDF, and approval spec hashes. |
 | `commit --revision REV --validation CHECK_ID` | Promotes the active revision only if matching evidence passes and the PDF bytes still match. |
@@ -63,6 +64,32 @@ On ordinary execution the exit status describes the command. `validate` can exit
 An edit produces a new revision, so existing PDFs and validation results still refer to the prior revision. An abandoned or failed candidate cannot advance the committed revision. Repeating an operation with the same ID and normalized arguments returns its original result. Reusing an ID for different arguments returns `OPERATION_CONFLICT`. `STALE_REVISION`, `STALE_ARTIFACT`, and `STALE_VALIDATION` call for a fresh inspection and evidence tied to the current revision. If the export response or its materialized file is lost, replay the same export to redeliver the recorded bytes. `status` itself only reads the receipt. Keep the same state directory at the same path across runs. The SQLite state and PDF artifacts form one local job.
 
 Existing state, source revisions, and receipts remain readable. The alpha.4 validator is `basic-label-v1@0.1.0a4+quiet-zone.1`. To commit after upgrading, validate the current revision and its PDF with a new operation ID. Replaying an old validation retrieves its historical result, and a commit with that evidence returns `STALE_VALIDATION`.
+
+## Compare font sizes in a development build
+
+The pinned Alpha 9 wheel above predates `compare-font-sizes`. Build and install this checkout to try the command, and check that `describe` lists it. Each size uses the same stored revision, field, anchor, and approval specification. Pass 1 to 8 distinct positive sizes in effective page millimetres. A known historical revision works for comparison. Applying a size still requires an active revision.
+
+From the package directory in PowerShell, prepare the synthetic work order and stage its approved copy:
+
+```powershell
+$cli = (Get-Command adp-packaging -CommandType Application).Source
+New-Item -ItemType Directory label-fit-trial -ErrorAction Stop | Out-Null
+$spec = Get-Content -Raw examples/consumer/approval.json | ConvertFrom-Json
+($spec.copy | Where-Object id -eq 'product') | Add-Member -NotePropertyName min_font_size_mm -NotePropertyValue 4.25
+$spec | ConvertTo-Json -Depth 16 | Set-Content label-fit-trial/approval.json -Encoding utf8
+$state = 'label-fit-trial/state'
+$initial = & $cli --state $state init --svg examples/consumer/input-label.svg --spec label-fit-trial/approval.json --operation-id import | ConvertFrom-Json
+if (-not $initial.ok) { throw 'Label import failed' }
+$long = & $cli --state $state patch --base-revision $initial.result.revision --field product --text 'BOTANICAL HAND SOAP REFILL' --operation-id approved-copy | ConvertFrom-Json
+if (-not $long.ok) { throw 'Copy edit failed' }
+& $cli --state $state compare-font-sizes --revision $long.result.revision --field product --font-size-mm 5 --font-size-mm 4 --font-size-mm 4.25 --out label-fit-trial/proofs
+```
+
+Read `result.candidates` in request order. At 5 mm the line exceeds the safe area and reports `TEXT_UNSAFE`. At 4 mm it reports `FONT_TOO_SMALL`. At 4.25 mm the generated PDF passes and its rendered barcode decodes to `2345678901234`. Each result includes its verdict and issues. Rendered candidates include PDF observations and a digest. Passing rows also point to the retained PDF. A zero exit code means the run completed. Even a completed comparison can have no passing size.
+
+The command keeps the current candidate and confirmed revision in place. Its `comparison.json` and PDF proofs are stored in a directory separate from the job and carry `commit_eligible: false`. To apply a size, inspect the active revision, use `patch`, then `export` and `validate` through the job. Commit only if the job's validation passes and confirmation is requested. The command checks the supplied sizes for this profile and measures digital PDF output. It does not search unrequested sizes or certify physical print.
+
+After a lost response, repeat the same request with the same completed output directory. The command verifies the saved PDFs and returns the receipt. A different request or a missing or changed proof is rejected. For an incomplete directory, use a fresh output path.
 
 ## Alpha.4 CLI examples
 

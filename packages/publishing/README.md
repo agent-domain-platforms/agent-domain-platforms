@@ -60,6 +60,29 @@ Send `insert-row` with a complete `row` and optional `before_id`, or `edit-row` 
 
 This profile uses 11 whole, fixed-height rows per page, a repeated header and four fixed columns. It accepts 1–100 rows and preserves literal source values and order, including leading zeros in prices. Validation rejects overlong cells and text the PDF reader cannot match reliably. It cannot import existing PDF or Typst layouts, resize cells, accept images or convert card workspaces.
 
+## Plan edits from two CSV snapshots
+
+The `plan-table-edits` command is available in this source checkout. Install the checkout to try it. Convert the previous and revised CSV with the [four-column CSV example](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/README.md). Initialize the workspace from the previous table if it is new. Put the two converted `data` objects in `plan.json` and use the current `head_revision_id` from `inspect` as the base.
+
+```json
+{
+  "operation_id": "plan-007",
+  "base_revision_id": "<head_revision_id>",
+  "before": {"schema_version": 1, "rows": [{"id": "007", "name": "Moss tray", "price": "002690", "spec": "250 ml"}]},
+  "after": {"schema_version": 1, "rows": [{"id": "007", "name": "Moss tray", "price": "000790", "spec": "250 ml"}]}
+}
+```
+
+```sh
+adp-publishing --state catalog-state plan-table-edits --request plan.json
+```
+
+The previous snapshot must match all data in the current committed revision. Both snapshots must contain the same unique IDs in the same order. The example proposes one changed cell with `edits: [{"row_id":"007","changes":{"price":"000790"}}]`. Empty `edits` means there is nothing to apply.
+
+For the first `edit-row` request, combine its proposed edit with a new operation ID and the plan's `reference.request_field` and `reference.id`. When applying several edits, take the next reference from each new candidate receipt. Validate the final candidate and use its passing validation to commit and export. The plan stores a receipt. It leaves the candidate list, current revision and existing PDFs intact.
+
+Duplicate IDs, added or removed IDs, and reordered IDs produce distinct error codes. Correct the snapshot and use a new operation ID. Exact retries return the stored plan. If the head has advanced, inspect it and plan again from the current data before staging an edit.
+
 ## Compare approved card alternatives
 
 Run the second example against the installed CLI. It probes two descriptions and two placements with a budget of three rendering attempts. The preferred text overflows in both placements, the fallback passes in the original placement, and the last combination remains unexecuted. The example selects the passing option, validates that exact candidate and exports the committed PDF.
@@ -81,6 +104,7 @@ Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request
 | `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, typed edit reference, card placements or committed table pagination |
 | `patch` | `base_revision_id` or `base_candidate_id`, plus `changes: [{sku, field, value}]` | New candidate ID, SHA-256 and typed edit reference, with placement retained |
 | `swap-slots` | `base_revision_id` or `base_candidate_id`, plus `slot_ids: ["card-A", "card-B"]` | New candidate ID, SHA-256, typed edit reference and exchanged placement |
+| `plan-table-edits` | Catalog table `base_revision_id`, `before` and `after` data objects | Ordered `edit-row` fragments, changed-cell count and typed base reference |
 | `validate` | `candidate_id` | Validation ID and policy, candidate SHA-256, pass/fail, diagnostics, checked pagination for tables and artifact reference on pass |
 | `commit` | `candidate_id`, `validation_id` | Revision ID, revision number, typed edit reference and artifact ID |
 | `export` | `revision_id` | PDF path in `exports/`, artifact ID and SHA-256 |

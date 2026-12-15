@@ -11,7 +11,7 @@ import re
 import sqlite3
 
 from . import wif
-from .state import Workspace, RequestError, encoded, failure, preflight, success
+from .state import Workspace, RequestError, encoded, failure, preflight, source_bytes, success
 
 
 class JsonParser(argparse.ArgumentParser):
@@ -31,6 +31,11 @@ def _parser():
     target.add_argument("--input", type=Path)
     target.add_argument("--ref")
     target.add_argument("--draft")
+
+    compare = commands.add_parser("compare-edits", help="check that a WIF export contains exactly the approved edits")
+    compare.add_argument("--original", type=Path, required=True)
+    compare.add_argument("--exported", type=Path, required=True)
+    compare.add_argument("--allowed-edits", required=True, help="JSON array of section, index and value objects")
 
     import_command = commands.add_parser("import", help="import as an immutable revision")
     import_command.add_argument("--input", type=Path, required=True)
@@ -118,6 +123,19 @@ def _parse_choices(source: str) -> dict:
     return choices
 
 
+def _parse_allowed_edits(source: str):
+    def unique_fields(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError("duplicate edit field")
+        return fields
+
+    try:
+        return json.loads(source, object_pairs_hook=unique_fields)
+    except (ValueError, RecursionError):
+        raise RequestError("INVALID_ALLOWED_EDITS", "Use a JSON array of edit objects with unique fields.") from None
+
+
 def _execute(args):
     if args.version:
         return success({"name": "agent-domain-weaving", "version": version("agent-domain-weaving"), "profile": wif.PROFILE_VERSION})
@@ -127,6 +145,10 @@ def _execute(args):
         raise RequestError("COMMAND_REQUIRED", "Choose a command. Use --help to see options.")
     if args.command == "inspect" and args.input is not None:
         return success(preflight(str(args.input)))
+    if args.command == "compare-edits":
+        edits = _parse_allowed_edits(args.allowed_edits)
+        original = wif.load(source_bytes(str(args.original)))
+        return success(wif.compare_edits(original, source_bytes(str(args.exported)), edits))
     if args.state is None:
         raise RequestError("WORKSPACE_REQUIRED", "Pass --state DIR before the command.")
 

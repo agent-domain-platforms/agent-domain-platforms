@@ -8,6 +8,7 @@
     "check whether a WIF file supports preservation-aware editing",
     "reassign one warp end to an existing shaft and combine the candidate with a treadling edit",
     "change specified treadling values and verify the result before committing",
+    "compare a WIF export with the approved threading and treadling values (development checkout)",
     "rank caller-authorized treadling alternatives under a float limit before choosing an edit",
     "derive and compare finite and repeating float reports for a fixed revision"
   ],
@@ -73,6 +74,16 @@
   "commands": {
     "capabilities": {"flags": [], "effects": "describe the versioned CLI without opening a workspace"},
     "inspect": {"one_of": ["--input PATH", "--ref REF", "--draft DRAFT_ID"], "effects": "read input support without state, a stored revision or candidate, or current head"},
+    "compare-edits": {
+      "release_status": "development checkout only",
+      "required": ["--original PATH", "--exported PATH", "--allowed-edits JSON"],
+      "allowed_edits": "Array of objects with section THREADING or TREADLING, one-based index, and required integer final value",
+      "operation_id_required": false,
+      "result_fields": ["matches", "profile", "changes", "original_sha256", "expected_sha256", "exported_sha256", "first_mismatch"],
+      "mismatch_fields": ["byte_offset", "line", "byte_column", "expected_byte", "exported_byte", "coordinate_basis"],
+      "mismatch_coordinates": "Zero-based byte offset and one-based line and byte column in the expected export. A null byte marks EOF.",
+      "effects": "Read two files without workspace access or writes. A completed comparison returns ok:true even when result.matches is false."
+    },
     "import": {"required": ["--input PATH"], "optional": ["--sha256 SHA256"], "operation_id_required": true, "effects": "store a source revision"},
     "rethread": {"required": ["--ref REF", "--end N", "--shaft N"], "ref_accepts": ["current head revision", "candidate based on current head"], "operation_id_required": true, "effects": "store a candidate with one existing warp end reassigned; leave head unchanged"},
     "patch": {"required": ["--ref REF", "--edits JSON"], "ref_accepts": ["current head revision", "candidate based on current head"], "operation_id_required": true, "effects": "store a candidate with the requested pick-to-treadle assignments; leave head unchanged"},

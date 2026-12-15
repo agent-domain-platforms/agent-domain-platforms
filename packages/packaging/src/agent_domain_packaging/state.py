@@ -51,12 +51,13 @@ class Store:
         self.database = self.directory / "state.sqlite3"
 
     @contextmanager
-    def connect(self, initialize=False):
+    def connect(self, initialize=False, *, readonly=False):
         if not initialize and not self.database.is_file():
             raise Rejected("STATE_NOT_FOUND", "Initialize this state directory first")
         if initialize:
             self.directory.mkdir(parents=True, exist_ok=True)
-        db = sqlite3.connect(self.database, timeout=30, isolation_level=None)
+        location = self.database.as_uri() + "?mode=ro" if readonly else self.database
+        db = sqlite3.connect(location, uri=readonly, timeout=30, isolation_level=None)
         db.row_factory = sqlite3.Row
         try:
             if initialize:
@@ -173,6 +174,16 @@ class Store:
                     "committed_revision": job["head"], "current_candidate": job["candidate"],
                     "spec_sha256": job["spec_sha"], "objects": profile.admit(row["svg"], spec),
                     "approval_spec": spec}
+
+    def comparison_source(self, revision):
+        """Read the revision and its job's approval in one SQLite snapshot."""
+        with self.connect(readonly=True) as db:
+            db.execute("BEGIN")
+            job = self.job(db)
+            source = self.revision(db, revision)
+            if digest(source["svg"]) != source["sha"] or digest(job["spec"].encode("utf-8")) != job["spec_sha"]:
+                raise Rejected("EVIDENCE_MISMATCH", "Stored source or approval differs from its recorded hash")
+            return source["svg"], source["sha"], json.loads(job["spec"]), job["spec_sha"]
 
     def patch(self, db, base_revision, field, text=None, x=None, y=None, font_size_mm=None):
         job = self.job(db)

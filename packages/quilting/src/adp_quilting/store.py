@@ -5,7 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 import sqlite3
 
-from .audit import audit, derive_tables, revision_ref, size_shape, verify_export
+from .audit import audit, derive_tables, grid_alternatives, revision_ref, size_shape, verify_export
 from .contract import DOMAIN, QuiltError, canonical, digest, fields, identifier, integer, parse_json, ref, reference
 
 
@@ -180,8 +180,13 @@ class QuiltStore:
         after["grid"] = grid
         derived = derive_tables(pattern)
         if not derived["valid"]:
+            findings = derived["findings"]
+            context = {}
+            if any(item["code"] == "panel_not_centered" and item["size_id"] == size_id for item in findings):
+                context = {"base": base, "size_id": size_id, "units": pattern["units"],
+                           "alternatives": grid_alternatives(pattern, index, before["grid"])}
             raise QuiltError("grid_invalid", "This grid cannot preserve the profile constraints.",
-                             findings=derived["findings"])
+                             findings=findings, **context)
         target = derived["tables"][index]
         for table in ("assembly", "cuts", "purchases"):
             after[table] = target[table]

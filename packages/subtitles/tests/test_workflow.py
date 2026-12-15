@@ -59,6 +59,15 @@ def _decide_and_commit(cli):
 def test_bilingual_review_and_export(cli, tmp_path):
     plan = propose(cli)
     assert plan["pending"] == ["ko:3", "ko:5", "ko:6", "en:2", "en:5", "en:7"]
+    groups = [
+        {"cut_ms": [2000, 3000], "boundary_ids": ["ko:3", "en:2"]},
+        {"cut_ms": [5000, 6200], "boundary_ids": ["ko:5"]},
+        {"cut_ms": [8000, 9000], "boundary_ids": ["en:5"]},
+        {"cut_ms": [9200, 9350], "boundary_ids": ["ko:6", "en:7"]},
+    ]
+    view = cli("review", "--candidate", plan["candidate_id"])
+    assert view == {**plan, "cut_groups": groups}
+    assert cli("status", "--request", "plan")["result"] == plan
     rows = {row["cue_id"]: row for row in plan["rows"]}
     assert rows["ko:1"]["classification"] == "kept"
     assert rows["ko:2"]["classification"] == "deleted"
@@ -107,6 +116,7 @@ def test_bilingual_review_and_export(cli, tmp_path):
         )
         report = json.loads(archive.read("review.json"))
     assert report["rows"] == resolved["rows"]
+    assert cli("review", "--revision", revision) == {**report, "pending": [], "cut_groups": groups}
     assert report["cuts"][-1] == {"start_ms": 9200, "end_ms": 9350}
     assert report["revision_id"] == revision
     assert cli("verify", "--artifact", export["artifact_id"], "--bundle", out)["verified"]
@@ -157,6 +167,55 @@ def test_export_recovers_from_blocked_delivery(cli, tmp_path):
     assert cli("export", *arguments, "--out", out) == exported
     assert out.read_bytes() == expected_bytes
     assert cli("verify", "--artifact", exported["artifact_id"], "--bundle", out)["verified"]
+
+
+def test_cut_view_repeats_membership_but_keeps_one_decision(cli, tmp_path):
+    cuts = tmp_path / "cuts.json"
+    cuts.write_text('[{"start_ms":1000,"end_ms":2000},{"start_ms":3000,"end_ms":4000},'
+                    '{"start_ms":5000,"end_ms":5100}]', encoding="utf-8")
+    ko = tmp_path / "ko.srt"
+    ko.write_text("1\n00:00:00,500 --> 00:00:04,500\nCrosses two cuts.\n", encoding="utf-8")
+    en = tmp_path / "en.srt"
+    en.write_text("1\n00:00:02,000 --> 00:00:03,000\nTouches both cuts.\n\n"
+                  "2\n00:00:03,500 --> 00:00:04,500\nCrosses the second cut.\n", encoding="utf-8")
+    inputs = {path: path.read_bytes() for path in (cuts, ko, en)}
+    plan = propose(cli, cuts=cuts, ko=ko, en=en)
+    candidate = plan["candidate_id"]
+    view = cli("review", "--candidate", candidate)
+    assert view == cli("review", "--candidate", candidate)
+    assert [group["boundary_ids"] for group in view["cut_groups"]] == [["ko:1"], ["ko:1", "en:2"], []]
+    assert view["pending"] == ["ko:1", "en:2"]
+
+    decisions = tmp_path / "decisions.json"
+    decisions.write_text('{"ko:1":"keep","en:2":"drop"}', encoding="utf-8")
+    resolved = resolve(cli, candidate, decisions=decisions)
+    verified = validate(cli, resolved["candidate_id"])
+    revision = commit(cli, resolved["candidate_id"], verified["validation_id"])["revision_id"]
+    out = tmp_path / "original.zip"
+    args = ("--request-id", "export", "--revision", revision, "--out", out)
+    artifact = cli("export", *args)
+    original = out.read_bytes()
+
+    next_plan = propose(cli, "next", "--base-revision", revision, cuts=cuts, ko=ko, en=en)
+    next_candidate = next_plan["candidate_id"]
+    assert cli("review", "--candidate", next_candidate)["pending"] == ["ko:1", "en:2"]
+    decisions.write_text('{"ko:1":"keep"}', encoding="utf-8")
+    resolve(cli, next_candidate, request="partial", decisions=decisions, error="INVALID_DECISIONS")
+    unresolved = validate(cli, next_candidate, "next-invalid")
+    commit(cli, next_candidate, unresolved["validation_id"], "blocked", error="UNRESOLVED_BOUNDARIES")
+    assert cli("status")["current_revision"] == revision
+    assert cli("review", "--candidate", candidate) == view
+    assert cli("review", "--revision", revision)["cut_groups"] == view["cut_groups"]
+    assert cli("export", *args) == artifact and out.read_bytes() == original
+    assert {path: path.read_bytes() for path in inputs} == inputs
+
+
+def test_cut_view_requires_one_existing_reference(cli):
+    cli("review", error="INVALID_ARGUMENT")
+    cli("review", "--revision", "missing", "--candidate", "missing", error="INVALID_ARGUMENT")
+    cli("review", "--candidate", "missing", error="UNKNOWN_WORKSPACE")
+    propose(cli)
+    cli("review", "--revision", "missing", error="UNKNOWN_REFERENCE")
 
 
 @pytest.mark.parametrize("invalid", [

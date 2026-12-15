@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 
-from .contract import DOMAIN, PROFILE, QuiltError, digest, fields, identifier, integer, ref, reference, reject
+from .contract import DOMAIN, MAX_JSON_INTEGER, PROFILE, QuiltError, digest, fields, identifier, integer, ref, reference, reject
 
 SEAM = 2  # Two eighth-inch units on each edge.
 
@@ -123,6 +123,60 @@ def derive_tables(pattern):
     return _evaluate(pattern, compare_declared=False)
 
 
+def _centered_margin(margin):
+    return margin >= 2 and margin % 2 == 0
+
+
+def grid_alternatives(pattern, index, current_grid):
+    """Preview the nearest representable narrower and wider centered grids."""
+    requested = pattern["sizes"][index]["grid"]
+    columns, rows = requested["columns"], requested["rows"]
+    block, panel = pattern["block"], pattern["panel"]
+    panel_rows = panel["height"] // block["height"]
+    if not _centered_margin(rows - panel_rows):
+        return []
+    minimum = panel["width"] // block["width"] + 2
+    size = pattern["sizes"][index]
+
+    def preview(offset):
+        width = minimum + 2 * offset
+        if width > MAX_JSON_INTEGER:
+            return None
+        grid = {"columns": width, "rows": rows}
+        preview_size = {**size, "grid": grid}
+        trial = {**pattern, "sizes": list(pattern["sizes"])}
+        trial["sizes"][index] = preview_size
+        derived = derive_tables(trial)
+        if not derived["valid"]:
+            return None
+        table = derived["tables"][index]
+        for name in ("assembly", "cuts", "purchases"):
+            preview_size[name] = table[name]
+        try:
+            size_shape(preview_size, f"/sizes/{index}")
+        except QuiltError:
+            # Even a centered grid can exceed the supported numeric range.
+            return None
+        return {"grid": grid, "block_count": table["assembly"]["block_count"],
+                "purchases": table["purchases"], "strips": table["strips"],
+                "is_current_grid": grid == current_grid}
+
+    lower_offset = (columns - 1 - minimum) // 2
+    lower = preview(lower_offset) if lower_offset >= 0 else None
+    if lower is None and lower_offset > 0:
+        # For fixed rows, derived values do not decrease as columns increase.
+        low, high = -1, lower_offset
+        while high - low > 1:
+            middle = (low + high) // 2
+            option = preview(middle)
+            if option is None:
+                high = middle
+            else:
+                low, lower = middle, option
+    upper = preview(max(0, (columns - minimum) // 2 + 1))
+    return [option for option in (lower, upper) if option is not None]
+
+
 def _evaluate(pattern, *, compare_declared):
     pattern_shape(pattern)
     block, panel, fabrics = (pattern[name] for name in ("block", "panel", "fabrics"))
@@ -156,7 +210,7 @@ def _evaluate(pattern, *, compare_declared):
 
         columns, rows = size["grid"]["columns"], size["grid"]["rows"]
         margins = (columns - panel_columns, rows - panel_rows)
-        if any(margin < 2 or margin % 2 for margin in margins):
+        if not all(map(_centered_margin, margins)):
             issue("panel_not_centered", f"{path}/grid",
                   "An equal margin of at least one block on opposing sides.", size["grid"])
             continue

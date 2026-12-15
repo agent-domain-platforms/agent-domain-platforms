@@ -43,6 +43,17 @@ def synthetic_table():
     return {"schema_version": 1, "rows": rows}
 
 
+def price_snapshots():
+    before = {"schema_version": 1, "rows": [
+        {"id": "Item-001", "name": "Cup, blue", "price": "001490", "spec": "250 ml"},
+        {"id": "007", "name": "Moss tray", "price": "002690", "spec": 'Glaze "fern"'},
+        {"id": "item_003", "name": "Field bowl", "price": "000325", "spec": "300 ml"},
+    ]}
+    after = copy.deepcopy(before)
+    after["rows"][1]["price"] = "000790"
+    return before, after
+
+
 def independent_pagination(data, original=None):
     pages = {row["id"]: index // TABLE_ROWS_PER_PAGE + 1 for index, row in enumerate(data["rows"])}
     old = {} if original is None else {row["id"]: index // TABLE_ROWS_PER_PAGE + 1
@@ -132,6 +143,90 @@ class TableAndComparisonWorkflows(unittest.TestCase):
     initialize = workflows.PublicCliWorkflows.initialize
     patch = workflows.PublicCliWorkflows.patch
     validate = workflows.PublicCliWorkflows.validate
+
+    def test_planned_price_change_round_trips_to_exact_pdf_and_replays(self):
+        state = self.work / "price-plan"
+        before, after = price_snapshots()
+        initial = self.cli(state, "init", {"operation_id": "init", "profile": TABLE_PROFILE, "data": before})
+        old_export, old_pdf = self.export(state, initial["revision_id"], "before")
+        assert_table_pdf(self, old_pdf, before)
+        inventory = staged_inventory(state)
+
+        request = {"operation_id": "plan", "base_revision_id": initial["revision_id"], "before": before, "after": after}
+        plan = self.cli(state, "plan-table-edits", request)
+        self.assertEqual(plan["base_revision_id"], initial["revision_id"])
+        self.assertEqual(plan["reference"], initial["reference"])
+        self.assertEqual(plan["changed_cells"], 1)
+        self.assertEqual(plan["edits"], [{"row_id": "007", "changes": {"price": "000790"}}])
+        self.assertEqual(self.cli(state, "plan-table-edits", request, via_stdin=True), plan)
+        self.assertEqual(self.cli(state, "status", {"operation_id": "plan"})["receipt"], plan)
+        self.cli(state, "plan-table-edits", {**request, "after": before}, expected_error="OPERATION_ID_CONFLICT")
+        self.assertEqual(staged_inventory(state), inventory)
+        self.assertEqual(self.head(state)["head_revision_id"], initial["revision_id"])
+
+        ref = plan["reference"]
+        edit = {"operation_id": "apply-price", ref["request_field"]: ref["id"], **plan["edits"][0]}
+        candidate = self.cli(state, "edit-row", edit)
+        self.assertEqual(self.cli(state, "edit-row", edit), candidate)
+        self.assertEqual(self.cli(state, "inspect", {"candidate_id": candidate["candidate_id"]})["data"], after)
+        validation = self.validate(state, "validate-price", candidate)
+        self.assertIs(validation["passed"], True)
+        self.assertEqual(validation["pagination"], independent_pagination(after, before))
+        commit = {"operation_id": "commit-price", "candidate_id": candidate["candidate_id"],
+                  "validation_id": validation["validation_id"]}
+        edition = self.cli(state, "commit", commit)
+        self.assertEqual(self.cli(state, "commit", commit), edition)
+        self.assertEqual(self.head(state)["data"], after)
+        exported, path = self.export(state, edition["revision_id"], "after")
+        self.assertEqual(exported["artifact_id"], validation["artifact_id"])
+        self.assertEqual(exported["sha256"], validation["metrics"]["pdf_sha256"])
+        assert_table_pdf(self, path, after)
+        self.assertEqual(workflows.file_sha256(old_pdf), old_export["sha256"])
+
+        self.assertEqual(self.cli(state, "plan-table-edits", request), plan)
+        self.cli(state, "plan-table-edits", {**request, "operation_id": "stale-plan"}, expected_error="STALE_REVISION")
+        self.cli(state, "edit-row", {**edit, "operation_id": "stale-apply"}, expected_error="STALE_REVISION")
+        self.assertEqual(self.head(state)["head_revision_id"], edition["revision_id"])
+
+    def test_table_edit_plan_rejects_identity_and_base_changes_without_staging(self):
+        state = self.work / "blocked-plan"
+        before, after = price_snapshots()
+        initial = self.cli(state, "init", {"operation_id": "init", "profile": TABLE_PROFILE, "data": before})
+        exported, old_pdf = self.export(state, initial["revision_id"], "before")
+        previous = staged_inventory(state)
+        rows = after["rows"]
+        request = {"base_revision_id": initial["revision_id"], "before": before, "after": after}
+
+        cases = [
+            ("duplicate", "DUPLICATE_ROW_ID", {"after": {**after, "rows": [*rows, rows[1]]}}),
+            ("deleted", "ROW_DELETED", {"after": {**after, "rows": [rows[0], rows[2]]}}),
+            ("reordered", "ROW_ORDER_CHANGED", {"after": {**after, "rows": [rows[1], rows[0], rows[2]]}}),
+            ("added", "ROW_ADDED", {"after": {**after, "rows": [*rows, {**rows[1], "id": "new"}]}}),
+            ("wrong-base", "TABLE_BASE_MISMATCH", {"before": after}),
+            ("numeric-price", "INVALID_ROW_VALUE", {"after": {**after, "rows": [
+                rows[0], {**rows[1], "price": 790}, rows[2]
+            ]}}),
+        ]
+        for label, code, changes in cases:
+            with self.subTest(label=label):
+                reply = self.cli(state, "plan-table-edits", {**request, **changes, "operation_id": label},
+                                 expected_error=code)
+                self.assertNotIn("edits", reply)
+                self.assertEqual(staged_inventory(state), previous)
+                self.assertEqual(self.head(state)["head_revision_id"], initial["revision_id"])
+                self.assertEqual(workflows.file_sha256(old_pdf), exported["sha256"])
+
+        no_change = self.cli(state, "plan-table-edits", {**request, "after": before, "operation_id": "no-change"})
+        self.assertEqual((no_change["changed_cells"], no_change["edits"]), (0, []))
+        multiple = self.cli(state, "plan-table-edits", {**request, "operation_id": "multiple", "after": {
+            **after, "rows": [rows[0], {**rows[1], "spec": "300 ml"}, {**rows[2], "price": "000326"}],
+        }})
+        self.assertEqual(multiple["changed_cells"], 3)
+        self.assertEqual(multiple["edits"], [
+            {"row_id": "007", "changes": {"price": "000790", "spec": "300 ml"}},
+            {"row_id": "item_003", "changes": {"price": "000326"}},
+        ])
+        self.assertEqual(staged_inventory(state), previous)
 
     def test_table_insert_moves_row_then_overflow_repair_commits_exact_multipage_pdf(self):
         state = self.work / "catalog-table"

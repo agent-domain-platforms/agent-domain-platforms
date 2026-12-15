@@ -61,7 +61,7 @@
       "activation": "split-piece on a current two-rectangle mm revision, followed by validate and commit",
       "accepted_state": "Exactly three full-height rectangular strips and two vertical shared seams; both children initially inherit the source material.",
       "supported": ["inspect", "validate", "commit", "scale", "reassign-material", "area", "design SVG export", "design DXF export"],
-      "unsupported": ["direct init", "repeat split", "merge", "move-seam", "export-cut-guide", "physical fabrication judgement"]
+      "unsupported": ["direct init", "repeat split", "merge", "move-seam", "seam-range", "export-cut-guide", "physical fabrication judgement"]
     }
   },
   "commands": {
@@ -127,6 +127,20 @@
         "model_hash"
       ],
       "effect": "Create candidate, preserve outer panel and materials"
+    },
+    "seam-range": {
+      "input": ["base (current committed two-rectangle revision)", "seam", "material-max (required, repeatable MATERIAL=MM2)", "target-x (optional preferred absolute mm coordinate, defaults to current x)"],
+      "output": ["base_revision", "model_hash", "profile", "seam", "current_x_mm", "target_x_mm", "piece_material_ids", "material_max_mm2", "nominal_range_mm", "suggestion"],
+      "effect": "Report the nominal range and probe a position while keeping the base revision's material assignments. Creates no candidate, validation, operation receipt or artifact.",
+      "nominal_range_mm": {
+        "bounds": ["minimum", "maximum", "minimum_inclusive", "maximum_inclusive"],
+        "semantics": "Exact decimal-derived rational strings in mm such as 70 or 211/3. Panel edges are excluded. This interval uses the supplied area caps without the point validator's numerical tolerance. Null is an empty range."
+      },
+      "suggestion": {
+        "fields": ["x_mm", "material_areas_mm2"],
+        "semantics": "A probed binary64 position inside the nominal range that passes the existing geometry and material checks. Null means no probe passed."
+      },
+      "next_action": "Pass suggestion.x_mm, base_revision and seam to move-seam. Validate the resulting candidate with the same caps before commit. To retain the target position instead, compare reassign-material on its candidate if the user permits a change of material."
     },
     "split-piece": {
       "status": "experimental",
@@ -283,7 +297,7 @@
   "validation_violations": {
     "MATERIAL_AREA_LIMIT": {
       "fields": ["material_id", "area_mm2", "maximum_mm2"],
-      "next_action": "Inspect the candidate's piece and material IDs. If permitted, create a reassign-material candidate and validate it with the same applicable limits."
+      "next_action": "For a two-rectangle seam move, query seam-range on the current committed base with the same caps to keep the base's materials. If permitted, reassign material on the rejected candidate to keep its proposed geometry, then validate with the same caps."
     }
   },
   "examples": [

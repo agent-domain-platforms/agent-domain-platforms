@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 from contextlib import closing
 import errno
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -102,6 +103,15 @@ class CLIWorkflowTests(unittest.TestCase):
 
     def move(self, revision, x, operation_id=None):
         return self.cli("move-seam", "--base", revision, "--seam", "seam-1", "--x", x, "--operation-id", operation_id or self.operation("move"))["result"]["candidate"]
+
+    def seam_range(self, revision, caps, target=None, error=None):
+        args = ["seam-range", "--base", revision, "--seam", "seam-1"]
+        for material, cap in caps.items():
+            args.extend(["--material-max", f"{material}={cap}"])
+        if target is not None:
+            args.extend(["--target-x", target])
+        response = self.cli(*args, error=error)
+        return response["error"] if error else response["result"]
 
     def validate(self, candidate, maximum=None, operation_id=None):
         args = ["validate", "--candidate", candidate, "--operation-id", operation_id or self.operation("validate")]
@@ -774,6 +784,106 @@ class CLIWorkflowTests(unittest.TestCase):
         self.assert_model(restored, self.expected(seam=80))
         self.assertEqual(self.head(), revision)
 
+    def test_seam_range_compares_keeping_materials_with_keeping_the_target_x(self):
+        base = self.initialize()
+        original = self.cli("inspect", "--ref", base)["result"]
+        self.assertIn("seam-range", original["available_operations"])
+        self.assertIn("seam-range", self.cli("capabilities")["result"]["commands"])
+        original_output = self.cli("export", "--ref", base, "--format", "svg", "--operation-id", "original")
+        path = Path(original_output["result"]["path"])
+        original_bytes = path.read_bytes()
+        db = self.store / "state.sqlite3"
+        original_db = db.read_bytes()
+
+        caps = {"amber": 4200, "blue": 6000}
+        report = self.seam_range(base, caps, 80)
+        self.assertEqual(report["base_revision"], base)
+        self.assertEqual(report["model_hash"], original["model_hash"])
+        self.assertEqual(report["seam"], "seam-1")
+        self.assertEqual(report["current_x_mm"], 60)
+        self.assertEqual(report["target_x_mm"], 80)
+        self.assertEqual(report["material_max_mm2"], caps)
+        self.assertEqual(report["piece_material_ids"], {"left": "amber", "right": "blue"})
+        self.assertEqual(report["nominal_range_mm"], {
+            "minimum": "0", "maximum": "70", "minimum_inclusive": False, "maximum_inclusive": True,
+        })
+        self.assertEqual(report["suggestion"], {
+            "x_mm": 70, "material_areas_mm2": {"amber": 4200, "blue": 1800},
+        })
+        self.assertEqual(self.seam_range(base, dict(reversed(tuple(caps.items()))), 80), report)
+        self.seam_range(base, {"unknown": 4200}, error="UNKNOWN_MATERIAL")
+        self.seam_range(base, caps, "nan", error="INVALID_REQUEST")
+        self.assertEqual(db.read_bytes(), original_db, "A range query must not record an edit or a receipt")
+
+        bad = self.move(base, 80)
+        failed = self.validate(bad, caps)
+        self.assertIs(failed["valid"], False)
+        changed = self.reassign(bad)["result"]
+        self.assertEqual(changed["source_candidate"], bad)
+        blue = self.validate(changed["candidate"], caps)
+        self.assertIs(blue["valid"], True)
+        self.assertEqual(blue["metrics"]["material_areas_mm2"], {"amber": 0, "blue": 6000})
+        expected_blue = self.expected(seam=80)
+        expected_blue["pieces"][0]["material_id"] = "blue"
+        self.assert_model(changed["candidate"], expected_blue)
+        outside = self.move(base, 71)
+        check = self.validate(outside, caps)
+        self.assertIs(check["valid"], False)
+        self.assertEqual(check["violations"], [{
+            "code": "MATERIAL_AREA_LIMIT", "material_id": "amber", "area_mm2": 4260, "maximum_mm2": 4200,
+        }])
+        self.commit(outside, check["validation"], error="VALIDATION_FAILED")
+        self.assertEqual(self.head(), base)
+        self.assert_model(base, self.original)
+        self.assertEqual(path.read_bytes(), original_bytes)
+
+        suggested = self.move(base, report["suggestion"]["x_mm"], operation_id="move-suggested")
+        self.assertEqual(self.move(base, 70, operation_id="move-suggested"), suggested)
+        committed = self.checked_commit(suggested, caps)
+        self.assert_areas(committed, amber=4200, blue=1800)
+        self.assert_exports(committed, self.expected(seam=70))
+        self.seam_range(base, caps, 80, error="STALE_BASE")
+        self.assertEqual(self.cli("status", "--operation-id", "original")["result"]["receipt"], original_output)
+        self.assertEqual(path.read_bytes(), original_bytes)
+
+    def test_seam_range_handles_exact_fractional_bounds_and_non_actionable_ranges(self):
+        base = self.initialize()
+        singleton = self.seam_range(base, {"amber": 4200, "blue": 1800})
+        self.assertEqual(singleton["nominal_range_mm"], {
+            "minimum": "70", "maximum": "70", "minimum_inclusive": True, "maximum_inclusive": True,
+        })
+        self.assertEqual(singleton["suggestion"]["x_mm"], 70)
+        empty = self.seam_range(base, {"amber": 4200, "blue": 1700})
+        self.assertIsNone(empty["nominal_range_mm"])
+        self.assertIsNone(empty["suggestion"])
+        zero = self.seam_range(base, {"amber": 0})
+        self.assertIsNone(zero["nominal_range_mm"], "A seam on the panel edge is outside the domain")
+        too_narrow = self.seam_range(base, {"amber": 1e-8})
+        self.assertEqual(too_narrow["nominal_range_mm"]["maximum"], "1/6000000000")
+        self.assertIsNone(too_narrow["suggestion"], "The nominal range is too narrow for a valid move")
+
+        caps = {"amber": 4250, "blue": 1780}
+        fraction = self.seam_range(base, caps, 70)
+        self.assertEqual(fraction["nominal_range_mm"], {
+            "minimum": "211/3", "maximum": "425/6", "minimum_inclusive": True, "maximum_inclusive": True,
+        })
+        x = fraction["suggestion"]["x_mm"]
+        self.assertLessEqual(Fraction(211, 3), Fraction(str(x)))
+        self.assertLessEqual(Fraction(str(x)), Fraction(425, 6))
+        proposed = self.move(base, x)
+        self.assertIs(self.validate(proposed, caps)["valid"], True)
+
+        shared = self.checked_commit(self.reassign(base)["result"]["candidate"])
+        full = self.seam_range(shared, {"amber": 0, "blue": 6000}, 20)
+        self.assertEqual(full["nominal_range_mm"], {
+            "minimum": "0", "maximum": "100", "minimum_inclusive": False, "maximum_inclusive": False,
+        })
+        self.assertEqual(full["suggestion"], {"x_mm": 20, "material_areas_mm2": {"amber": 0, "blue": 6000}})
+        short = self.seam_range(shared, {"blue": 5900})
+        self.assertIsNone(short["nominal_range_mm"])
+        self.assertIsNone(short["suggestion"])
+        self.assertEqual(self.head(), shared)
+
     def cut_guide(self, revision, gap, operation_id=None, error=None):
         return self.cli("export-cut-guide", "--ref", revision, f"--gap-mm={gap}",
                         "--operation-id", operation_id or self.operation("guide"), error=error)
@@ -1125,6 +1235,7 @@ class CLIWorkflowTests(unittest.TestCase):
         self.assert_exports(after, expected)
         self.cli(*self.split_args(after, piece="child-left", x=5, op="split-again"), error="UNSUPPORTED_PROFILE")
         self.cut_guide(after, "2", error="UNSUPPORTED_PROFILE")
+        self.seam_range(after, {"amber": 4200}, error="UNSUPPORTED_PROFILE")
         scaled = self.validate(self.scale(after, 2))
         self.assertTrue(scaled["valid"])
         self.assertEqual(scaled["metrics"]["piece_areas_mm2"],

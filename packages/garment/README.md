@@ -4,6 +4,8 @@ GitHub prerelease tag `v0.1.0-alpha.9` ships `agent-domain-garment` version `0.1
 
 The restricted FreeSewing Sandy profile supports a 40 or 50 mm finished waistband height and an experimental three-size batch. Agents can inspect state, edit candidates, regenerate geometry, validate, commit and export. A size batch preserves its committed base and reports each size independently.
 
+This source checkout also contains the unreleased `diagnose-scale` command for Sandy SVG exports. Use a source checkout or an archive built from this source to try it.
+
 Node.js **22+** is required. Python, an AI provider and a hosted service are not required. Eight direct FreeSewing dependencies remain pinned to **4.10.2**. The interface is a JSON CLI; `--help` returns the same capability card as `capability`. See [capability.json](capability.json).
 
 ## Install the published package
@@ -59,6 +61,7 @@ Every state command takes `--state <state.json>`. `capability`, `--help` and `ve
 | `validate` | `--candidate <id> [--artifact <id>] --operation-id <id>` |
 | `commit` | `--candidate <id> --validation <id> --operation-id <id>` |
 | `export` | `[--revision <id>] --out <new-directory> --operation-id <id>` |
+| `diagnose-scale` (source candidate) | `--svg <pattern.svg> [--state <state.json> [--revision <id>]]` |
 | `grade` | `--base <committed-revision-id> --input <size-table.json> --operation-id <id>` |
 | `export-grade` | `--grade <grade-id> --out <new-directory> --operation-id <id>` |
 | `status` | `--operation-id <id>` |
@@ -86,6 +89,21 @@ Invoke-Garment export --state $state --revision $committed.revision_id --out ./o
 ```
 
 For a source checkout, replace the helper's invocation with `& node ./bin/adp-garment.mjs @args` and use `./examples/sandy.json`. Restoring automatic height uses the same edit/regenerate/validate/commit lifecycle with `--value auto`. Waist, waist-to-floor and seam-allowance edits remain supported. Export produces `pattern.json`, `pattern.svg` and `manifest.json` with saved bindings and hashes.
+
+### Diagnose a Sandy SVG's document scale
+
+From the package directory with source dependencies installed, run this after exporting a Sandy pattern. Pass the SVG alone to check an exported or copied file. Add `--state` to compare its bytes with a committed revision. Omit `--revision` to use that state's head.
+
+```powershell
+node ./bin/adp-garment.mjs diagnose-scale --svg ./out-height-50/pattern.svg
+node ./bin/adp-garment.mjs diagnose-scale --svg ./out-height-50/pattern.svg --state $state --revision $committed.revision_id
+```
+
+Read `result.status` even when `ok` is `true`. The command expects the Sandy export's `scalebox metric` path to measure 100 × 50 mm. A supported marked rectangle returns `pass` or `mismatch` with `measured_mm`. The report includes the explicit `viewport_mm`, `view_box`, path spans in `metric_box_user_units`, and `units_per_mm`. For each axis, divide the `viewBox` span by the viewport length in mm, then divide the path span by that ratio. Doubling both `viewBox` spans while retaining the original viewport changes the reported size to 50 × 25 mm. The 0.000001 mm comparison tolerance covers numeric calculation.
+
+`indeterminate` carries a `reason` and leaves `measured_mm` null when the reference is missing or ambiguous, or the geometry uses unsupported units, aspect ratios, paths or transforms. The command reads the Sandy UTF-8 SVG subset with an explicit mm viewport, an axis-aligned metric path, and optional translations. It measures document geometry from SVG attributes. Physical projection, printer scaling, CSS rendering, and fit require separate checks.
+
+`reference.matches_export` is a byte-hash comparison with the selected committed SVG. An edited file may still pass the scale check. Command errors such as an unreadable file, invalid XML, or an invalid committed reference use the regular nonzero error envelope. The diagnostic never writes the SVG or state and accepts no operation ID. A repeated call reads the current bytes again.
 
 ## Workflow 2: inspect and export a three-size batch
 

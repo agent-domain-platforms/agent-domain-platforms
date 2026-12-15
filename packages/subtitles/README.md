@@ -54,8 +54,8 @@ if [ "$(field valid < check.json)" = True ]; then
 fi
 ```
 
-Read `rows` and `pending` in `plan.json` before selecting decisions. A `validate`
-reply with `ok: true` means the check ran and recorded evidence. With
+Read `rows` and `pending` in `plan.json` before selecting decisions.
+A `validate` reply with `ok: true` means the check ran and recorded evidence. With
 `result.valid: false`, `result.pending` lists the unresolved boundaries. Commit
 requires `result.valid: true` for the exact candidate. Every pending cue needs
 its own `keep` or `drop` entry. `keep` preserves the full cue text and shortens
@@ -105,6 +105,29 @@ the emitted review rows correspond to those numbers in order. For ZIP integrity,
 `verify` checks the artifact checksum and reads back the members against the
 specified revision. The destination directory must exist on a local filesystem
 that supports hard links. An existing file with different bytes is preserved.
+
+### Review boundary cues by cut in a development build
+
+After installing from this checkout, use `review` with the `candidate` or
+`revision` variable from the walkthrough. Run the candidate command before
+choosing decisions. Run the revision command after committing.
+
+```sh
+adp-subtitles --state review.db review --candidate "$candidate" > cut-review.json
+adp-subtitles --state review.db review --revision "$revision" > committed-cut-review.json
+```
+
+The read-only view adds `cut_groups` beside the existing cue rows. Each group
+shows the original cut bounds (`cut_ms`) and the boundary cue IDs it overlaps
+(`boundary_ids`), including empty groups. A cue spanning several cuts appears
+in each affected group. Use the unique `pending` IDs as decision keys so that
+Korean and English cues can receive different decisions. Mere contact at a cut
+endpoint does not create a boundary cue. Overlapping deletion intervals are
+still rejected by `propose`.
+
+The view can also read historical revisions. Save it as a separate JSON file
+as shown above. Existing ZIP review tables and request receipts retain their
+original format.
 
 ## Revisions and retries
 

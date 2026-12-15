@@ -33,6 +33,7 @@ def parser():
         "swap-slots": "exchange the two complete cards",
         "insert-row": "stage a new catalog-table row",
         "edit-row": "stage catalog-table field edits by row ID",
+        "plan-table-edits": "compare two ordered table inputs and propose edit-row requests",
         "compare-layouts": "probe approved copy and card placements within a budget",
         "select-layout": "stage one passing comparison trial for validation",
         "validate": "check an exact candidate and report its evidence",

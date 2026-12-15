@@ -9,6 +9,7 @@ from .recut import (
     LANGUAGES,
     PROFILE,
     ReviewError,
+    boundary_groups,
     check_bundle,
     json_text,
     make_bundle,
@@ -201,6 +202,16 @@ def _report(records, revision_id):
     }
 
 
+def review(records, candidate_id=None, revision_id=None):
+    if (candidate_id is None) == (revision_id is None):
+        raise ReviewError("INVALID_ARGUMENT", "Specify exactly one candidate or revision")
+    if revision_id is not None:
+        table = {**_report(records, revision_id), "pending": []}
+    else:
+        table = records.require("candidate", candidate_id)
+    return {**table, "cut_groups": boundary_groups(table["cuts"], table["rows"])}
+
+
 def export(records, revision_id):
     report = _report(records, revision_id)
     data = make_bundle(report)
@@ -247,4 +258,5 @@ MUTATIONS = {"propose", "resolve", "validate", "commit", "export"}
 OPERATIONS = {
     "propose": propose, "resolve": resolve, "validate": validate, "commit": commit,
     "export": export, "artifact_data": artifact_data, "verify": verify, "status": status,
+    "review": review,
 }

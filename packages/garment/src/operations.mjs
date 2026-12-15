@@ -275,7 +275,7 @@ function writeBundle(outDir, files) {
   }
 }
 
-function exportRevision(state, { revision: requestedRevision, out }) {
+function committedExport(state, requestedRevision) {
   const revision = getRevision(state, requestedRevision ?? state.head_revision);
   const candidate = objectById(state.candidates, revision.candidate_id, 'CANDIDATE');
   const artifact = objectById(state.artifacts, revision.artifact_id, 'ARTIFACT');
@@ -294,6 +294,19 @@ function exportRevision(state, { revision: requestedRevision, out }) {
     settings: revision.settings,
     files: { 'pattern.json': artifact.pattern_sha256, 'pattern.svg': artifact.svg_sha256 },
   };
+  return { manifest, artifact };
+}
+
+export function compareCommittedSvg(state, requestedRevision, fileHash) {
+  const { manifest } = committedExport(state, requestedRevision);
+  return {
+    revision_id: manifest.revision_id, artifact_id: manifest.artifact_id,
+    matches_export: manifest.files['pattern.svg'] === fileHash,
+  };
+}
+
+function exportRevision(state, { revision: requestedRevision, out }) {
+  const { manifest, artifact } = committedExport(state, requestedRevision);
   writeBundle(out, { 'pattern.json': jsonText(artifact.pattern), 'pattern.svg': artifact.svg, 'manifest.json': jsonText(manifest) });
   return { ...manifest, out };
 }

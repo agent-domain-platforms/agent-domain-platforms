@@ -9,7 +9,7 @@ import pytest
 
 from adp_quilting import QuiltStore, review_pdf, verify_export
 from adp_quilting.cli import main
-from adp_quilting.contract import QuiltError
+from adp_quilting.contract import MAX_JSON_INTEGER, QuiltError
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
@@ -81,6 +81,68 @@ def test_bad_grid_preserves_state_and_replays_error(tmp_path, pattern, size_id, 
         assert rejected.value.record["code"] == code
     assert store.status("reject")["error"]["code"] == code
     assert store.inspect()["ref"] == base and store.inspect()["selected"] is None
+
+
+def test_centering_error_previews_then_accepts_new_request(tmp_path, pattern, capsys):
+    db = tmp_path / "pattern.sqlite"
+    store = QuiltStore(db)
+    base = store.run("init", "init", pattern=pattern)["revision"]
+    original = store.inspect()
+    odd = ["--store", str(db), "propose-grid", base, "small", "5", "4", "--operation-id", "odd"]
+
+    assert main(odd) == 2
+    error = json.loads(capsys.readouterr().out)["error"]
+    assert (error["code"], error["base"], error["size_id"], error["units"]) == (
+        "grid_invalid", base, "small", "eighth-inch",
+    )
+    assert error["findings"][0]["code"] == "panel_not_centered"
+    low, high = error["alternatives"]
+    assert [(row["grid"], row["block_count"], row["is_current_grid"]) for row in (low, high)] == [
+        ({"columns": 4, "rows": 4}, 12, True), ({"columns": 6, "rows": 4}, 20, False),
+    ]
+    for option, expected in ((low, 180), (high, 288)):
+        assert {row["fabric_id"]: row["length"] for row in option["purchases"]} == {
+            "blocks": expected, "center": 108,
+        }
+    assert store.status("odd")["error"] == error and store.inspect() == original
+
+    candidate = store.run("propose-grid", "retry-wider", base=base, size_id="small", **high["grid"])
+    assert store.inspect() == original
+    assert candidate["generation"]["after"]["purchases"] == high["purchases"]
+    validation = store.run("validate", "validate", candidate=candidate["candidate"])
+    assert validation["valid"]
+    chosen = {"candidate": candidate["candidate"], "validation": validation["validation"]}
+    store.run("select", "select", **chosen)
+    revision = store.run("commit", "commit", **chosen)["revision"]
+    kit = store.run("export", "export", revision=revision)
+    assert verify_export(kit)["valid"]
+    assert kit["document"]["pattern"]["sizes"][1] == pattern["sizes"][1]
+    assert store.inspect(base)["record"]["pattern"] == pattern
+    assert main(odd) == 2
+    assert json.loads(capsys.readouterr().out)["error"] == error
+    assert store.inspect()["head"] == revision
+
+
+@pytest.mark.parametrize(("columns", "rows", "suggested_columns"), [(5, 5, []), (3, 4, [4])])
+def test_alternatives_keep_the_requested_rows(tmp_path, pattern, columns, rows, suggested_columns):
+    store = QuiltStore(tmp_path / "pattern.sqlite")
+    base = store.run("init", "init", pattern=pattern)["revision"]
+    with pytest.raises(QuiltError) as rejected:
+        store.run("propose-grid", "odd", base=base, size_id="small", columns=columns, rows=rows)
+    assert [option["grid"] for option in rejected.value.record["alternatives"]] == [
+        {"columns": n, "rows": rows} for n in suggested_columns
+    ]
+
+
+def test_alternative_stays_inside_derived_numeric_limits(tmp_path, pattern):
+    store = QuiltStore(tmp_path / "pattern.sqlite")
+    base = store.run("init", "init", pattern=pattern)["revision"]
+    with pytest.raises(QuiltError) as rejected:
+        store.run("propose-grid", "odd", base=base, size_id="small", columns=MAX_JSON_INTEGER, rows=4)
+    lower, = rejected.value.record["alternatives"]
+    # Finished width is the limiting derived value for this fixture.
+    assert lower["grid"] == {"columns": (MAX_JSON_INTEGER // 64) // 2 * 2, "rows": 4}
+    assert store.run("propose-grid", "apply", base=base, size_id="small", **lower["grid"])["candidate"]
 
 
 def test_pdf_pipe_review_records_exact_source_and_does_not_write(tmp_path, capsys):

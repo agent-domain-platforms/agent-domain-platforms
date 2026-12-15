@@ -4,6 +4,8 @@ Repository prerelease `v0.1.0-alpha.9` provides the Python package `agent-domain
 
 After installing the pinned wheel, run `adp-stained-glass --version` in its virtual environment. Stop if the top-level JSON fields `name` and `version` differ from `agent-domain-stained-glass` and `0.1.0a5`.
 
+The Alpha 9 wheel predates `seam-range`. Use an installation whose `capabilities` lists that command for the [seam range example](#compare-a-seam-range-with-material-reassignment).
+
 A local CLI for external agents to inspect a structured glass-pattern model, propose an edit, validate that candidate, commit it, and export checked geometry. It does not establish whether glass can be cut, assembled safely, or manufactured successfully.
 
 The release provides reusable state and stable references rather than a sequence of stateless drawing commands. It runs locally without a model provider, network service, GUI, or account. Its synthetic example is not a maker's production pattern.
@@ -56,6 +58,7 @@ init --model FILE --operation-id ID
 inspect [--ref REV_OR_CAND]
 scale --base REV --factor FLOAT --operation-id ID
 move-seam --base REV --seam ID --x FLOAT --operation-id ID
+seam-range --base REV --seam ID --material-max MATERIAL=AREA [--material-max MATERIAL=AREA ...] [--target-x FLOAT]
 split-piece --base REV --piece ID --x FLOAT --left-id ID --right-id ID --seam-id ID --operation-id ID
 reassign-material --base REV_OR_CAND --piece ID --material ID --operation-id ID
 validate --candidate ID [--material-max MATERIAL=AREA] --operation-id ID
@@ -152,6 +155,36 @@ for fmt in ("svg", "dxf"):
 ```
 
 The public [material recovery task](examples/material-recovery-task.md) contains the synthetic maker request and acceptance constraints without CLI commands, a prescribed order, or a suggested solution. It is a separate consumer task fixture; the walkthrough above is documentation, not a blinded agent evaluation. This README does not claim a new agent evaluation or fabrication result.
+
+## Compare a seam range with material reassignment
+
+`seam-range` reads the current committed two-rectangle revision and the seam ID. Supply at least one material cap in mm². An omitted cap leaves that material unrestricted. The query preserves the base's material assignments and takes an optional preferred x in mm strictly inside the panel. The default preference is the current seam. A historical base returns `STALE_BASE`. The query creates no candidate, validation receipt, or artifact and can be repeated without an operation ID.
+
+`result.nominal_range_mm` gives exact rational bounds as strings, using the decimal representations of the parsed inputs. An endpoint may be a fraction such as `211/3`. Read the accompanying inclusion flags. The panel edges are excluded because each rectangle needs positive width. If both pieces use one material, that material's area is constant across the range. A null range means the nominal constraints are infeasible.
+
+`result.suggestion` contains a usable numeric `x_mm` when a probe within the interval passes the existing move and model checks. Probes try the target clamped to the interval, neighboring floating-point positions and the midpoint. A nonempty nominal interval can still yield a null suggestion, for example when the remaining width is too small for the editor. The nominal bounds exclude the point validator's numerical area tolerance. Treat the suggestion as a proposed position and validate the actual candidate with the same caps.
+
+With the same synthetic 100 × 60 mm panel, target x=80 mm and caps of amber 4,200 mm² and blue 6,000 mm², the query returns `(0,70]` mm and suggests x=70 mm. That move keeps both material assignments and uses 4,200 mm² of amber and 1,800 mm² of blue. The point x=71 mm uses 4,260 mm² of amber and fails. If keeping x=80 mm is required and reassignment is permitted, the previous workflow keeps the seam and uses 6,000 mm² of blue.
+
+```python
+store = "runtime-state/demo-seam-range"
+base = call(store, "init", "--model", "examples/two-rectangles.json",
+            "--operation-id", "range-init")["revision"]
+caps = ["--material-max", "amber=4200", "--material-max", "blue=6000"]
+report = call(store, "seam-range", "--base", base, "--seam", "seam-1", "--target-x", "80", *caps)
+suggestion = report["suggestion"]
+if suggestion is None:
+    raise ValueError(report["nominal_range_mm"])
+candidate = call(store, "move-seam", "--base", report["base_revision"], "--seam", report["seam"],
+                 "--x", str(suggestion["x_mm"]), "--operation-id", "range-move")["candidate"]
+passed = call(store, "validate", "--candidate", candidate, *caps, "--operation-id", "range-check")
+if not passed["valid"]:
+    raise ValueError(passed["violations"])
+revision = call(store, "commit", "--candidate", candidate, "--validation", passed["validation"],
+                "--operation-id", "range-commit")["revision"]
+```
+
+These are projected design areas for one vertical seam. The query does not assess whether pieces fit on a stock sheet or can be fabricated.
 
 ## Export a shared-seam cut guide
 

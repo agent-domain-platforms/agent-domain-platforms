@@ -70,6 +70,7 @@ Read the [capability card](src/agent_domain_weaving/capability.json) or run `adp
 | Command | References and effects |
 | --- | --- |
 | `inspect` | Check a WIF path without a workspace, read a stored revision or candidate by `--ref`, or resolve the current head by `--draft`. |
+| `compare-edits` (development checkout) | Compare an original WIF and an export against the required final values of approved edits. Read `result.matches` for the verdict. |
 | `import` | Store a supported source WIF as a committed revision. Optionally pin the source SHA-256. |
 | `rethread` | Create a candidate with `--ref REF --end N --shaft N`. The end must already exist and the shaft must be in the draft. |
 | `patch` | Create a candidate with `--ref REF --edits JSON`. The JSON object maps 1-based picks to treadles. |
@@ -181,6 +182,21 @@ if (-not $proof.data.passed) { throw 'Eight-shaft candidate failed verification'
 $saved = Invoke-Weave commit --operation-id commit-eight --ref $candidate.ref --evidence $proof.artifact_id
 Invoke-Weave export --operation-id export-eight --ref $saved.ref --out "$demo/edited-eight.wif"
 ```
+
+### Compare an export with approved edits
+
+This command is available in the development checkout. Install from source to try it. Use the original supported WIF and the exported file from the first workflow.
+
+```powershell
+$allowed = '[{"section":"THREADING","index":3,"value":1},{"section":"TREADLING","index":2,"value":4}]'
+& $adp compare-edits --original examples/repeat-boundary.wif --exported "$demo/edited.wif" --allowed-edits $allowed
+```
+
+List each required final assignment once. In `THREADING`, the one-based `index` is the warp end and `value` is its shaft. In `TREADLING`, they are the pick and treadle. `[]` requires byte identity. An assignment that already has the approved value retains its original numeric spelling.
+
+A completed comparison returns `ok: true`. Accept the file only if `result.matches` is also true. A mismatch reports `first_mismatch` using a zero-based byte offset and a one-based line and byte column in the expected export. `expected_byte` and `exported_byte` are integers or `null` at EOF. Invalid originals or rules and file I/O errors return `ok: false`.
+
+Compare `result.original_sha256` with the original revision's import digest and `result.exported_sha256` with the export receipt when connecting the check to a workspace. The command does not access that workspace or write either input. Repeating it with the same file bytes and rules gives the same result. Both files are limited to 1 MiB. The comparison checks preservation of all other bytes and the approved final assignments. Use `verify` separately to check floats.
 
 ## Verify the package
 

@@ -81,6 +81,35 @@ any width disagreement, missing resource or unknown mode. A default
 `import-mvr` and `import-patch` retain the original field CSV behavior and
 can recover receipts from an existing store.
 
+### Compare two patch validations
+
+In a source checkout that includes `compare-validations`, import the design
+once with `--with-gdtf`. Import each version of the field CSV, propose with
+that design revision, and use the `validation` reference returned by each
+`validate`. Both candidates may have blocking footprint or overlap findings.
+
+```sh
+adp-lighting --store rig.sqlite compare-validations --before BEFORE_VALIDATION --after AFTER_VALIDATION
+```
+
+For the shipped `design-with-gdtf.mvr` and `field-understated.csv`, make
+two CSV copies. In the first, change `front-01`'s footprint from 4 to 8.
+In the second, keep that fix and also move `front-02`'s address from 7 to 9.
+Compare the original to the first copy, then the first copy to the second.
+The first comparison resolves the footprint mismatch for one UUID and
+preserves the universe 1 conflict at inclusive slots 7–8. The second resolves
+those two conflicting slots.
+
+The JSON groups both kinds of finding into `resolved`, `persisted`, and
+`introduced`. Footprint differences follow fixture UUIDs. Address conflicts
+track slots occupied by multiple fixtures in each universe even if CSV rows
+are reordered or the fixtures sharing a slot change. The command requires
+complete matches, the default field CSV profile and the same GDTF-checked
+design revision in both validations. Unsupported or unresolved inputs stop
+the comparison. The command is read-only, needs no operation ID, and returns
+the same answer on retry. Existing validation reviews and committed CSV
+exports remain available through their original references.
+
 ### Reconcile, review and hand off
 
 Use each returned reference in the next command. The placeholder reference

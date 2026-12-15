@@ -83,6 +83,14 @@
                 "price": "string of 1 to 12 ASCII digits; leading zeros preserved",
                 "spec": "nonempty literal string, up to 256 characters"}}}
     },
+    "table_edit_plan": {
+      "profile": "catalog-table-a4@1",
+      "required": ["operation_id", "base_revision_id", "before", "after"],
+      "data": "Use the data object from each CSV converter init request. Both are table JSON v1.",
+      "precondition": "The base revision is current and before matches its data exactly. Both snapshots contain the same unique IDs in the same order.",
+      "output": "edits contains one row_id and changes object per changed row, in table order. changed_cells counts literal field differences.",
+      "apply": "Use reference for the first edit-row call, then each returned candidate reference for the next. Validate the final candidate before commit."
+    },
     "card_comparison": {
       "profile": "fixed-card-a4@2",
       "stability": "experimental",
@@ -106,6 +114,7 @@
     "swap-slots": {"profiles": ["fixed-card-a4@2"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "slot_ids"], "outputs": ["candidate_id", "candidate_sha256", "reference", "slot_assignments", "required_action"], "effect": "exchange card-A and card-B in a new candidate; validate the new candidate"},
     "insert-row": {"profiles": ["catalog-table-a4@1"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "row", "optional before_id (otherwise append)"], "outputs": ["candidate_id", "candidate_sha256", "reference", "required_action"], "effect": "stage one new row"},
     "edit-row": {"profiles": ["catalog-table-a4@1"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "row_id", "changes object with name, price and/or spec"], "outputs": ["candidate_id", "candidate_sha256", "reference", "required_action"], "effect": "stage edits to one named row"},
+    "plan-table-edits": {"profiles": ["catalog-table-a4@1"], "inputs": ["operation_id", "base_revision_id", "before", "after"], "outputs": ["base_revision_id", "reference", "changed_cells", "edits"], "effect": "store a plan receipt without staging a candidate or changing the committed revision"},
     "compare-layouts": {"profiles": ["fixed-card-a4@2"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "sku", "descriptions", "placements", "budget"], "outputs": ["comparison_id", "reference", "trials", "counts", "budget"], "effect": "record bounded probes; leave candidates, validations, artifacts and head unchanged"},
     "select-layout": {"profiles": ["fixed-card-a4@2"], "inputs": ["operation_id", "comparison_id", "trial_id"], "outputs": ["candidate_id", "candidate_sha256", "comparison_id", "trial_id", "reference", "required_action"], "effect": "stage one passing trial against the original current edit base"},
     "validate": {"inputs": ["operation_id", "candidate_id"], "outputs": ["validation_id", "validation_policy", "candidate_sha256", "slot_assignments for cards", "pagination for passing tables", "passed", "diagnostics", "artifact_id"], "effect": "store evidence for the exact candidate under the current policy"},
@@ -136,6 +145,10 @@
     "UNSUPPORTED_PATCH": "Use allowed_skus and allowed_fields to find a supported target. Corrected payloads require a new operation ID.",
     "OPERATION_UNKNOWN": "No completed receipt was found.",
     "DUPLICATE_ROW_ID": "Supply a stable ID that does not exist in the candidate.",
+    "TABLE_BASE_MISMATCH": "Compare from an exact copy of the current committed table.",
+    "ROW_DELETED": "The revised snapshot must contain all original IDs. Inspect removed_ids and added_ids.",
+    "ROW_ADDED": "The revised snapshot must have the same IDs. Insert rows separately if intended.",
+    "ROW_ORDER_CHANGED": "Preserve the original ID order in the revised snapshot.",
     "INVALID_ROW_VALUE": "Use the field path and preserve literal approved source values.",
     "TRIAL_NOT_PASSED": "Select a passed result, or issue a new comparison within the allowed budget.",
     "COMPARISON_STALE": "Inspect the current revision and rerun the comparison with a new operation ID."

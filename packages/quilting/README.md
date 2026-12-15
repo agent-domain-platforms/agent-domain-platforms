@@ -44,6 +44,12 @@ adp-quilting verify-export kit.json
 
 `propose-grid BASE SIZE_ID COLUMNS ROWS --operation-id ID` generates the assembly, cutting and purchase tables for one size. Its `generation` record shows the before/after tables, pieces per strip, strip counts, fabric widths and purchase increments, seam allowance, and center panel. In the example the block count goes from 12 to 20 and the block fabric purchase from 22½ to 36 inches. A candidate must still pass validation and be selected before commit.
 
+The alternatives preview is available from this source checkout. The pinned Alpha 9 wheel reports the centering error without previews.
+
+Before proposing the valid 6×4 grid above, you can try `adp-quilting --store quilt.sqlite propose-grid "$base" small 5 4 --operation-id try-odd-grid`. Exit code 2 and `error.code: grid_invalid` indicate that the proposed grid cannot center the panel. Read `error.alternatives` for the nearest feasible narrower and wider grids at the requested row count, in that order when both exist. Each preview lists the block count, strip plan and rounded purchases in eighth-inches. In this example, 4×4 is the current grid and 6×4 previews 20 blocks and 36 inches of block fabric. If the row count prevents centering, the list is empty. A size or numeric limit can leave only one option.
+
+The rejection records a receipt and leaves the candidate list, selection and committed revision intact. Replay the same request with its original operation ID to recover that receipt. To apply 6×4, submit it as a new proposal with a new operation ID on the current base, then follow the validation and commit sequence above. A preview marked `is_current_grid` already matches the committed size.
+
 Use `propose "$base" examples/resize-small.json --operation-id manual-resize` with the same `--store` prefix if you have an independently authored replacement row. The commit records its parent, candidate, validation, and changed size. The shared panel, blocks, fabrics and seam allowance and the other size are preserved. Use `inspect [ref]` with the store to retrieve historical records or omit the reference to read the head.
 
 Retry a request with the same operation ID and JSON payload to get its original result or rejection. Use a new ID for an altered request. A validation against an older base cannot be used after the head advances. An invalid candidate cannot enter the committed history.

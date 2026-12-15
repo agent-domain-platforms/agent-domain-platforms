@@ -58,9 +58,10 @@ class WeavingCliTests(unittest.TestCase):
         self.source = FIXTURE.read_bytes()
         self.source_path.write_bytes(self.source)
 
-    def cli(self, *args, error=None):
+    def cli(self, *args, error=None, with_state=True):
+        workspace = ["--state", str(self.state)] if with_state else []
         process = subprocess.run(
-            [self.entrypoint, "--state", str(self.state), *map(str, args)],
+            [self.entrypoint, *workspace, *map(str, args)],
             cwd=self.sandbox,
             capture_output=True,
             encoding="utf-8",
@@ -372,6 +373,90 @@ class WeavingCliTests(unittest.TestCase):
         self.assertEqual(self.source_path.read_bytes(), self.source)
         self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], committed["ref"])
 
+    def test_compare_edits_respects_approved_values_and_locates_extra_comment(self):
+        self.source = self.source.replace(b"\r\n", b"\n")
+        self.source_path.write_bytes(self.source)
+        expected = self.source.replace(b"2=2\n3=3\n4=4", b"2=2\n3=1\n4=4")
+        expected = expected.replace(b"[TREADLING]\n1=1\n2=2", b"[TREADLING]\n1=1\n2=4")
+        self.assertEqual(sum(before != after for before, after in zip(self.source, expected)), 2)
+        output = self.sandbox / "approved.wif"
+        output.write_bytes(expected)
+        edits = '[{"section":"THREADING","index":3,"value":1},{"section":"TREADLING","index":2,"value":4}]'
+        args = ("compare-edits", "--original", self.source_path, "--exported")
+        success = self.cli(*args, output, "--allowed-edits", edits, with_state=False)["result"]
+        self.assertTrue(success["matches"])
+        self.assertEqual(success["profile"], "preserving-4shaft-v0.1")
+        self.assertEqual(success["changes"], [
+            {"section": "THREADING", "index": 3, "before": 3, "after": 1},
+            {"section": "TREADLING", "index": 2, "before": 2, "after": 4},
+        ])
+        self.assertEqual(success["original_sha256"], hashlib.sha256(self.source).hexdigest())
+        self.assertEqual(success["expected_sha256"], hashlib.sha256(expected).hexdigest())
+        self.assertEqual(success["exported_sha256"], success["expected_sha256"])
+        self.assertIsNone(success["first_mismatch"])
+        self.assertEqual(self.cli(*args, output, "--allowed-edits", edits)["result"], success)
+        self.assertFalse(self.state.exists())
+
+        changed = expected.replace(b"keep the spacing", b"Keep the spacing")
+        tampered = self.sandbox / "extra-comment.wif"
+        tampered.write_bytes(changed)
+        mismatch = self.cli(*args, tampered, "--allowed-edits", edits, with_state=False)["result"]
+        self.assertFalse(mismatch["matches"])
+        self.assertEqual(mismatch["first_mismatch"], {
+            "byte_offset": expected.index(b"keep the spacing"), "line": 65, "byte_column": 10,
+            "expected_byte": ord("k"), "exported_byte": ord("K"), "coordinate_basis": "expected_export",
+        })
+        self.assertEqual(mismatch["exported_sha256"], hashlib.sha256(changed).hexdigest())
+        missing = self.cli(*args, self.source_path, "--allowed-edits", edits, with_state=False)["result"]
+        self.assertFalse(missing["matches"])
+        self.assertEqual(missing["first_mismatch"]["expected_byte"], ord("1"))
+        self.assertEqual(missing["first_mismatch"]["exported_byte"], ord("3"))
+        self.assertEqual(output.read_bytes(), expected)
+        self.assertEqual(tampered.read_bytes(), changed)
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_compare_edits_handles_token_width_and_invalid_approvals(self):
+        source = self.source.replace(b"\r\n", b"\n")
+        source = source.replace(b"[THREADING]\n1=1\n2=2\n3=3", b"[THREADING]\n1=1\n2=2\n3=003")
+        self.source_path.write_bytes(b"\xef\xbb\xbf; caf\xc3\xa9\r\n" + source.replace(b"\n", b"\r\n"))
+        original = self.source_path.read_bytes()
+        expected = original.replace(b"\r\n3=003\r\n", b"\r\n3=1\r\n")
+        output = self.sandbox / "shorter-token.wif"
+        output.write_bytes(expected)
+        args = ("compare-edits", "--original", self.source_path, "--exported")
+        edits = '[{"section":"THREADING","index":3,"value":1}]'
+        self.assertTrue(self.cli(*args, output, "--allowed-edits", edits, with_state=False)["result"]["matches"])
+        noop = self.cli(*args, self.source_path, "--allowed-edits", edits.replace('"value":1', '"value":3'),
+                        with_state=False)["result"]
+        self.assertTrue(noop["matches"])
+        self.assertEqual(noop["changes"], [])
+
+        altered = expected.replace(b"keep the spacing", b"Keep the spacing")
+        output.write_bytes(altered)
+        result = self.cli(*args, output, "--allowed-edits", edits, with_state=False)["result"]
+        self.assertFalse(result["matches"])
+        self.assertEqual(result["first_mismatch"], {
+            "byte_offset": expected.index(b"keep the spacing"), "line": 66, "byte_column": 10,
+            "expected_byte": ord("k"), "exported_byte": ord("K"), "coordinate_basis": "expected_export",
+        })
+        output.write_bytes(expected + b"\r\n")
+        appended = self.cli(*args, output, "--allowed-edits", edits, with_state=False)["result"]["first_mismatch"]
+        self.assertEqual(appended["byte_offset"], len(expected))
+        self.assertIsNone(appended["expected_byte"])
+        self.assertEqual(appended["exported_byte"], 13)
+        for approval, code in (
+            ('[{"section":"THREADING","index":3,"value":true}]', "INVALID_ALLOWED_EDITS"),
+            ('[{"section":"THREADING","index":3,"value":5}]', "INVALID_SHAFT"),
+            ('[{"section":"TREADLING","index":5,"value":4}]', "INVALID_PICK"),
+            ('[{"section":"THREADING","index":3,"value":1,"value":2}]', "INVALID_ALLOWED_EDITS"),
+            (json.dumps(json.loads(edits) * 2), "DUPLICATE_EDIT"),
+        ):
+            with self.subTest(approval=approval):
+                self.cli(*args, output, "--allowed-edits", approval, with_state=False, error=code)
+        self.assertEqual(self.source_path.read_bytes(), original)
+        self.assertEqual(output.read_bytes(), expected + b"\r\n")
+        self.assertFalse(self.state.exists())
+
     def test_noop_keeps_original_bytes_and_unsupported_input_is_rejected(self):
         original = self.import_source()
         candidate = self.operation("patch", "noop", "--ref", original["ref"], "--edits", '{"4":1}')["result"]
@@ -493,6 +578,18 @@ class WeavingCliTests(unittest.TestCase):
         domain = self.cli("inspect", "--input", exported)["result"]["domain"]
         self.assertEqual(domain["warp_colors"], [1, 1, 1, 3, 1, 1, 1, 3])
         self.assertEqual(domain["weft_colors"], [2, 3, 2, 2, 2, 2, 2, 2])
+
+        database = self.state / "workspace.sqlite3"
+        state_before = database.read_bytes()
+        comparison = self.cli(
+            "compare-edits", "--original", self.source_path, "--exported", exported,
+            "--allowed-edits", '[{"section":"THREADING","index":8,"value":7},{"section":"TREADLING","index":2,"value":3}]',
+        )["result"]
+        self.assertTrue(comparison["matches"])
+        self.assertEqual(comparison["profile"], profile)
+        self.assertEqual(comparison["original_sha256"], original["sha256"])
+        self.assertEqual(comparison["exported_sha256"], commit["sha256"])
+        self.assertEqual(database.read_bytes(), state_before)
 
         for index, (previous, invalid, code) in enumerate((
             (b"Shafts=8", b"Shafts=6", "UNSUPPORTED_SHAFT_COUNT"),

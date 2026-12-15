@@ -10,7 +10,7 @@ import stat
 import tempfile
 
 from . import geometry_probe as geometry
-from . import cut_guide, io_probe, verify_outputs
+from . import cut_guide, io_probe, seam_range, verify_outputs
 from .contract import PROFILE, SPLIT_PROFILE, ContractError, canonical, digest, geometry_report, identifier, require_profile
 
 
@@ -164,7 +164,8 @@ class Store:
             operations = ["area"]
             if ref == head:
                 if body["profile"] == PROFILE:
-                    operations = ["scale", "move-seam", "reassign-material", "area", "export", "export-cut-guide", "split-piece"]
+                    operations = ["scale", "move-seam", "seam-range", "reassign-material", "area",
+                                  "export", "export-cut-guide", "split-piece"]
                 else:
                     operations = ["scale", "reassign-material", "area", "export"]
             result.update(current=ref == head, available_operations=operations)
@@ -239,6 +240,19 @@ class Store:
             raise ContractError("EDIT_REJECTED", str(exc), base_revision=base, seam=seam) from exc
         return self._candidate(connection, base, {"command": "move-seam", "seam": seam, "x_mm": x}, moved,
                                [source["left_piece"], source["right_piece"]])
+
+    def read_seam_range(self, connection, base, seam, material_max, target_x):
+        body = self._current_base(connection, base)
+        if body["profile"] != PROFILE:
+            raise ContractError("UNSUPPORTED_PROFILE", "Seam range requires the two-rectangle profile.",
+                                profile=body["profile"])
+        model = body["model"]
+        source = model["shared_seams"][0]
+        if seam != source["id"]:
+            raise ContractError("REFERENCE_NOT_FOUND", "No matching shared seam exists in this model.", ref=seam)
+        report = seam_range.analyze(model, source, material_max, self.material_ids(connection), target_x)
+        return {"base_revision": base, "model_hash": body["model_hash"], "profile": body["profile"],
+                "seam": seam, **report}
 
     def write_split_piece(self, connection, base, piece, x, left_id, right_id, seam_id):
         body = self._current_base(connection, base)

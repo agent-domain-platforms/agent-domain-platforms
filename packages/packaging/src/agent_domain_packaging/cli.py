@@ -9,6 +9,7 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
+from .font_comparison import compare_font_sizes
 from .state import Rejected, Store, canonical, digest
 
 
@@ -47,6 +48,12 @@ def parser():
     patch.add_argument("--x", type=finite)
     patch.add_argument("--y", type=finite)
     patch.add_argument("--font-size-mm", type=finite, help="Effective font size in page millimetres")
+    compare = commands.add_parser("compare-font-sizes", help="Evaluate proof sizes against one revision without editing the job")
+    compare.add_argument("--revision", required=True)
+    compare.add_argument("--field", required=True, help="Declared editable copy field")
+    compare.add_argument("--font-size-mm", type=finite, action="append", required=True,
+                         help="Repeat for each effective font size in page millimetres")
+    compare.add_argument("--out", type=Path, required=True, help="Separate directory for the result and passing proofs")
     export = commands.add_parser("export", help="Render the current revision to an immutable PDF artifact")
     validate = commands.add_parser("validate", help="Compare source and exported PDF with the approval specification")
     validate.add_argument("--artifact", required=True)
@@ -95,6 +102,9 @@ def dispatch(args):
         return {"ok": True, "result": store.inspect(args.revision)}
     if args.command == "status":
         return {"ok": True, "result": store.status(args.operation_id)}
+    if args.command == "compare-font-sizes":
+        result = compare_font_sizes(store, args.revision, args.field, args.font_size_mm, args.out)
+        return {"ok": True, "result": result}
     if args.command in ("init", "derive-sku"):
         svg, spec = input_files(args)
         request = {"svg_sha256": digest(svg), "spec": spec}

@@ -34,6 +34,11 @@
     "inspect-gdtf": {"flags": ["--file", "--mode"], "output": ["fixture_type", "mode", "footprint", "offsets", "source_sha256"]},
     "propose": {"flags": ["--design", "--patch", "--operation-id", "--base (optional)", "--mapping (optional)"], "output": ["candidate", "base_revision"]},
     "validate": {"flags": ["--candidate", "--operation-id"], "output": ["validation", "valid", "counts", "error_count"]},
+    "compare-validations": {
+      "flags": ["--before", "--after"],
+      "output": ["design", "before", "after", "footprint_mismatches", "address_conflicts"],
+      "effect": "Read-only comparison of two stored default field CSV validations against the same GDTF-checked design revision. Reports resolved, persisted and introduced mismatches by fixture UUID and overlapping slots by universe."
+    },
     "commit": {"flags": ["--candidate", "--validation", "--operation-id"], "output": ["revision"]},
     "export-review": {"flags": ["--validation", "--operation-id"], "output": ["artifact", "sha256"]},
     "export-csv": {"flags": ["--revision", "--operation-id"], "output": ["artifact", "sha256"]},

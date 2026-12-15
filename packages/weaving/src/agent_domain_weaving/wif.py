@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Lossless editing for the declared four-shaft WIF 1.1 profile.
+"""Lossless editing for the declared four- and eight-shaft WIF 1.1 profiles.
 
 The byte-span parser and run validator reuse the project's earlier validation
 implementation. All external indices are one-based except float records, whose
@@ -473,6 +473,53 @@ def rethread(loaded: Loaded, end: int, shaft: int, *, expected_sha256: str) -> t
     return _edit_assignments(loaded, 'THREADING', {end: shaft}, expected_sha256=expected_sha256)
 
 
+def compare_edits(loaded: Loaded, exported: bytes, allowed_edits: list[dict]) -> dict:
+    """Compare the output with the original after exactly the requested edits."""
+    by_section = {'THREADING': {}, 'TREADLING': {}}
+    if not isinstance(allowed_edits, list):
+        raise Rejected('INVALID_ALLOWED_EDITS')
+    for rule_number, rule in enumerate(allowed_edits, 1):
+        if (not isinstance(rule, dict) or rule.keys() != {'section', 'index', 'value'}
+                or not isinstance(rule['section'], str) or rule['section'] not in by_section
+                or type(rule['index']) is not int or type(rule['value']) is not int):
+            raise Rejected('INVALID_ALLOWED_EDITS', rule=rule_number)
+        section, index, value = rule['section'], rule['index'], rule['value']
+        if index in by_section[section]:
+            raise Rejected('DUPLICATE_EDIT', section=section, index=index)
+        by_section[section][index] = value
+
+    changes = []
+    for section, edits in by_section.items():
+        _, section_changes = _assignment_changes(loaded.domain, section, edits)
+        changes.extend(section_changes)
+    expected = _render_assignment_changes(loaded.document, changes)
+    matches = expected == exported
+    return {
+        'matches': matches, 'profile': loaded.domain.profile, 'changes': changes,
+        'original_sha256': sha(loaded.document.raw), 'expected_sha256': sha(expected),
+        'exported_sha256': sha(exported),
+        'first_mismatch': None if matches else _first_mismatch(expected, exported),
+    }
+
+
+def _first_mismatch(expected: bytes, exported: bytes) -> dict:
+    offset = next((index for index, (before, after) in enumerate(zip(expected, exported)) if before != after),
+                  min(len(expected), len(exported)))
+    line = 1
+    line_start = 0
+    for boundary in re.finditer(rb'\r\n|\r|\n', expected):
+        if boundary.end() > offset:
+            break
+        line += 1
+        line_start = boundary.end()
+    return {
+        'byte_offset': offset, 'line': line, 'byte_column': offset - line_start + 1,
+        'expected_byte': expected[offset] if offset < len(expected) else None,
+        'exported_byte': exported[offset] if offset < len(exported) else None,
+        'coordinate_basis': 'expected_export',
+    }
+
+
 def _edit_assignments(
     loaded: Loaded,
     section: str,
@@ -495,40 +542,8 @@ def _edit_assignments(
         raise Rejected('INVALID_REPEAT_POLICY')
 
     original = loaded.domain
-    if section == 'THREADING':
-        field = 'threading'
-        index_name, value_name = 'end', 'shaft'
-        index_limit, value_limit = original.ends, original.shafts
-    else:
-        field = 'treadling'
-        index_name, value_name = 'pick', 'treadle'
-        index_limit, value_limit = original.picks, original.treadles
-
-    before_assignments = getattr(original, field)
-    assignments = list(before_assignments)
-    for index, value in edits.items():
-        if type(index) is not int or not 1 <= index <= index_limit:
-            raise Rejected('INVALID_' + index_name.upper(), allowed=[1, index_limit], **{index_name: index})
-        if type(value) is not int or not 1 <= value <= value_limit:
-            raise Rejected('INVALID_' + value_name.upper(), allowed=[1, value_limit], **{index_name: index, value_name: value})
-        assignments[index - 1] = value
-    changed = {index: value for index, value in edits.items() if value != before_assignments[index - 1]}
-    expected_domain = replace(original, **{field: tuple(assignments)})
-    changes = [
-        {'section': section, 'index': index, 'before': before_assignments[index - 1], 'after': changed[index]}
-        for index in sorted(changed)
-    ]
-
-    chunks = []
-    previous = 0
-    for entry in loaded.document.entries:
-        if entry.section != section or int(entry.key) not in changed:
-            continue
-        chunks.append(original_bytes[previous:entry.start])
-        chunks.append(str(changed[int(entry.key)]).encode('ascii'))
-        previous = entry.end
-    chunks.append(original_bytes[previous:])
-    candidate_bytes = b''.join(chunks)
+    expected_domain, changes = _assignment_changes(original, section, edits)
+    candidate_bytes = _render_assignment_changes(loaded.document, changes)
     candidate = load(candidate_bytes)
     if candidate.domain != expected_domain:
         raise Rejected('EXPORT_DOMAIN_MISMATCH')
@@ -549,8 +564,49 @@ def _edit_assignments(
         if old != new
     ]
     return candidate_bytes, {
-        'status': 'EDITED' if changed else 'NO_OP', 'profile': loaded.domain.profile,
+        'status': 'EDITED' if changes else 'NO_OP', 'profile': loaded.domain.profile,
         'before_sha256': original_hash, 'after_sha256': sha(candidate_bytes),
-        'edits': changed, 'changes': changes, 'changed_cells': changed_cells, 'float_runs': runs,
+        'edits': {change['index']: change['after'] for change in changes},
+        'changes': changes, 'changed_cells': changed_cells, 'float_runs': runs,
         'float_coordinates': '0-based', 'policy': policy, 'manufacturing_validation': 'NOT_PERFORMED',
     }
+
+
+def _assignment_changes(original: Domain, section: str, edits: dict[int, int]) -> tuple[Domain, list[dict]]:
+    if section == 'THREADING':
+        field = 'threading'
+        index_name, value_name = 'end', 'shaft'
+        index_limit, value_limit = original.ends, original.shafts
+    else:
+        field = 'treadling'
+        index_name, value_name = 'pick', 'treadle'
+        index_limit, value_limit = original.picks, original.treadles
+
+    before_assignments = getattr(original, field)
+    assignments = list(before_assignments)
+    for index, value in edits.items():
+        if type(index) is not int or not 1 <= index <= index_limit:
+            raise Rejected('INVALID_' + index_name.upper(), allowed=[1, index_limit], **{index_name: index})
+        if type(value) is not int or not 1 <= value <= value_limit:
+            raise Rejected('INVALID_' + value_name.upper(), allowed=[1, value_limit], **{index_name: index, value_name: value})
+        assignments[index - 1] = value
+    changes = [
+        {'section': section, 'index': index, 'before': before_assignments[index - 1], 'after': value}
+        for index, value in sorted(edits.items()) if value != before_assignments[index - 1]
+    ]
+    return replace(original, **{field: tuple(assignments)}), changes
+
+
+def _render_assignment_changes(document: Document, changes: list[dict]) -> bytes:
+    tokens = {(change['section'], str(change['index'])): str(change['after']).encode('ascii') for change in changes}
+    chunks = []
+    previous = 0
+    for entry in document.entries:
+        token = tokens.get((entry.section, entry.key))
+        if token is None:
+            continue
+        chunks.append(document.raw[previous:entry.start])
+        chunks.append(token)
+        previous = entry.end
+    chunks.append(document.raw[previous:])
+    return b''.join(chunks)

@@ -35,6 +35,11 @@ def parser():
     move.add_argument("--base", required=True)
     move.add_argument("--seam", required=True)
     move.add_argument("--x", type=float, required=True)
+    seam_range = commands.add_parser("seam-range", help="suggest a seam x that keeps the currently assigned materials")
+    seam_range.add_argument("--base", metavar="REV", required=True)
+    seam_range.add_argument("--seam", required=True)
+    seam_range.add_argument("--material-max", action="append", required=True, metavar="MATERIAL=MM2")
+    seam_range.add_argument("--target-x", type=float, help="preferred absolute x in mm, default the current seam")
     split = commands.add_parser("split-piece", help="propose one full-height vertical split of a two-rectangle revision")
     split.add_argument("--base", metavar="REV", required=True)
     split.add_argument("--piece", required=True)
@@ -127,13 +132,13 @@ def execute(args):
     if path is None:
         raise ContractError("INVALID_REQUEST", "Set --store to a local project directory before the command.")
     store = Store(path)
-    if command in ("inspect", "area", "status"):
+    if command in ("validate", "seam_range"):
+        values["material_max"] = limits(values["material_max"])
+    if command in ("inspect", "area", "status", "seam_range"):
         return {"ok": True, "result": store.read(command, **values)}
     operation_id = values.pop("operation_id")
     if command == "init":
         values["model"] = read_model(values["model"])
-    if command == "validate":
-        values["material_max"] = limits(values["material_max"])
     for field in ("x", "factor"):
         if field in values and not finite(values[field]):
             raise ContractError("INVALID_REQUEST", f"{field} must be finite.")

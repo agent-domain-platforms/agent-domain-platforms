@@ -31,6 +31,14 @@
     "evidence_upgrade": "Use a new validation operation ID after upgrading the validator before committing. Old validator results remain readable as history."
   },
   "extensions": {
+    "font_size_comparison": {
+      "contract": "font-size-comparison-v1",
+      "inputs": "An explicit stored revision, a declared editable copy field, and 1 to 8 distinct positive effective font sizes in millimetres",
+      "outcomes": "Candidate rows follow request order and report pass, fail, or unknown with issues. A successful command may have no passing candidate.",
+      "preserved": "The job remains read-only. Each size is evaluated with the same source, anchor, and ApprovalSpec.",
+      "evidence": "The output directory contains a comparison receipt and PDFs only for passing rows. Their hashes and the base source and spec hashes are reported. commit_eligible is false.",
+      "replay": "The same request and completed output directory return the saved comparison after checking its PDFs. A changed request or evidence is rejected."
+    },
     "quiet_zone": {
       "contract": "ean13-pdf-quiet-zone-v1",
       "activation": "ApprovalSpec v1 barcode.quiet_zone with integer left_modules (11..64) and right_modules (7..64)",
@@ -52,6 +60,7 @@
     {"name": "derive-sku", "input": ["--svg", "--spec", "--sku", "--operation-id"], "output": ["sku_id", "label", "template_sha256", "spec_sha256", "parent_revision", "revision", "changed_objects"], "effect": "import the template as fallback and generate one unconfirmed candidate in a new SKU-specific state"},
     {"name": "inspect", "input": ["--revision (optional)"], "output": ["revision", "objects.copy_fields[].font_size_mm", "objects.copy_fields[].x_mm/y_mm", "objects.safe_bbox_mm", "approval_spec", "committed_revision", "current_candidate"], "effect": "read only"},
     {"name": "patch", "input": ["--base-revision", "--field", "at least one of --text, --x, --y, --font-size-mm", "--operation-id"], "output": ["revision", "parent_revision", "changed_objects"], "effect": "create an unconfirmed SVG candidate and invalidate current PDF/validation; font size is finite, positive and measured after transforms in page millimetres; only the declared field is edited"},
+    {"name": "compare-font-sizes", "input": ["--revision", "--field", "repeat --font-size-mm", "--out"], "output": ["comparison_id", "revision", "source_sha256", "spec_sha256", "validator", "anchor_mm", "candidates[].status/issues/pdf", "commit_eligible"], "effect": "read the job and write comparison evidence to a separate directory"},
     {"name": "export", "input": ["--revision", "--operation-id"], "output": ["artifact", "artifact_sha256", "path"], "effect": "persist an immutable PDF and materialize the file in the state directory"},
     {"name": "validate", "input": ["--revision", "--artifact", "--operation-id"], "output": ["validation", "status", "issues", "artifact_sha256"], "effect": "store evidence for exactly that SVG revision and PDF; decode the PDF from rendered pixels"},
     {"name": "commit", "input": ["--revision", "--validation", "--operation-id"], "output": ["committed_revision", "validation", "artifact"], "effect": "confirm the active revision when exact passing evidence is present"},
@@ -68,6 +77,9 @@
     "STALE_REVISION": "Inspect the active revision and prepare a new request with it and a new operation ID.",
     "STALE_ARTIFACT": "Export the active revision and use that new artifact in validation.",
     "STALE_VALIDATION": "Validate the active revision and its exact artifact, then commit with the returned validation ID.",
+    "COMPARISON_OUTPUT_EXISTS": "Replay a completed comparison or choose a new output directory for an incomplete one.",
+    "COMPARISON_OUTPUT_CONFLICT": "Reuse the same completed request or choose a new output directory.",
+    "COMPARISON_PROOF_MISMATCH": "A retained comparison PDF is missing or changed. Keep the existing directory and repeat the comparison in a fresh one.",
     "OPERATION_CONFLICT": "Read the original receipt. Use a new operation ID for a different payload."
   },
   "response": {

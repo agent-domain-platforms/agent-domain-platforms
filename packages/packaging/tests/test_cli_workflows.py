@@ -221,6 +221,78 @@ class PackagingCLIWorkflows(unittest.TestCase):
                 self.assertAlmostEqual(new_value, origin + (old_value - origin) * scale,
                                        delta=0.03, msg="Actual PDF glyphs must scale about the preserved anchor")
 
+    def test_font_size_comparison_preserves_job_and_replays_only_intact_proofs(self):
+        consumer = EXAMPLES / "consumer"
+        source = consumer / "input-label.svg"
+        original = source.read_bytes()
+        self.spec = json.loads((consumer / "approval.json").read_text(encoding="utf-8"))
+        self.spec["copy"][0]["min_font_size_mm"] = 4.25
+        self.spec_path = self.work / "approved.json"
+        self.spec_path.write_text(json.dumps(self.spec), encoding="utf-8")
+        approval_bytes = self.spec_path.read_bytes()
+        self.gold["safe_bbox_mm"] = [14, 12, 106, 88]
+        self.gold["barcode_payload"] = "2345678901234"
+        imported = self.init(source)
+        previous = self.patch(imported, "product", "--text", "BOTANICAL HAND SOAP REFILL",
+                              "--font-size-mm", 4.25)
+        prior_pdf, prior_check = self.export_validate(previous)
+        self.assertEqual(prior_check["status"], "pass")
+        self.commit(previous, prior_check["validation"])
+        current = self.patch(previous, "product", "--font-size-mm", 5)
+        status_before = self.success("status")
+        before = {path.relative_to(self.state): path.read_bytes()
+                  for path in self.state.rglob("*") if path.is_file()}
+
+        out = self.work / "proofs"
+        args = ("compare-font-sizes", "--revision", current, "--field", "product", "--out", out)
+        sizes = ("--font-size-mm", 5, "--font-size-mm", 4, "--font-size-mm", 4.25)
+        result = self.success(*args, *sizes)
+        self.assertFalse(result["commit_eligible"])
+        self.assertEqual(result["revision"], current)
+        self.assertEqual(result["anchor_mm"], [33, 28])
+        active = self.success("inspect")
+        self.assertEqual(result["source_sha256"], active["revision_sha256"])
+        self.assertEqual(result["spec_sha256"], active["spec_sha256"])
+        candidates = result["candidates"]
+        self.assertEqual([(row["font_size_mm"], row["status"]) for row in candidates],
+                         [(5, "fail"), (4, "fail"), (4.25, "pass")])
+        self.assertIn("TEXT_UNSAFE", [issue["code"] for issue in candidates[0]["issues"]])
+        self.assertEqual({issue["origin"] for issue in candidates[1]["issues"]
+                          if issue["code"] == "FONT_TOO_SMALL"}, {"svg", "pdf"})
+        self.assertIsNone(candidates[0]["pdf"])
+        self.assertIsNone(candidates[1]["pdf"])
+        self.assertFalse(candidates[2]["issues"])
+        proof = candidates[2]["pdf"]
+        path = Path(proof["path"])
+        self.assertEqual(list(out.glob("*.pdf")), [path])
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), proof["sha256"])
+        self.assert_final_pdf(proof)
+
+        saved = {item.name: (item.read_bytes(), item.stat().st_mtime_ns) for item in out.iterdir()}
+        self.assertEqual(self.success(*args, *sizes), result)
+        self.assertEqual({item.name: (item.read_bytes(), item.stat().st_mtime_ns) for item in out.iterdir()}, saved)
+        self.reject("COMPARISON_OUTPUT_CONFLICT", *args, "--font-size-mm", 4.25)
+        self.reject("INVALID_ARGUMENT", *args, "--font-size-mm", 5, "--font-size-mm", 5.0)
+        self.assertEqual(self.success("status"), status_before)
+        self.assertEqual({item.relative_to(self.state): item.read_bytes()
+                          for item in self.state.rglob("*") if item.is_file()}, before)
+        self.assertEqual(source.read_bytes(), original)
+        self.assertEqual(self.spec_path.read_bytes(), approval_bytes)
+
+        self.reject("STALE_VALIDATION", "commit", "--revision", current, "--validation",
+                    result["comparison_id"], "--operation-id", "commit-comparison")
+        selected = self.patch(current, "product", "--font-size-mm", 4.25)
+        selected_pdf, selected_check = self.export_validate(selected)
+        self.assertEqual(selected_pdf["artifact_sha256"], proof["sha256"])
+        self.assertEqual(selected_check["status"], "pass")
+        self.assertEqual(self.success("status")["committed_revision"], previous)
+        self.assertEqual(hashlib.sha256(Path(prior_pdf["path"]).read_bytes()).hexdigest(),
+                         prior_pdf["artifact_sha256"])
+        self.assertEqual(self.success(*args, *sizes), result)
+        path.write_bytes(b"tampered")
+        self.reject("COMPARISON_PROOF_MISMATCH", *args, *sizes)
+        self.assertEqual(path.read_bytes(), b"tampered")
+
     def alpha4_inputs(self):
         inputs = self.work / "inputs"
         subprocess.run([sys.executable, str(EXAMPLES / "alpha4" / "prepare.py"), str(inputs)],

@@ -55,6 +55,11 @@ def _parser():
     resolve.add_argument("--candidate", dest="candidate_id", required=True)
     resolve.add_argument("--decisions", type=Path, required=True)
 
+    review = commands.add_parser("review", help="Show cue rows and boundary cues grouped by original cut")
+    target = review.add_mutually_exclusive_group(required=True)
+    target.add_argument("--candidate", dest="candidate_id")
+    target.add_argument("--revision", dest="revision_id")
+
     validate = commands.add_parser("validate", help="Record evidence for an exact candidate")
     validate.add_argument("--candidate", dest="candidate_id", required=True)
 

@@ -1,5 +1,10 @@
 # Stained glass platform 0.1.0a5
 
+## Unreleased seam-range query
+
+- Add `seam-range` for a current committed two-rectangle revision. It reports nominal bounds under caller-supplied material caps and probes a candidate position without changing the project or its material assignments.
+- The synthetic comparison keeps amber at x=70 mm or keeps x=80 mm by reassigning to blue through the existing candidate workflow. Passing candidate validation is required before commit. See the [seam range walkthrough](README.md#compare-a-seam-range-with-material-reassignment).
+
 ## Alpha 5 package changes
 
 - `inspect-pdf` reads straight, painted PDF paths from a selected page and mm region. It reports scale and source geometry, preserves open endpoints, and can compare an identified outline with caller-supplied dimensions. Curve, clipping and unsupported-content diagnostics limit the report. See the [PDF example](README.md#inspect-a-straight-vector-pdf-page-and-region).

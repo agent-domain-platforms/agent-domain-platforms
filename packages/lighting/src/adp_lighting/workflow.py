@@ -2,6 +2,7 @@
 
 from .gdtf import attach_footprints
 from .inputs import FIELD_PROFILE, MA3_PROFILE, parse_ma3_patch, parse_mapping, parse_mvr, parse_patch
+from .patch_comparison import patch_delta
 from .reconcile import compare, handoff_rows, render_csv, verify_csv
 from .store import StateError, Store, digest, encode
 
@@ -47,6 +48,20 @@ def validate(store: Store, candidate_ref: str) -> dict:
         "validation": validation, "candidate": candidate_ref,
         "valid": report["valid"], "counts": report["counts"],
         "error_count": sum(issue["severity"] == "error" for issue in report["issues"]),
+    }
+
+
+def compare_validations(store: Store, before: str, after: str) -> dict:
+    old = store.get(before, "validation")
+    new = store.get(after, "validation")
+    design = old["inputs"]["design"]
+    if design != new["inputs"]["design"]:
+        raise StateError("Comparison requires the same design revision")
+    return {
+        "design": design,
+        "before": {"candidate": old["candidate"], "validation": before, "valid": old["report"]["valid"]},
+        "after": {"candidate": new["candidate"], "validation": after, "valid": new["report"]["valid"]},
+        **patch_delta(old["report"], new["report"]),
     }
 
 

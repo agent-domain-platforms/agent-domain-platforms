@@ -87,6 +87,13 @@
       "argv": ["adp-quilting", "--store", "{store}", "propose-grid", "{base}", "{size_id}", "{columns}", "{rows}", "--operation-id", "{operation_id}"],
       "input": ["base", "size_id", "columns (positive integer)", "rows (positive integer)", "operation-id"],
       "output": ["candidate", "base", "changed_size", "generation"],
+      "centering_rejection": {
+        "exit_code": 2,
+        "code": "grid_invalid",
+        "output": ["error.findings", "error.base", "error.size_id", "error.units", "error.alternatives"],
+        "alternative_fields": ["grid", "block_count", "purchases", "strips", "is_current_grid"],
+        "effect": "Preview the nearest feasible narrower and wider columns with the requested row count held fixed. The receipt can be replayed. Applying a preview requires a new operation ID and the current base."
+      },
       "effect": "Derive revised assembly, cuts and purchases for a single resized grid and save a candidate with before/after rows, strip counts, and fabric and panel constraints."
     },
     "review-pdf": {

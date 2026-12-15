@@ -6,6 +6,7 @@ import re
 
 DOMAIN = "quilting-patterns"
 PROFILE = "center-panel-grid-eighth-inch-v1"
+MAX_JSON_INTEGER = 2**53 - 1
 
 
 class QuiltError(ValueError):
@@ -29,8 +30,8 @@ def identifier(value, path):
 
 
 def integer(value, path, minimum=1):
-    if type(value) is not int or not minimum <= value <= 2**53 - 1:
-        reject(path, f"Expected an integer between {minimum} and {2**53 - 1}.")
+    if type(value) is not int or not minimum <= value <= MAX_JSON_INTEGER:
+        reject(path, f"Expected an integer between {minimum} and {MAX_JSON_INTEGER}.")
 
 
 def reference(value, kind, path):

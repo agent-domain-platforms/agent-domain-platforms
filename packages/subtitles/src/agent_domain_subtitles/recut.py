@@ -5,7 +5,7 @@ import io
 import json
 import re
 import zipfile
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 
 LANGUAGES = ("ko", "en")
 PROFILE = "ko-en-srt-deletion-v1"
@@ -120,6 +120,22 @@ def review_rows(source, cuts, decisions):
         for cue in source["tracks"][language]:
             rows.append(_review_cue(language, cue, timeline, decisions))
     return rows
+
+
+def boundary_groups(cuts, rows):
+    """Index boundary cue IDs by the original cuts they intersect."""
+    starts = [cut["start_ms"] for cut in cuts]
+    ends = [cut["end_ms"] for cut in cuts]
+    groups = [{"cut_ms": [start, end], "boundary_ids": []} for start, end in zip(starts, ends)]
+    for row in rows:
+        if row["classification"] != "boundary":
+            continue
+        cue = row["source"]
+        first = bisect_right(ends, cue["start_ms"])
+        stop = bisect_left(starts, cue["end_ms"])
+        for index in range(first, stop):
+            groups[index]["boundary_ids"].append(row["cue_id"])
+    return groups
 
 
 def _review_cue(language, cue, timeline, decisions):

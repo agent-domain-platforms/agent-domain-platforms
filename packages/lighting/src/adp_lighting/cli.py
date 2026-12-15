@@ -50,6 +50,7 @@ def arguments(argv):
     propose.add_argument("--base")
     propose.add_argument("--mapping", type=Path)
     command("validate", write=True, refs=("candidate",))
+    command("compare-validations", refs=("before", "after"))
     command("commit", write=True, refs=("candidate", "validation"))
     command("export-review", write=True, refs=("validation",))
     command("export-csv", write=True, refs=("revision",))
@@ -134,6 +135,9 @@ def execute(args):
         raise InputError("Invalid operation ID")
 
     match args.command:
+        case "compare-validations":
+            with open_store(args.store) as store:
+                return {"ok": True, **workflow.compare_validations(store, args.before, args.after)}
         case "status":
             with open_store(args.store) as store:
                 result = {"ok": True, "head": store.head()}
