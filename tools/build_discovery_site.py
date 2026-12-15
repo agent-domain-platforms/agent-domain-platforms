@@ -18,6 +18,7 @@ import first_checks
 import observed_checks
 import selection_guide
 import workflow_examples
+import workflow_report
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -153,12 +154,47 @@ def skill_data(domain, ref):
     }
 
 
-def skill_section(skill):
-    commands = "\n".join([skill["search"], skill["preview"], skill["install"]])
+TASK_WORDS = {
+    "publishing": "typst csv catalog",
+    "weaving": "wif float",
+    "garment": "skirt waistband",
+    "packaging": "barcode quiet zone",
+    "stained-glass": "stained glass seam",
+    "quilting": "quilt yardage",
+    "subtitles": "srt cut list",
+    "lighting": "dmx overlap",
+}
+
+
+def discovery_commands(platform, skill):
+    words = TASK_WORDS[platform["domain"]].split()
+    query = ["gh", "search", "repos", "--topic", "agent-skills",
+             "--json", "fullName,description,url", "--limit", "30", *words]
+    source = platform["source_distribution"]
+    if source.get("kind") == "monorepo":
+        preview = skill["preview"].split()
+    else:
+        name = source["url"].removeprefix("https://github.com/")
+        if not re.fullmatch("agent-domain-platforms/[a-z0-9-]+", name) or not re.fullmatch(
+                "[0-9a-f]{40}", source["commit"]):
+            raise ValueError("Unexpected distribution for Skill preview")
+        preview = ["gh", "skill", "preview", name, skill["name"] + "@" + source["commit"]]
+    return {"search_argv": query, "preview_argv": preview, "installs": False}
+
+
+def skill_section(skill, commands):
+    search = " ".join(commands["search_argv"])
+    preview = " ".join(commands["preview_argv"])
+    install = skill["install"]
     return f"""<section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>The <a href="{escape(skill['url'])}">skill guide</a> describes how to check fit and call the CLI. Search results vary. The preview command works directly with the tagged guide even when search misses it. Install only if appropriate and authorized. This example targets Codex at project scope.</p>
-<pre><code>{escape(commands)}</code></pre>
+<p>Try a <a href="{escape(skill['url'])}">Skill guide</a> or find repositories by task.
+Pass each search word separately. Compare results and check the repository before previewing this example.</p>
+<pre><code>{escape(search)}
+{escape(preview)}</code></pre>
+<p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
+Review the guide and get permission before installing it for this Codex project.</p>
+<pre><code>{escape(install)}</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>"""
 
@@ -213,6 +249,7 @@ def task_entry(platform, title, url, skill):
         "prerequisites": prerequisites,
         "selection_hints": platform["selection_hints"],
         "optional_agent_skill": skill,
+        "discovery": discovery_commands(platform, skill),
         "source_distribution": platform["source_distribution"],
         "integration_example": integration_recipe(platform),
     }
@@ -391,8 +428,16 @@ def write_task(platform, skill_ref):
             ' documents the runnable example, external-tool boundary and verification limits. '
             'It does not expand the released input profile.</p></section>'
         )
-    skill_html = skill_section(skill) if skill else ""
+    skill_html = skill_section(skill, discovery_commands(platform, skill)) if skill else ""
+    rule = workflow_report.RULES[domain]
+    if rule["version"] != platform["version"]:
+        raise ValueError(f"{domain}: review the workflow response rule for this version")
     report_html = (
+        '<h2 id="report">Optional local report</h2>'
+        f'<p>For the <code>{escape(rule["operation"])}</code> step, review the '
+        f'<a href="{github_file("docs/workflow-report.md")}">local reporting guide</a>. '
+        'From the main checkout, run this command to inspect the expected response. No upload occurs.</p>'
+        f'<pre><code>python -I -B tools/workflow_report.py {escape(domain)} --describe</code></pre>'
         f'<p><a href="{escape(REPORT_URL)}">Report a workflow result or blocker</a> for '
         f'<code>{escape(domain)}</code> {escape(platform["version"])}. Reports are optional and public. '
         'Use a synthetic example and omit private data. Agents need user permission before posting.</p>'
@@ -531,6 +576,16 @@ def write_indexes(index, entries, integrations):
                       "sha256": hashlib.sha256(OUTPUTS["selection.json"]).hexdigest()},
         "data_copies": copies,
         "optional_feedback": {
+            "local_report": {
+                "guide": github_file("docs/workflow-report.md"),
+                "script": github_file("tools/workflow_report.py"),
+                "sha256": hashlib.sha256((ROOT / "tools/workflow_report.py").read_bytes()).hexdigest(),
+                "description": "Optional local self-report of one step or blocker. No upload or authentication.",
+                "steps": {name: {"operation": rule["operation"], "reference_version": rule["version"],
+                                 "describe_argv": ["python", "-I", "-B", "tools/workflow_report.py",
+                                                   name, "--describe"]}
+                          for name, rule in workflow_report.RULES.items()},
+            },
             "url": REPORT_URL, "visibility": "public", "requires_user_permission": True,
             "automatic_upload": False,
             "local_summary": "Use the summary_argv for your chosen example route. Review the summary field locally.",
@@ -558,6 +613,14 @@ def write_indexes(index, entries, integrations):
         "",
         f"- [한국어 가이드 · 여덟 가지 작업과 오프라인 실행]({BASE}ko/)",
         *(f"- [{entry['title']}]({entry['url']}) · [GitHub guide]({entry['repository_guide']})" for entry in entries),
+        "",
+        "## Find a repository by task",
+        "",
+        "Try separate keywords when Skill search misses a guide. Check the repository and its supported inputs.",
+        *(f"- {entry['domain']}: `{' '.join(entry['discovery']['search_argv'])}`" for entry in entries),
+        "",
+        f"[Prepare a local report of a checked step or blocker]({github_file('docs/workflow-report.md')}). "
+        "Never upload raw command output. Only post with permission.",
         "",
         "## Verified outputs from synthetic inputs",
         "",

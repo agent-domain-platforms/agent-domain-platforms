@@ -20,6 +20,20 @@
 - [Retime Korean and English SRT subtitles after video cuts](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/) · [GitHub guide](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/subtitles.md)
 - [Compare an MVR lighting design with a DMX patch CSV](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/) · [GitHub guide](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/lighting.md)
 
+## Find a repository by task
+
+Try separate keywords when Skill search misses a guide. Check the repository and its supported inputs.
+- publishing: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog`
+- weaving: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 wif float`
+- garment: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 skirt waistband`
+- packaging: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 barcode quiet zone`
+- stained-glass: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 stained glass seam`
+- quilting: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 quilt yardage`
+- subtitles: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 srt cut list`
+- lighting: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 dmx overlap`
+
+[Prepare a local report of a checked step or blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md). Never upload raw command output. Only post with permission.
+
 ## Verified outputs from synthetic inputs
 
 - [Where did the last catalog row go?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/result.json) SKU-011 starts page 2 with all four headings repeated.

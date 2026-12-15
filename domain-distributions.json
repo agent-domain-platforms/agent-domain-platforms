@@ -13,7 +13,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/publishing"
       },
-      "description": "Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.",
+      "description": "Generate a Typst PDF catalog with a fixed four-column A4 table. The linked CSV example preserves leading zeros in product IDs and prices. Track rows across pages or check approved text and images on two product cards.",
       "topics": [
         "pdf",
         "pdf-generation",
@@ -86,7 +86,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/packaging"
       },
-      "description": "Edit an approved SVG label and verify the rendered PDF. Decode EAN-13, measure barcode quiet zones and check the copy and barcode for two separate SKU variants.",
+      "description": "Edit approved SVG label copy and decode the EAN-13 barcode in the rendered PDF. Check actual text bounds, minimum font size and barcode quiet zones. Compare two SKU variants with separate approvals.",
       "topics": [
         "packaging",
         "svg",
@@ -112,7 +112,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/stained-glass"
       },
-      "description": "Check a stained glass panel in millimetres, split rectangular pieces and verify SVG and DXF exports. Inspect straight paths, open ends and scale in vector PDF patterns.",
+      "description": "The adp-stained-glass CLI (agent-domain-stained-glass) edits a stained glass panel in millimetres. Move a shared seam, check material area limits and inspect SVG and verify DXF with ezdxf. Split rectangular pieces and inspect straight paths, open ends and scale in vector PDF patterns.",
       "topics": [
         "stained-glass",
         "svg",
@@ -135,7 +135,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/quilting"
       },
-      "description": "Audit a quilt pattern by size. Check a cutting list, block counts and fabric yardage, resize one grid without changing the other size and review rows from a text PDF.",
+      "description": "Quilt yardage calculator and pattern audit for a rectangular grid around a fixed center panel. Check the cutting list, fabric purchases and block counts. Resize one grid and preserve the other size. Review cutting rows from a text PDF.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",
@@ -160,7 +160,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/subtitles"
       },
-      "description": "Retime Korean and English SRT subtitles after multiple video cuts. Review subtitle cues at each cut boundary on the original timeline. Export a recut or check drift. Supports 25 fps CMX 3600 EDL.",
+      "description": "Retime Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks and check timing drift.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",
@@ -189,7 +189,7 @@
         "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
         "path": "packages/lighting"
       },
-      "description": "Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
+      "description": "Detect DMX overlap and address collisions between fixtures. Compare an MVR lighting design with a patch CSV offline, match fixtures by UUID or explicit mapping, read grandMA3 Patch2PDF and check single-break GDTF footprints.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",

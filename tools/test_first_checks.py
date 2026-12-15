@@ -19,6 +19,35 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_task_search_and_local_reporting_paths(self):
+        catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
+        report = catalog["optional_feedback"]["local_report"]
+        self.assertFalse(catalog["optional_feedback"]["automatic_upload"])
+        self.assertEqual(report["sha256"], hashlib.sha256((ROOT / "tools/workflow_report.py").read_bytes()).hexdigest())
+        guides = (ROOT / "docs/discovery.md").read_text(encoding="utf-8")
+        index = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
+        for task in catalog["tasks"]:
+            with self.subTest(domain=task["domain"]):
+                route = task["discovery"]
+                words = route["search_argv"]
+                self.assertEqual(words[:5], ["gh", "search", "repos", "--topic", "agent-skills"])
+                self.assertTrue(all(" " not in token for token in words))
+                self.assertFalse(route["installs"])
+                self.assertNotIn("agent-domain-platforms", " ".join(words))
+                self.assertIn(" ".join(words), guides)
+                self.assertIn(" ".join(words), index)
+                preview = route["preview_argv"]
+                self.assertEqual(preview[:3], ["gh", "skill", "preview"])
+                dist = task["source_distribution"]
+                if dist.get("kind") != "monorepo":
+                    self.assertEqual("https://github.com/" + preview[3], dist["url"])
+                    self.assertEqual(preview[4], task["optional_agent_skill"]["name"] + "@" + dist["commit"])
+                step = report["steps"][task["domain"]]
+                self.assertEqual(step["reference_version"], task["version"])
+                html = (ROOT / "site/tasks" / task["domain"] / "index.html").read_text(encoding="utf-8")
+                for cmd in (words, preview, step["describe_argv"]):
+                    self.assertIn(" ".join(cmd), html)
+
     def test_selection_guide_links_published_checks_and_real_evidence(self):
         site = ROOT / "site"
         contents = (site / "selection.json").read_bytes()

@@ -68,7 +68,7 @@ body:
     id: evidence
     attributes:
       label: What did you try and how did you check the result?
-      description: Give the expected result and a safe observation, error code or output check. For repeat use, describe the two different tasks. For a bundled example, only paste the summary field and add one observation of your own.
+      description: "Give one safe observation or error code. If you used tools/workflow_report.py or the example runner, paste only the summary field. Leave out raw responses. Describe both tasks for repeat use."
       placeholder: I expected one cue to cross a cut. The report flagged two because the language tracks have different timing.
     validations:
       required: true

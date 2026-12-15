@@ -69,21 +69,32 @@ Have files ready? Use the [first checks for local files](first-checks/README.md)
 
 ## Search without a project name
 
-GitHub repository search is one available discovery route. Choose keywords from the input format and the operation you need. The examples below are maintainer-provided navigation aids, not evidence of independent discovery:
+Try a small set of task words. A repository search can find a tool even if its Skill is missing from GitHub code search. Pass the words as separate arguments to GitHub CLI. The `agent-skills` topic narrows the results to repositories that advertise Skills. Remove it to compare a broader set of tools.
 
 ```sh
-gh search repos weaving WIF drawdown --limit 10 --json fullName,description,url
-gh search repos PDF product cards --limit 10 --json fullName,description,url
-gh search repos Sandy sewing patterns --limit 10 --json fullName,description,url
-gh search repos EAN-13 SVG labels --limit 10 --json fullName,description,url
-gh search repos stained-glass SVG DXF --limit 10 --json fullName,description,url
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 wif float
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 skirt waistband
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 barcode quiet zone
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 stained glass seam
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 quilt yardage
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 srt cut list
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 dmx overlap
 ```
 
-In GitHub CLI 2.106.1, separate arguments search multiple keywords; a single quoted argument containing spaces searches a phrase. For example, `gh search repos weaving WIF drawdown` and `gh search repos "weaving WIF drawdown"` are different queries. The latter returned no results in our diagnostic, while the former returned two, including this repository. Default repository search covers the name, description and topics. Add `--match name,description,readme` if you want README content; this also changes the candidate set and ranking. Check multiple relevant candidates and retain empty results and errors. [GitHub CLI reference](https://cli.github.com/manual/gh_search_repos) · [Versioned CLI examples](https://github.com/cli/cli/blob/v2.106.1/pkg/cmd/search/repos/repos.go) · [GitHub search fields](https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories)
+For example, `typst csv catalog` and `"typst csv catalog"` produce different searches. The quoted argument looks for the phrase. In our GitHub CLI 2.106.1 check, the separate words found the example repository and the phrase missed it. These are suggested queries for navigation. Search rankings change, and following these examples does not demonstrate independent discovery.
 
-GitHub Skills and skills.sh are additional potential entry points. Published files, a successful installation, and a directly accessible detail page do not establish inclusion in either search index. As of our December 10 checks, repository search could return this project for some task queries; the Skill searches we tested did not. Do not interpret an empty Skill search as a profile-fit assessment. [GitHub skill search](https://cli.github.com/manual/gh_skill_search) · [skills.sh listing FAQ](https://skills.sh/docs/faq)
+Before choosing, compare the supported inputs, local writes, setup and export limits. Inspect the repository and its `skills/` folder. Use the repository, Skill name and revision from your chosen result. For example, the WIF guide can be previewed without installing software from that repository.
 
-Our `skills/<name>/SKILL.md` paths are supported by GitHub CLI. A diagnostic against its underlying code-search API returned `incomplete_results: true` with zero hits for both the skills and the repository's known README. The cause and recovery time of that incomplete index response remain unknown; publishing again is not an established fix. The repository search route does not depend on those Skill results. [CLI path rules](https://github.com/cli/cli/blob/v2.106.1/internal/skills/discovery/discovery.go#L466-L482) · [GitHub incomplete search results](https://docs.github.com/en/rest/search/search#timeouts-and-incomplete-results)
+```sh
+gh skill preview agent-domain-platforms/weaving-wif wif-weaving@97cc8458ee69aa2137191ced3ed0698998692f20
+```
+
+The [task catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json) supplies separate argument arrays for topic search and pinned preview under `tasks[].discovery`. Review any command before use. Finding a repository or previewing a guide does not establish that the package ran.
+
+Our December 16 checks found one of the eight exact Skill names with an organization filter. The same organization's code search for `SKILL.md` found only the publishing copy. A control lookup for the central README returned an incomplete response. We cannot determine the reason or indexing schedule from those observations.
+
+[Repository search](https://cli.github.com/manual/gh_search_repos) · [Skill search](https://cli.github.com/manual/gh_skill_search) · [Incomplete results](https://docs.github.com/en/rest/search/search#timeouts-and-incomplete-results)
 
 ## Compare the supported profile before installation
 

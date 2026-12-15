@@ -6,7 +6,9 @@ Open-source libraries for quilt pattern audits, multilingual subtitle retiming, 
 
 [Eight checked examples](examples/verified/README.md) · [Public task portal](https://agent-domain-platforms.github.io/agent-domain-platforms/) · [Find, compare and install](docs/discovery.md) · [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
 
-[Report a workflow result or blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml) for any package. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.
+[Find a repository by task](docs/discovery.md#search-without-a-project-name) if a Skill search misses it. The [local report helper](docs/workflow-report.md) prepares a short note for a single command or a blocker without uploading data.
+
+[Report a workflow result or blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml) for any package. Reports are optional and public. Omit private data and raw CLI output. Agents need user permission before posting.
 
 [Experimental feature roadmap (한국어)](docs/experimental-roadmap.ko.md) describes planned extensions; it does not add supported capabilities to the current release.
 

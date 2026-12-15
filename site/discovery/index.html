@@ -154,16 +154,23 @@ python tools/try_workflow.py subtitles --verify trial-subtitles
 </tbody>
 </table>
 <h2>Search without a project name</h2>
-<p>GitHub repository search is one available discovery route. Choose keywords from the input format and the operation you need. The examples below are maintainer-provided navigation aids, not evidence of independent discovery:</p>
-<pre><code class="language-sh">gh search repos weaving WIF drawdown --limit 10 --json fullName,description,url
-gh search repos PDF product cards --limit 10 --json fullName,description,url
-gh search repos Sandy sewing patterns --limit 10 --json fullName,description,url
-gh search repos EAN-13 SVG labels --limit 10 --json fullName,description,url
-gh search repos stained-glass SVG DXF --limit 10 --json fullName,description,url
+<p>Try a small set of task words. A repository search can find a tool even if its Skill is missing from GitHub code search. Pass the words as separate arguments to GitHub CLI. The <code>agent-skills</code> topic narrows the results to repositories that advertise Skills. Remove it to compare a broader set of tools.</p>
+<pre><code class="language-sh">gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 wif float
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 skirt waistband
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 barcode quiet zone
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 stained glass seam
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 quilt yardage
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 srt cut list
+gh search repos --topic agent-skills --json fullName,description,url --limit 30 dmx overlap
 </code></pre>
-<p>In GitHub CLI 2.106.1, separate arguments search multiple keywords; a single quoted argument containing spaces searches a phrase. For example, <code>gh search repos weaving WIF drawdown</code> and <code>gh search repos "weaving WIF drawdown"</code> are different queries. The latter returned no results in our diagnostic, while the former returned two, including this repository. Default repository search covers the name, description and topics. Add <code>--match name,description,readme</code> if you want README content; this also changes the candidate set and ranking. Check multiple relevant candidates and retain empty results and errors. <a href="https://cli.github.com/manual/gh_search_repos">GitHub CLI reference</a> · <a href="https://github.com/cli/cli/blob/v2.106.1/pkg/cmd/search/repos/repos.go">Versioned CLI examples</a> · <a href="https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories">GitHub search fields</a></p>
-<p>GitHub Skills and skills.sh are additional potential entry points. Published files, a successful installation, and a directly accessible detail page do not establish inclusion in either search index. As of our December 10 checks, repository search could return this project for some task queries; the Skill searches we tested did not. Do not interpret an empty Skill search as a profile-fit assessment. <a href="https://cli.github.com/manual/gh_skill_search">GitHub skill search</a> · <a href="https://skills.sh/docs/faq">skills.sh listing FAQ</a></p>
-<p>Our <code>skills/&lt;name&gt;/SKILL.md</code> paths are supported by GitHub CLI. A diagnostic against its underlying code-search API returned <code>incomplete_results: true</code> with zero hits for both the skills and the repository's known README. The cause and recovery time of that incomplete index response remain unknown; publishing again is not an established fix. The repository search route does not depend on those Skill results. <a href="https://github.com/cli/cli/blob/v2.106.1/internal/skills/discovery/discovery.go#L466-L482">CLI path rules</a> · <a href="https://docs.github.com/en/rest/search/search#timeouts-and-incomplete-results">GitHub incomplete search results</a></p>
+<p>For example, <code>typst csv catalog</code> and <code>"typst csv catalog"</code> produce different searches. The quoted argument looks for the phrase. In our GitHub CLI 2.106.1 check, the separate words found the example repository and the phrase missed it. These are suggested queries for navigation. Search rankings change, and following these examples does not demonstrate independent discovery.</p>
+<p>Before choosing, compare the supported inputs, local writes, setup and export limits. Inspect the repository and its <code>skills/</code> folder. Use the repository, Skill name and revision from your chosen result. For example, the WIF guide can be previewed without installing software from that repository.</p>
+<pre><code class="language-sh">gh skill preview agent-domain-platforms/weaving-wif wif-weaving@97cc8458ee69aa2137191ced3ed0698998692f20
+</code></pre>
+<p>The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">task catalog</a> supplies separate argument arrays for topic search and pinned preview under <code>tasks[].discovery</code>. Review any command before use. Finding a repository or previewing a guide does not establish that the package ran.</p>
+<p>Our December 16 checks found one of the eight exact Skill names with an organization filter. The same organization's code search for <code>SKILL.md</code> found only the publishing copy. A control lookup for the central README returned an incomplete response. We cannot determine the reason or indexing schedule from those observations.</p>
+<p><a href="https://cli.github.com/manual/gh_search_repos">Repository search</a> · <a href="https://cli.github.com/manual/gh_skill_search">Skill search</a> · <a href="https://docs.github.com/en/rest/search/search#timeouts-and-incomplete-results">Incomplete results</a></p>
 <h2>Compare the supported profile before installation</h2>
 <ul>
 <li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/publishing.md">Publishing: fixed A4 product cards</a>. Structured records and approved images; no arbitrary source-PDF editing or flowing multi-page tables.</li>

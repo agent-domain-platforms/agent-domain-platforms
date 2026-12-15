@@ -11,6 +11,77 @@ import unittest
 from unittest import mock
 
 import try_workflow as runner
+import workflow_report as report
+
+
+class LocalReportTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.file = Path(tmp.name) / "do-not-print-path.json"
+
+    def run_tool(self, *args, ok=True):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            status = report.main(list(args))
+        self.assertEqual(status, 0 if ok else 1)
+        self.assertNotIn("do-not-print", out.getvalue() + err.getvalue())
+        return json.loads(out.getvalue() if ok else err.getvalue())
+
+    def test_report_only_emits_fixed_fields(self):
+        sample = {"ok": True, "version": "0.1.0a2", "schema_version": 1,
+                  "revision": "revision:" + "a" * 64, "rows": 3, "sha256": "b" * 64,
+                  "note": "do-not-print-body", "user": {"file": str(self.file)}}
+        self.file.write_text(json.dumps(sample), encoding="utf-8")
+        outcome = self.run_tool("lighting", "--response", str(self.file), "--origin", "community",
+                                "--channel", "reddit", "--input-kind", "own")
+        self.assertEqual(outcome["evidence"], "self_report")
+        self.assertIn("channel=reddit", outcome["summary"])
+        self.assertNotIn(sample["sha256"], json.dumps(outcome))
+        self.assertNotIn(sample["revision"], json.dumps(outcome))
+        self.assertEqual(outcome["status"], "response_match")
+        for key, value in (("ok", 1), ("rows", False), ("rows", 0), ("version", "old"),
+                           ("revision", "revision:abc"), ("error", "do-not-print-error")):
+            self.file.write_text(json.dumps({**sample, key: value}), encoding="utf-8")
+            self.run_tool("lighting", "--response", str(self.file), ok=False)
+
+    def test_failed_reads_never_echo_input(self):
+        self.run_tool("quilting", "--response", str(self.file), ok=False)
+        for text in ('{"valid":false,"valid":true}', "NaN", "1e9999", "[]", "0",
+                     "do-not-print-body", " " * (report.LIMIT + 1)):
+            self.file.write_text(text, encoding="utf-8")
+            self.run_tool("quilting", "--response", str(self.file), ok=False)
+        with self.assertRaises(ValueError):
+            report.unique_fields([("ok", False), ("ok", True)])
+        with contextlib.redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit):
+            report.main(["lighting", "--blocker", "do-not-print-secret"])
+        self.assertNotIn("do-not-print", err.getvalue())
+
+    def test_supported_steps_are_versioned_and_non_executing(self):
+        items = runner.platforms()
+        self.assertEqual(set(items), set(report.RULES))
+        for name, item in items.items():
+            step = self.run_tool(name, "--describe")
+            self.assertEqual(step["reference_version"], item["version"])
+            self.assertIn(step["operation"], {"verify", "verify-csv", "export", "validate", "verify-export"})
+            blocked = self.run_tool(name, "--blocker", "install")
+            self.assertEqual(blocked["status"], "reported_blocker")
+            self.assertNotIn("operation", blocked)
+            self.assertEqual(blocked["origin"], "unknown")
+            self.assertEqual(blocked["input_kind"], "unknown")
+
+    def test_no_domain_accepts_generic_status_or_failed_validation(self):
+        for name in report.RULES:
+            with self.assertRaises(ValueError):
+                report.check_response(name, {"ok": True, "valid": True})
+        value = {"artifact": "artifact_" + "f" * 64, "revision": "revision_" + "a" * 64,
+                 "valid": True}
+        report.check_response("quilting", value)
+        for flag in (False, 1, "true", None):
+            with self.assertRaises(ValueError):
+                report.check_response("quilting", {**value, "valid": flag})
+        with self.assertRaises(ValueError):
+            report.check_response("quilting", {**value, "error": {"code": "invalid"}})
 
 
 class SummaryTests(unittest.TestCase):
