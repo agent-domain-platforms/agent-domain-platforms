@@ -18,6 +18,10 @@ h2 { font-size: 1.375rem; margin-top: 2rem; }
 .tasks li { border-top: 1px solid #c9d4cc; padding-block: 1rem; }
 .tasks h2 { margin: 0; }
 .tasks p { margin: .5rem 0 0; }
+.fit { margin: .55rem 0; }
+.fit summary { color: #155441; cursor: pointer; font-weight: 650; }
+.fit summary:focus-visible { outline: 2px solid currentColor; outline-offset: .18em; }
+.fit[open] { border-left: .2rem solid #87ae9e; padding: .4rem .8rem; }
 pre { background: #e7ece8; border-radius: .375rem; overflow: auto; padding: 1rem; }
 code { font-size: .92em; }
 footer { border-top: 1px solid #c9d4cc; font-size: .9rem; }
