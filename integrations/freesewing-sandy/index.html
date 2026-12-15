@@ -18,15 +18,16 @@
   <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
 </nav></header>
 <main class="shell" id="main">
-<article><h1>Redraft a validated Sandy revision with FreeSewing</h1><p><a href="../../tasks/garment/#example">See the checked example</a> · <a href="../../tasks/garment/#your-files">Try your own files</a></p><p>This integration uses the Alpha 3 archive. To check a resized waist against the exported SVG with Alpha 9, <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/garment/README.md">compare the skirt and band measurements</a>.</p>
+<article><h1>Redraft a validated Sandy revision with FreeSewing</h1><p><strong>Runs the package CLI 0.1.0-alpha.4.</strong> <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/run.mjs">Review the script</a></p><p><a href="../../tasks/garment/#example">See the checked example</a> · <a href="../../tasks/garment/#your-files">Try your own files</a></p><p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/run.mjs">current runner</a> from the main checkout with the Alpha 9 package. The runner in the release source ZIP predates support for explicit band height. To check a resized waist against the exported SVG, <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/garment/README.md">compare the skirt and band measurements</a>.</p>
 <p>Use this example when an agent needs to resize the supported Sandy half-circle skirt, preserve an audit trail, and hand off the final settings to a JavaScript application that already uses FreeSewing. It exercises the published garment CLI and loads native FreeSewing modules in a separate npm consumer script.</p>
 <h2>Run the example</h2>
-<p>Use Node.js 22 or later and npm. Download <code>agent-domain-garment-0.1.0-alpha.3.tgz</code> and verify its SHA-256 against the release manifest and checksum file before installing. In a fresh consumer project, install both the verified archive and the two FreeSewing modules as direct pinned dependencies. Installation needs network access or a populated npm cache. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3">Release and checksums</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/garment/capability.json">Package capability</a> · <a href="https://www.npmjs.com/package/@freesewing/sandy/v/4.10.2">Sandy on npm</a> · <a href="https://www.npmjs.com/package/@freesewing/plugin-theme/v/4.10.2">Theme plugin on npm</a></p>
+<p>Use Node.js 22 or later and npm. Download <code>agent-domain-garment-0.1.0-alpha.4.tgz</code> and verify its SHA-256 against the release manifest and checksum file before installing. In a fresh consumer project, install both the verified archive and the two FreeSewing modules as direct pinned dependencies. Installation needs network access or a populated npm cache. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">Release and checksums</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/capability.json">Package capability</a> · <a href="https://www.npmjs.com/package/@freesewing/sandy/v/4.10.2">Sandy on npm</a> · <a href="https://www.npmjs.com/package/@freesewing/plugin-theme/v/4.10.2">Theme plugin on npm</a></p>
 <p>Replace <code>/path/to/checkout</code> with the repository path and run from the consumer project containing the downloaded archive.</p>
-<pre><code class="language-sh">npm install --save-exact ./agent-domain-garment-0.1.0-alpha.3.tgz @freesewing/sandy@4.10.2 @freesewing/plugin-theme@4.10.2
+<pre><code class="language-sh">npm install --save-exact ./agent-domain-garment-0.1.0-alpha.4.tgz @freesewing/sandy@4.10.2 @freesewing/plugin-theme@4.10.2
 cp /path/to/checkout/integrations/freesewing-sandy/run.mjs .
 node run.mjs /path/to/checkout/packages/garment/examples/public-task.json sandy-demo
 </code></pre>
+<p>The sample task retains a historical package label. Its measurements and targets are unchanged. The runner checks the installed CLI for <code>0.1.0-alpha.4</code> before creating the output directory.</p>
 <p>The script starts from the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/garment/examples/sandy.json">synthetic measurements</a> linked by the task fixture. It commits three individually checked changes in one project: waist to 780 mm, waist-to-floor to 1160 mm, then seam allowance to 0 mm. It attempts validation with the prior artifact and confirms that <code>ARTIFACT_STALE</code> leaves the active revision intact. Each commit is recovered with <code>status</code> and replayed with its original operation ID.</p>
 <p>The script verifies the export manifest and file hashes. It maps the manifest's <code>sandy-straight-v1</code> settings to native Sandy settings, calls <code>new Sandy(settings).use(pluginTheme).draft()</code>, and compares both pieces' points, paths and snippets to the exported geometry. It calls FreeSewing's <code>render()</code> directly and checks that the SVG matches byte for byte. This tests the handoff against the same upstream engine, while the CLI's independent geometry validator checks the seam relationship.</p>
 <table>
@@ -55,7 +56,35 @@ node run.mjs /path/to/checkout/packages/garment/examples/public-task.json sandy-
 </tr>
 </tbody>
 </table>
-<p>The run on Node.js 24.22.3 and FreeSewing 4.10.2 measured a 780.0017 mm assembled skirt waist and 780 mm waistband attachment, for a residual of about 0.0017 mm. These are numerical checks for synthetic inputs. Physical fit, fabric effects and printing require separate verification. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/evidence.json">Recorded run</a></p>
+<p>The earlier run on Node.js 24.22.3 and FreeSewing 4.10.2 measured a 780.0017 mm assembled skirt waist and 780 mm waistband attachment, for a residual of about 0.0017 mm. These are numerical checks for synthetic inputs. Physical fit, fabric effects and printing require separate verification. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/evidence.json">Earlier 0.1.0-alpha.3 run</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/garment/capability.json">Original Alpha 3 capability contract</a></p>
+<h2>Check an explicit waistband height</h2>
+<p>Use fresh copies of <code>public-task.json</code> and <code>sandy.json</code> together. Add only <code>"waistband_finished_height_mm": 40</code> at the top level of the settings in <code>sandy.json</code>. Run the example with the copied task and a new output directory.</p>
+<p>The native draft uses a width ratio of 0.04 when height is absent. For an explicit height, it divides the requested millimetres by the current <code>waistToFloor</code> measurement. Recalculate the ratio after a change to that measurement.</p>
+<table>
+<thead>
+<tr>
+<th>Synthetic input</th>
+<th style="text-align: right;">Finished band</th>
+<th style="text-align: right;">Skirt panel</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automatic height</td>
+<td style="text-align: right;">50 mm</td>
+<td style="text-align: right;">530 mm</td>
+<td style="text-align: right;">580 mm</td>
+</tr>
+<tr>
+<td>Explicit 40 mm</td>
+<td style="text-align: right;">40 mm</td>
+<td style="text-align: right;">540 mm</td>
+<td style="text-align: right;">580 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Both runs matched the native FreeSewing geometry and SVG bytes. Checking only the total length would miss the 10 mm difference in each part.</p>
 <h2>Which edges to measure for the waist join</h2>
 <p>Match the two <strong>stitching segments</strong> defined by <code>sandy-straight-v1</code>. Each piece's <code>paths.seam</code> describes its whole reference outline. Select the following geometry for the join.</p>
 <table>

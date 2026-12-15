@@ -18,13 +18,16 @@
   <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
 </nav></header>
 <main class="shell" id="main">
-<article><h1>Check a quilt cutting list in an Excel workbook</h1><p><a href="../../tasks/quilting/#example">See the checked example</a> · <a href="../../tasks/quilting/#your-files">Try your own files</a></p><p>A corrected pattern can still reach the cutting table with an old block count. This example uses <a href="https://openpyxl.readthedocs.io/">openpyxl</a> to reopen an XLSX workbook and compare every cut with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/quilting/sample/kit.json">verified kit</a>.</p>
+<article><h1>Check a quilt cutting list in an Excel workbook</h1><p><strong>Reads saved sample files without running the CLI.</strong> <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/openpyxl-quilting/check.py">Review the script</a></p><p><a href="../../tasks/quilting/#example">See the checked example</a> · <a href="../../tasks/quilting/#your-files">Try your own files</a></p><p>A corrected pattern can still reach the cutting table with an old block count. This example uses <a href="https://openpyxl.readthedocs.io/">openpyxl</a> to reopen an XLSX workbook and compare every cut with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/quilting/sample/kit.json">verified kit</a>.</p>
 <h2>Reproduce the check</h2>
 <p>Use a checkout of the main repository and a fresh Python virtual environment. From the repository root run the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/openpyxl-quilting/check.py">example</a>.</p>
 <pre><code class="language-sh">python -m pip install openpyxl==3.1.5
 python integrations/openpyxl-quilting/check.py
 </code></pre>
 <p>The script checks the kit digest and revision against its <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/quilting/sample/verified-kit.json">receipt</a>. It writes one sheet in memory, converting width and length from eighths of an inch to inches. The reopened sheet must retain all four rows across two sizes. The first row calls for 20 small-size blocks cut at 8.5 by 6.5 inches. Changing the count to 21 must set <code>count_change_rejected</code> to <code>true</code>.</p>
+<h2>Check a new kit</h2>
+<p>The command above reads a saved kit without starting the CLI. To test a fresh export, use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md">quilting workflow</a> and run <code>adp-quilting verify-export kit.json</code> first. Keep the exported kit and its matching verification receipt together. A stored receipt from an earlier run cannot validate a different kit.</p>
+<p>We repeated the check on a fresh synthetic kit from CLI 0.1.0a2 in an isolated copy. The workbook retained all four rows. Changing only <code>Cuts!D2</code> from 20 to 21 failed the comparison.</p>
 <h2>Scope</h2>
 <p>The example uses the repository's synthetic kit and writes no files. It checks cell values and units. It does not check print scaling, generate formulas or modify a pattern. To review a size change before exporting a kit, see the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md">quilting package</a>.</p></article>
 </main>

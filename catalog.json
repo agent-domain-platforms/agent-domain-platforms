@@ -7,7 +7,7 @@
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "648c2e34b0eb775c755f463b4e8e3a02e8d34fabe1323403c7dcf1d2760467aa"
+    "sha256": "80c751bb35529fbd4f72f9ed9a2f552877d8e5ecdf1febe8bb6c29da6db34d12"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -263,7 +263,11 @@
       "integration_example": {
         "title": "Typst product-card PDF workflow",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
-        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/typst-publishing"
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/typst-publishing",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a5",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/typst-publishing/run.py",
+        "script_sha256": "56c32ff0bbac133e473e57a60c5fc66a89737e07dc42b1634e3cf73432791d9c"
       },
       "worked_example": {
         "question": "Where did the last catalog row go?",
@@ -638,7 +642,11 @@
       "integration_example": {
         "title": "WIF interoperability example",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
-        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/wif-interoperability"
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/wif-interoperability",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a5",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/wif-interoperability/check.py",
+        "script_sha256": "dd7326f774ab2a0bb130002803d7e706a71200eb84dcfb4ea6ac111e53d475e4"
       },
       "worked_example": {
         "question": "Which treadle will shorten this float?",
@@ -1047,7 +1055,11 @@
       "integration_example": {
         "title": "FreeSewing Sandy pattern workflow",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
-        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/freesewing-sandy"
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/freesewing-sandy",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0-alpha.4",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/run.mjs",
+        "script_sha256": "7065ff8a69ce8f075da2c80fd27144e90fde023c831955b3f15cb2667c135a92"
       },
       "worked_example": {
         "question": "Can a taller waistband keep the same skirt length?",
@@ -1362,7 +1374,11 @@
       "integration_example": {
         "title": "PyMuPDF and ZXing label readback",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
-        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pymupdf-zxing-label"
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pymupdf-zxing-label",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a4",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pymupdf-zxing-label/check.py",
+        "script_sha256": "80c83279db5db5bdc1971e7c62f5f81882bab3b3b6d9129a8d6b2632bacda61e"
       },
       "worked_example": {
         "question": "Can a readable barcode still fail?",
@@ -1650,7 +1666,11 @@
       "integration_example": {
         "title": "ezdxf stained-glass readback",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
-        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/ezdxf-stained-glass"
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/ezdxf-stained-glass",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a5",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/ezdxf-stained-glass/check.py",
+        "script_sha256": "9e95aea09a82a51925bd579f38a0cbb77a66f635649033a40e30d39503e94631"
       },
       "worked_example": {
         "question": "Can I split a piece without changing glass quantities?",
@@ -1957,7 +1977,11 @@
       "integration_example": {
         "title": "Read a quilt cutting list back from Excel with openpyxl",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/openpyxl-quilting/",
-        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/openpyxl-quilting"
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/openpyxl-quilting",
+        "mode": "sample_readback",
+        "cli_version": null,
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/openpyxl-quilting/check.py",
+        "script_sha256": "b473d58eced301a35ed6f1d7553ee49285f8887303610088517d4ed203fa926c"
       },
       "worked_example": {
         "question": "How much fabric does the larger grid need?",
@@ -2343,7 +2367,11 @@
       "integration_example": {
         "title": "pysubs2 bilingual SRT readback",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
-        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pysubs2-subtitles"
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pysubs2-subtitles",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a3",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pysubs2-subtitles/check.py",
+        "script_sha256": "9291442733cb619f5dca01fc1bc34aa048bee2b7d8fcd1e42d0587a1feb25886"
       },
       "worked_example": {
         "question": "Which subtitles cross a cut?",
@@ -2714,7 +2742,11 @@
       "integration_example": {
         "title": "Match an MVR design to a handoff CSV by UUID with pymvr",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymvr-lighting/",
-        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pymvr-lighting"
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pymvr-lighting",
+        "mode": "sample_readback",
+        "cli_version": null,
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pymvr-lighting/check.py",
+        "script_sha256": "9a9c65217c18c8113bdec151c5458e7361eb3b56bf8413775b6fc82cad47551d"
       },
       "worked_example": {
         "question": "Which DMX slots collide?",
@@ -2988,6 +3020,7 @@
       "title": "Insert a validated A4 catalog edition into Typst",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
       "slug": "typst-publishing",
+      "scope": "Runs the package CLI 0.1.0a5",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/typst-publishing.md"
     },
     {
@@ -2995,6 +3028,7 @@
       "title": "Exchange four-shaft WIF with Weave Generator",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
       "slug": "wif-interoperability",
+      "scope": "Runs the package CLI 0.1.0a5",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/wif-interoperability.md"
     },
     {
@@ -3002,6 +3036,7 @@
       "title": "Redraft a validated Sandy revision with FreeSewing",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
       "slug": "freesewing-sandy",
+      "scope": "Runs the package CLI 0.1.0-alpha.4",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/freesewing-sandy.md"
     },
     {
@@ -3009,6 +3044,7 @@
       "title": "Read a checked label PDF with PyMuPDF and ZXing-C++",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
       "slug": "pymupdf-zxing-label",
+      "scope": "Runs the package CLI 0.1.0a4",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/pymupdf-zxing-label.md"
     },
     {
@@ -3016,6 +3052,7 @@
       "title": "Read a stained-glass DXF with ezdxf",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
       "slug": "ezdxf-stained-glass",
+      "scope": "Runs the package CLI 0.1.0a5",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/ezdxf-stained-glass.md"
     },
     {
@@ -3023,6 +3060,7 @@
       "title": "Check a quilt cutting list in an Excel workbook",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/openpyxl-quilting/",
       "slug": "openpyxl-quilting",
+      "scope": "Reads saved sample files without running the CLI",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/openpyxl-quilting.md"
     },
     {
@@ -3030,6 +3068,7 @@
       "title": "Check Korean and English SRT timings with pysubs2 after a recut",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
       "slug": "pysubs2-subtitles",
+      "scope": "Runs the package CLI 0.1.0a3",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/pysubs2-subtitles.md"
     },
     {
@@ -3037,6 +3076,7 @@
       "title": "Match an MVR design to a handoff CSV by UUID",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymvr-lighting/",
       "slug": "pymvr-lighting",
+      "scope": "Reads saved sample files without running the CLI",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/pymvr-lighting.md"
     }
   ]

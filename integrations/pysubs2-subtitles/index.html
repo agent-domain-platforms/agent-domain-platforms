@@ -18,11 +18,14 @@
   <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
 </nav></header>
 <main class="shell" id="main">
-<article><h1>Check Korean and English SRT timings with pysubs2 after a recut</h1><p><a href="../../tasks/subtitles/#example">See the checked example</a> · <a href="../../tasks/subtitles/#your-files">Try your own files</a></p><p>An editor removed four sections from a video. The Korean and English captions have different cue boundaries. The fourth deletion runs from 9,200 to 9,350 ms and crosses the final cue in both tracks. Keeping those two cues should leave them with a shared start at 5,800 ms but different end times.</p>
+<article><h1>Check Korean and English SRT timings with pysubs2 after a recut</h1><p><strong>Runs the package CLI 0.1.0a3.</strong> <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pysubs2-subtitles/check.py">Review the script</a></p><p><a href="../../tasks/subtitles/#example">See the checked example</a> · <a href="../../tasks/subtitles/#your-files">Try your own files</a></p><p>An editor removed four sections from a video. The Korean and English captions have different cue boundaries. The fourth deletion runs from 9,200 to 9,350 ms and crosses the final cue in both tracks. Keeping those two cues should leave them with a shared start at 5,800 ms but different end times.</p>
 <h2>Run the check</h2>
-<p>Use a fresh Python 3.11+ virtual environment. Download the subtitle wheel and the repository source ZIP from <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.8">alpha 8</a>. Check both files against <code>SHA256SUMS</code>, extract the ZIP and place the wheel in the extracted repository root. From that directory run</p>
-<pre><code class="language-sh">python -m pip install ./agent_domain_subtitles-0.1.0a2-py3-none-any.whl pysubs2==1.9.1
-python integrations/pysubs2-subtitles/check.py
+<p>Use a fresh Python 3.11+ virtual environment. Download the subtitle wheel and the repository source ZIP from <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">alpha 9</a>. Check both files against <code>SHA256SUMS</code>, extract the ZIP and place the wheel in the extracted repository root. The ZIP includes the check and its four inputs in <code>packages/subtitles/examples/</code>. The CLI performs the edits and verifies the export. The separate pysubs2 reader checks the SRT files.</p>
+<p>Install the wheel and reader in the extracted directory, then run the check.</p>
+<pre><code class="language-sh">python -m pip install ./agent_domain_subtitles-0.1.0a3-py3-none-any.whl pysubs2==1.9.1
+</code></pre>
+<p>Before running the recipe, use <code>adp-subtitles capabilities</code> and check that <code>/result/version</code> is <code>0.1.0a3</code>. Stop if the version differs.</p>
+<pre><code class="language-sh">python integrations/pysubs2-subtitles/check.py
 </code></pre>
 <p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pysubs2-subtitles/check.py">check script</a> uses a temporary database. It confirms that a premature commit fails and leaves the revision empty. It then reviews six cues, validates the new candidate, retries the commit and checks the ZIP against the recorded artifact.</p>
 <h2>Inspect the result</h2>
