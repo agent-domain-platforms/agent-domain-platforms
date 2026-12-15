@@ -10,6 +10,7 @@ import unittest
 
 import first_checks
 import observed_checks
+import selection_guide
 
 
 ROOT = first_checks.ROOT
@@ -18,6 +19,52 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_selection_guide_links_published_checks_and_real_evidence(self):
+        site = ROOT / "site"
+        contents = (site / "selection.json").read_bytes()
+        index = json.loads(contents)
+        full = (site / "catalog.json").read_bytes()
+        catalog = json.loads(full)
+        self.assertLess(len(contents), len(full) // 10)
+        self.assertEqual(catalog["selection"]["sha256"], hashlib.sha256(contents).hexdigest())
+        self.assertTrue(catalog["selection"]["repository_copy"].endswith("/main/site/selection.json"))
+        url = catalog["selection"]["url"]
+        base = url.removesuffix("selection.json")
+        for parent in (site, ROOT / "organization-site"):
+            self.assertIn(url, (parent / "llms.txt").read_text(encoding="utf-8"))
+            self.assertIn("selection.json", (parent / "index.html").read_text(encoding="utf-8"))
+        tasks = {t["domain"]: t for t in catalog["tasks"]}
+        self.assertEqual(len(tasks), len(index["profiles"]))
+        for item in index["profiles"]:
+            domain = item["domain"]
+            with self.subTest(domain=domain):
+                task = tasks.pop(domain)
+                self.assertEqual(item["version"], task["version"])
+                self.assertEqual(item["guide"], task["url"])
+                self.assertEqual(item["package"], task["name"])
+                check, example = item["first_check"], item["example"]
+                self.assertEqual(check["url"], task["first_check"]["json_url"])
+                self.assertIn(example["guide"], [s["url"] for s in task["additional_checks"]])
+                for target, sha in [(check["url"], check["sha256"]),
+                                    (example["evidence"], example["sha256"])]:
+                    self.assertTrue(target.startswith(base + "tasks/" + domain + "/"))
+                    payload = (site / target[len(base):]).read_bytes()
+                    self.assertEqual(sha, hashlib.sha256(payload).hexdigest())
+                proof = json.loads(payload)
+                selection_guide.check_value(proof, example["pointer"], example["expected"])
+                self.assertIn(example["evidence"], (site / "index.html").read_text(encoding="utf-8"))
+        self.assertFalse(tasks)
+
+    def test_selection_checks_reject_missing_or_mistyped_evidence(self):
+        sample = {"checks": [{"a/b~c": False}, {"count": 6}]}
+        selection_guide.check_value(sample, "/checks/0/a~1b~0c", False)
+        for path, value in (("/checks/0/a~1b~0c", 0), ("/checks/1/count", "6"),
+                            ("/checks/1/count", 7), ("/checks/01/count", 6),
+                            ("/checks/-1/count", 6), ("/checks/2/count", 6),
+                            ("/checks/1", {}), ("/unknown", False), ("/~2", False)):
+            with self.subTest(pointer=path), self.assertRaises(ValueError):
+                selection_guide.check_value(sample, path, value)
+
     def test_agent_feed_matches_published_contracts(self):
         site = ROOT / "site"
         feed = json.loads((site / "feed.json").read_bytes())

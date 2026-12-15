@@ -1,0 +1,10 @@
+{
+  "domain": "packaging",
+  "use_when": "You have one editable SVG in mm with Helvetica text, an axis-aligned rounded rectangular cut path, and ApprovalSpec v1 for approved copy and EAN-13.",
+  "choose_another_when": "Choose another workflow for PDF-only artwork, outlined text, other cut shapes, or physical print approval.",
+  "check_before_accepting": "Require validate result.status=pass for the exact PDF and revision, with glyph ink inside the safe area, any approved font floor met, and matching EAN-13.",
+  "example": "label-fit",
+  "observed": "At 5 mm ink exceeded the safe area, at 4 mm the font floor failed, and the passing 4.25 mm PDF decoded EAN-13 2345678901234.",
+  "pointer": "/accepted/independent_pdf_readback/ean13",
+  "expected": "2345678901234"
+}

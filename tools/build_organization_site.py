@@ -132,6 +132,7 @@ def build_files():
         "# Agent Domain Platforms", "",
         "> Eight experimental command-line libraries for local file workflows.", "",
         f"- [Agent Skills Discovery index]({index_url})",
+        f"- [Compare input profiles, limits and checked examples]({PORTAL}selection.json)",
         f"- [CLI versions, supported inputs, commands and checked examples]({PORTAL}catalog.json)",
         f"- [Task guides and existing-tool examples]({PORTAL}llms.txt)", "",
         "## Check your inputs", "",
@@ -172,7 +173,7 @@ def build_files():
   <h1>Agent Domain Platforms</h1>
   <p>Eight open-source libraries for agents that edit, validate, and export files in specific domains.</p>
   <p>Each experimental alpha has a checked example with synthetic inputs. See the result, check the input limits and review the commands before installing.</p>
-  <p><a href="{index_url}">Skill index (JSON)</a> · <a href="{PORTAL}catalog.json">Task catalog (JSON)</a> · <a href="/llms.txt">Agent reading list</a></p>
+  <p><a href="{index_url}">Skill index (JSON)</a> · <a href="{PORTAL}selection.json">Compare profiles (JSON)</a> · <a href="{PORTAL}catalog.json">Task catalog (JSON)</a> · <a href="/llms.txt">Agent reading list</a></p>
   <ul>
 {entries}
   </ul>

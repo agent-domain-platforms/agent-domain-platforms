@@ -1,0 +1,10 @@
+{
+  "domain": "subtitles",
+  "use_when": "Use two UTF-8 Korean and English SRT tracks from the same source and sorted, non-overlapping JSON deletions in original-video milliseconds.",
+  "choose_another_when": "Choose another tool for automatic boundary decisions, speed changes, reordered footage, translation, or audio alignment.",
+  "check_before_accepting": "Compare source and proposed times in result.rows, review every ID in result.pending, and commit only when validation returns result.valid as true.",
+  "example": "cut-list",
+  "observed": "Four deletion intervals flag six distinct boundary cues for review in the synthetic Korean and English cut-list example.",
+  "pointer": "/boundary_cue_count",
+  "expected": 6
+}

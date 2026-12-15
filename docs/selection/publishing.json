@@ -1,0 +1,10 @@
+{
+  "domain": "publishing",
+  "use_when": "Check text fit in two fixed A4 cards from v1 document JSON with literal SKU-A and SKU-B and approved 700 × 300 RGB PNGs.",
+  "choose_another_when": "Use the table profile for paginated four-column rows and another tool to edit existing PDF files or lay out variable-height rows.",
+  "check_before_accepting": "Confirm version 0.1.0a5, Typst 0.15.1 and pinned Noto Sans KR, then require validate to return passed as true for the exact candidate.",
+  "example": "card-overflow",
+  "observed": "The synthetic SKU-A description in card-B measured 790.2 pt against a 198.425 pt limit and was rejected with DESCRIPTION_OVERFLOW.",
+  "pointer": "/rejected/diagnostic",
+  "expected": "DESCRIPTION_OVERFLOW"
+}

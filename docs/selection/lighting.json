@@ -1,0 +1,10 @@
+{
+  "domain": "lighting",
+  "use_when": "Check an MVR 1.6 rig against a UTF-8 field patch CSV offline when fixture UUIDs or a map and matching single-break GDTF 1.2 modes are available.",
+  "choose_another_when": "Choose another tool for live console patching, show-file edits, multipatch, multiple DMX breaks, or GDTF geometry references.",
+  "check_before_accepting": "Use import-mvr --with-gdtf to check mode widths, then require valid to be true in the validate JSON before committing.",
+  "example": "gdtf-footprint",
+  "observed": "On synthetic inputs, GDTF checking found a universe 1 overlap starting at slot 7 and blocked the commit.",
+  "pointer": "/gdtf_checked/collision/slots/0",
+  "expected": 7
+}

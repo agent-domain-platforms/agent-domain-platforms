@@ -1,0 +1,10 @@
+{
+  "domain": "quilting",
+  "use_when": "Use two-size quilt JSON with rectangular blocks, a fixed center panel, quarter-inch seams, and usable fabric width to check grid symmetry and purchase length.",
+  "choose_another_when": "Use another workflow to estimate fabric stretch or shrinkage, assess real sewing fit, or calculate yardage without a structured pattern.",
+  "check_before_accepting": "Check audit or candidate validation for valid=true. Stop if grid_invalid prevents centering and distinguish rounded purchase length from cut length.",
+  "example": "fixed-center-panel",
+  "observed": "The synthetic 6x4 grid requires 36 inches of block fabric after purchase rounding.",
+  "pointer": "/accepted/after/purchase_length_inches",
+  "expected": 36.0
+}

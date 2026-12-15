@@ -3,6 +3,7 @@
 > Eight experimental command-line libraries for local file workflows.
 
 - [Agent Skills Discovery index](https://agent-domain-platforms.github.io/.well-known/agent-skills/index.json)
+- [Compare input profiles, limits and checked examples](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json)
 - [CLI versions, supported inputs, commands and checked examples](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json)
 - [Task guides and existing-tool examples](https://agent-domain-platforms.github.io/agent-domain-platforms/llms.txt)
 

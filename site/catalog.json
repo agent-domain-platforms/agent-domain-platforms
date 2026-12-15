@@ -4,6 +4,11 @@
   "status": "experimental-alpha",
   "source_capability_index_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
   "repository_catalog": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/catalog.json",
+  "selection": {
+    "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
+    "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
+    "sha256": "648c2e34b0eb775c755f463b4e8e3a02e8d34fabe1323403c7dcf1d2760467aa"
+  },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/first-check.json",

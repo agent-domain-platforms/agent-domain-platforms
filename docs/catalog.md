@@ -1,5 +1,7 @@
 # Choose a domain platform
 
+[Compare eight example tasks in a small JSON file](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json) before retrieving the full catalog. Each entry includes an input profile, reasons to choose another workflow and a sample result with a verifiable source.
+
 These Apache-2.0 packages let an external agent compose domain operations over persistent local state. Each package exposes capabilities, stable object and revision references, candidate-bound checks, failure receipts and exports. The caller chooses the next operation. No embedded language model, hosted account or interactive application is required.
 
 The intended platforms cover whole domains. The current alpha supports the explicit profiles below; match the actual input and acceptance criteria before installing. A CLI or future MCP adapter is an access path, not the whole architecture.

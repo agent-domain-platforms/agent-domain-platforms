@@ -1,0 +1,10 @@
+{
+  "domain": "stained-glass",
+  "use_when": "Use a JSON panel in mm with two rectangles and one full-height vertical seam to check a proposed move against caller-supplied material area caps.",
+  "choose_another_when": "Use another tool for curved seams or editable PDF import, and verify cutting feasibility and fabrication tolerances with a physical check.",
+  "check_before_accepting": "Require result.valid=true for the exact candidate with every intended area cap, even if the validate command exits successfully.",
+  "example": "material-limit",
+  "observed": "In the synthetic example, moving the seam from x=60 to x=80 mm failed validation because amber area was 4,800 mm² against a 4,200 mm² cap.",
+  "pointer": "/seam_only/valid",
+  "expected": false
+}

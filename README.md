@@ -2,6 +2,8 @@
 
 Open-source libraries for quilt pattern audits, multilingual subtitle retiming, stage lighting patch reconciliation, WIF weaving edits, product-card PDFs, FreeSewing Sandy patterns, EAN-13 labels and stained-glass SVG/DXF. Agents can validate edits against a saved revision and recover from failed candidates.
 
+[Compare supported inputs and stop conditions](site/selection.json) · [Raw JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json)
+
 [Eight checked examples](examples/verified/README.md) · [Public task portal](https://agent-domain-platforms.github.io/agent-domain-platforms/) · [Find, compare and install](docs/discovery.md) · [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
 
 [Report a workflow result or blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml) for any package. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.
@@ -91,7 +93,7 @@ Each distribution's `source-manifest.json` identifies its canonical release comm
 
 ## Examples for existing toolchains
 
-These runnable integrations use the published release archives and preserve their limited profiles. Each guide links tested versions, outputs and interoperability limits. They are maintainer-authored examples; upstream inclusion and endorsement are separate.
+Each guide links the tools, inputs, outputs and limits of a reproducible example. The project maintains these examples independently of upstream directories.
 
 | Existing tool | Runnable integration |
 | --- | --- |
@@ -100,7 +102,9 @@ These runnable integrations use the published release archives and preserve thei
 | FreeSewing Sandy | [Redraft committed settings with the native API and compare SVG](docs/integrations/freesewing-sandy.md) |
 | PyMuPDF and ZXing-C++ | [Read PDF text geometry and decode the rendered EAN-13](docs/integrations/pymupdf-zxing-label.md) |
 | ezdxf | [Read native DXF entities, identifiers and material areas](docs/integrations/ezdxf-stained-glass.md) |
+| openpyxl | [Compare workbook cells with a verified quilt cutting list](docs/integrations/openpyxl-quilting.md) |
 | pysubs2 | [Check both SRT tracks after four cuts and six boundary decisions](docs/integrations/pysubs2-subtitles.md) |
+| pymvr | [Match MVR fixtures to the CSV handoff by UUID](docs/integrations/pymvr-lighting.md) |
 
 [Public integration guides](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/) · [Predeclared ecosystem discovery retest](docs/ecosystem-discovery-protocol-2026-12-10.json)
 

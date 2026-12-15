@@ -1,11 +1,20 @@
 # Find, compare and install a domain platform
 
-Start with the input constraints and the requested output. Eight experimental domain platforms support composable operations over revisioned state. Each task page describes the supported profile.
+[Compare eight input profiles](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json) · [Read the GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json)
+
+Use the small JSON index to narrow the choice before fetching the full catalog. Each profile covers one task and identifies cases that need a different workflow. Follow its guide for other supported operations. The first check describes installation and local inputs. It may use a different example.
+
+To verify a sample claim, download the linked `example.evidence` file, compare its SHA-256 and resolve `example.pointer` in **that file**. Check both the type and value against `example.expected`. A matching example still requires separate validation on your own files.
 
 If a task page is unavailable, open the [GitHub catalog](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/catalog.json). Each task includes its first check, example commands and a `repository_guide` link. For an empty or unavailable task JSON or WIF file, look up its exact public URL in `data_copies`. Compare the downloaded bytes with the listed SHA-256. If the digest differs, refresh the catalog and verify again before using the file. These copies track the main branch. The release package and skill references have their own version pins.
 
 | Task | Package guide | Supported starting point |
 | --- | --- | --- |
+| Check whether new copy fits a product card | [Publishing](tasks/publishing.md) | Fixed A4 cards, two product records and approved PNGs |
+| Compare a warp plan with the ends in a draft | [Weaving](tasks/weaving.md) | Supported 4- or 8-shaft WIF 1.1 and a manually entered plan |
+| Check a skirt and waistband seam | [Garment](tasks/garment.md) | FreeSewing Sandy settings in millimetres |
+| Check ink bounds and an EAN-13 in a label PDF | [Packaging](tasks/packaging.md) | Editable SVG and matching approval data |
+| Check glass usage after moving a seam | [Stained glass](tasks/stained-glass.md) | Two rectangular pieces with material area limits |
 | Resize a quilt and reconcile material requirements | [Quilting](tasks/quilting.md) | Two-size JSON tables and a fixed seam allowance |
 | Recut translated subtitles and flag boundary cues | [Subtitles](tasks/subtitles.md) | Korean and English SRT tracks and one or more source-clock deletions |
 | Reconcile a lighting plot and a field patch | [Lighting](tasks/lighting.md) | Limited MVR 1.6, patch CSV and optional explicit mapping |

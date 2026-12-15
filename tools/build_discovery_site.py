@@ -16,6 +16,7 @@ from markdown.treeprocessors import Treeprocessor
 
 import first_checks
 import observed_checks
+import selection_guide
 import workflow_examples
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -386,6 +387,9 @@ def write_task(platform, skill_ref):
 
 
 def write_home(entries):
+    selection = selection_guide.build(entries, OUTPUTS, BASE)
+    write("selection.json", json_text(selection) + "\n")
+    profiles = {row["domain"]: row for row in selection["profiles"]}
     description = (
         "Open-source command-line tools for WIF weaving drafts, FreeSewing Sandy skirt patterns, "
         "product-card PDFs, EAN-13 packaging labels, stained glass, quilt patterns, "
@@ -394,6 +398,7 @@ def write_home(entries):
     items = "\n".join(
         f'<li><h2><a href="tasks/{entry["domain"]}/">{escape(entry["title"])}</a></h2>'
         f'<p>{escape(entry["description"])}</p>'
+        f'{selection_guide.render(profiles[entry["domain"]])}'
         f'<p><a href="tasks/{entry["domain"]}/#example">{escape(entry["worked_example"]["question"])}</a>'
         f' · <a href="tasks/{entry["domain"]}/#your-files">Use your files</a>'
         f' · <a href="{escape(entry["repository_guide"])}">GitHub guide</a>'
@@ -404,6 +409,7 @@ def write_home(entries):
 <p class="intro">{escape(description)}</p>
 <p><a lang="ko" href="ko/">한국어 가이드 · 입력 파일과 실행 방법</a></p>
 <p>See the input, checked output and limitations for each task before installing. Each guide includes a reproducible example with synthetic data.</p>
+<p><a href="selection.json">Compare input requirements and reasons to stop (JSON)</a> before downloading the full catalog.</p>
 <p><a href="feed.json">Subscribe to the workflow feed (JSON)</a> for package versions, input checks and example results.</p>
 <ul class="tasks">
 {items}
@@ -498,6 +504,8 @@ def write_indexes(index, entries, integrations):
         "status": index["status"],
         "source_capability_index_url": INDEX,
         "repository_catalog": RAW_SITE + "catalog.json",
+        "selection": {"url": BASE + "selection.json", "repository_copy": RAW_SITE + "selection.json",
+                      "sha256": hashlib.sha256(OUTPUTS["selection.json"]).hexdigest()},
         "data_copies": copies,
         "optional_feedback": {
             "url": REPORT_URL, "visibility": "public", "requires_user_permission": True,
@@ -513,6 +521,9 @@ def write_indexes(index, entries, integrations):
         f"# {NAME}",
         "",
         "> Task guides for open-source experimental alpha command-line tools.",
+        "",
+        f"[Compare eight input profiles and stop conditions]({BASE}selection.json) · "
+        f"[GitHub copy]({RAW_SITE}selection.json). See each task guide for other profiles.",
         "",
         f"[Workflow feed with package versions and synthetic results]({BASE}feed.json)",
         "",
@@ -585,6 +596,10 @@ h2 { font-size: 1.375rem; margin-top: 2rem; }
 .tasks li { border-top: 1px solid #c9d4cc; padding-block: 1rem; }
 .tasks h2 { margin: 0; }
 .tasks p { margin: .5rem 0 0; }
+.fit { margin: .55rem 0; }
+.fit summary { color: #155441; cursor: pointer; font-weight: 650; }
+.fit summary:focus-visible { outline: 2px solid currentColor; outline-offset: .18em; }
+.fit[open] { border-left: .2rem solid #87ae9e; padding: .4rem .8rem; }
 pre { background: #e7ece8; border-radius: .375rem; overflow: auto; padding: 1rem; }
 code { font-size: .92em; }
 footer { border-top: 1px solid #c9d4cc; font-size: .9rem; }
