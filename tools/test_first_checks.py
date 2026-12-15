@@ -18,6 +18,40 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_agent_feed_matches_published_contracts(self):
+        site = ROOT / "site"
+        feed = json.loads((site / "feed.json").read_bytes())
+        catalog = json.loads((site / "catalog.json").read_bytes())
+        base = "https://agent-domain-platforms.github.io/agent-domain-platforms/"
+        self.assertEqual(feed["version"], "https://jsonfeed.org/version/1.1")
+        self.assertEqual(feed["feed_url"], base + "feed.json")
+        self.assertIn(feed["feed_url"], (site / "llms.txt").read_text(encoding="utf-8"))
+        home = (site / "index.html").read_text(encoding="utf-8")
+        self.assertIn('rel="alternate" type="application/feed+json" href="' + feed["feed_url"] + '"', home)
+        self.assertEqual(len(feed["items"]), len(catalog["tasks"]))
+        by_url = {row["url"]: row for row in feed["items"]}
+        self.assertEqual(len(set(row["id"] for row in feed["items"])), len(by_url))
+        for task in catalog["tasks"]:
+            item = by_url[task["url"]]
+            proof = task["worked_example"]
+            check = task["first_check"]
+            meta = item["_adp"]
+            with self.subTest(task=task["domain"]):
+                self.assertEqual(item["id"], task["url"] + "#" + task["version"])
+                self.assertEqual(meta["package"], task["name"])
+                self.assertEqual(meta["version"], task["version"])
+                self.assertEqual(meta["version_check"], check["version_check"])
+                self.assertEqual(meta["setup_url"], check["setup_url"])
+                self.assertIn(check["limit"], item["content_text"])
+                self.assertIn(proof["after"], item["content_text"])
+                self.assertEqual(meta["example_source"], proof["source_commit"])
+                self.assertEqual(meta["example_input"], "synthetic")
+                for field, link in (("first_check", check["json_url"]), ("result", proof["evidence_url"])):
+                    self.assertEqual(meta[field]["url"], link)
+                    self.assertTrue(link.startswith(base))
+                    local = (site / link[len(base):]).read_bytes()
+                    self.assertEqual(meta[field]["sha256"], hashlib.sha256(local).hexdigest())
+
     def test_plain_text_indexes_pair_every_first_check_with_its_package(self):
         tasks = json.loads((ROOT / "site/catalog.json").read_bytes())["tasks"]
         for folder in ("site", "organization-site"):

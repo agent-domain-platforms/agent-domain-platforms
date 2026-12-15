@@ -2,6 +2,8 @@
 
 > Task guides for open-source experimental alpha command-line tools.
 
+[Workflow feed with package versions and synthetic results](https://agent-domain-platforms.github.io/agent-domain-platforms/feed.json)
+
 [GitHub catalog with first checks and file hashes](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/catalog.json). If a task file is empty or unavailable, look up its exact URL in data_copies. Check the copy against the supplied SHA-256 before use.
 
 ## Task guides

@@ -97,6 +97,8 @@ def json_text(value):
 
 def page(title, description, url, content, relative_root, app=None, language="en"):
     ko = language == "ko"
+    alternate = (f'<link rel="alternate" type="application/feed+json" href="{BASE}feed.json">\n'
+                 if url == BASE else "")
     structured_data = ""
     if app is not None:
         structured_data = (
@@ -112,7 +114,7 @@ def page(title, description, url, content, relative_root, app=None, language="en
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{escape(url)}">
-<link rel="stylesheet" href="{relative_root}site.css">
+{alternate}<link rel="stylesheet" href="{relative_root}site.css">
 {structured_data}</head>
 <body>
 <a class="skip" href="#main">{"본문으로 이동" if ko else "Skip to content"}</a>
@@ -396,6 +398,7 @@ def write_home(entries):
 <p class="intro">{escape(description)}</p>
 <p><a lang="ko" href="ko/">한국어 가이드 · 입력 파일과 실행 방법</a></p>
 <p>See the input, checked output and limitations for each task before installing. Each guide includes a reproducible example with synthetic data.</p>
+<p><a href="feed.json">Subscribe to the workflow feed (JSON)</a> for package versions, input checks and example results.</p>
 <ul class="tasks">
 {items}
 </ul>"""
@@ -438,6 +441,42 @@ def write_integrations():
     return guide_entries
 
 
+def workflow_feed(entries, copies):
+    """Syndicate verified public task data, keeping example and install versions distinct."""
+    items = []
+    for task in entries:
+        check, example = task["first_check"], task["worked_example"]
+        first, result = check["json_url"], example["evidence_url"]
+        items.append({
+            "id": f"{task['url']}#{task['version']}",
+            "url": task["url"],
+            "title": task["title"],
+            "tags": [task["domain"], task["name"]],
+            "content_text": (
+                f"{task['name']} {task['version']}\n\n"
+                f"Synthetic example. {example['before']}. {example['after']}.\n\n"
+                f"{check['limit']}\n\nCheck your inputs and installed version at {first}"
+            ),
+            "_adp": {
+                "package": task["name"], "version": task["version"], "license": task["license"],
+                "release_tag": check["release_tag"], "setup_url": check["setup_url"],
+                "version_check": check["version_check"],
+                "first_check": {"url": first, "sha256": copies[first]["sha256"]},
+                "example_input": example["input_kind"], "example_source": example["source_commit"],
+                "example_guide": example["guide_url"],
+                "result": {"url": result, "sha256": copies[result]["sha256"]},
+            },
+        })
+    return {
+        "version": "https://jsonfeed.org/version/1.1",
+        "title": f"{NAME} · Verified workflow examples",
+        "home_page_url": BASE,
+        "feed_url": BASE + "feed.json",
+        "description": "Current package checks and reproducible synthetic examples. Review inputs and limits before use.",
+        "items": items,
+    }
+
+
 def write_indexes(index, entries, integrations):
     # Only previously generated task data can be included. Hashing the catalog
     # itself here would create a circular dependency.
@@ -446,6 +485,7 @@ def write_indexes(index, entries, integrations):
         for path, body in sorted(OUTPUTS.items())
         if path.startswith("tasks/") and path.endswith((".json", ".wif"))
     }
+    write("feed.json", json_text(workflow_feed(entries, copies)) + "\n")
     write("catalog.json", json_text({
         "schema_version": "1",
         "name": index["name"],
@@ -467,6 +507,8 @@ def write_indexes(index, entries, integrations):
         f"# {NAME}",
         "",
         "> Task guides for open-source experimental alpha command-line tools.",
+        "",
+        f"[Workflow feed with package versions and synthetic results]({BASE}feed.json)",
         "",
         f"[GitHub catalog with first checks and file hashes]({RAW_SITE}catalog.json). "
         "If a task file is empty or unavailable, look up its exact URL in data_copies. "
