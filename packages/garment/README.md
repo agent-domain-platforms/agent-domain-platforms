@@ -1,20 +1,21 @@
 # agent-domain-garment
 
-`0.1.0-alpha.4` is a local release candidate for the restricted FreeSewing Sandy profile. It adds a 40 or 50 mm finished waistband height and an experimental three-size batch. Agents can inspect state, edit candidates, regenerate geometry, validate, commit and export. A size batch preserves its committed base and reports each size independently.
+GitHub prerelease tag `v0.1.0-alpha.9` ships `agent-domain-garment` version `0.1.0-alpha.4`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+
+The restricted FreeSewing Sandy profile supports a 40 or 50 mm finished waistband height and an experimental three-size batch. Agents can inspect state, edit candidates, regenerate geometry, validate, commit and export. A size batch preserves its committed base and reports each size independently.
 
 Node.js **22+** is required. Python, an AI provider and a hosted service are not required. Eight direct FreeSewing dependencies remain pinned to **4.10.2**. The interface is a JSON CLI; `--help` returns the same capability card as `capability`. See [capability.json](capability.json).
 
-## Install the candidate
+## Install the published package
 
-Use the exact `agent-domain-garment-0.1.0-alpha.4.tgz` built from this package or supplied with a candidate/release handoff. Match a downloaded archive to the accompanying `release-manifest.json` and `SHA256SUMS`; this document does not infer a public download URL or digest from a repository tag. In a consumer project:
+Match the archive filename and package version to the release manifest. Compare the downloaded archive's SHA-256 with both the manifest and `SHA256SUMS`. Stop if any value differs. In a consumer npm project:
 
 ```sh
 npm install ./agent-domain-garment-0.1.0-alpha.4.tgz
 npm exec --offline -- adp-garment capability
-npm exec --offline -- adp-garment --help
 ```
 
-Installation needs registry access or a populated cache for dependencies. The offline commands invoke the installed CLI. The [alpha.3 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3), [archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz), [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json) and [checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS) are historical artifacts and do not contain these new commands.
+Installation needs registry access or a populated cache for dependencies. The installed CLI returns its capability card under `result`. Stop unless the response has `ok: true`, `result.package.name` equal to `agent-domain-garment`, and `result.package.version` equal to `0.1.0-alpha.4`. The older `0.1.0-alpha.3` archive predates the waistband-height and three-size workflows.
 
 Contributors need **pnpm 11.25.0 and Node.js 22.13+** for the source lockfile workflow. From this package directory:
 
@@ -66,7 +67,7 @@ Individual edits link `revision_id`, `candidate_id`, `candidate_hash`, `artifact
 
 ## Workflow 1: choose height, validate, commit, export
 
-Run these PowerShell examples in a consumer project after installing the candidate archive. Use new state/output paths for a new run. IDs come from `.result`.
+Run these PowerShell examples in a consumer project after installing the published archive. Use new state/output paths for a new run. IDs come from `.result`.
 
 ```powershell
 function Invoke-Garment {
@@ -114,7 +115,7 @@ Batch generation does not create individual committed revisions or move HEAD. It
 
 ## State preservation and recovery
 
-Continue supported schema-1 projects with their original state file. An export manifest cannot replace revision/candidate history or operation receipts. Existing settings without the optional height key retain their legacy interpretation and IDs. The historical alpha.3 [public task](examples/public-task.json) remains unchanged, including its package version; it records an earlier scenario rather than this candidate's grading contract.
+Continue supported schema-1 projects with their original state file. An export manifest cannot replace revision/candidate history or operation receipts. Existing settings without the optional height key retain their legacy interpretation and IDs. The historical alpha.3 [public task](examples/public-task.json) retains its original package version and single-pattern scenario.
 
 Receipts record past outcomes, not current state. Use `inspect` for head, `inspect --candidate` for a candidate, and `inspect --grade` for a batch. A stale individual-edit base requires a new candidate from current head; mismatched artifacts/validation cannot authorize commit. On `ARTIFACT_STALE` for an open candidate, regenerate and validate with fresh operation IDs. Committed revision corruption returns `INVALID_STATE`; restore a trusted backup rather than changing hashes. Grade failure preserves the base revision and any earlier successful batch.
 
@@ -122,7 +123,7 @@ An I/O failure before receipt persistence may leave no receipt, and an unsuccess
 
 ## Acceptance scope and platform direction
 
-The current candidate's acceptance scope is synthetic: legacy settings/ID preservation, explicit 40/50 mm and automatic height, dependent geometry, three supplied sizes with waist 760/780/800 mm, per-size failures, signed adjacent deltas, reference/hash binding, replay and unchanged HEAD. Run the included tests for the actual checked cases. Earlier alpha.1-alpha.3 archive and handoff results in [release-notes.md](release-notes.md) are historical and do not establish this candidate's results. Physical sewing, fit, production grading and broader population coverage remain unverified.
+Synthetic acceptance checks cover legacy settings/ID preservation, explicit 40/50 mm and automatic height, dependent geometry, three supplied sizes with waist 760/780/800 mm, per-size failures, signed adjacent deltas, reference/hash binding, replay and unchanged HEAD. Run the included tests for the actual checked cases. Earlier alpha.1-alpha.3 archive and handoff results are recorded in [release-notes.md](release-notes.md). Physical sewing, fit, production grading and broader population coverage remain unverified.
 
 The platform direction includes Measurements, Pattern, Piece, Seam, Notch, Allowance and GradingRule objects with material constraints and layout/export adapters. This alpha implements two generated Sandy pieces, limited parameter edits, supplied-table batch generation and local state. It does not infer grading rules, fit raw CAD/PDF/SVG files, import/export `.val`, simulate cloth, provide general notch pairing, or optimize cutting layouts. CLI availability is not evidence of external-agent discovery, selection or adoption; the earlier bounded discovery trial does not establish those rates.
 

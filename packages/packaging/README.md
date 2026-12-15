@@ -1,6 +1,8 @@
 # Agent Domain Packaging
 
-Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. Python `0.1.0a4` adds opt-in digital EAN-13 quiet-zone inspection and experimental SKU-specific candidate generation from one SVG template.
+Repository prerelease `v0.1.0-alpha.9` ships the Python package `agent-domain-packaging` version `0.1.0a4`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+
+Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. This version adds opt-in digital EAN-13 quiet-zone inspection and experimental SKU-specific candidate generation from one SVG template.
 
 | Platform layer | Alpha.4 profile | Extension boundary |
 |---|---|---|
@@ -10,13 +12,21 @@ Agent Domain Packaging is a local platform for external agents to compose packag
 
 ## Installation and scope
 
-Find the packaging artifacts under [GitHub Releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases) or build them from this package directory. For a downloaded archive, match the name, version, and SHA-256 against that release's `release-manifest.json` and `SHA256SUMS`. Install the wheel from its directory:
+Before installing, match the archive name and package version to the release manifest. Compare the archive's SHA-256 against both the manifest and `SHA256SUMS`. Stop if any value differs. From the directory containing the wheel, run:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\agent_domain_packaging-0.1.0a4-py3-none-any.whl
+```
+
+Install the verified wheel and check the installed CLI:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install .\agent_domain_packaging-0.1.0a4-py3-none-any.whl
 .\.venv\Scripts\adp-packaging.exe describe
 ```
+
+Continue only if `describe` reports `ok: true`, `result.package: "agent-domain-packaging"`, and `result.version: "0.1.0a4"`. Stop on a mismatch.
 
 To install from the source distribution, substitute `agent_domain_packaging-0.1.0a4.tar.gz` in the install command. To build from a checkout, install `build` and run `python -m build` from this package directory, then install the wheel under `dist`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
 

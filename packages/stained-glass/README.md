@@ -1,5 +1,9 @@
 # Stained glass domain platform
 
+Repository prerelease `v0.1.0-alpha.9` provides the Python package `agent-domain-stained-glass` version `0.1.0a5`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+
+After installing the pinned wheel, run `adp-stained-glass --version` in its virtual environment. Stop if the top-level JSON fields `name` and `version` differ from `agent-domain-stained-glass` and `0.1.0a5`.
+
 A local CLI for external agents to inspect a structured glass-pattern model, propose an edit, validate that candidate, commit it, and export checked geometry. It does not establish whether glass can be cut, assembled safely, or manufactured successfully.
 
 The release provides reusable state and stable references rather than a sequence of stateless drawing commands. It runs locally without a model provider, network service, GUI, or account. Its synthetic example is not a maker's production pattern.
@@ -31,7 +35,7 @@ Python `0.1.0a5` adds a read-only straight-vector PDF report and an experimental
 
 ## Install and inspect capabilities
 
-Use Python 3.11 or newer. Select the Python `0.1.0a5` wheel from the matching [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases). Check its size and SHA-256 against that release's `release-manifest.json` and `SHA256SUMS` before installing. Run these commands from the download directory.
+Use Python 3.11 or newer. Match the wheel's filename, size and package version to the release manifest. Compare its SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs. Run these commands from the download directory.
 
 ```sh
 python -m venv .venv

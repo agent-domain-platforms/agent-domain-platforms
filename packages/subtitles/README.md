@@ -1,5 +1,8 @@
 # Subtitle recut review
 
+Repository prerelease `v0.1.0-alpha.9` ships `agent-domain-subtitles` version
+`0.1.0a3`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+
 Apply one or more source-clock deletions to independently segmented Korean
 and English subtitles. Review every cue that straddles a cut, then commit the
 paired revision and export the two SRTs with a cue-by-cue review table.
@@ -11,11 +14,19 @@ profile. The library runs locally on Python 3.11+ and uses the standard library.
 
 ## Quick start
 
-From `packages/subtitles`, install in an active virtual environment with
-`python -m pip install .`. For a locally built wheel, install
-`agent_domain_subtitles-0.1.0a3-py3-none-any.whl` with `python -m pip install`.
-Use a fresh path for `review.db` when trying this example for the first time.
-`adp-subtitles capabilities` returns the installed capability description.
+Match the downloaded wheel's filename and version to the manifest, and compare
+its SHA-256 with the manifest and `SHA256SUMS`. If any value differs, stop
+before installing. From the directory containing the wheel, use an active
+Python 3.11+ virtual environment.
+
+```sh
+python -m pip install --no-index --no-deps ./agent_domain_subtitles-0.1.0a3-py3-none-any.whl
+adp-subtitles capabilities
+```
+
+Proceed only if the JSON reports `ok: true`, `result.name: "agent-domain-subtitles"`
+and `result.version: "0.1.0a3"`. Run the examples from `packages/subtitles`
+with a fresh `review.db`.
 
 ### Review and commit a recut
 
@@ -194,6 +205,9 @@ other file formats are outside the profile. Compatibility testing uses synthetic
 SRTs and the package reader. External subtitle editor compatibility is unverified.
 
 ## Reproduce the checks
+
+For local development, run `python -m pip install .` from `packages/subtitles`
+in an active virtual environment.
 
 Run `python -m pytest` from this directory with pytest installed. With `build`,
 `setuptools>=77` and `wheel` installed, run `python -m build --no-isolation` to

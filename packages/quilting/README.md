@@ -4,7 +4,11 @@
 
 ## Install
 
-From this package directory, run `python -m pip install .`. You can also install a locally built wheel with `python -m pip install path/to/agent_domain_quilting-0.1.0a2-py3-none-any.whl`. Install `python -m pip install ".[pdf]"` for PDF review. The base CLI and Python API use the standard library. PDF review uses pypdf and runs offline after installation. The examples are included in the source distribution.
+Repository prerelease `v0.1.0-alpha.9` ships the Python package `agent-domain-quilting` at version `0.1.0a2`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+
+Match the wheel filename and package version to the manifest, then compare its SHA-256 with the manifest and `SHA256SUMS`. Stop if any value differs. Install the verified wheel in your virtual environment with `python -m pip install ./agent_domain_quilting-0.1.0a2-py3-none-any.whl`. Run `adp-quilting capabilities` from that environment and stop unless the JSON reports `package: "agent-domain-quilting"` and `version: "0.1.0a2"`.
+
+For local development, run `python -m pip install .` from this package directory or install a wheel built from your checkout. Use `python -m pip install ".[pdf]"` for optional PDF review. The base CLI and Python API use the standard library. PDF review uses pypdf and runs offline after installation. The examples are included in the source distribution.
 
 ## Audit the tables
 

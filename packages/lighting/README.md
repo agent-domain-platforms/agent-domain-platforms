@@ -6,9 +6,27 @@ start address and channel footprint. The resulting CSV is an offline handoff.
 With GDTF checking enabled, the MVR's embedded fixture mode also supplies
 independent footprint evidence.
 
-## Quick start
+## Verify the release wheel
 
-From this directory, using Python 3.11 or later:
+Repository prerelease tag `v0.1.0-alpha.9` ships Python package
+`agent-domain-lighting` version `0.1.0a2`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) ·
+[Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl) ·
+[release-manifest.json](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) ·
+[SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+
+Match the wheel filename and package version against the manifest. Compare
+the wheel's SHA-256 with both the manifest and `SHA256SUMS` before installing
+it in a Python 3.11+ virtual environment. Stop if any value differs.
+
+In that environment, run `adp-lighting capabilities`. Continue only if the
+JSON reports `ok: true`, `package: "agent-domain-lighting"`, and
+`version: "0.1.0a2"`. The installed CLI can check its version and capabilities
+without a source checkout.
+
+## Quick start from source
+
+The demo commands below use the checkout's bundled scripts and fixtures.
+From this package directory, using Python 3.11 or later:
 
 ```sh
 python -m pip install .
