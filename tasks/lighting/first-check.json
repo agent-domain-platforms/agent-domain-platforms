@@ -95,5 +95,38 @@
     "version_pointer": "/result/version",
     "expected": "0.1.0a2",
     "limitations": "Use a trusted source checkout."
+  },
+  "sample_inputs": {
+    "relative_to": "packages/lighting",
+    "synthetic": true,
+    "files": [
+      {
+        "source": "examples/design.mvr",
+        "target": "venue-design.mvr",
+        "mode": "copy",
+        "required": true,
+        "note": "Copy the MVR 1.6 archive unchanged for import-mvr. It supplies the fixture UUIDs and design locations.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/design.mvr",
+        "sha256": "7ee9117921cda908e51b6e2e854dc054c3f2c2581591f362cce3d4941a850774"
+      },
+      {
+        "source": "examples/field-ok.csv",
+        "target": "venue-patch.csv",
+        "mode": "copy",
+        "required": true,
+        "note": "Copy the UTF-8 field CSV unchanged for import-patch. The address and footprint are measured in DMX slots within one universe.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv",
+        "sha256": "a7b484721280ac9c23d475b86b46275bc58f933769670cd90bc41e59f7e10163"
+      },
+      {
+        "source": "examples/mapping.json",
+        "target": "fixture-map.json",
+        "mode": "copy",
+        "required": true,
+        "note": "Keep the map for propose --mapping fixture-map.json after both imports. The sample's front-02 row has no UUID. Stop if a row cannot be matched to a unique MVR UUID.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/mapping.json",
+        "sha256": "f99629a832a91a20f47938490d80393d2a275bbbb4219bae6c895cb5af7f3461"
+      }
+    ]
   }
 }

@@ -48,7 +48,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
-          "sha256": "7d341818c4dfd25677d50eb02c7b5d19849fa5f169359001659a3a13d17d36d0"
+          "sha256": "02882b6bf1433a0e7346ff73575697b666f37879ee070c2fe35947a0fa68963e"
         },
         "example_input": "synthetic",
         "example_source": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
@@ -102,7 +102,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
-          "sha256": "c606867ec0b804c7bd8fb9372e894b669b5ce6847ef8b72d3ef3b88589852c07"
+          "sha256": "3422d43e7e789328a4948dbaf7c3613dbc07ea6deeef7d5e9a3fc241788831ae"
         },
         "example_input": "synthetic",
         "example_source": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
@@ -160,7 +160,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
-          "sha256": "c6e81d9aa474ec873ebb81bc6b306c602841ca663b521f5b2d482a7582e9a370"
+          "sha256": "d52a42e803f752ee3a3bc3254bcfc4d7d657ba5a99e534b7f8cfb623060ecda3"
         },
         "example_input": "synthetic",
         "example_source": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
@@ -214,7 +214,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
-          "sha256": "3acaa22d9c7f87f91ea695c41376c160de61d90e902e402b06cd6b7684b9b763"
+          "sha256": "cd9d074011b09d639f8cd7d96944f8bdfa756be31322171c9ae08ac6b9118868"
         },
         "example_input": "synthetic",
         "example_source": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
@@ -268,7 +268,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
-          "sha256": "93143220e816ef3ec162521b5dfd4a691ed8b5310695ed057c4ae0f249b62908"
+          "sha256": "eda35ed0e893e573e54918aa12bf001ea2f0d22ca490b88851d45d2dd6543723"
         },
         "example_input": "synthetic",
         "example_source": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
@@ -322,7 +322,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
-          "sha256": "9ddd0fba326d3397327fb91effc4bc70dd173df378b5650bd5fc9d869d79b9b4"
+          "sha256": "8be59222b50ab8861e53a8b9b1b7c9b547c2f73e7bf579632c9fa7c2fb79aa61"
         },
         "example_input": "synthetic",
         "example_source": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
@@ -376,7 +376,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
-          "sha256": "43f5973f7d5b6993b28ae72aa9a37b5e16e1bf976817dfae570c93fe6ece397e"
+          "sha256": "a2544c123f418d598157b75cd7544dae8ce73b33f3cf8ae2867b877b95180cdf"
         },
         "example_input": "synthetic",
         "example_source": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
@@ -430,7 +430,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
-          "sha256": "a05ea1d134108cba93fd1caf49de0c3ae13420e5f3f7e50efbbf4740e80f7f5d"
+          "sha256": "63fe450769c4a3dbfe024e93be4298086ec39ec4a9352fd146fe6657db005457"
         },
         "example_input": "synthetic",
         "example_source": "49b4cd13403150aca9add0789d34ffb72c9a55a0",

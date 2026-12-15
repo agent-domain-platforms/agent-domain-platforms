@@ -86,5 +86,29 @@
     "version_pointer": "/result/version",
     "expected": "0.1.0a2",
     "limitations": "Trusted source checkout only. Skip review-pdf for this route."
+  },
+  "sample_inputs": {
+    "relative_to": "packages/quilting",
+    "synthetic": true,
+    "files": [
+      {
+        "source": "examples/valid-original.json",
+        "target": "quilt-pattern.json",
+        "mode": "copy",
+        "required": true,
+        "note": "Copy this two-size pattern byte for byte. Its dimensions are integer eighth-inches, and it serves as the reference for both commands.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json",
+        "sha256": "994792d4fa5a7b5b2c344a9ae8ac1cc7f9aa5711cb8db93797d8fbc65efc1764"
+      },
+      {
+        "source": "examples/cuts-pipe.pdf",
+        "target": "cutting-list.pdf",
+        "mode": "copy",
+        "required": false,
+        "note": "Copy this upright text PDF only for the optional PDF review. It uses inch labels and explicit size IDs, and requires the installed quilting CLI with the PDF extra (.[pdf]).",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/cuts-pipe.pdf",
+        "sha256": "423684bb6add7547c910c368504f1836973e365938f1e61182da94429aaf6cc1"
+      }
+    ]
   }
 }

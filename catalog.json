@@ -7,7 +7,7 @@
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/first-check.json",
-      "sha256": "c6e81d9aa474ec873ebb81bc6b306c602841ca663b521f5b2d482a7582e9a370"
+      "sha256": "d52a42e803f752ee3a3bc3254bcfc4d7d657ba5a99e534b7f8cfb623060ecda3"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/result.json",
@@ -23,7 +23,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/first-check.json",
-      "sha256": "a05ea1d134108cba93fd1caf49de0c3ae13420e5f3f7e50efbbf4740e80f7f5d"
+      "sha256": "63fe450769c4a3dbfe024e93be4298086ec39ec4a9352fd146fe6657db005457"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/gdtf-footprint/verification.json",
@@ -35,7 +35,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/first-check.json",
-      "sha256": "3acaa22d9c7f87f91ea695c41376c160de61d90e902e402b06cd6b7684b9b763"
+      "sha256": "cd9d074011b09d639f8cd7d96944f8bdfa756be31322171c9ae08ac6b9118868"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/label-fit/verification.json",
@@ -55,7 +55,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/first-check.json",
-      "sha256": "7d341818c4dfd25677d50eb02c7b5d19849fa5f169359001659a3a13d17d36d0"
+      "sha256": "02882b6bf1433a0e7346ff73575697b666f37879ee070c2fe35947a0fa68963e"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/result.json",
@@ -63,7 +63,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/first-check.json",
-      "sha256": "9ddd0fba326d3397327fb91effc4bc70dd173df378b5650bd5fc9d869d79b9b4"
+      "sha256": "8be59222b50ab8861e53a8b9b1b7c9b547c2f73e7bf579632c9fa7c2fb79aa61"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/fixed-center-panel/verification.json",
@@ -75,7 +75,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/first-check.json",
-      "sha256": "93143220e816ef3ec162521b5dfd4a691ed8b5310695ed057c4ae0f249b62908"
+      "sha256": "eda35ed0e893e573e54918aa12bf001ea2f0d22ca490b88851d45d2dd6543723"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/material-limit/verification.json",
@@ -91,7 +91,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/first-check.json",
-      "sha256": "43f5973f7d5b6993b28ae72aa9a37b5e16e1bf976817dfae570c93fe6ece397e"
+      "sha256": "a2544c123f418d598157b75cd7544dae8ce73b33f3cf8ae2867b877b95180cdf"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/result.json",
@@ -111,7 +111,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/first-check.json",
-      "sha256": "c606867ec0b804c7bd8fb9372e894b669b5ce6847ef8b72d3ef3b88589852c07"
+      "sha256": "3422d43e7e789328a4948dbaf7c3613dbc07ea6deeef7d5e9a3fc241788831ae"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/preserve-wif/verification.json",
@@ -234,8 +234,8 @@
       "source_distribution": {
         "domain": "publishing",
         "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-        "commit": "f074adc0db79dcdce8aa54b30d8ec76644cc7f83",
-        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/f074adc0db79dcdce8aa54b30d8ec76644cc7f83/source-manifest.json",
+        "commit": "2a173f21dbd8c04fc3a0a4540764f27fccdfd202",
+        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/2a173f21dbd8c04fc3a0a4540764f27fccdfd202/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -441,6 +441,21 @@
           "blocked": "blocked",
           "writes_request_by_default": false,
           "limit": "Use literal SKU-A and SKU-B with approved 700 × 300 RGB PNGs. The CLI checks layout."
+        },
+        "sample_inputs": {
+          "relative_to": "packages/publishing",
+          "synthetic": true,
+          "files": [
+            {
+              "source": "src/agent_domain_publishing/resources/table-example.json",
+              "target": "catalog-table.request.json",
+              "mode": "wrap",
+              "required": true,
+              "note": "Create a new UTF-8 JSON object with operation_id set to preview-1 and profile set to catalog-table-a4@1. Put the entire fixture object under data to preserve schema_version 1, row order and the digit strings in price.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json",
+              "sha256": "1d2d9c466dd38f492da4f3a8d535bd8c9c3a12f87acab55b59fc920146c028be"
+            }
+          ]
         }
       },
       "additional_checks": [
@@ -595,8 +610,8 @@
       "source_distribution": {
         "domain": "weaving",
         "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "6bf37503bd80b84e4fa5244df27f84e94c9a6058",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/6bf37503bd80b84e4fa5244df27f84e94c9a6058/source-manifest.json",
+        "commit": "97cc8458ee69aa2137191ced3ed0698998692f20",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/97cc8458ee69aa2137191ced3ed0698998692f20/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -848,6 +863,21 @@
           "version_pointer": "/result/version",
           "expected": "0.1.0a5",
           "limitations": "Use a trusted source checkout."
+        },
+        "sample_inputs": {
+          "relative_to": "packages/weaving",
+          "synthetic": true,
+          "files": [
+            {
+              "source": "examples/repeat-boundary.wif",
+              "target": "sampler-draft.wif",
+              "mode": "copy",
+              "required": true,
+              "note": "Copy this synthetic four-shaft WIF 1.1 file byte for byte as sampler-draft.wif for inspect and import. Stop on a version mismatch or CLI error and replace IMPORT_REF with result.ref from the successful import before verify.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif",
+              "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
+            }
+          ]
         }
       },
       "additional_checks": [
@@ -986,8 +1016,8 @@
       "source_distribution": {
         "domain": "garment",
         "url": "https://github.com/agent-domain-platforms/garment-patterns",
-        "commit": "7a6fe8d441d0bd2db4947c45974de1622cb98acd",
-        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/7a6fe8d441d0bd2db4947c45974de1622cb98acd/source-manifest.json",
+        "commit": "b1c67881d599ff9691936d5aee5a7d7a5913013c",
+        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/b1c67881d599ff9691936d5aee5a7d7a5913013c/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -1178,7 +1208,22 @@
         "inspect": "Check ok=true, result.head_revision and result.settings to confirm the requested measurements and height. An absent height means automatic. On error, read error.code, correct the JSON, and initialize a fresh state path.",
         "writes": "Init saves a validated starting revision and measurements in the new local my-sandy-state.json. Inspect reads state. The input JSON is preserved.",
         "limit": "Only the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.",
-        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+        "sample_inputs": {
+          "relative_to": "packages/garment",
+          "synthetic": true,
+          "files": [
+            {
+              "source": "examples/sandy.json",
+              "target": "my-sandy.json",
+              "mode": "copy",
+              "required": true,
+              "note": "In a checkout, copy examples/sandy.json. In a consumer npm project, copy node_modules/agent-domain-garment/examples/sandy.json instead. Run the offline npm commands in the project with the installed package.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json",
+              "sha256": "0c927f85c5a84797a07780a4e5808092a859e0adc6b69b5c9e4c9f650df7af8a"
+            }
+          ]
+        }
       },
       "additional_checks": [
         {
@@ -1286,8 +1331,8 @@
       "source_distribution": {
         "domain": "packaging",
         "url": "https://github.com/agent-domain-platforms/packaging-labels",
-        "commit": "0908b4f4dae43a1ff34a71b38c1e9a31f53421ce",
-        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/0908b4f4dae43a1ff34a71b38c1e9a31f53421ce/source-manifest.json",
+        "commit": "eb75f3925732ce58da3abb319ecd4971195a408d",
+        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/eb75f3925732ce58da3abb319ecd4971195a408d/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -1451,7 +1496,31 @@
         "inspect": "An ok result with confirmation=imported means the source opened. Compare objects.copy_fields[].content_kind and text with approval_spec.copy[] by id and review objects.safe_bbox_mm. Missing fields or differing wording need review. Barcode data is decoded only after export and validate.",
         "writes": "Use a new refill-intake directory. The import stores the source, approval spec, and receipt in local state and leaves both input files untouched. These commands create no PDF.",
         "limit": "Use an editable source SVG for this profile. If you only have a final PDF, need outlined text or an arbitrary die shape, or need spot-color or physical print checks, use a separate preflight workflow.",
-        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+        "sample_inputs": {
+          "relative_to": "packages/packaging",
+          "synthetic": true,
+          "files": [
+            {
+              "source": "examples/label.svg",
+              "target": "refill-label.svg",
+              "mode": "copy",
+              "required": true,
+              "note": "Copy this editable 100 × 120 mm SVG unchanged as refill-label.svg. Keep its object IDs and use the matching synthetic ApprovalSpec.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/label.svg",
+              "sha256": "dedbde5006546000088198dd1817366d9f25722df78696d7f8ad12903e99f98b"
+            },
+            {
+              "source": "examples/approval.json",
+              "target": "refill-approval.json",
+              "mode": "copy",
+              "required": true,
+              "note": "Copy this ApprovalSpec unchanged as refill-approval.json and pair it with examples/label.svg. Stop if the canvas or declared object IDs belong to a different label.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/approval.json",
+              "sha256": "cee5c9bb2fe358804fc8f317d8de2d6461dc1749369da7c30a38121ce17299e7"
+            }
+          ]
+        }
       },
       "additional_checks": [
         {
@@ -1553,8 +1622,8 @@
       "source_distribution": {
         "domain": "stained-glass",
         "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "2400d93f45f82ec6c77533403054a89b6974fd8b",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/2400d93f45f82ec6c77533403054a89b6974fd8b/source-manifest.json",
+        "commit": "9ddcfc7db86d01a9669f689452f7dc0813aa80ce",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/9ddcfc7db86d01a9669f689452f7dc0813aa80ce/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -1740,7 +1809,22 @@
         "inspect": "Confirm version 0.1.0a5 in the active environment. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
         "writes": "Prints a JSON report to stdout. The command preserves the PDF bytes and creates no project store.",
         "limit": "Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.",
-        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding."
+        "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+        "sample_inputs": {
+          "relative_to": "packages/stained-glass",
+          "synthetic": true,
+          "files": [
+            {
+              "source": "examples/pdf-preflight.py",
+              "target": "my-pattern.pdf",
+              "mode": "generate",
+              "required": true,
+              "note": "With approval, run the Python generator and its built-in check in the installed environment with a fresh directory argument. Copy the resulting straight-vector synthetic-panel.pdf as my-pattern.pdf for inspect-pdf.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py",
+              "sha256": "159fe825125ce8421bc2cae310ab9f2bd57706ebe04672c79dea6e9b67ddfff9"
+            }
+          ]
+        }
       },
       "additional_checks": [
         {
@@ -1843,8 +1927,8 @@
       "source_distribution": {
         "domain": "quilting",
         "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-        "commit": "e4761aee3566ebcfe1176e6469f4d5f98297098a",
-        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/e4761aee3566ebcfe1176e6469f4d5f98297098a/source-manifest.json",
+        "commit": "4130da8e569b4fa1b17f20ec3f6346f59762713d",
+        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/4130da8e569b4fa1b17f20ec3f6346f59762713d/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -2083,6 +2167,30 @@
           "version_pointer": "/result/version",
           "expected": "0.1.0a2",
           "limitations": "Trusted source checkout only. Skip review-pdf for this route."
+        },
+        "sample_inputs": {
+          "relative_to": "packages/quilting",
+          "synthetic": true,
+          "files": [
+            {
+              "source": "examples/valid-original.json",
+              "target": "quilt-pattern.json",
+              "mode": "copy",
+              "required": true,
+              "note": "Copy this two-size pattern byte for byte. Its dimensions are integer eighth-inches, and it serves as the reference for both commands.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json",
+              "sha256": "994792d4fa5a7b5b2c344a9ae8ac1cc7f9aa5711cb8db93797d8fbc65efc1764"
+            },
+            {
+              "source": "examples/cuts-pipe.pdf",
+              "target": "cutting-list.pdf",
+              "mode": "copy",
+              "required": false,
+              "note": "Copy this upright text PDF only for the optional PDF review. It uses inch labels and explicit size IDs, and requires the installed quilting CLI with the PDF extra (.[pdf]).",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/cuts-pipe.pdf",
+              "sha256": "423684bb6add7547c910c368504f1836973e365938f1e61182da94429aaf6cc1"
+            }
+          ]
         }
       },
       "additional_checks": [
@@ -2201,8 +2309,8 @@
       "source_distribution": {
         "domain": "subtitles",
         "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-        "commit": "acf4a5ab26bc618f3cdb3e28dfcb24e37dbbee24",
-        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/acf4a5ab26bc618f3cdb3e28dfcb24e37dbbee24/source-manifest.json",
+        "commit": "16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58",
+        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -2439,6 +2547,39 @@
           "version_pointer": "/result/version",
           "expected": "0.1.0a3",
           "limitations": "Use a trusted source checkout."
+        },
+        "sample_inputs": {
+          "relative_to": "packages/subtitles",
+          "synthetic": true,
+          "files": [
+            {
+              "source": "examples/ko.srt",
+              "target": "interview.ko.srt",
+              "mode": "copy",
+              "required": true,
+              "note": "Copy the Korean UTF-8 SRT byte for byte for --ko. Use its original video clock and preserve its own cue numbering and line breaks.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/ko.srt",
+              "sha256": "a5135e4bf04b7909db607b954dbd30aa336f14c2a886f1609603b3ed4f877243"
+            },
+            {
+              "source": "examples/en.srt",
+              "target": "interview.en.srt",
+              "mode": "copy",
+              "required": true,
+              "note": "Copy the English UTF-8 SRT byte for byte for --en. The video clock must match the Korean track. Cue counts and cue boundaries may differ.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/en.srt",
+              "sha256": "2605daf4aa139e88cee163c5c0f6618479132501a8d624e658fdaeca02c38641"
+            },
+            {
+              "source": "examples/cuts.json",
+              "target": "interview-cuts.json",
+              "mode": "copy",
+              "required": true,
+              "note": "Copy the deletion list byte for byte for --cuts. Its sorted, non-overlapping intervals use original-video milliseconds, with the start included and the end excluded.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json",
+              "sha256": "6b9dd99fa0a5e3a969fb07ae9631a9a94565b6f950852fb0c1d6e72a3156a71e"
+            }
+          ]
         }
       },
       "additional_checks": [
@@ -2541,8 +2682,8 @@
       "source_distribution": {
         "domain": "lighting",
         "url": "https://github.com/agent-domain-platforms/lighting-patch",
-        "commit": "741d712694c2d69d51f8ca32f970bb3c82d5933e",
-        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/741d712694c2d69d51f8ca32f970bb3c82d5933e/source-manifest.json",
+        "commit": "bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f",
+        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.9",
           "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -2784,6 +2925,39 @@
           "version_pointer": "/result/version",
           "expected": "0.1.0a2",
           "limitations": "Use a trusted source checkout."
+        },
+        "sample_inputs": {
+          "relative_to": "packages/lighting",
+          "synthetic": true,
+          "files": [
+            {
+              "source": "examples/design.mvr",
+              "target": "venue-design.mvr",
+              "mode": "copy",
+              "required": true,
+              "note": "Copy the MVR 1.6 archive unchanged for import-mvr. It supplies the fixture UUIDs and design locations.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/design.mvr",
+              "sha256": "7ee9117921cda908e51b6e2e854dc054c3f2c2581591f362cce3d4941a850774"
+            },
+            {
+              "source": "examples/field-ok.csv",
+              "target": "venue-patch.csv",
+              "mode": "copy",
+              "required": true,
+              "note": "Copy the UTF-8 field CSV unchanged for import-patch. The address and footprint are measured in DMX slots within one universe.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv",
+              "sha256": "a7b484721280ac9c23d475b86b46275bc58f933769670cd90bc41e59f7e10163"
+            },
+            {
+              "source": "examples/mapping.json",
+              "target": "fixture-map.json",
+              "mode": "copy",
+              "required": true,
+              "note": "Keep the map for propose --mapping fixture-map.json after both imports. The sample's front-02 row has no UUID. Stop if a row cannot be matched to a unique MVR UUID.",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/mapping.json",
+              "sha256": "f99629a832a91a20f47938490d80393d2a275bbbb4219bae6c895cb5af7f3461"
+            }
+          ]
         }
       },
       "additional_checks": [
