@@ -22,6 +22,8 @@
 
 ## Find a repository by task
 
+Before using a cached Skill, compare the original SKILL.md bytes to skill_sha256 in selection.json. Open optional_agent_skill.raw_url in catalog.json if they differ.
+
 Try separate keywords when Skill search misses a guide. Check the repository and its supported inputs.
 - publishing: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog`
 - weaving: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 wif float`
