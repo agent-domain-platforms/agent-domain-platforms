@@ -47,7 +47,25 @@
     "expected": "0.1.0a3",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/subtitles/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/README.md",
+  "release_install": {
+    "filename": "agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
+    "sha256": "83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82",
+    "size_bytes": 26144,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "local_argv": [
+      "python",
+      "-m",
+      "pip",
+      "install",
+      "./agent_domain_subtitles-0.1.0a3-py3-none-any.whl"
+    ],
+    "requires_verified_archive": true,
+    "environment": "activated Python virtual environment"
+  },
   "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",

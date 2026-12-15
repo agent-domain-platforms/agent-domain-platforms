@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match an MVR design to a handoff CSV by UUID | Agent Domain Platforms</title>
+<meta name="description" content="Match an MVR design to a handoff CSV by UUID with pymvr: runnable example, supported profile and recorded verification limits.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymvr-lighting/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article><h1>Match an MVR design to a handoff CSV by UUID</h1><p><a href="../../tasks/lighting/#example">See the checked example</a> · <a href="../../tasks/lighting/#your-files">Try your own files</a></p><p>Two fixtures in the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/examples/design.mvr">sample design</a> are both named Wash. This example opens the design with <a href="https://pypi.org/project/pymvr/">pymvr</a> and matches the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/lighting/sample/handoff.csv">handoff CSV</a> in reverse row order.</p>
+<h2>Reproduce the check</h2>
+<p>Use a checkout of the main repository and a fresh Python virtual environment. From the repository root run the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pymvr-lighting/check.py">example</a>.</p>
+<pre><code class="language-sh">python -m pip install pymvr==1.0.7
+python integrations/pymvr-lighting/check.py
+</code></pre>
+<p>Expect <code>matched</code> to be 3, including both Wash fixtures and one Profile. Each UUID must appear exactly once with the expected name, layer and position UUID. Dropping a row, reusing a Wash UUID and changing the layer must give <code>invalid_handoffs_rejected</code> equal to 3.</p>
+<h2>Scope</h2>
+<p>This offline example traverses layers and nested groups in one synthetic design. It checks fixture identity only. A field address may legitimately differ from the original design. Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">lighting package</a> to review patch changes, footprints and overlaps. The example sends no control data.</p></article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

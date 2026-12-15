@@ -1,5 +1,8 @@
 # Insert a validated A4 catalog edition into Typst
 
+[Agent Domain Publishing](../../packages/publishing/README.md) is maintained in this repository.
+The [publishing-pdf snapshot](https://github.com/agent-domain-platforms/publishing-pdf) contains the same package for people who want a standalone checkout. Install it once.
+
 This integration uses the Alpha 4 card renderer. For a new project, [check the Alpha 9 card requirements](../../examples/decisions/publishing/fit.md). For a text-only price list, [start with a four-column CSV](../../examples/decisions/publishing/table-csv/README.md).
 
 Use this example when an agent needs to update two product cards from structured records and place the committed sheet in a larger Typst publication. The working integration includes a native local Typst package, `@local/adp-catalog-insert:0.1.0`, and a two-page publication that imports it.

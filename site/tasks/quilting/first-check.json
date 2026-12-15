@@ -37,7 +37,25 @@
     "expected": "0.1.0a2",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/quilting/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/README.md",
+  "release_install": {
+    "filename": "agent_domain_quilting-0.1.0a2-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl",
+    "sha256": "13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad",
+    "size_bytes": 24458,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "local_argv": [
+      "python",
+      "-m",
+      "pip",
+      "install",
+      "./agent_domain_quilting-0.1.0a2-py3-none-any.whl"
+    ],
+    "requires_verified_archive": true,
+    "environment": "activated Python virtual environment"
+  },
   "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",

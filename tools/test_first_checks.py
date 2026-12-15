@@ -42,6 +42,7 @@ class FirstChecks(unittest.TestCase):
                 self.assertEqual(meta["version"], task["version"])
                 self.assertEqual(meta["version_check"], check["version_check"])
                 self.assertEqual(meta["setup_url"], check["setup_url"])
+                self.assertEqual(meta["release_install"], check["release_install"])
                 self.assertIn(check["limit"], item["content_text"])
                 self.assertIn(proof["after"], item["content_text"])
                 self.assertEqual(meta["example_source"], proof["source_commit"])
@@ -195,6 +196,39 @@ class FirstChecks(unittest.TestCase):
                     "url": raw + relative,
                     "sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
                 })
+
+    def test_release_install_and_integration_routes(self):
+        site = ROOT / "site"
+        tasks = json.loads((site / "catalog.json").read_bytes())["tasks"]
+        self.assertEqual(len(tasks), len(PLATFORMS))
+        for task in tasks:
+            with self.subTest(domain=task["domain"]):
+                card = task["first_check"]
+                install = card["release_install"]
+                self.assertTrue(install["requires_verified_archive"])
+                self.assertEqual(install["local_argv"][-1], "./" + install["filename"])
+                self.assertEqual(card["release_readme_url"], task["release_readme_url"])
+                self.assertIn("/blob/" + card["release_tag"] + "/", card["release_readme_url"])
+                self.assertIn("/blob/" + first_checks.setup_ref(card["release_tag"]) + "/", card["setup_url"])
+                page = (site / "tasks" / task["domain"] / "index.html").read_text(encoding="utf-8")
+                for field in ("filename", "url", "sha256", "size_bytes"):
+                    self.assertEqual(install[field], task["release_assets"][0][field])
+                for field in ("url", "sha256", "manifest_url", "checksums_url"):
+                    self.assertIn(install[field], page)
+                self.assertIn(" ".join(install["local_argv"]), page)
+                slug = task["integration_example"]["url"].rstrip("/").split("/")[-1]
+                self.assertIn(f"../../integrations/{slug}/", page)
+                self.assertTrue((site / "integrations" / slug / "index.html").is_file())
+                self.assertTrue((ROOT / "integrations" / slug).is_dir())
+        self.assertEqual(first_checks.setup_ref("v1.2.3"), "v1.2.3")
+
+    def test_untrusted_release_install_is_rejected(self):
+        for field, bad in (("filename", "../a.whl"), ("url", "https://example.org/a.whl"),
+                           ("sha256", "0" * 63), ("size_bytes", 0)):
+            item = copy.deepcopy(PLATFORMS[0])
+            item["release_assets"][0][field] = bad
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                first_checks.release_install(item, "v0.1.0-alpha.9")
 
     def test_version_and_fixtures(self):
         for item in PLATFORMS:

@@ -19,6 +19,28 @@ CONDITIONS = {
 }
 
 
+def setup_ref(tag):
+    # The reviewed install guides were improved after the immutable release.
+    return {"v0.1.0-alpha.9": "6afa5a40560d8206dbf87dff8513748d9eca2c0f"}.get(tag, tag)
+
+
+def release_install(item, tag):
+    archive = item["release_assets"][0]
+    name = archive["filename"]
+    npm = item["domain"] == "garment"
+    suffix = ".tgz" if npm else ".whl"
+    folder = f"https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/{tag}/"
+    if not (re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name) and name.endswith(suffix)
+            and re.fullmatch(r"v[0-9][A-Za-z0-9.-]*", tag) and archive["url"] == folder + name
+            and re.fullmatch("[0-9a-f]{64}", archive["sha256"]) and archive["size_bytes"] > 0):
+        raise ValueError(f"Invalid release archive for {item['domain']}")
+    args = ["npm", "install", "--no-audit", "--no-fund"] if npm else ["python", "-m", "pip", "install"]
+    return {**archive, "manifest_url": folder + "release-manifest.json",
+            "checksums_url": folder + "SHA256SUMS", "local_argv": [*args, "./" + name],
+            "requires_verified_archive": True,
+            "environment": "consumer npm project" if npm else "activated Python virtual environment"}
+
+
 def prepare(item, entry, repo, base):
     domain = item["domain"]
 
@@ -64,7 +86,9 @@ def prepare(item, entry, repo, base):
         "cwd": item["source"], "requires_installed_cli": True,
         "version_check": {"argv": item["capability_argv"], "json_pointer": pointer,
                           "expected": actual, "stop_on_mismatch": True},
-        "setup_url": f"{repo}/blob/{tag}/{item['readme']}",
+        "setup_url": f"{repo}/blob/{setup_ref(tag)}/{item['readme']}",
+        "release_readme_url": f"{repo}/blob/{tag}/{item['readme']}",
+        "release_install": release_install(item, tag),
         "fixture_url": f"{repo}/blob/{tag}/{item['source']}/{quote(str(fixture))}",
         "url": f"{base}tasks/{domain}/#your-files",
         "json_url": f"{base}tasks/{domain}/first-check.json",
@@ -97,6 +121,7 @@ def index_lines(tasks):
 def render(card):
     fields = "".join(f"<li>{escape(text)}</li>" for text in card["inputs"])
     version = card["version_check"]
+    install = card["release_install"]
     parts = []
     for step in card["steps"]:
         if step.get("condition"):
@@ -121,6 +146,20 @@ For the file commands below, replace the installed CLI name with this prefix.{ex
 <p><a href="{escape(card["setup_url"])}">Set up version {escape(card["version"])}</a> ·
 <a href="{escape(card["fixture_url"])}">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
+<details class="download"><summary>Download and verify the package</summary>
+<p>Review the <a href="{escape(card['setup_url'])}">prerequisites</a> first.
+Save <a href="{escape(install['url'])}">{escape(install['filename'])}</a> ({install['size_bytes']:,} bytes).
+Match the filename, version and SHA-256 with the <a href="{escape(install['manifest_url'])}">manifest</a>
+and <a href="{escape(install['checksums_url'])}">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  {escape(install['sha256'])}</code></pre>
+<p>In your {escape(install['environment'])}, run this from the directory containing the verified file.
+The package manager may fetch dependencies.</p>
+<pre><code>{escape(" ".join(install['local_argv']))}</code></pre>
+<p>Check the installed version before opening any input files.</p>
+<pre><code>{escape(" ".join(version["argv"]))}</code></pre>
+<p>Expect <code>{escape(version["expected"])}</code> at <code>{escape(version["json_pointer"])}</code>.
+Stop if the field is missing or different.</p>
+</details>
 {alternative}
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>{escape(card["cwd"])}</code>. {escape(card["instructions"])}</p>

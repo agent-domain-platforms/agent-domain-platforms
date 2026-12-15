@@ -46,7 +46,9 @@ INTEGRATIONS = {
     "garment": ("freesewing-sandy", "FreeSewing Sandy pattern workflow"),
     "packaging": ("pymupdf-zxing-label", "PyMuPDF and ZXing label readback"),
     "stained-glass": ("ezdxf-stained-glass", "ezdxf stained-glass readback"),
+    "quilting": ("openpyxl-quilting", "Read a quilt cutting list back from Excel with openpyxl"),
     "subtitles": ("pysubs2-subtitles", "pysubs2 bilingual SRT readback"),
+    "lighting": ("pymvr-lighting", "Match an MVR design to a handoff CSV by UUID with pymvr"),
 }
 OUTPUTS = {}
 
@@ -178,7 +180,8 @@ def task_entry(platform, title, url, skill):
         "version": platform["version"],
         "license": platform["license"],
         "cli": platform["cli"],
-        "readme_url": github_file(platform["readme"], package_tag),
+        "readme_url": github_file(platform["readme"], first_checks.setup_ref(package_tag)),
+        "release_readme_url": github_file(platform["readme"], package_tag),
         "install_argv": platform["install_argv"],
         "released_capability_url": platform["released_capability_url"],
         "release_assets": platform["release_assets"],
@@ -435,7 +438,7 @@ def write_integrations():
     )
     write("integrations/index.html", page(
         f"Integration examples | {NAME}",
-        "Runnable Typst, FreeSewing Sandy, WIF, PyMuPDF, ZXing, ezdxf and pysubs2 integration examples.",
+        "Runnable Typst, FreeSewing Sandy, WIF, PyMuPDF, ZXing, ezdxf, openpyxl, pysubs2 and pymvr examples.",
         f"{BASE}integrations/", content, "../",
     ))
     return guide_entries
@@ -460,7 +463,7 @@ def workflow_feed(entries, copies):
             "_adp": {
                 "package": task["name"], "version": task["version"], "license": task["license"],
                 "release_tag": check["release_tag"], "setup_url": check["setup_url"],
-                "version_check": check["version_check"],
+                "version_check": check["version_check"], "release_install": check["release_install"],
                 "first_check": {"url": first, "sha256": copies[first]["sha256"]},
                 "example_input": example["input_kind"], "example_source": example["source_commit"],
                 "example_guide": example["guide_url"],

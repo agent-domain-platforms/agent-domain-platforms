@@ -71,9 +71,23 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Start a Sandy half-circle skirt project with your own measurements and check the starting settings.</p>
 <p><strong>Check the fit first.</strong> Only the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md">Set up version 0.1.0-alpha.4</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/garment/README.md">Set up version 0.1.0-alpha.4</a> ·
 <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
+<details class="download"><summary>Download and verify the package</summary>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/garment/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz">agent-domain-garment-0.1.0-alpha.4.tgz</a> (51,172 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd</code></pre>
+<p>In your consumer npm project, run this from the directory containing the verified file.
+The package manager may fetch dependencies.</p>
+<pre><code>npm install --no-audit --no-fund ./agent-domain-garment-0.1.0-alpha.4.tgz</code></pre>
+<p>Check the installed version before opening any input files.</p>
+<pre><code>npm exec --offline -- adp-garment capability</code></pre>
+<p>Expect <code>0.1.0-alpha.4</code> at <code>/result/package/version</code>.
+Stop if the field is missing or different.</p>
+</details>
 
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>packages/garment</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
