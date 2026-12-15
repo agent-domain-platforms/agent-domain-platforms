@@ -1,20 +1,22 @@
 # Redraft a validated Sandy revision with FreeSewing
 
-This integration uses the Alpha 3 archive. To check a resized waist against the exported SVG with Alpha 9, [compare the skirt and band measurements](../../examples/decisions/garment/README.md).
+Use the [current runner](../../integrations/freesewing-sandy/run.mjs) from the main checkout with the Alpha 9 package. The runner in the release source ZIP predates support for explicit band height. To check a resized waist against the exported SVG, [compare the skirt and band measurements](../../examples/decisions/garment/README.md).
 
 Use this example when an agent needs to resize the supported Sandy half-circle skirt, preserve an audit trail, and hand off the final settings to a JavaScript application that already uses FreeSewing. It exercises the published garment CLI and loads native FreeSewing modules in a separate npm consumer script.
 
 ## Run the example
 
-Use Node.js 22 or later and npm. Download `agent-domain-garment-0.1.0-alpha.3.tgz` and verify its SHA-256 against the release manifest and checksum file before installing. In a fresh consumer project, install both the verified archive and the two FreeSewing modules as direct pinned dependencies. Installation needs network access or a populated npm cache. [Release and checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3) · [Package capability](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/garment/capability.json) · [Sandy on npm](https://www.npmjs.com/package/@freesewing/sandy/v/4.10.2) · [Theme plugin on npm](https://www.npmjs.com/package/@freesewing/plugin-theme/v/4.10.2)
+Use Node.js 22 or later and npm. Download `agent-domain-garment-0.1.0-alpha.4.tgz` and verify its SHA-256 against the release manifest and checksum file before installing. In a fresh consumer project, install both the verified archive and the two FreeSewing modules as direct pinned dependencies. Installation needs network access or a populated npm cache. [Release and checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Package capability](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/capability.json) · [Sandy on npm](https://www.npmjs.com/package/@freesewing/sandy/v/4.10.2) · [Theme plugin on npm](https://www.npmjs.com/package/@freesewing/plugin-theme/v/4.10.2)
 
 Replace `/path/to/checkout` with the repository path and run from the consumer project containing the downloaded archive.
 
 ```sh
-npm install --save-exact ./agent-domain-garment-0.1.0-alpha.3.tgz @freesewing/sandy@4.10.2 @freesewing/plugin-theme@4.10.2
+npm install --save-exact ./agent-domain-garment-0.1.0-alpha.4.tgz @freesewing/sandy@4.10.2 @freesewing/plugin-theme@4.10.2
 cp /path/to/checkout/integrations/freesewing-sandy/run.mjs .
 node run.mjs /path/to/checkout/packages/garment/examples/public-task.json sandy-demo
 ```
+
+The sample task retains a historical package label. Its measurements and targets are unchanged. The runner checks the installed CLI for `0.1.0-alpha.4` before creating the output directory.
 
 The script starts from the [synthetic measurements](../../packages/garment/examples/sandy.json) linked by the task fixture. It commits three individually checked changes in one project: waist to 780 mm, waist-to-floor to 1160 mm, then seam allowance to 0 mm. It attempts validation with the prior artifact and confirms that `ARTIFACT_STALE` leaves the active revision intact. Each commit is recovered with `status` and replayed with its original operation ID.
 
@@ -27,7 +29,20 @@ The script verifies the export manifest and file hashes. It maps the manifest's 
 | `native-sandy.svg` | SVG redrafted by the FreeSewing consumer |
 | `evidence.json` | Version, revision, hash and seam-check results |
 
-The run on Node.js 24.22.3 and FreeSewing 4.10.2 measured a 780.0017 mm assembled skirt waist and 780 mm waistband attachment, for a residual of about 0.0017 mm. These are numerical checks for synthetic inputs. Physical fit, fabric effects and printing require separate verification. [Recorded run](../../integrations/freesewing-sandy/evidence.json)
+The earlier run on Node.js 24.22.3 and FreeSewing 4.10.2 measured a 780.0017 mm assembled skirt waist and 780 mm waistband attachment, for a residual of about 0.0017 mm. These are numerical checks for synthetic inputs. Physical fit, fabric effects and printing require separate verification. [Earlier 0.1.0-alpha.3 run](../../integrations/freesewing-sandy/evidence.json) · [Original Alpha 3 capability contract](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/garment/capability.json)
+
+## Check an explicit waistband height
+
+Use fresh copies of `public-task.json` and `sandy.json` together. Add only `"waistband_finished_height_mm": 40` at the top level of the settings in `sandy.json`. Run the example with the copied task and a new output directory.
+
+The native draft uses a width ratio of 0.04 when height is absent. For an explicit height, it divides the requested millimetres by the current `waistToFloor` measurement. Recalculate the ratio after a change to that measurement.
+
+| Synthetic input | Finished band | Skirt panel | Total |
+| --- | ---: | ---: | ---: |
+| Automatic height | 50 mm | 530 mm | 580 mm |
+| Explicit 40 mm | 40 mm | 540 mm | 580 mm |
+
+Both runs matched the native FreeSewing geometry and SVG bytes. Checking only the total length would miss the 10 mm difference in each part.
 
 ## Which edges to measure for the waist join
 

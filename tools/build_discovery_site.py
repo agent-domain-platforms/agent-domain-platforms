@@ -163,8 +163,30 @@ def skill_section(skill):
 </section>"""
 
 
+def integration_recipe(platform):
+    """Keep a replay of saved files distinct from a run of the package itself."""
+    domain = platform["domain"]
+    slug, title = INTEGRATIONS[domain]
+    runner = {"publishing": "run.py", "garment": "run.mjs"}.get(domain, "check.py")
+    script = Path("integrations") / slug / runner
+    uses_cli = domain not in {"lighting", "quilting"}
+    guide = (ROOT / "docs/integrations" / f"{slug}.md").read_text(encoding="utf-8")
+    if uses_cli:
+        asset = platform["release_assets"][0]
+        if asset["filename"] not in guide or platform["version"] not in asset["filename"]:
+            raise ValueError(f"{domain}: check the integration against the current package")
+    return {
+        "title": title,
+        "url": f"{BASE}integrations/{slug}/",
+        "source_url": f"{REPO}/tree/main/integrations/{slug}",
+        "mode": "package_workflow" if uses_cli else "sample_readback",
+        "cli_version": platform["version"] if uses_cli else None,
+        "script_url": github_file(script.as_posix()),
+        "script_sha256": hashlib.sha256((ROOT / script).read_bytes()).hexdigest(),
+    }
+
+
 def task_entry(platform, title, url, skill):
-    integration = INTEGRATIONS.get(platform["domain"])
     package_tag = platform["release_assets"][0]["url"].split("/download/")[1].split("/")[0]
     prerequisites = []
     for item in platform["prerequisites"]:
@@ -192,11 +214,7 @@ def task_entry(platform, title, url, skill):
         "selection_hints": platform["selection_hints"],
         "optional_agent_skill": skill,
         "source_distribution": platform["source_distribution"],
-        "integration_example": {
-            "title": integration[1],
-            "url": f"{BASE}integrations/{integration[0]}/",
-            "source_url": f"{REPO}/tree/main/integrations/{integration[0]}",
-        } if integration else None,
+        "integration_example": integration_recipe(platform),
     }
 
 
@@ -417,23 +435,28 @@ def write_home(entries):
     write("index.html", page(NAME, description, BASE, body, "./"))
 
 
-def write_integrations():
+def write_integrations(entries):
     guide_entries = []
+    recipes = {task["domain"]: task["integration_example"] for task in entries}
     for domain, (slug, label) in INTEGRATIONS.items():
         title, body = render_guide(Path(f"docs/integrations/{slug}.md"))
-        url = f"{BASE}integrations/{slug}/"
+        recipe = recipes[domain]
+        url = recipe["url"]
+        mode = (f'Runs the package CLI {recipe["cli_version"]}'
+                if recipe["mode"] == "package_workflow" else "Reads saved sample files without running the CLI")
         write(f"integrations/{slug}/index.html", page(
             f"{title} | {NAME}",
             f"{label}: runnable example, supported profile and recorded verification limits.",
-            url, f'<article><h1>{escape(title)}</h1>'
+            url, f'<article><h1>{escape(title)}</h1><p><strong>{escape(mode)}.</strong> '
+            f'<a href="{escape(recipe["script_url"])}">Review the script</a></p>'
             f'<p><a href="../../tasks/{domain}/#example">See the checked example</a> · '
             f'<a href="../../tasks/{domain}/#your-files">Try your own files</a></p>{body}</article>', "../../",
         ))
-        guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug,
+        guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug, "scope": mode,
                               "repository_guide": github_file(f"docs/integrations/{slug}.md")})
     items = "\n".join(
         f'<li><a href="{entry["slug"]}/">{escape(entry["title"])}</a>'
-        f' · <a href="{escape(entry["repository_guide"])}">GitHub guide</a></li>'
+        f' · {escape(entry["scope"])} · <a href="{escape(entry["repository_guide"])}">GitHub guide</a></li>'
         for entry in guide_entries
     )
     content = (
@@ -441,8 +464,8 @@ def write_integrations():
         '<p>Runnable examples connect released domain operations with existing drafting, '
         'rendering and file-reading tools. Each guide states what was executed, what the '
         'external tool verifies, and what remains unsupported.</p>'
-        '<p>These are maintainer-authored integrations, not official upstream extensions '
-        'or endorsements. They use the current limited release profiles.</p>'
+        '<p>We maintain these examples here. Use the linked scripts from the main checkout. '
+        'Older release archives may contain an earlier script or omit it entirely.</p>'
         f'<ul>{items}</ul>'
     )
     write("integrations/index.html", page(
@@ -688,7 +711,7 @@ def main():
         "Search by task, compare supported profiles, preview optional Skills and install verified domain packages.",
         f"{BASE}discovery/", f"<article><h1>{escape(title)}</h1>{body}</article>", "../",
     ))
-    integrations = write_integrations()
+    integrations = write_integrations(entries)
     write_indexes(index, entries, integrations)
     write("site.css", STYLE + workflow_examples.STYLE + first_checks.STYLE + observed_checks.STYLE)
     if args.check:

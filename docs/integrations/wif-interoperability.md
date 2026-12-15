@@ -1,17 +1,22 @@
 # Exchange four-shaft WIF with Weave Generator
 
-This exchange uses the Alpha 3 WIF reader. For recent draft editing and byte preservation, see [the Alpha 9 worked example](../../examples/decisions/weaving/README.md).
+This exchange uses the Alpha 9 wheel with the 0.1.0a5 reader. For recent draft editing and byte preservation, see [the Alpha 9 worked example](../../examples/decisions/weaving/README.md).
 
 Use [the runnable recipe](../../integrations/wif-interoperability/check.py) to check a four-shaft treadled draft in both `adp-weaving` and Weave Generator 1.0.0. The recipe runs the released CLI and the upstream WIF reader, writer and drawdown engine.
 
 ## Run the recipe
 
-Use Python 3.12 and an activated virtual environment. Download the [weaving alpha.3 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl) and match its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS).
+Use Python 3.12 and an activated virtual environment. Download the [weaving alpha.9 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl) and match its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS).
 
 Download and unpack the [pinned Weave Generator source](https://github.com/TrumanFung/Weave-Generator/archive/391fd1e962642045432e129e28a665b62355117f.zip) outside the repository. The tested archive's SHA-256 is `926b640f4bc44c3b4b540abed63614dc19352bf40a5794d5ee42b606884db68a`. Pass the extracted directory containing `weavegen/` as the second argument. The first argument must be a fresh path on a local hard-link-capable filesystem with an existing parent.
 
 ```sh
-python -m pip install ./agent_domain_weaving-0.1.0a3-py3-none-any.whl numpy==2.5.5
+python -m pip install ./agent_domain_weaving-0.1.0a5-py3-none-any.whl numpy==2.5.5
+```
+
+Before running the recipe, use `adp-weaving capabilities` and check that `/result/version` is `0.1.0a5`. Stop if the version differs.
+
+```sh
 python integrations/wif-interoperability/check.py wif-output /path/to/extracted-weave-generator
 ```
 
@@ -19,7 +24,7 @@ The example first checks Weave Generator's rejection of a free-form private line
 
 ## Locate a float in the drawdown
 
-Use the bundled `repeat-boundary.wif` directly with `adp-weaving 0.1.0a3` to locate floats on the original draft. Run these commands from the repository root with a fresh state directory. `derive` returns the matrix, and `verify` checks floats on that same revision and drawdown.
+Use the bundled `repeat-boundary.wif` directly with `adp-weaving 0.1.0a5` to locate floats on the original draft. Run these commands from the repository root with a fresh state directory. `derive` returns the matrix, and `verify` checks floats on that same revision and drawdown.
 
 ```sh
 state=float-location-state
@@ -57,6 +62,6 @@ The JSON locates runs in the drawdown. Derive individual cells from the matrix a
 
 ## Observed scope
 
-The published wheel and Weave Generator 1.0.0 with NumPy 2.5.5 passed the exchange on Windows with Python 3.12.0. The first candidate had an unbounded warp float, and the accepted draft produced matching 4 × 4 drawdowns with no Weave Generator warnings. [Recorded run](../../integrations/wif-interoperability/observed.json)
+The 0.1.0a5 wheel and Weave Generator 1.0.0 with NumPy 2.5.5 passed the exchange on Windows with Python 3.12.0. The first candidate had an unbounded warp float, and the accepted draft produced matching 4 × 4 drawdowns with no Weave Generator warnings. [Earlier 0.1.0a3 run](../../integrations/wif-interoperability/observed.json)
 
-The exchange compares structure. Comments, notes, spacing and private sections may be lost on a Weave Generator rewrite. The byte-preservation check applies to the CLI's staged-input-to-output edit. The periodic float verdict comes from the CLI, and the downstream check compares interlacements. This result covers one rising-shed, four-shaft treadled fixture and its palette.
+The exchange compares structure. The Weave Generator rewrite discarded comments, the TEXT and private sections, and production fields for warp and weft. Keep the original and the CLI export for those details. The byte-preservation check applies to the CLI's staged-input-to-output edit. The periodic float verdict comes from the CLI, and the downstream check compares interlacements. This result covers one rising-shed, four-shaft treadled fixture and its palette.

@@ -42,6 +42,29 @@ class FirstChecks(unittest.TestCase):
                 self.assertEqual(item["version"], task["version"])
                 self.assertEqual(item["guide"], task["url"])
                 self.assertEqual(item["package"], task["name"])
+                self.assertEqual(item["skill_url"], task["optional_agent_skill"]["url"])
+                recipe = task["integration_example"]
+                self.assertEqual(item["integration"], {k: recipe[k] for k in ("url", "mode")})
+                self.assertTrue(recipe["url"].startswith(base + "integrations/"))
+                page = (site / recipe["url"][len(base):] / "index.html").read_text(encoding="utf-8")
+                self.assertIn(recipe["script_url"], page)
+                script = ROOT / recipe["script_url"].split("/blob/main/")[1]
+                self.assertEqual(hashlib.sha256(script.read_bytes()).hexdigest(), recipe["script_sha256"])
+                if domain in ("quilting", "lighting"):
+                    self.assertEqual(recipe["mode"], "sample_readback")
+                    self.assertIsNone(recipe["cli_version"])
+                    self.assertIn("without running the CLI", page)
+                else:
+                    self.assertEqual(recipe["mode"], "package_workflow")
+                    self.assertEqual(recipe["cli_version"], item["version"])
+                    self.assertIn(task["release_assets"][0]["filename"], page)
+                    if domain in ("publishing", "garment"):
+                        self.assertIn(item["version"], script.read_text(encoding="utf-8"))
+                        capability = task["released_capability_url"].replace(
+                            "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/",
+                            "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/")
+                        self.assertIn(capability, page)
+                        self.assertIn(task["first_check"]["release_tag"], capability)
                 check, example = item["first_check"], item["example"]
                 self.assertEqual(check["url"], task["first_check"]["json_url"])
                 self.assertIn(example["guide"], [s["url"] for s in task["additional_checks"]])

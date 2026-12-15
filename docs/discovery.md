@@ -4,6 +4,10 @@
 
 Use the small JSON index to narrow the choice before fetching the full catalog. Each profile covers one task and identifies cases that need a different workflow. Follow its guide for other supported operations. The first check describes installation and local inputs. It may use a different example.
 
+If a Skill search misses the tool, open the profile's `skill_url` to inspect the tagged guide directly. No installation is required to read it. The [integration examples](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/) cover specific tasks with third-party tools. In `integration.mode`, `package_workflow` runs the package CLI and `sample_readback` checks saved files. A readback alone cannot confirm that your installation works.
+
+Use the main checkout for the integration script and the guide's release asset for the package. In the full catalog, check the script against `integration_example.script_sha256` before running it. If its bytes differ, stop and check the checkout and catalog versions. Review the code and get permission before installing software or writing files.
+
 To verify a sample claim, download the linked `example.evidence` file, compare its SHA-256 and resolve `example.pointer` in **that file**. Check both the type and value against `example.expected`. A matching example still requires separate validation on your own files.
 
 If a task page is unavailable, open the [GitHub catalog](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/catalog.json). Each task includes its first check, example commands and a `repository_guide` link. For an empty or unavailable task JSON or WIF file, look up its exact public URL in `data_copies`. Compare the downloaded bytes with the listed SHA-256. If the digest differs, refresh the catalog and verify again before using the file. These copies track the main branch. The release package and skill references have their own version pins.

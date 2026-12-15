@@ -10,7 +10,7 @@ import { Sandy } from '@freesewing/sandy';
 import { pluginTheme } from '@freesewing/plugin-theme';
 
 const ENGINE = '4.10.2';
-const ADP = '0.1.0-alpha.3';
+const ADP = '0.1.0-alpha.4';
 const require = createRequire(import.meta.url);
 const cli = require.resolve('agent-domain-garment/bin/adp-garment.mjs');
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -43,7 +43,9 @@ function nativeSandy(settings) {
       circleRatio: 0.5,
       panels: 1,
       waistbandOverlap: settings.waistband_overlap_ratio,
-      waistbandWidth: 0.04,
+      waistbandWidth: Object.hasOwn(settings, 'waistband_finished_height_mm')
+        ? settings.waistband_finished_height_mm / settings.measurements.waistToFloor
+        : 0.04,
       lengthBonus: 0.5,
       hemWidth: 0.02,
     },

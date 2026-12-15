@@ -4,10 +4,15 @@ Use [the runnable recipe](../../integrations/pymupdf-zxing-label/check.py) to fi
 
 ## Run the recipe
 
-Use Python 3.12 or 3.13 and an activated virtual environment. Download the [packaging alpha.3 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3-py3-none-any.whl), and match its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS) before installing. Run from a repository checkout and pass a fresh output directory with an existing parent.
+Use Python 3.12 or 3.13 and an activated virtual environment. Download the [packaging alpha.9 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl), and match its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS) before installing. Run from a repository checkout and pass a fresh output directory with an existing parent.
 
 ```sh
-python -m pip install ./agent_domain_packaging-0.1.0a3-py3-none-any.whl PyMuPDF==2.2
+python -m pip install ./agent_domain_packaging-0.1.0a4-py3-none-any.whl PyMuPDF==2.2
+```
+
+Before running the recipe, use `adp-packaging describe` and check that `/result/version` is `0.1.0a4`. Stop if the version differs.
+
+```sh
 python integrations/pymupdf-zxing-label/check.py label-output
 ```
 
@@ -15,6 +20,6 @@ The recipe copies the approval JSON into its output folder and encodes the task'
 
 ## Observed scope
 
-The published wheel, PyMuPDF 2.2 and ZXing-C++ 3.2.1 passed on Windows with Python 3.12.0. The product name appears at x = 33 mm, y = 28 mm in 4.25 mm Helvetica, and the barcode decodes as `2345678901234`. [Recorded run](../../integrations/pymupdf-zxing-label/observed.json)
+In the 0.1.0a4 run, the 5 mm candidate failed with `TEXT_UNSAFE`. The revised PDF matched the digest in the earlier run. The wheel, PyMuPDF 2.2 and ZXing-C++ 3.2.1 passed on Windows with Python 3.12.0. The product name appears at x = 33 mm, y = 28 mm in 4.25 mm Helvetica, and the barcode decodes as `2345678901234`. [Earlier 0.1.0a3 run](../../integrations/pymupdf-zxing-label/observed.json)
 
 PyMuPDF is an optional external dependency for this recipe under its own AGPL/commercial licensing. The package's validator uses a different PDF stack and the same ZXing-C++ decoder. This fixture check covers PDF text-span geometry and raster decoding. Print tolerances, barcode grading and legal approval are outside the check. [PyMuPDF licensing](https://pymupdf.readthedocs.io/en/latest/about.html)

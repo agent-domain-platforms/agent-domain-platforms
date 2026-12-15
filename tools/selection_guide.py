@@ -61,6 +61,8 @@ def build(entries, outputs, base):
             "domain": domain, "package": task["name"], "version": task["version"],
             **{k: row[k] for k in TEXT[:3]},
             "guide": task["url"],
+            "skill_url": task["optional_agent_skill"]["url"],
+            "integration": {k: task["integration_example"][k] for k in ("url", "mode")},
             "first_check": {"url": base + first, "sha256": sha256(outputs[first]).hexdigest()},
             "example": {
                 "guide": base + example, "observed": row["observed"],
@@ -73,6 +75,8 @@ def build(entries, outputs, base):
         "scope": "One use case per package. Check the full guide for other profiles. "
                  "The first check covers setup and may use a different sample. "
                  "Each pointer refers only to its linked synthetic evidence file. "
+                 "An integration runs the package CLI (package_workflow) or reads existing files "
+                 "(sample_readback). Review the optional Skill before using it. "
                  "Validate your own candidate separately before committing.",
         "profiles": profiles,
     }
