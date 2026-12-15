@@ -151,13 +151,16 @@ adp-publishing capabilities
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/typst-publishing/">Typst product-card PDF workflow</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/pdf-product-cards/SKILL.md">skill guide</a> describes how to check fit and call the CLI. Search results vary. The preview command works directly with the tagged guide even when search misses it. Install only if appropriate and authorized. This example targets Codex at project scope.</p>
-<pre><code>gh skill search product-cards
-gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.4
-gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.4 --agent codex --scope project</code></pre>
+<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/pdf-product-cards/SKILL.md">Skill guide</a> or find repositories by task.
+Pass each search word separately. Compare results and check the repository before previewing this example.</p>
+<pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog
+gh skill preview agent-domain-platforms/publishing-pdf pdf-product-cards@2a173f21dbd8c04fc3a0a4540764f27fccdfd202</code></pre>
+<p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
+Review the guide and get permission before installing it for this Codex project.</p>
+<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.4 --agent codex --scope project</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>publishing</code> 0.1.0a5. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
+<h2 id="report">Optional local report</h2><p>For the <code>validate</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py publishing --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>publishing</code> 0.1.0a5. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">
