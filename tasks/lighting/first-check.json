@@ -46,7 +46,25 @@
     "expected": "0.1.0a2",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/lighting/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md",
+  "release_install": {
+    "filename": "agent_domain_lighting-0.1.0a2-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl",
+    "sha256": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0",
+    "size_bytes": 27473,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "local_argv": [
+      "python",
+      "-m",
+      "pip",
+      "install",
+      "./agent_domain_lighting-0.1.0a2-py3-none-any.whl"
+    ],
+    "requires_verified_archive": true,
+    "environment": "activated Python virtual environment"
+  },
   "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",

@@ -79,9 +79,23 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Compare a lighting design with the venue&#x27;s DMX patch and flag fixture mismatches or address overlaps before handoff.</p>
 <p><strong>Check the fit first.</strong> This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md">Set up version 0.1.0a2</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/lighting/README.md">Set up version 0.1.0a2</a> ·
 <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
+<details class="download"><summary>Download and verify the package</summary>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/lighting/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl">agent_domain_lighting-0.1.0a2-py3-none-any.whl</a> (27,473 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0</code></pre>
+<p>In your activated Python virtual environment, run this from the directory containing the verified file.
+The package manager may fetch dependencies.</p>
+<pre><code>python -m pip install ./agent_domain_lighting-0.1.0a2-py3-none-any.whl</code></pre>
+<p>Check the installed version before opening any input files.</p>
+<pre><code>adp-lighting capabilities</code></pre>
+<p>Expect <code>0.1.0a2</code> at <code>/version</code>.
+Stop if the field is missing or different.</p>
+</details>
 <details class="source"><summary>Use the source ZIP without installing</summary>
 <p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested ZIP</a>. In <code>packages/lighting</code>,
 use Python 3.12 and run the following check.</p>
@@ -125,7 +139,7 @@ python examples/run_demo.py demo-output
 <p>Open <code>demo-output/review-rejected.json</code>. CSV records 2 and 3 overlap at universe 1 slots 5–8. The validation command exits 0 with <code>ok: true</code> and <code>valid: false</code> in <code>receipts.json</code>. Commit only with <code>valid: true</code>. The rejected update leaves the earlier handoff intact.</p>
 <p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#reconcile-review-and-hand-off">command sequence</a> for your own files. Keep a single writer per state file and reuse operation IDs only for identical requests. The separate <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#read-a-grandma3-patch2pdf-csv-directly">Patch2PDF profile</a> requires explicit mapping and matching embedded GDTF type and mode. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#check-a-field-csv-against-gdtf">GDTF checking</a> is optional for the default CSV. Multipatch, multiple breaks, physical transforms and console control are outside scope.</p>
 <section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/lighting-patch">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/lighting-patch/blob/741d712694c2d69d51f8ca32f970bb3c82d5933e/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
-
+<section><h2>Existing-tool integration example</h2><p><a href="../../integrations/pymvr-lighting/">Match an MVR design to a handoff CSV by UUID with pymvr</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
 <p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/mvr-dmx-patch/SKILL.md">skill guide</a> describes how to check fit and call the CLI. Search results vary. The preview command works directly with the tagged guide even when search misses it. Install only if appropriate and authorized. This example targets Codex at project scope.</p>

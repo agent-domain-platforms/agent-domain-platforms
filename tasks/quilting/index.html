@@ -79,9 +79,23 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Check whether the piece counts, cut lengths, and fabric you plan to buy are right for each quilt size.</p>
 <p><strong>Check the fit first.</strong> The JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/README.md">Set up version 0.1.0a2</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/quilting/README.md">Set up version 0.1.0a2</a> ·
 <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
+<details class="download"><summary>Download and verify the package</summary>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/quilting/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl">agent_domain_quilting-0.1.0a2-py3-none-any.whl</a> (24,458 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad</code></pre>
+<p>In your activated Python virtual environment, run this from the directory containing the verified file.
+The package manager may fetch dependencies.</p>
+<pre><code>python -m pip install ./agent_domain_quilting-0.1.0a2-py3-none-any.whl</code></pre>
+<p>Check the installed version before opening any input files.</p>
+<pre><code>adp-quilting capabilities</code></pre>
+<p>Expect <code>0.1.0a2</code> at <code>/version</code>.
+Stop if the field is missing or different.</p>
+</details>
 <details class="source"><summary>Use the source ZIP without installing</summary>
 <p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested ZIP</a>. In <code>packages/quilting</code>,
 use Python 3.12 and run the following check.</p>
@@ -131,7 +145,7 @@ adp-quilting --store quilt-demo.sqlite propose-grid &quot;$base&quot; small 6 4 
 </code></pre>
 <p>The small grid grows from <strong>4×4 to 6×4</strong>, with <strong>12 → 20 blocks</strong> and <strong>22½ → 36 inches</strong> of block fabric. The large size stays at 32 blocks and 54 inches. Follow the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md#resize-one-size-then-export">package guide</a> to validate, select, commit, and verify the exported cutting list.</p>
 <section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/quilting-patterns">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/quilting-patterns/blob/e4761aee3566ebcfe1176e6469f4d5f98297098a/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
-
+<section><h2>Existing-tool integration example</h2><p><a href="../../integrations/openpyxl-quilting/">Read a quilt cutting list back from Excel with openpyxl</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
 <p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/quilt-cutting-list/SKILL.md">skill guide</a> describes how to check fit and call the CLI. Search results vary. The preview command works directly with the tagged guide even when search misses it. Install only if appropriate and authorized. This example targets Codex at project scope.</p>

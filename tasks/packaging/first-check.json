@@ -43,7 +43,25 @@
     "expected": "0.1.0a4",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/packaging/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md",
+  "release_install": {
+    "filename": "agent_domain_packaging-0.1.0a4-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl",
+    "sha256": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478",
+    "size_bytes": 51596,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "local_argv": [
+      "python",
+      "-m",
+      "pip",
+      "install",
+      "./agent_domain_packaging-0.1.0a4-py3-none-any.whl"
+    ],
+    "requires_verified_archive": true,
+    "environment": "activated Python virtual environment"
+  },
   "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/approval.json",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",

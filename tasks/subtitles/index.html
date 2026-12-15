@@ -79,9 +79,23 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Check which Korean and English subtitles cross the cuts before retiming both tracks for an edited video.</p>
 <p><strong>Check the fit first.</strong> Use known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/README.md">Set up version 0.1.0a3</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/subtitles/README.md">Set up version 0.1.0a3</a> ·
 <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
+<details class="download"><summary>Download and verify the package</summary>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/subtitles/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl">agent_domain_subtitles-0.1.0a3-py3-none-any.whl</a> (26,144 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82</code></pre>
+<p>In your activated Python virtual environment, run this from the directory containing the verified file.
+The package manager may fetch dependencies.</p>
+<pre><code>python -m pip install ./agent_domain_subtitles-0.1.0a3-py3-none-any.whl</code></pre>
+<p>Check the installed version before opening any input files.</p>
+<pre><code>adp-subtitles capabilities</code></pre>
+<p>Expect <code>0.1.0a3</code> at <code>/result/version</code>.
+Stop if the field is missing or different.</p>
+</details>
 <details class="source"><summary>Use the source ZIP without installing</summary>
 <p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested ZIP</a>. In <code>packages/subtitles</code>,
 use Python 3.12 and run the following check.</p>

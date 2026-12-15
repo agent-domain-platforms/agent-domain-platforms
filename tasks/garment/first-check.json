@@ -54,7 +54,25 @@
     "expected": "0.1.0-alpha.4",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/garment/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md",
+  "release_install": {
+    "filename": "agent-domain-garment-0.1.0-alpha.4.tgz",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
+    "sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
+    "size_bytes": 51172,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "local_argv": [
+      "npm",
+      "install",
+      "--no-audit",
+      "--no-fund",
+      "./agent-domain-garment-0.1.0-alpha.4.tgz"
+    ],
+    "requires_verified_archive": true,
+    "environment": "consumer npm project"
+  },
   "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
