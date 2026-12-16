@@ -176,6 +176,7 @@ class Engine:
             "swap-slots": self.swap_slots,
             "insert-row": self.insert_row,
             "edit-row": self.edit_row,
+            "move-row": self.move_row,
             "plan-table-edits": self.plan_table_edits,
             "compare-layouts": lambda request: compare_layouts(self, request),
             "select-layout": lambda request: select_layout(self, request),
@@ -412,6 +413,28 @@ class Engine:
         if row is None:
             raise DomainError("ROW_UNKNOWN", "The row does not exist.", row_id=row_id)
         row.update(changes)
+        return self.save_candidate(data, None, parent, base, profile=TABLE_PROFILE)
+
+    def move_row(self, request):
+        shape(request, ("operation_id", "row_id", "before_id"), ("base_revision_id", "base_candidate_id"))
+        data, parent, base = self.table_edit_base(request)
+        row_id = checked_row_id(request["row_id"], "/row_id")
+        before_id = checked_row_id(request["before_id"], "/before_id")
+        rows = data["rows"]
+        ids = [row["id"] for row in rows]
+        for field, value in (("row_id", row_id), ("before_id", before_id)):
+            if value not in ids:
+                raise DomainError("ROW_UNKNOWN", "The requested row does not exist.",
+                                  path=f"/{field}", row_id=value)
+        if row_id == before_id:
+            raise DomainError("INVALID_MOVE_ANCHOR", "Choose a different row as the anchor.", path="/before_id")
+        source_index, anchor_index = ids.index(row_id), ids.index(before_id)
+        if source_index + 1 == anchor_index:
+            raise DomainError("ROW_ORDER_UNCHANGED", "The row already immediately precedes the anchor.", path="/before_id")
+        row = rows.pop(source_index)
+        if source_index < anchor_index:
+            anchor_index -= 1
+        rows.insert(anchor_index, row)
         return self.save_candidate(data, None, parent, base, profile=TABLE_PROFILE)
 
     def plan_table_edits(self, request):

@@ -49,9 +49,10 @@ class PackagingCLIWorkflows(unittest.TestCase):
         self.operation += 1
         return f"{name}-{self.operation}"
 
-    def invoke(self, *args, lose_response=False):
+    def invoke(self, *args, lose_response=False, with_state=True):
+        state_args = ["--state", str(self.state)] if with_state else []
         process = subprocess.run(
-            self.command + ["--state", str(self.state)] + [str(arg) for arg in args],
+            self.command + state_args + [str(arg) for arg in args],
             cwd=PACKAGE,
             env=self.env,
             capture_output=True,
@@ -387,6 +388,53 @@ class PackagingCLIWorkflows(unittest.TestCase):
                 self.reject("VALIDATION_FAILED", "commit", "--revision", candidate,
                             "--validation", verdict["validation"], "--operation-id", "blocked-confirm")
                 self.assertEqual(self.success("status")["committed_revision"], revision)
+
+    def test_sku_ean13_audit_flags_both_distinct_skus_without_writing(self):
+        inputs = self.alpha4_inputs()
+        first, second = inputs / "approval-a.json", inputs / "approval-b.json"
+        second_spec = json.loads(second.read_text(encoding="utf-8"))
+        variants = {}
+        for name, value in {"shared": "1234567890135", "leading": "0123456789012",
+                            "wrong_checksum": "0123456789013", "numeric": 123456789012}.items():
+            spec = {**second_spec, "barcode": {**second_spec["barcode"], "expected": value}}
+            path = inputs / f"{name}.json"
+            path.write_text(json.dumps(spec), encoding="utf-8")
+            variants[name] = path
+        duplicate = inputs / "duplicate-key.json"
+        duplicate.write_text('{"schema_version":"2",'+second.read_text(encoding="utf-8").lstrip()[1:],
+                             encoding="utf-8")
+        self.init()
+        old = self.success("status")
+        before = {path: path.read_bytes() for path in self.work.rglob("*") if path.is_file()}
+
+        def audit(left, right):
+            return self.invoke("audit-sku-ean13", "--spec", left, "--spec", right, with_state=False)
+
+        distinct = audit(first, second)["result"]
+        self.assertEqual(distinct["status"], "pass")
+        self.assertEqual(distinct["issues"], [])
+        self.assertEqual([(row["sku_id"], row["ean13"]) for row in distinct["entries"]],
+                         [("REFILL-A", "1234567890135"), ("REFILL-B", "1234567890142")])
+        collision = audit(first, variants["shared"])["result"]
+        self.assertEqual(collision["status"], "review")
+        self.assertEqual([(row["index"], row["sku_id"], row["status"]) for row in collision["entries"]],
+                         [(0, "REFILL-A", "review"), (1, "REFILL-B", "review")])
+        self.assertEqual(collision["issues"], [{"code": "EAN13_SHARED_BY_MULTIPLE_SKUS",
+                                              "ean13": "1234567890135", "input_indexes": [0, 1]}])
+        self.assertEqual(collision["entries"][1]["input_sha256"],
+                         hashlib.sha256(before[variants["shared"]]).hexdigest())
+        self.assertEqual(audit(first, variants["shared"])["result"], collision)
+        self.assertEqual(audit(variants["leading"], first)["result"]["entries"][0]["ean13"],
+                         "0123456789012")
+        for operand in (variants["wrong_checksum"], variants["numeric"], duplicate):
+            with self.subTest(invalid_approval=operand.name):
+                error = audit(first, operand)["error"]
+                self.assertEqual((error["code"], error["input_index"]), ("UNSUPPORTED_INPUT", 1))
+        self.assertEqual(audit(first, first)["error"]["code"], "DISTINCT_SKUS_REQUIRED")
+        self.assertEqual(audit(first, inputs / "missing.json")["error"]["code"], "APPROVAL_READ_ERROR")
+        self.reject("INVALID_ARGUMENT", "audit-sku-ean13", "--spec", first, "--spec", second)
+        self.assertEqual(self.success("status"), old)
+        self.assertEqual({path: path.read_bytes() for path in self.work.rglob("*") if path.is_file()}, before)
 
     def test_two_generated_skus_bind_distinct_approval_output_and_evidence(self):
         inputs = self.alpha4_inputs()

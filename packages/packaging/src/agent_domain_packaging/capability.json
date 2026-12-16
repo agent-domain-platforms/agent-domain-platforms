@@ -45,6 +45,13 @@
       "scope": "One upright standalone EAN-13 in one solid black PDF bar path over a white background, match actual rendered module centers, at least four pixels per module, required strips contained in the declared barcode observation region",
       "evidence": "validate: pdf.observations.barcode_quiet_zone reports bar bounds, module/pixel width, required strip bounds and nonwhite pixel bounds per side. With an otherwise matching decode, uncertain measurement yields unknown and visible strip intrusion yields fail."
     },
+    "sku_ean13_audit": {
+      "contract": "sku-ean13-audit-v1",
+      "inputs": "Exactly two complete ApprovalSpec v1 JSON files for distinct SKU IDs. Each SKU must match its approved copy field and EAN-13 must be a valid string with the check digit.",
+      "outcomes": "pass for distinct EAN-13 values, review on both entries for a shared value. Entries follow input order and include zero-based index and SHA-256 of the input bytes.",
+      "effect": "Read approval files and return JSON to stdout without opening job state. Covers declarations only. Artwork, code ownership, issuance and production approval are outside the audit.",
+      "retry": "Repeat the same command and input order. Unchanged files produce the same response."
+    },
     "sku_derivation": {
       "contract": "canonical-sku-template-v1",
       "experimental": true,
@@ -58,6 +65,7 @@
     {"name": "describe", "input": [], "output": ["capabilities"], "effect": "read only"},
     {"name": "init", "input": ["--svg", "--spec", "--operation-id"], "output": ["label", "revision", "spec_sha256"], "effect": "import an original into a new job"},
     {"name": "derive-sku", "input": ["--svg", "--spec", "--sku", "--operation-id"], "output": ["sku_id", "label", "template_sha256", "spec_sha256", "parent_revision", "revision", "changed_objects"], "effect": "import the template as fallback and generate one unconfirmed candidate in a new SKU-specific state"},
+    {"name": "audit-sku-ean13", "input": ["--spec (exactly twice, without --state)"], "output": ["status", "entries[].index/sku_id/ean13/status/input_sha256", "issues[].code/ean13/input_indexes"], "effect": "read two approval files only"},
     {"name": "inspect", "input": ["--revision (optional)"], "output": ["revision", "objects.copy_fields[].font_size_mm", "objects.copy_fields[].x_mm/y_mm", "objects.safe_bbox_mm", "approval_spec", "committed_revision", "current_candidate"], "effect": "read only"},
     {"name": "patch", "input": ["--base-revision", "--field", "at least one of --text, --x, --y, --font-size-mm", "--operation-id"], "output": ["revision", "parent_revision", "changed_objects"], "effect": "create an unconfirmed SVG candidate and invalidate current PDF/validation; font size is finite, positive and measured after transforms in page millimetres; only the declared field is edited"},
     {"name": "compare-font-sizes", "input": ["--revision", "--field", "repeat --font-size-mm", "--out"], "output": ["comparison_id", "revision", "source_sha256", "spec_sha256", "validator", "anchor_mm", "candidates[].status/issues/pdf", "commit_eligible"], "effect": "read the job and write comparison evidence to a separate directory"},
@@ -74,6 +82,9 @@
     "BARCODE_QUIET_ZONE_INTRUSION": "Read expected.side, required_mm and the recorded bounding box. Remove or relocate artwork from the required strip, then output and validate a new job or revision.",
     "BARCODE_QUIET_ZONE_UNVERIFIABLE": "Use a complete observation region, adequate render DPI and supported upright single-path black-on-white artwork. Matching decoded data alone cannot authorize a commit with this rule enabled.",
     "SKU_MISMATCH": "Supply the external ApprovalSpec for the explicitly requested SKU and retry with a new operation ID.",
+    "EAN13_SHARED_BY_MULTIPLE_SKUS": "Review the corresponding authorized product records for both input indexes before proceeding.",
+    "DISTINCT_SKUS_REQUIRED": "Provide approval files for two different SKU IDs.",
+    "APPROVAL_READ_ERROR": "Check the file at the reported zero-based input_index.",
     "STALE_REVISION": "Inspect the active revision and prepare a new request with it and a new operation ID.",
     "STALE_ARTIFACT": "Export the active revision and use that new artifact in validation.",
     "STALE_VALIDATION": "Validate the active revision and its exact artifact, then commit with the returned validation ID.",
@@ -88,7 +99,7 @@
     "success": "ok:true with result",
     "error": "ok:false with error.code and error.message",
     "validation_outcomes": ["pass", "fail", "unknown"],
-    "normal_exit_status": {"0": "Command completed. Read result.status for a validation verdict and result.ok/result.status for the outcome of a recovered receipt.", "2": "Command rejected. Read error.code and error.message."},
+    "normal_exit_status": {"0": "Command completed. Read result.status for validation or audit verdicts and result.ok/result.status for the outcome of a recovered receipt.", "2": "Command rejected. Read error.code and error.message."},
     "human_output": "--help",
     "interrupted_process": "An externally interrupted process may have no JSON response and an OS-specific exit status. Inspect state, query status by operation ID, and replay the exact request if needed."
   },

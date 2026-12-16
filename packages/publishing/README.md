@@ -60,6 +60,22 @@ Send `insert-row` with a complete `row` and optional `before_id`, or `edit-row` 
 
 This profile uses 11 whole, fixed-height rows per page, a repeated header and four fixed columns. It accepts 1–100 rows and preserves literal source values and order, including leading zeros in prices. Validation rejects overlong cells and text the PDF reader cannot match reliably. It cannot import existing PDF or Typst layouts, resize cells, accept images or convert card workspaces.
 
+## Move a catalog row and verify both pages
+
+Try `move-row` with an installation from this source checkout. On a `catalog-table-a4@1` workspace, supply the existing `row_id` to move and the existing `before_id` anchor. Use a committed `base_revision_id` or a `base_candidate_id` based on the current head.
+
+```json
+{"operation_id":"move-first","base_revision_id":"<head_revision_id>","row_id":"SKU-012","before_id":"SKU-001"}
+```
+
+```sh
+adp-publishing --state catalog-state move-row --request move.json
+```
+
+The command stages an order change and preserves every field and ID. Validate the returned candidate. For 12 rows in ID order, the example moves `SKU-012` from page 2 to the first slot on page 1 and shifts `SKU-011` from page 1 to page 2. Both pages repeat the four headers. Use the passing validation to commit and export, then read back the page order.
+
+A missing row or anchor reports `ROW_UNKNOWN` with its input path. A self-anchor reports `INVALID_MOVE_ANCHOR`. A row that already immediately precedes its anchor reports `ROW_ORDER_UNCHANGED`. These refusals leave the committed edition intact. Reuse the same operation ID and request to recover its receipt.
+
 ## Plan edits from two CSV snapshots
 
 The `plan-table-edits` command is available in this source checkout. Install the checkout to try it. Convert the previous and revised CSV with the [four-column CSV example](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/README.md). Initialize the workspace from the previous table if it is new. Put the two converted `data` objects in `plan.json` and use the current `head_revision_id` from `inspect` as the base.
@@ -104,6 +120,7 @@ Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request
 | `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, typed edit reference, card placements or committed table pagination |
 | `patch` | `base_revision_id` or `base_candidate_id`, plus `changes: [{sku, field, value}]` | New candidate ID, SHA-256 and typed edit reference, with placement retained |
 | `swap-slots` | `base_revision_id` or `base_candidate_id`, plus `slot_ids: ["card-A", "card-B"]` | New candidate ID, SHA-256, typed edit reference and exchanged placement |
+| `move-row` | Table edit base, `row_id` and existing `before_id` | New candidate and reference for explicit validation |
 | `plan-table-edits` | Catalog table `base_revision_id`, `before` and `after` data objects | Ordered `edit-row` fragments, changed-cell count and typed base reference |
 | `validate` | `candidate_id` | Validation ID and policy, candidate SHA-256, pass/fail, diagnostics, checked pagination for tables and artifact reference on pass |
 | `commit` | `candidate_id`, `validation_id` | Revision ID, revision number, typed edit reference and artifact ID |

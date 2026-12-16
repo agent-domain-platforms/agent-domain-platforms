@@ -60,7 +60,7 @@
       "status": "experimental",
       "activation": "split-piece on a current two-rectangle mm revision, followed by validate and commit",
       "accepted_state": "Exactly three full-height rectangular strips and two vertical shared seams; both children initially inherit the source material.",
-      "supported": ["inspect", "validate", "commit", "scale", "reassign-material", "area", "design SVG export", "design DXF export"],
+      "supported": ["inspect", "validate", "commit", "scale", "reassign-material", "area", "design SVG export", "design DXF export", "export-strip-cut-guide"],
       "unsupported": ["direct init", "repeat split", "merge", "move-seam", "seam-range", "export-cut-guide", "physical fabrication judgement"]
     }
   },
@@ -259,6 +259,14 @@
       "equivalence": "Numeric spellings such as 2 and 2.0 denote the same operation and cache key at the same revision.",
       "retry": "Replay a successful operation with the same ID and equivalent arguments to restore the stored bytes, including for a historical revision. Start a new request at the current revision with a new ID."
     },
+    "export-strip-cut-guide": {
+      "input": ["ref (current committed three-strip mm revision for a new request)", "seam-gap (repeat SEAM=MM once for each shared seam)", "operation-id"],
+      "output": ["artifact", "artifact_kind=cut_guide", "guide_profile=three-strip-cut-guide-v1", "format=svg", "revision", "model_hash", "source_seams", "piece_material_ids", "parameters.gap_mm_by_seam", "deduction_per_side_mm_by_seam", "path", "sha256", "verified", "verification"],
+      "preconditions": "Provide a finite nonnegative total gap for each seam ID. Each adjacent edge loses half that seam's gap. All remaining widths and positive offsets must survive binary64 coordinate conversion.",
+      "effect": "Store a verified derived SVG while preserving the committed design and its regular exports. The reader checks both gap coordinates and reports derived piece, material and total areas.",
+      "equivalence": "Changing flag order or equivalent decimal spelling preserves the semantic request.",
+      "retry": "Replay the same operation ID and equivalent arguments to restore the verified bytes, even after the source revision becomes historical."
+    },
     "status": {
       "input": [
         "operation-id (optional)"
@@ -272,12 +280,12 @@
     }
   },
   "errors": {
-    "STORE_INTEGRITY_ERROR": "The seam-range source revision failed its content or model digest check. Use an intact copy of the store.",
+    "STORE_INTEGRITY_ERROR": "The source revision failed its content or model digest check. Use an intact copy of the store.",
     "OPERATION_ID_CONFLICT": "Use the original semantic request for replay or a fresh operation ID for a changed request.",
     "STALE_BASE": "Read head and recompute the candidate chain against the new committed revision.",
     "STALE_REVISION": "Request a new export from the current revision.",
-    "INVALID_CUT_GAP": "Supply a finite nonnegative decimal total gap in mm. If present, use details.max_gap_mm_exclusive and details.piece_widths_mm to choose a smaller gap with a fresh operation ID.",
-    "CUT_GUIDE_PRECISION": "Choose a gap that keeps both widths and both requested positive offsets distinguishable, then use a fresh operation ID.",
+    "INVALID_CUT_GAP": "Supply all required seam gaps as finite nonnegative decimals in mm and leave every strip with positive width. Use the reported seam or piece details and a fresh operation ID for a revised request.",
+    "CUT_GUIDE_PRECISION": "Choose gaps that keep all widths and positive offsets distinguishable, then use a fresh operation ID.",
     "OUTPUT_VERIFICATION_FAILED": "Inspect the independent reader errors. No new artifact was stored. Treat repeatable discrepancies as a producer or verifier failure.",
     "PDF_READ_FAILED": "Read the parser diagnostic and select a supported, valid PDF page.",
     "UNSUPPORTED_PDF": "Use an unrotated, unencrypted page whose crop and media boxes agree, within the input limits.",

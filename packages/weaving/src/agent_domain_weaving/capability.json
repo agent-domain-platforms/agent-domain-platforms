@@ -10,6 +10,7 @@
     "change specified treadling values and verify the result before committing",
     "compare a WIF export with the approved threading and treadling values (development checkout)",
     "rank caller-authorized treadling alternatives under a float limit before choosing an edit",
+    "rank treadling alternatives while preserving selected pick and warp-end crossings (development checkout)",
     "derive and compare finite and repeating float reports for a fixed revision"
   ],
   "interface": {
@@ -107,6 +108,21 @@
       "passing_fields": ["edits", "changed_picks", "changed_cells", "longest_float"],
       "rank_order": ["fewest changed picks", "fewest changed drawdown cells", "lexicographic full assignments in pick order"],
       "rejected_fields": ["edits", "first_violation"],
+      "protected_crossings": {
+        "release_status": "development checkout only",
+        "option": "--protect JSON",
+        "input": "JSON array of distinct one-based [pick, warp end] pairs from input_ref",
+        "empty_input": "Omit the option or pass [] for the existing result and receipt contract.",
+        "result_fields_when_nonempty": ["protected_crossings", "protected_index_base"],
+        "rejection": {
+          "reason": "protected_crossing_changed",
+          "fields": ["edits", "reason", "crossings"],
+          "crossing_fields": ["pick", "end", "before", "after"],
+          "order": "Check protection before floats. List changed protected crossings by pick and end.",
+          "warp_on_top": 1
+        },
+        "errors": ["INVALID_PROTECTED_CROSSINGS", "INVALID_PROTECTED_CROSSING", "DUPLICATE_PROTECTED_CROSSING"]
+      },
       "effects": "record a search receipt; leave snapshots, artifacts and head unchanged, including when passing is empty",
       "follow_up": "use a passing edits object and input_ref with patch, then verify the selected candidate before commit"
     },

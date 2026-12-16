@@ -1232,6 +1232,97 @@ class CLIWorkflowTests(unittest.TestCase):
         return ("split-piece", "--base", revision, "--piece", piece, "--x", x,
                 "--left-id", "child-left", "--right-id", "child-right", "--seam-id", "split-seam", "--operation-id", op)
 
+    def strip_guide(self, revision, gaps, operation_id=None, error=None):
+        flags = [argument for gap in gaps for argument in ("--seam-gap", gap)]
+        return self.cli("export-strip-cut-guide", "--ref", revision, *flags,
+                        "--operation-id", operation_id or self.operation("strip-guide"), error=error)
+
+    def test_strip_cut_guide_exports_verified_seam_gaps_and_replays(self):
+        parent = self.initialize()
+        gaps = ("split-seam=2", "seam-1=2")
+        self.strip_guide(parent, gaps, error="UNSUPPORTED_PROFILE")
+        candidate = self.cli(*self.split_args(parent))["result"]["candidate"]
+        self.strip_guide(candidate, gaps, error="REFERENCE_NOT_FOUND")
+        revision = self.checked_commit(candidate)
+        model = self.cli("inspect")["result"]["model"]
+        self.assertIn("export-strip-cut-guide", self.cli("inspect")["result"]["available_operations"])
+        old_export = self.cli("export", "--ref", revision, "--format", "svg", "--operation-id", "design")
+        design_path = Path(old_export["result"]["path"])
+        design_bytes = design_path.read_bytes()
+        equal = self.strip_guide(revision, gaps, "equal")
+        guide = equal["result"]
+        self.assertEqual(guide["guide_profile"], "three-strip-cut-guide-v1")
+        self.assertEqual(guide["revision"], revision)
+        self.assertEqual(guide["parameters"]["gap_mm_by_seam"], {"seam-1": "2", "split-seam": "2"})
+        self.assertEqual(guide["verification"]["piece_areas_mm2"],
+                         {"child-left": 1440, "child-right": 1980, "right": 2340})
+        self.assertEqual(guide["verification"]["net_area_mm2"], 5760)
+        self.assertEqual(guide["verification"]["gap_mm_by_seam"], {"seam-1": 2, "split-seam": 2})
+        unequal = self.strip_guide(revision, ("split-seam=1.5", "seam-1=2.5"))["result"]
+        self.assertNotEqual(unequal["artifact"], guide["artifact"])
+        self.assertEqual(unequal["verification"]["piece_areas_mm2"],
+                         {"child-left": 1455, "child-right": 1980, "right": 2325})
+        self.assertEqual(unequal["verification"]["net_area_mm2"], 5760)
+        zero = self.strip_guide(revision, ("split-seam=0", "seam-1=0"))["result"]
+        self.assertNotEqual(zero["artifact"], old_export["result"]["artifact"])
+        self.assertEqual(zero["verification"]["net_area_mm2"], 6000)
+        self.assertEqual(self.assert_areas(revision, amber=3600, blue=2400)["piece_areas_mm2"],
+                         {"child-left": 1500, "child-right": 2100, "right": 2400})
+        self.assertEqual(self.cli("inspect")["result"]["model"], model)
+
+        path = Path(guide["path"])
+        original = path.read_bytes()
+        self.assertEqual(hashlib.sha256(original).hexdigest(), guide["sha256"])
+        changed = self.checked_commit(self.reassign(revision, piece="child-right")["result"]["candidate"])
+        self.strip_guide(revision, gaps, error="STALE_REVISION")
+        path.unlink()
+        self.assertEqual(self.strip_guide(revision, ("seam-1=2.0", "split-seam=20e-1"), "equal"), equal)
+        self.assertEqual(path.read_bytes(), original)
+        self.strip_guide(revision, ("split-seam=1", "seam-1=3"), "equal", error="OPERATION_ID_CONFLICT")
+        self.assertEqual(self.head(), changed)
+        self.assertEqual(design_path.read_bytes(), design_bytes)
+
+    def test_strip_cut_guide_refuses_collapsed_or_unreadable_output_without_replacing_prior_artifacts(self):
+        base = self.initialize()
+        split = self.cli(*self.split_args(base, x=58))["result"]["candidate"]
+        revision = self.checked_commit(split)
+        source = self.cli("inspect")["result"]["model"]
+        good = self.strip_guide(revision, ("split-seam=1", "seam-1=1"))["result"]
+        path = Path(good["path"])
+        bytes_before = path.read_bytes()
+        artifacts = self.cli("status")["result"]["artifacts"]
+        for gaps, code in (
+            (("split-seam=2", "seam-1=2"), "INVALID_CUT_GAP"),
+            (("split-seam=3", "seam-1=2"), "INVALID_CUT_GAP"),
+            (("split-seam=1", "seam-1=1e-15"), "CUT_GUIDE_PRECISION"),
+            (("split-seam=1",), "INVALID_CUT_GAP"),
+            (("split-seam=1", "unknown=2"), "INVALID_CUT_GAP"),
+            (("split-seam=1", "split-seam=2"), "INVALID_CUT_GAP"),
+        ):
+            with self.subTest(gaps=gaps):
+                failed = self.strip_guide(revision, gaps, self.operation("reject"), error=code)
+                self.assertNotIn("result", failed)
+        rejected_gaps = ("split-seam=2", "seam-1=2")
+        failed = self.strip_guide(revision, rejected_gaps, "collapse", error="INVALID_CUT_GAP")
+        self.assertEqual(failed["error"]["details"]["piece_id"], "child-right")
+        self.assertEqual(self.strip_guide(revision, rejected_gaps, "collapse", error="INVALID_CUT_GAP"), failed)
+
+        write_svg = io_probe.export_cut_guide_svg
+
+        def wrong_material(size, pieces, provenance, output):
+            altered = copy.deepcopy(pieces)
+            altered[0]["material_id"] = "wrong"
+            return write_svg(size, altered, provenance, output)
+
+        with patch.object(io_probe, "export_cut_guide_svg", side_effect=wrong_material):
+            rejected = Store(self.store).write("export_strip_cut_guide", "bad-serialization", ref=revision,
+                                               gap_mm_by_seam={"split-seam": "0.5", "seam-1": "0.5"})
+        self.assertEqual(rejected["error"]["code"], "OUTPUT_VERIFICATION_FAILED")
+        self.assertEqual(self.head(), revision)
+        self.assertEqual(self.cli("inspect")["result"]["model"], source)
+        self.assertEqual(self.cli("status")["result"]["artifacts"], artifacts)
+        self.assertEqual(path.read_bytes(), bytes_before)
+
     def test_split_piece_commits_verified_three_strip_model_with_lineage_and_replay(self):
         before = self.initialize()
         prior = self.cli("inspect", "--ref", before)["result"]["model"]

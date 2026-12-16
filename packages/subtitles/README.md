@@ -134,6 +134,20 @@ tracks and cuts. Revision reviews also check the saved validation evidence.
 If those records disagree, stop on `CANDIDATE_INCONSISTENT` or
 `VALIDATION_MISMATCH`. The view leaves the workspace intact.
 
+To flag short cues in a development build, review the resolved candidate or
+committed revision with `--min-duration-ms`.
+
+```sh
+adp-subtitles --state review.db review --candidate "$resolved" --min-duration-ms 500
+```
+
+`warnings` lists each affected `cue_id` and `remaining_ms`. Only cues that
+survive the edit and become shorter qualify. At a threshold of 500 ms, the
+walkthrough's kept `ko:3` lasts exactly 500 ms and falls outside the warning
+range. In a separate review that keeps `en:2`, its remaining 100 ms triggers a
+warning. The option accepts nonnegative whole milliseconds. Warnings are
+advisory and preserve cue text, times, decisions and commit eligibility.
+
 ## Revisions and retries
 
 - Version `0.1.0a2` opens `0.1.0a1` workspaces and reuses existing receipts

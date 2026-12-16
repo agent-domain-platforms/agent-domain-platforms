@@ -32,6 +32,7 @@ export const identifier = (type, value) => `${type}_${digest(value)}`;
 export const jsonText = (value) => JSON.stringify(value, null, 2) + '\n';
 
 const limits = { waist: [400, 1600], hips: [400, 2000], waistToFloor: [900, 1200], waistToHips: [100, 400] };
+const editableMeasurements = ['waist', 'waistToFloor'];
 
 function requireKeys(object, keys, field, optional = []) {
   requireThat(
@@ -67,7 +68,6 @@ export function checkSettings(settings) {
 }
 
 export function settingsAfterEdit(settings, field, suppliedValue) {
-  const editableMeasurements = ['waist', 'waistToFloor'];
   const isMeasurement = editableMeasurements.includes(field);
   requireThat(isMeasurement || ['seam_allowance_mm', 'waistband_finished_height_mm'].includes(field),
     'INVALID_INPUT', 'The requested field is not editable.', { field });
@@ -81,6 +81,15 @@ export function settingsAfterEdit(settings, field, suppliedValue) {
   if (isMeasurement) result.measurements[field] = value;
   else result[field] = value;
   return checkSettings(result);
+}
+
+export function settingsAfterMeasurementEdit(settings, changes) {
+  requireKeys(changes, ['measurements'], 'measurement edit');
+  requireKeys(changes.measurements, editableMeasurements, 'measurement edit measurements');
+  return checkSettings({
+    ...settings,
+    measurements: { ...settings.measurements, ...changes.measurements },
+  });
 }
 
 export function failure(command, error) {

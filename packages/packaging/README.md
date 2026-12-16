@@ -43,7 +43,7 @@ In alpha.3 a copy field can declare an optional `min_font_size_mm` in ApprovalSp
 
 ## JSON commands
 
-Pass `--state DIRECTORY` before the command. Each mutation takes `--operation-id ID`. The response has `ok` and either `result` or an `error` with a code and explanation. A completed validation returns `ok: true` and a separate `result.status` of `pass`, `fail`, or `unknown`. A rejected operation returns `ok: false` and exit status 2. CLI help is human-readable.
+Pass `--state DIRECTORY` before a job command. Each job mutation takes `--operation-id ID`. The response has `ok` and either `result` or an `error` with a code and explanation. A completed validation returns `ok: true` and a separate `result.status` of `pass`, `fail`, or `unknown`. A rejected operation returns `ok: false` and exit status 2. CLI help is human-readable.
 
 On ordinary execution the exit status describes the command. `validate` can exit 0 with `result.status: "fail"` or `"unknown"`. `status --operation-id ID` can exit 0 after finding a receipt whose nested `result.ok` is false and whose `result.status` is `"failed"`. Read the nested verdict before taking the next action. An external process interruption can end the CLI without a JSON response or with an OS-specific exit status. Reopen the state, query the operation receipt, and retry the same request and operation ID if needed.
 
@@ -52,6 +52,7 @@ On ordinary execution the exit status describes the command. `validate` can exit
 | `describe` | Returns capabilities. No state directory needed. |
 | `init --svg PATH --spec PATH` | Imports one label and returns the label ID and baseline revision. An imported baseline has no passing evidence yet. |
 | `derive-sku --svg TEMPLATE --spec APPROVAL --sku ID` | Checks the requested SKU against its approval and creates one unconfirmed candidate in a fresh state. Returns SKU, template and spec hashes, baseline and candidate revisions, and changed object IDs. |
+| `audit-sku-ean13 --spec APPROVAL_A --spec APPROVAL_B` | Reads two ApprovalSpecs and flags both entries if distinct SKUs declare the same EAN-13. Run without `--state` or an operation ID. |
 | `inspect [--revision REV]` | Returns source objects, approval spec, active and committed revisions. Declared semantic fields include anchor position and effective `font_size_mm`. A historical revision remains inspectable. |
 | `patch --base-revision REV --field ID [--text TEXT] [--x MM] [--y MM] [--font-size-mm MM]` | Changes one declared copy field in the active revision and returns a candidate revision. Size is a finite, positive number in page millimetres after transforms. A size-only patch preserves the anchor and other objects. |
 | `compare-font-sizes --revision REV --field ID --font-size-mm MM [--font-size-mm MM ...] --out DIR` | Compares caller-supplied sizes in a development build. Writes a separate receipt and passing proof PDFs while leaving the job unchanged. |
@@ -90,6 +91,21 @@ Read `result.candidates` in request order. At 5 mm the line exceeds the safe are
 The command keeps the current candidate and confirmed revision in place. Its `comparison.json` and PDF proofs are stored in a directory separate from the job and carry `commit_eligible: false`. To apply a size, inspect the active revision, use `patch`, then `export` and `validate` through the job. Commit only if the job's validation passes and confirmation is requested. The command checks the supplied sizes for this profile and measures digital PDF output. It does not search unrequested sizes or certify physical print.
 
 After a lost response, repeat the same request with the same completed output directory. Replay checks the SHA-256 of the complete saved request and result and the bytes of every retained PDF, then returns the saved result without rendering again. An unreadable or changed receipt, including one from an earlier development build without a checksum, returns `INVALID_COMPARISON_RECEIPT`. Different requests and damaged PDFs still return `COMPARISON_OUTPUT_CONFLICT` and `COMPARISON_PROOF_MISMATCH` respectively. To recover from a rejected or incomplete output, keep it for inspection and run the comparison in a fresh output directory. The checksum covers accidental changes. Anyone who can rewrite the receipt can also replace its checksum.
+
+## Audit two approvals in a development build
+
+Build and install this checkout and check that `describe` lists `audit-sku-ean13`. The pinned Alpha 9 wheel predates it. Each input must be a complete ApprovalSpec v1 JSON file with a distinct `sku.id`, its matching approved copy field, and a valid 13-digit `barcode.expected` string under `EAN-13`. The command preserves leading zeroes.
+
+From this package directory in PowerShell, prepare synthetic approvals and run the audit:
+
+```powershell
+python examples/alpha4/prepare.py sku-audit-trial
+adp-packaging audit-sku-ean13 --spec sku-audit-trial/approval-a.json --spec sku-audit-trial/approval-b.json
+```
+
+Exit 0 means the audit completed. Read `result.status` for `pass` when the declarations have distinct EAN-13 values or `review` when both SKUs share one. In the shared case, both entries report `review` and the `EAN13_SHARED_BY_MULTIPLE_SKUS` issue identifies the two zero-based input indexes. Each entry carries its input order, SKU, EAN-13, status, and raw input SHA-256. Duplicate SKU IDs, malformed approvals, or unreadable files return exit 2 with a JSON error.
+
+Repeat the same command to obtain the same result from unchanged inputs. The audit reads local JSON and returns JSON to stdout. It writes no files and creates no label state. Review a shared number against the authorized product records. The audit covers the two submitted declarations. It does not inspect artwork or physical labels, confirm ownership, issue codes, or approve production.
 
 ## Alpha.4 CLI examples
 

@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Symmetric cut guides for one full-height vertical shared seam."""
+"""Symmetric cut guides for full-height vertical shared seams."""
 from decimal import Decimal, InvalidOperation, localcontext
 
 from .contract import ContractError
 
 
 PROFILE = "straight-shared-seam-cut-guide-v1"
+STRIP_PROFILE = "three-strip-cut-guide-v1"
 
 
 def normalize_gap(text):
@@ -67,3 +68,51 @@ def plan(model, gap_mm):
         pieces.append({"id": piece["id"], "material_id": piece["material_id"],
                        "outer": [(x0, 0), (x1, 0), (x1, height), (x0, height)]})
     return (width, height), pieces, str(half)
+
+
+def plan_strips(model, gap_mm_by_seam):
+    width, height = (Decimal(str(value)) for value in model["panel_size"])
+    seams = model["shared_seams"]
+    seam_ids = {seam["id"] for seam in seams}
+    if gap_mm_by_seam.keys() != seam_ids:
+        raise ContractError("INVALID_CUT_GAP", "Specify one total gap for each shared seam.",
+                            expected_seam_ids=sorted(seam_ids), requested_seam_ids=sorted(gap_mm_by_seam))
+    gaps = {sid: Decimal(value) for sid, value in gap_mm_by_seam.items()}
+    centers = {seam["id"]: Decimal(str(seam["points_mm"][0][0])) for seam in seams}
+    for sid, gap in gaps.items():
+        if not 0 <= gap < 2 * width:
+            raise ContractError("INVALID_CUT_GAP", "The total gap must be nonnegative and leave positive piece widths.",
+                                seam_id=sid, gap_mm=gap_mm_by_seam[sid])
+        if gap and not float(gap):
+            raise ContractError("CUT_GUIDE_PRECISION", "The requested gap disappears at binary64 coordinate precision.",
+                                seam_id=sid)
+    bounds = {piece["id"]: [Decimal(0), width] for piece in model["pieces"]}
+    deductions = {}
+    with localcontext() as context:
+        context.prec = _coordinate_precision(width, *centers.values(), *gaps.values())
+        for seam in seams:
+            sid = seam["id"]
+            center, half = centers[sid], gaps[sid] / 2
+            bounds[seam["left_piece"]][1] = center - half
+            bounds[seam["right_piece"]][0] = center + half
+            deductions[sid] = str(half)
+
+    for pid, (x0, x1) in bounds.items():
+        if x0 >= x1:
+            raise ContractError("INVALID_CUT_GAP", "The requested gaps leave a strip with zero or negative width.",
+                                piece_id=pid)
+        if float(x0) >= float(x1):
+            raise ContractError("CUT_GUIDE_PRECISION", "The remaining strip width disappears at binary64 coordinate precision.",
+                                piece_id=pid)
+    for seam in seams:
+        sid = seam["id"]
+        left, right = bounds[seam["left_piece"]][1], bounds[seam["right_piece"]][0]
+        if gaps[sid] and not float(left) < float(centers[sid]) < float(right):
+            raise ContractError("CUT_GUIDE_PRECISION", "The requested gap disappears at binary64 coordinate precision.",
+                                seam_id=sid)
+    pieces = []
+    for piece in model["pieces"]:
+        x0, x1 = bounds[piece["id"]]
+        pieces.append({"id": piece["id"], "material_id": piece["material_id"],
+                       "outer": [(x0, 0), (x1, 0), (x1, height), (x0, height)]})
+    return (width, height), pieces, deductions

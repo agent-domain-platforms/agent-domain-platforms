@@ -205,6 +205,52 @@ def _cut_guide_bounds(path):
     return x0, x1, y0, y1
 
 
+def _read_cut_guide(path, width, height, materials):
+    root = ET.parse(Path(path)).getroot()
+    if root.tag != SVG + "svg" or root.get("data-sg-cut-guide") != "1":
+        raise ValueError("missing cut-guide SVG root or marker")
+    for name, expected in (("width", width), ("height", height)):
+        match = re.fullmatch(rf"({NUMBER})mm", root.get(name, ""), flags=re.ASCII)
+        if match is None or Fraction(match.group(1)) != expected:
+            raise ValueError(f"guide {name} differs from the source dimension in mm")
+    view = root.get("viewBox", "").split()
+    if (len(view) != 4 or any(GUIDE_NUMBER.fullmatch(token) is None for token in view)
+            or list(map(Fraction, view)) != [0, 0, width, height]):
+        raise ValueError("guide viewBox differs from the source's 1:1 mm coordinates")
+    children = list(root)
+    expected_elements = {SVG + "desc": 1, SVG + "metadata": 1, SVG + "path": len(materials)}
+    if (Counter(node.tag for node in children) != Counter(expected_elements)
+            or any("transform" in node.attrib or "style" in node.attrib for node in root.iter())
+            or any(len(node) for node in children)):
+        raise ValueError("unexpected guide elements or presentation transforms")
+    metadata = json.loads(root.findtext(SVG + "metadata"))
+    if not isinstance(metadata, dict):
+        raise ValueError("guide provenance must be a JSON object")
+    bounds = {}
+    for element in root.findall(SVG + "path"):
+        piece_id = element.get("id")
+        if piece_id in bounds or piece_id not in materials or element.get("data-material-id") != materials[piece_id]:
+            raise ValueError("guide contour ID or material does not match the source")
+        bounds[piece_id] = _cut_guide_bounds(element)
+    return metadata, bounds
+
+
+def _cut_guide_area_metrics(bounds, materials, expected_area, omitted_area):
+    piece_areas = {pid: (x1 - x0) * (y1 - y0) for pid, (x0, x1, y0, y1) in bounds.items()}
+    area = sum(piece_areas.values())
+    if area != expected_area:
+        raise ValueError("guide net area differs from source panel less the gap strip area")
+    material_areas = Counter()
+    for pid, value in piece_areas.items():
+        material_areas[materials[pid]] += value
+    return {
+        "reader": "stdlib-xml-rational-cut-guide-v1",
+        "piece_areas_mm2": {pid: float(value) for pid, value in piece_areas.items()},
+        "material_areas_mm2": {mid: float(value) for mid, value in material_areas.items()},
+        "net_area_mm2": float(area), "strip_area_mm2": float(omitted_area),
+    }
+
+
 def verify_cut_guide_svg(path, model, *, revision, model_hash, profile, gap_mm):
     """Match exact SVG decimals to the source and request using rational arithmetic."""
     try:
@@ -216,31 +262,12 @@ def verify_cut_guide_svg(path, model, *, revision, model_hash, profile, gap_mm):
             raise ValueError("source or requested gap is outside the guide profile")
         left_id, right_id = seam["left_piece"], seam["right_piece"]
         materials = {piece["id"]: piece["material_id"] for piece in model["pieces"]}
-        root = ET.parse(Path(path)).getroot()
-        if root.tag != SVG + "svg" or root.get("data-sg-cut-guide") != "1":
-            raise ValueError("missing cut-guide SVG root or marker")
-        for name, expected in (("width", width), ("height", height)):
-            match = re.fullmatch(rf"({NUMBER})mm", root.get(name, ""), flags=re.ASCII)
-            if match is None or Fraction(match.group(1)) != expected:
-                raise ValueError(f"guide {name} differs from the source dimension in mm")
-        view = root.get("viewBox", "").split()
-        if (len(view) != 4 or any(GUIDE_NUMBER.fullmatch(token) is None for token in view)
-                or list(map(Fraction, view)) != [0, 0, width, height]):
-            raise ValueError("guide viewBox differs from the source's 1:1 mm coordinates")
-        children = list(root)
-        if (Counter(node.tag for node in children) != Counter({SVG + "desc": 1, SVG + "metadata": 1, SVG + "path": 2})
-                or any("transform" in node.attrib or "style" in node.attrib for node in root.iter())
-                or any(len(node) for node in children)):
-            raise ValueError("unexpected guide elements or presentation transforms")
-
-        metadata = json.loads(root.findtext(SVG + "metadata"))
+        metadata, bounds = _read_cut_guide(path, width, height, materials)
         expected_metadata = {
             "artifact_kind": "cut_guide", "guide_profile": profile, "units": "mm",
             "revision": revision, "model_hash": model_hash, "parameters": {"gap_mm": gap_mm},
             "source_seam": seam, "piece_material_ids": materials,
         }
-        if not isinstance(metadata, dict):
-            raise ValueError("guide provenance must be a JSON object")
         deduction = metadata.pop("deduction_per_piece_mm")
         if (not isinstance(deduction, str) or GUIDE_NUMBER.fullmatch(deduction) is None
                 or Fraction(deduction) != gap / 2):
@@ -248,12 +275,6 @@ def verify_cut_guide_svg(path, model, *, revision, model_hash, profile, gap_mm):
         if metadata != expected_metadata:
             raise ValueError("guide provenance does not match the source revision and requested gap")
 
-        bounds = {}
-        for element in root.findall(SVG + "path"):
-            piece_id = element.get("id")
-            if piece_id in bounds or piece_id not in materials or element.get("data-material-id") != materials[piece_id]:
-                raise ValueError("guide contour ID or material does not match the source")
-            bounds[piece_id] = _cut_guide_bounds(element)
         left_min, left_edge, left_bottom, left_top = bounds[left_id]
         right_edge, right_max, right_bottom, right_top = bounds[right_id]
         if (left_min, right_max, left_bottom, right_bottom, left_top, right_top) != (0, width, 0, 0, height, height):
@@ -265,19 +286,58 @@ def verify_cut_guide_svg(path, model, *, revision, model_hash, profile, gap_mm):
         if not 0 < left <= middle <= right < outer or (gap and not left < middle < right):
             raise ValueError("serialized guide width or gap vanishes at binary64 precision")
 
-        piece_areas = {pid: (x1 - x0) * (y1 - y0) for pid, (x0, x1, y0, y1) in bounds.items()}
-        area = sum(piece_areas.values())
-        if area != (width - gap) * height:
-            raise ValueError("guide net area differs from source panel less the gap strip")
-        material_areas = Counter()
-        for pid, value in piece_areas.items():
-            material_areas[materials[pid]] += value
-        metrics = {
-            "reader": "stdlib-xml-rational-cut-guide-v1",
-            "piece_areas_mm2": {pid: float(value) for pid, value in piece_areas.items()},
-            "material_areas_mm2": {mid: float(value) for mid, value in material_areas.items()},
-            "net_area_mm2": float(area), "strip_area_mm2": float(measured_gap * height),
-        }
+        metrics = _cut_guide_area_metrics(bounds, materials, (width - gap) * height, measured_gap * height)
+    except (OSError, ValueError, TypeError, KeyError, OverflowError, ZeroDivisionError, ET.ParseError) as exc:
+        return {"ok": False, "errors": [str(exc)], "metrics": {}}
+    return {"ok": True, "errors": [], "metrics": metrics}
+
+
+def verify_strip_cut_guide_svg(path, model, *, revision, model_hash, profile, gap_mm_by_seam):
+    """Verify both gaps from the actual facing edges and independent source geometry."""
+    try:
+        width, height = (Fraction(str(n)) for n in model["panel_size"])
+        seams = model["shared_seams"]
+        if model["units"] != "mm" or len(model["pieces"]) != 3 or len(seams) != 2:
+            raise ValueError("expected three source strips in mm")
+        if gap_mm_by_seam.keys() != {seam["id"] for seam in seams}:
+            raise ValueError("requested gaps must match source seam IDs")
+        gaps = {sid: Fraction(value) for sid, value in gap_mm_by_seam.items()}
+        materials = {piece["id"]: piece["material_id"] for piece in model["pieces"]}
+        metadata, bounds = _read_cut_guide(path, width, height, materials)
+        deductions = metadata.pop("deduction_per_side_mm_by_seam")
+        if (not isinstance(deductions, dict) or deductions.keys() != gaps.keys()
+                or any(not isinstance(value, str) or GUIDE_NUMBER.fullmatch(value) is None
+                       or Fraction(value) != gaps[sid] / 2 for sid, value in deductions.items())):
+            raise ValueError("guide deduction metadata differs from the requested gaps")
+        if metadata != {
+            "artifact_kind": "cut_guide", "guide_profile": profile, "units": "mm",
+            "revision": revision, "model_hash": model_hash, "parameters": {"gap_mm_by_seam": gap_mm_by_seam},
+            "source_seams": seams, "piece_material_ids": materials,
+        }:
+            raise ValueError("guide provenance does not match the source revision and requested gaps")
+
+        left_incident = {seam["left_piece"] for seam in seams}
+        right_incident = {seam["right_piece"] for seam in seams}
+        for pid, (x0, x1, y0, y1) in bounds.items():
+            if ((y0, y1) != (0, height) or not 0 <= x0 < x1 <= width
+                    or (pid not in right_incident and x0 != 0) or (pid not in left_incident and x1 != width)):
+                raise ValueError("guide contour does not preserve the source outer boundaries")
+            if float(x0) >= float(x1):
+                raise ValueError("serialized guide strip width vanishes at binary64 precision")
+        measured = {}
+        for seam in seams:
+            sid = seam["id"]
+            center = Fraction(str(seam["points_mm"][0][0]))
+            left_edge, right_edge = bounds[seam["left_piece"]][1], bounds[seam["right_piece"]][0]
+            gap = right_edge - left_edge
+            if gap < 0 or gap != gaps[sid] or left_edge + right_edge != 2 * center:
+                raise ValueError("guide coordinates do not yield the requested symmetric seam gaps")
+            if gap and not float(left_edge) < float(center) < float(right_edge):
+                raise ValueError("serialized guide gap vanishes at binary64 precision")
+            measured[sid] = gap
+        metrics = _cut_guide_area_metrics(bounds, materials, (width - sum(gaps.values())) * height,
+                                          sum(measured.values()) * height)
+        metrics["gap_mm_by_seam"] = {sid: float(gap) for sid, gap in measured.items()}
     except (OSError, ValueError, TypeError, KeyError, OverflowError, ZeroDivisionError, ET.ParseError) as exc:
         return {"ok": False, "errors": [str(exc)], "metrics": {}}
     return {"ok": True, "errors": [], "metrics": metrics}

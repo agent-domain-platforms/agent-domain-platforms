@@ -1,5 +1,6 @@
 """Domain operations applied within one store transaction."""
 
+from .free_slots import free_range
 from .gdtf import attach_footprints
 from .inputs import FIELD_PROFILE, MA3_PROFILE, parse_ma3_patch, parse_mapping, parse_mvr, parse_patch
 from .patch_comparison import patch_delta
@@ -78,6 +79,32 @@ def compare_validations(store: Store, before: str, after: str) -> dict:
         "after": {"candidate": new["candidate"], "validation": after, "valid": new["report"]["valid"]},
         **patch_delta(old["report"], new["report"]),
     }
+
+
+def suggest_free_slots(
+    store: Store, universe: int, start: int, width: int, *, patch: str | None, validation: str | None
+) -> dict:
+    if validation is not None:
+        report = checked_validation(store, validation)["report"]
+        uncertain = any(
+            issue["severity"] == "error"
+            and issue["code"] not in {"address_conflict", "gdtf_footprint_mismatch"}
+            for issue in report["issues"]
+        )
+        occupied = [
+            (match["patch"]["address"],
+             match.get("footprint_check", {}).get("overlap_checked_footprint", match["patch"]["footprint"]))
+            for match in report["matches"] if match["patch"]["universe"] == universe
+        ]
+        source = {"validation": validation}
+    else:
+        rows = store.get(patch, "patch")["rows"]
+        occupied = [(row["address"], row["footprint"]) for row in rows if row["universe"] == universe]
+        uncertain = False
+        source = {"patch": patch}
+    candidate, reason = free_range(None if uncertain else occupied, start, width)
+    return {**source, "universe": universe, "start": start, "width": width,
+            "candidate": candidate, "reason": reason}
 
 
 def commit(store: Store, candidate_ref: str, validation_ref: str) -> dict:

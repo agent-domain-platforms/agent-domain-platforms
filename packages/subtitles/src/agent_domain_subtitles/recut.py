@@ -165,6 +165,21 @@ def _review_cue(language, cue, timeline, decisions):
     }
 
 
+def short_duration_warnings(rows, min_duration_ms):
+    """Report retained cues shortened by the edit and below the requested minimum."""
+    warnings = []
+    for row in rows:
+        if row["output_time_ms"] is None:
+            continue
+        start, end = row["output_time_ms"]
+        remaining = end - start
+        source = row["source"]
+        original = source["end_ms"] - source["start_ms"]
+        if remaining < min(original, min_duration_ms):
+            warnings.append({"cue_id": row["cue_id"], "remaining_ms": remaining})
+    return warnings
+
+
 def output_cues(rows, language):
     cues = []
     for row in rows:

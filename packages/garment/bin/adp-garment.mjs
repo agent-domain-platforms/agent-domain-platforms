@@ -14,6 +14,7 @@ const schemas = {
   inspect: { required: ['state'], optional: ['candidate', 'revision', 'grade'] },
   status: { required: ['state', 'operation-id'] },
   edit: { required: ['state', 'base', 'field', 'value', 'operation-id'] },
+  'edit-measurements': { required: ['state', 'base', 'input', 'operation-id'] },
   regenerate: { required: ['state', 'candidate', 'operation-id'] },
   validate: { required: ['state', 'candidate', 'operation-id'], optional: ['artifact'] },
   commit: { required: ['state', 'candidate', 'validation', 'operation-id'] },
@@ -88,6 +89,10 @@ function dispatch(command, flags) {
   }
   if (command === 'grade') {
     args.table = readInput(args.input);
+    delete args.input;
+  }
+  if (command === 'edit-measurements') {
+    args.changes = readInput(args.input);
     delete args.input;
   }
   if (command === 'export' || command === 'export-grade') args.out = path.resolve(args.out);

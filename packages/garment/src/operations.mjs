@@ -4,7 +4,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import {
   checkSettings, digest, DomainError, identifier, jsonText, PIECE_IDS, requireThat,
-  RULESET, settingsAfterEdit, sha256, STATE_VERSION,
+  RULESET, settingsAfterEdit, settingsAfterMeasurementEdit, sha256, STATE_VERSION,
 } from './contracts.mjs';
 import { ENGINE_VERSION, generate, verify } from './sandy.mjs';
 
@@ -166,12 +166,12 @@ function assertOpen(candidate) {
   });
 }
 
-function edit(state, { base, field, value }, operationId) {
+function edit(state, base, operationId, updateSettings) {
   const revision = getRevision(state, base);
   requireThat(base === state.head_revision, 'REVISION_CONFLICT', 'Editing requires the current committed revision.', {
     requested: base, head_revision: state.head_revision, next: 'inspect',
   });
-  const settings = settingsAfterEdit(revision.settings, field, value);
+  const settings = updateSettings(revision.settings);
   const candidate = createCandidate(state.project_id, base, settings, operationId);
   state.candidates[candidate.candidate_id] = candidate;
   return inspect(state, { candidate: candidate.candidate_id });
@@ -429,7 +429,10 @@ function exportGrade(state, { grade: id, out }) {
 }
 
 export function runOperation(state, command, args, operationId) {
-  if (command === 'edit') return edit(state, args, operationId);
+  if (command === 'edit') return edit(state, args.base, operationId,
+    settings => settingsAfterEdit(settings, args.field, args.value));
+  if (command === 'edit-measurements') return edit(state, args.base, operationId,
+    settings => settingsAfterMeasurementEdit(settings, args.changes));
   if (command === 'export') return exportRevision(state, args);
   if (command === 'grade') return gradeSizes(state, args, operationId);
   if (command === 'export-grade') return exportGrade(state, args);

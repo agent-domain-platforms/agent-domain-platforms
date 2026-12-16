@@ -11,7 +11,8 @@ from importlib.resources import files
 from pathlib import Path
 
 from . import __version__, gdtf, workflow
-from .inputs import FIELD_PROFILE, MA3_PROFILE, MAX_ARCHIVE, MAX_TABLE, InputError, read_limited
+from .free_slots import LAST_SLOT
+from .inputs import FIELD_PROFILE, MA3_PROFILE, MAX_ARCHIVE, MAX_TABLE, MAX_UNIVERSE, InputError, integer, read_limited
 from .reconcile import verify_csv
 from .store import StateError, digest, open_store
 
@@ -51,6 +52,10 @@ def arguments(argv):
     propose.add_argument("--mapping", type=Path)
     command("validate", write=True, refs=("candidate",))
     command("compare-validations", refs=("before", "after"))
+    slots = command("suggest-free-slots", refs=("universe", "start", "width"))
+    occupancy = slots.add_mutually_exclusive_group(required=True)
+    occupancy.add_argument("--patch")
+    occupancy.add_argument("--validation")
     command("commit", write=True, refs=("candidate", "validation"))
     command("export-review", write=True, refs=("validation",))
     command("export-csv", write=True, refs=("revision",))
@@ -135,6 +140,14 @@ def execute(args):
         raise InputError("Invalid operation ID")
 
     match args.command:
+        case "suggest-free-slots":
+            universe = integer(args.universe, 1, MAX_UNIVERSE, "universe")
+            start = integer(args.start, 1, LAST_SLOT, "start")
+            width = integer(args.width, 1, LAST_SLOT, "width")
+            with open_store(args.store) as store:
+                return {"ok": True, **workflow.suggest_free_slots(
+                    store, universe, start, width, patch=args.patch, validation=args.validation
+                )}
         case "compare-validations":
             with open_store(args.store) as store:
                 return {"ok": True, **workflow.compare_validations(store, args.before, args.after)}

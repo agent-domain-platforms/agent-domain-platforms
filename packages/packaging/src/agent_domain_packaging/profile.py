@@ -59,7 +59,8 @@ def _box(value, label, canvas):
     return values
 
 
-def _check_spec(spec):
+def check_spec(spec):
+    """Validate the ApprovalSpec v1 profile independently of artwork."""
     try:
         if not isinstance(spec,dict) or spec.get("schema_version")!="1":
             raise ValueError("Only profile schema_version '1' is supported")
@@ -281,7 +282,7 @@ def _parse(svg_bytes):
 
 def admit(svg_bytes: bytes, spec: dict) -> dict:
     """Reject unsupported structures, while admitting content/position mistakes."""
-    _check_spec(spec)
+    check_spec(spec)
     _,width,height,nodes = _parse(svg_bytes)
     cut_id = spec["cut"]["svg_id"]
     if cut_id not in nodes or nodes[cut_id][0].tag!=NS+"path":

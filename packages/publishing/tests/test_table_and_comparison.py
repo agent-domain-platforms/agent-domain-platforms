@@ -144,6 +144,74 @@ class TableAndComparisonWorkflows(unittest.TestCase):
     patch = workflows.PublicCliWorkflows.patch
     validate = workflows.PublicCliWorkflows.validate
 
+    def test_row_move_preserves_cells_across_pages_and_requires_exact_validation(self):
+        state = self.work / "row-move"
+        original = synthetic_table()
+        original["rows"].append({"id": "ROW-12", "name": "Field stand", "price": "000925", "spec": "75 mm"})
+        initial = self.cli(state, "init", {"operation_id": "init", "profile": TABLE_PROFILE, "data": original})
+        _, before_pdf = self.export(state, initial["revision_id"], "before")
+        before_hash = workflows.file_sha256(before_pdf)
+        self.assertEqual(assert_table_pdf(self, before_pdf, original)["ROW-12"], 2)
+        inventory = staged_inventory(state)
+
+        request = {"operation_id": "move", "base_revision_id": initial["revision_id"],
+                   "row_id": "ROW-12", "before_id": "ROW-01"}
+        refusals = [
+            ("unknown-source", {"row_id": "ROW-99"}, "ROW_UNKNOWN", "/row_id"),
+            ("unknown-anchor", {"before_id": "ROW-99"}, "ROW_UNKNOWN", "/before_id"),
+            ("self-anchor", {"before_id": "ROW-12"}, "INVALID_MOVE_ANCHOR", "/before_id"),
+            ("already-before", {"row_id": "ROW-01", "before_id": "ROW-02"}, "ROW_ORDER_UNCHANGED", "/before_id"),
+        ]
+        for operation, patch, code, path in refusals:
+            with self.subTest(operation=operation):
+                response = self.cli(state, "move-row", {**request, **patch, "operation_id": operation}, expected_error=code)
+                self.assertEqual(response["error"]["path"], path)
+                self.assertNotIn("candidate_id", response)
+        self.assertEqual(staged_inventory(state), inventory)
+        self.assertEqual(self.head(state)["head_revision_id"], initial["revision_id"])
+
+        moved = self.cli(state, "move-row", request)
+        self.assertEqual(self.cli(state, "move-row", request, via_stdin=True), moved)
+        self.assertEqual(self.cli(state, "status", {"operation_id": "move"})["receipt"], moved)
+        self.cli(state, "move-row", {**request, "before_id": "ROW-02"}, expected_error="OPERATION_ID_CONFLICT")
+        expected = {**original, "rows": [original["rows"][-1], *original["rows"][:-1]]}
+        self.assertEqual(self.cli(state, "inspect", {"candidate_id": moved["candidate_id"]})["data"], expected)
+        self.assertEqual(self.head(state)["head_revision_id"], initial["revision_id"])
+
+        checked = self.validate(state, "check-move", moved)
+        self.assertIs(checked["passed"], True)
+        self.assertEqual(checked["pagination"], independent_pagination(expected, original))
+        self.assertEqual(checked["pagination"]["moved_rows"], [
+            {"row_id": "ROW-12", "from_page": 2, "to_page": 1},
+            {"row_id": "ROW-11", "from_page": 1, "to_page": 2},
+        ])
+        ref = moved["reference"]
+        later = self.cli(state, "move-row", {"operation_id": "move-down", ref["request_field"]: ref["id"],
+                                            "row_id": "ROW-01", "before_id": "ROW-05"})
+        later_data = self.cli(state, "inspect", {"candidate_id": later["candidate_id"]})["data"]
+        self.assertEqual([row["id"] for row in later_data["rows"]][:6],
+                         ["ROW-12", "ROW-02", "ROW-03", "ROW-04", "ROW-01", "ROW-05"])
+        self.cli(state, "commit", {"operation_id": "wrong-validation", "candidate_id": later["candidate_id"],
+                                   "validation_id": checked["validation_id"]}, expected_error="VALIDATION_STALE")
+        self.cli(state, "commit", {"operation_id": "missing-candidate", "candidate_id": "cand-" + "0" * 64,
+                                   "validation_id": checked["validation_id"]}, expected_error="CANDIDATE_UNKNOWN")
+        self.assertEqual(self.head(state)["head_revision_id"], initial["revision_id"])
+        self.assertEqual(workflows.file_sha256(before_pdf), before_hash)
+
+        request_commit = {"operation_id": "commit-move", "candidate_id": moved["candidate_id"],
+                          "validation_id": checked["validation_id"]}
+        edition = self.cli(state, "commit", request_commit)
+        self.assertEqual(edition["revision"], 1)
+        self.assertEqual(self.cli(state, "commit", request_commit), edition)
+        self.assertEqual(self.head(state)["data"], expected)
+        exported, after_pdf = self.export(state, edition["revision_id"], "after")
+        self.assertEqual(exported["artifact_id"], checked["artifact_id"])
+        self.assertEqual(exported["sha256"], checked["metrics"]["pdf_sha256"])
+        self.assertEqual(assert_table_pdf(self, after_pdf, expected), checked["pagination"]["row_pages"])
+        self.assertEqual(workflows.file_sha256(before_pdf), before_hash)
+        self.cli(state, "move-row", {**request, "operation_id": "stale-base"}, expected_error="STALE_REVISION")
+        self.assertEqual(self.head(state)["head_revision_id"], edition["revision_id"])
+
     def test_planned_price_change_round_trips_to_exact_pdf_and_replays(self):
         state = self.work / "price-plan"
         before, after = price_snapshots()

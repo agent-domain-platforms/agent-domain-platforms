@@ -117,7 +117,7 @@ class Store:
                     receipt = {"ok": False, "operation_id": operation_id, "error": exc.error}
                 connection.execute("RELEASE operation")
                 connection.execute("INSERT INTO receipts VALUES (?, ?, ?)", (operation_id, request_hash, canonical(receipt)))
-            if command in ("export", "export_cut_guide") and receipt["ok"]:
+            if command in ("export", "export_cut_guide", "export_strip_cut_guide") and receipt["ok"]:
                 ref = receipt["result"]["artifact"]
                 _, info, payload = self.get(connection, ref, "art")
                 artifact_data = ref, info, payload
@@ -167,7 +167,7 @@ class Store:
                     operations = ["scale", "move-seam", "seam-range", "reassign-material", "area",
                                   "export", "export-cut-guide", "split-piece"]
                 else:
-                    operations = ["scale", "reassign-material", "area", "export"]
+                    operations = ["scale", "reassign-material", "area", "export", "export-strip-cut-guide"]
             result.update(current=ref == head, available_operations=operations)
         elif kind == "cand":
             valid_refs = []
@@ -241,18 +241,23 @@ class Store:
         return self._candidate(connection, base, {"command": "move-seam", "seam": seam, "x_mm": x}, moved,
                                [source["left_piece"], source["right_piece"]])
 
-    def read_seam_range(self, connection, base, seam, material_max, target_x):
+    def _verified_revision(self, connection, ref, load_revision):
         try:
-            body = self._current_base(connection, base)
+            body = load_revision(connection, ref)
             model = body["model"]
             profile = body["profile"]
             if not isinstance(model, dict) or not isinstance(profile, str):
                 raise ValueError("Invalid revision fields.")
-            if digest(model) != body["model_hash"] or f"rev_{digest(body)}" != base:
+            if digest(model) != body["model_hash"] or f"rev_{digest(body)}" != ref:
                 raise ValueError("Revision or model digest mismatch.")
         except (KeyError, TypeError, ValueError, RecursionError) as exc:
             raise ContractError("STORE_INTEGRITY_ERROR", "The stored revision is malformed or has inconsistent digests.",
-                                revision=base) from exc
+                                revision=ref) from exc
+        return body
+
+    def read_seam_range(self, connection, base, seam, material_max, target_x):
+        body = self._verified_revision(connection, base, self._current_base)
+        model, profile = body["model"], body["profile"]
         if profile != PROFILE:
             raise ContractError("UNSUPPORTED_PROFILE", "Seam range requires the two-rectangle profile.",
                                 profile=profile)
@@ -457,12 +462,38 @@ class Store:
             "source_seam": model["shared_seams"][0],
             "piece_material_ids": {piece["id"]: piece["material_id"] for piece in model["pieces"]},
         }
+        return self._save_cut_guide(connection, model, size, pieces, provenance, verify_outputs.verify_cut_guide_svg)
+
+    def write_export_strip_cut_guide(self, connection, ref, gap_mm_by_seam):
+        body = self._verified_revision(connection, ref, self._export_revision)
+        if body["profile"] != SPLIT_PROFILE:
+            raise ContractError("UNSUPPORTED_PROFILE", "A strip cut guide requires the committed three-strip profile.",
+                                profile=body["profile"])
+        parameters = {"gap_mm_by_seam": gap_mm_by_seam}
+        existing = self._find_artifact(connection, ref, "svg", "cut_guide",
+                                       guide_profile=cut_guide.STRIP_PROFILE, parameters=parameters)
+        if existing is not None:
+            return existing
+        model = body["model"]
+        require_profile(model, SPLIT_PROFILE)
+        size, pieces, deductions = cut_guide.plan_strips(model, gap_mm_by_seam)
+        provenance = {
+            "artifact_kind": "cut_guide", "guide_profile": cut_guide.STRIP_PROFILE,
+            "revision": ref, "model_hash": body["model_hash"], "units": "mm",
+            "parameters": parameters, "deduction_per_side_mm_by_seam": deductions,
+            "source_seams": model["shared_seams"],
+            "piece_material_ids": {piece["id"]: piece["material_id"] for piece in model["pieces"]},
+        }
+        return self._save_cut_guide(connection, model, size, pieces, provenance,
+                                    verify_outputs.verify_strip_cut_guide_svg)
+
+    def _save_cut_guide(self, connection, model, size, pieces, provenance, verify):
         with tempfile.TemporaryDirectory(dir=self.directory) as scratch:
             file = Path(scratch) / "cut-guide.svg"
             io_probe.export_cut_guide_svg(size, pieces, provenance, file)
-            reread = verify_outputs.verify_cut_guide_svg(
-                file, model, revision=ref, model_hash=body["model_hash"],
-                profile=cut_guide.PROFILE, gap_mm=gap_mm,
+            reread = verify(
+                file, model, revision=provenance["revision"], model_hash=provenance["model_hash"],
+                profile=provenance["guide_profile"], **provenance["parameters"],
             )
             if not reread["ok"]:
                 raise ContractError("OUTPUT_VERIFICATION_FAILED", "Independent cut-guide reading detected a mismatch.",

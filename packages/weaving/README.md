@@ -97,7 +97,9 @@ In the development checkout, `inspect --input` returns `error.details.input_sha2
 
 Use a local filesystem that supports hard links and an existing parent directory for output. Original source files and existing output files remain intact. An interrupted export can be retried with its original arguments. A damaged staging file requires a fresh operation ID. Concurrent external changes and power-loss durability remain unverified. In a drawdown or verification artifact, `sha256` identifies the input snapshot. In an export receipt, it identifies the exported bytes.
 
-`search` checks up to 64 combinations on both faces. By default both boundaries are finite. `--periodic-ends` joins the first and last warp ends, and `--periodic-picks` joins the first and last picks. Passing results rank by fewest changed picks, then fewest changed drawdown cells relative to `input_ref`. Ties use numeric treadle order by increasing pick. Rejected choices report their first violation with zero-based coordinates. An empty `passing` list means no allowed assignment passed. The search records a receipt and leaves the draft unchanged. An agent can apply a passing `edits` object to the exact `input_ref` with `patch`, then obtain candidate-bound evidence with `verify` and commit. If the head has advanced, start again from the current head.
+`search` checks up to 64 combinations on both faces. By default both boundaries are finite. `--periodic-ends` joins the first and last warp ends, and `--periodic-picks` joins the first and last picks. Passing results rank by fewest changed picks, then fewest changed drawdown cells relative to `input_ref`. Ties use numeric treadle order by increasing pick. Float rejections report their first violation with zero-based coordinates. An empty `passing` list means no allowed assignment passed. The search records a receipt and leaves the draft unchanged. An agent can apply a passing `edits` object to the exact `input_ref` with `patch`, then obtain candidate-bound evidence with `verify` and commit. If the head has advanced, start again from the current head.
+
+In the development checkout, `search --protect JSON` takes distinct one-based `[pick, warp end]` pairs from the drawdown at `--ref`. A candidate that changes a protected crossing is excluded before float checks with `reason: protected_crossing_changed` and the changed `crossings`. Each record gives `pick`, `end`, `before`, and `after`. A value of 1 means warp on top. The response includes `protected_crossings` and `protected_index_base: 1` when protection is supplied. Omitting protection or passing `[]` uses the existing ranks, response and operation receipt. Duplicate or out-of-range coordinates return a command error.
 
 ## Workflows
 
@@ -164,6 +166,12 @@ $checked = Invoke-Weave verify --operation-id verify-choice --ref $chosen.ref --
 if (-not $checked.data.passed) { throw 'Selected candidate failed verification' }
 $saved = Invoke-Weave commit --operation-id commit-choice --ref $chosen.ref --evidence $checked.artifact_id
 Invoke-Weave export --operation-id export-choice --ref $saved.ref --out "$demo/selected.wif"
+```
+
+To try crossing protection, run the following development command after creating `$base` in this workflow and before committing. Both allowed treadles would change the protected crossings, so `passing` is empty and `rejected` lists the affected coordinates. Using `[[2,4]]` lets treadle 4 pass. Apply and verify its edits on the same `input_ref`.
+
+```powershell
+Invoke-Weave search --operation-id protect-pick --ref $base.ref --choices '{"2":[1,4]}' --max-float 3 --periodic-ends --periodic-picks --protect '[[2,1],[2,2],[2,3]]'
 ```
 
 ### Preserve an eight-shaft WIF

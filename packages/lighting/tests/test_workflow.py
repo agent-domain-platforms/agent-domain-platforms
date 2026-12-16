@@ -60,6 +60,45 @@ def validate(cli, candidate, operation_id):
     return cli("validate", "--candidate", candidate, "--operation-id", operation_id)["validation"]
 
 
+def test_suggest_free_slots_is_read_only_and_preserves_handoff(cli, tmp_path):
+    path = tmp_path / "store.sqlite"
+    with open_store(path, create=True) as store:
+        design = workflow.import_source(store, "design", (EXAMPLES / "design-with-gdtf.mvr").read_bytes(),
+                                        with_gdtf=True)["revision"]
+        field = workflow.import_source(store, "patch", (EXAMPLES / "field-ok.csv").read_bytes())["revision"]
+        candidate = workflow.propose(store, design, field, None, (EXAMPLES / "mapping.json").read_bytes())
+        checked = workflow.validate(store, candidate["candidate"])
+        head = workflow.commit(store, checked["candidate"], checked["validation"])["revision"]
+        raw = workflow.import_source(store, "patch", (EXAMPLES / "field-understated.csv").read_bytes())["revision"]
+        candidate = workflow.propose(store, design, raw, head, b"{}")
+        understated = workflow.validate(store, candidate["candidate"])["validation"]
+
+    artifact = cli("export-csv", "--revision", head, "--operation-id", "handoff")["artifact"]
+    handoff = tmp_path / "handoff.csv"
+    cli("write-artifact", "--artifact", artifact, "--output", handoff)
+    saved = path.read_bytes(), handoff.read_bytes()
+
+    def ask(*source, start=1, width=8, code=0):
+        return cli("suggest-free-slots", "--universe", 1, "--start", start, "--width", width,
+                   *source, code=code)
+
+    first = ask("--patch", field)
+    assert first["candidate"] == [9, 16] and first["reason"] is None
+    assert ask("--patch", field) == first
+    assert ask("--patch", field, start=505)["candidate"] == [505, 512]
+    bounded = ask("--patch", field, start=506)
+    assert bounded["candidate"] is None and bounded["reason"] == "universe_boundary"
+    full = ask("--patch", field, width=512)
+    assert full["candidate"] is None and full["reason"] == "no_contiguous_space"
+    assert ask("--patch", raw, width=2)["candidate"] == [5, 6]
+    assert ask("--validation", understated, width=2)["candidate"] == [15, 16]
+    assert ask("--patch", field, start=0, code=2)["ok"] is False
+    assert ask("--patch", field, "--validation", understated, code=2)["ok"] is False
+    assert cli("status")["head"] == head
+    assert cli("verify-csv", "--revision", head, "--file", handoff)["rows"] == 3
+    assert (path.read_bytes(), handoff.read_bytes()) == saved
+
+
 def test_compare_validations_preserves_handoff_and_slots(cli, tmp_path):
     path = tmp_path / "store.sqlite"
     design_data = (EXAMPLES / "design-with-gdtf.mvr").read_bytes()

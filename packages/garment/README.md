@@ -4,7 +4,7 @@ GitHub prerelease tag `v0.1.0-alpha.9` ships `agent-domain-garment` version `0.1
 
 The restricted FreeSewing Sandy profile supports a 40 or 50 mm finished waistband height and an experimental three-size batch. Agents can inspect state, edit candidates, regenerate geometry, validate, commit and export. A size batch preserves its committed base and reports each size independently.
 
-This source checkout also contains the unreleased `diagnose-scale` command for Sandy SVG exports. Use a source checkout or an archive built from this source to try it.
+This source checkout contains the unreleased `diagnose-scale` command for Sandy SVG exports and `edit-measurements` for changing two dimensions in one candidate. Use a source checkout or an archive built from this source to try these commands.
 
 Node.js **22+** is required. Python, an AI provider and a hosted service are not required. Eight direct FreeSewing dependencies remain pinned to **4.10.2**. The source candidate also pins the Saxes XML parser to 6.0.0. The `--help` option and `capability` command return the same JSON card. See [capability.json](capability.json).
 
@@ -57,6 +57,7 @@ Every state command takes `--state <state.json>`. `capability`, `--help` and `ve
 | `init` | `--input <settings.json> --operation-id <id>`; new state only |
 | `inspect` | Optional one of `--candidate <id>`, `--revision <id>`, `--grade <id>`; default head |
 | `edit` | `--base <revision-id> --field waist\|waistToFloor\|seam_allowance_mm\|waistband_finished_height_mm --value <value> --operation-id <id>` |
+| `edit-measurements` (source candidate) | `--base <revision-id> --input <measurements.json> --operation-id <id>` |
 | `regenerate` | `--candidate <id> --operation-id <id>` |
 | `validate` | `--candidate <id> [--artifact <id>] --operation-id <id>` |
 | `commit` | `--candidate <id> --validation <id> --operation-id <id>` |
@@ -89,6 +90,22 @@ Invoke-Garment export --state $state --revision $committed.revision_id --out ./o
 ```
 
 For a source checkout, replace the helper's invocation with `& node ./bin/adp-garment.mjs @args` and use `./examples/sandy.json`. Restoring automatic height uses the same edit/regenerate/validate/commit lifecycle with `--value auto`. Waist, waist-to-floor and seam-allowance edits remain supported. Export produces `pattern.json`, `pattern.svg` and `manifest.json` with saved bindings and hashes.
+
+### Change waist and waist-to-floor in one candidate
+
+From the package directory with source dependencies installed, use a fresh state path. The input shape contains exactly `measurements.waist` and `measurements.waistToFloor`. Both are finite numbers in mm. Waist accepts 400–1600 mm and waist-to-floor accepts 900–1200 mm, inclusive. The operation inherits the other settings from the current committed Sandy revision.
+
+```powershell
+$pairState = './sandy-pair-state.json'
+$pairBase = node ./bin/adp-garment.mjs init --state $pairState --input ./examples/sandy.json --operation-id pair-init | ConvertFrom-Json
+if (-not $pairBase.ok) { throw $pairBase.error.message }
+'{"measurements":{"waist":800,"waistToFloor":1160}}' | Set-Content -Encoding utf8 ./sandy-measurements.json
+$pair = node ./bin/adp-garment.mjs edit-measurements --state $pairState --base $pairBase.result.revision_id --input ./sandy-measurements.json --operation-id pair-edit | ConvertFrom-Json
+if (-not $pair.ok) { throw $pair.error.message }
+$pair.result.settings.measurements
+```
+
+Success creates one candidate. Use its `candidate_id` with `regenerate`, `validate` and `commit`, then export the resulting revision as in workflow 1. An out-of-range pair returns `INVALID_INPUT` and leaves both committed dimensions and all existing candidates intact. Parsed requests use the measurement values and base revision for retry matching. Use a new operation ID after changing either value.
 
 ### Diagnose a Sandy SVG's document scale
 

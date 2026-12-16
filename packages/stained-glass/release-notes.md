@@ -1,5 +1,10 @@
 # Stained glass platform 0.1.0a5
 
+## Unreleased three-strip SVG cut guide
+
+- `export-strip-cut-guide` applies a caller-supplied symmetric gap at each seam of a committed three-strip revision. The SVG records both gaps and the cut contours. The receipt reports the independently read areas. See the [three-strip guide example](README.md#export-a-three-strip-svg-cut-guide).
+- The 100 × 60 mm synthetic example leaves 5,760 mm² of guide area with two 2 mm gaps. A collapsed strip returns an error and preserves the committed design and earlier artifacts.
+
 ## Unreleased seam-range query
 
 - Check the saved revision and model digests before calculating the range. Malformed or inconsistent revision data returns the JSON error `STORE_INTEGRITY_ERROR`.

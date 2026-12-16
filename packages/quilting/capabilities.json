@@ -47,6 +47,13 @@
       ],
       "effect": "Read-only independent cross-check."
     },
+    "compare-fabric-widths": {
+      "argv": ["adp-quilting", "compare-fabric-widths", "{pattern}", "{size_id}", "{fabric_id}", "{first_width}", "{second_width}"],
+      "input": ["pattern file", "size_id", "fabric_id", "first_width (eighth-inches)", "second_width (eighth-inches)"],
+      "output": ["size_id", "fabric_id", "units", "purchase_increment_ticks", "scenarios"],
+      "scenario_fields": ["width_ticks", "feasible", "strips", "consumed_ticks", "purchase_ticks", "strip_plan", "findings"],
+      "effect": "Read-only comparison in input order. Uses derived cuts and fixed direction. Infeasible scenarios carry findings and omit purchase totals."
+    },
     "init": {
       "input": [
         "pattern file",

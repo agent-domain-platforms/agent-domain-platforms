@@ -51,6 +51,7 @@ def _parser():
     search.add_argument("--max-float", required=True, type=int, help="maximum float length in crossings")
     search.add_argument("--periodic-ends", action="store_true")
     search.add_argument("--periodic-picks", action="store_true")
+    search.add_argument("--protect", help="JSON array of one-based [pick, warp end] pairs to preserve")
 
     rethread = commands.add_parser("rethread", help="change the shaft of one warp end from the head or a current candidate")
     rethread.add_argument("--ref", required=True)
@@ -123,6 +124,20 @@ def _parse_choices(source: str) -> dict:
     return choices
 
 
+def _parse_protected_crossings(source: str) -> tuple[tuple[int, int], ...]:
+    message = "Provide a JSON array of one-based [pick, warp end] pairs."
+    try:
+        positions = json.loads(source)
+    except (ValueError, RecursionError):
+        raise RequestError("INVALID_PROTECTED_CROSSINGS", message) from None
+    if not isinstance(positions, list) or any(
+        not isinstance(pair, list) or len(pair) != 2 or any(type(index) is not int for index in pair)
+        for pair in positions
+    ):
+        raise RequestError("INVALID_PROTECTED_CROSSINGS", message)
+    return tuple(sorted((pick, end) for pick, end in positions))
+
+
 def _parse_allowed_edits(source: str):
     def unique_fields(pairs):
         fields = dict(pairs)
@@ -161,6 +176,12 @@ def _execute(args):
         request["edits"] = _parse_edits(request["edits"])
     if args.command == "search":
         request["choices"] = _parse_choices(request["choices"])
+        protect = request.pop("protect")
+        if protect is not None:
+            positions = _parse_protected_crossings(protect)
+            # An empty list must retain the fingerprint of existing search receipts.
+            if positions:
+                request["protected"] = positions
     if args.command == "export":
         output = request["out"]
         request["out"] = str(output.parent.resolve() / output.name)

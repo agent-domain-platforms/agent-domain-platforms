@@ -220,6 +220,64 @@ def test_cut_view_requires_one_existing_reference(cli):
     cli("review", "--revision", "missing", error="UNKNOWN_REFERENCE")
 
 
+def test_duration_warning_boundary_is_strict_and_advisory(cli, tmp_path):
+    plan = propose(cli)
+    decisions = json.loads((EXAMPLES / "decisions.json").read_bytes())
+    decisions["en:2"] = "keep"
+    path = tmp_path / "decisions.json"
+    path.write_text(json.dumps(decisions), encoding="utf-8")
+    resolved = resolve(cli, plan["candidate_id"], decisions=path)
+    candidate = resolved["candidate_id"]
+    args = ("--candidate", candidate)
+    state = tmp_path / "review.db"
+    stored = state.read_bytes()
+    original = cli("review", *args)
+    expected = {**original, "min_duration_ms": 500, "warnings": [{"cue_id": "en:2", "remaining_ms": 100}]}
+    assert cli("review", *args, "--min-duration-ms", 500) == expected
+    assert cli("review", *args, "--min-duration-ms", 500) == expected
+    for threshold in (0, 100):
+        assert cli("review", *args, "--min-duration-ms", threshold)["warnings"] == []
+    for threshold in (-1, "0.5"):
+        cli("review", *args, "--min-duration-ms", threshold, error="INVALID_ARGUMENT")
+    assert state.read_bytes() == stored
+
+    evidence = validate(cli, candidate)
+    assert evidence["valid"] is True
+    revision = commit(cli, candidate, evidence["validation_id"])["revision_id"]
+    archive = tmp_path / "review.zip"
+    export = ("--request-id", "archive", "--revision", revision, "--out", archive)
+    artifact = cli("export", *export)
+    before = archive.read_bytes()
+    committed = cli("review", "--revision", revision)
+    assert cli("review", "--revision", revision, "--min-duration-ms", 500) == {
+        **committed, "min_duration_ms": 500, "warnings": expected["warnings"],
+    }
+    assert cli("export", *export) == artifact and archive.read_bytes() == before
+    assert cli("verify", "--artifact", artifact["artifact_id"], "--bundle", archive)["verified"]
+    with zipfile.ZipFile(archive) as bundle:
+        assert "warnings" not in json.loads(bundle.read("review.json"))
+        assert b"00:00:01,900 --> 00:00:02,000\nA visitor comes in." in bundle.read("en.srt")
+
+
+def test_duration_warning_only_applies_to_shortened_retained_cues(cli, tmp_path):
+    cuts = tmp_path / "cuts.json"
+    cuts.write_text('[{"start_ms":1000,"end_ms":1200}]', encoding="utf-8")
+    ko = tmp_path / "ko.srt"
+    ko.write_text("1\n00:00:00,100 --> 00:00:00,200\nAlways short.\n\n"
+                  "2\n00:00:00,900 --> 00:00:01,100\nKept after trimming.\n", encoding="utf-8")
+    en = tmp_path / "en.srt"
+    en.write_text("1\n00:00:01,050 --> 00:00:01,350\nDropped.\n\n"
+                  "2\n00:00:01,400 --> 00:00:01,550\nShifted only.\n", encoding="utf-8")
+    plan = propose(cli, cuts=cuts, ko=ko, en=en)
+    pending = cli("review", "--candidate", plan["candidate_id"], "--min-duration-ms", 500)
+    assert pending["warnings"] == [] and pending["pending"] == ["ko:2", "en:1"]
+    decisions = tmp_path / "decisions.json"
+    decisions.write_text('{"ko:2":"keep","en:1":"drop"}', encoding="utf-8")
+    resolved = resolve(cli, plan["candidate_id"], decisions=decisions)
+    review = cli("review", "--candidate", resolved["candidate_id"], "--min-duration-ms", 500)
+    assert review["warnings"] == [{"cue_id": "ko:2", "remaining_ms": 100}]
+
+
 @pytest.mark.parametrize(("kind", "field", "value", "error"), [
     ("plan", "pending", [], "CANDIDATE_INCONSISTENT"),
     ("plan", "rows", None, "CANDIDATE_INCONSISTENT"),

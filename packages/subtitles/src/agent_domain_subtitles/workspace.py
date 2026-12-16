@@ -17,6 +17,7 @@ from .recut import (
     reference,
     review_rows,
     sha256,
+    short_duration_warnings,
     validate_cuts,
 )
 
@@ -238,9 +239,11 @@ def _checked_review_candidate(records, candidate_id):
     return candidate
 
 
-def review(records, candidate_id=None, revision_id=None):
+def review(records, candidate_id=None, revision_id=None, min_duration_ms=None):
     if (candidate_id is None) == (revision_id is None):
         raise ReviewError("INVALID_ARGUMENT", "Specify exactly one candidate or revision")
+    if min_duration_ms is not None and (type(min_duration_ms) is not int or min_duration_ms < 0):
+        raise ReviewError("INVALID_ARGUMENT", "Minimum duration must be a nonnegative integer in milliseconds")
     if revision_id is not None:
         revision = records.require("revision", revision_id)
         if not isinstance(revision, dict) or not isinstance(revision.get("candidate_id"), str):
@@ -259,7 +262,11 @@ def review(records, candidate_id=None, revision_id=None):
         table = {**_report(records, revision_id), "pending": candidate["pending"]}
     else:
         table = _checked_review_candidate(records, candidate_id)
-    return {**table, "cut_groups": boundary_groups(table["cuts"], table["rows"])}
+    view = {**table, "cut_groups": boundary_groups(table["cuts"], table["rows"])}
+    if min_duration_ms is not None:
+        view["min_duration_ms"] = min_duration_ms
+        view["warnings"] = short_duration_warnings(table["rows"], min_duration_ms)
+    return view
 
 
 def export(records, revision_id):

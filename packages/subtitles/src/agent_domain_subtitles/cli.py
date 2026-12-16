@@ -59,6 +59,8 @@ def _parser():
     target = review.add_mutually_exclusive_group(required=True)
     target.add_argument("--candidate", dest="candidate_id")
     target.add_argument("--revision", dest="revision_id")
+    review.add_argument("--min-duration-ms", type=int,
+                        help="Report retained cues shortened to less than this many milliseconds")
 
     validate = commands.add_parser("validate", help="Record evidence for an exact candidate")
     validate.add_argument("--candidate", dest="candidate_id", required=True)

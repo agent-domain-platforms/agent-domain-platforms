@@ -112,6 +112,30 @@ the report against its saved inputs. A damaged or inconsistent report
 returns a JSON error. Existing validation reviews and committed CSV
 exports remain available through their original references.
 
+### Suggest a contiguous slot range
+
+In a source checkout that includes `suggest-free-slots`, pass the patch
+`revision` returned by `import-patch` or the stored reference returned by
+`validate` as the occupancy source.
+
+```sh
+adp-lighting --store rig.sqlite suggest-free-slots --patch PATCH_REVISION --universe 1 --start 1 --width 8
+```
+
+The command searches from the given start through slot 512 in the selected
+universe. With the shipped `field-ok.csv`, the first candidate is `[9, 16]`
+inclusive. The patch-only option uses the declared CSV widths. Use
+`--validation VALIDATION` for checked occupancy, including effective GDTF
+widths when the design was imported with GDTF checking. It treats overlapping
+occupied slots as occupied once. Suggestions describe the supplied snapshot.
+
+An empty result has `candidate: null` and a `reason` of `universe_boundary`,
+`no_contiguous_space`, or `occupancy_unverified`. The last reason covers
+unknown widths in the selected universe or unresolved validation errors.
+Invalid arguments or references return JSON with `ok: false`. The command
+does not create a revision or operation receipt. Repeating the same query
+against the same reference returns the same answer.
+
 ### Reconcile, review and hand off
 
 Use each returned reference in the next command. The placeholder reference

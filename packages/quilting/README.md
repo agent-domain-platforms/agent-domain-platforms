@@ -22,6 +22,18 @@ adp-quilting audit examples/wrong-size.json
 
 `audit` derives all three tables from the grid, panel, seams, and fabrics. Compare each finding's `path`, `size_id`, `expected`, and `observed` against the submitted row. Paths index the original JSON arrays starting at zero. A well-formed disagreement returns exit code 0 and `"valid": false`, so an automated caller can read the findings. Invalid arguments and unsupported input return exit code 2 and an `error` object on stdout.
 
+## Compare usable fabric widths
+
+From the package directory, run this example with the CLI built from this checkout. The pinned Alpha 9 wheel predates the comparison command.
+
+```sh
+adp-quilting compare-fabric-widths examples/valid-revised.json small blocks 272 271
+```
+
+The last two arguments are usable widths in integer eighth-inches. For 20 cuts measuring 8½ × 6½ inches and a 4½-inch buying increment, 34 inches yields 5 strips, 32½ consumed inches and 36 purchase inches. At 33⅞ inches, read 7 strips, 45½ consumed inches and 49½ purchase inches. The JSON reports both scenarios in input order. When a cut cannot fit across the width, that scenario has `feasible: false` and `findings`; the other scenario can still be evaluated. Invalid arguments and an unusable grid produce JSON errors with exit code 2.
+
+The calculation derives cuts from the specified size's grid and fabric. Each piece group uses its own strips in the declared direction. The command reads the JSON and prints a report. You can repeat it with the same inputs without a store or operation ID. Use `audit` separately to check the pattern's published tables. The comparison assumes one continuous usable width per scenario and excludes rotation, nesting, offcut reuse, and physical fabric behavior.
+
 ## Resize one size, then export
 
 This shell example uses a new local SQLite file. Each receipt supplies a reference to the next command. A file argument of `-` reads UTF-8 JSON from stdin.

@@ -588,6 +588,60 @@ class WeavingCliTests(unittest.TestCase):
         self.operation("search", "stale-search", "--ref", ref, "--choices", '{"2":[4]}', *policy, error="STALE_REVISION")
         self.assertEqual(self.source_path.read_bytes(), self.source)
 
+    def test_search_protects_crossings_without_updating_draft(self):
+        original = self.import_source()
+        threaded = self.operation("rethread", "protected-threading", "--ref", original["ref"], "--end", 3,
+                                  "--shaft", 1)["result"]
+        finite = ("--ref", threaded["ref"], "--choices", '{"2":[4,2,1,3]}', "--max-float", "4")
+        unprotected = self.operation("search", "ordinary-ranking", *finite)
+        self.assertEqual([entry["edits"] for entry in unprotected["result"]["passing"]],
+                         [{}, {"2": 3}, {"2": 4}, {"2": 1}])
+        self.assertEqual(self.operation("search", "empty-protection", *finite, "--protect", "[]")["result"],
+                         unprotected["result"])
+        self.assertEqual(self.operation("search", "ordinary-ranking", *finite, "--protect", "[]"),
+                         {**unprotected, "replayed": True})
+
+        periodic = ("--ref", threaded["ref"], "--choices", '{"2":[1,4]}', "--max-float", "3",
+                    "--periodic-ends", "--periodic-picks")
+        locked = self.operation("search", "protected", *periodic, "--protect", "[[2,3],[2,1],[2,2]]")
+        changed = [
+            {"pick": 2, "end": 1, "before": 0, "after": 1},
+            {"pick": 2, "end": 2, "before": 1, "after": 0},
+            {"pick": 2, "end": 3, "before": 0, "after": 1},
+        ]
+        self.assertEqual(locked["result"]["evaluated"], 2)
+        self.assertEqual(locked["result"]["passing"], [])
+        self.assertEqual(locked["result"]["protected_crossings"], [[2, 1], [2, 2], [2, 3]])
+        self.assertEqual(locked["result"]["protected_index_base"], 1)
+        self.assertEqual(locked["result"]["input_ref"], threaded["ref"])
+        self.assertEqual(locked["result"]["sha256"], threaded["sha256"])
+        self.assertEqual(locked["result"]["rejected"], [
+            {"edits": {"2": treadle}, "reason": "protected_crossing_changed", "crossings": changed}
+            for treadle in (1, 4)
+        ])
+        self.assertEqual(self.operation("search", "protected", *periodic, "--protect", "[[2,1],[2,2],[2,3]]"),
+                         {**locked, "replayed": True})
+        self.operation("search", "protected", *periodic, "--protect", "[[2,4]]", error="OPERATION_ID_CONFLICT")
+        partial = self.operation("search", "protected-allow-four", *periodic, "--protect", "[[2,4]]")["result"]
+        self.assertEqual(partial["passing"], [{"edits": {"2": 4}, "changed_picks": 1, "changed_cells": 3,
+                                              "longest_float": 3}])
+        self.assertEqual(partial["rejected"], [{"edits": {"2": 1}, "reason": "protected_crossing_changed",
+                                               "crossings": [{"pick": 2, "end": 4, "before": 0, "after": 1}]}])
+        for index, (bad, code) in enumerate((
+            ("[[2,true]]", "INVALID_PROTECTED_CROSSINGS"),
+            ("[[2,5]]", "INVALID_PROTECTED_CROSSING"),
+            ("[[0,3]]", "INVALID_PROTECTED_CROSSING"),
+            ("[[2,3],[2,3]]", "DUPLICATE_PROTECTED_CROSSING"),
+        )):
+            with self.subTest(bad=bad):
+                self.operation("search", f"bad-protection-{index}", *periodic, "--protect", bad, error=code)
+        self.assertEqual(self.cli("status", "--operation-id", "protected")["result"]["receipt"], locked)
+        with closing(sqlite3.connect(self.state / "workspace.sqlite3")) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM snapshots").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM artifacts").fetchone()[0], 0)
+        self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], original["ref"])
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
     def test_eight_shafts_preserve_colors_metadata_and_untouched_bytes(self):
         self.source = EIGHT_SHAFT.read_bytes()
         self.source_path.write_bytes(self.source)

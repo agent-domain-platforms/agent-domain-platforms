@@ -40,6 +40,11 @@
       "effect": "Read-only comparison of two stored default field CSV validations against the same GDTF-checked design revision. Reports resolved, persisted and introduced mismatches by fixture UUID and overlapping slots by universe."
     },
     "commit": {"flags": ["--candidate", "--validation", "--operation-id"], "output": ["revision"]},
+    "suggest-free-slots": {
+      "flags": ["--universe", "--start", "--width", "exactly one of --patch or --validation"],
+      "output": ["universe", "start", "width", "candidate", "reason", "patch or validation"],
+      "effect": "Read-only first contiguous free slot range in one universe based on a stored patch or validation. Candidate is an inclusive pair or null. No patch edit is applied."
+    },
     "export-review": {"flags": ["--validation", "--operation-id"], "output": ["artifact", "sha256"]},
     "export-csv": {"flags": ["--revision", "--operation-id"], "output": ["artifact", "sha256"]},
     "write-artifact": {"flags": ["--artifact", "--output"], "output": ["artifact", "output", "sha256"]},

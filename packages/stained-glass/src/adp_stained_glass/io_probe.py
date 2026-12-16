@@ -87,10 +87,12 @@ def export_svg(model, path):
 
 
 def export_cut_guide_svg(size, pieces, provenance, path):
+    description = "Derived cut outlines in millimeters. The source seam is recorded in metadata."
+    if "source_seams" in provenance:
+        description = "Derived cut outlines in millimeters. The source seams are recorded in metadata."
     return _write_svg(
         size, pieces, path, marker="data-sg-cut-guide", number=str,
-        description="Derived cut outlines in millimeters. The source seam is recorded in metadata.",
-        metadata=provenance,
+        description=description, metadata=provenance,
     )
 
 

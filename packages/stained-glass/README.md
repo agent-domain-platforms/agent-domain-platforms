@@ -66,6 +66,7 @@ commit --candidate ID --validation ID --operation-id ID
 area --ref REV
 export --ref REV --format svg|dxf --operation-id ID
 export-cut-guide --ref REV --gap-mm G --operation-id ID
+export-strip-cut-guide --ref REV --seam-gap SEAM=MM --seam-gap SEAM=MM --operation-id ID
 status [--operation-id ID]
 ```
 
@@ -229,7 +230,21 @@ python examples/split-piece.py glass-split-example
 
 The example calls `split-piece` on the 100 × 60 mm model at x = 25 mm. The command returns a candidate with the retired parent piece ID, two caller-assigned child IDs, a new seam ID and the inherited material. The original seam's ID and coordinates stay attached to the adjacent child. The example repeats the request with the same operation ID, then validates, commits and exports the candidate. Expected piece areas are 1,500, 2,100 and 2,400 mm² with a total of 6,000 mm². A boundary or outside cut is rejected. Both child IDs must be new and distinct and the seam ID must be new within the seam list.
 
-The committed `three-vertical-rectangles-mm-v1` profile supports area reporting, checked design SVG/DXF export, scale and material reassignment. Use `inspect` on the revision and its candidate for lineage. Direct three-strip initialization, further splitting, merging, seam movement and cut-guide output for this profile are outside the experiment. The historical two-rectangle revision and artifacts remain available according to their existing freshness and replay rules.
+The committed `three-vertical-rectangles-mm-v1` profile supports area reporting, checked design SVG/DXF export, scale and material reassignment. Use `inspect` on the revision and its candidate for lineage. Direct three-strip initialization, further splitting, merging and seam movement are outside the experiment. Historical revisions and artifacts follow the existing freshness and replay rules.
+
+## Export a three-strip SVG cut guide
+
+Use a local build whose `capabilities` lists `export-strip-cut-guide`. From a current committed three-strip mm revision, pass exactly one finite nonnegative total gap for each seam returned by `inspect`. Each facing edge moves inward by half that seam's gap. Use an explicit zero to leave a seam's edges in place. The guide preserves the source revision and ordinary SVG/DXF design outputs.
+
+For the [split example](examples/split-piece.py) with the two seam IDs `seam-split` and `seam-1`, substitute the committed revision for `REV` and use its store.
+
+```sh
+adp-stained-glass --store glass-split-example export-strip-cut-guide --ref REV --seam-gap seam-split=2 --seam-gap seam-1=2 --operation-id two-gap-guide
+```
+
+The 100 × 60 mm source has seams at x=25 and x=60 mm. With two total gaps of 2 mm, the guide's facing edges run at 24/26 mm and 59/61 mm. The three paths cover 5,760 mm². The design area remains 6,000 mm². The SVG and receipt record `three-strip-cut-guide-v1`, the source revision and model hash, both seams, and the per-seam gaps. The `verification` result reports both measured gaps, piece areas and the total area.
+
+Missing, duplicate or unknown seam IDs and gaps that leave a piece with zero or negative width return `INVALID_CUT_GAP`. Widths or positive offsets that disappear at binary64 precision return `CUT_GUIDE_PRECISION`. A new request uses the current revision. Replaying the same operation ID and equivalent arguments restores its verified bytes. Flag order and equivalent decimal spellings are interchangeable.
 
 ## State, retries, and stale results
 
@@ -260,7 +275,7 @@ Status observes the file without changing it. It checks after the database trans
 - Edits: positive uniform scale, relocation of the single shared vertical seam between exactly two axis-aligned rectangles with matching full side extents, and reassignment of one piece to a registered material. Reassignment preserves geometry and IDs and can extend a candidate while its committed parent is current. Other seam topology or orientation, new material registration, and generic candidate chaining are unsupported.
 - Validation: the declared geometry, panel coverage, overlap, shared-boundary consistency, and optional per-material area maxima. No silent repair, inferred physical units, curve flattening, or physical cutting approval.
 - Output: explicit-mm SVG straight closed paths, or millimeter DXF straight polylines, with the package's piece/material/seam metadata. A separate reader compares exported coordinates, dimensions, areas and declared metadata against the model. This is a serialization check, not compatibility certification for every CAD/CAM application.
-- Cut-guide output covers only SVG outlines for the one vertical shared seam within the two-rectangle profile. Its independent reader checks exact document coordinates, dimensions, the gap and areas against the request and original model. DXF cut guides, asymmetric deductions and application-specific interpretation remain outside this profile.
+- SVG cut guides cover one seam in a two-rectangle revision or both seams in a committed three-strip revision. The independent reader checks document coordinates, dimensions, gaps and areas against the request and original model. DXF cut guides, asymmetric deductions and fabrication require separate tooling.
 - Exported labels are model semantics. Process instructions, fabrication tolerances, glass strength, kerf, foil allowance, stock nesting, costs, physical cutting results and material provenance are outside this scope. Material names in the example are synthetic labels.
 - The persistent material registry and receipt history belong to the local store. A geometry export is not a complete portable copy of that store; an unassigned material may have no piece label in the exported geometry.
 - Storage is local. Stable references and retry receipts support agent composition; they do not provide distributed collaboration, automatic conflict merging, a general plugin runtime, or an agent benchmark result.

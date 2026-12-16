@@ -82,6 +82,29 @@
     "init": { "state_required": true, "required_arguments": ["--input", "--operation-id"], "effect": "create a new state with validated committed baseline", "result_fields": ["revision_id"] },
     "inspect": { "state_required": true, "optional_arguments": ["--candidate", "--revision", "--grade"], "default": "head revision", "effect": "read state summary or selected object", "selector_rule": "At most one selector; omitted means current committed head." },
     "edit": { "state_required": true, "required_arguments": ["--base", "--field", "--value", "--operation-id"], "result_fields": ["candidate_id", "candidate_hash", "base_revision"] },
+    "edit-measurements": {
+      "availability": "unreleased source candidate",
+      "state_required": true,
+      "required_arguments": ["--base", "--input", "--operation-id"],
+      "base_rule": "Use the current committed Sandy revision.",
+      "effect": "Create one candidate from two mm values after validating the entire pair. Other settings are inherited. The committed head moves only on commit.",
+      "input_schema": {
+        "type": "object", "additionalProperties": false, "required": ["measurements"],
+        "properties": {
+          "measurements": {
+            "type": "object", "additionalProperties": false, "required": ["waist", "waistToFloor"],
+            "properties": {
+              "waist": { "type": "number", "minimum": 400, "maximum": 1600 },
+              "waistToFloor": { "type": "number", "minimum": 900, "maximum": 1200 }
+            }
+          }
+        }
+      },
+      "input_unit": "mm",
+      "result_fields": ["candidate_id", "candidate_hash", "base_revision", "settings", "phase"],
+      "next_commands": ["regenerate", "validate", "commit", "export"],
+      "failure_rule": "INVALID_INPUT leaves existing candidates and the committed revision intact. Use a new operation ID for corrected input. Retry matching uses the JSON values and base revision, independent of the file path."
+    },
     "regenerate": { "state_required": true, "required_arguments": ["--candidate", "--operation-id"], "result_fields": ["artifact_id", "candidate_hash"] },
     "validate": { "state_required": true, "required_arguments": ["--candidate", "--operation-id"], "optional_arguments": ["--artifact"], "default_artifact": "candidate current artifact", "result_fields": ["validation_id", "passed", "checks"] },
     "commit": { "state_required": true, "required_arguments": ["--candidate", "--validation", "--operation-id"], "result_fields": ["revision_id"] },

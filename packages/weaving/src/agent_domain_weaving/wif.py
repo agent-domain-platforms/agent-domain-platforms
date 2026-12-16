@@ -410,7 +410,21 @@ def _search_result(matrix, policy, line_cache):
     return {'longest_float': longest}
 
 
-def search_treadling(domain: Domain, choices: dict[int, list[int]], policy: dict) -> dict:
+def _protected_ends(domain: Domain, protected: tuple[tuple[int, int], ...]) -> dict[int, list[int]]:
+    by_pick = {}
+    for pick, end in sorted(protected):
+        if type(pick) is not int or type(end) is not int or not (1 <= pick <= domain.picks and 1 <= end <= domain.ends):
+            raise Rejected('INVALID_PROTECTED_CROSSING', pick=pick, end=end,
+                           max_pick=domain.picks, max_end=domain.ends)
+        ends = by_pick.setdefault(pick, [])
+        if ends and ends[-1] == end:
+            raise Rejected('DUPLICATE_PROTECTED_CROSSING', pick=pick, end=end)
+        ends.append(end)
+    return by_pick
+
+
+def search_treadling(domain: Domain, choices: dict[int, list[int]], policy: dict, *,
+                     protected: tuple[tuple[int, int], ...] = ()) -> dict:
     """Exhaustively rank allowed treadling choices without editing any WIF bytes."""
     if not 1 <= len(choices) <= MAX_SEARCH_PICKS:
         raise Rejected('INVALID_SEARCH_SIZE', max_picks=MAX_SEARCH_PICKS)
@@ -427,6 +441,7 @@ def search_treadling(domain: Domain, choices: dict[int, list[int]], policy: dict
             if not 1 <= treadle <= domain.treadles:
                 raise Rejected('INVALID_TREADLE', pick=pick, treadle=treadle, allowed=[1, domain.treadles])
 
+    protected_ends = _protected_ends(domain, protected)
     rows = _treadle_rows(domain)
     base = [rows[treadle - 1] for treadle in domain.treadling]
     passing = []
@@ -436,10 +451,19 @@ def search_treadling(domain: Domain, choices: dict[int, list[int]], policy: dict
         edits = {pick: treadle for pick, treadle in zip(picks, assignments) if domain.treadling[pick - 1] != treadle}
         matrix = base.copy()
         changed_cells = 0
+        changed_crossings = []
         for pick, treadle in edits.items():
             row = rows[treadle - 1]
-            changed_cells += sum(old != new for old, new in zip(base[pick - 1], row))
+            original_row = base[pick - 1]
+            changed_cells += sum(old != new for old, new in zip(original_row, row))
+            changed_crossings.extend(
+                {'pick': pick, 'end': end, 'before': original_row[end - 1], 'after': row[end - 1]}
+                for end in protected_ends.get(pick, ()) if original_row[end - 1] != row[end - 1]
+            )
             matrix[pick - 1] = row
+        if changed_crossings:
+            rejected.append({'edits': edits, 'reason': 'protected_crossing_changed', 'crossings': changed_crossings})
+            continue
         outcome = _search_result(matrix, policy, line_cache)
         if 'first_violation' in outcome:
             rejected.append({'edits': edits, **outcome})

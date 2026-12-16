@@ -66,7 +66,11 @@ def parser():
     cut_guide.add_argument("--ref", metavar="REV", required=True)
     cut_guide.add_argument("--gap-mm", metavar="G", required=True, type=normalize_gap,
                            help="total gap in mm, applied as half to each facing edge")
-    for command in (init, scale, move, split, reassign, validate, commit, export, cut_guide):
+    strip_guide = commands.add_parser("export-strip-cut-guide", help="export a verified SVG guide for a committed three-strip panel")
+    strip_guide.add_argument("--ref", metavar="REV", required=True)
+    strip_guide.add_argument("--seam-gap", action="append", metavar="SEAM=MM", required=True,
+                             help="total gap in mm, supplied once for each seam")
+    for command in (init, scale, move, split, reassign, validate, commit, export, cut_guide, strip_guide):
         command.add_argument("--operation-id", required=True)
     pdf = commands.add_parser("inspect-pdf", help="read selected straight vector paths in a PDF without a project store")
     pdf.add_argument("--pdf", type=Path, required=True)
@@ -119,6 +123,16 @@ def limits(values):
     return result
 
 
+def seam_gaps(values):
+    result = {}
+    for raw in values:
+        seam, separator, gap = raw.partition("=")
+        if not separator or not identifier(seam) or seam in result:
+            raise ContractError("INVALID_CUT_GAP", "Enter unique seam gaps as SEAM=MM.", value=raw)
+        result[seam] = normalize_gap(gap)
+    return dict(sorted(result.items()))
+
+
 def execute(args):
     values = vars(args).copy()
     command = values.pop("command").replace("-", "_")
@@ -139,6 +153,8 @@ def execute(args):
     operation_id = values.pop("operation_id")
     if command == "init":
         values["model"] = read_model(values["model"])
+    if command == "export_strip_cut_guide":
+        values["gap_mm_by_seam"] = seam_gaps(values.pop("seam_gap"))
     for field in ("x", "factor"):
         if field in values and not finite(values[field]):
             raise ContractError("INVALID_REQUEST", f"{field} must be finite.")
