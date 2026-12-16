@@ -22,6 +22,11 @@ def replay(directory, request):
         raise Rejected("COMPARISON_OUTPUT_EXISTS", "Use a new directory or retry a completed comparison")
     try:
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        if not isinstance(receipt, dict):
+            raise ValueError("Expected a JSON object")
+        receipt_sha = receipt.pop("receipt_sha256")
+        if digest(canonical(receipt).encode("utf-8")) != receipt_sha:
+            raise ValueError("Saved request or result differs from its checksum")
         stored_request, result = receipt["request"], receipt["result"]
         if stored_request != request or result["comparison_id"] != identifier("fontfit", request):
             raise Rejected("COMPARISON_OUTPUT_CONFLICT", "This directory belongs to another comparison request")
@@ -44,8 +49,9 @@ def replay(directory, request):
                                candidate=index)
     except Rejected:
         raise
-    except (KeyError, TypeError, ValueError, OSError) as exc:
-        raise Rejected("INVALID_COMPARISON_RECEIPT", "The saved comparison receipt is unreadable") from exc
+    except (KeyError, TypeError, ValueError, OSError, RecursionError) as exc:
+        raise Rejected("INVALID_COMPARISON_RECEIPT",
+                       "The saved comparison receipt is invalid or failed its checksum. Use a fresh output directory") from exc
     return result
 
 
@@ -90,9 +96,11 @@ def compare_font_sizes(store, revision, field, sizes, directory):
         with path.open("xb") as stream:
             stream.write(pdf)
     # Publish the receipt last so readers cannot replay a half-written comparison.
+    receipt = {"request": request, "result": result}
+    receipt["receipt_sha256"] = digest(canonical(receipt).encode("utf-8"))
     scratch = out / ".comparison.json.tmp"
     with scratch.open("x", encoding="utf-8") as stream:
-        stream.write(canonical({"request": request, "result": result}) + "\n")
+        stream.write(canonical(receipt) + "\n")
     scratch.replace(out / RESULT_FILE)
     return result
 

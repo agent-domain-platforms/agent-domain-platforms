@@ -89,7 +89,7 @@ Read `result.candidates` in request order. At 5 mm the line exceeds the safe are
 
 The command keeps the current candidate and confirmed revision in place. Its `comparison.json` and PDF proofs are stored in a directory separate from the job and carry `commit_eligible: false`. To apply a size, inspect the active revision, use `patch`, then `export` and `validate` through the job. Commit only if the job's validation passes and confirmation is requested. The command checks the supplied sizes for this profile and measures digital PDF output. It does not search unrequested sizes or certify physical print.
 
-After a lost response, repeat the same request with the same completed output directory. The command verifies the saved PDFs and returns the receipt. A different request or a missing or changed proof is rejected. For an incomplete directory, use a fresh output path.
+After a lost response, repeat the same request with the same completed output directory. Replay checks the SHA-256 of the complete saved request and result and the bytes of every retained PDF, then returns the saved result without rendering again. An unreadable or changed receipt, including one from an earlier development build without a checksum, returns `INVALID_COMPARISON_RECEIPT`. Different requests and damaged PDFs still return `COMPARISON_OUTPUT_CONFLICT` and `COMPARISON_PROOF_MISMATCH` respectively. To recover from a rejected or incomplete output, keep it for inspection and run the comparison in a fresh output directory. The checksum covers accidental changes. Anyone who can rewrite the receipt can also replace its checksum.
 
 ## Alpha.4 CLI examples
 

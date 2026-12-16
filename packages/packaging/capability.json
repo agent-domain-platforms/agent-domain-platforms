@@ -37,7 +37,7 @@
       "outcomes": "Candidate rows follow request order and report pass, fail, or unknown with issues. A successful command may have no passing candidate.",
       "preserved": "The job remains read-only. Each size is evaluated with the same source, anchor, and ApprovalSpec.",
       "evidence": "The output directory contains a comparison receipt and PDFs only for passing rows. Their hashes and the base source and spec hashes are reported. commit_eligible is false.",
-      "replay": "The same request and completed output directory return the saved comparison after checking its PDFs. A changed request or evidence is rejected."
+      "replay": "The same request and completed output directory return the saved result after checking the SHA-256 of the saved request and result and each retained PDF. The local checksum detects accidental edits and can be replaced by anyone with write access."
     },
     "quiet_zone": {
       "contract": "ean13-pdf-quiet-zone-v1",
@@ -79,6 +79,7 @@
     "STALE_VALIDATION": "Validate the active revision and its exact artifact, then commit with the returned validation ID.",
     "COMPARISON_OUTPUT_EXISTS": "Replay a completed comparison or choose a new output directory for an incomplete one.",
     "COMPARISON_OUTPUT_CONFLICT": "Reuse the same completed request or choose a new output directory.",
+    "INVALID_COMPARISON_RECEIPT": "The saved comparison receipt is unreadable or lacks a valid checksum. Keep it and run the comparison in a fresh output directory.",
     "COMPARISON_PROOF_MISMATCH": "A retained comparison PDF is missing or changed. Keep the existing directory and repeat the comparison in a fresh one.",
     "OPERATION_CONFLICT": "Read the original receipt. Use a new operation ID for a different payload."
   },

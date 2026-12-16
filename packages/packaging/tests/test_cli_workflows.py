@@ -273,6 +273,37 @@ class PackagingCLIWorkflows(unittest.TestCase):
         self.assertEqual({item.name: (item.read_bytes(), item.stat().st_mtime_ns) for item in out.iterdir()}, saved)
         self.reject("COMPARISON_OUTPUT_CONFLICT", *args, "--font-size-mm", 4.25)
         self.reject("INVALID_ARGUMENT", *args, "--font-size-mm", 5, "--font-size-mm", 5.0)
+
+        receipt_path = out / "comparison.json"
+        original_receipt = receipt_path.read_bytes()
+        for row, key in ((0, "issues"), (2, "candidate_svg_sha256"), (2, "pdf_observations")):
+            with self.subTest(missing_comparison_field=key):
+                receipt = json.loads(original_receipt)
+                del receipt["result"]["candidates"][row][key]
+                changed = json.dumps(receipt).encode("utf-8")
+                receipt_path.write_bytes(changed)
+                self.reject("INVALID_COMPARISON_RECEIPT", *args, *sizes)
+                self.assertEqual(receipt_path.read_bytes(), changed)
+        receipt = json.loads(original_receipt)
+        receipt["result"]["anchor_mm"][0] += 1
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        self.reject("INVALID_COMPARISON_RECEIPT", *args, *sizes)
+        receipt = json.loads(original_receipt)
+        receipt["result"]["candidates"][2].update(status="fail", pdf=None)
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        self.reject("INVALID_COMPARISON_RECEIPT", *args, *sizes)
+        receipt_path.write_bytes(original_receipt)
+        self.assertEqual(self.success(*args, *sizes), result)
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), proof["sha256"])
+
+        no_proofs = self.work / "no-proofs"
+        no_pass = (*args[:-1], no_proofs, "--font-size-mm", 4, "--font-size-mm", 100_000_000)
+        no_pass_result = self.success(*no_pass)
+        self.assertEqual([row["status"] for row in no_pass_result["candidates"]], ["fail", "unknown"])
+        self.assertEqual(no_pass_result["candidates"][1]["issues"][0]["code"], "FONT_SIZE_UNVERIFIABLE")
+        self.assertEqual(self.success(*no_pass), no_pass_result)
+        self.assertEqual(list(no_proofs.iterdir()), [no_proofs / "comparison.json"])
+
         self.assertEqual(self.success("status"), status_before)
         self.assertEqual({item.relative_to(self.state): item.read_bytes()
                           for item in self.state.rglob("*") if item.is_file()}, before)
