@@ -1,0 +1,9 @@
+{
+  "units": "eighth-inch",
+  "target": {"basis": "finished", "width": 96, "height": 96, "seam_allowance": 2},
+  "blocks": [
+    {"id": "short-both", "width": 84, "height": 88},
+    {"id": "short-width", "width": 88, "height": 100},
+    {"id": "exact", "width": 100, "height": 100}
+  ]
+}

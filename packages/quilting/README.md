@@ -34,6 +34,18 @@ The last two arguments are usable widths in integer eighth-inches. For 20 cuts m
 
 The calculation derives cuts from the specified size's grid and fabric. Each piece group uses its own strips in the declared direction. The command reads the JSON and prints a report. You can repeat it with the same inputs without a store or operation ID. Use `audit` separately to check the pattern's published tables. The comparison assumes one continuous usable width per scenario and excludes rotation, nesting, offcut reuse, and physical fabric behavior.
 
+## Check measured block dimensions
+
+Run this read-only check with the CLI built from this checkout. The pinned Alpha 9 wheel predates this command.
+
+```sh
+adp-quilting check-trim examples/trim-measurements.json
+```
+
+Use integer eighth-inches throughout. Set `target.basis` to `finished` and provide `width`, `height`, and the per-edge `seam_allowance`. The command adds that allowance once on each opposing edge. For `basis: "trim"`, give the seam-inclusive width and height and omit the allowance. List each measured block once with a unique ID and both axes.
+
+The sample's 12-inch finished target and ¼-inch allowance give a 12½-inch trim target. A block measured at 10½ × 11 inches has shortfalls of 2 and 1½ inches. The report returns `measured` and `shortfall` per axis. A zero shortfall means the measurement equals or exceeds the target on that axis. Exit code 0 means the comparison ran. Ambiguous or invalid inputs return a JSON error with exit code 2. The check uses dimensions only. It leaves the input and stored revisions untouched.
+
 ## Resize one size, then export
 
 This shell example uses a new local SQLite file. Each receipt supplies a reference to the next command. A file argument of `-` reads UTF-8 JSON from stdin.

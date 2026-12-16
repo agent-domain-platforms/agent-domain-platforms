@@ -11,6 +11,7 @@ from .audit import audit, verify_export
 from .contract import QuiltError, parse_json
 from .pdf_review import MAX_PDF_BYTES, review_pdf
 from .store import QuiltStore
+from .trim import check_trim
 from .widths import compare_fabric_widths
 
 
@@ -25,6 +26,7 @@ def parser():
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities", help="show the installed capability card")
     commands.add_parser("audit", help="recompute and compare the three tables").add_argument("pattern")
+    commands.add_parser("check-trim", help="compare measured block dimensions with a trim target").add_argument("measurements")
     compare = commands.add_parser("compare-fabric-widths", help="compare two usable fabric widths without writing state")
     compare.add_argument("pattern")
     compare.add_argument("size_id")
@@ -74,6 +76,8 @@ def dispatch(args):
         return parse_json(files("adp_quilting").joinpath("capabilities.json").read_text(encoding="utf-8"))
     if command == "audit":
         return audit(read_json(args.pattern))
+    if command == "check-trim":
+        return check_trim(read_json(args.measurements))
     if command == "compare-fabric-widths":
         options["pattern"] = read_json(options["pattern"])
         return compare_fabric_widths(**options)
