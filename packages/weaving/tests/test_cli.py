@@ -96,6 +96,45 @@ class WeavingCliTests(unittest.TestCase):
     def verify(self, identifier, reference, *flags):
         return self.operation("verify", identifier, "--ref", reference, *flags)["result"]
 
+    def test_inspect_rejection_hash_covers_only_a_complete_input_read(self):
+        valid = [(self.source, 4), (EIGHT_SHAFT.read_bytes(), 8)]
+        for raw, shafts in valid:
+            with self.subTest(shafts=shafts):
+                self.source_path.write_bytes(raw)
+                result = self.cli("inspect", "--input", self.source_path)["result"]
+                self.assertEqual(result["profile"], f"preserving-{shafts}shaft-v0.1")
+                self.assertEqual(result["sha256"], hashlib.sha256(raw).hexdigest())
+
+        limit = 1024 * 1024
+        max_size_comment = b";" + b"x" * (limit - 1)
+        for raw, code in (
+            (b"", "WIF_HEADER_REQUIRED"),
+            (self.source.replace(b"Shafts=4", b"Shafts=6", 1), "UNSUPPORTED_SHAFT_COUNT"),
+            (b"[WIF\n", "MALFORMED_SECTION"),
+            (max_size_comment, "WIF_HEADER_REQUIRED"),
+        ):
+            with self.subTest(code=code, byte_count=len(raw)):
+                self.source_path.write_bytes(raw)
+                response = self.cli("inspect", "--input", self.source_path, error=code)
+                self.assertEqual(response["error"]["details"]["input_sha256"], hashlib.sha256(raw).hexdigest())
+                self.assertEqual(self.source_path.read_bytes(), raw)
+
+        self.source_path.write_bytes(max_size_comment + b"x")
+        oversize = self.cli("inspect", "--input", self.source_path, error="INPUT_SIZE_LIMIT")
+        unread = self.cli("inspect", "--input", self.sandbox / "absent.wif", error="FILE_IO_ERROR")
+        for response in (oversize, unread):
+            self.assertNotIn("input_sha256", response["error"]["details"])
+        self.assertFalse(self.state.exists())
+
+        self.source_path.write_bytes(b"")
+        invalid_import = self.operation("import", "empty-source", "--input", self.source_path, error="WIF_HEADER_REQUIRED")
+        invalid_compare = self.cli("compare-edits", "--original", self.source_path, "--exported", self.source_path,
+                                   "--allowed-edits", "[]", error="WIF_HEADER_REQUIRED")
+        missing_ref = self.cli("inspect", "--ref", "absent", error="REF_NOT_FOUND")
+        for response in (invalid_import, invalid_compare, missing_ref):
+            self.assertNotIn("input_sha256", response["error"]["details"])
+        self.assertEqual(self.source_path.read_bytes(), b"")
+
     def test_color_range_allows_boundary_spacing_but_rejects_split_digits(self):
         original = self.cli("inspect", "--input", self.source_path)["result"]["domain"]
         good = self.source.replace(b"Range=0,255", b"Range=0\t, \t255\t; range comment")
@@ -128,7 +167,10 @@ class WeavingCliTests(unittest.TestCase):
             with self.subTest(axis=axis, default="absent"):
                 self.source_path.write_bytes(sparse_without_default)
                 error = self.cli("inspect", "--input", self.source_path, error="MISSING_FIELD")["error"]
-                self.assertEqual(error["details"], {"section": axis.upper(), "key": "color", "kind": "invalid"})
+                self.assertEqual(error["details"], {
+                    "section": axis.upper(), "key": "color", "kind": "invalid",
+                    "input_sha256": hashlib.sha256(sparse_without_default).hexdigest(),
+                })
             with self.subTest(axis=axis, default=default):
                 self.source_path.write_bytes(sparse_without_default.replace(header, header + f"Color={default}\n".encode()))
                 result = self.cli("inspect", "--input", self.source_path)["result"]
@@ -154,7 +196,10 @@ class WeavingCliTests(unittest.TestCase):
         self.assertNotEqual(without_developers, source)
         self.source_path.write_bytes(without_developers)
         error = self.cli("inspect", "--input", self.source_path, error="MISSING_FIELD")["error"]
-        self.assertEqual(error["details"], {"section": "WIF", "key": "developers", "kind": "invalid"})
+        self.assertEqual(error["details"], {
+            "section": "WIF", "key": "developers", "kind": "invalid",
+            "input_sha256": hashlib.sha256(without_developers).hexdigest(),
+        })
 
     def test_rethread_help_with_redirected_cp949_output(self):
         process = subprocess.run(

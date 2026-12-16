@@ -83,6 +83,8 @@ Read the [capability card](src/agent_domain_weaving/capability.json) or run `adp
 
 State lives in a local SQLite workspace selected by `--state`. Operations that store or export data require an `--operation-id`. Repeating the same arguments returns the recorded result or attempts to resume a pending export. Reusing an ID for a different request produces a conflict. Operation IDs have workspace scope. If source bytes may change, pass the inspected hash to `import --sha256`.
 
+In the development checkout, `inspect --input` returns `error.details.input_sha256` when it reads the whole file within the 1 MiB limit and WIF validation rejects it. The digest covers the bytes just read, including an empty file. File read and size-limit errors omit this field. Keep the relative path alongside the digest when handing off results for files with the same name.
+
 `rethread` and `patch` accept the current head revision or any candidate based on that head. Each returns a candidate `ref` that the next command can use. The result and its operation receipt identify the exact predecessor as `input_ref` and the committed base as `parent_revision`. Candidate creation leaves the head unchanged. In a result, `changes` lists the edited tokens as `{section, index, before, after}` and `changed_cells` describes drawdown differences from that command's input. Alpha 1 workspaces open with the same references. Replayed Alpha 1 receipts keep their original fields, which omit `input_ref` and `changes`.
 
 | Result or error | Recovery |

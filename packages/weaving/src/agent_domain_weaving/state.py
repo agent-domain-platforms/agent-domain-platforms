@@ -53,7 +53,11 @@ def source_bytes(path: str) -> bytes:
 
 def preflight(path: str) -> dict:
     raw = source_bytes(path)
-    loaded = wif.load(raw)
+    try:
+        loaded = wif.load(raw)
+    except wif.Rejected as error:
+        error.details["input_sha256"] = wif.sha(raw)
+        raise
     return {"profile": loaded.domain.profile, "sha256": wif.sha(raw), "domain": asdict(loaded.domain),
             "diagnostics": loaded.diagnostics}
 

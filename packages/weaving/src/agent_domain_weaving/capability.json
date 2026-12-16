@@ -73,7 +73,15 @@
   },
   "commands": {
     "capabilities": {"flags": [], "effects": "describe the versioned CLI without opening a workspace"},
-    "inspect": {"one_of": ["--input PATH", "--ref REF", "--draft DRAFT_ID"], "effects": "read input support without state, a stored revision or candidate, or current head"},
+    "inspect": {
+      "one_of": ["--input PATH", "--ref REF", "--draft DRAFT_ID"],
+      "effects": "read input support without state, a stored revision or candidate, or current head",
+      "input_rejection_sha256": {
+        "release_status": "development checkout only",
+        "json_pointer": "/error/details/input_sha256",
+        "condition": "inspect --input completely reads a file of at most 1 MiB and WIF validation rejects it"
+      }
+    },
     "compare-edits": {
       "release_status": "development checkout only",
       "required": ["--original PATH", "--exported PATH", "--allowed-edits JSON"],
