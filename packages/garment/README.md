@@ -6,7 +6,7 @@ The restricted FreeSewing Sandy profile supports a 40 or 50 mm finished waistban
 
 This source checkout also contains the unreleased `diagnose-scale` command for Sandy SVG exports. Use a source checkout or an archive built from this source to try it.
 
-Node.js **22+** is required. Python, an AI provider and a hosted service are not required. Eight direct FreeSewing dependencies remain pinned to **4.10.2**. The interface is a JSON CLI; `--help` returns the same capability card as `capability`. See [capability.json](capability.json).
+Node.js **22+** is required. Python, an AI provider and a hosted service are not required. Eight direct FreeSewing dependencies remain pinned to **4.10.2**. The source candidate also pins the Saxes XML parser to 6.0.0. The `--help` option and `capability` command return the same JSON card. See [capability.json](capability.json).
 
 ## Install the published package
 
@@ -101,7 +101,7 @@ node ./bin/adp-garment.mjs diagnose-scale --svg ./out-height-50/pattern.svg --st
 
 Read `result.status` even when `ok` is `true`. The command expects the Sandy export's `scalebox metric` path to measure 100 × 50 mm. A supported marked rectangle returns `pass` or `mismatch` with `measured_mm`. The report includes the explicit `viewport_mm`, `view_box`, path spans in `metric_box_user_units`, and `units_per_mm`. For each axis, divide the `viewBox` span by the viewport length in mm, then divide the path span by that ratio. Doubling both `viewBox` spans while retaining the original viewport changes the reported size to 50 × 25 mm. The 0.000001 mm comparison tolerance covers numeric calculation.
 
-`indeterminate` carries a `reason` and leaves `measured_mm` null when the reference is missing or ambiguous, or the geometry uses unsupported units, aspect ratios, paths or transforms. The command reads the Sandy UTF-8 SVG subset with an explicit mm viewport, an axis-aligned metric path, and optional translations. It measures document geometry from SVG attributes. Physical projection, printer scaling, CSS rendering, and fit require separate checks.
+`indeterminate` carries a `reason` and leaves `measured_mm` null when the reference is missing or ambiguous, or the geometry uses unsupported units, aspect ratios, paths or transforms. The command reads the Sandy UTF-8 SVG subset with an explicit mm viewport, an axis-aligned metric path, and optional translations. It resolves SVG namespaces and XML character references when identifying the metric path. Malformed XML and DTDs produce `INVALID_SVG`. Reading the SVG requires no external resources. Physical projection, printer scaling, CSS rendering, and fit require separate checks.
 
 `reference.matches_export` is a byte-hash comparison with the selected committed SVG. An edited file may still pass the scale check. Command errors such as an unreadable file, invalid XML, or an invalid committed reference use the regular nonzero error envelope. The diagnostic never writes the SVG or state and accepts no operation ID. A repeated call reads the current bytes again.
 

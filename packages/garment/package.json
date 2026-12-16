@@ -18,6 +18,7 @@
     "@freesewing/plugin-theme": "4.10.2",
     "@freesewing/plugin-transform": "4.10.2",
     "@freesewing/sandy": "4.10.2",
-    "@freesewing/snapseries": "4.10.2"
+    "@freesewing/snapseries": "4.10.2",
+    "saxes": "6.0.0"
   }
 }

@@ -6,6 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { diagnoseScale } from '../src/svg-scale.mjs';
 
 const cli = resolve(process.env.ADP_GARMENT_CLI || fileURLToPath(new URL('../bin/adp-garment.mjs', import.meta.url)));
 const fixture = fileURLToPath(new URL('./fixtures/sandy-synthetic.json', import.meta.url));
@@ -95,4 +96,28 @@ test('Sandy SVG scale diagnosis measures exported and altered files without chan
   } finally {
     writeFileSync(join(dir, 'scale-evidence.json'), JSON.stringify({ commands, cases }, null, 2) + '\n', { flag: 'wx' });
   }
+});
+
+test('Sandy metric markers follow XML namespaces and character references', () => {
+  const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:s="http://www.w3.org/2000/svg"
+    width="200mm" height="100mm" viewBox="0 0 200 100">${body}</svg>`;
+  const measure = body => diagnoseScale(Buffer.from(svg(body)));
+  const marker = '<path id="metric" class="scalebox metric" d="M 0,0 L 100,0 L 100,50 L 0,50 Z"/>';
+  const second = marker.replace('id="metric"', 'id="second"');
+  const qualified = second.replace('<path', '<s:path');
+  const escaped = second.replace('scalebox metric', 'scalebox&#32;metric');
+  assert.equal(measure(marker + qualified).reason, 'metric_box_ambiguous');
+  assert.equal(measure(marker + escaped).reason, 'metric_box_ambiguous');
+  assert.deepEqual(measure(escaped).measured_mm, [100, 50]);
+  assert.deepEqual(measure(qualified).measured_mm, [100, 50]);
+  assert.equal(measure(marker + `<g xmlns:s="urn:foreign">${qualified}</g>`).status, 'pass');
+  assert.equal(measure(`<g xmlns:s="urn:foreign">${qualified}</g>`).reason, 'metric_box_missing');
+  assert.equal(measure(marker + '<title>Front &amp; Back</title><style><![CDATA[/* & < > */]]></style>').status, 'pass');
+
+  for (const fragment of ['<title>Front & Back</title>', '<title>Skirt&nbsp;A</title>',
+    '<title>A\u0000B</title>', '<skirt:name>test</skirt:name>']) {
+    assert.throws(() => measure(marker + fragment), { code: 'INVALID_SVG' });
+  }
+  const dtd = '<!DOCTYPE svg SYSTEM "https://example.invalid/sandy.dtd">';
+  assert.throws(() => diagnoseScale(Buffer.from(dtd + svg(marker))), { code: 'INVALID_SVG' });
 });

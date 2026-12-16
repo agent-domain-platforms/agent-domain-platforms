@@ -96,7 +96,7 @@
       "result_fields": ["status", "reason", "expected_mm", "measured_mm", "viewport_mm", "view_box", "units_per_mm", "metric_box_user_units", "tolerance_mm", "svg_sha256", "reference"],
       "result_statuses": ["pass", "mismatch", "indeterminate"],
       "status_rule": "Read result.status. A mismatch or indeterminate diagnosis still returns ok:true. A command or input error returns ok:false.",
-      "supported_svg": "UTF-8 Sandy export SVG with explicit positive mm width and height, matching viewBox aspect ratio, and one axis-aligned path with classes scalebox and metric. The path and its ancestors allow translation only and no inline style.",
+      "supported_svg": "Well-formed UTF-8 Sandy export SVG with explicit positive mm width and height, matching viewBox aspect ratio, and one axis-aligned SVG-namespace path with classes scalebox and metric. Class names use decoded XML attributes. The path and its ancestors allow translation only and no inline style. DTDs are rejected and external resources are never loaded.",
       "expected_mm": [100, 50],
       "calculation": "units_per_mm = viewBox span / viewport mm. measured_mm = metric path span / units_per_mm for each axis.",
       "reference": "Null without state. Otherwise includes revision_id, artifact_id and matches_export, which compares SVG bytes to the recorded export of that committed revision.",
@@ -213,7 +213,8 @@
     "@freesewing/plugin-theme": "4.10.2",
     "@freesewing/plugin-transform": "4.10.2",
     "@freesewing/sandy": "4.10.2",
-    "@freesewing/snapseries": "4.10.2"
+    "@freesewing/snapseries": "4.10.2",
+    "saxes": "6.0.0"
   },
   "discovery_evidence": {
     "date_kst": "2026-12-10",

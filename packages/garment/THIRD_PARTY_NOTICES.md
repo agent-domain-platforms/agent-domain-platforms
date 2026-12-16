@@ -53,6 +53,10 @@ SOFTWARE.
 
 ```
 
+## SVG XML reader
+
+The source candidate uses `saxes` 6.0.0 (ISC) by Louis-Dominique Dubeau. The npm package declares ISC in `package.json` and identifies its upstream repository at https://github.com/lddubeau/saxes. Its transitive dependency `xmlchars` 2.2.0 (MIT) ships an MIT LICENSE credited to Louis-Dominique Dubeau and contributors. Both versions and licenses were checked against the npm archives on 2026-12-16. The package installs these dependencies separately.
+
 ## Other transitive dependencies
 
 | Package | Version | License and evidence | Author/upstream |

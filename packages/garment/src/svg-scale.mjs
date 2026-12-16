@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-import { DomainError, requireThat, sha256 } from './contracts.mjs';
+import { SaxesParser } from 'saxes';
+import { DomainError, sha256 } from './contracts.mjs';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const EXPECTED_MM = [100, 50];
@@ -12,60 +13,34 @@ const viewport = new RegExp(`^${[1, 2, 3, 4].map(() => `(${number})`).join(separ
 const translation = new RegExp(`^translate\\(\\s*${number}(?:${separator}${number})?\\s*\\)$`);
 const rectangle = new RegExp(`^M\\s*${pair}${`\\s*L\\s*${pair}`.repeat(3)}(?:\\s*L\\s*${pair})?\\s*[Zz]$`);
 
-function checkXml(condition) {
-  requireThat(condition, 'INVALID_SVG', 'Expected a well-formed Sandy SVG without DTDs.');
-}
-
-// Scan the exported XML subset without rendering, entity resolution, or external resources.
-// Only the root, tagged paths and their ancestry are needed for the measurement.
 function readMetricPaths(xml) {
-  const tag = /<(\/?)([A-Za-z_][\w.:-]*)((?:\s+[A-Za-z_][\w.:-]*\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*(\/?)>/y;
-  const attribute = /([A-Za-z_][\w.:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  const parser = new SaxesParser({ xmlns: true });
   const stack = [], paths = [];
-  let root, cursor = 0;
-  while (cursor < xml.length) {
-    const next = xml.indexOf('<', cursor);
-    if (stack.length === 0) checkXml(!xml.slice(cursor, next < 0 ? undefined : next).trim());
-    if (next < 0) break;
-    cursor = next;
-    const special = xml.startsWith('<!--', cursor) ? ['-->', 4]
-      : xml.startsWith('<![CDATA[', cursor) ? [']]>', 9]
-        : xml.startsWith('<?', cursor) ? ['?>', 2] : null;
-    if (special) {
-      const [endMark, prefixLength] = special;
-      checkXml(prefixLength !== 9 || stack.length > 0);
-      const end = xml.indexOf(endMark, cursor + prefixLength);
-      checkXml(end >= 0);
-      cursor = end + endMark.length;
-      continue;
+  let root;
+  parser.on('error', () => { throw new DomainError('INVALID_SVG', 'The Sandy SVG is not well-formed XML.'); });
+  parser.on('doctype', () => { throw new DomainError('INVALID_SVG', 'SVG document type declarations are unsupported.'); });
+  parser.on('xmldecl', ({ encoding }) => {
+    if (encoding && encoding.toLowerCase() !== 'utf-8') {
+      throw new DomainError('INVALID_SVG', 'The Sandy SVG must declare UTF-8 when specifying an encoding.');
     }
-    tag.lastIndex = cursor;
-    const match = tag.exec(xml);
-    checkXml(match);
-    const [, closing, name, rawAttrs, selfClosing] = match;
-    cursor = tag.lastIndex;
-    if (closing) {
-      checkXml(!rawAttrs && !selfClosing && stack.pop()?.name === name);
-      continue;
-    }
+  });
+  // Use resolved element namespaces and decoded, unqualified SVG attributes.
+  // The parser only reads markup. It does not load resources or execute styles or scripts.
+  parser.on('opentag', ({ local: name, uri: ns, attributes }) => {
     const attrs = Object.create(null);
-    for (const [, key, doubleQuoted, singleQuoted] of rawAttrs.matchAll(attribute)) {
-      checkXml(!Object.hasOwn(attrs, key));
-      attrs[key] = doubleQuoted ?? singleQuoted;
+    for (const attr of Object.values(attributes)) {
+      if (!attr.uri) attrs[attr.local] = attr.value;
     }
-    const ns = attrs.xmlns ?? stack.at(-1)?.ns;
     const node = { name, attrs, ns };
-    if (stack.length === 0) {
-      checkXml(!root);
-      root = node;
-    }
+    if (stack.length === 0) root = node;
     if (ns === SVG_NS && name === 'path') {
-      const classes = attrs.class?.split(/\s+/) ?? [];
+      const classes = attrs.class?.split(/[\t\n\f\r ]+/) ?? [];
       if (classes.includes('scalebox') && classes.includes('metric')) paths.push([...stack, node]);
     }
-    if (!selfClosing) stack.push(node);
-  }
-  checkXml(root && stack.length === 0);
+    stack.push(node);
+  });
+  parser.on('closetag', () => stack.pop());
+  parser.write(xml).close();
   return { root, paths };
 }
 
