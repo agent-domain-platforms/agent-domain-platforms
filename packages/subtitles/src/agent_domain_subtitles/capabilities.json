@@ -29,7 +29,8 @@
     "network_or_credentials_required_at_runtime": false
   },
   "inputs": {
-    "tracks": {"format": "SRT", "encoding": "UTF-8, optional BOM", "languages": ["ko", "en"]},
+    "tracks": {"format": "SRT", "encoding": "UTF-8, optional BOM", "languages": ["ko", "en"],
+      "cue_separation": "Use a blank line between cues. New input with a cue number, SRT timestamp line, and following text within one payload is rejected as ambiguous."},
     "cuts": {"min_count": 1, "coordinates": "sorted nonoverlapping half-open source milliseconds"},
     "boundary_decisions": {"key": "language:source-cue-number", "values": ["keep", "drop"]},
     "edl": {"profile": "premiere-cmx3600-video-25-ndf-v1", "encoding": "UTF-8, optional BOM",

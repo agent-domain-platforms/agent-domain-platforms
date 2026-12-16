@@ -11,6 +11,7 @@ LANGUAGES = ("ko", "en")
 PROFILE = "ko-en-srt-deletion-v1"
 STAMP = r"[0-9]{2}:[0-5][0-9]:[0-5][0-9],[0-9]{3}"
 TIME_LINE = re.compile(rf"({STAMP}) --> ({STAMP})")
+CUE_NUMBER = re.compile(r"[1-9][0-9]{0,8}")
 MAX_END_MS = 360_000_000
 
 
@@ -45,7 +46,7 @@ def _stamp(milliseconds):
     return f"{hours:02}:{minutes:02}:{seconds:02},{millis:03}"
 
 
-def parse_srt(text, language, *, allow_empty=False):
+def parse_srt(text, language, *, allow_empty=False, check_separators=True):
     """Return SRT cues with verbatim payload lines and integer milliseconds."""
     text = text.removeprefix("\ufeff").replace("\r\n", "\n")
     if "\r" in text or "\x00" in text:
@@ -60,7 +61,7 @@ def parse_srt(text, language, *, allow_empty=False):
     for block, entry in enumerate(re.split(r"\n{2,}", text), 1):
         lines = entry.split("\n")
         timing = TIME_LINE.fullmatch(lines[1]) if len(lines) >= 3 else None
-        if not timing or not re.fullmatch(r"[1-9][0-9]{0,8}", lines[0]):
+        if not timing or not CUE_NUMBER.fullmatch(lines[0]):
             raise ReviewError("INVALID_SRT", "Expected cue number, timestamps and text",
                               language=language, block=block)
         number = int(lines[0])
@@ -70,6 +71,12 @@ def parse_srt(text, language, *, allow_empty=False):
                               language=language, block=block)
         if any(not line.strip() for line in lines[2:]):
             raise ReviewError("INVALID_SRT", "Blank payload line", language=language, block=block)
+        if check_separators:
+            for index in range(2, len(lines) - 2):
+                if CUE_NUMBER.fullmatch(lines[index]) and TIME_LINE.fullmatch(lines[index + 1]):
+                    raise ReviewError("INVALID_SRT", "Possible embedded cue. Check for a missing blank line between cues",
+                                      language=language, block=block, line_in_block=index + 1,
+                                      suspected_cue_number=int(lines[index]))
         numbers.add(number)
         previous_start = start
         cues.append({"number": number, "start_ms": start, "end_ms": end, "lines": lines[2:]})
@@ -219,8 +226,10 @@ def check_bundle(data, report):
             if json.loads(archive.read("review.json")) != report:
                 raise ReviewError("INVALID_BUNDLE", "Review table differs from the revision")
             for language in LANGUAGES:
+                # Archived revisions can contain payload accepted before input separator checks.
+                # Compare that payload verbatim with the committed rows.
                 cues = parse_srt(archive.read(f"{language}.srt").decode("utf-8"), language,
-                                 allow_empty=True)
+                                 allow_empty=True, check_separators=False)
                 if cues != output_cues(report["rows"], language):
                     raise ReviewError("INVALID_BUNDLE", "Subtitle text or timing differs",
                                       language=language)

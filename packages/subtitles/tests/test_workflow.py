@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from agent_domain_subtitles.cli import main
+from agent_domain_subtitles.recut import parse_srt
 
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
@@ -342,6 +343,50 @@ def test_reject_invalid_srt_without_initializing_source(cli, tmp_path):
     cli("status", error="UNKNOWN_WORKSPACE")
     plan = propose(cli)
     assert cli("status")["source_id"] == plan["source_id"]
+
+
+@pytest.mark.parametrize("language", ["ko", "en"])
+@pytest.mark.parametrize("newline", ["\n", "\r\n"], ids=["LF", "CRLF"])
+def test_missing_blank_line_rejects_without_changing_previous_revision(cli, tmp_path, language, newline):
+    cuts = tmp_path / "cuts.json"
+    cuts.write_text('[{"start_ms":3000,"end_ms":4000}]', encoding="utf-8")
+    tracks = {lang: tmp_path / f"{lang}.srt" for lang in ("ko", "en")}
+    other = "en" if language == "ko" else "ko"
+    tracks[other].write_bytes(b"1\n00:00:00,000 --> 00:00:01,000\nControl\n")
+    first = "11\n00:00:01,000 --> 00:00:02,000\nFirst"
+    second = "12\n00:00:03,000 --> 00:00:04,000\nSecond\n"
+    def encode(text):
+        return text.replace("\n", newline).encode("utf-8-sig")
+    srt = tracks[language]
+    good = encode(first + "\n\n" + second)
+    srt.write_bytes(good)
+    plan = propose(cli, cuts=cuts, **tracks)
+    candidate = plan["candidate_id"]
+    evidence = validate(cli, candidate)
+    revision = commit(cli, candidate, evidence["validation_id"])["revision_id"]
+    out = tmp_path / "previous.zip"
+    artifact = cli("export", "--request-id", "previous", "--revision", revision, "--out", out)
+    original_zip = out.read_bytes()
+    db = tmp_path / "review.db"
+    original_db = db.read_bytes()
+    bad = encode(first + "\n" + second)
+    srt.write_bytes(bad)
+    details = propose(cli, "retry", "--base-revision", revision, cuts=cuts, **tracks, error="INVALID_SRT")
+    assert details == {"language": language, "block": 1, "line_in_block": 4, "suspected_cue_number": 12}
+    assert db.read_bytes() == original_db and srt.read_bytes() == bad
+    assert cli("status")["current_revision"] == revision
+    srt.write_bytes(good)
+    corrected = propose(cli, "retry", "--base-revision", revision, cuts=cuts, **tracks)
+    assert corrected == propose(cli, "retry", "--base-revision", revision, cuts=cuts, **tracks)
+    assert [row["classification"] for row in corrected["rows"] if row["language"] == language] == ["kept", "deleted"]
+    assert cli("verify", "--artifact", artifact["artifact_id"], "--bundle", out)["verified"]
+    assert out.read_bytes() == original_zip
+
+
+@pytest.mark.parametrize("payload", ["12\nText", "00:00:03,000 --> 00:00:04,000\nText"])
+def test_standalone_number_or_timestamp_in_payload_remains_valid(payload):
+    cues = parse_srt(f"11\n00:00:01,000 --> 00:00:02,000\n{payload}\n", "en")
+    assert cues[0]["lines"] == payload.splitlines()
 
 
 def test_adjacent_cuts_and_cue_spanning_multiple_cuts(cli, tmp_path):

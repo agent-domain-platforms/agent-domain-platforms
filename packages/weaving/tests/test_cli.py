@@ -7,6 +7,7 @@ from contextlib import closing
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -587,6 +588,52 @@ class WeavingCliTests(unittest.TestCase):
         self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], committed["ref"])
         self.operation("search", "stale-search", "--ref", ref, "--choices", '{"2":[4]}', *policy, error="STALE_REVISION")
         self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_search_capability_matches_help_and_both_rejection_forms(self):
+        card = self.cli("capabilities", with_state=False)["result"]["commands"]["search"]
+        help_result = subprocess.run([self.entrypoint, "search", "--help"], cwd=self.sandbox,
+                                     capture_output=True, encoding="utf-8", check=True, timeout=30)
+        help_flags = set(re.findall(r"(?m)^[ \t]+(--[a-z-]+)\b", help_result.stdout))
+        declared_flags = {flag.split()[0] for flag in card["required"] + card["optional"]}
+        self.assertTrue(card["operation_id_required"])
+        self.assertEqual(help_flags, declared_flags | {"--operation-id"})
+        protection = card["protected_crossings"]
+        self.assertIn(protection["option"], card["optional"])
+
+        original = self.import_source()
+        branch = self.operation("rethread", "card-thread", "--ref", original["ref"], "--end", 3,
+                                "--shaft", 1)["result"]["ref"]
+        request = ("--ref", branch, "--choices", '{"2":[1,4]}', "--max-float", "3",
+                   "--periodic-ends", "--periodic-picks")
+        ordinary = self.operation("search", "card-float", *request)["result"]
+        guarded = self.operation("search", "card-protected", *request, "--protect", "[[2,4]]")["result"]
+        self.assertEqual(set(ordinary), set(card["result_fields"]))
+        self.assertEqual(set(guarded), set(card["result_fields"] + protection["result_fields_when_nonempty"]))
+        self.assertEqual(ordinary["passing"], guarded["passing"])
+        self.assertEqual(len(ordinary["passing"]), 1)
+        self.assertEqual(set(ordinary["passing"][0]), set(card["passing_fields"]))
+
+        variants = card["rejected_variants"]
+        self.assertEqual(variants["float_limit"]["fields"], card["rejected_fields"])
+        self.assertEqual(variants["protected_crossing_changed"]["fields"], protection["rejection"]["fields"])
+        self.assertEqual(variants["protected_crossing_changed"]["match"]["equals"], protection["rejection"]["reason"])
+        for name, report in (("float_limit", ordinary), ("protected_crossing_changed", guarded)):
+            with self.subTest(variant=name):
+                self.assertEqual(len(report["rejected"]), 1)
+                row = report["rejected"][0]
+                self.assertEqual(set(row), set(variants[name]["fields"]))
+                matching = []
+                for variant, description in variants.items():
+                    match = description["match"]
+                    value = row.get(match["pointer"].removeprefix("/"))
+                    if "equals" in match:
+                        matches = value == match["equals"]
+                    else:
+                        self.assertEqual(match["type"], "object")
+                        matches = isinstance(value, dict)
+                    if matches:
+                        matching.append(variant)
+                self.assertEqual(matching, [name])
 
     def test_search_protects_crossings_without_updating_draft(self):
         original = self.import_source()

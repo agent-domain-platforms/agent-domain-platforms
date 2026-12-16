@@ -1,4 +1,5 @@
 from copy import deepcopy
+from io import StringIO
 import json
 from pathlib import Path
 
@@ -42,3 +43,14 @@ def test_rejects_ambiguous_or_invalid_input(patch, path):
     with pytest.raises(QuiltError) as caught:
         check_trim(deepcopy(sample) | patch)
     assert caught.value.record["path"] == path
+
+
+def test_documented_stdin_examples_are_executable(monkeypatch, capsys):
+    assert main(["capabilities"]) == 0
+    command = json.loads(capsys.readouterr().out)["commands"]["check-trim"]
+    for example in command["examples"]:
+        monkeypatch.setattr("sys.stdin", StringIO(json.dumps(example["input"])))
+        assert main(["check-trim", example["measurements"]]) == 0
+        result = json.loads(capsys.readouterr().out)
+        assert result["trim_target"] == {"width": 42, "height": 50}
+        assert result["blocks"][0]["shortfall"] == {"width": 0, "height": 1}

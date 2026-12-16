@@ -1,7 +1,29 @@
 """Compare usable bolt widths without changing a pattern or revision."""
 
 from .audit import derive_tables, pattern_shape
-from .contract import QuiltError, identifier, integer
+from .contract import MAX_JSON_INTEGER, QuiltError, identifier, integer
+
+
+def _out_of_range_paths(value, path=""):
+    if type(value) is int and abs(value) > MAX_JSON_INTEGER:
+        yield path
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield from _out_of_range_paths(item, f"{path}/{key}")
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            yield from _out_of_range_paths(item, f"{path}/{index}")
+
+
+def _bounded_scenario(scenario):
+    paths = list(_out_of_range_paths(scenario))
+    if not paths:
+        return scenario
+    return {"width_ticks": scenario["width_ticks"], "feasible": False, "findings": [{
+        "code": "derived_integer_out_of_range",
+        "paths": paths,
+        "maximum": MAX_JSON_INTEGER,
+    }]}
 
 
 def compare_fabric_widths(pattern, size_id, fabric_id, first_width, second_width):
@@ -31,15 +53,15 @@ def compare_fabric_widths(pattern, size_id, fabric_id, first_width, second_width
             findings = [item for item in derived["findings"]
                         if item.get("size_id") == size_id
                         and item["path"] == f"/fabrics/{fabric_id}/usable_width"]
-            scenarios.append({"width_ticks": width, "feasible": False, "findings": findings})
+            scenarios.append(_bounded_scenario({"width_ticks": width, "feasible": False, "findings": findings}))
             continue
         plan = [row for row in table["strips"] if row["fabric_id"] == fabric_id]
-        scenarios.append({
+        scenarios.append(_bounded_scenario({
             "width_ticks": width, "feasible": True,
             "strips": sum(row["strips"] for row in plan),
             "consumed_ticks": sum(row["consumed_length"] for row in plan),
             "purchase_ticks": purchase["length"], "strip_plan": plan,
-        })
+        }))
     return {"size_id": size_id, "fabric_id": fabric_id, "units": pattern["units"],
             "purchase_increment_ticks": pattern["fabrics"][fabric_id]["purchase_increment"],
             "scenarios": scenarios}

@@ -52,12 +52,31 @@
       "input": ["pattern file", "size_id", "fabric_id", "first_width (eighth-inches)", "second_width (eighth-inches)"],
       "output": ["size_id", "fabric_id", "units", "purchase_increment_ticks", "scenarios"],
       "scenario_fields": ["width_ticks", "feasible", "strips", "consumed_ticks", "purchase_ticks", "strip_plan", "findings"],
+      "numeric_limit": {"maximum": 9007199254740991, "out_of_range": "derived_integer_out_of_range", "paths_relative_to": "scenario"},
       "effect": "Read-only comparison in input order. Uses derived cuts and fixed direction. Infeasible scenarios carry findings and omit purchase totals."
     },
     "check-trim": {
       "argv": ["adp-quilting", "check-trim", "{measurements}"],
       "input": ["JSON file or stdin with units, target and measured blocks"],
       "target_basis": ["finished with a per-edge seam allowance", "trim with the allowance already included"],
+      "measurement_contract": {
+        "stdin_argument": "-",
+        "units": "eighth-inch",
+        "required_fields": ["units", "target", "blocks"],
+        "additional_fields_allowed": false,
+        "positive_integer_dimensions": ["width", "height"],
+        "maximum_integer": 9007199254740991,
+        "target_variants": {
+          "finished": {"required_fields": ["basis", "width", "height", "seam_allowance"], "seam_allowance_minimum": 0, "per_edge": true},
+          "trim": {"required_fields": ["basis", "width", "height"], "forbidden_fields": ["seam_allowance"]}
+        },
+        "blocks": {"min_items": 1, "required_fields": ["id", "width", "height"], "unique_ids": true,
+                   "id_pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"}
+      },
+      "examples": [
+        {"measurements": "-", "input": {"units": "eighth-inch", "target": {"basis": "finished", "width": 40, "height": 48, "seam_allowance": 1}, "blocks": [{"id": "sample", "width": 42, "height": 49}]}},
+        {"measurements": "-", "input": {"units": "eighth-inch", "target": {"basis": "trim", "width": 42, "height": 50}, "blocks": [{"id": "sample", "width": 42, "height": 49}]}}
+      ],
       "output": ["units", "target_basis", "trim_target", "blocks[].id", "blocks[].measured", "blocks[].shortfall"],
       "effect": "Compare measured width and height to the trim target in eighth-inches. Writes no state."
     },

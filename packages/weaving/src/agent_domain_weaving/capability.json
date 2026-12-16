@@ -99,7 +99,7 @@
     "search": {
       "maturity": "experimental",
       "required": ["--ref REF", "--choices JSON", "--max-float N"],
-      "optional": ["--periodic-ends", "--periodic-picks"],
+      "optional": ["--periodic-ends", "--periodic-picks", "--protect JSON"],
       "ref_accepts": ["current head revision", "candidate based on current head"],
       "operation_id_required": true,
       "choices": "JSON object of 1-based pick keys to nonempty arrays of unique allowed 1-based treadles",
@@ -108,6 +108,16 @@
       "passing_fields": ["edits", "changed_picks", "changed_cells", "longest_float"],
       "rank_order": ["fewest changed picks", "fewest changed drawdown cells", "lexicographic full assignments in pick order"],
       "rejected_fields": ["edits", "first_violation"],
+      "rejected_variants": {
+        "float_limit": {
+          "match": {"pointer": "/first_violation", "type": "object"},
+          "fields": ["edits", "first_violation"]
+        },
+        "protected_crossing_changed": {
+          "match": {"pointer": "/reason", "equals": "protected_crossing_changed"},
+          "fields": ["edits", "reason", "crossings"]
+        }
+      },
       "protected_crossings": {
         "release_status": "development checkout only",
         "option": "--protect JSON",

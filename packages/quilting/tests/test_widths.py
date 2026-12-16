@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from adp_quilting.cli import main
+from adp_quilting.contract import MAX_JSON_INTEGER
 from adp_quilting.widths import compare_fabric_widths
 
 FIXTURE = Path(__file__).resolve().parents[1] / "examples/valid-revised.json"
@@ -39,6 +40,46 @@ def test_two_cut_groups_on_one_fabric_are_rounded_after_summing():
     scenario = compare_fabric_widths(pattern, "small", "blocks", 272, 271)["scenarios"][0]
     assert [strip["piece"] for strip in scenario["strip_plan"]] == ["block", "panel"]
     assert (scenario["strips"], scenario["consumed_ticks"], scenario["purchase_ticks"]) == (6, 360, 360)
+
+
+def test_real_width_example_in_reverse_order():
+    pattern = json.loads(FIXTURE.read_bytes())
+    scenarios = compare_fabric_widths(pattern, "small", "blocks", 271, 272)["scenarios"]
+    assert [(row["width_ticks"], row["purchase_ticks"]) for row in scenarios] == [(271, 396), (272, 288)]
+
+
+@pytest.mark.parametrize("increment", [MAX_JSON_INTEGER - 1, MAX_JSON_INTEGER])
+def test_safe_purchase_lengths_at_limit(increment):
+    pattern = json.loads(FIXTURE.read_bytes())
+    pattern["fabrics"]["blocks"]["purchase_increment"] = increment
+    scenarios = compare_fabric_widths(pattern, "small", "blocks", 272, 271)["scenarios"]
+    assert all(row["feasible"] and row["purchase_ticks"] == increment for row in scenarios)
+
+
+def test_narrow_width_with_unsafe_derived_fields_keeps_safe_width():
+    pattern = json.loads(FIXTURE.read_bytes())
+    pattern["sizes"][0]["grid"]["columns"] = MAX_JSON_INTEGER - 1
+    unsafe, safe = compare_fabric_widths(pattern, "small", "blocks", 272, MAX_JSON_INTEGER)["scenarios"]
+    assert unsafe == {
+        "width_ticks": 272, "feasible": False, "findings": [{
+            "code": "derived_integer_out_of_range", "maximum": MAX_JSON_INTEGER,
+            "paths": ["/consumed_ticks", "/purchase_ticks", "/strip_plan/0/consumed_length"],
+        }],
+    }
+    assert safe["feasible"] and safe["purchase_ticks"] < MAX_JSON_INTEGER
+
+
+def test_combined_fabric_purchase_just_exceeds_safe_limit():
+    pattern = json.loads(FIXTURE.read_bytes())
+    pattern["sizes"][0]["grid"]["columns"] = 60_000_000_000_000
+    pattern["panel"]["fabric_id"] = "blocks"
+    increment = (MAX_JSON_INTEGER + 1) // 2
+    pattern["fabrics"]["blocks"]["purchase_increment"] = increment
+    unsafe, safe = compare_fabric_widths(pattern, "small", "blocks", 136, 272)["scenarios"]
+    assert unsafe == {"width_ticks": 136, "feasible": False, "findings": [{
+        "code": "derived_integer_out_of_range", "maximum": MAX_JSON_INTEGER, "paths": ["/purchase_ticks"],
+    }]}
+    assert safe["feasible"] and safe["purchase_ticks"] == increment
 
 
 @pytest.mark.parametrize(("size", "fabric", "width", "code"), [

@@ -43,6 +43,34 @@
     "suggest-free-slots": {
       "flags": ["--universe", "--start", "--width", "exactly one of --patch or --validation"],
       "output": ["universe", "start", "width", "candidate", "reason", "patch or validation"],
+      "arguments": {
+        "required": ["--store", "--universe", "--start", "--width"],
+        "exactly_one": ["--patch", "--validation"],
+        "integer_ranges": {
+          "--universe": {"minimum": 1, "maximum": 63999},
+          "--start": {"minimum": 1, "maximum": 512},
+          "--width": {"minimum": 1, "maximum": 512}
+        },
+        "sources": {
+          "--patch": {"reference": "import-patch revision", "occupancy": "Uses declared CSV footprints. A missing width in the selected universe makes occupancy unverified."},
+          "--validation": {"reference": "validate validation", "occupancy": "Checks the saved report against its inputs. Uses effective GDTF widths when checked and declared widths otherwise. Unresolved validation errors make occupancy unverified."}
+        }
+      },
+      "result_contract": {
+        "read_only": true,
+        "retry": "Repeat the query against the same stored reference for the same result. No operation ID is required.",
+        "candidate": {"type": "inclusive_range_or_null", "slot_base": 1, "last_slot": 512},
+        "no_candidate": {
+          "ok": true,
+          "exit_code": 0,
+          "reasons": {
+            "universe_boundary": {"meaning": "The requested width at the start slot would end beyond slot 512.", "next_step": "Stop for this request. Retry with an earlier start or a verified smaller width."},
+            "no_contiguous_space": {"meaning": "No run of the requested width fits from start through slot 512.", "next_step": "Stop for this request. Review the start or explicitly choose another universe and query again."},
+            "occupancy_unverified": {"meaning": "A required occupied range is unknown or unresolved.", "next_step": "Resolve missing footprints or validation errors and query the corrected snapshot."}
+          }
+        },
+        "invalid_request": {"ok": false, "exit_code": 2}
+      },
       "effect": "Read-only first contiguous free slot range in one universe based on a stored patch or validation. Candidate is an inclusive pair or null. No patch edit is applied."
     },
     "export-review": {"flags": ["--validation", "--operation-id"], "output": ["artifact", "sha256"]},

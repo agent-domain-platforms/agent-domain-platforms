@@ -237,6 +237,12 @@ workspace and yield the same result for the same inputs.
   lines. Output preserves cue text and line breaks with UTF-8 and LF and may
   contain an empty track if no cues survive. Cue number and segmentation are
   independent across languages.
+- Separate each cue with a blank line. New input containing a cue number,
+  a complete SRT time line and following text inside a cue payload returns
+  `INVALID_SRT` with the language, block and line within that block. Check the
+  separator in the original file before retrying. Standalone numeric and
+  timestamp payload lines remain valid. Previously committed payloads can
+  still be exported and verified against their recorded revision.
 - A cue fully inside deleted time is `deleted`. A cue with some surviving and
   some deleted time is `boundary`. Other cues are `kept` or `moved` depending
   on whether earlier cuts affect their timestamps.

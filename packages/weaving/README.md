@@ -101,6 +101,8 @@ Use a local filesystem that supports hard links and an existing parent directory
 
 In the development checkout, `search --protect JSON` takes distinct one-based `[pick, warp end]` pairs from the drawdown at `--ref`. A candidate that changes a protected crossing is excluded before float checks with `reason: protected_crossing_changed` and the changed `crossings`. Each record gives `pick`, `end`, `before`, and `after`. A value of 1 means warp on top. The response includes `protected_crossings` and `protected_index_base: 1` when protection is supplied. Omitting protection or passing `[]` uses the existing ranks, response and operation receipt. Duplicate or out-of-range coordinates return a command error.
 
+In `capabilities`, `commands.search.optional` lists the available flags. `commands.search.rejected_fields` describes the float rejection entry. `commands.search.rejected_variants` describes both rejection forms with a matching JSON Pointer relative to each `result.rejected` entry.
+
 ## Workflows
 
 Start a fresh local workspace. The bundled WIF is synthetic and small enough to check by hand.

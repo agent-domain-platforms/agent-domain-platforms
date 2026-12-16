@@ -136,6 +136,14 @@ Invalid arguments or references return JSON with `ok: false`. The command
 does not create a revision or operation receipt. Repeating the same query
 against the same reference returns the same answer.
 
+The capability card lists required and mutually exclusive arguments,
+including the valid universe range of 1–63999 and slot or width range of
+1–512. A null candidate is a completed search with exit code 0. For
+`universe_boundary`, review the start or requested width. For
+`no_contiguous_space`, review the start or explicitly select another
+universe. For `occupancy_unverified`, resolve the missing evidence before
+trying again.
+
 ### Reconcile, review and hand off
 
 Use each returned reference in the next command. The placeholder reference
