@@ -50,6 +50,8 @@ Before proposing the valid 6×4 grid above, you can try `adp-quilting --store qu
 
 The rejection records a receipt and leaves the candidate list, selection and committed revision intact. Replay the same request with its original operation ID to recover that receipt. To apply 6×4, submit it as a new proposal with a new operation ID on the current base, then follow the validation and commit sequence above. A preview marked `is_current_grid` already matches the committed size.
 
+`propose-grid` checks that the stored base revision matches its content reference before it computes a candidate or alternatives. A missing, malformed or mismatched base record returns `base_integrity_error` with exit code 2. Inspect or restore the store before retrying. This error creates no candidate or receipt. Replaying a saved candidate or alternatives also checks the referenced base, including a historical base.
+
 Use `propose "$base" examples/resize-small.json --operation-id manual-resize` with the same `--store` prefix if you have an independently authored replacement row. The commit records its parent, candidate, validation, and changed size. The shared panel, blocks, fabrics and seam allowance and the other size are preserved. Use `inspect [ref]` with the store to retrieve historical records or omit the reference to read the head.
 
 Retry a request with the same operation ID and JSON payload to get its original result or rejection. Use a new ID for an altered request. A validation against an older base cannot be used after the head advances. An invalid candidate cannot enter the committed history.

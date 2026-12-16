@@ -5,7 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 import sqlite3
 
-from .audit import audit, derive_tables, grid_alternatives, revision_ref, size_shape, verify_export
+from .audit import audit, derive_tables, grid_alternatives, pattern_shape, revision_ref, size_shape, verify_export
 from .contract import DOMAIN, QuiltError, canonical, digest, fields, identifier, integer, parse_json, ref, reference
 
 
@@ -47,11 +47,19 @@ class QuiltStore:
                 if previous[0] != request:
                     raise QuiltError("operation_id_conflict", "Use a new operation ID for a different request.")
                 receipt = parse_json(previous[1])
+                if command == "propose-grid" and (
+                    "result" in receipt or "alternatives" in receipt.get("error", {})
+                ):
+                    # Replaying a receipt does not require the base to be head.
+                    self._verified_grid_base(db, inputs["base"])
             else:
                 db.execute("SAVEPOINT operation")
                 try:
                     receipt = {"result": apply(db, **inputs)}
                 except QuiltError as exc:
+                    if exc.record["code"] == "base_integrity_error":
+                        # A damaged store cannot produce a durable operation receipt.
+                        raise
                     db.execute("ROLLBACK TO operation")
                     receipt = {"error": exc.record}
                 db.execute("RELEASE operation")
@@ -147,6 +155,19 @@ class QuiltStore:
         if self._head(db) != base:
             raise QuiltError("stale_base", "Base revision is no longer the current head.")
 
+    def _verified_grid_base(self, db, base):
+        try:
+            record = self._get(db, base)
+            fields(record, "pattern parent changed_size candidate validation", "/base")
+            pattern = record["pattern"]
+            pattern_shape(pattern)
+            actual = revision_ref(pattern, record["parent"], record["changed_size"])
+        except QuiltError as exc:
+            raise QuiltError("base_integrity_error", "Stored base revision is missing or invalid.") from exc
+        if actual != base:
+            raise QuiltError("base_integrity_error", "Stored base revision does not match its content reference.")
+        return pattern
+
     def _propose(self, db, base, size):
         self._check_base(db, base)
         size_shape(size, "/size")
@@ -169,7 +190,7 @@ class QuiltStore:
         identifier(size_id, "/size_id")
         integer(columns, "/columns")
         integer(rows, "/rows")
-        pattern = self._get(db, base)["pattern"]
+        pattern = self._verified_grid_base(db, base)
         index = self._size_index(pattern, size_id)
         before = deepcopy(pattern["sizes"][index])
         grid = {"columns": columns, "rows": rows}

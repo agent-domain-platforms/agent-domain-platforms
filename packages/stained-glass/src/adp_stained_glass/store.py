@@ -242,16 +242,26 @@ class Store:
                                [source["left_piece"], source["right_piece"]])
 
     def read_seam_range(self, connection, base, seam, material_max, target_x):
-        body = self._current_base(connection, base)
-        if body["profile"] != PROFILE:
+        try:
+            body = self._current_base(connection, base)
+            model = body["model"]
+            profile = body["profile"]
+            if not isinstance(model, dict) or not isinstance(profile, str):
+                raise ValueError("Invalid revision fields.")
+            if digest(model) != body["model_hash"] or f"rev_{digest(body)}" != base:
+                raise ValueError("Revision or model digest mismatch.")
+        except (KeyError, TypeError, ValueError, RecursionError) as exc:
+            raise ContractError("STORE_INTEGRITY_ERROR", "The stored revision is malformed or has inconsistent digests.",
+                                revision=base) from exc
+        if profile != PROFILE:
             raise ContractError("UNSUPPORTED_PROFILE", "Seam range requires the two-rectangle profile.",
-                                profile=body["profile"])
-        model = body["model"]
+                                profile=profile)
+        require_profile(model)
         source = model["shared_seams"][0]
         if seam != source["id"]:
             raise ContractError("REFERENCE_NOT_FOUND", "No matching shared seam exists in this model.", ref=seam)
         report = seam_range.analyze(model, source, material_max, self.material_ids(connection), target_x)
-        return {"base_revision": base, "model_hash": body["model_hash"], "profile": body["profile"],
+        return {"base_revision": base, "model_hash": body["model_hash"], "profile": profile,
                 "seam": seam, **report}
 
     def write_split_piece(self, connection, base, piece, x, left_id, right_id, seam_id):

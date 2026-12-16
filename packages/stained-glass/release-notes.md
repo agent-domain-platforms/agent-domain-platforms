@@ -2,6 +2,8 @@
 
 ## Unreleased seam-range query
 
+- Check the saved revision and model digests before calculating the range. Malformed or inconsistent revision data returns the JSON error `STORE_INTEGRITY_ERROR`.
+
 - Add `seam-range` for a current committed two-rectangle revision. It reports nominal bounds under caller-supplied material caps and probes a candidate position without changing the project or its material assignments.
 - The synthetic comparison keeps amber at x=70 mm or keeps x=80 mm by reassigning to blue through the existing candidate workflow. Passing candidate validation is required before commit. See the [seam range walkthrough](README.md#compare-a-seam-range-with-material-reassignment).
 

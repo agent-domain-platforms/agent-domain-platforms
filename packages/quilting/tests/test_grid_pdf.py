@@ -4,6 +4,7 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
+import sqlite3
 
 import pytest
 
@@ -143,6 +144,39 @@ def test_alternative_stays_inside_derived_numeric_limits(tmp_path, pattern):
     # Finished width is the limiting derived value for this fixture.
     assert lower["grid"] == {"columns": (MAX_JSON_INTEGER // 64) // 2 * 2, "rows": 4}
     assert store.run("propose-grid", "apply", base=base, size_id="small", **lower["grid"])["candidate"]
+
+
+@pytest.mark.parametrize("damage", ["fabric-width", "missing-pattern", "missing-record", "bad-json"])
+def test_grid_proposals_refuse_damaged_base_without_new_receipts(tmp_path, pattern, capsys, damage):
+    db_path = tmp_path / "quilt.sqlite"
+    store = QuiltStore(db_path)
+    base = store.run("init", "init", pattern=pattern)["revision"]
+    store.run("propose-grid", "cached-valid", base=base, size_id="small", columns=8, rows=4)
+    with pytest.raises(QuiltError) as rejected:
+        store.run("propose-grid", "cached-alternatives", base=base, size_id="small", columns=5, rows=4)
+    assert rejected.value.record["code"] == "grid_invalid"
+    record = store.inspect(base)["record"]
+    with sqlite3.connect(db_path) as db:
+        if damage == "missing-record":
+            db.execute("DELETE FROM records WHERE key = ?", (base,))
+        else:
+            if damage == "fabric-width":
+                record["pattern"]["fabrics"]["blocks"]["usable_width"] = 156
+            elif damage == "missing-pattern":
+                del record["pattern"]
+            body = "{" if damage == "bad-json" else json.dumps(record)
+            db.execute("UPDATE records SET body = ? WHERE key = ?", (body, base))
+    damaged = db_path.read_bytes()
+    for operation, columns in (("fresh-valid", 8), ("fresh-alternatives", 5),
+                               ("cached-valid", 8), ("cached-alternatives", 5)):
+        args = ["--store", str(db_path), "propose-grid", base, "small", str(columns), "4",
+                "--operation-id", operation]
+        assert main(args) == 2
+        response = capsys.readouterr()
+        payload = json.loads(response.out)
+        assert payload["error"]["code"] == "base_integrity_error"
+        assert "alternatives" not in payload["error"] and "candidate" not in payload
+        assert not response.err and db_path.read_bytes() == damaged
 
 
 def test_pdf_pipe_review_records_exact_source_and_does_not_write(tmp_path, capsys):

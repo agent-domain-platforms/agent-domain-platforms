@@ -132,6 +132,7 @@
       "input": ["base (current committed two-rectangle revision)", "seam", "material-max (required, repeatable MATERIAL=MM2)", "target-x (optional preferred absolute mm coordinate, defaults to current x)"],
       "output": ["base_revision", "model_hash", "profile", "seam", "current_x_mm", "target_x_mm", "piece_material_ids", "material_max_mm2", "nominal_range_mm", "suggestion"],
       "effect": "Report the nominal range and probe a position while keeping the base revision's material assignments. Creates no candidate, validation, operation receipt or artifact.",
+      "integrity": "Verify the canonical revision ID and model hash against the current stored revision before calculation. STORE_INTEGRITY_ERROR identifies malformed or inconsistent revision data.",
       "nominal_range_mm": {
         "bounds": ["minimum", "maximum", "minimum_inclusive", "maximum_inclusive"],
         "semantics": "Exact decimal-derived rational strings in mm such as 70 or 211/3. Panel edges are excluded. This interval uses the supplied area caps without the point validator's numerical tolerance. Null is an empty range."
@@ -271,6 +272,7 @@
     }
   },
   "errors": {
+    "STORE_INTEGRITY_ERROR": "The seam-range source revision failed its content or model digest check. Use an intact copy of the store.",
     "OPERATION_ID_CONFLICT": "Use the original semantic request for replay or a fresh operation ID for a changed request.",
     "STALE_BASE": "Read head and recompute the candidate chain against the new committed revision.",
     "STALE_REVISION": "Request a new export from the current revision.",

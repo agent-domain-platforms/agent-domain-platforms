@@ -14,6 +14,7 @@ import hashlib
 import json
 import math
 import os
+import shutil
 import sqlite3
 import stat
 from pathlib import Path
@@ -104,13 +105,13 @@ class CLIWorkflowTests(unittest.TestCase):
     def move(self, revision, x, operation_id=None):
         return self.cli("move-seam", "--base", revision, "--seam", "seam-1", "--x", x, "--operation-id", operation_id or self.operation("move"))["result"]["candidate"]
 
-    def seam_range(self, revision, caps, target=None, error=None):
+    def seam_range(self, revision, caps, target=None, error=None, store=None):
         args = ["seam-range", "--base", revision, "--seam", "seam-1"]
         for material, cap in caps.items():
             args.extend(["--material-max", f"{material}={cap}"])
         if target is not None:
             args.extend(["--target-x", target])
-        response = self.cli(*args, error=error)
+        response = self.cli(*args, error=error, store=store)
         return response["error"] if error else response["result"]
 
     def validate(self, candidate, maximum=None, operation_id=None):
@@ -884,6 +885,48 @@ class CLIWorkflowTests(unittest.TestCase):
         self.assertIsNone(short["suggestion"])
         self.assertEqual(self.head(), shared)
 
+    def test_seam_range_rejects_inconsistent_revision_without_mutating_the_store(self):
+        base = self.initialize()
+        caps = {"amber": 3800, "blue": 3300}
+        normal = self.seam_range(base, caps, 55)
+        self.assertEqual(normal["nominal_range_mm"], {
+            "minimum": "45", "maximum": "190/3", "minimum_inclusive": True, "maximum_inclusive": True,
+        })
+        original_db = self.store / "state.sqlite3"
+        original_bytes = original_db.read_bytes()
+        with closing(sqlite3.connect(original_db)) as connection:
+            body_text, = connection.execute("SELECT body FROM records WHERE id=?", (base,)).fetchone()
+        body = json.loads(body_text)
+        reassigned = copy.deepcopy(body)
+        left, right = reassigned["model"]["pieces"]
+        left["material_id"], right["material_id"] = right["material_id"], left["material_id"]
+        changed_model = json.dumps(reassigned)
+        model_bytes = json.dumps(reassigned["model"], ensure_ascii=True, sort_keys=True,
+                                 separators=(",", ":")).encode("ascii")
+        reassigned["model_hash"] = hashlib.sha256(model_bytes).hexdigest()
+
+        cases = {
+            "changed-model": changed_model,
+            "changed-model-and-hash": json.dumps(reassigned),
+            "changed-revision-metadata": json.dumps({**body, "parent_revision": base}),
+            "missing-model": json.dumps({key: value for key, value in body.items() if key != "model"}),
+            "malformed-json": "{",
+        }
+        for name, contents in cases.items():
+            with self.subTest(damage=name):
+                clone = self.directory / name
+                clone.mkdir()
+                db = clone / original_db.name
+                shutil.copyfile(original_db, db)
+                with closing(sqlite3.connect(db)) as connection, connection:
+                    connection.execute("UPDATE records SET body=? WHERE id=?", (contents, base))
+                damaged_bytes = db.read_bytes()
+                error = self.seam_range(base, caps, 55, error="STORE_INTEGRITY_ERROR", store=clone)
+                self.assertEqual(error["details"]["revision"], base)
+                self.assertEqual(db.read_bytes(), damaged_bytes)
+        self.assertEqual(original_db.read_bytes(), original_bytes)
+        self.assertEqual(self.seam_range(base, caps, 55), normal)
+
     def cut_guide(self, revision, gap, operation_id=None, error=None):
         return self.cli("export-cut-guide", "--ref", revision, f"--gap-mm={gap}",
                         "--operation-id", operation_id or self.operation("guide"), error=error)
@@ -1102,6 +1145,11 @@ class CLIWorkflowTests(unittest.TestCase):
             connection.execute("PRAGMA user_version = 1")
         self.assertEqual(self.head(), revision)
         self.assertEqual(self.cli("status", "--operation-id", "legacy-init")["result"]["receipt"], receipt)
+        legacy_range = self.seam_range(revision, {"amber": 4200}, 80)
+        self.assertEqual(legacy_range["model_hash"], body["model_hash"])
+        self.assertEqual(legacy_range["suggestion"]["x_mm"], 70)
+        with closing(sqlite3.connect(database)) as connection:
+            self.assertIsNone(connection.execute("SELECT value FROM meta WHERE key='material_ids'").fetchone())
         self.assertEqual(self.cli("export", "--ref", revision, "--format", "svg", "--operation-id", "legacy-export"), old_export)
         self.assertEqual(old_path.read_bytes(), svg)
         self.assertTrue(verify_svg(old_path, self.original)["ok"])
