@@ -34,16 +34,20 @@ def propose(store: Store, design: str, patch: str, base: str | None, data: bytes
     return {"candidate": candidate, "base_revision": base}
 
 
-def validate(store: Store, candidate_ref: str) -> dict:
+def validation_body(store: Store, candidate_ref: str) -> dict:
     candidate = store.get(candidate_ref, "candidate")
     design = store.get(candidate["design"], "design")
     patch = store.get(candidate["patch"], "patch")
     report = compare(design["fixtures"], patch["rows"], candidate["mapping"])
     if "profile" in patch:
         report["patch_source"] = {key: value for key, value in patch.items() if key != "rows"}
-    validation = store.put("validation", {
-        "candidate": candidate_ref, "inputs": candidate, "report": report,
-    })
+    return {"candidate": candidate_ref, "inputs": candidate, "report": report}
+
+
+def validate(store: Store, candidate_ref: str) -> dict:
+    body = validation_body(store, candidate_ref)
+    report = body["report"]
+    validation = store.put("validation", body)
     return {
         "validation": validation, "candidate": candidate_ref,
         "valid": report["valid"], "counts": report["counts"],
@@ -51,9 +55,20 @@ def validate(store: Store, candidate_ref: str) -> dict:
     }
 
 
+def checked_validation(store: Store, ref: str) -> dict:
+    evidence = store.get(ref, "validation")
+    try:
+        expected = validation_body(store, evidence["candidate"])
+    except (KeyError, TypeError, AttributeError, IndexError) as error:
+        raise StateError(f"Invalid stored validation inputs: {ref}") from error
+    if encode(evidence) != encode(expected):
+        raise StateError(f"Stored validation differs from its candidate and inputs: {ref}")
+    return evidence
+
+
 def compare_validations(store: Store, before: str, after: str) -> dict:
-    old = store.get(before, "validation")
-    new = store.get(after, "validation")
+    old = checked_validation(store, before)
+    new = old if before == after else checked_validation(store, after)
     design = old["inputs"]["design"]
     if design != new["inputs"]["design"]:
         raise StateError("Comparison requires the same design revision")

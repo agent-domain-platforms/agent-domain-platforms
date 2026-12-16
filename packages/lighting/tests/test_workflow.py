@@ -2,6 +2,7 @@ import csv
 import io
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import zipfile
@@ -119,6 +120,45 @@ def test_compare_validations_preserves_handoff_and_slots(cli, tmp_path):
     assert cli("status")["head"] == head
     assert cli("verify-csv", "--revision", head, "--file", handoff)["rows"] == 3
     assert handoff.read_bytes() == original_csv and path.read_bytes() == original_store
+
+
+def test_compare_rejects_corrupt_validation_without_writing(cli, tmp_path):
+    path = tmp_path / "store.sqlite"
+    with open_store(path, create=True) as store:
+        design = workflow.import_source(store, "design", (EXAMPLES / "design-with-gdtf.mvr").read_bytes(),
+                                        with_gdtf=True)["revision"]
+        data = (EXAMPLES / "field-understated.csv").read_bytes()
+        validations = []
+        for raw in (data, data.replace(b"Wash,1,1,4", b"Wash,1,1,8")):
+            patch = workflow.import_source(store, "patch", raw)["revision"]
+            candidate = workflow.propose(store, design, patch, None, b"{}")["candidate"]
+            validations.append(workflow.validate(store, candidate)["validation"])
+        before, after = validations
+        body = store.get(after, "validation")
+        body["report"]["valid"] = True
+        rehashed = store.put("validation", body)
+
+    def compare_refs(right, code=0):
+        saved = path.read_bytes()
+        result = cli("compare-validations", "--before", before, "--after", right, code=code)
+        assert path.read_bytes() == saved
+        return result
+
+    control = compare_refs(after)
+    assert control["after"]["valid"] is False
+    assert control["address_conflicts"]["persisted"] == [{"universe": 1, "slots": [7, 8]}]
+    assert "differs from its candidate and inputs" in compare_refs(rehashed, code=2)["error"]
+    with sqlite3.connect(path) as db:
+        original = db.execute("SELECT body FROM objects WHERE ref=?", (after,)).fetchone()[0]
+    missing = json.loads(original)
+    del missing["report"]["matches"]
+    for payload in (json.dumps(body), json.dumps(missing), "{"):
+        with sqlite3.connect(path) as db:
+            db.execute("UPDATE objects SET body=? WHERE ref=?", (payload, after))
+        assert "does not match its reference" in compare_refs(after, code=2)["error"]
+    with sqlite3.connect(path) as db:
+        db.execute("UPDATE objects SET body=? WHERE ref=?", (original, after))
+    assert compare_refs(after) == control
 
 
 def test_demo_preserves_head_and_verifies_committed_csv(tmp_path):

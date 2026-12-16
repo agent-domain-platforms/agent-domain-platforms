@@ -129,6 +129,11 @@ The view can also read historical revisions. Save it as a separate JSON file
 as shown above. Existing ZIP review tables and request receipts retain their
 original format.
 
+`review` checks the saved cue rows and pending decisions against the original
+tracks and cuts. Revision reviews also check the saved validation evidence.
+If those records disagree, stop on `CANDIDATE_INCONSISTENT` or
+`VALIDATION_MISMATCH`. The view leaves the workspace intact.
+
 ## Revisions and retries
 
 - Version `0.1.0a2` opens `0.1.0a1` workspaces and reuses existing receipts

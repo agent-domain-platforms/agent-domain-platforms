@@ -1,4 +1,5 @@
 import json
+import sqlite3
 import zipfile
 from pathlib import Path
 
@@ -148,6 +149,7 @@ def test_request_replay_and_replan_use_original_clock(cli, tmp_path):
     next_evidence = validate(cli, next_resolved["candidate_id"], "check-2")["validation_id"]
     next_revision = commit(cli, next_resolved["candidate_id"], next_evidence, "commit-2")
     assert next_revision["parent_revision"] == revision
+    assert cli("review", "--revision", revision)["revision_id"] == revision
     commit(cli, next_resolved["candidate_id"], next_evidence, "stale-commit", error="STALE_REVISION")
     assert cli("status")["current_revision"] == next_revision["revision_id"]
 
@@ -216,6 +218,49 @@ def test_cut_view_requires_one_existing_reference(cli):
     cli("review", "--candidate", "missing", error="UNKNOWN_WORKSPACE")
     propose(cli)
     cli("review", "--revision", "missing", error="UNKNOWN_REFERENCE")
+
+
+@pytest.mark.parametrize(("kind", "field", "value", "error"), [
+    ("plan", "pending", [], "CANDIDATE_INCONSISTENT"),
+    ("plan", "rows", None, "CANDIDATE_INCONSISTENT"),
+    ("plan", "rows", "drop-row", "CANDIDATE_INCONSISTENT"),
+    ("source", "video_version", "unknown", "CANDIDATE_INCONSISTENT"),
+    ("resolved", "rows", "drop-row", "CANDIDATE_INCONSISTENT"),
+    ("resolved", "decisions", {"ko:6": "keep"}, "CANDIDATE_INCONSISTENT"),
+    ("validation", "rows_sha256", "bad", "VALIDATION_MISMATCH"),
+    ("validation", "valid", 1, "VALIDATION_MISMATCH"),
+    ("revision", "validation_id", "other", "VALIDATION_MISMATCH"),
+    ("revision", "source_id", "other", "VALIDATION_MISMATCH"),
+])
+def test_cut_view_rejects_inconsistent_saved_records(cli, tmp_path, kind, field, value, error):
+    plan = propose(cli)
+    resolved = resolve(cli, plan["candidate_id"])
+    evidence = validate(cli, resolved["candidate_id"])
+    revision = commit(cli, resolved["candidate_id"], evidence["validation_id"])["revision_id"]
+    target = ("--candidate", plan["candidate_id"]) if kind in {"plan", "source"} else ("--revision", revision)
+    assert len(cli("review", *target)["rows"]) == 13
+    record_type, record_id = {
+        "plan": ("candidate", plan["candidate_id"]), "source": ("source", plan["source_id"]),
+        "resolved": ("candidate", resolved["candidate_id"]),
+        "validation": ("validation", evidence["validation_id"]), "revision": ("revision", revision),
+    }[kind]
+    state = tmp_path / "review.db"
+    db = sqlite3.connect(state)
+    with db:
+        data = json.loads(db.execute("SELECT data FROM subtitles_v1 WHERE kind=? AND id=?",
+                                     (record_type, record_id)).fetchone()[0])
+        if value == "drop-row":
+            data[field] = [row for row in data[field] if row["cue_id"] != "ko:6"]
+        elif value is None:
+            del data[field]
+        else:
+            data[field] = value
+        db.execute("UPDATE subtitles_v1 SET data=? WHERE kind=? AND id=?", (json.dumps(data), record_type, record_id))
+    db.close()
+    before = state.read_bytes()
+    files = set(tmp_path.iterdir())
+    cli("review", *target, error=error)
+    assert state.read_bytes() == before and set(tmp_path.iterdir()) == files
 
 
 @pytest.mark.parametrize("invalid", [

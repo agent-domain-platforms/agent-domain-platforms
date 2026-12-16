@@ -107,7 +107,9 @@ are reordered or the fixtures sharing a slot change. The command requires
 complete matches, the default field CSV profile and the same GDTF-checked
 design revision in both validations. Unsupported or unresolved inputs stop
 the comparison. The command is read-only, needs no operation ID, and returns
-the same answer on retry. Existing validation reviews and committed CSV
+the same answer on retry. It verifies the stored references and rechecks
+the report against its saved inputs. A damaged or inconsistent report
+returns a JSON error. Existing validation reviews and committed CSV
 exports remain available through their original references.
 
 ### Reconcile, review and hand off

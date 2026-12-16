@@ -148,6 +148,15 @@ def resolve(records, candidate_id, decisions):
                            predecessor=candidate_id)
 
 
+def _validation_evidence(candidate):
+    evidence = {
+        "candidate_id": candidate["candidate_id"], "base_revision": candidate["base_revision"],
+        "source_id": candidate["source_id"], "valid": not candidate["pending"], "pending": candidate["pending"],
+        "rows_sha256": sha256(json_text(candidate["rows"]).encode("utf-8")),
+    }
+    return {**evidence, "validation_id": reference("validation", evidence)}
+
+
 def validate(records, candidate_id):
     candidate = records.require("candidate", candidate_id)
     records.require_head(candidate["base_revision"])
@@ -155,16 +164,10 @@ def validate(records, candidate_id):
     rows = review_rows(source, candidate["cuts"], candidate["decisions"])
     pending = [row["cue_id"] for row in rows
                if row["classification"] == "boundary" and row["decision"] is None]
-    evidence = {
-        "candidate_id": candidate_id, "base_revision": candidate["base_revision"],
-        "source_id": source["source_id"], "valid": not pending, "pending": pending,
-        "rows_sha256": sha256(json_text(rows).encode("utf-8")),
-    }
     if candidate["rows"] != rows or candidate["pending"] != pending:
         raise ReviewError("CANDIDATE_INCONSISTENT", "Candidate disagrees with its source and decisions")
-    validation_id = reference("validation", evidence)
-    evidence["validation_id"] = validation_id
-    records.add("validation", validation_id, evidence)
+    evidence = _validation_evidence({**candidate, "candidate_id": candidate_id, "rows": rows, "pending": pending})
+    records.add("validation", evidence["validation_id"], evidence)
     return evidence
 
 
@@ -202,13 +205,60 @@ def _report(records, revision_id):
     }
 
 
+def _checked_review_candidate(records, candidate_id):
+    candidate = records.require("candidate", candidate_id)
+    error = ReviewError("CANDIDATE_INCONSISTENT", "Candidate disagrees with its source and decisions",
+                        candidate_id=candidate_id)
+    try:
+        inputs = {key: candidate[key] for key in ("source_id", "base_revision", "predecessor", "cuts", "decisions")}
+        source_id = inputs["source_id"]
+        if not isinstance(source_id, str) or candidate["candidate_id"] != candidate_id:
+            raise error
+        source = records.find("source", source_id)
+        source_inputs = {key: source[key] for key in ("profile", "video_version", "tracks")}
+        if (source["source_id"] != source_id or reference("source", source_inputs) != source_id
+                or records.find("workspace", "source") != source_id
+                or reference("candidate", inputs) != candidate_id):
+            raise error
+        cuts, decisions = inputs["cuts"], inputs["decisions"]
+        validate_cuts(cuts)
+        if not isinstance(decisions, dict) or any(value not in ("keep", "drop") for value in decisions.values()):
+            raise error
+        rows = review_rows(source, cuts, decisions)
+        boundaries = {row["cue_id"] for row in rows if row["classification"] == "boundary"}
+        pending = [row["cue_id"] for row in rows
+                   if row["classification"] == "boundary" and row["decision"] is None]
+        if ((decisions and set(decisions) != boundaries)
+                or json_text(candidate["rows"]) != json_text(rows) or candidate["pending"] != pending):
+            raise error
+    except (KeyError, TypeError, AttributeError, IndexError, ValueError) as cause:
+        if cause is error:
+            raise
+        raise error from cause
+    return candidate
+
+
 def review(records, candidate_id=None, revision_id=None):
     if (candidate_id is None) == (revision_id is None):
         raise ReviewError("INVALID_ARGUMENT", "Specify exactly one candidate or revision")
     if revision_id is not None:
-        table = {**_report(records, revision_id), "pending": []}
+        revision = records.require("revision", revision_id)
+        if not isinstance(revision, dict) or not isinstance(revision.get("candidate_id"), str):
+            raise ReviewError("VALIDATION_MISMATCH", "Revision lacks a valid candidate link")
+        candidate = _checked_review_candidate(records, revision["candidate_id"])
+        evidence = _validation_evidence(candidate)
+        expected = {
+            "candidate_id": candidate["candidate_id"], "validation_id": evidence["validation_id"],
+            "source_id": candidate["source_id"], "parent_revision": candidate["base_revision"],
+        }
+        if (not evidence["valid"] or expected["validation_id"] != revision.get("validation_id")
+                or {**expected, "revision_id": revision_id} != revision
+                or reference("revision", expected) != revision_id
+                or json_text(records.find("validation", evidence["validation_id"])) != json_text(evidence)):
+            raise ReviewError("VALIDATION_MISMATCH", "Revision disagrees with its candidate and validation evidence")
+        table = {**_report(records, revision_id), "pending": candidate["pending"]}
     else:
-        table = records.require("candidate", candidate_id)
+        table = _checked_review_candidate(records, candidate_id)
     return {**table, "cut_groups": boundary_groups(table["cuts"], table["rows"])}
 
 

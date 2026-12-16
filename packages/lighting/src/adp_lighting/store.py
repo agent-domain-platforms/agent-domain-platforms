@@ -69,7 +69,16 @@ class Store:
         ).fetchone()
         if row is None:
             raise StateError(f"Unknown {kind} reference: {ref}")
-        return json.loads(row[0])
+        payload = row[0]
+        if not isinstance(payload, str) or ref != f"{kind}:{digest(payload.encode('utf-8'))}":
+            raise StateError(f"Stored {kind} content does not match its reference: {ref}")
+        try:
+            body = json.loads(payload)
+        except (ValueError, RecursionError) as error:
+            raise StateError(f"Invalid stored {kind} JSON: {ref}") from error
+        if not isinstance(body, dict):
+            raise StateError(f"Invalid stored {kind} object: {ref}")
+        return body
 
     def head(self) -> str | None:
         row = self.database.execute("SELECT ref FROM head WHERE slot = 1").fetchone()
