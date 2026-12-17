@@ -26,10 +26,12 @@ python integrations/pymvr-lighting/check.py
 </code></pre>
 <p>Expect <code>matched</code> to be 3, including both Wash fixtures and one Profile. Each UUID must appear exactly once with the expected name, layer and position UUID. Dropping a row, reusing a Wash UUID and changing the layer must give <code>invalid_handoffs_rejected</code> equal to 3.</p>
 <h2>Check the patch addresses separately</h2>
-<p>The command above reads a saved CSV without starting the CLI. In a separate run with CLI 0.1.0a2, the field patch moved <code>front-02</code> from address 25 to 30 in universe 1. Changing the exported address to 31 still passed the UUID check. The CLI rejected the changed row and kept the committed revision.</p>
-<p>For a new export, keep the store and revision from the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">lighting workflow</a>. Replace <code>REVISION</code> with the committed revision and use the matching CSV.</p>
+<p>The example above reads a saved CSV. Matching UUIDs can miss an address change. In a separate synthetic run with CLI 0.1.0a3 and pymvr 1.0.7, the approved field patch moved <code>front-02</code> from address 25 to 30 in universe 1. A copy with address 31 still passed the identity check.</p>
+<p>For a new export, compare the CSV with the committed patch. Use the original store and replace <code>REVISION</code> with the committed revision from the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">lighting workflow</a>.</p>
 <pre><code class="language-sh">adp-lighting --store rig.sqlite verify-csv --revision REVISION --file handoff.csv
 </code></pre>
+<p>Continue only if the process exits with code 0 and the JSON field <code>ok</code> is <code>true</code>. The CLI accepted all three original rows. It rejected the copy with address 31 at row 3 with exit code 2 and preserved the committed revision and original file.</p>
+<p>In the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">task catalog</a>, use <code>integration_example.fresh_export_check</code> for the separate command. Replace each placeholder with one argument and check both the exit status and the JSON value.</p>
 <h2>Scope</h2>
 <p>This offline example traverses layers and nested groups in one synthetic design. It checks fixture identity only. A field address may legitimately differ from the original design. Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">lighting package</a> to review patch changes, footprints and overlaps. The example sends no control data.</p></article>
 </main>
