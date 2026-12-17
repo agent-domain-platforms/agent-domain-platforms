@@ -27,11 +27,11 @@
   },
   "domain": "packaging",
   "ok": true,
-  "version": "0.1.0a4",
+  "version": "0.1.0a5",
   "sha256": {
     "clean.pdf": "3840bf8d469eefee9fbb3c9b4fdc24ca0e5fe624c1238e97d1d92d62e3210cb8",
     "blocked.pdf": "fd2ed6f86937b3288ca37a01d05735b103f068446ab8b4cf85cb0a6cb6c2687f"
   },
-  "package_source": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478",
+  "package_source": "46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a",
   "input_kind": "synthetic"
 }

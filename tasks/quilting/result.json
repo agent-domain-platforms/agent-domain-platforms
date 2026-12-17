@@ -44,7 +44,7 @@
   },
   "domain": "quilting",
   "ok": true,
-  "version": "0.1.0a2",
+  "version": "0.1.0a3",
   "sha256": {
     "audit-original.json": "0a16af049dcb89edec4a52c3d98648e3f71b8b2726ee059170cc828139f660a5",
     "audit-wrong-yardage.json": "3d423f6e39dd1087cbaadcb85c1fa011507cfde5b4df484c301761d8d133cab6",
@@ -52,6 +52,6 @@
     "kit.json": "91973f919b8bfd087fd69065b6aeebfb77f1e120250d4f2198d91e9a815b4dc2",
     "verified-kit.json": "f4f404014aeb624fa572cfff934f1854f333137f017b50544ba569fd6495ed15"
   },
-  "package_source": "13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad",
+  "package_source": "b0477487b12e3c4b5d597b4070a2171da2e006289040347f402f21482c3dd5d8",
   "input_kind": "synthetic"
 }

@@ -1,7 +1,7 @@
 {
   "domain": "weaving",
-  "version": "0.1.0a5",
-  "release_tag": "v0.1.0-alpha.9",
+  "version": "0.1.0a6",
+  "release_tag": "v0.1.0-alpha.10",
   "task": "Check whether your WIF draft fits this tool and where floats exceed your chosen limit.",
   "inputs": [
     "A WIF 1.1 draft such as sampler-draft.wif in the weaving package folder. Substitute your filename in both input commands.",
@@ -57,29 +57,29 @@
       "capabilities"
     ],
     "json_pointer": "/result/version",
-    "expected": "0.1.0a5",
+    "expected": "0.1.0a6",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/weaving/README.md",
-  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
   "release_install": {
-    "filename": "agent_domain_weaving-0.1.0a5-py3-none-any.whl",
-    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl",
-    "sha256": "8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0",
-    "size_bytes": 32657,
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "filename": "agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+    "sha256": "d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f",
+    "size_bytes": 36483,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [
       "python",
       "-m",
       "pip",
       "install",
-      "./agent_domain_weaving-0.1.0a5-py3-none-any.whl"
+      "./agent_domain_weaving-0.1.0a6-py3-none-any.whl"
     ],
     "requires_verified_archive": true,
     "environment": "activated Python virtual environment"
   },
-  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/repeat-boundary.wif",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
   "inspect": "Check result.profile after inspect and stop on error.code. Replace IMPORT_REF with import result.ref. Read verify result.data.passed even when ok is true. In result.data.violations, warp thread/start is end/pick and weft is pick/end, both zero-based. Read side and length in crossings. wraps crosses a repeat edge and unbound marks a float without a break.",
@@ -87,7 +87,7 @@
   "limit": "Accepts 4 or 8 shafts and 1 to 8 treadles, with one shaft per warp end and one treadle per pick. Use a compatible editor for liftplans, multiple assignments, or other loom profiles. Check physical weaving and loom control separately.",
   "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
   "local_alternative": {
-    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip",
     "cwd": "packages/weaving",
     "replace_installed_cli_with": [
       "python",
@@ -107,7 +107,7 @@
       "--version"
     ],
     "version_pointer": "/result/version",
-    "expected": "0.1.0a5",
+    "expected": "0.1.0a6",
     "limitations": "Use a trusted source checkout."
   },
   "sample_inputs": {
@@ -120,7 +120,7 @@
         "mode": "copy",
         "required": true,
         "note": "Copy this synthetic four-shaft WIF 1.1 file byte for byte as sampler-draft.wif for inspect and import. Stop on a version mismatch or CLI error and replace IMPORT_REF with result.ref from the successful import before verify.",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/repeat-boundary.wif",
         "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
       }
     ]

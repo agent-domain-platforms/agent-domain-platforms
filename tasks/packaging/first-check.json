@@ -1,7 +1,7 @@
 {
   "domain": "packaging",
-  "version": "0.1.0a4",
-  "release_tag": "v0.1.0-alpha.9",
+  "version": "0.1.0a5",
+  "release_tag": "v0.1.0-alpha.10",
   "task": "Open your editable label and see whether its wording and layout are ready for a barcode proof.",
   "inputs": [
     "Provide refill-label.svg as one self-contained editable label at 1 mm per viewBox unit, with an axis-aligned rounded rectangular cut path and simple Helvetica text with IDs.",
@@ -40,29 +40,29 @@
       "describe"
     ],
     "json_pointer": "/result/version",
-    "expected": "0.1.0a4",
+    "expected": "0.1.0a5",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/packaging/README.md",
-  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
   "release_install": {
-    "filename": "agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-    "sha256": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478",
-    "size_bytes": 51596,
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "filename": "agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+    "sha256": "46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a",
+    "size_bytes": 58674,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [
       "python",
       "-m",
       "pip",
       "install",
-      "./agent_domain_packaging-0.1.0a4-py3-none-any.whl"
+      "./agent_domain_packaging-0.1.0a5-py3-none-any.whl"
     ],
     "requires_verified_archive": true,
     "environment": "activated Python virtual environment"
   },
-  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/approval.json",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/approval.json",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
   "inspect": "An ok result with confirmation=imported means the source opened. Compare objects.copy_fields[].content_kind and text with approval_spec.copy[] by id and review objects.safe_bbox_mm. Missing fields or differing wording need review. Barcode data is decoded only after export and validate.",
@@ -79,7 +79,7 @@
         "mode": "copy",
         "required": true,
         "note": "Copy this editable 100 × 120 mm SVG unchanged as refill-label.svg. Keep its object IDs and use the matching synthetic ApprovalSpec.",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/label.svg",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/label.svg",
         "sha256": "dedbde5006546000088198dd1817366d9f25722df78696d7f8ad12903e99f98b"
       },
       {
@@ -88,7 +88,7 @@
         "mode": "copy",
         "required": true,
         "note": "Copy this ApprovalSpec unchanged as refill-approval.json and pair it with examples/label.svg. Stop if the canvas or declared object IDs belong to a different label.",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/approval.json",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/approval.json",
         "sha256": "cee5c9bb2fe358804fc8f317d8de2d6461dc1749369da7c30a38121ce17299e7"
       }
     ]

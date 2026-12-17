@@ -39,11 +39,11 @@
   },
   "domain": "stained-glass",
   "ok": true,
-  "version": "0.1.0a5",
+  "version": "0.1.0a6",
   "sha256": {
     "panel.svg": "efe96a2c0c98fadc46f61485818656b03e432081f3b5526f589c4fdc574ad097",
-    "panel.dxf": "bcef2e0f2aa61c403ae0c40be50313fa8a009208bae0c62da35207c410b56fe3"
+    "panel.dxf": "856d5cd46347eba8e74a9834ed22320324cb0e894b37f4f3e69d9f394ad89731"
   },
-  "package_source": "0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6",
+  "package_source": "08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9",
   "input_kind": "synthetic"
 }

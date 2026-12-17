@@ -1,7 +1,7 @@
 {
   "domain": "lighting",
-  "version": "0.1.0a2",
-  "release_tag": "v0.1.0-alpha.9",
+  "version": "0.1.0a3",
+  "release_tag": "v0.1.0-alpha.10",
   "task": "Compare a lighting design with the venue's DMX patch and flag fixture mismatches or address overlaps before handoff.",
   "inputs": [
     "Use venue-design.mvr for an MVR 1.6 design with single-break fixtures.",
@@ -43,29 +43,29 @@
       "capabilities"
     ],
     "json_pointer": "/version",
-    "expected": "0.1.0a2",
+    "expected": "0.1.0a3",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/lighting/README.md",
-  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
   "release_install": {
-    "filename": "agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-    "sha256": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0",
-    "size_bytes": 27473,
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "filename": "agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+    "sha256": "b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e",
+    "size_bytes": 32819,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [
       "python",
       "-m",
       "pip",
       "install",
-      "./agent_domain_lighting-0.1.0a2-py3-none-any.whl"
+      "./agent_domain_lighting-0.1.0a3-py3-none-any.whl"
     ],
     "requires_verified_archive": true,
     "environment": "activated Python virtual environment"
   },
-  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/field-ok.csv",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
   "inspect": "Each import returns ok and a revision. Pass both revisions to propose, with --mapping if needed, then validate the candidate. An import can succeed even when addresses overlap. Use valid to decide whether to proceed. If valid is false, export-review and write-artifact expose report.issues without committing.",
@@ -73,7 +73,7 @@
   "limit": "This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.",
   "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
   "local_alternative": {
-    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip",
     "cwd": "packages/lighting",
     "replace_installed_cli_with": [
       "python",
@@ -93,7 +93,7 @@
       "--version"
     ],
     "version_pointer": "/result/version",
-    "expected": "0.1.0a2",
+    "expected": "0.1.0a3",
     "limitations": "Use a trusted source checkout."
   },
   "sample_inputs": {
@@ -106,7 +106,7 @@
         "mode": "copy",
         "required": true,
         "note": "Copy the MVR 1.6 archive unchanged for import-mvr. It supplies the fixture UUIDs and design locations.",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/design.mvr",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/design.mvr",
         "sha256": "7ee9117921cda908e51b6e2e854dc054c3f2c2581591f362cce3d4941a850774"
       },
       {
@@ -115,7 +115,7 @@
         "mode": "copy",
         "required": true,
         "note": "Copy the UTF-8 field CSV unchanged for import-patch. The address and footprint are measured in DMX slots within one universe.",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/field-ok.csv",
         "sha256": "a7b484721280ac9c23d475b86b46275bc58f933769670cd90bc41e59f7e10163"
       },
       {
@@ -124,7 +124,7 @@
         "mode": "copy",
         "required": true,
         "note": "Keep the map for propose --mapping fixture-map.json after both imports. The sample's front-02 row has no UUID. Stop if a row cannot be matched to a unique MVR UUID.",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/mapping.json",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/mapping.json",
         "sha256": "f99629a832a91a20f47938490d80393d2a275bbbb4219bae6c895cb5af7f3461"
       }
     ]

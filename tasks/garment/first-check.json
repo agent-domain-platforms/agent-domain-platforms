@@ -1,7 +1,7 @@
 {
   "domain": "garment",
-  "version": "0.1.0-alpha.4",
-  "release_tag": "v0.1.0-alpha.9",
+  "version": "0.1.0-alpha.5",
+  "release_tag": "v0.1.0-alpha.10",
   "task": "Start a Sandy half-circle skirt project with your own measurements and check the starting settings.",
   "inputs": [
     "Copy examples/sandy.json to my-sandy.json. Keep profile sandy-straight-v1 and unit mm.",
@@ -51,29 +51,29 @@
       "capability"
     ],
     "json_pointer": "/result/package/version",
-    "expected": "0.1.0-alpha.4",
+    "expected": "0.1.0-alpha.5",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/garment/README.md",
-  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
   "release_install": {
-    "filename": "agent-domain-garment-0.1.0-alpha.4.tgz",
-    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
-    "sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
-    "size_bytes": 51172,
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
+    "sha256": "e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6",
+    "size_bytes": 59906,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [
       "npm",
       "install",
       "--no-audit",
       "--no-fund",
-      "./agent-domain-garment-0.1.0-alpha.4.tgz"
+      "./agent-domain-garment-0.1.0-alpha.5.tgz"
     ],
     "requires_verified_archive": true,
     "environment": "consumer npm project"
   },
-  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/sandy.json",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
   "inspect": "Check ok=true, result.head_revision and result.settings to confirm the requested measurements and height. An absent height means automatic. On error, read error.code, correct the JSON, and initialize a fresh state path.",
@@ -90,7 +90,7 @@
         "mode": "copy",
         "required": true,
         "note": "In a checkout, copy examples/sandy.json. In a consumer npm project, copy node_modules/agent-domain-garment/examples/sandy.json instead. Run the offline npm commands in the project with the installed package.",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/sandy.json",
         "sha256": "0c927f85c5a84797a07780a4e5808092a859e0adc6b69b5c9e4c9f650df7af8a"
       }
     ]

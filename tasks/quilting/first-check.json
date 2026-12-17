@@ -1,7 +1,7 @@
 {
   "domain": "quilting",
-  "version": "0.1.0a2",
-  "release_tag": "v0.1.0-alpha.9",
+  "version": "0.1.0a3",
+  "release_tag": "v0.1.0-alpha.10",
   "task": "Check whether the piece counts, cut lengths, and fabric you plan to buy are right for each quilt size.",
   "inputs": [
     "quilt-pattern.json with two named sizes, their block grids, a fixed rectangular center panel, and separate assembly, cutting, and fabric purchase tables.",
@@ -34,29 +34,29 @@
       "capabilities"
     ],
     "json_pointer": "/version",
-    "expected": "0.1.0a2",
+    "expected": "0.1.0a3",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/quilting/README.md",
-  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
   "release_install": {
-    "filename": "agent_domain_quilting-0.1.0a2-py3-none-any.whl",
-    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl",
-    "sha256": "13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad",
-    "size_bytes": 24458,
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "filename": "agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+    "sha256": "b0477487b12e3c4b5d597b4070a2171da2e006289040347f402f21482c3dd5d8",
+    "size_bytes": 30679,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [
       "python",
       "-m",
       "pip",
       "install",
-      "./agent_domain_quilting-0.1.0a2-py3-none-any.whl"
+      "./agent_domain_quilting-0.1.0a3-py3-none-any.whl"
     ],
     "requires_verified_archive": true,
     "environment": "activated Python virtual environment"
   },
-  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/examples/valid-original.json",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
   "inspect": "Exit 0 means the audit ran. A passing audit has valid=true. If false, compare findings[].path, observed, and expected, then correct the source and rerun. In PDF review, use requires_review, rows[].status, rows[].source, and missing_rows to resolve mismatched or held rows before transcribing.",
@@ -64,7 +64,7 @@
   "limit": "The JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.",
   "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
   "local_alternative": {
-    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip",
     "cwd": "packages/quilting",
     "replace_installed_cli_with": [
       "python",
@@ -84,7 +84,7 @@
       "--version"
     ],
     "version_pointer": "/result/version",
-    "expected": "0.1.0a2",
+    "expected": "0.1.0a3",
     "limitations": "Trusted source checkout only. Skip review-pdf for this route."
   },
   "sample_inputs": {
@@ -97,7 +97,7 @@
         "mode": "copy",
         "required": true,
         "note": "Copy this two-size pattern byte for byte. Its dimensions are integer eighth-inches, and it serves as the reference for both commands.",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/examples/valid-original.json",
         "sha256": "994792d4fa5a7b5b2c344a9ae8ac1cc7f9aa5711cb8db93797d8fbc65efc1764"
       },
       {
@@ -106,7 +106,7 @@
         "mode": "copy",
         "required": false,
         "note": "Copy this upright text PDF only for the optional PDF review. It uses inch labels and explicit size IDs, and requires the installed quilting CLI with the PDF extra (.[pdf]).",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/cuts-pipe.pdf",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/examples/cuts-pipe.pdf",
         "sha256": "423684bb6add7547c910c368504f1836973e365938f1e61182da94429aaf6cc1"
       }
     ]

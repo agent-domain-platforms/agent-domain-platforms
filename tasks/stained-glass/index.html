@@ -14,10 +14,10 @@
   "name": "agent-domain-stained-glass",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/",
   "description": "Experimental alpha. Check a stained glass panel in millimetres, split rectangular pieces and verify SVG and DXF exports. Inspect straight paths, open ends and scale in vector PDF patterns.",
-  "softwareVersion": "0.1.0a5",
+  "softwareVersion": "0.1.0a6",
   "applicationCategory": "DeveloperApplication",
-  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/stained-glass/README.md",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/stained-glass/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,11 +48,11 @@
 <div><dt>Before</dt><dd>Two rectangles total 6,000 mm²</dd></div>
 <div><dt>After</dt><dd>Three pieces of 1,500, 2,100 and 2,400 mm² keep both material totals</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/stained-glass/sample/panel.svg">panel.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/stained-glass/sample/panel.dxf">panel.dxf</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/stained-glass/sample/panel.svg">panel.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/stained-glass/sample/panel.dxf">panel.dxf</a> <a href="result.json">Checked result (JSON)</a></p>
 
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/stained-glass/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/stained-glass/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py stained-glass --plan
 python tools/try_workflow.py stained-glass --out trial-stained-glass
 python tools/try_workflow.py stained-glass --verify trial-stained-glass</code></pre>
@@ -71,42 +71,44 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Check your glass-pattern PDF for straight outlines, open lines, and the intended dimensions.</p>
 <p><strong>Check the fit first.</strong> Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/stained-glass/README.md">Set up version 0.1.0a5</a> ·
-<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py">Reference file</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md">Set up version 0.1.0a6</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/pdf-preflight.py">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/stained-glass/README.md">prerequisites</a> first.
-Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl">agent_domain_stained_glass-0.1.0a5-py3-none-any.whl</a> (53,713 bytes).
-Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
-and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6</code></pre>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl">agent_domain_stained_glass-0.1.0a6-py3-none-any.whl</a> (59,741 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9</code></pre>
 <p>In your activated Python virtual environment, run this from the directory containing the verified file.
 The package manager may fetch dependencies.</p>
-<pre><code>python -m pip install ./agent_domain_stained_glass-0.1.0a5-py3-none-any.whl</code></pre>
+<pre><code>python -m pip install ./agent_domain_stained_glass-0.1.0a6-py3-none-any.whl</code></pre>
 <p>Check the installed version before opening any input files.</p>
 <pre><code>adp-stained-glass capabilities</code></pre>
-<p>Expect <code>0.1.0a5</code> at <code>/result/version</code>.
+<p>Expect <code>0.1.0a6</code> at <code>/result/version</code>.
 Stop if the field is missing or different.</p>
 </details>
 
 <details class="samples"><summary>Prepare the example files</summary>
 <p>Use synthetic inputs from <code>packages/stained-glass</code>. Work with fresh copies.
 Each SHA-256 in the JSON guide covers the source file before preparation.</p>
-<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py"><code>examples/pdf-preflight.py</code></a> → <code>my-pattern.pdf</code><p>With approval, run the Python generator and its built-in check in the installed environment with a fresh directory argument. Copy the resulting straight-vector synthetic-panel.pdf as my-pattern.pdf for inspect-pdf.</p></li></ul></details>
+<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/pdf-preflight.py"><code>examples/pdf-preflight.py</code></a> → <code>my-pattern.pdf</code><p>With approval, run the Python generator and its built-in check in the installed environment with a fresh directory argument. Copy the resulting straight-vector synthetic-panel.pdf as my-pattern.pdf for inspect-pdf.</p></li></ul></details>
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>packages/stained-glass</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
 <p>For an installed package, check which installation your shell uses before opening your files.</p>
 <pre><code>adp-stained-glass capabilities</code></pre>
 <p>Read <code>/result/version</code> in the JSON response.
-If it is missing or differs from <code>0.1.0a5</code>, stop and check your environment and PATH.</p>
+If it is missing or differs from <code>0.1.0a6</code>, stop and check your environment and PATH.</p>
 <ul><li>A local vector PDF and the page number, starting at 1.</li><li>Region X0 Y0 X1 Y1 in scaled mm from the lower-left corner of the page.</li><li>A positive scale factor. Use 1 for the PDF&#x27;s document size.</li><li>Optional closed outline ID from the first report and reference width and height in mm.</li></ul>
 <p><strong>Local changes.</strong> Prints a JSON report to stdout. The command preserves the PDF bytes and creates no project store.</p>
 <pre><code>adp-stained-glass --version</code></pre><pre><code>adp-stained-glass inspect-pdf --pdf my-pattern.pdf --page 1 --region-mm 0 0 110 70 --scale 1</code></pre><p>Optional. Use an outline ID returned above and your actual reference dimensions.</p><pre><code>adp-stained-glass inspect-pdf --pdf my-pattern.pdf --page 1 --region-mm 0 0 110 70 --scale 1 --outline closed-1 --reference-mm 51 50.8</code></pre>
-<p><strong>Read the result.</strong> Confirm version 0.1.0a5 in the active environment. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.</p>
+<p><strong>Read the result.</strong> Confirm that the installed CLI version matches version_check.expected before inspecting the PDF. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.</p>
 </details></section>
 <p>Use <code>adp-stained-glass</code> to move the shared seam in a two-piece stained-glass pattern, check how much glass each material uses, and export the accepted panel with piece and material identities.</p>
-<h2>Workflows in 0.1.0a5</h2>
+<h2>Workflows in 0.1.0a6</h2>
 <ul>
+<li>Find seam positions within material limits for two rectangular pieces.</li>
+<li><strong>Experimental</strong> - Generate a three-strip SVG guide with two specified seam gaps.</li>
 <li>Inspect straight PDF paths for open ends, closed contours and scale discrepancies.</li>
 <li><strong>Experimental</strong> — Split a rectangular piece vertically and track the resulting three pieces.</li>
 </ul>
@@ -118,35 +120,35 @@ If it is missing or differs from <code>0.1.0a5</code>, stop and check your envir
 <p>The CLI connects rectangular geometry, material accounting, and SVG/DXF export. The caller can work with panel references without stitching separate format writers to a custom seam and material model.</p>
 <h2>Derive a guide without changing the design</h2>
 <p>After committing the intended design, call <code>export-cut-guide --ref REV --gap-mm G --operation-id ID</code>. The total gap is supplied by the task; the platform does not recommend a process allowance. For a 100 × 60 mm panel with a seam at x = 60 mm, a 2 mm gap gives facing edges at x = 59 and 61 mm. Guide area is 5,880 mm², while <code>area</code> still reports the original 6,000 mm² design. The SVG retains the source revision, model hash, piece/material identities, seam and gap. The returned artifact includes its verified digest and independent readback results.</p>
-<p>The guide uses <code>straight-shared-seam-cut-guide-v1</code> and has a separate identity even for a zero gap. Requests must leave both pieces with positive width and preserve any positive gap at coordinate precision. Reusing the same operation ID and normalized gap replays the original receipt and can restore deleted or altered output. Changing the request requires a new ID. A new request for an old revision is refused; replaying its existing receipt remains possible. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/cut-guide.py">Runnable guide example</a></p>
-<h2>Install 0.1.0a5 from alpha 9</h2>
-<p>Use Python 3.11 or later in a local environment. Download and verify the archive before installing. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl">Package archive</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">Release manifest</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">SHA256SUMS</a></p>
-<pre><code class="language-sh">python -m pip install ./agent_domain_stained_glass-0.1.0a5-py3-none-any.whl
+<p>The guide uses <code>straight-shared-seam-cut-guide-v1</code> and has a separate identity even for a zero gap. Requests must leave both pieces with positive width and preserve any positive gap at coordinate precision. Reusing the same operation ID and normalized gap replays the original receipt and can restore deleted or altered output. Changing the request requires a new ID. A new request for an old revision is refused; replaying its existing receipt remains possible. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/cut-guide.py">Runnable guide example</a></p>
+<h2>Install 0.1.0a6 from alpha 10</h2>
+<p>Use Python 3.11 or later in a local environment. Download and verify the archive before installing. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl">Package archive</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">SHA256SUMS</a></p>
+<pre><code class="language-sh">python -m pip install ./agent_domain_stained_glass-0.1.0a6-py3-none-any.whl
 adp-stained-glass capabilities
 </code></pre>
-<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/stained-glass/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/material-recovery-task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/stained-glass.md">Platform overview</a></p>
+<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/material-recovery-task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/stained-glass.md">Platform overview</a></p>
 <h2>Verification and historical consumer evidence</h2>
 <p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha5.md">Targeted alpha.5 verification</a> separates source tests, exact archives, old-state compatibility and public availability. The optional <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/stained-glass-panels/SKILL.md">skills-v0.1.1 guide</a> selects this same glass 0.1.0a4 archive and includes the cut-guide workflow. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-skills-v011.md">Skill route verification</a> checks preview, installation and the runnable guide. The older alpha.3 archive and skills-v0.1.0 do not provide cut guides. The ezdxf integration retains its alpha.3 installation and evidence for ordinary DXF design exports.</p>
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic panel task. Independent SVG and DXF parsing confirmed seam location, piece identities, tiling, and per-material areas. An exact export replay also recovered a deleted SVG. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/stained-glass-design">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/stained-glass-design/blob/9ddcfc7db86d01a9669f689452f7dc0813aa80ce/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/stained-glass-design">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/stained-glass-design/blob/166d9ed0abd870c665122bf6ce9998a40f02706d/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/ezdxf-stained-glass/">ezdxf stained-glass readback</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/stained-glass-panels/SKILL.md">Skill guide</a> or find repositories by task.
+<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.5/skills/stained-glass-panels/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
 <details><summary>Check a copy from another directory</summary>
 <p>Compare the SHA-256 of the unmodified SKILL.md file with the
-<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/stained-glass-panels/SKILL.md">pinned source</a> at <code>skills-v0.1.4</code>.
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.5/skills/stained-glass-panels/SKILL.md">pinned source</a> at <code>skills-v0.1.5</code>.
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
-<pre><code>01adf646f6c9a5a996baa11facfcb9d7ca30b91a69a3d93044ca49bdc409bed7</code></pre></details>
+<pre><code>93ba4492aaa03a7b1a1a8bad00744578bd442ee59e5e568b292b04778dbb8a9f</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 stained glass seam
-gh skill preview agent-domain-platforms/stained-glass-design stained-glass-panels@9ddcfc7db86d01a9669f689452f7dc0813aa80ce</code></pre>
+gh skill preview agent-domain-platforms/stained-glass-design stained-glass-panels@166d9ed0abd870c665122bf6ce9998a40f02706d</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
-<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.4 --agent codex --scope project</code></pre>
+<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.5 --agent codex --scope project</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>
-<h2 id="report">Optional local report</h2><p>For the <code>validate</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py stained-glass --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>stained-glass</code> 0.1.0a5. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
+<h2 id="report">Optional local report</h2><p>For the <code>validate</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py stained-glass --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>stained-glass</code> 0.1.0a6. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">

@@ -30,12 +30,12 @@
   },
   "domain": "lighting",
   "ok": true,
-  "version": "0.1.0a2",
+  "version": "0.1.0a3",
   "sha256": {
     "handoff.csv": "3d9a64f53c90680416db54f44860e65992573f31befff64fa3900b36348553c1",
     "review-ok.json": "d3446370a3e4ded9a3be243fd38517d61d78a2369afbef7ca2aa4a1681b089fa",
     "review-rejected.json": "c56105f6a989c22061a0614a4bed0e2de794d65ed4f0f9a909b4534407fe2509"
   },
-  "package_source": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0",
+  "package_source": "b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e",
   "input_kind": "synthetic"
 }

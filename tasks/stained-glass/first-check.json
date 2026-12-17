@@ -1,7 +1,7 @@
 {
   "domain": "stained-glass",
-  "version": "0.1.0a5",
-  "release_tag": "v0.1.0-alpha.9",
+  "version": "0.1.0a6",
+  "release_tag": "v0.1.0-alpha.10",
   "task": "Check your glass-pattern PDF for straight outlines, open lines, and the intended dimensions.",
   "inputs": [
     "A local vector PDF and the page number, starting at 1.",
@@ -65,32 +65,32 @@
       "capabilities"
     ],
     "json_pointer": "/result/version",
-    "expected": "0.1.0a5",
+    "expected": "0.1.0a6",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/stained-glass/README.md",
-  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
   "release_install": {
-    "filename": "agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-    "sha256": "0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6",
-    "size_bytes": 53713,
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "filename": "agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+    "sha256": "08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9",
+    "size_bytes": 59741,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [
       "python",
       "-m",
       "pip",
       "install",
-      "./agent_domain_stained_glass-0.1.0a5-py3-none-any.whl"
+      "./agent_domain_stained_glass-0.1.0a6-py3-none-any.whl"
     ],
     "requires_verified_archive": true,
     "environment": "activated Python virtual environment"
   },
-  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py",
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/pdf-preflight.py",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files",
   "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
-  "inspect": "Confirm version 0.1.0a5 in the active environment. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
+  "inspect": "Confirm that the installed CLI version matches version_check.expected before inspecting the PDF. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
   "writes": "Prints a JSON report to stdout. The command preserves the PDF bytes and creates no project store.",
   "limit": "Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.",
   "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
@@ -104,7 +104,7 @@
         "mode": "generate",
         "required": true,
         "note": "With approval, run the Python generator and its built-in check in the installed environment with a fresh directory argument. Copy the resulting straight-vector synthetic-panel.pdf as my-pattern.pdf for inspect-pdf.",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/pdf-preflight.py",
         "sha256": "159fe825125ce8421bc2cae310ab9f2bd57706ebe04672c79dea6e9b67ddfff9"
       }
     ]

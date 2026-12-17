@@ -1,6 +1,6 @@
 {
   "domain": "subtitles",
-  "version": "0.1.0a3",
+  "version": "0.1.0a4",
   "ok": true,
   "before": {
     "cuts": 4,
@@ -52,6 +52,6 @@
   "sha256": {
     "recut.zip": "1f41c9e34713c0a82758f2643eafd7175b606dbfb2604f92ba1ab72039f8ccf7"
   },
-  "package_source": "83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82",
+  "package_source": "065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39",
   "input_kind": "synthetic"
 }

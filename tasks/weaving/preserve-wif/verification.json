@@ -30,12 +30,12 @@
   },
   "domain": "weaving",
   "ok": true,
-  "version": "0.1.0a5",
+  "version": "0.1.0a6",
   "sha256": {
     "edited.wif": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66",
     "float-check.json": "f635b824d90228c9d5195291a35a255185205d5e5a63ffc825678b3dcc481e5a",
     "byte-check.json": "3bf93a40376af7502442837446c1f65fcb9fe967e2ac580e35d98df1e77aad7e"
   },
-  "package_source": "8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0",
+  "package_source": "d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f",
   "input_kind": "synthetic"
 }

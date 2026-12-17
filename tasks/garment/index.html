@@ -14,10 +14,10 @@
   "name": "agent-domain-garment",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/",
   "description": "Experimental alpha. Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
-  "softwareVersion": "0.1.0-alpha.4",
+  "softwareVersion": "0.1.0-alpha.5",
   "applicationCategory": "DeveloperApplication",
-  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/README.md",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/garment/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,11 +48,11 @@
 <div><dt>Before</dt><dd>40 mm band and 475 mm panel</dd></div>
 <div><dt>After</dt><dd>50 mm band and 465 mm panel, still 515 mm in total</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/sample/before/pattern.svg">before/pattern.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/sample/after/pattern.svg">after/pattern.svg</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/garment/sample/before/pattern.svg">before/pattern.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/garment/sample/after/pattern.svg">after/pattern.svg</a> <a href="result.json">Checked result (JSON)</a></p>
 
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Also install Node.js 22+ and npm.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Also install Node.js 22+ and npm.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/garment/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py garment --plan
 python tools/try_workflow.py garment --out trial-garment
 python tools/try_workflow.py garment --verify trial-garment</code></pre>
@@ -71,42 +71,44 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Start a Sandy half-circle skirt project with your own measurements and check the starting settings.</p>
 <p><strong>Check the fit first.</strong> Only the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/garment/README.md">Set up version 0.1.0-alpha.4</a> ·
-<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json">Reference file</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md">Set up version 0.1.0-alpha.5</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/sandy.json">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/garment/README.md">prerequisites</a> first.
-Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz">agent-domain-garment-0.1.0-alpha.4.tgz</a> (51,172 bytes).
-Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
-and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd</code></pre>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz">agent-domain-garment-0.1.0-alpha.5.tgz</a> (59,906 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6</code></pre>
 <p>In your consumer npm project, run this from the directory containing the verified file.
 The package manager may fetch dependencies.</p>
-<pre><code>npm install --no-audit --no-fund ./agent-domain-garment-0.1.0-alpha.4.tgz</code></pre>
+<pre><code>npm install --no-audit --no-fund ./agent-domain-garment-0.1.0-alpha.5.tgz</code></pre>
 <p>Check the installed version before opening any input files.</p>
 <pre><code>npm exec --offline -- adp-garment capability</code></pre>
-<p>Expect <code>0.1.0-alpha.4</code> at <code>/result/package/version</code>.
+<p>Expect <code>0.1.0-alpha.5</code> at <code>/result/package/version</code>.
 Stop if the field is missing or different.</p>
 </details>
 
 <details class="samples"><summary>Prepare the example files</summary>
 <p>Use synthetic inputs from <code>packages/garment</code>. Work with fresh copies.
 Each SHA-256 in the JSON guide covers the source file before preparation.</p>
-<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json"><code>examples/sandy.json</code></a> → <code>my-sandy.json</code><p>In a checkout, copy examples/sandy.json. In a consumer npm project, copy node_modules/agent-domain-garment/examples/sandy.json instead. Run the offline npm commands in the project with the installed package.</p></li></ul></details>
+<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/sandy.json"><code>examples/sandy.json</code></a> → <code>my-sandy.json</code><p>In a checkout, copy examples/sandy.json. In a consumer npm project, copy node_modules/agent-domain-garment/examples/sandy.json instead. Run the offline npm commands in the project with the installed package.</p></li></ul></details>
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>packages/garment</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
 <p>For an installed package, check which installation your shell uses before opening your files.</p>
 <pre><code>npm exec --offline -- adp-garment capability</code></pre>
 <p>Read <code>/result/package/version</code> in the JSON response.
-If it is missing or differs from <code>0.1.0-alpha.4</code>, stop and check your environment and PATH.</p>
+If it is missing or differs from <code>0.1.0-alpha.5</code>, stop and check your environment and PATH.</p>
 <ul><li>Copy examples/sandy.json to my-sandy.json. Keep profile sandy-straight-v1 and unit mm.</li><li>Enter measurements in mm. Provide waist and hip circumferences (400-1600 and 400-2000), vertical waistToFloor (900-1200) and waistToHips (100-400).</li><li>Set seam_allowance_mm to 0 or 10 and waistband_overlap_ratio to 0 or 0.03.</li><li>Set optional waistband_finished_height_mm to the number 40 or 50, or omit it for automatic height.</li></ul>
 <p><strong>Local changes.</strong> Init saves a validated starting revision and measurements in the new local my-sandy-state.json. Inspect reads state. The input JSON is preserved.</p>
 <pre><code>npm exec --offline -- adp-garment init --state my-sandy-state.json --input my-sandy.json --operation-id sandy-entry-init</code></pre><pre><code>npm exec --offline -- adp-garment inspect --state my-sandy-state.json</code></pre>
 <p><strong>Read the result.</strong> Check ok=true, result.head_revision and result.settings to confirm the requested measurements and height. An absent height means automatic. On error, read error.code, correct the JSON, and initialize a fresh state path.</p>
 </details></section>
 <p>Use <code>adp-garment</code> to resize a half-circle skirt with a straight waistband from body measurements. Change the waist or the waist-to-floor measurement, regenerate both pattern pieces, and compare the waistband-to-skirt seam relationship before exporting SVG and geometry JSON.</p>
-<h2>Workflows in 0.1.0-alpha.4</h2>
+<h2>Workflows in 0.1.0-alpha.5</h2>
 <ul>
+<li>Check the physical scale of a Sandy SVG against its reference rectangle.</li>
+<li><strong>Experimental</strong> - Change waist and waist-to-floor measurements together in a single candidate.</li>
 <li>Change a Sandy waistband to 40 or 50 mm while preserving waist and total length.</li>
 <li><strong>Experimental</strong> — Check three explicit sizes together before exporting a pattern set.</li>
 </ul>
@@ -116,33 +118,33 @@ If it is missing or differs from <code>0.1.0-alpha.4</code>, stop and check your
 <h2>Compose and check the edit</h2>
 <p>Use <code>inspect</code> to obtain the base revision, <code>edit</code> to propose a change, <code>regenerate</code> to draft both pieces, and <code>validate</code> to check the generated geometry, including the waistband connection. Use the candidate’s own passing evidence to commit it and export by revision ID. If the artifact or evidence belongs to an older candidate, regenerate and validate the intended edit. Exact retries use the stored receipt.</p>
 <p>The CLI connects FreeSewing Sandy drafting, profile-specific seam checks, and local revision tracking. The caller can work with settings and validation references without directly assembling the FreeSewing rendering and geometry calls.</p>
-<h2>Install 0.1.0-alpha.4 from alpha 9</h2>
-<p>Use Node.js 22 or later and npm in a consumer project. Installing dependencies requires network access or a populated npm cache. Download and verify the archive before installing. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz">Package archive</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">Release manifest</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">SHA256SUMS</a></p>
-<pre><code class="language-sh">npm install ./agent-domain-garment-0.1.0-alpha.4.tgz
+<h2>Install 0.1.0-alpha.5 from alpha 10</h2>
+<p>Use Node.js 22 or later and npm in a consumer project. Installing dependencies requires network access or a populated npm cache. Download and verify the archive before installing. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz">Package archive</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">SHA256SUMS</a></p>
+<pre><code class="language-sh">npm install ./agent-domain-garment-0.1.0-alpha.5.tgz
 npm exec --offline -- adp-garment capability
 </code></pre>
-<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/public-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/garment.md">Platform overview</a></p>
+<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/public-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/garment.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.3 npm archive and completed one supplied synthetic pattern task. It independently compared SVG seam geometry and JSON, checked the manifest, and confirmed rejection of stale references. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/garment-patterns">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/garment-patterns/blob/b1c67881d599ff9691936d5aee5a7d7a5913013c/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/garment-patterns">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/garment-patterns/blob/2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/freesewing-sandy/">FreeSewing Sandy pattern workflow</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/freesewing-sandy-pattern/SKILL.md">Skill guide</a> or find repositories by task.
+<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.5/skills/freesewing-sandy-pattern/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
 <details><summary>Check a copy from another directory</summary>
 <p>Compare the SHA-256 of the unmodified SKILL.md file with the
-<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/freesewing-sandy-pattern/SKILL.md">pinned source</a> at <code>skills-v0.1.4</code>.
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.5/skills/freesewing-sandy-pattern/SKILL.md">pinned source</a> at <code>skills-v0.1.5</code>.
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
-<pre><code>508698a2dd8663a2b485d1aab6e009bb5e0b163394f09f3b6a3a77805455edd8</code></pre></details>
+<pre><code>9fbdd151e41675159c8db094ffbd8fd7457084ecf30cf34e31972e1f7355372a</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 skirt waistband
-gh skill preview agent-domain-platforms/garment-patterns freesewing-sandy-pattern@b1c67881d599ff9691936d5aee5a7d7a5913013c</code></pre>
+gh skill preview agent-domain-platforms/garment-patterns freesewing-sandy-pattern@2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
-<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.4 --agent codex --scope project</code></pre>
+<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.5 --agent codex --scope project</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>
-<h2 id="report">Optional local report</h2><p>For the <code>export</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py garment --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>garment</code> 0.1.0-alpha.4. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
+<h2 id="report">Optional local report</h2><p>For the <code>export</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py garment --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>garment</code> 0.1.0-alpha.5. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">
