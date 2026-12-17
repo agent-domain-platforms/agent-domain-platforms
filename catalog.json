@@ -3,6 +3,15 @@
   "name": "agent-domain-platforms",
   "status": "experimental-alpha",
   "source_capability_index_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/capabilities.json",
+  "command_check": {
+    "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json",
+    "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/commands.json",
+    "index_sha256": "d4bb0484fd981f58344b3bba5629a81316a518d3cf95146c7685c86d23838b65",
+    "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/check_commands.py",
+    "sha256": "b51f0e67cdbd75f74e3b3dae9f08406400dc47b71dc361d40b40b03db4a5b5a9",
+    "guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-commands-before-chaining-edits",
+    "scope": "Check declared commands and optionally compare a saved capability response offline."
+  },
   "skill_check": {
     "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/check_skill.py",
     "sha256": "83769abdaf4668a53109a81cad664a2100c2ae6bae8c4b6a01a9dfe038c3a659",
