@@ -15,9 +15,17 @@ The script checks the kit digest and revision against its [receipt](../../exampl
 
 ## Check a new kit
 
-The command above reads a saved kit without starting the CLI. To test a fresh export, use the [quilting workflow](../../packages/quilting/README.md) and run `adp-quilting verify-export kit.json` first. Keep the exported kit and its matching verification receipt together. A stored receipt from an earlier run cannot validate a different kit.
+The example above reads a saved kit. For a new export, use the [quilting workflow](../../packages/quilting/README.md) and run the following command on the exact JSON file you plan to use.
 
-We repeated the check on a fresh synthetic kit from CLI 0.1.0a2 in an isolated copy. The workbook retained all four rows. Changing only `Cuts!D2` from 20 to 21 failed the comparison.
+```sh
+adp-quilting verify-export kit.json
+```
+
+Continue only if the process exits with code 0 and the JSON field `valid` is `true`. Keep the returned artifact ID and revision with the kit. The command checks the contents and recalculates the tables. To trace the kit to a particular store, look up the artifact ID with `inspect`.
+
+We exported a new synthetic kit with CLI 0.1.0a3 and reopened the workbook with openpyxl 3.1.5. All four rows matched. Changing only `Cuts!D2` from 20 to 21 failed the workbook comparison. A mismatched verification receipt stopped the example before it created a workbook. Altering the kit digest made the CLI exit with code 2 and `export_invalid`.
+
+In the [task catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json), use `integration_example.fresh_export_check` for the separate command. Replace each placeholder with one argument and check both the exit status and the JSON value.
 
 ## Scope
 

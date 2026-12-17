@@ -222,7 +222,7 @@ def integration_recipe(platform):
         asset = platform["release_assets"][0]
         if asset["filename"] not in guide or platform["version"] not in asset["filename"]:
             raise ValueError(f"{domain}: check the integration against the current package")
-    return {
+    recipe = {
         "title": title,
         "url": f"{BASE}integrations/{slug}/",
         "source_url": f"{REPO}/tree/main/integrations/{slug}",
@@ -231,6 +231,29 @@ def integration_recipe(platform):
         "script_url": github_file(script.as_posix()),
         "script_sha256": hashlib.sha256((ROOT / script).read_bytes()).hexdigest(),
     }
+    if not uses_cli:
+        if f"CLI {platform['version']}" not in guide:
+            raise ValueError(f"{domain}: verify a fresh export with the current CLI")
+        # The sample script reads saved files. The caller runs this separate
+        # command with their own paths and checks both the exit code and JSON.
+        if domain == "quilting":
+            args = ["verify-export", "{kit_json}"]
+            pointer = "/valid"
+            scope = "Check kit contents and table consistency. Verify store provenance separately."
+        elif domain == "lighting":
+            args = ["--store", "{store}", "verify-csv", "--revision", "{revision}",
+                    "--file", "{handoff_csv}"]
+            pointer = "/ok"
+            scope = "Compare CSV rows with the committed patch in the original store."
+        else:
+            raise ValueError(f"{domain}: specify how to check new exports")
+        recipe["fresh_export_check"] = {
+            "cli_version": platform["version"],
+            "argv_template": [platform["cli"], *args],
+            "success": {"exit_code": 0, "json_pointer": pointer, "equals": True},
+            "scope": scope,
+        }
+    return recipe
 
 
 def task_entry(platform, title, url, skill):

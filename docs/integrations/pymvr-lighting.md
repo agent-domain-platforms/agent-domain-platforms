@@ -15,13 +15,17 @@ Expect `matched` to be 3, including both Wash fixtures and one Profile. Each UUI
 
 ## Check the patch addresses separately
 
-The command above reads a saved CSV without starting the CLI. In a separate run with CLI 0.1.0a2, the field patch moved `front-02` from address 25 to 30 in universe 1. Changing the exported address to 31 still passed the UUID check. The CLI rejected the changed row and kept the committed revision.
+The example above reads a saved CSV. Matching UUIDs can miss an address change. In a separate synthetic run with CLI 0.1.0a3 and pymvr 1.0.7, the approved field patch moved `front-02` from address 25 to 30 in universe 1. A copy with address 31 still passed the identity check.
 
-For a new export, keep the store and revision from the [lighting workflow](../../packages/lighting/README.md). Replace `REVISION` with the committed revision and use the matching CSV.
+For a new export, compare the CSV with the committed patch. Use the original store and replace `REVISION` with the committed revision from the [lighting workflow](../../packages/lighting/README.md).
 
 ```sh
 adp-lighting --store rig.sqlite verify-csv --revision REVISION --file handoff.csv
 ```
+
+Continue only if the process exits with code 0 and the JSON field `ok` is `true`. The CLI accepted all three original rows. It rejected the copy with address 31 at row 3 with exit code 2 and preserved the committed revision and original file.
+
+In the [task catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json), use `integration_example.fresh_export_check` for the separate command. Replace each placeholder with one argument and check both the exit status and the JSON value.
 
 ## Scope
 

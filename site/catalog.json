@@ -2253,7 +2253,21 @@
         "mode": "sample_readback",
         "cli_version": null,
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/openpyxl-quilting/check.py",
-        "script_sha256": "b473d58eced301a35ed6f1d7553ee49285f8887303610088517d4ed203fa926c"
+        "script_sha256": "b473d58eced301a35ed6f1d7553ee49285f8887303610088517d4ed203fa926c",
+        "fresh_export_check": {
+          "cli_version": "0.1.0a3",
+          "argv_template": [
+            "adp-quilting",
+            "verify-export",
+            "{kit_json}"
+          ],
+          "success": {
+            "exit_code": 0,
+            "json_pointer": "/valid",
+            "equals": true
+          },
+          "scope": "Check kit contents and table consistency. Verify store provenance separately."
+        }
       },
       "worked_example": {
         "question": "How much fabric does the larger grid need?",
@@ -3069,7 +3083,26 @@
         "mode": "sample_readback",
         "cli_version": null,
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pymvr-lighting/check.py",
-        "script_sha256": "9a9c65217c18c8113bdec151c5458e7361eb3b56bf8413775b6fc82cad47551d"
+        "script_sha256": "9a9c65217c18c8113bdec151c5458e7361eb3b56bf8413775b6fc82cad47551d",
+        "fresh_export_check": {
+          "cli_version": "0.1.0a3",
+          "argv_template": [
+            "adp-lighting",
+            "--store",
+            "{store}",
+            "verify-csv",
+            "--revision",
+            "{revision}",
+            "--file",
+            "{handoff_csv}"
+          ],
+          "success": {
+            "exit_code": 0,
+            "json_pointer": "/ok",
+            "equals": true
+          },
+          "scope": "Compare CSV rows with the committed patch in the original store."
+        }
       },
       "worked_example": {
         "question": "Which DMX slots collide?",

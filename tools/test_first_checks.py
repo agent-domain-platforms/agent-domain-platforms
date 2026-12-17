@@ -371,6 +371,36 @@ class FirstChecks(unittest.TestCase):
             self.assertEqual(json.loads(retry.stdout)["status"], entry["prepare"]["refusal"])
             self.assertEqual(output.read_bytes(), saved)
 
+    def test_fresh_export_checks_are_separate_from_saved_examples(self):
+        site = ROOT / "site"
+        tasks = json.loads((site / "catalog.json").read_bytes())["tasks"]
+        expected = {
+            "quilting": (["adp-quilting", "verify-export", "{kit_json}"], "/valid"),
+            "lighting": (["adp-lighting", "--store", "{store}", "verify-csv",
+                          "--revision", "{revision}", "--file", "{handoff_csv}"], "/ok"),
+        }
+        self.assertEqual({t["domain"] for t in tasks if "fresh_export_check" in t["integration_example"]},
+                         set(expected))
+        for task in tasks:
+            domain = task["domain"]
+            if domain not in expected:
+                continue
+            with self.subTest(domain=domain):
+                recipe = task["integration_example"]
+                self.assertIsNone(recipe["cli_version"])
+                self.assertEqual(recipe["mode"], "sample_readback")
+                check = recipe["fresh_export_check"]
+                self.assertEqual(check["cli_version"], task["version"])
+                argv, pointer = expected[domain]
+                self.assertEqual(check["argv_template"], argv)
+                self.assertEqual(check["success"]["exit_code"], 0)
+                self.assertEqual(check["success"]["json_pointer"], pointer)
+                self.assertIs(check["success"]["equals"], True)
+                slug = recipe["url"].rstrip("/").split("/")[-1]
+                page = (site / "integrations" / slug / "index.html").read_text(encoding="utf-8")
+                self.assertIn(task["version"], page)
+                self.assertIn("verify-export" if domain == "quilting" else "verify-csv", page)
+
     def test_legacy_integrations_keep_release_matched_capabilities(self):
         prefix = "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/"
         for slug, version, path in (
