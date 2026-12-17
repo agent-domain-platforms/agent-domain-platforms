@@ -1,9 +1,9 @@
 {
-  "project_id": "project_821b0e9a-432b-4031-98ec-83985a52291b",
-  "revision_id": "revision_0844a36a134da4977fce1421eae6076a97f54b6d4c419eda8e36f2b4df5b3fb3",
-  "candidate_hash": "a956e9e5592ac738570c5f9a63c057c5ba91ae0da629f7ecbb4fc1f830c763d9",
-  "artifact_id": "artifact_4a07a43b4823dcfdc1c2bcfee2595e9b0f0745643608e9f10de51c7be9a75e2b",
-  "validation_id": "validation_ef6ef7a3918b7733e7b1b3dc1ca953e0530eb2ed45420fb057ce8ff49f750a86",
+  "project_id": "project_c66789b6-2d51-4e29-8932-7013fc796443",
+  "revision_id": "revision_a2f456d6c274c5fce5a998ba0a975c1a78476d87aade49557071dbdd9ba4888c",
+  "candidate_hash": "6f373b3278999b79bed19018d04763f241876f7623c93a62562b0106ceb7c8bd",
+  "artifact_id": "artifact_523a8fd895fd8fbc7e046d817800514c8a8db0235f97e96588895b8865aad4ae",
+  "validation_id": "validation_5edfc23533176a97ed435a078fa12af9468ea14bb2b991d8202ae50beeb58844",
   "engine_version": "4.10.2",
   "ruleset": "sandy-straight-geometry-v1",
   "settings": {

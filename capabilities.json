@@ -23,14 +23,14 @@
         {
           "filename": "agent_domain_publishing-0.1.0a6-py3-none-any.whl",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl",
-          "sha256": "0949657a113f0f126cb5f61335f9d1ae4625db94e6a6b10bf17b0e25d849afac",
-          "size_bytes": 62744
+          "sha256": "e3510e7b6855a6f654daa840198f0db3f0b84edc6b650d73f5f73506079a0246",
+          "size_bytes": 62785
         },
         {
           "filename": "agent_domain_publishing-0.1.0a6.tar.gz",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6.tar.gz",
-          "sha256": "e80b8324df0d6326225172fc03beb88f9c3bc601f52c4f96ebde634798eb4f3d",
-          "size_bytes": 88474
+          "sha256": "7f27b784d97b9f5fb86d8be9bfacf4ac4badd564df49928ec6b4bf76d333dc6a",
+          "size_bytes": 88717
         }
       ],
       "install_argv": [
@@ -114,14 +114,14 @@
         {
           "filename": "agent_domain_weaving-0.1.0a6-py3-none-any.whl",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
-          "sha256": "43ce6cdc061e7e65e34f60427ffa782124216fd2094678add501a419d939d3db",
-          "size_bytes": 36408
+          "sha256": "d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f",
+          "size_bytes": 36483
         },
         {
           "filename": "agent_domain_weaving-0.1.0a6.tar.gz",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6.tar.gz",
-          "sha256": "4dfad87a9ff50724e6361bc6ea304d6508a6d990bece5894a497e9128cda9a34",
-          "size_bytes": 55699
+          "sha256": "ed63e714737efd0b38e463f1ca76d5dda640faba989ff8676d8b1d9146a33067",
+          "size_bytes": 55783
         }
       ],
       "install_argv": [
@@ -198,8 +198,8 @@
         {
           "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
-          "sha256": "a086647fb7a1cefdea12c7665bf5b4c49da60b73ee85a74dce953dbe78a98ad5",
-          "size_bytes": 59790
+          "sha256": "e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6",
+          "size_bytes": 59906
         }
       ],
       "install_argv": [
@@ -287,14 +287,14 @@
         {
           "filename": "agent_domain_packaging-0.1.0a5-py3-none-any.whl",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl",
-          "sha256": "101c18c591f3921b8c31eeda20e4e078c4d39c6a662bf5943b92ef117481d7c2",
-          "size_bytes": 58602
+          "sha256": "46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a",
+          "size_bytes": 58674
         },
         {
           "filename": "agent_domain_packaging-0.1.0a5.tar.gz",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz",
-          "sha256": "83892be72e27dba21324386df14d4a32159f0a51ce4ba23bbac5312397a8ea90",
-          "size_bytes": 84211
+          "sha256": "a378327782141c7840f27eae4e9eb0246e7694acfd03ab970cd2329614d0ea22",
+          "size_bytes": 84332
         }
       ],
       "install_argv": [
@@ -367,14 +367,14 @@
         {
           "filename": "agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
-          "sha256": "69483dfee7f01f6459143bffdb4dd6d14660b227e63e15a6111d5898d7b2fa8b",
-          "size_bytes": 59643
+          "sha256": "08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9",
+          "size_bytes": 59741
         },
         {
           "filename": "agent_domain_stained_glass-0.1.0a6.tar.gz",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz",
-          "sha256": "f36a2d7391b0bfe3289a3f6008521835b1c2eea9fd6c9d21873846e1e52b7946",
-          "size_bytes": 93509
+          "sha256": "686deb741d36eb779bb7701b58697a74e72c355bb871369be7b6e39215300cd3",
+          "size_bytes": 93860
         }
       ],
       "install_argv": [
@@ -448,14 +448,14 @@
         {
           "filename": "agent_domain_quilting-0.1.0a3-py3-none-any.whl",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl",
-          "sha256": "43235383f10d045a1e9bf9b7187630679208aa1cd636c2178e9766633e4cce43",
-          "size_bytes": 30645
+          "sha256": "b0477487b12e3c4b5d597b4070a2171da2e006289040347f402f21482c3dd5d8",
+          "size_bytes": 30679
         },
         {
           "filename": "agent_domain_quilting-0.1.0a3.tar.gz",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3.tar.gz",
-          "sha256": "acc55cf680a75a79fa004d76760211ac6901731243befe5335c0e4899dd97d7e",
-          "size_bytes": 44554
+          "sha256": "8640311eb6c57652b297100d37230d31c5f129bd2f6d2be17e1f642b57410a12",
+          "size_bytes": 44498
         }
       ],
       "install_argv": [
@@ -530,14 +530,14 @@
         {
           "filename": "agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
-          "sha256": "413345ca5c5776ec581e50c7d371736a166f97b2f65a9aa5a40ee9f2cf582d63",
-          "size_bytes": 29120
+          "sha256": "065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39",
+          "size_bytes": 29149
         },
         {
           "filename": "agent_domain_subtitles-0.1.0a4.tar.gz",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4.tar.gz",
-          "sha256": "29e1c18bd5b404f975cb38a4f222c8c7e7286b1e09605ffcc5c5ed9700fb3e67",
-          "size_bytes": 40428
+          "sha256": "1023c4dd731e1d2df4bbe4a4205198b519209cf9ba4fe73537696f38daadcd89",
+          "size_bytes": 40588
         }
       ],
       "install_argv": [
@@ -612,14 +612,14 @@
         {
           "filename": "agent_domain_lighting-0.1.0a3-py3-none-any.whl",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl",
-          "sha256": "128319e0ca88c689f883e87d752ffcd48ed41bd9a6a0832b9366c12f9e708be2",
-          "size_bytes": 32770
+          "sha256": "b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e",
+          "size_bytes": 32819
         },
         {
           "filename": "agent_domain_lighting-0.1.0a3.tar.gz",
           "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3.tar.gz",
-          "sha256": "8bf284e9f5eee9c9bba32eb602d07e5aa58a481804f221ea2b755446ab974973",
-          "size_bytes": 47455
+          "sha256": "58cc2c56d0e3bb3ffaf9d8d9283d0a022ebcfa3c0c4dba0699f879ce984e5368",
+          "size_bytes": 47588
         }
       ],
       "install_argv": [
