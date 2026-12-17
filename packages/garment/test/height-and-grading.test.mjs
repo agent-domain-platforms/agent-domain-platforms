@@ -45,7 +45,7 @@ test('edit the folded waistband height and export an independently checked, all-
 
   try {
     const versions = [legacyCli, cli].map(executable => call('version', {}, null, executable).version);
-    assert.equal(versions[1], '0.1.0-alpha.4');
+    assert.equal(versions[1], '0.1.0-alpha.5');
     if (cli !== legacyCli) assert.equal(versions[0], '0.1.0-alpha.3');
     const help = call('--help');
     assert.equal(help.package.version, versions[1]);

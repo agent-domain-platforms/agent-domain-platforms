@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "package": "agent-domain-packaging",
-  "version": "0.1.0a4",
+  "version": "0.1.0a5",
   "license": "Apache-2.0",
   "cli": "adp-packaging",
   "task_intent": "Inspect, edit, export and verify one label against an external approval specification; compose the operations using revision and artifact references.",

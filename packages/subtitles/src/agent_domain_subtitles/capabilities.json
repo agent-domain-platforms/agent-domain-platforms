@@ -2,7 +2,7 @@
   "$schema_version": 1,
   "name": "agent-domain-subtitles",
   "domain_id": "subtitles-recut",
-  "version": "0.1.0a3",
+  "version": "0.1.0a4",
   "maturity": "alpha",
   "license": "Apache-2.0",
   "profile": "ko-en-srt-deletion-v1",

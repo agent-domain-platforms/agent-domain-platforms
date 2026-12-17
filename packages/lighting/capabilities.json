@@ -2,7 +2,7 @@
   "schema_version": 1,
   "domain": "lighting-patch",
   "package": "agent-domain-lighting",
-  "version": "0.1.0a2",
+  "version": "0.1.0a3",
   "license": "Apache-2.0",
   "status": "alpha",
   "entrypoint": "adp-lighting",

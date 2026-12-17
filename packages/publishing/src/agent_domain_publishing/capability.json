@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.1.0a5",
+  "version": "0.1.0a6",
   "distribution": "agent-domain-publishing",
   "cli": "adp-publishing",
   "release_status": "alpha",

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package": {
     "name": "agent-domain-garment",
-    "version": "0.1.0-alpha.4",
+    "version": "0.1.0-alpha.5",
     "license": "Apache-2.0",
     "maturity": "alpha-candidate"
   },
@@ -207,10 +207,10 @@
   "distribution": {
     "channel": "local-candidate",
     "status": "candidate",
-    "candidate_archive": "agent-domain-garment-0.1.0-alpha.4.tgz",
+    "candidate_archive": "agent-domain-garment-0.1.0-alpha.5.tgz",
     "release_url": null,
     "archive_url": null,
-    "install_command": "npm install ./agent-domain-garment-0.1.0-alpha.4.tgz",
+    "install_command": "npm install ./agent-domain-garment-0.1.0-alpha.5.tgz",
     "verify_command": "npm exec --offline -- adp-garment capability",
     "availability": "Use the exact locally built or supplied archive and its accompanying release manifest/checksums. This card does not infer a public garment download URL from a repository tag.",
     "historical_release": {
