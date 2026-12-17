@@ -23,6 +23,25 @@ If a task page is unavailable, open the [GitHub catalog](https://raw.githubuserc
 | Recut translated subtitles and flag boundary cues | [Subtitles](tasks/subtitles.md) | Korean and English SRT tracks and one or more source-clock deletions |
 | Reconcile a lighting plot and a field patch | [Lighting](tasks/lighting.md) | Limited MVR 1.6, patch CSV and optional explicit mapping |
 
+## Check commands before chaining edits
+
+Use the [release command index](https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json) to check every step before opening a project. A development build can report the released version while exposing a different command set. With a trusted checkout and Python 3.11 or later, check a proposed lighting workflow offline.
+
+```sh
+python -I -S -B tools/check_commands.py lighting --require import-patch --require validate
+```
+
+The status `reference` means the release declares both names. Stop on `not_declared` and inspect `missing`. To check an installation, run that domain's `capability_argv` separately in a trusted environment. For example, save the lighting response as UTF-8 JSON and compare it before using the patch.
+
+```sh
+adp-lighting capabilities > lighting.json
+python -I -S -B tools/check_commands.py lighting --response lighting.json --require import-patch --require validate
+```
+
+Use `--response -` for standard input. The checker reads up to 1 MiB of JSON, runs no package code and sends no data. It removes the documented CLI wrapper, sorts object keys and hashes compact UTF-8 JSON with SHA-256. Array order matters. Require `match` when checking an installation. A match covers the declared interface only. Verify the package source separately and validate the actual input and revision before committing an edit.
+
+Exit code 0 means `reference` or `match`. Code 1 indicates a missing command or a different package, version or capability description. Code 2 indicates an invalid request, an unreadable reference or an invalid response.
+
 ## Try a task before adopting the CLI
 
 **Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip). From its root, try a subtitle recut offline.

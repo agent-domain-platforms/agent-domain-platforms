@@ -75,6 +75,16 @@
 </tr>
 </tbody>
 </table>
+<h2>Check commands before chaining edits</h2>
+<p>Use the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json">release command index</a> to check every step before opening a project. A development build can report the released version while exposing a different command set. With a trusted checkout and Python 3.11 or later, check a proposed lighting workflow offline.</p>
+<pre><code class="language-sh">python -I -S -B tools/check_commands.py lighting --require import-patch --require validate
+</code></pre>
+<p>The status <code>reference</code> means the release declares both names. Stop on <code>not_declared</code> and inspect <code>missing</code>. To check an installation, run that domain's <code>capability_argv</code> separately in a trusted environment. For example, save the lighting response as UTF-8 JSON and compare it before using the patch.</p>
+<pre><code class="language-sh">adp-lighting capabilities &gt; lighting.json
+python -I -S -B tools/check_commands.py lighting --response lighting.json --require import-patch --require validate
+</code></pre>
+<p>Use <code>--response -</code> for standard input. The checker reads up to 1 MiB of JSON, runs no package code and sends no data. It removes the documented CLI wrapper, sorts object keys and hashes compact UTF-8 JSON with SHA-256. Array order matters. Require <code>match</code> when checking an installation. A match covers the declared interface only. Verify the package source separately and validate the actual input and revision before committing an edit.</p>
+<p>Exit code 0 means <code>reference</code> or <code>match</code>. Code 1 indicates a missing command or a different package, version or capability description. Code 2 indicates an invalid request, an unreadable reference or an invalid response.</p>
 <h2>Try a task before adopting the CLI</h2>
 <p><strong>Python 3.12, no package install.</strong> Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">checked source ZIP</a>. From its root, try a subtitle recut offline.</p>
 <pre><code class="language-sh">python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
