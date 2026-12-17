@@ -120,8 +120,10 @@ If it is missing or differs from <code>0.1.0a4</code>, stop and check your envir
 <p><strong>Read the result.</strong> If ok is true, inspect result.rows for source and proposed times and result.pending for boundary cue IDs. Review each pending cue before choosing keep or drop. If ok is false, read error.code and correct the inputs. Status should report result.current_revision as null for this fresh review.</p>
 </details></section>
 <p>Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.</p>
-<h2>Workflows in 0.1.0a3</h2>
+<h2>Workflows in 0.1.0a4</h2>
 <ul>
+<li>Review Korean and English cue decisions by deletion interval.</li>
+<li><strong>Experimental</strong> - Flag short remaining cues using a caller-supplied duration threshold.</li>
 <li>Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review.</li>
 <li><strong>Experimental</strong> — Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.</li>
 </ul>
@@ -132,9 +134,9 @@ If it is missing or differs from <code>0.1.0a4</code>, stop and check your envir
 <li>One or more ordered, non-overlapping deletion intervals in original milliseconds. Each interval includes its start and excludes its end.</li>
 <li>Use another workflow if you need translation, audio alignment, insertions, speed changes or other subtitle formats.</li>
 </ul>
-<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">alpha 9 release</a> for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.</p>
+<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10">alpha 10 release</a> for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.</p>
 <h2>Try the example</h2>
-<p>With Python 3.11+ and <code>adp-subtitles</code> 0.1.0a3 installed, start at the checkout root in a POSIX shell. Use a fresh <code>review.db</code> with one writer.</p>
+<p>With Python 3.11+ and <code>adp-subtitles</code> 0.1.0a4 installed, start at the checkout root in a POSIX shell. Use a fresh <code>review.db</code> with one writer.</p>
 <p>Use two UTF-8 SRTs and one or more ordered, non-overlapping cuts in original milliseconds. Each <code>[start_ms, end_ms)</code> includes its start and excludes its end. Single-source, video-only 25 fps non-drop applies to <code>import-edl</code> only.</p>
 <pre><code class="language-sh">cd packages/subtitles
 review() { adp-subtitles --state review.db &quot;$@&quot;; }

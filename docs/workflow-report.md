@@ -8,14 +8,14 @@ Use a trusted copy of the tool from the main checkout. The table gives the packa
 
 | Package and reference version | CLI operation | What the response indicates |
 | --- | --- | --- |
-| publishing 0.1.0a5 | `validate` | The exact four-column A4 table candidate passed layout validation with a checked PDF artifact and a row-to-page map. |
-| weaving 0.1.0a5 | `verify` | The WIF snapshot passed its configured digital float limit. |
-| garment 0.1.0-alpha.4 | `export` | The CLI reported an export of a committed Sandy revision with checksums for the pattern JSON and SVG. |
-| packaging 0.1.0a4 | `validate` | The exported label PDF passed validation, including the required EAN-13 quiet-zone check. |
-| stained-glass 0.1.0a5 | `validate` | A two-piece candidate passed geometry validation and the supplied material-area checks. |
-| quilting 0.1.0a2 | `verify-export` | The exported quilt kit passed internal checks for its cutting and purchase tables. |
-| subtitles 0.1.0a3 | `verify` | The subtitle ZIP matched the recorded artifact checksum and committed revision. |
-| lighting 0.1.0a2 | `verify-csv` | The handoff CSV rows matched the selected committed revision. |
+| publishing 0.1.0a6 | `validate` | The exact four-column A4 table candidate passed layout validation with a checked PDF artifact and a row-to-page map. |
+| weaving 0.1.0a6 | `verify` | The WIF snapshot passed its configured digital float limit. |
+| garment 0.1.0-alpha.5 | `export` | The CLI reported an export of a committed Sandy revision with checksums for the pattern JSON and SVG. |
+| packaging 0.1.0a5 | `validate` | The exported label PDF passed validation, including the required EAN-13 quiet-zone check. |
+| stained-glass 0.1.0a6 | `validate` | A two-piece candidate passed geometry validation and the supplied material-area checks. |
+| quilting 0.1.0a3 | `verify-export` | The exported quilt kit passed internal checks for its cutting and purchase tables. |
+| subtitles 0.1.0a4 | `verify` | The subtitle ZIP matched the recorded artifact checksum and committed revision. |
+| lighting 0.1.0a3 | `verify-csv` | The handoff CSV rows matched the selected committed revision. |
 
 A response can match these fields without authenticating its author, the CLI version, the underlying files or the overall outcome. Some operations omit the version. Replayed responses may also match. Treat the result as a self-report. Use the package's own verification tools to check the actual files.
 

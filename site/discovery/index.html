@@ -86,14 +86,14 @@ python -I -S -B tools/check_commands.py lighting --response lighting.json --requ
 <p>Use <code>--response -</code> for standard input. The checker reads up to 1 MiB of JSON, runs no package code and sends no data. It removes the documented CLI wrapper, sorts object keys and hashes compact UTF-8 JSON with SHA-256. Array order matters. Require <code>match</code> when checking an installation. A match covers the declared interface only. Verify the package source separately and validate the actual input and revision before committing an edit.</p>
 <p>Exit code 0 means <code>reference</code> or <code>match</code>. Code 1 indicates a missing command or a different package, version or capability description. Code 2 indicates an invalid request, an unreadable reference or an invalid response.</p>
 <h2>Try a task before adopting the CLI</h2>
-<p><strong>Python 3.12, no package install.</strong> Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">checked source ZIP</a>. From its root, try a subtitle recut offline.</p>
+<p><strong>Python 3.12, no package install.</strong> Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip">checked source ZIP</a>. From its root, try a subtitle recut offline.</p>
 <pre><code class="language-sh">python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
 python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 </code></pre>
 <p>This checks four cuts in two tracks, holds six cues for review and exports the reviewed pair using bundled synthetic decisions. To try <code>weaving</code>, <code>quilting</code> (JSON) or <code>lighting</code>, change the domain in both commands and choose a new folder. The local run uses the extracted sources. The published package route below checks the release archive.</p>
 <h3>See the outputs or check a published package</h3>
-<p>See <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/README.md">eight examples and their checked outputs</a>. You can inspect the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/sample">two subtitle tracks and review report</a> or <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/sample">compare two checked label PDFs</a> without installing software.</p>
-<p>From the root of the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested source ZIP</a>, use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.</p>
+<p>See <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/README.md">eight examples and their checked outputs</a>. You can inspect the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/subtitles/sample">two subtitle tracks and review report</a> or <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/packaging/sample">compare two checked label PDFs</a> without installing software.</p>
+<p>From the root of the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip">tested source ZIP</a>, use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.</p>
 <pre><code class="language-sh">python tools/try_workflow.py subtitles --plan
 python tools/try_workflow.py subtitles --out trial-subtitles
 python tools/try_workflow.py subtitles --verify trial-subtitles
@@ -101,8 +101,8 @@ python tools/try_workflow.py subtitles --verify trial-subtitles
 <p>Choose a domain in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">public catalog</a>. Each worked_example entry includes the exact argument lists, sample result, artifacts, hashes and source revision. Examples use synthetic data. No data is uploaded.</p>
 <p>To check a bundled run and prepare a local summary, use <code>python tools/try_workflow.py subtitles --summary local-subtitles</code> with your output folder. It sends nothing. If you report a result, select whether you viewed a sample, ran an example or used your own files.</p>
 <p>Have files ready? Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/first-checks/README.md">first checks for local files</a>. Each <code>first_check</code> in the public catalog lists input requirements, an installed version check, commands with example filenames and fields to inspect before proceeding.</p>
-<h2>Alpha 9 workflows</h2>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">GitHub prerelease</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha9.md">Verification and limits</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/capabilities.json">Machine-readable index</a></p>
+<h2>Alpha 10 workflows</h2>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10">GitHub prerelease</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha10.md">Verification and limits</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/capabilities.json">Machine-readable index</a></p>
 <table>
 <thead>
 <tr>
@@ -115,51 +115,51 @@ python tools/try_workflow.py subtitles --verify trial-subtitles
 <tbody>
 <tr>
 <td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/publishing/README.md">agent-domain-publishing</a></td>
-<td><code>0.1.0a5</code></td>
-<td>Reflow a four-column A4 product table while tracking row IDs and page changes</td>
-<td>Compare approved copy and layout alternatives within a render budget</td>
+<td><code>0.1.0a6</code></td>
+<td>Plan cell edits from two CSV price lists with matching row IDs and order</td>
+<td>Move a row and inspect the resulting page breaks in a four-column PDF</td>
 </tr>
 <tr>
 <td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/weaving/README.md">agent-domain-weaving</a></td>
-<td><code>0.1.0a5</code></td>
-<td>Search for treadling changes that meet float limits across repeat boundaries</td>
-<td>Edit a four- or eight-shaft WIF while preserving metadata and color assignments</td>
+<td><code>0.1.0a6</code></td>
+<td>Compare a source WIF with an export and an explicit list of intended edits</td>
+<td>Protect selected drawdown crossings during a treadling search</td>
 </tr>
 <tr>
 <td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/garment/README.md">agent-domain-garment</a></td>
-<td><code>0.1.0-alpha.4</code></td>
-<td>Change a Sandy waistband to 40 or 50 mm while preserving waist and total length</td>
-<td>Check three explicit sizes together before exporting a pattern set</td>
+<td><code>0.1.0-alpha.5</code></td>
+<td>Check the physical scale of a Sandy SVG against its reference rectangle</td>
+<td>Change waist and waist-to-floor measurements together in a single candidate</td>
 </tr>
 <tr>
 <td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/packaging/README.md">agent-domain-packaging</a></td>
-<td><code>0.1.0a4</code></td>
-<td>Check left and right EAN-13 quiet zones in the rendered label PDF</td>
-<td>Generate two SKU variants from one template and check each approval separately</td>
+<td><code>0.1.0a5</code></td>
+<td>Compare label font sizes against one approval and inspect PDF evidence</td>
+<td>Check two SKU and EAN-13 pairs for a repeated code</td>
 </tr>
 <tr>
 <td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/stained-glass/README.md">agent-domain-stained-glass</a></td>
-<td><code>0.1.0a5</code></td>
-<td>Inspect straight PDF paths for open ends, closed contours and scale discrepancies</td>
-<td>Split a rectangular piece vertically and track the resulting three pieces</td>
+<td><code>0.1.0a6</code></td>
+<td>Find seam positions within material limits for two rectangular pieces</td>
+<td>Generate a three-strip SVG guide with two specified seam gaps</td>
 </tr>
 <tr>
 <td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/README.md">agent-domain-quilting</a></td>
-<td><code>0.1.0a2</code></td>
-<td>Recalculate cuts, assembly counts and purchases from a new quilt grid</td>
-<td>Extract cutting rows from a text PDF with page and line evidence for review</td>
+<td><code>0.1.0a3</code></td>
+<td>Compare alternative column counts around a fixed center panel</td>
+<td>Compare cutting rows and purchase lengths at different usable fabric widths</td>
 </tr>
 <tr>
 <td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/subtitles/README.md">agent-domain-subtitles</a></td>
-<td><code>0.1.0a3</code></td>
-<td>Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review</td>
-<td>Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches</td>
+<td><code>0.1.0a4</code></td>
+<td>Review Korean and English cue decisions by deletion interval</td>
+<td>Flag short remaining cues using a caller-supplied duration threshold</td>
 </tr>
 <tr>
 <td><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md">agent-domain-lighting</a></td>
-<td><code>0.1.0a2</code></td>
-<td>Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping</td>
-<td>Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps</td>
+<td><code>0.1.0a3</code></td>
+<td>Compare two patch validations against one MVR design</td>
+<td>Find contiguous free DMX slots within one universe</td>
 </tr>
 </tbody>
 </table>
@@ -182,26 +182,29 @@ gh search repos --topic agent-skills --json fullName,description,url --limit 30 
 gh search repos --topic agent-skills --json fullName,description,url --limit 30 dmx overlap
 </code></pre>
 <p>For example, <code>typst csv catalog</code> and <code>"typst csv catalog"</code> produce different searches. The quoted argument looks for the phrase. In our GitHub CLI 2.106.1 check, the separate words found the example repository and the phrase missed it. These are suggested queries for navigation. Search rankings change, and following these examples does not demonstrate independent discovery.</p>
-<p>Before choosing, compare the supported inputs, local writes, setup and export limits. Inspect the repository and its <code>skills/</code> folder. Use the repository, Skill name and revision from your chosen result. For example, the WIF guide can be previewed without installing software from that repository.</p>
-<pre><code class="language-sh">gh skill preview agent-domain-platforms/weaving-wif wif-weaving@97cc8458ee69aa2137191ced3ed0698998692f20
+<p>Before choosing, compare the supported inputs, local writes, setup and export limits. Inspect the repository and its <code>skills/</code> folder. Use the repository, Skill name and revision from your chosen result. Preview the WIF guide from the tagged central release.</p>
+<pre><code class="language-sh">gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.10
 </code></pre>
 <p>The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">task catalog</a> supplies separate argument arrays for topic search and pinned preview under <code>tasks[].discovery</code>. Review any command before use. Finding a repository or previewing a guide does not establish that the package ran.</p>
 <p>Our December 16 checks found one of the eight exact Skill names with an organization filter. The same organization's code search for <code>SKILL.md</code> found only the publishing copy. A control lookup for the central README returned an incomplete response. We cannot determine the reason or indexing schedule from those observations.</p>
 <p><a href="https://cli.github.com/manual/gh_search_repos">Repository search</a> · <a href="https://cli.github.com/manual/gh_skill_search">Skill search</a> · <a href="https://docs.github.com/en/rest/search/search#timeouts-and-incomplete-results">Incomplete results</a></p>
 <h2>Compare the supported profile before installation</h2>
 <ul>
-<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/publishing.md">Publishing: fixed A4 product cards</a>. Structured records and approved images; no arbitrary source-PDF editing or flowing multi-page tables.</li>
-<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/weaving.md">Weaving: four- or eight-shaft WIF edits</a>. Explicit threading, tie-up and single-treadle picks, with byte-preserving edits and repeating floats; no eight-shaft or liftplan profile.</li>
-<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/garment.md">Garment: FreeSewing Sandy patterns</a>. Half-circle skirt with a straight waistband, regeneration and seam checks; no general CAD import or physical-fit certification.</li>
-<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/packaging.md">Packaging: one-panel EAN-13 labels</a>. Supported Helvetica SVG and separate approval specification; rendered bounds and digital barcode verification, not print certification.</li>
-<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/stained-glass.md">Stained glass: two rectangular pieces</a>. Shared seam and material-area checks with SVG/DXF export; no curved pieces or source-PDF import.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/publishing.md">Publishing</a> - Plan cell edits from two CSV price lists with matching row IDs and order.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/weaving.md">Weaving</a> - Compare a source WIF with an export and an explicit list of intended edits.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/garment.md">Garment</a> - Check the physical scale of a Sandy SVG against its reference rectangle.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/packaging.md">Packaging</a> - Compare label font sizes against one approval and inspect PDF evidence.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/stained-glass.md">Stained glass</a> - Find seam positions within material limits for two rectangular pieces.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/quilting.md">Quilting</a> - Compare alternative column counts around a fixed center panel.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/subtitles.md">Subtitles</a> - Review Korean and English cue decisions by deletion interval.</li>
+<li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/lighting.md">Lighting</a> - Compare two patch validations against one MVR design.</li>
 </ul>
 <p>For automated routing, read the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">JSON catalog</a>. Each task carries selection hints, exclusions, prerequisites, exact release URLs, checksums, installation arguments and the versioned capability URL. Compare those constraints with the task before retrieving or executing a package. A mismatch is a reason to select another tool.</p>
 <h2>Preview a Skill or use the package directly</h2>
 <p>Select a guide by task. The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">JSON catalog</a> provides each guide, preview command, supported inputs, disqualifying conditions and a checked example. Review the guide first and respect the user’s existing tool choice.</p>
-<p>The eight <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.4/skills">optional Skill guides</a> pair with the alpha 9 release. Preview a guide and review its supported inputs before installation.</p>
-<pre><code class="language-sh">gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.4
-gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.4 --agent codex --scope project
+<p>The eight <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/skills">optional Skill guides</a> pair with the alpha 10 release. Preview a guide and review its supported inputs before installation.</p>
+<pre><code class="language-sh">gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.10
+gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.10 --agent codex --scope project
 </code></pre>
 <p>Choose the matching host and project scope. A Skill supplies instructions. Install the selected domain package and prerequisites separately if needed. Verify the archive SHA-256, query its capabilities, and use a fresh local workspace. Resolve the operation and evidence references returned by the CLI rather than inventing IDs. Keep the last accepted revision until the candidate has passed its required checks. Independently inspect the delivered output.</p>
 <h2>Evidence and limits</h2>

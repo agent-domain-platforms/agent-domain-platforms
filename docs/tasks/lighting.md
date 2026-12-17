@@ -2,8 +2,10 @@
 
 Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.
 
-## Workflows in 0.1.0a2
+## Workflows in 0.1.0a3
 
+- Compare two patch validations against one MVR design.
+- **Experimental** - Find contiguous free DMX slots within one universe.
 - Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping.
 - **Experimental** — Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.
 
@@ -17,7 +19,7 @@ For Patch2PDF input, supply explicit mappings with compatible MVR fixture types 
 
 ## Try the example
 
-Install `agent-domain-lighting 0.1.0a2` in a Python 3.11+ virtual environment. Match the [release archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) digest against `SHA256SUMS`. Start at the checkout or extracted source distribution root. Use a fresh output directory on a local filesystem with hard-link support.
+Install `agent-domain-lighting 0.1.0a3` in a Python 3.11+ virtual environment. Match the [release archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) digest against `SHA256SUMS`. Start at the checkout or extracted source distribution root. Use a fresh output directory on a local filesystem with hard-link support.
 
 ```sh
 cd packages/lighting

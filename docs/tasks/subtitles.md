@@ -2,8 +2,10 @@
 
 Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.
 
-## Workflows in 0.1.0a3
+## Workflows in 0.1.0a4
 
+- Review Korean and English cue decisions by deletion interval.
+- **Experimental** - Flag short remaining cues using a caller-supplied duration threshold.
 - Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review.
 - **Experimental** — Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.
 
@@ -15,11 +17,11 @@ For EDL input, use video-only non-drop 25 fps cuts from one source. Timing diagn
 - One or more ordered, non-overlapping deletion intervals in original milliseconds. Each interval includes its start and excludes its end.
 - Use another workflow if you need translation, audio alignment, insertions, speed changes or other subtitle formats.
 
-Use the [alpha 9 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.
+Use the [alpha 10 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.
 
 ## Try the example
 
-With Python 3.11+ and `adp-subtitles` 0.1.0a3 installed, start at the checkout root in a POSIX shell. Use a fresh `review.db` with one writer.
+With Python 3.11+ and `adp-subtitles` 0.1.0a4 installed, start at the checkout root in a POSIX shell. Use a fresh `review.db` with one writer.
 
 Use two UTF-8 SRTs and one or more ordered, non-overlapping cuts in original milliseconds. Each `[start_ms, end_ms)` includes its start and excludes its end. Single-source, video-only 25 fps non-drop applies to `import-edl` only.
 

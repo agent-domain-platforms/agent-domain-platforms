@@ -105,8 +105,10 @@ If it is missing or differs from <code>0.1.0a5</code>, stop and check your envir
 <p><strong>Read the result.</strong> An ok result with confirmation=imported means the source opened. Compare objects.copy_fields[].content_kind and text with approval_spec.copy[] by id and review objects.safe_bbox_mm. Missing fields or differing wording need review. Barcode data is decoded only after export and validate.</p>
 </details></section>
 <p>Use <code>adp-packaging</code> to replace approved wording in an editable product label, check the actual PDF glyph bounds against a safe area, and read the EAN-13 value from rendered pixels. A font-size-only edit can keep the existing text anchor while fitting the approved copy.</p>
-<h2>Workflows in 0.1.0a4</h2>
+<h2>Workflows in 0.1.0a5</h2>
 <ul>
+<li>Compare label font sizes against one approval and inspect PDF evidence.</li>
+<li><strong>Experimental</strong> - Check two SKU and EAN-13 pairs for a repeated code.</li>
 <li>Check left and right EAN-13 quiet zones in the rendered label PDF.</li>
 <li><strong>Experimental</strong> — Generate two SKU variants from one template and check each approval separately.</li>
 </ul>
@@ -116,12 +118,12 @@ If it is missing or differs from <code>0.1.0a5</code>, stop and check your envir
 <h2>Compose and check the edit</h2>
 <p>Use <code>init</code> and <code>inspect</code> to identify the declared field and current revision. Use <code>patch</code> to update copy, then <code>export</code> and <code>validate</code> that exact candidate and PDF. If text violates the safe area, try a permitted size adjustment and obtain new evidence. Inspect <code>result.status</code> and commit only with a <code>pass</code> for the current pair. A rejected candidate leaves the confirmed revision available.</p>
 <p>The CLI connects the editable copy, the approval specification, PDF rendering, and the text and barcode checks to the same revision. The caller can inspect verdicts without separately wiring the renderer, glyph reader, and barcode decoder.</p>
-<h2>Install 0.1.0a4 from alpha 9</h2>
-<p>Use Python 3.12 or 3.13 with compatible native PDF and barcode dependencies. The public consumer trial used Python 3.12. Download and verify the archive before installing. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl">Package archive</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">Release manifest</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">SHA256SUMS</a></p>
-<pre><code class="language-sh">python -m pip install ./agent_domain_packaging-0.1.0a4-py3-none-any.whl
+<h2>Install 0.1.0a5 from alpha 10</h2>
+<p>Use Python 3.12 or 3.13 with compatible native PDF and barcode dependencies. The public consumer trial used Python 3.12. Download and verify the archive before installing. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl">Package archive</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">SHA256SUMS</a></p>
+<pre><code class="language-sh">python -m pip install ./agent_domain_packaging-0.1.0a5-py3-none-any.whl
 adp-packaging describe
 </code></pre>
-<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/packaging/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/consumer/task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/packaging.md">Platform overview</a></p>
+<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/consumer/task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/packaging.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic label task. Independent PDF inspection confirmed that the final Helvetica copy fit at the required anchor, unrelated artwork was preserved, and the rendered EAN-13 decoded as expected. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
 <section><h2>Tagged package source</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/packaging">Source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a></p></section>

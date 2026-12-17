@@ -22,7 +22,7 @@ This is an experimental alpha. The **platform architecture is broader than the f
 
 ## Try a task before adopting the CLI
 
-**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip). From its root, apply a [video cut list to Korean and English SRT subtitles](examples/decisions/subtitles/README.md) offline.
+**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip). From its root, apply a [video cut list to Korean and English SRT subtitles](examples/decisions/subtitles/README.md) offline.
 
 ```sh
 python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
@@ -39,9 +39,9 @@ See [what survives a failed edit](examples/decisions/README.md), including a rej
 
 **Quilt pattern resize.** The [quilt yardage calculator example](examples/decisions/quilting/README.md) checks a cutting chart for two sizes around a fixed center panel. See why five columns fail, how six columns fit and why five strips round up to a yard of block fabric. [Compare the grids](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/).
 
-See [eight examples and their checked outputs](examples/verified/README.md). You can inspect the [two subtitle tracks and review report](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/sample) or [compare two checked label PDFs](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/sample) without installing software.
+See [eight examples and their checked outputs](examples/verified/README.md). You can inspect the [two subtitle tracks and review report](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/subtitles/sample) or [compare two checked label PDFs](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/packaging/sample) without installing software.
 
-From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
+From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
 
 ~~~sh
 python tools/try_workflow.py subtitles --plan
@@ -55,22 +55,22 @@ To check a bundled run and prepare a local summary, use `python tools/try_workfl
 
 Have files ready? Use the [first checks for local files](docs/first-checks/README.md). Each `first_check` in the public catalog lists input requirements, an installed version check, commands with example filenames and fields to inspect before proceeding.
 
-## Alpha 9 workflows
+## Alpha 10 workflows
 
-[GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Verification and limits](docs/verification-alpha9.md) · [Machine-readable index](capabilities.json)
+[GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Verification and limits](docs/verification-alpha10.md) · [Machine-readable index](capabilities.json)
 
 | Package | Version | Workflow | Experimental workflow |
 | --- | --- | --- | --- |
-| [agent-domain-publishing](packages/publishing/README.md) | `0.1.0a5` | Reflow a four-column A4 product table while tracking row IDs and page changes | Compare approved copy and layout alternatives within a render budget |
-| [agent-domain-weaving](packages/weaving/README.md) | `0.1.0a5` | Search for treadling changes that meet float limits across repeat boundaries | Edit a four- or eight-shaft WIF while preserving metadata and color assignments |
-| [agent-domain-garment](packages/garment/README.md) | `0.1.0-alpha.4` | Change a Sandy waistband to 40 or 50 mm while preserving waist and total length | Check three explicit sizes together before exporting a pattern set |
-| [agent-domain-packaging](packages/packaging/README.md) | `0.1.0a4` | Check left and right EAN-13 quiet zones in the rendered label PDF | Generate two SKU variants from one template and check each approval separately |
-| [agent-domain-stained-glass](packages/stained-glass/README.md) | `0.1.0a5` | Inspect straight PDF paths for open ends, closed contours and scale discrepancies | Split a rectangular piece vertically and track the resulting three pieces |
-| [agent-domain-quilting](packages/quilting/README.md) | `0.1.0a2` | Recalculate cuts, assembly counts and purchases from a new quilt grid | Extract cutting rows from a text PDF with page and line evidence for review |
-| [agent-domain-subtitles](packages/subtitles/README.md) | `0.1.0a3` | Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review | Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches |
-| [agent-domain-lighting](packages/lighting/README.md) | `0.1.0a2` | Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping | Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps |
+| [agent-domain-publishing](packages/publishing/README.md) | `0.1.0a6` | Plan cell edits from two CSV price lists with matching row IDs and order | Move a row and inspect the resulting page breaks in a four-column PDF |
+| [agent-domain-weaving](packages/weaving/README.md) | `0.1.0a6` | Compare a source WIF with an export and an explicit list of intended edits | Protect selected drawdown crossings during a treadling search |
+| [agent-domain-garment](packages/garment/README.md) | `0.1.0-alpha.5` | Check the physical scale of a Sandy SVG against its reference rectangle | Change waist and waist-to-floor measurements together in a single candidate |
+| [agent-domain-packaging](packages/packaging/README.md) | `0.1.0a5` | Compare label font sizes against one approval and inspect PDF evidence | Check two SKU and EAN-13 pairs for a repeated code |
+| [agent-domain-stained-glass](packages/stained-glass/README.md) | `0.1.0a6` | Find seam positions within material limits for two rectangular pieces | Generate a three-strip SVG guide with two specified seam gaps |
+| [agent-domain-quilting](packages/quilting/README.md) | `0.1.0a3` | Compare alternative column counts around a fixed center panel | Compare cutting rows and purchase lengths at different usable fabric widths |
+| [agent-domain-subtitles](packages/subtitles/README.md) | `0.1.0a4` | Review Korean and English cue decisions by deletion interval | Flag short remaining cues using a caller-supplied duration threshold |
+| [agent-domain-lighting](packages/lighting/README.md) | `0.1.0a3` | Compare two patch validations against one MVR design | Find contiguous free DMX slots within one universe |
 
-## New Python packages
+## Source installs for quilting, subtitles and lighting
 
 Choose a task and read the package's example before installing. Each package targets Python 3.11 or later. Run the install command from the repository root in a virtual environment.
 
@@ -127,7 +127,7 @@ Each guide links the tools, inputs, outputs and limits of a reproducible example
 | SVG label, Helvetica, safe area, EAN-13 PDF verification | [Label editing and checks](docs/tasks/packaging.md) | [ean13-label-editing](skills/ean13-label-editing/SKILL.md) |
 | Stained glass, shared seam, material area, SVG DXF | [Rectangular panel editing](docs/tasks/stained-glass.md) | [stained-glass-panels](skills/stained-glass-panels/SKILL.md) |
 
-The [eight optional Skills](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.4/skills) help an agent decide whether the current profile fits and operate the existing domain platform. They do not extend its supported inputs or require an internal LLM. Inspect the constraints before installing. GitHub CLI provides a public skill search, for example `gh skill search WIF --json repo,skillName,description,path`. Search visibility depends on indexing and relevance; publication alone does not establish discovery or adoption.
+The [eight optional Skills](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/skills) help an agent decide whether the current profile fits and operate the existing domain platform. They do not extend its supported inputs or require an internal LLM. Inspect the constraints before installing. GitHub CLI provides a public skill search, for example `gh skill search WIF --json repo,skillName,description,path`. Search visibility depends on indexing and relevance; publication alone does not establish discovery or adoption.
 
 ## Platforms and first profiles
 
@@ -176,7 +176,7 @@ The agent supplies the plan and decides the next operation. Each of the eight do
 
 Python 3.12 is the tested baseline for publishing, weaving, packaging and stained glass. Packaging currently requires Python 3.12 or 3.13; other packages declare their own minimum versions. Node.js 24 is the tested baseline for garment. Follow the installation and workflow examples in the package READMEs; additional rendering dependencies vary by domain.
 
-The [platform index](capabilities.json) summarizes task intents, accepted inputs, outputs and unsuitable tasks in each platform's `selection_hints`. It also provides exact public archive URLs and SHA-256 values, installation argument arrays, capability-query argument arrays and runtime prerequisites. Use `released_capability_url` for the contract belonging to that archive; the relative `capability` path describes the current checkout and can include later development changes. Its `capability_response_pointer` is an RFC 6901 JSON Pointer: the empty string selects publishing's entire response, while `/result` selects the other four cards. These command names intentionally follow each package's actual contract. Execute Python installation inside an activated virtual environment, or use that environment's Python executable. Run the garment npm installation and capability query inside the same consumer project.
+The [platform index](capabilities.json) summarizes task intents, accepted inputs, outputs and unsuitable tasks in each platform's `selection_hints`. It also provides exact public archive URLs and SHA-256 values, installation argument arrays, capability-query argument arrays and runtime prerequisites. Use `released_capability_url` for the contract belonging to that archive; the relative `capability` path describes the current checkout and can include later development changes. Its `capability_response_pointer` is an RFC 6901 JSON Pointer: the empty string selects the top level for publishing, quilting and lighting. For the other five packages, read `/result`. These command names intentionally follow each package's actual contract. Execute Python installation inside an activated virtual environment, or use that environment's Python executable. Run the garment npm installation and capability query inside the same consumer project.
 
 From a source checkout, install only the package you need:
 
@@ -190,7 +190,7 @@ Garment uses Node.js. Follow the [package instructions](packages/garment/README.
 
 ## Verification and boundaries
 
-**Release history.** [Alpha 8](docs/verification-alpha8.md) updates subtitles to `0.1.0a2`. The profile now accepts one or more ordered, non-overlapping deletions. Quilting and lighting retain their [alpha 7 archives](docs/verification-alpha7.md).
+**Release history.** [Alpha 9](docs/verification-alpha9.md) introduced the previous workflow set. [Alpha 8](docs/verification-alpha8.md) updates subtitles to `0.1.0a2`. The profile now accepts one or more ordered, non-overlapping deletions. Quilting and lighting retain their [alpha 7 archives](docs/verification-alpha7.md).
 
 The release gate is composable workflows per domain, explicit unsupported cases, stale-evidence rejection, last-committed-state preservation, retry behavior, and artifact checks that do not merely trust the writer's success flag. Package READMEs record exact commands and evidence. [Alpha 3 verification](docs/verification-alpha3.md) separates source preflight from exact release-archive checks; the [alpha 2 report](docs/verification.md) retains its historical results. [Public alpha 3 independent consumer results](docs/alpha3-consumer-results.md) retain four passed tasks and the publishing boundary defect; [alpha 4 verification](docs/verification-alpha4.md) records its correction separately. [Alpha 5 verification](docs/verification-alpha5.md) records the separate SVG cut guide and old-state compatibility. [Earlier consumer results](docs/alpha2-consumer-results.md) preserve the alpha 2 candidate trials. [Architecture and first validation scope](docs/architecture.md) explains the distinction between the final platform and this gate.
 

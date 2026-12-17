@@ -2,8 +2,10 @@
 
 Use `adp-stained-glass` to move the shared seam in a two-piece stained-glass pattern, check how much glass each material uses, and export the accepted panel with piece and material identities.
 
-## Workflows in 0.1.0a5
+## Workflows in 0.1.0a6
 
+- Find seam positions within material limits for two rectangular pieces.
+- **Experimental** - Generate a three-strip SVG guide with two specified seam gaps.
 - Inspect straight PDF paths for open ends, closed contours and scale discrepancies.
 - **Experimental** — Split a rectangular piece vertically and track the resulting three pieces.
 
@@ -23,18 +25,18 @@ The CLI connects rectangular geometry, material accounting, and SVG/DXF export. 
 
 After committing the intended design, call `export-cut-guide --ref REV --gap-mm G --operation-id ID`. The total gap is supplied by the task; the platform does not recommend a process allowance. For a 100 × 60 mm panel with a seam at x = 60 mm, a 2 mm gap gives facing edges at x = 59 and 61 mm. Guide area is 5,880 mm², while `area` still reports the original 6,000 mm² design. The SVG retains the source revision, model hash, piece/material identities, seam and gap. The returned artifact includes its verified digest and independent readback results.
 
-The guide uses `straight-shared-seam-cut-guide-v1` and has a separate identity even for a zero gap. Requests must leave both pieces with positive width and preserve any positive gap at coordinate precision. Reusing the same operation ID and normalized gap replays the original receipt and can restore deleted or altered output. Changing the request requires a new ID. A new request for an old revision is refused; replaying its existing receipt remains possible. [Runnable guide example](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/cut-guide.py)
+The guide uses `straight-shared-seam-cut-guide-v1` and has a separate identity even for a zero gap. Requests must leave both pieces with positive width and preserve any positive gap at coordinate precision. Reusing the same operation ID and normalized gap replays the original receipt and can restore deleted or altered output. Changing the request requires a new ID. A new request for an old revision is refused; replaying its existing receipt remains possible. [Runnable guide example](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/cut-guide.py)
 
-## Install 0.1.0a5 from alpha 9
+## Install 0.1.0a6 from alpha 10
 
-Use Python 3.11 or later in a local environment. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+Use Python 3.11 or later in a local environment. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 ```sh
-python -m pip install ./agent_domain_stained_glass-0.1.0a5-py3-none-any.whl
+python -m pip install ./agent_domain_stained_glass-0.1.0a6-py3-none-any.whl
 adp-stained-glass capabilities
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/stained-glass/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/material-recovery-task.md) · [Platform overview](../platforms/stained-glass.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/material-recovery-task.md) · [Platform overview](../platforms/stained-glass.md)
 
 ## Verification and historical consumer evidence
 

@@ -123,8 +123,10 @@ If it is missing or differs from <code>0.1.0a3</code>, stop and check your envir
 <h3>Can the panel stay centered?</h3>
 <p>For a fixed center panel that replaces two columns of whole blocks, a five-column grid leaves three columns to divide between the sides. The CLI rejects that proposal before it changes either cutting chart. A six-column grid leaves two columns on each side.</p>
 <p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/quilting/README.md">worked resize example</a> shows how the quilt yardage calculator rounds five strips to one yard of block fabric with quarter-inch seams. Run the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/quilting/reproduce.py">offline check</a> from the source root and compare its <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/quilting/public-result.json">result</a>.</p>
-<h2>Workflows in 0.1.0a2</h2>
+<h2>Workflows in 0.1.0a3</h2>
 <ul>
+<li>Compare alternative column counts around a fixed center panel.</li>
+<li><strong>Experimental</strong> - Compare cutting rows and purchase lengths at different usable fabric widths.</li>
 <li>Recalculate cuts, assembly counts and purchases from a new quilt grid.</li>
 <li><strong>Experimental</strong> — Extract cutting rows from a text PDF with page and line evidence for review.</li>
 </ul>
@@ -136,9 +138,9 @@ If it is missing or differs from <code>0.1.0a3</code>, stop and check your envir
 <li>Use another workflow for scanned image extraction, curves, motif matching or global fabric nesting.</li>
 </ul>
 <p>For the optional PDF reader, install the wheel with its PDF extra or run <code>python -m pip install ".[pdf]"</code> from the package directory.</p>
-<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">alpha 9 release</a> for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.</p>
+<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10">alpha 10 release</a> for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.</p>
 <h2>Try the example</h2>
-<p>Check the cutting list and fabric yardage for two quilt sizes, then resize only the small one. Use Python 3.11+ in a virtual environment with <code>agent-domain-quilting 0.1.0a2</code> installed. Start in <code>packages/quilting</code> in the checkout. The quilt pattern uses JSON, rectangular blocks, a fixed center panel, quarter-inch seams, and an explicit usable fabric width and cut direction.</p>
+<p>Check the cutting list and fabric yardage for two quilt sizes, then resize only the small one. Use Python 3.11+ in a virtual environment with <code>agent-domain-quilting 0.1.0a3</code> installed. Start in <code>packages/quilting</code> in the checkout. The quilt pattern uses JSON, rectangular blocks, a fixed center panel, quarter-inch seams, and an explicit usable fabric width and cut direction.</p>
 <pre><code class="language-sh">adp-quilting audit examples/valid-original.json
 adp-quilting audit examples/wrong-yardage.json
 </code></pre>

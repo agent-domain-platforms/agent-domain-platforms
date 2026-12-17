@@ -120,8 +120,10 @@ If it is missing or differs from <code>0.1.0a3</code>, stop and check your envir
 <p><strong>Read the result.</strong> Each import returns ok and a revision. Pass both revisions to propose, with --mapping if needed, then validate the candidate. An import can succeed even when addresses overlap. Use valid to decide whether to proceed. If valid is false, export-review and write-artifact expose report.issues without committing.</p>
 </details></section>
 <p>Match stage fixtures by UUID or explicit mapping. Preserve design location references, use field addresses and block unresolved fixture or channel conflicts before CSV handoff.</p>
-<h2>Workflows in 0.1.0a2</h2>
+<h2>Workflows in 0.1.0a3</h2>
 <ul>
+<li>Compare two patch validations against one MVR design.</li>
+<li><strong>Experimental</strong> - Find contiguous free DMX slots within one universe.</li>
 <li>Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping.</li>
 <li><strong>Experimental</strong> — Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.</li>
 </ul>
@@ -133,7 +135,7 @@ If it is missing or differs from <code>0.1.0a3</code>, stop and check your envir
 <li>Use another workflow if the task requires a physical transform merge, multipatch fixtures, multi-break fixtures or live console control.</li>
 </ul>
 <h2>Try the example</h2>
-<p>Install <code>agent-domain-lighting 0.1.0a2</code> in a Python 3.11+ virtual environment. Match the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9">release archive</a> digest against <code>SHA256SUMS</code>. Start at the checkout or extracted source distribution root. Use a fresh output directory on a local filesystem with hard-link support.</p>
+<p>Install <code>agent-domain-lighting 0.1.0a3</code> in a Python 3.11+ virtual environment. Match the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10">release archive</a> digest against <code>SHA256SUMS</code>. Start at the checkout or extracted source distribution root. Use a fresh output directory on a local filesystem with hard-link support.</p>
 <pre><code class="language-sh">cd packages/lighting
 adp-lighting capabilities
 python examples/run_demo.py demo-output

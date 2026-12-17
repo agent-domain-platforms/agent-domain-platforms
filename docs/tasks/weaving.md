@@ -2,8 +2,10 @@
 
 Use `adp-weaving` to change a warp end’s shaft assignment or edit the treadling, derive a drawdown, and check float lengths across repeat boundaries before saving a new weaving draft. Export preserves comments, color metadata, line endings, and other accepted bytes outside the edited numeric tokens.
 
-## Workflows in 0.1.0a5
+## Workflows in 0.1.0a6
 
+- Compare a source WIF with an export and an explicit list of intended edits.
+- **Experimental** - Protect selected drawdown crossings during a treadling search.
 - Search for treadling changes that meet float limits across repeat boundaries.
 - **Experimental** — Edit a four- or eight-shaft WIF while preserving metadata and color assignments.
 
@@ -19,16 +21,16 @@ Use `import` to establish the current revision, `rethread` to propose a shaft ch
 
 The CLI connects WIF token edits, drawdown derivation, repeat-aware float checks, and workspace revisions. The caller supplies the float policy and allowed alternates.
 
-## Install 0.1.0a5 from alpha 9
+## Install 0.1.0a6 from alpha 10
 
-Use Python 3.10 or later. The export directory must exist on a local filesystem with hard-link support. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+Use Python 3.10 or later. The export directory must exist on a local filesystem with hard-link support. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 ```sh
-python -m pip install ./agent_domain_weaving-0.1.0a5-py3-none-any.whl
+python -m pip install ./agent_domain_weaving-0.1.0a6-py3-none-any.whl
 adp-weaving capabilities
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/weaving/src/agent_domain_weaving/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/shaft-reassignment-task.md) · [Platform overview](../platforms/weaving.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/weaving/src/agent_domain_weaving/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/shaft-reassignment-task.md) · [Platform overview](../platforms/weaving.md)
 
 ## Historical consumer evidence
 

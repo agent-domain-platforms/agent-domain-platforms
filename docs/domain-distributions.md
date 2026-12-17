@@ -4,6 +4,8 @@ The eight domain repositories provide independently usable source checkouts of t
 
 [Published repositories and pinned snapshots](../domain-distributions.json)
 
+Until the eight source repositories are synchronized, the inventory pins the previous release. For Alpha 10 use the [central guide](../README.md) and check the archive hashes.
+
 ## Start with a local input
 
 Open `capabilities.json` and verify the SHA-256 of the adjacent `first-check.json` against

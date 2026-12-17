@@ -17,20 +17,20 @@ The intended platforms cover whole domains. The current alpha supports the expli
 | Change approved text, position or Helvetica size in a simple label and check an explicit size floor, the rendered PDF and synthetic EAN-13 | [Packaging labels](platforms/packaging.md) | The task needs general artwork, multiple panels, PDF/X, physical barcode grading or production approval |
 | Move a two-piece shared seam, check material caps, export SVG/DXF design output or derive an SVG guide with a specified gap | [Stained glass](platforms/stained-glass.md) | The task needs curves, general import, new material registration or fabrication approval |
 
-## Alpha 9 workflows
+## Alpha 10 workflows
 
-[GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Verification and limits](verification-alpha9.md) · [Machine-readable index](../capabilities.json)
+[GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Verification and limits](verification-alpha10.md) · [Machine-readable index](../capabilities.json)
 
 | Package | Version | Workflow | Experimental workflow |
 | --- | --- | --- | --- |
-| [agent-domain-publishing](../packages/publishing/README.md) | `0.1.0a5` | Reflow a four-column A4 product table while tracking row IDs and page changes | Compare approved copy and layout alternatives within a render budget |
-| [agent-domain-weaving](../packages/weaving/README.md) | `0.1.0a5` | Search for treadling changes that meet float limits across repeat boundaries | Edit a four- or eight-shaft WIF while preserving metadata and color assignments |
-| [agent-domain-garment](../packages/garment/README.md) | `0.1.0-alpha.4` | Change a Sandy waistband to 40 or 50 mm while preserving waist and total length | Check three explicit sizes together before exporting a pattern set |
-| [agent-domain-packaging](../packages/packaging/README.md) | `0.1.0a4` | Check left and right EAN-13 quiet zones in the rendered label PDF | Generate two SKU variants from one template and check each approval separately |
-| [agent-domain-stained-glass](../packages/stained-glass/README.md) | `0.1.0a5` | Inspect straight PDF paths for open ends, closed contours and scale discrepancies | Split a rectangular piece vertically and track the resulting three pieces |
-| [agent-domain-quilting](../packages/quilting/README.md) | `0.1.0a2` | Recalculate cuts, assembly counts and purchases from a new quilt grid | Extract cutting rows from a text PDF with page and line evidence for review |
-| [agent-domain-subtitles](../packages/subtitles/README.md) | `0.1.0a3` | Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review | Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches |
-| [agent-domain-lighting](../packages/lighting/README.md) | `0.1.0a2` | Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping | Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps |
+| [agent-domain-publishing](../packages/publishing/README.md) | `0.1.0a6` | Plan cell edits from two CSV price lists with matching row IDs and order | Move a row and inspect the resulting page breaks in a four-column PDF |
+| [agent-domain-weaving](../packages/weaving/README.md) | `0.1.0a6` | Compare a source WIF with an export and an explicit list of intended edits | Protect selected drawdown crossings during a treadling search |
+| [agent-domain-garment](../packages/garment/README.md) | `0.1.0-alpha.5` | Check the physical scale of a Sandy SVG against its reference rectangle | Change waist and waist-to-floor measurements together in a single candidate |
+| [agent-domain-packaging](../packages/packaging/README.md) | `0.1.0a5` | Compare label font sizes against one approval and inspect PDF evidence | Check two SKU and EAN-13 pairs for a repeated code |
+| [agent-domain-stained-glass](../packages/stained-glass/README.md) | `0.1.0a6` | Find seam positions within material limits for two rectangular pieces | Generate a three-strip SVG guide with two specified seam gaps |
+| [agent-domain-quilting](../packages/quilting/README.md) | `0.1.0a3` | Compare alternative column counts around a fixed center panel | Compare cutting rows and purchase lengths at different usable fabric widths |
+| [agent-domain-subtitles](../packages/subtitles/README.md) | `0.1.0a4` | Review Korean and English cue decisions by deletion interval | Flag short remaining cues using a caller-supplied duration threshold |
+| [agent-domain-lighting](../packages/lighting/README.md) | `0.1.0a3` | Compare two patch validations against one MVR design | Find contiguous free DMX slots within one universe |
 
 ## Inspect before selecting
 
@@ -46,9 +46,9 @@ The operations introduced in alpha 2 connect card placement, warp threading, wai
 
 ## Evidence and distribution
 
-**Release history.** [Alpha 8](verification-alpha8.md) supplies subtitles `0.1.0a2` for one or more ordered deletion intervals. [Alpha 7](verification-alpha7.md) supplies quilting and lighting `0.1.0a1`. Exporting subtitle ZIPs and writing lighting artifacts require an existing output directory on a filesystem that supports hard links.
+**Release history.** [Alpha 9](verification-alpha9.md) includes the earlier workflows. [Alpha 8](verification-alpha8.md) supplies subtitles `0.1.0a2` for one or more ordered deletion intervals. [Alpha 7](verification-alpha7.md) supplies quilting and lighting `0.1.0a1`. Exporting subtitle ZIPs and writing lighting artifacts require an existing output directory on a filesystem that supports hard links.
 
-The alpha 9 table gives the current package versions. The links below document earlier results.
+The alpha 10 table gives the current package versions. The links below document earlier results.
 
 [Alpha 3 verification](verification-alpha3.md), [historical alpha 2 consumer trial results](alpha2-consumer-results.md) and the [evaluation protocol](alpha2-evaluation-protocol.md) separate internal checks, installed-package usability and public discovery. Named-package consumer trials do not show that an agent can find or prefer the project on the open web. Manufacturing suitability and general interchange require separate evidence.
 

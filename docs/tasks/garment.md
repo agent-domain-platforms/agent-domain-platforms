@@ -2,8 +2,10 @@
 
 Use `adp-garment` to resize a half-circle skirt with a straight waistband from body measurements. Change the waist or the waist-to-floor measurement, regenerate both pattern pieces, and compare the waistband-to-skirt seam relationship before exporting SVG and geometry JSON.
 
-## Workflows in 0.1.0-alpha.4
+## Workflows in 0.1.0-alpha.5
 
+- Check the physical scale of a Sandy SVG against its reference rectangle.
+- **Experimental** - Change waist and waist-to-floor measurements together in a single candidate.
 - Change a Sandy waistband to 40 or 50 mm while preserving waist and total length.
 - **Experimental** — Check three explicit sizes together before exporting a pattern set.
 
@@ -19,16 +21,16 @@ Use `inspect` to obtain the base revision, `edit` to propose a change, `regenera
 
 The CLI connects FreeSewing Sandy drafting, profile-specific seam checks, and local revision tracking. The caller can work with settings and validation references without directly assembling the FreeSewing rendering and geometry calls.
 
-## Install 0.1.0-alpha.4 from alpha 9
+## Install 0.1.0-alpha.5 from alpha 10
 
-Use Node.js 22 or later and npm in a consumer project. Installing dependencies requires network access or a populated npm cache. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+Use Node.js 22 or later and npm in a consumer project. Installing dependencies requires network access or a populated npm cache. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 ```sh
-npm install ./agent-domain-garment-0.1.0-alpha.4.tgz
+npm install ./agent-domain-garment-0.1.0-alpha.5.tgz
 npm exec --offline -- adp-garment capability
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/public-task.json) · [Platform overview](../platforms/garment.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/public-task.json) · [Platform overview](../platforms/garment.md)
 
 ## Historical consumer evidence
 

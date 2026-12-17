@@ -2,8 +2,10 @@
 
 Use `adp-packaging` to replace approved wording in an editable product label, check the actual PDF glyph bounds against a safe area, and read the EAN-13 value from rendered pixels. A font-size-only edit can keep the existing text anchor while fitting the approved copy.
 
-## Workflows in 0.1.0a4
+## Workflows in 0.1.0a5
 
+- Compare label font sizes against one approval and inspect PDF evidence.
+- **Experimental** - Check two SKU and EAN-13 pairs for a repeated code.
 - Check left and right EAN-13 quiet zones in the rendered label PDF.
 - **Experimental** — Generate two SKU variants from one template and check each approval separately.
 
@@ -19,16 +21,16 @@ Use `init` and `inspect` to identify the declared field and current revision. Us
 
 The CLI connects the editable copy, the approval specification, PDF rendering, and the text and barcode checks to the same revision. The caller can inspect verdicts without separately wiring the renderer, glyph reader, and barcode decoder.
 
-## Install 0.1.0a4 from alpha 9
+## Install 0.1.0a5 from alpha 10
 
-Use Python 3.12 or 3.13 with compatible native PDF and barcode dependencies. The public consumer trial used Python 3.12. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+Use Python 3.12 or 3.13 with compatible native PDF and barcode dependencies. The public consumer trial used Python 3.12. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 ```sh
-python -m pip install ./agent_domain_packaging-0.1.0a4-py3-none-any.whl
+python -m pip install ./agent_domain_packaging-0.1.0a5-py3-none-any.whl
 adp-packaging describe
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/packaging/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/consumer/task.md) · [Platform overview](../platforms/packaging.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/consumer/task.md) · [Platform overview](../platforms/packaging.md)
 
 ## Historical consumer evidence
 

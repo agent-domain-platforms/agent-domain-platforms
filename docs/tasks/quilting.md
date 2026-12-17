@@ -8,8 +8,10 @@ For a fixed center panel that replaces two columns of whole blocks, a five-colum
 
 The [worked resize example](../../examples/decisions/quilting/README.md) shows how the quilt yardage calculator rounds five strips to one yard of block fabric with quarter-inch seams. Run the [offline check](../../examples/decisions/quilting/reproduce.py) from the source root and compare its [result](../../examples/decisions/quilting/public-result.json).
 
-## Workflows in 0.1.0a2
+## Workflows in 0.1.0a3
 
+- Compare alternative column counts around a fixed center panel.
+- **Experimental** - Compare cutting rows and purchase lengths at different usable fabric widths.
 - Recalculate cuts, assembly counts and purchases from a new quilt grid.
 - **Experimental** — Extract cutting rows from a text PDF with page and line evidence for review.
 
@@ -23,11 +25,11 @@ Choose a size and grid dimensions, or supply a supported text-based PDF cutting 
 
 For the optional PDF reader, install the wheel with its PDF extra or run `python -m pip install ".[pdf]"` from the package directory.
 
-Use the [alpha 9 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.
+Use the [alpha 10 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.
 
 ## Try the example
 
-Check the cutting list and fabric yardage for two quilt sizes, then resize only the small one. Use Python 3.11+ in a virtual environment with `agent-domain-quilting 0.1.0a2` installed. Start in `packages/quilting` in the checkout. The quilt pattern uses JSON, rectangular blocks, a fixed center panel, quarter-inch seams, and an explicit usable fabric width and cut direction.
+Check the cutting list and fabric yardage for two quilt sizes, then resize only the small one. Use Python 3.11+ in a virtual environment with `agent-domain-quilting 0.1.0a3` installed. Start in `packages/quilting` in the checkout. The quilt pattern uses JSON, rectangular blocks, a fixed center panel, quarter-inch seams, and an explicit usable fabric width and cut direction.
 
 ```sh
 adp-quilting audit examples/valid-original.json
