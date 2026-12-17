@@ -14,10 +14,10 @@
   "name": "agent-domain-publishing",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
   "description": "Experimental alpha. Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.",
-  "softwareVersion": "0.1.0a5",
+  "softwareVersion": "0.1.0a6",
   "applicationCategory": "DeveloperApplication",
-  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/publishing/README.md",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/publishing/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,11 +48,11 @@
 <div><dt>Before</dt><dd>One A4 page with 11 rows</dd></div>
 <div><dt>After</dt><dd>SKU-011 starts page 2 with all four headings repeated</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/publishing/sample/before.pdf">before.pdf</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/publishing/sample/after.pdf">after.pdf</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/publishing/sample/before.pdf">before.pdf</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/publishing/sample/after.pdf">after.pdf</a> <a href="result.json">Checked result (JSON)</a></p>
 
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Provide Typst 0.15.1 and the pinned font via ADP_FONT_DIR first.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/publishing/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Provide Typst 0.15.1 and the pinned font via ADP_FONT_DIR first.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/publishing/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py publishing --plan
 python tools/try_workflow.py publishing --out trial-publishing
 python tools/try_workflow.py publishing --verify trial-publishing</code></pre>
@@ -71,34 +71,34 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Check whether your product rows fit a four-column A4 catalog and see which page each row lands on.</p>
 <p><strong>Check the fit first.</strong> Use fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/publishing/README.md">Set up version 0.1.0a5</a> ·
-<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json">Reference file</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md">Set up version 0.1.0a6</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/resources/table-example.json">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/publishing/README.md">prerequisites</a> first.
-Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl">agent_domain_publishing-0.1.0a5-py3-none-any.whl</a> (60,166 bytes).
-Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
-and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  48f914fb0d67d93d9eedfe63fb5c0ea46a5f606903220bda1ccf2975b7fa332f</code></pre>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl">agent_domain_publishing-0.1.0a6-py3-none-any.whl</a> (62,744 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  0949657a113f0f126cb5f61335f9d1ae4625db94e6a6b10bf17b0e25d849afac</code></pre>
 <p>In your activated Python virtual environment, run this from the directory containing the verified file.
 The package manager may fetch dependencies.</p>
-<pre><code>python -m pip install ./agent_domain_publishing-0.1.0a5-py3-none-any.whl</code></pre>
+<pre><code>python -m pip install ./agent_domain_publishing-0.1.0a6-py3-none-any.whl</code></pre>
 <p>Check the installed version before opening any input files.</p>
 <pre><code>adp-publishing capabilities</code></pre>
-<p>Expect <code>0.1.0a5</code> at <code>/version</code>.
+<p>Expect <code>0.1.0a6</code> at <code>/version</code>.
 Stop if the field is missing or different.</p>
 </details>
 
 <details class="samples"><summary>Prepare the example files</summary>
 <p>Use synthetic inputs from <code>packages/publishing</code>. Work with fresh copies.
 Each SHA-256 in the JSON guide covers the source file before preparation.</p>
-<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json"><code>src/agent_domain_publishing/resources/table-example.json</code></a> → <code>catalog-table.request.json</code><p>Create a new UTF-8 JSON object with operation_id set to preview-1 and profile set to catalog-table-a4@1. Put the entire fixture object under data to preserve schema_version 1, row order and the digit strings in price.</p></li></ul></details>
+<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/resources/table-example.json"><code>src/agent_domain_publishing/resources/table-example.json</code></a> → <code>catalog-table.request.json</code><p>Create a new UTF-8 JSON object with operation_id set to preview-1 and profile set to catalog-table-a4@1. Put the entire fixture object under data to preserve schema_version 1, row order and the digit strings in price.</p></li></ul></details>
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>packages/publishing</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
 <p>For an installed package, check which installation your shell uses before opening your files.</p>
 <pre><code>adp-publishing capabilities</code></pre>
 <p>Read <code>/version</code> in the JSON response.
-If it is missing or differs from <code>0.1.0a5</code>, stop and check your environment and PATH.</p>
+If it is missing or differs from <code>0.1.0a6</code>, stop and check your environment and PATH.</p>
 <ul><li>Create catalog-table.request.json as UTF-8 JSON with operation_id set to preview-1, profile set to catalog-table-a4@1, and data copied from the fixture object.</li><li>Keep data.schema_version at 1 and put 1 to 100 ordered rows in data.rows. Each row has id, name, price and spec strings.</li><li>Use unique ASCII IDs of 1 to 16 characters, starting with a letter or digit and using only letters, digits, hyphens or underscores. Use approved name and spec text and quote 1 to 12 ASCII price digits, including leading zeros.</li><li>Use Typst CLI 0.15.1 and set ADP_FONT_DIR to the pinned Noto Sans KR font directory. Use an unused catalog-preview state directory.</li></ul>
 <p><strong>Local changes.</strong> Creates a local catalog-preview workspace. A passing init stores revision 0 and its checked PDF in the workspace database. The input JSON stays unchanged.</p>
 <pre><code>adp-publishing --state catalog-preview init --request catalog-table.request.json</code></pre><pre><code>adp-publishing --state catalog-preview inspect</code></pre>
@@ -147,25 +147,25 @@ adp-publishing capabilities
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/examples/slot-swap-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/publishing.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.4 wheel and completed one supplied synthetic task. It independently checked approved image pixels, card placement, and measured ink within all ten final text fields. The earlier alpha.3 trial remains partial because description ink crossed a field boundary. These trials measure execution with a supplied package. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha4-consumer-results.md">Alpha.4 results and PDF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#publishing-accepted-output-failed-the-strict-boundary-condition">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/publishing-pdf">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/publishing-pdf/blob/2a173f21dbd8c04fc3a0a4540764f27fccdfd202/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Tagged package source</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/publishing">Source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a></p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/typst-publishing/">Typst product-card PDF workflow</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/pdf-product-cards/SKILL.md">Skill guide</a> or find repositories by task.
+<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/pdf-product-cards/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
 <details><summary>Check a copy from another directory</summary>
 <p>Compare the SHA-256 of the unmodified SKILL.md file with the
-<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/pdf-product-cards/SKILL.md">pinned source</a> at <code>skills-v0.1.4</code>.
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/pdf-product-cards/SKILL.md">pinned source</a> at <code>v0.1.0-alpha.10</code>.
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
-<pre><code>e5e44339a567a5b1fde5613281f6048b0864477d25ef5ae46477189d3dcbae34</code></pre></details>
+<pre><code>e2fe4b626d341d970daf8ae07ecdb73578b185df3d57b8a6e9a42fe304404935</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog
-gh skill preview agent-domain-platforms/publishing-pdf pdf-product-cards@2a173f21dbd8c04fc3a0a4540764f27fccdfd202</code></pre>
+gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@v0.1.0-alpha.10</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
-<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.4 --agent codex --scope project</code></pre>
+<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@v0.1.0-alpha.10 --agent codex --scope project</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>
-<h2 id="report">Optional local report</h2><p>For the <code>validate</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py publishing --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>publishing</code> 0.1.0a5. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
+<h2 id="report">Optional local report</h2><p>For the <code>validate</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py publishing --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>publishing</code> 0.1.0a6. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">

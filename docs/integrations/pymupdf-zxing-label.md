@@ -4,13 +4,13 @@ Use [the runnable recipe](../../integrations/pymupdf-zxing-label/check.py) to fi
 
 ## Run the recipe
 
-Use Python 3.12 or 3.13 and an activated virtual environment. Download the [packaging alpha.9 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl), and match its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS) before installing. Run from a repository checkout and pass a fresh output directory with an existing parent.
+Use Python 3.12 or 3.13 and an activated virtual environment. Download the [packaging alpha.10 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl), and match its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) before installing. Run from a repository checkout and pass a fresh output directory with an existing parent.
 
 ```sh
-python -m pip install ./agent_domain_packaging-0.1.0a4-py3-none-any.whl PyMuPDF==2.2
+python -m pip install ./agent_domain_packaging-0.1.0a5-py3-none-any.whl PyMuPDF==2.2
 ```
 
-Before running the recipe, use `adp-packaging describe` and check that `/result/version` is `0.1.0a4`. Stop if the version differs.
+Before running the recipe, use `adp-packaging describe` and check that `/result/version` is `0.1.0a5`. Stop if the version differs.
 
 ```sh
 python integrations/pymupdf-zxing-label/check.py label-output

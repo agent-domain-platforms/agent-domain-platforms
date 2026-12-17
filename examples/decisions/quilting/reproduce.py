@@ -1,9 +1,10 @@
-"""Check two resize choices from the repository root with the Alpha 9 source CLI."""
+"""Check two resize choices with the matching quilting CLI from this checkout."""
 
 import json
 from pathlib import Path
 import subprocess
 import sys
+import tomllib
 from tempfile import TemporaryDirectory
 
 
@@ -67,7 +68,11 @@ def run(root):
             return cli("--store", "quilt.sqlite", *args, exit_code=exit_code)
 
         capability = cli("capabilities")
-        require(capability["version"] == "0.1.0a2", "This example expects quilting 0.1.0a2.")
+        with (root / "packages/quilting/pyproject.toml").open("rb") as source:
+            package = tomllib.load(source)["project"]
+        require(package["name"] == "agent-domain-quilting" and capability["package"] == package["name"]
+                and capability["version"] == package["version"],
+                "The quilting CLI and package manifest must agree.")
         base = state("init", input_path, "--operation-id", "init")["revision"]
         initial = state("inspect")
         refused_request = ("propose-grid", base, "small", 5, 4, "--operation-id", "odd-margin")

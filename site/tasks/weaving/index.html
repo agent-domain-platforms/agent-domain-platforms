@@ -14,10 +14,10 @@
   "name": "agent-domain-weaving",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
   "description": "Experimental alpha. Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.",
-  "softwareVersion": "0.1.0a5",
+  "softwareVersion": "0.1.0a6",
   "applicationCategory": "DeveloperApplication",
-  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/weaving/README.md",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/weaving/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,10 +48,10 @@
 <div><dt>Before</dt><dd>Treadle 1 at pick 2 leaves an unbounded warp float</dd></div>
 <div><dt>After</dt><dd>Treadle 4 passes the three-crossing limit on both faces</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/weaving/sample/float-check.json">float-check.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/weaving/sample/edited.wif">edited.wif</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/weaving/sample/float-check.json">float-check.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/weaving/sample/edited.wif">edited.wif</a> <a href="result.json">Checked result (JSON)</a></p>
 <details class="local-example">
 <summary>Run offline with Python 3.12</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested source ZIP</a>. From its root, use a fresh output folder.
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested source ZIP</a>. From its root, use a fresh output folder.
 These commands run the bundled example directly from local source and recheck the outputs.</p>
 <pre><code>python -I -S -B tools/try_workflow.py weaving --checkout --out local-weaving
 python -I -S -B tools/try_workflow.py weaving --verify local-weaving</code></pre>
@@ -59,8 +59,8 @@ python -I -S -B tools/try_workflow.py weaving --verify local-weaving</code></pre
 The receipt identifies the source as <code>local-checkout</code>.</p>
 </details>
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/weaving/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/weaving/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py weaving --plan
 python tools/try_workflow.py weaving --out trial-weaving
 python tools/try_workflow.py weaving --verify trial-weaving</code></pre>
@@ -79,41 +79,41 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Check whether your WIF draft fits this tool and where floats exceed your chosen limit.</p>
 <p><strong>Check the fit first.</strong> Accepts 4 or 8 shafts and 1 to 8 treadles, with one shaft per warp end and one treadle per pick. Use a compatible editor for liftplans, multiple assignments, or other loom profiles. Check physical weaving and loom control separately.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/weaving/README.md">Set up version 0.1.0a5</a> ·
-<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif">Reference file</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md">Set up version 0.1.0a6</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/repeat-boundary.wif">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/weaving/README.md">prerequisites</a> first.
-Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl">agent_domain_weaving-0.1.0a5-py3-none-any.whl</a> (32,657 bytes).
-Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
-and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0</code></pre>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl">agent_domain_weaving-0.1.0a6-py3-none-any.whl</a> (36,408 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  43ce6cdc061e7e65e34f60427ffa782124216fd2094678add501a419d939d3db</code></pre>
 <p>In your activated Python virtual environment, run this from the directory containing the verified file.
 The package manager may fetch dependencies.</p>
-<pre><code>python -m pip install ./agent_domain_weaving-0.1.0a5-py3-none-any.whl</code></pre>
+<pre><code>python -m pip install ./agent_domain_weaving-0.1.0a6-py3-none-any.whl</code></pre>
 <p>Check the installed version before opening any input files.</p>
 <pre><code>adp-weaving capabilities</code></pre>
-<p>Expect <code>0.1.0a5</code> at <code>/result/version</code>.
+<p>Expect <code>0.1.0a6</code> at <code>/result/version</code>.
 Stop if the field is missing or different.</p>
 </details>
 <details class="source"><summary>Use the source ZIP without installing</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested ZIP</a>. In <code>packages/weaving</code>,
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested ZIP</a>. In <code>packages/weaving</code>,
 use Python 3.12 and run the following check.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py weaving --version</code></pre>
-<p>Confirm <code>/result/version</code> is <code>0.1.0a5</code>.
+<p>Confirm <code>/result/version</code> is <code>0.1.0a6</code>.
 For the file commands below, replace the installed CLI name with this prefix.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py weaving</code></pre>
 </details>
 <details class="samples"><summary>Prepare the example files</summary>
 <p>Use synthetic inputs from <code>packages/weaving</code>. Work with fresh copies.
 Each SHA-256 in the JSON guide covers the source file before preparation.</p>
-<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif"><code>examples/repeat-boundary.wif</code></a> → <code>sampler-draft.wif</code><p>Copy this synthetic four-shaft WIF 1.1 file byte for byte as sampler-draft.wif for inspect and import. Stop on a version mismatch or CLI error and replace IMPORT_REF with result.ref from the successful import before verify.</p></li></ul></details>
+<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/repeat-boundary.wif"><code>examples/repeat-boundary.wif</code></a> → <code>sampler-draft.wif</code><p>Copy this synthetic four-shaft WIF 1.1 file byte for byte as sampler-draft.wif for inspect and import. Stop on a version mismatch or CLI error and replace IMPORT_REF with result.ref from the successful import before verify.</p></li></ul></details>
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>packages/weaving</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
 <p>For an installed package, check which installation your shell uses before opening your files.</p>
 <pre><code>adp-weaving capabilities</code></pre>
 <p>Read <code>/result/version</code> in the JSON response.
-If it is missing or differs from <code>0.1.0a5</code>, stop and check your environment and PATH.</p>
+If it is missing or differs from <code>0.1.0a6</code>, stop and check your environment and PATH.</p>
 <ul><li>A WIF 1.1 draft such as sampler-draft.wif in the weaving package folder. Substitute your filename in both input commands.</li><li>A maximum float length in crossings. This example uses 2.</li><li>Your repeat edges. Keep --periodic-ends if the first and last warp ends meet, and --periodic-picks if the first and last picks meet. Omit each flag for a finite edge.</li><li>A new local state directory. If sampler-float-check already exists, choose an unused name in both state commands.</li></ul>
 <p><strong>Local changes.</strong> Inspect writes nothing. Import and verify store the source revision, drawdown, float report, and receipts in the new local SQLite workspace. The source WIF stays unchanged.</p>
 <pre><code>adp-weaving inspect --input sampler-draft.wif</code></pre><p>Continue only if the draft is supported.</p><pre><code>adp-weaving --state sampler-float-check import --input sampler-draft.wif --operation-id import-sampler</code></pre><p>Replace IMPORT_REF with result.ref from import. Choose the repeat edges and float limit.</p><pre><code>adp-weaving --state sampler-float-check verify --ref IMPORT_REF --max-float 2 --periodic-ends --periodic-picks --operation-id verify-sampler</code></pre>
@@ -141,25 +141,25 @@ adp-weaving capabilities
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic draft task. An independent parser confirmed the drawdown and repeating floats, and a byte comparison confirmed that only the requested numeric values changed. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
 <h2>Complete colors without a default</h2>
 <p>The current package accepts an omitted <code>WARP.Color</code> or <code>WEFT.Color</code> only when every corresponding end or pick has a valid explicit palette entry. It validates any supplied default and rejects an incomplete list without a default. It does not invent colors, add headers or loosen the four-shaft structural profile. Saved failed alpha3 requests replay their original failure; use a new operation ID for a new attempt after upgrading. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha6.md">Targeted archive and compatibility verification</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/weaving-wif">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/weaving-wif/blob/97cc8458ee69aa2137191ced3ed0698998692f20/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Tagged package source</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/weaving">Source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a></p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/wif-interoperability/">WIF interoperability example</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/wif-weaving/SKILL.md">Skill guide</a> or find repositories by task.
+<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/wif-weaving/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
 <details><summary>Check a copy from another directory</summary>
 <p>Compare the SHA-256 of the unmodified SKILL.md file with the
-<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/wif-weaving/SKILL.md">pinned source</a> at <code>skills-v0.1.4</code>.
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/wif-weaving/SKILL.md">pinned source</a> at <code>v0.1.0-alpha.10</code>.
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
-<pre><code>17b8d9e0bd1f910496627ad8cd7c82c25a53c7a7f963661a94421f37622629e2</code></pre></details>
+<pre><code>e34a692fbeed299e1d18cc9cb866cb36336365413a78e354012a9f4298b43e04</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 wif float
-gh skill preview agent-domain-platforms/weaving-wif wif-weaving@97cc8458ee69aa2137191ced3ed0698998692f20</code></pre>
+gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.10</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
-<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.4 --agent codex --scope project</code></pre>
+<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.10 --agent codex --scope project</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>
-<h2 id="report">Optional local report</h2><p>For the <code>verify</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py weaving --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>weaving</code> 0.1.0a5. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
+<h2 id="report">Optional local report</h2><p>For the <code>verify</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py weaving --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>weaving</code> 0.1.0a6. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">

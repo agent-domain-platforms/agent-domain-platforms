@@ -6,20 +6,20 @@
     {
       "domain": "publishing",
       "package": "agent-domain-publishing",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "use_when": "Check text fit in two fixed A4 cards from v1 document JSON with literal SKU-A and SKU-B and approved 700 × 300 RGB PNGs.",
       "choose_another_when": "Use the table profile for paginated four-column rows and another tool to edit existing PDF files or lay out variable-height rows.",
       "check_before_accepting": "Confirm version 0.1.0a5, Typst 0.15.1 and pinned Noto Sans KR, then require validate to return passed as true for the exact candidate.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/pdf-product-cards/SKILL.md",
-      "skill_sha256": "e5e44339a567a5b1fde5613281f6048b0864477d25ef5ae46477189d3dcbae34",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/pdf-product-cards/SKILL.md",
+      "skill_sha256": "e2fe4b626d341d970daf8ae07ecdb73578b185df3d57b8a6e9a42fe304404935",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
         "mode": "package_workflow"
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
-        "sha256": "02882b6bf1433a0e7346ff73575697b666f37879ee070c2fe35947a0fa68963e"
+        "sha256": "e963532afa3263f678192d5199dfb0341234d1a5b8319af2d6eff520291927f1"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/",
@@ -33,20 +33,20 @@
     {
       "domain": "weaving",
       "package": "agent-domain-weaving",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "use_when": "Use a 4- or 8-shaft WIF 1.1 with 1 to 8 treadles and single assignments to read warp ends and compare the total with an entered bout plan.",
       "choose_another_when": "Choose another tool for liftplans, multiple assignments, other shaft counts, automatic bout splitting, or verification of the physical warp.",
       "check_before_accepting": "After inspect succeeds, compare result.domain.ends with the sum of the entered bout counts and treat equality as a check of the total only.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/wif-weaving/SKILL.md",
-      "skill_sha256": "17b8d9e0bd1f910496627ad8cd7c82c25a53c7a7f963661a94421f37622629e2",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/wif-weaving/SKILL.md",
+      "skill_sha256": "e34a692fbeed299e1d18cc9cb866cb36336365413a78e354012a9f4298b43e04",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
         "mode": "package_workflow"
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
-        "sha256": "3422d43e7e789328a4948dbaf7c3613dbc07ea6deeef7d5e9a3fc241788831ae"
+        "sha256": "55e1bb783b9685c920a4ccf503aaff4425d7070a44086ed71000bbcaa158a51a"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/",
@@ -60,20 +60,20 @@
     {
       "domain": "garment",
       "package": "agent-domain-garment",
-      "version": "0.1.0-alpha.4",
+      "version": "0.1.0-alpha.5",
       "use_when": "Use millimetre settings JSON for a Sandy half-circle skirt with a straight waistband and export SVG and geometry JSON after validation.",
       "choose_another_when": "Use another tool to import PDF, SVG or CAD patterns, draft a different skirt profile, or assess physical fit.",
       "check_before_accepting": "Compare the unfolded skirt stitching arc with the waistband attachment and require passing validation tied to the current candidate and artifact.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/freesewing-sandy-pattern/SKILL.md",
-      "skill_sha256": "508698a2dd8663a2b485d1aab6e009bb5e0b163394f09f3b6a3a77805455edd8",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/freesewing-sandy-pattern/SKILL.md",
+      "skill_sha256": "9fbdd151e41675159c8db094ffbd8fd7457084ecf30cf34e31972e1f7355372a",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
         "mode": "package_workflow"
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
-        "sha256": "d52a42e803f752ee3a3bc3254bcfc4d7d657ba5a99e534b7f8cfb623060ecda3"
+        "sha256": "b33e07543026b984698e9f00f0336bf995bd0701bf2137dff927e832d5ac4ae1"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/",
@@ -87,20 +87,20 @@
     {
       "domain": "packaging",
       "package": "agent-domain-packaging",
-      "version": "0.1.0a4",
+      "version": "0.1.0a5",
       "use_when": "You have one editable SVG in mm with Helvetica text, an axis-aligned rounded rectangular cut path, and ApprovalSpec v1 for approved copy and EAN-13.",
       "choose_another_when": "Choose another workflow for PDF-only artwork, outlined text, other cut shapes, or physical print approval.",
       "check_before_accepting": "Require validate result.status=pass for the exact PDF and revision, with glyph ink inside the safe area, any approved font floor met, and matching EAN-13.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/ean13-label-editing/SKILL.md",
-      "skill_sha256": "1ea652ff670856e3c29003bcdb2c48de3e0b40e0e705c57c84a93f58984b52cf",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/ean13-label-editing/SKILL.md",
+      "skill_sha256": "5123cda3b9f6747a64da10105c31dea01e3d54adf304f8344fba780a6f886ec8",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
         "mode": "package_workflow"
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
-        "sha256": "cd9d074011b09d639f8cd7d96944f8bdfa756be31322171c9ae08ac6b9118868"
+        "sha256": "0d7d3872e18b5e3b42b744579f0039bc74faabf6ac3cf77a51420527a6cb67fa"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/",
@@ -114,20 +114,20 @@
     {
       "domain": "stained-glass",
       "package": "agent-domain-stained-glass",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "use_when": "Use a JSON panel in mm with two rectangles and one full-height vertical seam to check a proposed move against caller-supplied material area caps.",
       "choose_another_when": "Use another tool for curved seams or editable PDF import, and verify cutting feasibility and fabrication tolerances with a physical check.",
       "check_before_accepting": "Require result.valid=true for the exact candidate with every intended area cap, even if the validate command exits successfully.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/stained-glass-panels/SKILL.md",
-      "skill_sha256": "01adf646f6c9a5a996baa11facfcb9d7ca30b91a69a3d93044ca49bdc409bed7",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/stained-glass-panels/SKILL.md",
+      "skill_sha256": "93ba4492aaa03a7b1a1a8bad00744578bd442ee59e5e568b292b04778dbb8a9f",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
         "mode": "package_workflow"
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
-        "sha256": "eda35ed0e893e573e54918aa12bf001ea2f0d22ca490b88851d45d2dd6543723"
+        "sha256": "03cfc2e618498eb5edd047d22a9a5fc6473350a76d5b5cf0855cebc9eedab0ee"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/",
@@ -141,26 +141,26 @@
     {
       "domain": "quilting",
       "package": "agent-domain-quilting",
-      "version": "0.1.0a2",
+      "version": "0.1.0a3",
       "use_when": "Use two-size quilt JSON with rectangular blocks, a fixed center panel, quarter-inch seams, and usable fabric width to check grid symmetry and purchase length.",
       "choose_another_when": "Use another workflow to estimate fabric stretch or shrinkage, assess real sewing fit, or calculate yardage without a structured pattern.",
       "check_before_accepting": "Check audit or candidate validation for valid=true. Stop if grid_invalid prevents centering and distinguish rounded purchase length from cut length.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/quilt-cutting-list/SKILL.md",
-      "skill_sha256": "cadfbd26b043c80ade1cff02d7b146467b297aebf6319d8544bc6ea62ac9e4c7",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/quilt-cutting-list/SKILL.md",
+      "skill_sha256": "cf5373b79214cd372fad957a0b444e860bc885ac0adf3fb10d895a24d160c946",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/openpyxl-quilting/",
         "mode": "sample_readback"
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
-        "sha256": "8be59222b50ab8861e53a8b9b1b7c9b547c2f73e7bf579632c9fa7c2fb79aa61"
+        "sha256": "1500ab5b5f1369e9fd9e71e06c425fe3219ba240331b17dac5e9f8504bb2c69c"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/",
         "observed": "The synthetic 6x4 grid requires 36 inches of block fabric after purchase rounding.",
         "evidence": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json",
-        "sha256": "1673b605b3fdcc69b1aa3113f95baac8e7c9bdd6984c9ee0e443ca7919d99b15",
+        "sha256": "597827946ce8df9a9ae8ca0f7812a39b753df1c16d6bd632e91d2b77142a0fef",
         "pointer": "/accepted/after/purchase_length_inches",
         "expected": 36.0
       }
@@ -168,20 +168,20 @@
     {
       "domain": "subtitles",
       "package": "agent-domain-subtitles",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "use_when": "Use two UTF-8 Korean and English SRT tracks from the same source and sorted, non-overlapping JSON deletions in original-video milliseconds.",
       "choose_another_when": "Choose another tool for automatic boundary decisions, speed changes, reordered footage, translation, or audio alignment.",
       "check_before_accepting": "Compare source and proposed times in result.rows, review every ID in result.pending, and commit only when validation returns result.valid as true.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/retime-srt-cuts/SKILL.md",
-      "skill_sha256": "2077952ec0e605f1378aedd8df2bc17ef3b18ab0c9dfa1c0220bdfb4d4dd9123",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/retime-srt-cuts/SKILL.md",
+      "skill_sha256": "e0bcf02076c15c9af17b19e6ac018d09703c59ca14eb5fd3c6cec8a3f059a76c",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
         "mode": "package_workflow"
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
-        "sha256": "a2544c123f418d598157b75cd7544dae8ce73b33f3cf8ae2867b877b95180cdf"
+        "sha256": "1b62443d286d8e0874dbab6e95c9dc32a8d3508a450b891bd44b7fb1cb6f564c"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/",
@@ -195,20 +195,20 @@
     {
       "domain": "lighting",
       "package": "agent-domain-lighting",
-      "version": "0.1.0a2",
+      "version": "0.1.0a3",
       "use_when": "Check an MVR 1.6 rig against a UTF-8 field patch CSV offline when fixture UUIDs or a map and matching single-break GDTF 1.2 modes are available.",
       "choose_another_when": "Choose another tool for live console patching, show-file edits, multipatch, multiple DMX breaks, or GDTF geometry references.",
       "check_before_accepting": "Use import-mvr --with-gdtf to check mode widths, then require valid to be true in the validate JSON before committing.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/mvr-dmx-patch/SKILL.md",
-      "skill_sha256": "44e731dbab961eb93cbc838ea1e46327382de63da42877f234d2c089589e3eb6",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/mvr-dmx-patch/SKILL.md",
+      "skill_sha256": "98ccc140b99769bc1ef5cd3137e7e4f47252907e9a2374ccf6bd4eb2c2e99bf9",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymvr-lighting/",
         "mode": "sample_readback"
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
-        "sha256": "63fe450769c4a3dbfe024e93be4298086ec39ec4a9352fd146fe6657db005457"
+        "sha256": "1c055bb493c6c0c2eeb7cfe2b779b423fef13fcf3af175f04bb5ca212684985d"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/",

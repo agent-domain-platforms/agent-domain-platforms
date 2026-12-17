@@ -4,15 +4,15 @@ An editor removed four sections from a video. The Korean and English captions ha
 
 ## Run the check
 
-Use a fresh Python 3.11+ virtual environment. Download the subtitle wheel and the repository source ZIP from [alpha 9](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9). Check both files against `SHA256SUMS`, extract the ZIP and place the wheel in the extracted repository root. The ZIP includes the check and its four inputs in `packages/subtitles/examples/`. The CLI performs the edits and verifies the export. The separate pysubs2 reader checks the SRT files.
+Use a fresh Python 3.11+ virtual environment. Download the subtitle wheel and the repository source ZIP from [alpha 10](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10). Check both files against `SHA256SUMS`, extract the ZIP and place the wheel in the extracted repository root. The ZIP includes the check and its four inputs in `packages/subtitles/examples/`. The CLI performs the edits and verifies the export. The separate pysubs2 reader checks the SRT files.
 
 Install the wheel and reader in the extracted directory, then run the check.
 
 ```sh
-python -m pip install ./agent_domain_subtitles-0.1.0a3-py3-none-any.whl pysubs2==1.9.1
+python -m pip install ./agent_domain_subtitles-0.1.0a4-py3-none-any.whl pysubs2==1.9.1
 ```
 
-Before running the recipe, use `adp-subtitles capabilities` and check that `/result/version` is `0.1.0a3`. Stop if the version differs.
+Before running the recipe, use `adp-subtitles capabilities` and check that `/result/version` is `0.1.0a4`. Stop if the version differs.
 
 ```sh
 python integrations/pysubs2-subtitles/check.py

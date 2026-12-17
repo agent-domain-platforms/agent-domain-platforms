@@ -14,10 +14,10 @@
   "name": "agent-domain-lighting",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
   "description": "Experimental alpha. Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
-  "softwareVersion": "0.1.0a2",
+  "softwareVersion": "0.1.0a3",
   "applicationCategory": "DeveloperApplication",
-  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/lighting/README.md",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/lighting/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,10 +48,10 @@
 <div><dt>Before</dt><dd>Three fixtures match by UUID or an explicit mapping</dd></div>
 <div><dt>After</dt><dd>The update overlaps slots 5–8 in universe 1, so the original handoff stays intact</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/lighting/sample/handoff.csv">handoff.csv</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/lighting/sample/review-rejected.json">review-rejected.json</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/lighting/sample/handoff.csv">handoff.csv</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/lighting/sample/review-rejected.json">review-rejected.json</a> <a href="result.json">Checked result (JSON)</a></p>
 <details class="local-example">
 <summary>Run offline with Python 3.12</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested source ZIP</a>. From its root, use a fresh output folder.
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested source ZIP</a>. From its root, use a fresh output folder.
 These commands run the bundled example directly from local source and recheck the outputs.</p>
 <pre><code>python -I -S -B tools/try_workflow.py lighting --checkout --out local-lighting
 python -I -S -B tools/try_workflow.py lighting --verify local-lighting</code></pre>
@@ -59,8 +59,8 @@ python -I -S -B tools/try_workflow.py lighting --verify local-lighting</code></p
 The receipt identifies the source as <code>local-checkout</code>.</p>
 </details>
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/lighting/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/lighting/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py lighting --plan
 python tools/try_workflow.py lighting --out trial-lighting
 python tools/try_workflow.py lighting --verify trial-lighting</code></pre>
@@ -79,41 +79,41 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Compare a lighting design with the venue&#x27;s DMX patch and flag fixture mismatches or address overlaps before handoff.</p>
 <p><strong>Check the fit first.</strong> This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/lighting/README.md">Set up version 0.1.0a2</a> ·
-<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv">Reference file</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md">Set up version 0.1.0a3</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/field-ok.csv">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/lighting/README.md">prerequisites</a> first.
-Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl">agent_domain_lighting-0.1.0a2-py3-none-any.whl</a> (27,473 bytes).
-Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
-and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0</code></pre>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl">agent_domain_lighting-0.1.0a3-py3-none-any.whl</a> (32,770 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  128319e0ca88c689f883e87d752ffcd48ed41bd9a6a0832b9366c12f9e708be2</code></pre>
 <p>In your activated Python virtual environment, run this from the directory containing the verified file.
 The package manager may fetch dependencies.</p>
-<pre><code>python -m pip install ./agent_domain_lighting-0.1.0a2-py3-none-any.whl</code></pre>
+<pre><code>python -m pip install ./agent_domain_lighting-0.1.0a3-py3-none-any.whl</code></pre>
 <p>Check the installed version before opening any input files.</p>
 <pre><code>adp-lighting capabilities</code></pre>
-<p>Expect <code>0.1.0a2</code> at <code>/version</code>.
+<p>Expect <code>0.1.0a3</code> at <code>/version</code>.
 Stop if the field is missing or different.</p>
 </details>
 <details class="source"><summary>Use the source ZIP without installing</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested ZIP</a>. In <code>packages/lighting</code>,
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested ZIP</a>. In <code>packages/lighting</code>,
 use Python 3.12 and run the following check.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py lighting --version</code></pre>
-<p>Confirm <code>/result/version</code> is <code>0.1.0a2</code>.
+<p>Confirm <code>/result/version</code> is <code>0.1.0a3</code>.
 For the file commands below, replace the installed CLI name with this prefix.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py lighting</code></pre>
 </details>
 <details class="samples"><summary>Prepare the example files</summary>
 <p>Use synthetic inputs from <code>packages/lighting</code>. Work with fresh copies.
 Each SHA-256 in the JSON guide covers the source file before preparation.</p>
-<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/design.mvr"><code>examples/design.mvr</code></a> → <code>venue-design.mvr</code><p>Copy the MVR 1.6 archive unchanged for import-mvr. It supplies the fixture UUIDs and design locations.</p></li><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv"><code>examples/field-ok.csv</code></a> → <code>venue-patch.csv</code><p>Copy the UTF-8 field CSV unchanged for import-patch. The address and footprint are measured in DMX slots within one universe.</p></li><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/mapping.json"><code>examples/mapping.json</code></a> → <code>fixture-map.json</code><p>Keep the map for propose --mapping fixture-map.json after both imports. The sample&#x27;s front-02 row has no UUID. Stop if a row cannot be matched to a unique MVR UUID.</p></li></ul></details>
+<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/design.mvr"><code>examples/design.mvr</code></a> → <code>venue-design.mvr</code><p>Copy the MVR 1.6 archive unchanged for import-mvr. It supplies the fixture UUIDs and design locations.</p></li><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/field-ok.csv"><code>examples/field-ok.csv</code></a> → <code>venue-patch.csv</code><p>Copy the UTF-8 field CSV unchanged for import-patch. The address and footprint are measured in DMX slots within one universe.</p></li><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/mapping.json"><code>examples/mapping.json</code></a> → <code>fixture-map.json</code><p>Keep the map for propose --mapping fixture-map.json after both imports. The sample&#x27;s front-02 row has no UUID. Stop if a row cannot be matched to a unique MVR UUID.</p></li></ul></details>
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>packages/lighting</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
 <p>For an installed package, check which installation your shell uses before opening your files.</p>
 <pre><code>adp-lighting capabilities</code></pre>
 <p>Read <code>/version</code> in the JSON response.
-If it is missing or differs from <code>0.1.0a2</code>, stop and check your environment and PATH.</p>
+If it is missing or differs from <code>0.1.0a3</code>, stop and check your environment and PATH.</p>
 <ul><li>Use venue-design.mvr for an MVR 1.6 design with single-break fixtures.</li><li>Supply venue-patch.csv as a UTF-8 comma CSV with header field_id,uuid,name,universe,address,footprint.</li><li>Use one-based universes 1-63999 and slots 1-512. Footprint is a contiguous slot count that must fit in one universe.</li><li>Provide a matching UUID or an explicit JSON map from field_id to MVR UUID. Fixture names are review hints.</li></ul>
 <p><strong>Local changes.</strong> Use a fresh lighting-check.sqlite path. Imports store local snapshots and receipts without editing either input or committing a handoff.</p>
 <pre><code>adp-lighting --store lighting-check.sqlite import-mvr --file venue-design.mvr --operation-id import-design</code></pre><pre><code>adp-lighting --store lighting-check.sqlite import-patch --file venue-patch.csv --operation-id import-patch</code></pre>
@@ -142,25 +142,25 @@ python examples/run_demo.py demo-output
 <p>The default workflow matches an MVR 1.6 single-break scene to a UTF-8 CSV by UUID or an explicit mapping. The CSV uses <code>field_id,uuid,name,universe,address,footprint</code>. Addresses are one-based DMX slots, and footprint counts contiguous slots. The demo writes a verified three-row <code>demo-output/handoff.csv</code>. The design layer and position are retained, and <code>front-02</code> moves from universe 1 slot 25 to slot 30.</p>
 <p>Open <code>demo-output/review-rejected.json</code>. CSV records 2 and 3 overlap at universe 1 slots 5–8. The validation command exits 0 with <code>ok: true</code> and <code>valid: false</code> in <code>receipts.json</code>. Commit only with <code>valid: true</code>. The rejected update leaves the earlier handoff intact.</p>
 <p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#reconcile-review-and-hand-off">command sequence</a> for your own files. Keep a single writer per state file and reuse operation IDs only for identical requests. The separate <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#read-a-grandma3-patch2pdf-csv-directly">Patch2PDF profile</a> requires explicit mapping and matching embedded GDTF type and mode. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/lighting/README.md#check-a-field-csv-against-gdtf">GDTF checking</a> is optional for the default CSV. Multipatch, multiple breaks, physical transforms and console control are outside scope.</p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/lighting-patch">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/lighting-patch/blob/bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Tagged package source</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/lighting">Source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a></p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/pymvr-lighting/">Match an MVR design to a handoff CSV by UUID with pymvr</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/mvr-dmx-patch/SKILL.md">Skill guide</a> or find repositories by task.
+<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/mvr-dmx-patch/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
 <details><summary>Check a copy from another directory</summary>
 <p>Compare the SHA-256 of the unmodified SKILL.md file with the
-<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/mvr-dmx-patch/SKILL.md">pinned source</a> at <code>skills-v0.1.4</code>.
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/mvr-dmx-patch/SKILL.md">pinned source</a> at <code>v0.1.0-alpha.10</code>.
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
-<pre><code>44e731dbab961eb93cbc838ea1e46327382de63da42877f234d2c089589e3eb6</code></pre></details>
+<pre><code>98ccc140b99769bc1ef5cd3137e7e4f47252907e9a2374ccf6bd4eb2c2e99bf9</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 dmx overlap
-gh skill preview agent-domain-platforms/lighting-patch mvr-dmx-patch@bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f</code></pre>
+gh skill preview agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@v0.1.0-alpha.10</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
-<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.4 --agent codex --scope project</code></pre>
+<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@v0.1.0-alpha.10 --agent codex --scope project</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>
-<h2 id="report">Optional local report</h2><p>For the <code>verify-csv</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py lighting --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>lighting</code> 0.1.0a2. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
+<h2 id="report">Optional local report</h2><p>For the <code>verify-csv</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py lighting --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>lighting</code> 0.1.0a3. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">

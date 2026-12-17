@@ -6,7 +6,7 @@
   "command_check": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/commands.json",
-    "index_sha256": "d4bb0484fd981f58344b3bba5629a81316a518d3cf95146c7685c86d23838b65",
+    "index_sha256": "ba6abb63e7bf810322459770986e70d1451540698b2080d1dd2f11e038d214d0",
     "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/check_commands.py",
     "sha256": "b51f0e67cdbd75f74e3b3dae9f08406400dc47b71dc361d40b40b03db4a5b5a9",
     "guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-commands-before-chaining-edits",
@@ -22,16 +22,16 @@
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "ed7367212ad4d9e3be7ecae8203ebb867ee78172c13d19eefb01fb0259e4ecff"
+    "sha256": "897960fd1f12e5a74fb021df5644718e81b7deb99995f0f61274a1cac8c30752"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/first-check.json",
-      "sha256": "d52a42e803f752ee3a3bc3254bcfc4d7d657ba5a99e534b7f8cfb623060ecda3"
+      "sha256": "b33e07543026b984698e9f00f0336bf995bd0701bf2137dff927e832d5ac4ae1"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/result.json",
-      "sha256": "ae5f5623d3bcb4f905fa084c99058d0a5e0aad8a01620317a7b3c71b43e32042"
+      "sha256": "37da4b4a07ec77cf797d6ee4de219bac3de9843e9ccaf0a1a9c7e42bf7bb36c2"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/scale/verification.json",
@@ -43,7 +43,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/first-check.json",
-      "sha256": "63fe450769c4a3dbfe024e93be4298086ec39ec4a9352fd146fe6657db005457"
+      "sha256": "1c055bb493c6c0c2eeb7cfe2b779b423fef13fcf3af175f04bb5ca212684985d"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/gdtf-footprint/verification.json",
@@ -51,11 +51,11 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/result.json",
-      "sha256": "965cf9454678976a5a31995fa45b9bfd6203cc80529d7b3f82fd62672f6321ab"
+      "sha256": "1aeaa850b65b192dbfd72dc8e628129148f821e39d8987e4260613fb1230eeda"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/first-check.json",
-      "sha256": "cd9d074011b09d639f8cd7d96944f8bdfa756be31322171c9ae08ac6b9118868"
+      "sha256": "0d7d3872e18b5e3b42b744579f0039bc74faabf6ac3cf77a51420527a6cb67fa"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/label-fit/verification.json",
@@ -63,7 +63,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/result.json",
-      "sha256": "edfea4c47fd34713b00dc781662c9a453c59933060e64506a1e978e3c79f3670"
+      "sha256": "ceee251a7268f3755686ca0599cd3de6c32da3a905132e38edbc3ab0af2edec0"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/card-overflow/verification.json",
@@ -75,27 +75,27 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/first-check.json",
-      "sha256": "02882b6bf1433a0e7346ff73575697b666f37879ee070c2fe35947a0fa68963e"
+      "sha256": "e963532afa3263f678192d5199dfb0341234d1a5b8319af2d6eff520291927f1"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/result.json",
-      "sha256": "4f90390f06b4bb04bb8f84719554a00f54e9741ae1edaa02c4739de5c49d50f8"
+      "sha256": "3439da148609479daf801b8d2c5ba4d22246c5008c8444130859c554c7f19c8f"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/first-check.json",
-      "sha256": "8be59222b50ab8861e53a8b9b1b7c9b547c2f73e7bf579632c9fa7c2fb79aa61"
+      "sha256": "1500ab5b5f1369e9fd9e71e06c425fe3219ba240331b17dac5e9f8504bb2c69c"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/fixed-center-panel/verification.json",
-      "sha256": "1673b605b3fdcc69b1aa3113f95baac8e7c9bdd6984c9ee0e443ca7919d99b15"
+      "sha256": "597827946ce8df9a9ae8ca0f7812a39b753df1c16d6bd632e91d2b77142a0fef"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/result.json",
-      "sha256": "e2aec81ce2c94053f4ab6cb1c5f994d0980c8194f82fd3e88bc3fa4f041a7bc6"
+      "sha256": "148a7b3b1fb4c1f681087552e692ac89d3c7213562a807e19ba194eefe9eaacc"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/first-check.json",
-      "sha256": "eda35ed0e893e573e54918aa12bf001ea2f0d22ca490b88851d45d2dd6543723"
+      "sha256": "03cfc2e618498eb5edd047d22a9a5fc6473350a76d5b5cf0855cebc9eedab0ee"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/material-limit/verification.json",
@@ -103,7 +103,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/result.json",
-      "sha256": "8e4a61b3d6b37707886b6896d647031714397620a933558e4eb845aa40436b77"
+      "sha256": "4c81bc382fe55d95b00c36b07662c829f5a88b8dd9f800682cd91894b2261544"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/cut-list/verification.json",
@@ -111,11 +111,11 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/first-check.json",
-      "sha256": "a2544c123f418d598157b75cd7544dae8ce73b33f3cf8ae2867b877b95180cdf"
+      "sha256": "1b62443d286d8e0874dbab6e95c9dc32a8d3508a450b891bd44b7fb1cb6f564c"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/result.json",
-      "sha256": "3eeb6419ca46d5b23f5d6a14862930e5c51e61eed277048ef11559b11fd0007e"
+      "sha256": "b3da5e96e2d34efa768138a700c3b60a5af42c8e80375c4ce70ad30e08a026b2"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/eight-shaft-72-ends.wif": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/bouts/eight-shaft-72-ends.wif",
@@ -131,11 +131,11 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/first-check.json",
-      "sha256": "3422d43e7e789328a4948dbaf7c3613dbc07ea6deeef7d5e9a3fc241788831ae"
+      "sha256": "55e1bb783b9685c920a4ccf503aaff4425d7070a44086ed71000bbcaa158a51a"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/preserve-wif/verification.json",
-      "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+      "sha256": "eaa1fb1aca8a4aa4959292c57799ed3814c81967b7fadcf3acad0137aff8bb76"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/eight-shaft-seam.wif": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/repeat/eight-shaft-seam.wif",
@@ -147,19 +147,19 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/result.json",
-      "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+      "sha256": "eaa1fb1aca8a4aa4959292c57799ed3814c81967b7fadcf3acad0137aff8bb76"
     }
   },
   "optional_feedback": {
     "local_report": {
       "guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md",
       "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/workflow_report.py",
-      "sha256": "3cb32089d4fb7426de2731b2bc5233941d8d3243abe492ef4ed8a9b34c6bea05",
+      "sha256": "419f4fa382f20448e1d30ad316b6834b0f4fcbc28b7985736642a1f38fa73404",
       "description": "Optional local self-report of one step or blocker. No upload or authentication.",
       "steps": {
         "publishing": {
           "operation": "validate",
-          "reference_version": "0.1.0a5",
+          "reference_version": "0.1.0a6",
           "describe_argv": [
             "python",
             "-I",
@@ -171,7 +171,7 @@
         },
         "weaving": {
           "operation": "verify",
-          "reference_version": "0.1.0a5",
+          "reference_version": "0.1.0a6",
           "describe_argv": [
             "python",
             "-I",
@@ -183,7 +183,7 @@
         },
         "garment": {
           "operation": "export",
-          "reference_version": "0.1.0-alpha.4",
+          "reference_version": "0.1.0-alpha.5",
           "describe_argv": [
             "python",
             "-I",
@@ -195,7 +195,7 @@
         },
         "packaging": {
           "operation": "validate",
-          "reference_version": "0.1.0a4",
+          "reference_version": "0.1.0a5",
           "describe_argv": [
             "python",
             "-I",
@@ -207,7 +207,7 @@
         },
         "stained-glass": {
           "operation": "validate",
-          "reference_version": "0.1.0a5",
+          "reference_version": "0.1.0a6",
           "describe_argv": [
             "python",
             "-I",
@@ -219,7 +219,7 @@
         },
         "quilting": {
           "operation": "verify-export",
-          "reference_version": "0.1.0a2",
+          "reference_version": "0.1.0a3",
           "describe_argv": [
             "python",
             "-I",
@@ -231,7 +231,7 @@
         },
         "subtitles": {
           "operation": "verify",
-          "reference_version": "0.1.0a3",
+          "reference_version": "0.1.0a4",
           "describe_argv": [
             "python",
             "-I",
@@ -243,7 +243,7 @@
         },
         "lighting": {
           "operation": "verify-csv",
-          "reference_version": "0.1.0a2",
+          "reference_version": "0.1.0a3",
           "describe_argv": [
             "python",
             "-I",
@@ -270,31 +270,31 @@
       "title": "Reflow a catalog table or edit two A4 product cards with Typst",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
       "description": "Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "license": "Apache-2.0",
       "cli": "adp-publishing",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/publishing/README.md",
-      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
+      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/capability.json",
       "release_assets": [
         {
-          "filename": "agent_domain_publishing-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl",
-          "sha256": "48f914fb0d67d93d9eedfe63fb5c0ea46a5f606903220bda1ccf2975b7fa332f",
-          "size_bytes": 60166
+          "filename": "agent_domain_publishing-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl",
+          "sha256": "0949657a113f0f126cb5f61335f9d1ae4625db94e6a6b10bf17b0e25d849afac",
+          "size_bytes": 62744
         },
         {
-          "filename": "agent_domain_publishing-0.1.0a5.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5.tar.gz",
-          "sha256": "e4992b03a5e47620e91f95765f34c7cc0d5bfd1500a675fe8edaa93f67efe4e2",
-          "size_bytes": 83170
+          "filename": "agent_domain_publishing-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6.tar.gz",
+          "sha256": "e80b8324df0d6326225172fc03beb88f9c3bc601f52c4f96ebde634798eb4f3d",
+          "size_bytes": 88474
         }
       ],
       "capability_argv": [
@@ -317,7 +317,7 @@
           "environment_variable": "ADP_FONT_DIR",
           "font": "Noto Sans KR",
           "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
-          "instructions": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md#install-locally"
+          "instructions": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md#install-locally"
         }
       ],
       "selection_hints": {
@@ -349,13 +349,13 @@
       },
       "optional_agent_skill": {
         "name": "pdf-product-cards",
-        "reference": "skills-v0.1.4",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/pdf-product-cards/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/pdf-product-cards/SKILL.md",
-        "sha256": "e5e44339a567a5b1fde5613281f6048b0864477d25ef5ae46477189d3dcbae34",
+        "reference": "v0.1.0-alpha.10",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/pdf-product-cards/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/pdf-product-cards/SKILL.md",
+        "sha256": "e2fe4b626d341d970daf8ae07ecdb73578b185df3d57b8a6e9a42fe304404935",
         "search": "gh skill search product-cards",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.4",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.4 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@v0.1.0-alpha.10",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@v0.1.0-alpha.10 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -376,43 +376,25 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/publishing-pdf",
-          "pdf-product-cards@2a173f21dbd8c04fc3a0a4540764f27fccdfd202"
+          "agent-domain-platforms/agent-domain-platforms",
+          "pdf-product-cards@v0.1.0-alpha.10"
         ],
         "installs": false
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "publishing",
-        "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-        "commit": "2a173f21dbd8c04fc3a0a4540764f27fccdfd202",
-        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/2a173f21dbd8c04fc3a0a4540764f27fccdfd202/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/publishing"
-        },
-        "description": "Generate a Typst PDF catalog with a fixed four-column A4 table or two product cards. Check text overflow and approved images. The CSV example keeps leading zeros in product IDs and prices and tracks rows across page breaks.",
-        "topics": [
-          "pdf",
-          "pdf-generation",
-          "publishing",
-          "catalog",
-          "typst",
-          "python",
-          "cli",
-          "agent-skills",
-          "agent-domain-platforms",
-          "typst-template"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/publishing",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       },
       "integration_example": {
         "title": "Typst product-card PDF workflow",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
         "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/typst-publishing",
         "mode": "package_workflow",
-        "cli_version": "0.1.0a5",
+        "cli_version": "0.1.0a6",
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/typst-publishing/run.py",
-        "script_sha256": "56c32ff0bbac133e473e57a60c5fc66a89737e07dc42b1634e3cf73432791d9c"
+        "script_sha256": "e7acdffb5bf2e91ba9f549453bb8ee948161aa33506d6941b4539ce49414e015"
       },
       "worked_example": {
         "question": "Where did the last catalog row go?",
@@ -424,23 +406,23 @@
         ],
         "files": {
           "before.pdf": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/publishing/sample/before.pdf",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/publishing/sample/before.pdf",
             "sha256": "bf78333b6ae357fe879b333c5c8c95898fe1503d3532d1f5a6b836c3b16f255e"
           },
           "after.pdf": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/publishing/sample/after.pdf",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/publishing/sample/after.pdf",
             "sha256": "5489db25600d5bc47ce05346e10a41455e8b6142c91ddb9686b9913629b25230"
           },
           "workflow-result.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/publishing/sample/workflow-result.json",
-            "sha256": "4f90390f06b4bb04bb8f84719554a00f54e9741ae1edaa02c4739de5c49d50f8"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/publishing/sample/workflow-result.json",
+            "sha256": "3439da148609479daf801b8d2c5ba4d22246c5008c8444130859c554c7f19c8f"
           }
         },
         "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/result.json",
         "input_kind": "synthetic",
-        "source_commit": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
-        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/publishing/README.md",
-        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+        "source_commit": "e7b12dcc9496752609e3db2779ab02f2b70bb840",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/publishing/README.md",
+        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
         "cwd": "extracted repository root",
         "local_source": null,
         "runner": "Python 3.12",
@@ -483,8 +465,8 @@
       },
       "first_check": {
         "domain": "publishing",
-        "version": "0.1.0a5",
-        "release_tag": "v0.1.0-alpha.9",
+        "version": "0.1.0a6",
+        "release_tag": "v0.1.0-alpha.10",
         "task": "Check whether your product rows fit a four-column A4 catalog and see which page each row lands on.",
         "inputs": [
           "Create catalog-table.request.json as UTF-8 JSON with operation_id set to preview-1, profile set to catalog-table-a4@1, and data copied from the fixture object.",
@@ -520,29 +502,29 @@
             "capabilities"
           ],
           "json_pointer": "/version",
-          "expected": "0.1.0a5",
+          "expected": "0.1.0a6",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/publishing/README.md",
-        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
+        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
         "release_install": {
-          "filename": "agent_domain_publishing-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl",
-          "sha256": "48f914fb0d67d93d9eedfe63fb5c0ea46a5f606903220bda1ccf2975b7fa332f",
-          "size_bytes": 60166,
-          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+          "filename": "agent_domain_publishing-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl",
+          "sha256": "0949657a113f0f126cb5f61335f9d1ae4625db94e6a6b10bf17b0e25d849afac",
+          "size_bytes": 62744,
+          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
           "local_argv": [
             "python",
             "-m",
             "pip",
             "install",
-            "./agent_domain_publishing-0.1.0a5-py3-none-any.whl"
+            "./agent_domain_publishing-0.1.0a6-py3-none-any.whl"
           ],
           "requires_verified_archive": true,
           "environment": "activated Python virtual environment"
         },
-        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/resources/table-example.json",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#your-files",
         "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
         "inspect": "After init returns ok=true, inspect pagination.page_count and pagination.row_pages. On ok=false, use error.code and error.path or the row_id and field in error.diagnostics to correct the JSON copy. Retry init with a fresh operation_id.",
@@ -606,7 +588,7 @@
               "mode": "wrap",
               "required": true,
               "note": "Create a new UTF-8 JSON object with operation_id set to preview-1 and profile set to catalog-table-a4@1. Put the entire fixture object under data to preserve schema_version 1, row order and the digit strings in price.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/resources/table-example.json",
               "sha256": "1d2d9c466dd38f492da4f3a8d535bd8c9c3a12f87acab55b59fc920146c028be"
             }
           ]
@@ -683,31 +665,31 @@
       "title": "Edit four- or eight-shaft WIF drafts and search for shorter floats",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
       "description": "Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "license": "Apache-2.0",
       "cli": "adp-weaving",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/weaving/README.md",
-      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
+      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/weaving/src/agent_domain_weaving/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/weaving/src/agent_domain_weaving/capability.json",
       "release_assets": [
         {
-          "filename": "agent_domain_weaving-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl",
-          "sha256": "8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0",
-          "size_bytes": 32657
+          "filename": "agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+          "sha256": "43ce6cdc061e7e65e34f60427ffa782124216fd2094678add501a419d939d3db",
+          "size_bytes": 36408
         },
         {
-          "filename": "agent_domain_weaving-0.1.0a5.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5.tar.gz",
-          "sha256": "83b95fb16701ce1750d49dc7e27cc953b3967658ca8699322719ebf77f01f619",
-          "size_bytes": 47812
+          "filename": "agent_domain_weaving-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6.tar.gz",
+          "sha256": "4dfad87a9ff50724e6361bc6ea304d6508a6d990bece5894a497e9128cda9a34",
+          "size_bytes": 55699
         }
       ],
       "capability_argv": [
@@ -755,13 +737,13 @@
       },
       "optional_agent_skill": {
         "name": "wif-weaving",
-        "reference": "skills-v0.1.4",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/wif-weaving/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/wif-weaving/SKILL.md",
-        "sha256": "17b8d9e0bd1f910496627ad8cd7c82c25a53c7a7f963661a94421f37622629e2",
+        "reference": "v0.1.0-alpha.10",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/wif-weaving/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/wif-weaving/SKILL.md",
+        "sha256": "e34a692fbeed299e1d18cc9cb866cb36336365413a78e354012a9f4298b43e04",
         "search": "gh skill search wif",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.4",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.4 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.10",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@v0.1.0-alpha.10 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -781,40 +763,23 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/weaving-wif",
-          "wif-weaving@97cc8458ee69aa2137191ced3ed0698998692f20"
+          "agent-domain-platforms/agent-domain-platforms",
+          "wif-weaving@v0.1.0-alpha.10"
         ],
         "installs": false
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "weaving",
-        "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "97cc8458ee69aa2137191ced3ed0698998692f20",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/97cc8458ee69aa2137191ced3ed0698998692f20/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/weaving"
-        },
-        "description": "Edit threading and treadling in four- or eight-shaft WIF weaving drafts. Preserve metadata and colors, inspect the drawdown, and check for long floats across a repeat boundary. Use the Python CLI to search for treadling changes within a float limit.",
-        "topics": [
-          "weaving",
-          "wif",
-          "drawdown",
-          "textiles",
-          "python",
-          "cli",
-          "agent-skills",
-          "agent-domain-platforms",
-          "weaving-drafts"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/weaving",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       },
       "integration_example": {
         "title": "WIF interoperability example",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
         "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/wif-interoperability",
         "mode": "package_workflow",
-        "cli_version": "0.1.0a5",
+        "cli_version": "0.1.0a6",
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/wif-interoperability/check.py",
         "script_sha256": "dd7326f774ab2a0bb130002803d7e706a71200eb84dcfb4ea6ac111e53d475e4"
       },
@@ -828,31 +793,31 @@
         ],
         "files": {
           "edited.wif": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/weaving/sample/edited.wif",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/weaving/sample/edited.wif",
             "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
           },
           "float-check.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/weaving/sample/float-check.json",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/weaving/sample/float-check.json",
             "sha256": "f635b824d90228c9d5195291a35a255185205d5e5a63ffc825678b3dcc481e5a"
           },
           "byte-check.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/weaving/sample/byte-check.json",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/weaving/sample/byte-check.json",
             "sha256": "3bf93a40376af7502442837446c1f65fcb9fe967e2ac580e35d98df1e77aad7e"
           },
           "workflow-result.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/weaving/sample/workflow-result.json",
-            "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/weaving/sample/workflow-result.json",
+            "sha256": "eaa1fb1aca8a4aa4959292c57799ed3814c81967b7fadcf3acad0137aff8bb76"
           }
         },
         "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/result.json",
         "input_kind": "synthetic",
-        "source_commit": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
-        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/weaving/README.md",
-        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+        "source_commit": "e7b12dcc9496752609e3db2779ab02f2b70bb840",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/weaving/README.md",
+        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
         "cwd": "extracted repository root",
         "local_source": {
           "cwd": "extracted repository root",
-          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
           "python": "3.12",
           "run_argv": [
             "python",
@@ -937,8 +902,8 @@
       },
       "first_check": {
         "domain": "weaving",
-        "version": "0.1.0a5",
-        "release_tag": "v0.1.0-alpha.9",
+        "version": "0.1.0a6",
+        "release_tag": "v0.1.0-alpha.10",
         "task": "Check whether your WIF draft fits this tool and where floats exceed your chosen limit.",
         "inputs": [
           "A WIF 1.1 draft such as sampler-draft.wif in the weaving package folder. Substitute your filename in both input commands.",
@@ -994,29 +959,29 @@
             "capabilities"
           ],
           "json_pointer": "/result/version",
-          "expected": "0.1.0a5",
+          "expected": "0.1.0a6",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/weaving/README.md",
-        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
+        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
         "release_install": {
-          "filename": "agent_domain_weaving-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl",
-          "sha256": "8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0",
-          "size_bytes": 32657,
-          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+          "filename": "agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+          "sha256": "43ce6cdc061e7e65e34f60427ffa782124216fd2094678add501a419d939d3db",
+          "size_bytes": 36408,
+          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
           "local_argv": [
             "python",
             "-m",
             "pip",
             "install",
-            "./agent_domain_weaving-0.1.0a5-py3-none-any.whl"
+            "./agent_domain_weaving-0.1.0a6-py3-none-any.whl"
           ],
           "requires_verified_archive": true,
           "environment": "activated Python virtual environment"
         },
-        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/repeat-boundary.wif",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#your-files",
         "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
         "inspect": "Check result.profile after inspect and stop on error.code. Replace IMPORT_REF with import result.ref. Read verify result.data.passed even when ok is true. In result.data.violations, warp thread/start is end/pick and weft is pick/end, both zero-based. Read side and length in crossings. wraps crosses a repeat edge and unbound marks a float without a break.",
@@ -1024,7 +989,7 @@
         "limit": "Accepts 4 or 8 shafts and 1 to 8 treadles, with one shaft per warp end and one treadle per pick. Use a compatible editor for liftplans, multiple assignments, or other loom profiles. Check physical weaving and loom control separately.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
         "local_alternative": {
-          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
           "cwd": "packages/weaving",
           "replace_installed_cli_with": [
             "python",
@@ -1044,7 +1009,7 @@
             "--version"
           ],
           "version_pointer": "/result/version",
-          "expected": "0.1.0a5",
+          "expected": "0.1.0a6",
           "limitations": "Use a trusted source checkout."
         },
         "sample_inputs": {
@@ -1057,7 +1022,7 @@
               "mode": "copy",
               "required": true,
               "note": "Copy this synthetic four-shaft WIF 1.1 file byte for byte as sampler-draft.wif for inspect and import. Stop on a version mismatch or CLI error and replace IMPORT_REF with result.ref from the successful import before verify.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/weaving/examples/repeat-boundary.wif",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/repeat-boundary.wif",
               "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
             }
           ]
@@ -1072,7 +1037,7 @@
           "files": [
             {
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json",
-              "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+              "sha256": "eaa1fb1aca8a4aa4959292c57799ed3814c81967b7fadcf3acad0137aff8bb76"
             }
           ]
         },
@@ -1113,25 +1078,25 @@
       "title": "Check Sandy waistband height and export three skirt sizes",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/",
       "description": "Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
-      "version": "0.1.0-alpha.4",
+      "version": "0.1.0-alpha.5",
       "license": "Apache-2.0",
       "cli": "adp-garment",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/garment/README.md",
-      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
+      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
       "install_argv": [
         "npm",
         "install",
         "--no-audit",
         "--no-fund",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json",
       "release_assets": [
         {
-          "filename": "agent-domain-garment-0.1.0-alpha.4.tgz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
-          "sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
-          "size_bytes": 51172
+          "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
+          "sha256": "a086647fb7a1cefdea12c7665bf5b4c49da60b73ee85a74dce953dbe78a98ad5",
+          "size_bytes": 59790
         }
       ],
       "capability_argv": [
@@ -1190,13 +1155,13 @@
       },
       "optional_agent_skill": {
         "name": "freesewing-sandy-pattern",
-        "reference": "skills-v0.1.4",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/freesewing-sandy-pattern/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/freesewing-sandy-pattern/SKILL.md",
-        "sha256": "508698a2dd8663a2b485d1aab6e009bb5e0b163394f09f3b6a3a77805455edd8",
+        "reference": "v0.1.0-alpha.10",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/freesewing-sandy-pattern/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/freesewing-sandy-pattern/SKILL.md",
+        "sha256": "9fbdd151e41675159c8db094ffbd8fd7457084ecf30cf34e31972e1f7355372a",
         "search": "gh skill search sandy",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.4",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.4 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@v0.1.0-alpha.10",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@v0.1.0-alpha.10 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -1216,45 +1181,25 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/garment-patterns",
-          "freesewing-sandy-pattern@b1c67881d599ff9691936d5aee5a7d7a5913013c"
+          "agent-domain-platforms/agent-domain-platforms",
+          "freesewing-sandy-pattern@v0.1.0-alpha.10"
         ],
         "installs": false
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "garment",
-        "url": "https://github.com/agent-domain-platforms/garment-patterns",
-        "commit": "b1c67881d599ff9691936d5aee5a7d7a5913013c",
-        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/b1c67881d599ff9691936d5aee5a7d7a5913013c/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/garment"
-        },
-        "description": "Redraft a FreeSewing Sandy half-circle skirt pattern and export SVG. Check seam lengths at the waistband, adjust band height while keeping the same total length, and validate three sizes.",
-        "topics": [
-          "agent-domain-platforms",
-          "agent-skills",
-          "cli",
-          "freesewing",
-          "freesewing-sandy",
-          "garment-patterns",
-          "nodejs",
-          "parametric-design",
-          "patternmaking",
-          "sewing-pattern",
-          "sewing-patterns",
-          "svg"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/garment",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       },
       "integration_example": {
         "title": "FreeSewing Sandy pattern workflow",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
         "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/freesewing-sandy",
         "mode": "package_workflow",
-        "cli_version": "0.1.0-alpha.4",
+        "cli_version": "0.1.0-alpha.5",
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/run.mjs",
-        "script_sha256": "7065ff8a69ce8f075da2c80fd27144e90fde023c831955b3f15cb2667c135a92"
+        "script_sha256": "aa9e8f44f863347fed334ca1ad5f71c06905f5368a78a02097457b4e38cab4ac"
       },
       "worked_example": {
         "question": "Can a taller waistband keep the same skirt length?",
@@ -1266,39 +1211,39 @@
         ],
         "files": {
           "before/pattern.svg": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/sample/before/pattern.svg",
-            "sha256": "b242cd40dc89569a850241acf0986827402db7191283736ccec7ba3766df0ee9"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/sample/before/pattern.svg",
+            "sha256": "84a3e2eea3fcac1324ed8147934eba022e24a19c2efa2636ed75ff1254d6112e"
           },
           "before/pattern.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/sample/before/pattern.json",
-            "sha256": "b6d10266f8a575d39d4ab657b7e99b65ae47908a99130fe0b9d625a1ed001539"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/sample/before/pattern.json",
+            "sha256": "4bd81ee90874767c7932553e7641549f630f24d409ca2890835b61e071c508d0"
           },
           "before/manifest.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/sample/before/manifest.json",
-            "sha256": "441d5bea7f7a108cfc10c8e306372cf790bd4f364d155253af61d84db72dc255"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/sample/before/manifest.json",
+            "sha256": "74f2350886cd606f0755b92e1a102e845380689d3a5db83d8a9ae8d875f5b5a7"
           },
           "after/pattern.svg": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/sample/after/pattern.svg",
-            "sha256": "32b14f7e351b3681b6025d3ff6e439295402cfd6a827a7d6196ac722ac21b6f8"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/sample/after/pattern.svg",
+            "sha256": "17649008a370b048fb52cbe11c337f6a1aa4fd21697b0022e16243eab7f15e56"
           },
           "after/pattern.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/sample/after/pattern.json",
-            "sha256": "2eed1ad06b16cfeb0130e4126d7a55c1d918abe390153c4c173737d8f1d11305"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/sample/after/pattern.json",
+            "sha256": "8a4b841db803ac82ada2ebe5ff29d73b39be29798ee3f21272d2fe1938a36afb"
           },
           "after/manifest.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/sample/after/manifest.json",
-            "sha256": "fa54efae082afd2a377041d5c2adfd436b00d93a2f549dc5bc4cac89c5487816"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/sample/after/manifest.json",
+            "sha256": "38b98acdfd784cc20e173c4de89db64a8032e4a7339a233d195231b837a28420"
           },
           "workflow-result.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/sample/workflow-result.json",
-            "sha256": "ae5f5623d3bcb4f905fa084c99058d0a5e0aad8a01620317a7b3c71b43e32042"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/sample/workflow-result.json",
+            "sha256": "37da4b4a07ec77cf797d6ee4de219bac3de9843e9ccaf0a1a9c7e42bf7bb36c2"
           }
         },
         "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/result.json",
         "input_kind": "synthetic",
-        "source_commit": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
-        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/garment/README.md",
-        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+        "source_commit": "e7b12dcc9496752609e3db2779ab02f2b70bb840",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/README.md",
+        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
         "cwd": "extracted repository root",
         "local_source": null,
         "runner": "Python 3.12",
@@ -1341,8 +1286,8 @@
       },
       "first_check": {
         "domain": "garment",
-        "version": "0.1.0-alpha.4",
-        "release_tag": "v0.1.0-alpha.9",
+        "version": "0.1.0-alpha.5",
+        "release_tag": "v0.1.0-alpha.10",
         "task": "Start a Sandy half-circle skirt project with your own measurements and check the starting settings.",
         "inputs": [
           "Copy examples/sandy.json to my-sandy.json. Keep profile sandy-straight-v1 and unit mm.",
@@ -1392,29 +1337,29 @@
             "capability"
           ],
           "json_pointer": "/result/package/version",
-          "expected": "0.1.0-alpha.4",
+          "expected": "0.1.0-alpha.5",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/garment/README.md",
-        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
+        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
         "release_install": {
-          "filename": "agent-domain-garment-0.1.0-alpha.4.tgz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
-          "sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
-          "size_bytes": 51172,
-          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+          "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
+          "sha256": "a086647fb7a1cefdea12c7665bf5b4c49da60b73ee85a74dce953dbe78a98ad5",
+          "size_bytes": 59790,
+          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
           "local_argv": [
             "npm",
             "install",
             "--no-audit",
             "--no-fund",
-            "./agent-domain-garment-0.1.0-alpha.4.tgz"
+            "./agent-domain-garment-0.1.0-alpha.5.tgz"
           ],
           "requires_verified_archive": true,
           "environment": "consumer npm project"
         },
-        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/sandy.json",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files",
         "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
         "inspect": "Check ok=true, result.head_revision and result.settings to confirm the requested measurements and height. An absent height means automatic. On error, read error.code, correct the JSON, and initialize a fresh state path.",
@@ -1431,7 +1376,7 @@
               "mode": "copy",
               "required": true,
               "note": "In a checkout, copy examples/sandy.json. In a consumer npm project, copy node_modules/agent-domain-garment/examples/sandy.json instead. Run the offline npm commands in the project with the installed package.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/garment/examples/sandy.json",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/sandy.json",
               "sha256": "0c927f85c5a84797a07780a4e5808092a859e0adc6b69b5c9e4c9f650df7af8a"
             }
           ]
@@ -1466,31 +1411,31 @@
       "title": "Inspect EAN-13 quiet zones and generate two approved SKU labels",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
       "description": "Edit an approved SVG label and verify the rendered PDF. Decode EAN-13, measure barcode quiet zones and check the copy and barcode for two separate SKU variants.",
-      "version": "0.1.0a4",
+      "version": "0.1.0a5",
       "license": "Apache-2.0",
       "cli": "adp-packaging",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/packaging/README.md",
-      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
+      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/packaging/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json",
       "release_assets": [
         {
-          "filename": "agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-          "sha256": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478",
-          "size_bytes": 51596
+          "filename": "agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "sha256": "101c18c591f3921b8c31eeda20e4e078c4d39c6a662bf5943b92ef117481d7c2",
+          "size_bytes": 58602
         },
         {
-          "filename": "agent_domain_packaging-0.1.0a4.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4.tar.gz",
-          "sha256": "83ec8bfba519fc98a711aebe3c3df3dc7a3d3d49535de1a70dd28a8199af281b",
-          "size_bytes": 73762
+          "filename": "agent_domain_packaging-0.1.0a5.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz",
+          "sha256": "83892be72e27dba21324386df14d4a32159f0a51ce4ba23bbac5312397a8ea90",
+          "size_bytes": 84211
         }
       ],
       "capability_argv": [
@@ -1534,13 +1479,13 @@
       },
       "optional_agent_skill": {
         "name": "ean13-label-editing",
-        "reference": "skills-v0.1.4",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/ean13-label-editing/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/ean13-label-editing/SKILL.md",
-        "sha256": "1ea652ff670856e3c29003bcdb2c48de3e0b40e0e705c57c84a93f58984b52cf",
+        "reference": "v0.1.0-alpha.10",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/ean13-label-editing/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/ean13-label-editing/SKILL.md",
+        "sha256": "5123cda3b9f6747a64da10105c31dea01e3d54adf304f8344fba780a6f886ec8",
         "search": "gh skill search ean13",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.4",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.4 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@v0.1.0-alpha.10",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@v0.1.0-alpha.10 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -1561,43 +1506,23 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/packaging-labels",
-          "ean13-label-editing@eb75f3925732ce58da3abb319ecd4971195a408d"
+          "agent-domain-platforms/agent-domain-platforms",
+          "ean13-label-editing@v0.1.0-alpha.10"
         ],
         "installs": false
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "packaging",
-        "url": "https://github.com/agent-domain-platforms/packaging-labels",
-        "commit": "eb75f3925732ce58da3abb319ecd4971195a408d",
-        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/eb75f3925732ce58da3abb319ecd4971195a408d/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/packaging"
-        },
-        "description": "Edit SVG label copy and check text bounds, font size and barcode quiet zones in the PDF. A PyMuPDF and ZXing-C++ example verifies the rendered EAN-13 (EAN13) barcode. Compare two SKU variants with separate approvals.",
-        "topics": [
-          "packaging",
-          "svg",
-          "pdf",
-          "label-design",
-          "ean-13",
-          "barcode",
-          "python",
-          "cli",
-          "agent-skills",
-          "agent-domain-platforms",
-          "zxing-cpp",
-          "pymupdf"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/packaging",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       },
       "integration_example": {
         "title": "PyMuPDF and ZXing label readback",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
         "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pymupdf-zxing-label",
         "mode": "package_workflow",
-        "cli_version": "0.1.0a4",
+        "cli_version": "0.1.0a5",
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pymupdf-zxing-label/check.py",
         "script_sha256": "80c83279db5db5bdc1971e7c62f5f81882bab3b3b6d9129a8d6b2632bacda61e"
       },
@@ -1611,23 +1536,23 @@
         ],
         "files": {
           "clean.pdf": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/sample/clean.pdf",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/packaging/sample/clean.pdf",
             "sha256": "3840bf8d469eefee9fbb3c9b4fdc24ca0e5fe624c1238e97d1d92d62e3210cb8"
           },
           "blocked.pdf": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/sample/blocked.pdf",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/packaging/sample/blocked.pdf",
             "sha256": "fd2ed6f86937b3288ca37a01d05735b103f068446ab8b4cf85cb0a6cb6c2687f"
           },
           "workflow-result.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/sample/workflow-result.json",
-            "sha256": "edfea4c47fd34713b00dc781662c9a453c59933060e64506a1e978e3c79f3670"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/packaging/sample/workflow-result.json",
+            "sha256": "ceee251a7268f3755686ca0599cd3de6c32da3a905132e38edbc3ab0af2edec0"
           }
         },
         "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/result.json",
         "input_kind": "synthetic",
-        "source_commit": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
-        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/packaging/README.md",
-        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+        "source_commit": "e7b12dcc9496752609e3db2779ab02f2b70bb840",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/packaging/README.md",
+        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
         "cwd": "extracted repository root",
         "local_source": null,
         "runner": "Python 3.12",
@@ -1670,8 +1595,8 @@
       },
       "first_check": {
         "domain": "packaging",
-        "version": "0.1.0a4",
-        "release_tag": "v0.1.0-alpha.9",
+        "version": "0.1.0a5",
+        "release_tag": "v0.1.0-alpha.10",
         "task": "Open your editable label and see whether its wording and layout are ready for a barcode proof.",
         "inputs": [
           "Provide refill-label.svg as one self-contained editable label at 1 mm per viewBox unit, with an axis-aligned rounded rectangular cut path and simple Helvetica text with IDs.",
@@ -1710,29 +1635,29 @@
             "describe"
           ],
           "json_pointer": "/result/version",
-          "expected": "0.1.0a4",
+          "expected": "0.1.0a5",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/packaging/README.md",
-        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
+        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
         "release_install": {
-          "filename": "agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-          "sha256": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478",
-          "size_bytes": 51596,
-          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+          "filename": "agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "sha256": "101c18c591f3921b8c31eeda20e4e078c4d39c6a662bf5943b92ef117481d7c2",
+          "size_bytes": 58602,
+          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
           "local_argv": [
             "python",
             "-m",
             "pip",
             "install",
-            "./agent_domain_packaging-0.1.0a4-py3-none-any.whl"
+            "./agent_domain_packaging-0.1.0a5-py3-none-any.whl"
           ],
           "requires_verified_archive": true,
           "environment": "activated Python virtual environment"
         },
-        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/approval.json",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/approval.json",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files",
         "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
         "inspect": "An ok result with confirmation=imported means the source opened. Compare objects.copy_fields[].content_kind and text with approval_spec.copy[] by id and review objects.safe_bbox_mm. Missing fields or differing wording need review. Barcode data is decoded only after export and validate.",
@@ -1749,7 +1674,7 @@
               "mode": "copy",
               "required": true,
               "note": "Copy this editable 100 × 120 mm SVG unchanged as refill-label.svg. Keep its object IDs and use the matching synthetic ApprovalSpec.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/label.svg",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/label.svg",
               "sha256": "dedbde5006546000088198dd1817366d9f25722df78696d7f8ad12903e99f98b"
             },
             {
@@ -1758,7 +1683,7 @@
               "mode": "copy",
               "required": true,
               "note": "Copy this ApprovalSpec unchanged as refill-approval.json and pair it with examples/label.svg. Stop if the canvas or declared object IDs belong to a different label.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/packaging/examples/approval.json",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/approval.json",
               "sha256": "cee5c9bb2fe358804fc8f317d8de2d6461dc1749369da7c30a38121ce17299e7"
             }
           ]
@@ -1786,31 +1711,31 @@
       "title": "Inspect vector PDF paths and split rectangular stained-glass pieces",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/",
       "description": "Check a stained glass panel in millimetres, split rectangular pieces and verify SVG and DXF exports. Inspect straight paths, open ends and scale in vector PDF patterns.",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "license": "Apache-2.0",
       "cli": "adp-stained-glass",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/stained-glass/README.md",
-      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
+      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/stained-glass/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json",
       "release_assets": [
         {
-          "filename": "agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-          "sha256": "0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6",
-          "size_bytes": 53713
+          "filename": "agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "sha256": "69483dfee7f01f6459143bffdb4dd6d14660b227e63e15a6111d5898d7b2fa8b",
+          "size_bytes": 59643
         },
         {
-          "filename": "agent_domain_stained_glass-0.1.0a5.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5.tar.gz",
-          "sha256": "d9a90c05e4fb2dcceddbc8a1e28fdc843924bc9253141e902cce63717003dd44",
-          "size_bytes": 82756
+          "filename": "agent_domain_stained_glass-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz",
+          "sha256": "f36a2d7391b0bfe3289a3f6008521835b1c2eea9fd6c9d21873846e1e52b7946",
+          "size_bytes": 93509
         }
       ],
       "capability_argv": [
@@ -1855,13 +1780,13 @@
       },
       "optional_agent_skill": {
         "name": "stained-glass-panels",
-        "reference": "skills-v0.1.4",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/stained-glass-panels/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/stained-glass-panels/SKILL.md",
-        "sha256": "01adf646f6c9a5a996baa11facfcb9d7ca30b91a69a3d93044ca49bdc409bed7",
+        "reference": "v0.1.0-alpha.10",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/stained-glass-panels/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/stained-glass-panels/SKILL.md",
+        "sha256": "93ba4492aaa03a7b1a1a8bad00744578bd442ee59e5e568b292b04778dbb8a9f",
         "search": "gh skill search stained-glass",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.4",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.4 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@v0.1.0-alpha.10",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@v0.1.0-alpha.10 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -1882,40 +1807,23 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/stained-glass-design",
-          "stained-glass-panels@9ddcfc7db86d01a9669f689452f7dc0813aa80ce"
+          "agent-domain-platforms/agent-domain-platforms",
+          "stained-glass-panels@v0.1.0-alpha.10"
         ],
         "installs": false
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "stained-glass",
-        "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "9ddcfc7db86d01a9669f689452f7dc0813aa80ce",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/9ddcfc7db86d01a9669f689452f7dc0813aa80ce/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/stained-glass"
-        },
-        "description": "Use adp-stained-glass (agent-domain-stained-glass) to edit a two-piece stained glass panel in millimetres. Move a shared seam, check material area limits and export SVG and DXF. Verify DXF with ezdxf. Split rectangular pieces and inspect straight paths, open ends and scale in a vector PDF pattern.",
-        "topics": [
-          "stained-glass",
-          "svg",
-          "dxf",
-          "geometry",
-          "python",
-          "cli",
-          "agent-skills",
-          "agent-domain-platforms",
-          "ezdxf"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/stained-glass",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       },
       "integration_example": {
         "title": "ezdxf stained-glass readback",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
         "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/ezdxf-stained-glass",
         "mode": "package_workflow",
-        "cli_version": "0.1.0a5",
+        "cli_version": "0.1.0a6",
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/ezdxf-stained-glass/check.py",
         "script_sha256": "9e95aea09a82a51925bd579f38a0cbb77a66f635649033a40e30d39503e94631"
       },
@@ -1929,23 +1837,23 @@
         ],
         "files": {
           "panel.svg": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/stained-glass/sample/panel.svg",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/stained-glass/sample/panel.svg",
             "sha256": "efe96a2c0c98fadc46f61485818656b03e432081f3b5526f589c4fdc574ad097"
           },
           "panel.dxf": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/stained-glass/sample/panel.dxf",
-            "sha256": "bcef2e0f2aa61c403ae0c40be50313fa8a009208bae0c62da35207c410b56fe3"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/stained-glass/sample/panel.dxf",
+            "sha256": "fd94a1de2ca66521f969744bd5a8cff4111360024609c38ff8dadaa048d4730b"
           },
           "workflow-result.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/stained-glass/sample/workflow-result.json",
-            "sha256": "8e4a61b3d6b37707886b6896d647031714397620a933558e4eb845aa40436b77"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/stained-glass/sample/workflow-result.json",
+            "sha256": "4c81bc382fe55d95b00c36b07662c829f5a88b8dd9f800682cd91894b2261544"
           }
         },
         "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/result.json",
         "input_kind": "synthetic",
-        "source_commit": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
-        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/stained-glass/README.md",
-        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+        "source_commit": "e7b12dcc9496752609e3db2779ab02f2b70bb840",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/stained-glass/README.md",
+        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
         "cwd": "extracted repository root",
         "local_source": null,
         "runner": "Python 3.12",
@@ -1988,8 +1896,8 @@
       },
       "first_check": {
         "domain": "stained-glass",
-        "version": "0.1.0a5",
-        "release_tag": "v0.1.0-alpha.9",
+        "version": "0.1.0a6",
+        "release_tag": "v0.1.0-alpha.10",
         "task": "Check your glass-pattern PDF for straight outlines, open lines, and the intended dimensions.",
         "inputs": [
           "A local vector PDF and the page number, starting at 1.",
@@ -2053,29 +1961,29 @@
             "capabilities"
           ],
           "json_pointer": "/result/version",
-          "expected": "0.1.0a5",
+          "expected": "0.1.0a6",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/stained-glass/README.md",
-        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
+        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
         "release_install": {
-          "filename": "agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-          "sha256": "0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6",
-          "size_bytes": 53713,
-          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+          "filename": "agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "sha256": "69483dfee7f01f6459143bffdb4dd6d14660b227e63e15a6111d5898d7b2fa8b",
+          "size_bytes": 59643,
+          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
           "local_argv": [
             "python",
             "-m",
             "pip",
             "install",
-            "./agent_domain_stained_glass-0.1.0a5-py3-none-any.whl"
+            "./agent_domain_stained_glass-0.1.0a6-py3-none-any.whl"
           ],
           "requires_verified_archive": true,
           "environment": "activated Python virtual environment"
         },
-        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/pdf-preflight.py",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files",
         "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
         "inspect": "Confirm version 0.1.0a5 in the active environment. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
@@ -2092,7 +2000,7 @@
               "mode": "generate",
               "required": true,
               "note": "With approval, run the Python generator and its built-in check in the installed environment with a fresh directory argument. Copy the resulting straight-vector synthetic-panel.pdf as my-pattern.pdf for inspect-pdf.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/pdf-preflight.py",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/pdf-preflight.py",
               "sha256": "159fe825125ce8421bc2cae310ab9f2bd57706ebe04672c79dea6e9b67ddfff9"
             }
           ]
@@ -2120,31 +2028,31 @@
       "title": "Audit a quilt cutting list and fabric yardage by size",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/",
       "description": "Audit a quilt pattern by size. Check a cutting list, block counts and fabric yardage, resize one grid without changing the other size and review rows from a text PDF.",
-      "version": "0.1.0a2",
+      "version": "0.1.0a3",
       "license": "Apache-2.0",
       "cli": "adp-quilting",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/quilting/README.md",
-      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
+      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/quilting/src/adp_quilting/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/quilting/src/adp_quilting/capabilities.json",
       "release_assets": [
         {
-          "filename": "agent_domain_quilting-0.1.0a2-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl",
-          "sha256": "13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad",
-          "size_bytes": 24458
+          "filename": "agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+          "sha256": "43235383f10d045a1e9bf9b7187630679208aa1cd636c2178e9766633e4cce43",
+          "size_bytes": 30645
         },
         {
-          "filename": "agent_domain_quilting-0.1.0a2.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2.tar.gz",
-          "sha256": "720c62285b71757a32c961e354e5726f4cbe7c5a8e3b2f199d06e4ebe03c8a6a",
-          "size_bytes": 33889
+          "filename": "agent_domain_quilting-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3.tar.gz",
+          "sha256": "acc55cf680a75a79fa004d76760211ac6901731243befe5335c0e4899dd97d7e",
+          "size_bytes": 44554
         }
       ],
       "capability_argv": [
@@ -2190,13 +2098,13 @@
       },
       "optional_agent_skill": {
         "name": "quilt-cutting-list",
-        "reference": "skills-v0.1.4",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/quilt-cutting-list/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/quilt-cutting-list/SKILL.md",
-        "sha256": "cadfbd26b043c80ade1cff02d7b146467b297aebf6319d8544bc6ea62ac9e4c7",
+        "reference": "v0.1.0-alpha.10",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/quilt-cutting-list/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/quilt-cutting-list/SKILL.md",
+        "sha256": "cf5373b79214cd372fad957a0b444e860bc885ac0adf3fb10d895a24d160c946",
         "search": "gh skill search quilt-cutting-list",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.4",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.4 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms quilt-cutting-list@v0.1.0-alpha.10",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms quilt-cutting-list@v0.1.0-alpha.10 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -2216,35 +2124,16 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/quilting-patterns",
-          "quilt-cutting-list@4130da8e569b4fa1b17f20ec3f6346f59762713d"
+          "agent-domain-platforms/agent-domain-platforms",
+          "quilt-cutting-list@v0.1.0-alpha.10"
         ],
         "installs": false
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "quilting",
-        "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-        "commit": "4130da8e569b4fa1b17f20ec3f6346f59762713d",
-        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/4130da8e569b4fa1b17f20ec3f6346f59762713d/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/quilting"
-        },
-        "description": "Quilt yardage calculator for estimating fabric requirements from a rectangular grid with a fixed center panel. Resize one pattern size independently and check the cutting list, block counts and purchases. Review cutting rows from a text PDF. The Excel example checks saved cuts with openpyxl.",
-        "topics": [
-          "agent-domain-platforms",
-          "agent-skills",
-          "cli",
-          "fabric",
-          "patchwork",
-          "python",
-          "quilt",
-          "quilt-patterns",
-          "quilting",
-          "sewing",
-          "yardage"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/quilting",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       },
       "integration_example": {
         "title": "Read a quilt cutting list back from Excel with openpyxl",
@@ -2265,39 +2154,39 @@
         ],
         "files": {
           "audit-original.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/quilting/sample/audit-original.json",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/sample/audit-original.json",
             "sha256": "0a16af049dcb89edec4a52c3d98648e3f71b8b2726ee059170cc828139f660a5"
           },
           "audit-wrong-yardage.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/quilting/sample/audit-wrong-yardage.json",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/sample/audit-wrong-yardage.json",
             "sha256": "3d423f6e39dd1087cbaadcb85c1fa011507cfde5b4df484c301761d8d133cab6"
           },
           "candidate.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/quilting/sample/candidate.json",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/sample/candidate.json",
             "sha256": "1ce09046430c5c67c5ecd0595db7e13c5fc8a89a91139e3fd36f029c3f4d044d"
           },
           "kit.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/quilting/sample/kit.json",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/sample/kit.json",
             "sha256": "91973f919b8bfd087fd69065b6aeebfb77f1e120250d4f2198d91e9a815b4dc2"
           },
           "verified-kit.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/quilting/sample/verified-kit.json",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/sample/verified-kit.json",
             "sha256": "f4f404014aeb624fa572cfff934f1854f333137f017b50544ba569fd6495ed15"
           },
           "workflow-result.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/quilting/sample/workflow-result.json",
-            "sha256": "e2aec81ce2c94053f4ab6cb1c5f994d0980c8194f82fd3e88bc3fa4f041a7bc6"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/sample/workflow-result.json",
+            "sha256": "148a7b3b1fb4c1f681087552e692ac89d3c7213562a807e19ba194eefe9eaacc"
           }
         },
         "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/result.json",
         "input_kind": "synthetic",
-        "source_commit": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
-        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/quilting/README.md",
-        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+        "source_commit": "e7b12dcc9496752609e3db2779ab02f2b70bb840",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/README.md",
+        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
         "cwd": "extracted repository root",
         "local_source": {
           "cwd": "extracted repository root",
-          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
           "python": "3.12",
           "run_argv": [
             "python",
@@ -2382,8 +2271,8 @@
       },
       "first_check": {
         "domain": "quilting",
-        "version": "0.1.0a2",
-        "release_tag": "v0.1.0-alpha.9",
+        "version": "0.1.0a3",
+        "release_tag": "v0.1.0-alpha.10",
         "task": "Check whether the piece counts, cut lengths, and fabric you plan to buy are right for each quilt size.",
         "inputs": [
           "quilt-pattern.json with two named sizes, their block grids, a fixed rectangular center panel, and separate assembly, cutting, and fabric purchase tables.",
@@ -2416,29 +2305,29 @@
             "capabilities"
           ],
           "json_pointer": "/version",
-          "expected": "0.1.0a2",
+          "expected": "0.1.0a3",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/quilting/README.md",
-        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
+        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
         "release_install": {
-          "filename": "agent_domain_quilting-0.1.0a2-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl",
-          "sha256": "13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad",
-          "size_bytes": 24458,
-          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+          "filename": "agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+          "sha256": "43235383f10d045a1e9bf9b7187630679208aa1cd636c2178e9766633e4cce43",
+          "size_bytes": 30645,
+          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
           "local_argv": [
             "python",
             "-m",
             "pip",
             "install",
-            "./agent_domain_quilting-0.1.0a2-py3-none-any.whl"
+            "./agent_domain_quilting-0.1.0a3-py3-none-any.whl"
           ],
           "requires_verified_archive": true,
           "environment": "activated Python virtual environment"
         },
-        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/examples/valid-original.json",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#your-files",
         "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
         "inspect": "Exit 0 means the audit ran. A passing audit has valid=true. If false, compare findings[].path, observed, and expected, then correct the source and rerun. In PDF review, use requires_review, rows[].status, rows[].source, and missing_rows to resolve mismatched or held rows before transcribing.",
@@ -2446,7 +2335,7 @@
         "limit": "The JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
         "local_alternative": {
-          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
           "cwd": "packages/quilting",
           "replace_installed_cli_with": [
             "python",
@@ -2466,7 +2355,7 @@
             "--version"
           ],
           "version_pointer": "/result/version",
-          "expected": "0.1.0a2",
+          "expected": "0.1.0a3",
           "limitations": "Trusted source checkout only. Skip review-pdf for this route."
         },
         "sample_inputs": {
@@ -2479,7 +2368,7 @@
               "mode": "copy",
               "required": true,
               "note": "Copy this two-size pattern byte for byte. Its dimensions are integer eighth-inches, and it serves as the reference for both commands.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/valid-original.json",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/examples/valid-original.json",
               "sha256": "994792d4fa5a7b5b2c344a9ae8ac1cc7f9aa5711cb8db93797d8fbc65efc1764"
             },
             {
@@ -2488,7 +2377,7 @@
               "mode": "copy",
               "required": false,
               "note": "Copy this upright text PDF only for the optional PDF review. It uses inch labels and explicit size IDs, and requires the installed quilting CLI with the PDF extra (.[pdf]).",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/quilting/examples/cuts-pipe.pdf",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/examples/cuts-pipe.pdf",
               "sha256": "423684bb6add7547c910c368504f1836973e365938f1e61182da94429aaf6cc1"
             }
           ]
@@ -2503,7 +2392,7 @@
           "files": [
             {
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json",
-              "sha256": "1673b605b3fdcc69b1aa3113f95baac8e7c9bdd6984c9ee0e443ca7919d99b15"
+              "sha256": "597827946ce8df9a9ae8ca0f7812a39b753df1c16d6bd632e91d2b77142a0fef"
             }
           ],
           "reproduce": {
@@ -2531,31 +2420,31 @@
       "title": "Retime Korean and English SRT subtitles after video cuts",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
       "description": "Retime Korean and English SRT subtitles after multiple video cuts. Review cues crossing deleted intervals, import single-source 25 fps CMX 3600 EDL files and diagnose timing drift.",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "license": "Apache-2.0",
       "cli": "adp-subtitles",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/subtitles/README.md",
-      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md",
+      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
       "release_assets": [
         {
-          "filename": "agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
-          "sha256": "83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82",
-          "size_bytes": 26144
+          "filename": "agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "sha256": "413345ca5c5776ec581e50c7d371736a166f97b2f65a9aa5a40ee9f2cf582d63",
+          "size_bytes": 29120
         },
         {
-          "filename": "agent_domain_subtitles-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3.tar.gz",
-          "sha256": "801327bb3b55f17163aac5e475f22496e014ed57bceea708d2219428d833833e",
-          "size_bytes": 34189
+          "filename": "agent_domain_subtitles-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4.tar.gz",
+          "sha256": "29e1c18bd5b404f975cb38a4f222c8c7e7286b1e09605ffcc5c5ed9700fb3e67",
+          "size_bytes": 40428
         }
       ],
       "capability_argv": [
@@ -2601,13 +2490,13 @@
       },
       "optional_agent_skill": {
         "name": "retime-srt-cuts",
-        "reference": "skills-v0.1.4",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/retime-srt-cuts/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/retime-srt-cuts/SKILL.md",
-        "sha256": "2077952ec0e605f1378aedd8df2bc17ef3b18ab0c9dfa1c0220bdfb4d4dd9123",
+        "reference": "v0.1.0-alpha.10",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/retime-srt-cuts/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/retime-srt-cuts/SKILL.md",
+        "sha256": "e0bcf02076c15c9af17b19e6ac018d09703c59ca14eb5fd3c6cec8a3f059a76c",
         "search": "gh skill search retime-srt-cuts",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.4",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.4 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms retime-srt-cuts@v0.1.0-alpha.10",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms retime-srt-cuts@v0.1.0-alpha.10 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -2628,46 +2517,23 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/subtitles-recut",
-          "retime-srt-cuts@16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58"
+          "agent-domain-platforms/agent-domain-platforms",
+          "retime-srt-cuts@v0.1.0-alpha.10"
         ],
         "installs": false
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "subtitles",
-        "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-        "commit": "16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58",
-        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/subtitles"
-        },
-        "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks cue timing and drift.",
-        "topics": [
-          "agent-domain-platforms",
-          "agent-skills",
-          "captions",
-          "cli",
-          "edl",
-          "pysubs2",
-          "python",
-          "retiming",
-          "srt",
-          "srt-editor",
-          "subrip",
-          "subtitle-editor",
-          "subtitle-sync",
-          "subtitles",
-          "video-editing"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/subtitles",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       },
       "integration_example": {
         "title": "pysubs2 bilingual SRT readback",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
         "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pysubs2-subtitles",
         "mode": "package_workflow",
-        "cli_version": "0.1.0a3",
+        "cli_version": "0.1.0a4",
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pysubs2-subtitles/check.py",
         "script_sha256": "9291442733cb619f5dca01fc1bc34aa048bee2b7d8fcd1e42d0587a1feb25886"
       },
@@ -2681,23 +2547,23 @@
         ],
         "files": {
           "recut.zip": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/sample/recut.zip",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/subtitles/sample/recut.zip",
             "sha256": "1f41c9e34713c0a82758f2643eafd7175b606dbfb2604f92ba1ab72039f8ccf7"
           },
           "workflow-result.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/sample/workflow-result.json",
-            "sha256": "3eeb6419ca46d5b23f5d6a14862930e5c51e61eed277048ef11559b11fd0007e"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/subtitles/sample/workflow-result.json",
+            "sha256": "b3da5e96e2d34efa768138a700c3b60a5af42c8e80375c4ce70ad30e08a026b2"
           }
         },
         "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/result.json",
         "input_kind": "synthetic",
-        "source_commit": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
-        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/README.md",
-        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+        "source_commit": "e7b12dcc9496752609e3db2779ab02f2b70bb840",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/subtitles/README.md",
+        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
         "cwd": "extracted repository root",
         "local_source": {
           "cwd": "extracted repository root",
-          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
           "python": "3.12",
           "run_argv": [
             "python",
@@ -2782,8 +2648,8 @@
       },
       "first_check": {
         "domain": "subtitles",
-        "version": "0.1.0a3",
-        "release_tag": "v0.1.0-alpha.9",
+        "version": "0.1.0a4",
+        "release_tag": "v0.1.0-alpha.10",
         "task": "Check which Korean and English subtitles cross the cuts before retiming both tracks for an edited video.",
         "inputs": [
           "Provide interview.ko.srt and interview.en.srt as two UTF-8 subtitle tracks for the same original video, with independent cue numbers and line breaks.",
@@ -2826,29 +2692,29 @@
             "capabilities"
           ],
           "json_pointer": "/result/version",
-          "expected": "0.1.0a3",
+          "expected": "0.1.0a4",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/subtitles/README.md",
-        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md",
+        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md",
         "release_install": {
-          "filename": "agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
-          "sha256": "83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82",
-          "size_bytes": 26144,
-          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+          "filename": "agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "sha256": "413345ca5c5776ec581e50c7d371736a166f97b2f65a9aa5a40ee9f2cf582d63",
+          "size_bytes": 29120,
+          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
           "local_argv": [
             "python",
             "-m",
             "pip",
             "install",
-            "./agent_domain_subtitles-0.1.0a3-py3-none-any.whl"
+            "./agent_domain_subtitles-0.1.0a4-py3-none-any.whl"
           ],
           "requires_verified_archive": true,
           "environment": "activated Python virtual environment"
         },
-        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/examples/cuts.json",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files",
         "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
         "inspect": "If ok is true, inspect result.rows for source and proposed times and result.pending for boundary cue IDs. Review each pending cue before choosing keep or drop. If ok is false, read error.code and correct the inputs. Status should report result.current_revision as null for this fresh review.",
@@ -2856,7 +2722,7 @@
         "limit": "Use known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
         "local_alternative": {
-          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
           "cwd": "packages/subtitles",
           "replace_installed_cli_with": [
             "python",
@@ -2876,7 +2742,7 @@
             "--version"
           ],
           "version_pointer": "/result/version",
-          "expected": "0.1.0a3",
+          "expected": "0.1.0a4",
           "limitations": "Use a trusted source checkout."
         },
         "sample_inputs": {
@@ -2889,7 +2755,7 @@
               "mode": "copy",
               "required": true,
               "note": "Copy the Korean UTF-8 SRT byte for byte for --ko. Use its original video clock and preserve its own cue numbering and line breaks.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/ko.srt",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/examples/ko.srt",
               "sha256": "a5135e4bf04b7909db607b954dbd30aa336f14c2a886f1609603b3ed4f877243"
             },
             {
@@ -2898,7 +2764,7 @@
               "mode": "copy",
               "required": true,
               "note": "Copy the English UTF-8 SRT byte for byte for --en. The video clock must match the Korean track. Cue counts and cue boundaries may differ.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/en.srt",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/examples/en.srt",
               "sha256": "2605daf4aa139e88cee163c5c0f6618479132501a8d624e658fdaeca02c38641"
             },
             {
@@ -2907,7 +2773,7 @@
               "mode": "copy",
               "required": true,
               "note": "Copy the deletion list byte for byte for --cuts. Its sorted, non-overlapping intervals use original-video milliseconds, with the start included and the end excluded.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/examples/cuts.json",
               "sha256": "6b9dd99fa0a5e3a969fb07ae9631a9a94565b6f950852fb0c1d6e72a3156a71e"
             }
           ]
@@ -2935,31 +2801,31 @@
       "title": "Compare an MVR lighting design with a DMX patch CSV",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
       "description": "Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
-      "version": "0.1.0a2",
+      "version": "0.1.0a3",
       "license": "Apache-2.0",
       "cli": "adp-lighting",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/lighting/README.md",
-      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
+      "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
       "install_argv": [
         "python",
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl"
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/lighting/src/adp_lighting/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/lighting/src/adp_lighting/capabilities.json",
       "release_assets": [
         {
-          "filename": "agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-          "sha256": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0",
-          "size_bytes": 27473
+          "filename": "agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "sha256": "128319e0ca88c689f883e87d752ffcd48ed41bd9a6a0832b9366c12f9e708be2",
+          "size_bytes": 32770
         },
         {
-          "filename": "agent_domain_lighting-0.1.0a2.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2.tar.gz",
-          "sha256": "3b73ed356b769dbfe604321672a932dc5b7f18dd2173d7e6957a61176214f272",
-          "size_bytes": 39031
+          "filename": "agent_domain_lighting-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3.tar.gz",
+          "sha256": "8bf284e9f5eee9c9bba32eb602d07e5aa58a481804f221ea2b755446ab974973",
+          "size_bytes": 47455
         }
       ],
       "capability_argv": [
@@ -3004,13 +2870,13 @@
       },
       "optional_agent_skill": {
         "name": "mvr-dmx-patch",
-        "reference": "skills-v0.1.4",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/mvr-dmx-patch/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/mvr-dmx-patch/SKILL.md",
-        "sha256": "44e731dbab961eb93cbc838ea1e46327382de63da42877f234d2c089589e3eb6",
+        "reference": "v0.1.0-alpha.10",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/mvr-dmx-patch/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/mvr-dmx-patch/SKILL.md",
+        "sha256": "98ccc140b99769bc1ef5cd3137e7e4f47252907e9a2374ccf6bd4eb2c2e99bf9",
         "search": "gh skill search mvr-dmx-patch",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.4",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.4 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@v0.1.0-alpha.10",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@v0.1.0-alpha.10 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -3030,37 +2896,16 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/lighting-patch",
-          "mvr-dmx-patch@bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f"
+          "agent-domain-platforms/agent-domain-platforms",
+          "mvr-dmx-patch@v0.1.0-alpha.10"
         ],
         "installs": false
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "lighting",
-        "url": "https://github.com/agent-domain-platforms/lighting-patch",
-        "commit": "bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f",
-        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/lighting"
-        },
-        "description": "Detect DMX overlap and address collisions. Compare an MVR lighting design with a patch CSV offline, read grandMA3 Patch2PDF and check single-break GDTF footprints. Match fixtures by UUID or explicit mapping. The pymvr example checks a saved CSV by UUID.",
-        "topics": [
-          "agent-domain-platforms",
-          "agent-skills",
-          "cli",
-          "csv",
-          "dmx",
-          "dmx512",
-          "fixtures",
-          "gdtf",
-          "lighting",
-          "lighting-design",
-          "mvr",
-          "python",
-          "stage-lighting"
-        ]
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/lighting",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       },
       "integration_example": {
         "title": "Match an MVR design to a handoff CSV by UUID with pymvr",
@@ -3081,31 +2926,31 @@
         ],
         "files": {
           "handoff.csv": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/lighting/sample/handoff.csv",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/lighting/sample/handoff.csv",
             "sha256": "3d9a64f53c90680416db54f44860e65992573f31befff64fa3900b36348553c1"
           },
           "review-ok.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/lighting/sample/review-ok.json",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/lighting/sample/review-ok.json",
             "sha256": "d3446370a3e4ded9a3be243fd38517d61d78a2369afbef7ca2aa4a1681b089fa"
           },
           "review-rejected.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/lighting/sample/review-rejected.json",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/lighting/sample/review-rejected.json",
             "sha256": "c56105f6a989c22061a0614a4bed0e2de794d65ed4f0f9a909b4534407fe2509"
           },
           "workflow-result.json": {
-            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/lighting/sample/workflow-result.json",
-            "sha256": "965cf9454678976a5a31995fa45b9bfd6203cc80529d7b3f82fd62672f6321ab"
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/lighting/sample/workflow-result.json",
+            "sha256": "1aeaa850b65b192dbfd72dc8e628129148f821e39d8987e4260613fb1230eeda"
           }
         },
         "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/result.json",
         "input_kind": "synthetic",
-        "source_commit": "49b4cd13403150aca9add0789d34ffb72c9a55a0",
-        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/lighting/README.md",
-        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+        "source_commit": "e7b12dcc9496752609e3db2779ab02f2b70bb840",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/lighting/README.md",
+        "checkout_zip": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
         "cwd": "extracted repository root",
         "local_source": {
           "cwd": "extracted repository root",
-          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
           "python": "3.12",
           "run_argv": [
             "python",
@@ -3190,8 +3035,8 @@
       },
       "first_check": {
         "domain": "lighting",
-        "version": "0.1.0a2",
-        "release_tag": "v0.1.0-alpha.9",
+        "version": "0.1.0a3",
+        "release_tag": "v0.1.0-alpha.10",
         "task": "Compare a lighting design with the venue's DMX patch and flag fixture mismatches or address overlaps before handoff.",
         "inputs": [
           "Use venue-design.mvr for an MVR 1.6 design with single-break fixtures.",
@@ -3233,29 +3078,29 @@
             "capabilities"
           ],
           "json_pointer": "/version",
-          "expected": "0.1.0a2",
+          "expected": "0.1.0a3",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/lighting/README.md",
-        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
+        "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
         "release_install": {
-          "filename": "agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-          "sha256": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0",
-          "size_bytes": 27473,
-          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+          "filename": "agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "sha256": "128319e0ca88c689f883e87d752ffcd48ed41bd9a6a0832b9366c12f9e708be2",
+          "size_bytes": 32770,
+          "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+          "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
           "local_argv": [
             "python",
             "-m",
             "pip",
             "install",
-            "./agent_domain_lighting-0.1.0a2-py3-none-any.whl"
+            "./agent_domain_lighting-0.1.0a3-py3-none-any.whl"
           ],
           "requires_verified_archive": true,
           "environment": "activated Python virtual environment"
         },
-        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv",
+        "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/field-ok.csv",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#your-files",
         "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
         "inspect": "Each import returns ok and a revision. Pass both revisions to propose, with --mapping if needed, then validate the candidate. An import can succeed even when addresses overlap. Use valid to decide whether to proceed. If valid is false, export-review and write-artifact expose report.issues without committing.",
@@ -3263,7 +3108,7 @@
         "limit": "This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
         "local_alternative": {
-          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip",
+          "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
           "cwd": "packages/lighting",
           "replace_installed_cli_with": [
             "python",
@@ -3283,7 +3128,7 @@
             "--version"
           ],
           "version_pointer": "/result/version",
-          "expected": "0.1.0a2",
+          "expected": "0.1.0a3",
           "limitations": "Use a trusted source checkout."
         },
         "sample_inputs": {
@@ -3296,7 +3141,7 @@
               "mode": "copy",
               "required": true,
               "note": "Copy the MVR 1.6 archive unchanged for import-mvr. It supplies the fixture UUIDs and design locations.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/design.mvr",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/design.mvr",
               "sha256": "7ee9117921cda908e51b6e2e854dc054c3f2c2581591f362cce3d4941a850774"
             },
             {
@@ -3305,7 +3150,7 @@
               "mode": "copy",
               "required": true,
               "note": "Copy the UTF-8 field CSV unchanged for import-patch. The address and footprint are measured in DMX slots within one universe.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/field-ok.csv",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/field-ok.csv",
               "sha256": "a7b484721280ac9c23d475b86b46275bc58f933769670cd90bc41e59f7e10163"
             },
             {
@@ -3314,7 +3159,7 @@
               "mode": "copy",
               "required": true,
               "note": "Keep the map for propose --mapping fixture-map.json after both imports. The sample's front-02 row has no UUID. Stop if a row cannot be matched to a unique MVR UUID.",
-              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/lighting/examples/mapping.json",
+              "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/examples/mapping.json",
               "sha256": "f99629a832a91a20f47938490d80393d2a275bbbb4219bae6c895cb5af7f3461"
             }
           ]
@@ -3343,7 +3188,7 @@
       "title": "Insert a validated A4 catalog edition into Typst",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
       "slug": "typst-publishing",
-      "scope": "Runs the package CLI 0.1.0a5",
+      "scope": "Runs the package CLI 0.1.0a6",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/typst-publishing.md"
     },
     {
@@ -3351,7 +3196,7 @@
       "title": "Exchange four-shaft WIF with Weave Generator",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
       "slug": "wif-interoperability",
-      "scope": "Runs the package CLI 0.1.0a5",
+      "scope": "Runs the package CLI 0.1.0a6",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/wif-interoperability.md"
     },
     {
@@ -3359,7 +3204,7 @@
       "title": "Redraft a validated Sandy revision with FreeSewing",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
       "slug": "freesewing-sandy",
-      "scope": "Runs the package CLI 0.1.0-alpha.4",
+      "scope": "Runs the package CLI 0.1.0-alpha.5",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/freesewing-sandy.md"
     },
     {
@@ -3367,7 +3212,7 @@
       "title": "Read a checked label PDF with PyMuPDF and ZXing-C++",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
       "slug": "pymupdf-zxing-label",
-      "scope": "Runs the package CLI 0.1.0a4",
+      "scope": "Runs the package CLI 0.1.0a5",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/pymupdf-zxing-label.md"
     },
     {
@@ -3375,7 +3220,7 @@
       "title": "Read a stained-glass DXF with ezdxf",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
       "slug": "ezdxf-stained-glass",
-      "scope": "Runs the package CLI 0.1.0a5",
+      "scope": "Runs the package CLI 0.1.0a6",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/ezdxf-stained-glass.md"
     },
     {
@@ -3391,7 +3236,7 @@
       "title": "Check Korean and English SRT timings with pysubs2 after a recut",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
       "slug": "pysubs2-subtitles",
-      "scope": "Runs the package CLI 0.1.0a3",
+      "scope": "Runs the package CLI 0.1.0a4",
       "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/pysubs2-subtitles.md"
     },
     {

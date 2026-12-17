@@ -14,10 +14,10 @@
   "name": "agent-domain-subtitles",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
   "description": "Experimental alpha. Retime Korean and English SRT subtitles after multiple video cuts. Review cues crossing deleted intervals, import single-source 25 fps CMX 3600 EDL files and diagnose timing drift.",
-  "softwareVersion": "0.1.0a3",
+  "softwareVersion": "0.1.0a4",
   "applicationCategory": "DeveloperApplication",
-  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/README.md",
+  "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/subtitles/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,10 +48,10 @@
 <div><dt>Before</dt><dd>Four cuts leave six cues to review across two SRT tracks</dd></div>
 <div><dt>After</dt><dd>After those decisions the Korean cue at 9.000 s starts at 5.800 s</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/sample/workflow-result.json">workflow-result.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/sample/recut.zip">recut.zip</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/subtitles/sample/workflow-result.json">workflow-result.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/subtitles/sample/recut.zip">recut.zip</a> <a href="result.json">Checked result (JSON)</a></p>
 <details class="local-example">
 <summary>Run offline with Python 3.12</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested source ZIP</a>. From its root, use a fresh output folder.
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested source ZIP</a>. From its root, use a fresh output folder.
 These commands run the bundled example directly from local source and recheck the outputs.</p>
 <pre><code>python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
 python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles</code></pre>
@@ -59,8 +59,8 @@ python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles</code><
 The receipt identifies the source as <code>local-checkout</code>.</p>
 </details>
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/49b4cd13403150aca9add0789d34ffb72c9a55a0/examples/verified/subtitles/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/subtitles/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py subtitles --plan
 python tools/try_workflow.py subtitles --out trial-subtitles
 python tools/try_workflow.py subtitles --verify trial-subtitles</code></pre>
@@ -79,41 +79,41 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Check which Korean and English subtitles cross the cuts before retiming both tracks for an edited video.</p>
 <p><strong>Check the fit first.</strong> Use known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/subtitles/README.md">Set up version 0.1.0a3</a> ·
-<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json">Reference file</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md">Set up version 0.1.0a4</a> ·
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/examples/cuts.json">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/subtitles/README.md">prerequisites</a> first.
-Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl">agent_domain_subtitles-0.1.0a3-py3-none-any.whl</a> (26,144 bytes).
-Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json">manifest</a>
-and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82</code></pre>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md">prerequisites</a> first.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl">agent_domain_subtitles-0.1.0a4-py3-none-any.whl</a> (29,120 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  413345ca5c5776ec581e50c7d371736a166f97b2f65a9aa5a40ee9f2cf582d63</code></pre>
 <p>In your activated Python virtual environment, run this from the directory containing the verified file.
 The package manager may fetch dependencies.</p>
-<pre><code>python -m pip install ./agent_domain_subtitles-0.1.0a3-py3-none-any.whl</code></pre>
+<pre><code>python -m pip install ./agent_domain_subtitles-0.1.0a4-py3-none-any.whl</code></pre>
 <p>Check the installed version before opening any input files.</p>
 <pre><code>adp-subtitles capabilities</code></pre>
-<p>Expect <code>0.1.0a3</code> at <code>/result/version</code>.
+<p>Expect <code>0.1.0a4</code> at <code>/result/version</code>.
 Stop if the field is missing or different.</p>
 </details>
 <details class="source"><summary>Use the source ZIP without installing</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip">tested ZIP</a>. In <code>packages/subtitles</code>,
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested ZIP</a>. In <code>packages/subtitles</code>,
 use Python 3.12 and run the following check.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py subtitles --version</code></pre>
-<p>Confirm <code>/result/version</code> is <code>0.1.0a3</code>.
+<p>Confirm <code>/result/version</code> is <code>0.1.0a4</code>.
 For the file commands below, replace the installed CLI name with this prefix.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py subtitles</code></pre>
 </details>
 <details class="samples"><summary>Prepare the example files</summary>
 <p>Use synthetic inputs from <code>packages/subtitles</code>. Work with fresh copies.
 Each SHA-256 in the JSON guide covers the source file before preparation.</p>
-<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/ko.srt"><code>examples/ko.srt</code></a> → <code>interview.ko.srt</code><p>Copy the Korean UTF-8 SRT byte for byte for --ko. Use its original video clock and preserve its own cue numbering and line breaks.</p></li><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/en.srt"><code>examples/en.srt</code></a> → <code>interview.en.srt</code><p>Copy the English UTF-8 SRT byte for byte for --en. The video clock must match the Korean track. Cue counts and cue boundaries may differ.</p></li><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/subtitles/examples/cuts.json"><code>examples/cuts.json</code></a> → <code>interview-cuts.json</code><p>Copy the deletion list byte for byte for --cuts. Its sorted, non-overlapping intervals use original-video milliseconds, with the start included and the end excluded.</p></li></ul></details>
+<ul><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/examples/ko.srt"><code>examples/ko.srt</code></a> → <code>interview.ko.srt</code><p>Copy the Korean UTF-8 SRT byte for byte for --ko. Use its original video clock and preserve its own cue numbering and line breaks.</p></li><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/examples/en.srt"><code>examples/en.srt</code></a> → <code>interview.en.srt</code><p>Copy the English UTF-8 SRT byte for byte for --en. The video clock must match the Korean track. Cue counts and cue boundaries may differ.</p></li><li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/examples/cuts.json"><code>examples/cuts.json</code></a> → <code>interview-cuts.json</code><p>Copy the deletion list byte for byte for --cuts. Its sorted, non-overlapping intervals use original-video milliseconds, with the start included and the end excluded.</p></li></ul></details>
 <details class="commands"><summary>Inputs, commands and what to check</summary>
 <p>Start in <code>packages/subtitles</code>. Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.</p>
 <p>For an installed package, check which installation your shell uses before opening your files.</p>
 <pre><code>adp-subtitles capabilities</code></pre>
 <p>Read <code>/result/version</code> in the JSON response.
-If it is missing or differs from <code>0.1.0a3</code>, stop and check your environment and PATH.</p>
+If it is missing or differs from <code>0.1.0a4</code>, stop and check your environment and PATH.</p>
 <ul><li>Provide interview.ko.srt and interview.en.srt as two UTF-8 subtitle tracks for the same original video, with independent cue numbers and line breaks.</li><li>Use interview-cuts.json to list one or more sorted, non-overlapping objects with integer start_ms and end_ms on the original video clock. Start is included and end is excluded.</li><li>Use interview-original as a label for the original video version. Choose a fresh local interview-review.db for this check.</li></ul>
 <p><strong>Local changes.</strong> The proposal and request receipt are saved to the local SQLite workspace. The SRTs and cuts JSON are preserved. Neither command commits a revision or exports subtitles.</p>
 <pre><code>adp-subtitles --state interview-review.db propose --request-id first-review --video-version interview-original --ko interview.ko.srt --en interview.en.srt --cuts interview-cuts.json</code></pre><pre><code>adp-subtitles --state interview-review.db status</code></pre>
@@ -157,25 +157,25 @@ field valid &lt; ready.json
 </code></pre>
 <p>Four cuts flag three Korean cues (<code>ko:3</code>, <code>ko:5</code>, <code>ko:6</code>) and three English cues (<code>en:2</code>, <code>en:5</code>, <code>en:7</code>). Validation prints <code>False</code> and commit returns <code>UNRESOLVED_BOUNDARIES</code>. Validation prints <code>True</code> after the example decisions. Review each boundary before choosing keep or drop for your own files.</p>
 <p>See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/subtitles/README.md">package guide</a> for installation, commit and retry, and ZIP verification on a local filesystem with hard-link support.</p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/subtitles-recut">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/subtitles-recut/blob/16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Tagged package source</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/subtitles">Source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a></p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/pysubs2-subtitles/">pysubs2 bilingual SRT readback</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/skills/retime-srt-cuts/SKILL.md">Skill guide</a> or find repositories by task.
+<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/skills/retime-srt-cuts/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
 <details><summary>Check a copy from another directory</summary>
 <p>Compare the SHA-256 of the unmodified SKILL.md file with the
-<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.4/skills/retime-srt-cuts/SKILL.md">pinned source</a> at <code>skills-v0.1.4</code>.
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/skills/retime-srt-cuts/SKILL.md">pinned source</a> at <code>v0.1.0-alpha.10</code>.
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
-<pre><code>2077952ec0e605f1378aedd8df2bc17ef3b18ab0c9dfa1c0220bdfb4d4dd9123</code></pre></details>
+<pre><code>e0bcf02076c15c9af17b19e6ac018d09703c59ca14eb5fd3c6cec8a3f059a76c</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 srt cut list
-gh skill preview agent-domain-platforms/subtitles-recut retime-srt-cuts@16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58</code></pre>
+gh skill preview agent-domain-platforms/agent-domain-platforms retime-srt-cuts@v0.1.0-alpha.10</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
-<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.4 --agent codex --scope project</code></pre>
+<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms retime-srt-cuts@v0.1.0-alpha.10 --agent codex --scope project</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>
-<h2 id="report">Optional local report</h2><p>For the <code>verify</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py subtitles --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>subtitles</code> 0.1.0a3. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
+<h2 id="report">Optional local report</h2><p>For the <code>verify</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py subtitles --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>subtitles</code> 0.1.0a4. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
 </article>
 </main>
 <footer class="shell">

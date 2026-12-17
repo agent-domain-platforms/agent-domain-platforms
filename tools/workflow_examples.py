@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-SOURCE = "49b4cd13403150aca9add0789d34ffb72c9a55a0"
+SOURCE = "e7b12dcc9496752609e3db2779ab02f2b70bb840"
 OWNER = "agent-domain-platforms/agent-domain-platforms"
 REPO = "https://github.com/" + OWNER
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{SOURCE}"
