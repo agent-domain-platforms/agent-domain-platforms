@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 
+import check_commands
 import check_skill
 import first_checks
 import observed_checks
@@ -21,6 +22,63 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_command_index_binds_each_package_and_checker(self):
+        ref = json.loads((ROOT / "site/catalog.json").read_bytes())["command_check"]
+        raw = (ROOT / "site/commands.json").read_bytes()
+        self.assertEqual(ref["index_sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(ref["sha256"], hashlib.sha256((ROOT / "tools/check_commands.py").read_bytes()).hexdigest())
+        index = check_commands.document(raw)
+        self.assertEqual(index["release"], json.loads((ROOT / "capabilities.json").read_bytes())["release"])
+        self.assertEqual([p["domain"] for p in index["platforms"]], [p["domain"] for p in PLATFORMS])
+        for row, platform in zip(index["platforms"], PLATFORMS):
+            with self.subTest(domain=row["domain"]):
+                self.assertEqual(row["card_url"], platform["released_capability_url"])
+                self.assertEqual(row["package"], platform["name"])
+                self.assertEqual(row["version"], platform["version"])
+                self.assertEqual(row["commands"], sorted(set(row["commands"])))
+                self.assertIn(row["capability_argv"][-1], row["commands"])
+                self.assertEqual(row["response_pointer"], platform["capability_response_pointer"])
+                self.assertRegex(row["card_sha256"], "^[a-f0-9]{64}$")
+
+    def test_capability_comparison_detects_same_version_changes(self):
+        for platform in PLATFORMS:
+            with self.subTest(domain=platform["domain"]):
+                card = check_commands.document((ROOT / platform["capability"]).read_bytes())
+                # Exercise the transport independently of the installed release.
+                platform = dict(platform)
+                platform["version"] = check_commands.identity(platform["domain"], card)[1]
+                row = check_commands.make_entry(platform, card)
+                reordered = dict(reversed(list(card.items())))
+                if row["response_pointer"] == "/result":
+                    response = {"ok": True, "result": reordered}
+                else:
+                    response = reordered
+                    if row["domain"] == "lighting":
+                        response["ok"] = True
+                self.assertEqual(check_commands.compare(row, response), "match")
+                self.assertEqual(check_commands.compare(dict(row, package="wrong"), response), "package_mismatch")
+                self.assertEqual(check_commands.compare(dict(row, version="old"), response), "version_mismatch")
+                reordered["extra_declaration"] = True
+                self.assertEqual(check_commands.compare(row, response), "contract_mismatch")
+                self.assertEqual(check_commands.compare(row, dict(response, ok=False)), "invalid_response")
+
+    def test_command_checker_refuses_missing_steps_and_invalid_input(self):
+        cmd = [sys.executable, "-I", "-S", "-B", str(ROOT / "tools/check_commands.py"), "lighting"]
+        for options, payload, code, status in (
+            (["--require", "import-patch", "--require", "validate"], b"", 0, "reference"),
+            (["--require", "validate", "--require", "no-such-step"], b"", 1, "not_declared"),
+            (["--response", "-"], b'{"ok":true,"ok":false,"note":"PRIVATE"}', 2, "invalid_response"),
+            (["--response", "-"], b'{"ok":true,"note":"PRIVATE"}', 2, "invalid_response"),
+        ):
+            proc = subprocess.run(cmd + options, input=payload, capture_output=True, check=False)
+            self.assertEqual(proc.returncode, code)
+            self.assertEqual(json.loads(proc.stdout)["status"], status)
+            self.assertNotIn(b"PRIVATE", proc.stdout + proc.stderr)
+        self.assertEqual(check_commands.document(b'\xef\xbb\xbf{"ok":true}'), {"ok": True})
+        for bad in (b"[]", b'{"ok":NaN}', b'{"a":1,"a":2}', b" " * (check_commands.LIMIT + 1)):
+            with self.assertRaises(ValueError):
+                check_commands.document(bad)
+
     def test_skill_manifest_and_independent_references(self):
         catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
         self.assertEqual(catalog["skill_check"]["sha256"],

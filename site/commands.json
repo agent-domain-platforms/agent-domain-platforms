@@ -1,0 +1,218 @@
+{
+  "schema_version": "1",
+  "release": "0.1.0-alpha.9",
+  "platforms": [
+    {
+      "domain": "publishing",
+      "package": "agent-domain-publishing",
+      "version": "0.1.0a5",
+      "commands": [
+        "capabilities",
+        "commit",
+        "compare-layouts",
+        "edit-row",
+        "export",
+        "init",
+        "insert-row",
+        "inspect",
+        "patch",
+        "select-layout",
+        "status",
+        "swap-slots",
+        "validate"
+      ],
+      "card_sha256": "bf68658b1070a2146418593df4a5b677402b587112cebda3c29963a7f6dea259",
+      "capability_argv": [
+        "adp-publishing",
+        "capabilities"
+      ],
+      "response_pointer": "",
+      "card_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/capability.json"
+    },
+    {
+      "domain": "weaving",
+      "package": "agent-domain-weaving",
+      "version": "0.1.0a5",
+      "commands": [
+        "artifact",
+        "capabilities",
+        "commit",
+        "derive",
+        "export",
+        "import",
+        "inspect",
+        "patch",
+        "rethread",
+        "search",
+        "status",
+        "verify"
+      ],
+      "card_sha256": "9c670fbc4d07975d3ef3e0662b7a624835f38480f8cb93dcc32da24090fd499a",
+      "capability_argv": [
+        "adp-weaving",
+        "capabilities"
+      ],
+      "response_pointer": "/result",
+      "card_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/weaving/src/agent_domain_weaving/capability.json"
+    },
+    {
+      "domain": "garment",
+      "package": "agent-domain-garment",
+      "version": "0.1.0-alpha.4",
+      "commands": [
+        "capability",
+        "commit",
+        "edit",
+        "export",
+        "export-grade",
+        "grade",
+        "init",
+        "inspect",
+        "regenerate",
+        "status",
+        "validate",
+        "version"
+      ],
+      "card_sha256": "ec5e751b128a2696e3f71ee92484c7223fc0bd28d3f67a85103d4e810e88220f",
+      "capability_argv": [
+        "npm",
+        "exec",
+        "--offline",
+        "--",
+        "adp-garment",
+        "capability"
+      ],
+      "response_pointer": "/result",
+      "card_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json"
+    },
+    {
+      "domain": "packaging",
+      "package": "agent-domain-packaging",
+      "version": "0.1.0a4",
+      "commands": [
+        "commit",
+        "derive-sku",
+        "describe",
+        "discard",
+        "export",
+        "init",
+        "inspect",
+        "patch",
+        "status",
+        "validate"
+      ],
+      "card_sha256": "feb4cea9d9ad7df44a65438130b05d3f2a1c5c1a5fb15e750d925e7126accac1",
+      "capability_argv": [
+        "adp-packaging",
+        "describe"
+      ],
+      "response_pointer": "/result",
+      "card_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/packaging/capability.json"
+    },
+    {
+      "domain": "stained-glass",
+      "package": "agent-domain-stained-glass",
+      "version": "0.1.0a5",
+      "commands": [
+        "area",
+        "capabilities",
+        "commit",
+        "export",
+        "export-cut-guide",
+        "init",
+        "inspect",
+        "inspect-pdf",
+        "move-seam",
+        "reassign-material",
+        "scale",
+        "split-piece",
+        "status",
+        "validate"
+      ],
+      "card_sha256": "a871356cb29d5f437590c8b2a5454143bf0eae829b693e3437e2115156e213dc",
+      "capability_argv": [
+        "adp-stained-glass",
+        "capabilities"
+      ],
+      "response_pointer": "/result",
+      "card_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/stained-glass/capability.json"
+    },
+    {
+      "domain": "quilting",
+      "package": "agent-domain-quilting",
+      "version": "0.1.0a2",
+      "commands": [
+        "audit",
+        "capabilities",
+        "commit",
+        "export",
+        "init",
+        "inspect",
+        "propose",
+        "propose-grid",
+        "review-pdf",
+        "select",
+        "status",
+        "validate",
+        "verify-export"
+      ],
+      "card_sha256": "650b1f7da0732a9a2c79edc10c16f15f0c6bea30ffd9ef4ab968ab6464457740",
+      "capability_argv": [
+        "adp-quilting",
+        "capabilities"
+      ],
+      "response_pointer": "",
+      "card_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/quilting/src/adp_quilting/capabilities.json"
+    },
+    {
+      "domain": "subtitles",
+      "package": "agent-domain-subtitles",
+      "version": "0.1.0a3",
+      "commands": [
+        "capabilities",
+        "commit",
+        "diagnose-timing",
+        "export",
+        "import-edl",
+        "propose",
+        "resolve",
+        "status",
+        "validate",
+        "verify"
+      ],
+      "card_sha256": "eba79540d604b095ea99a88729188b77dec66bd1b401a95cfe5bb72e1e6d4f4a",
+      "capability_argv": [
+        "adp-subtitles",
+        "capabilities"
+      ],
+      "response_pointer": "/result",
+      "card_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/subtitles/src/agent_domain_subtitles/capabilities.json"
+    },
+    {
+      "domain": "lighting",
+      "package": "agent-domain-lighting",
+      "version": "0.1.0a2",
+      "commands": [
+        "capabilities",
+        "commit",
+        "export-csv",
+        "export-review",
+        "import-mvr",
+        "import-patch",
+        "inspect-gdtf",
+        "propose",
+        "status",
+        "validate",
+        "verify-csv",
+        "write-artifact"
+      ],
+      "card_sha256": "ff50823ef29b6b7dfd23722e585d6b77a154596d660e8dfc6dabe4cde4dcbeff",
+      "capability_argv": [
+        "adp-lighting",
+        "capabilities"
+      ],
+      "response_pointer": "",
+      "card_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/lighting/src/adp_lighting/capabilities.json"
+    }
+  ]
+}

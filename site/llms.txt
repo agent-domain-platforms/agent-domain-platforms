@@ -5,6 +5,7 @@
 [Compare eight input profiles and stop conditions](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json) · [GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json). See each task guide for other profiles.
 
 [Workflow feed with package versions and synthetic results](https://agent-domain-platforms.github.io/agent-domain-platforms/feed.json)
+[Commands by release and capability response fingerprints](https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json) · [Offline comparison](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-commands-before-chaining-edits)
 
 [GitHub catalog with first checks and file hashes](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/catalog.json). If a task file is empty or unavailable, look up its exact URL in data_copies. Check the copy against the supplied SHA-256 before use.
 

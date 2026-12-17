@@ -6,6 +6,7 @@ import hashlib
 import json
 import posixpath
 import re
+import subprocess
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -14,6 +15,7 @@ from xml.etree import ElementTree
 from markdown import Markdown
 from markdown.treeprocessors import Treeprocessor
 
+import check_commands
 import first_checks
 import observed_checks
 import selection_guide
@@ -482,6 +484,7 @@ def write_home(entries):
 <p><a lang="ko" href="ko/">한국어 가이드 · 입력 파일과 실행 방법</a></p>
 <p>See the input, checked output and limitations for each task before installing. Each guide includes a reproducible example with synthetic data.</p>
 <p><a href="selection.json">Compare input requirements and reasons to stop (JSON)</a> before downloading the full catalog.</p>
+<p><a href="commands.json">Check which commands ship together (JSON)</a> before planning a sequence of edits.</p>
 <p><a href="feed.json">Subscribe to the workflow feed (JSON)</a> for package versions, input checks and example results.</p>
 <ul class="tasks">
 {items}
@@ -566,6 +569,37 @@ def workflow_feed(entries, copies):
     }
 
 
+def command_index(index):
+    """Prefer the tagged source even if a development CLI still reports the release version."""
+    tag = "v" + index["release"]
+    if not re.fullmatch(r"v[0-9][A-Za-z0-9.-]*", tag):
+        raise ValueError("Invalid release tag")
+    ref = f"refs/tags/{tag}"
+    use_tag = (ROOT / ".git").exists() and subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", ref], cwd=ROOT,
+        stdout=subprocess.DEVNULL, check=False,
+    ).returncode == 0
+    rows = []
+    for platform in index["platforms"]:
+        path = platform["capability"]
+        expected = f"https://raw.githubusercontent.com/{OWNER_REPO}/{tag}/{path}"
+        if platform["released_capability_url"] != expected:
+            raise ValueError(f"Unexpected capability URL for {platform['domain']}")
+        if use_tag:
+            raw = subprocess.check_output(["git", "show", f"{ref}:{path}"], cwd=ROOT)
+        else:
+            # Source archives, shallow clones and the initial build of a new tag.
+            raw = (ROOT / path).read_bytes()
+        rows.append(check_commands.make_entry(platform, check_commands.document(raw)))
+    result = {"schema_version": "1", "release": index["release"], "platforms": rows}
+    saved = ROOT / "site/commands.json"
+    if not use_tag and saved.is_file():
+        previous = check_commands.document(saved.read_bytes())
+        if previous["release"] == index["release"] and previous["platforms"] != rows:
+            raise ValueError(f"Capability declarations changed. Fetch {tag} or use its source archive.")
+    return result
+
+
 def write_indexes(index, entries, integrations):
     # Only previously generated task data can be included. Hashing the catalog
     # itself here would create a circular dependency.
@@ -575,11 +609,21 @@ def write_indexes(index, entries, integrations):
         if path.startswith("tasks/") and path.endswith((".json", ".wif"))
     }
     write("feed.json", json_text(workflow_feed(entries, copies)) + "\n")
+    write("commands.json", json_text(command_index(index)) + "\n")
     write("catalog.json", json_text({
         "schema_version": "1",
         "name": index["name"],
         "status": index["status"],
         "source_capability_index_url": INDEX,
+        "command_check": {
+            "url": BASE + "commands.json",
+            "repository_copy": RAW_SITE + "commands.json",
+            "index_sha256": hashlib.sha256(OUTPUTS["commands.json"]).hexdigest(),
+            "script": github_file("tools/check_commands.py"),
+            "sha256": hashlib.sha256((ROOT / "tools/check_commands.py").read_bytes()).hexdigest(),
+            "guide": github_file("docs/discovery.md") + "#check-commands-before-chaining-edits",
+            "scope": "Check declared commands and optionally compare a saved capability response offline.",
+        },
         "skill_check": {
             "script": github_file("tools/check_skill.py"),
             "sha256": hashlib.sha256((ROOT / "tools/check_skill.py").read_bytes()).hexdigest(),
@@ -619,6 +663,8 @@ def write_indexes(index, entries, integrations):
         f"[GitHub copy]({RAW_SITE}selection.json). See each task guide for other profiles.",
         "",
         f"[Workflow feed with package versions and synthetic results]({BASE}feed.json)",
+        f"[Commands by release and capability response fingerprints]({BASE}commands.json) · "
+        f"[Offline comparison]({github_file('docs/discovery.md')}#check-commands-before-chaining-edits)",
         "",
         f"[GitHub catalog with first checks and file hashes]({RAW_SITE}catalog.json). "
         "If a task file is empty or unavailable, look up its exact URL in data_copies. "

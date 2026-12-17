@@ -4,6 +4,8 @@ Open-source libraries for quilt pattern audits, multilingual subtitle retiming, 
 
 [Compare supported inputs and stop conditions](site/selection.json) · [Raw JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json)
 
+[Check which commands ship together](site/commands.json) · [Compare an installed CLI with its release](docs/discovery.md#check-commands-before-chaining-edits)
+
 [Eight checked examples](examples/verified/README.md) · [Public task portal](https://agent-domain-platforms.github.io/agent-domain-platforms/) · [Find, compare and install](docs/discovery.md) · [Machine-readable platform index](capabilities.json) · [Choose a platform](docs/catalog.md) · [한국어 통합 계획](docs/plan.ko.md)
 
 [Find a repository by task](docs/discovery.md#search-without-a-project-name) if a Skill search misses it. The [local report helper](docs/workflow-report.md) prepares a short note for a single command or a blocker without uploading data.
