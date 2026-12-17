@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 
+import build_organization_site as organization
 import check_commands
 import check_skill
 import first_checks
@@ -22,6 +23,25 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_organization_accepts_both_reviewed_source_routes(self):
+        tag = "v0.1.0-alpha.123"
+        base = organization.SOURCE + organization.ORG
+        url = f"{base}/tree/{tag}/packages/weaving"
+        manifest = f"{base}/releases/download/{tag}/release-manifest.json"
+        source = dict(domain="weaving", kind="monorepo", url=url, manifest_url=manifest)
+        item = {"source_distribution": source, "first_check": {"release_tag": tag}}
+        self.assertEqual(organization.package_source(item, "weaving", "weaving-wif"), url)
+        for key, value in (("url", url + "-other"), ("domain", "other"),
+                           ("manifest_url", manifest.replace(tag, "old"))):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                organization.package_source(dict(item, source_distribution={**source, key: value}),
+                                            "weaving", "weaving-wif")
+        standalone = organization.SOURCE + "weaving-wif"
+        item["source_distribution"] = {"url": standalone}
+        self.assertEqual(organization.package_source(item, "weaving", "weaving-wif"), standalone)
+        with self.assertRaises(ValueError):
+            organization.package_source(item, "weaving", "other")
+
     def test_command_index_binds_each_package_and_checker(self):
         ref = json.loads((ROOT / "site/catalog.json").read_bytes())["command_check"]
         raw = (ROOT / "site/commands.json").read_bytes()

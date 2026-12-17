@@ -59,8 +59,32 @@ def skill_files(tasks):
     return files
 
 
+def package_source(item, domain, repo):
+    """During release staging a package may still point at the tagged monorepo."""
+    source = item["source_distribution"]
+    expected = SOURCE + repo
+    if source.get("kind") == "monorepo":
+        tag = item["first_check"]["release_tag"]
+        if not re.fullmatch(r"v0\.1\.0-alpha\.[1-9][0-9]*", tag) or source.get("domain") != domain:
+            raise ValueError(f"Review the tagged source for {domain}")
+        expected = f"{SOURCE}{ORG}/tree/{tag}/packages/{domain}"
+        if source.get("manifest_url") != f"{SOURCE}{ORG}/releases/download/{tag}/release-manifest.json":
+            raise ValueError(f"Review the release manifest for {domain}")
+    if source["url"] != expected:
+        raise ValueError(f"Review the source URL for {domain}")
+    return expected
+
+
 def profile(tasks):
     """Render the GitHub organization profile from the same catalog as the site."""
+    tags = {item["first_check"]["release_tag"] for item in tasks.values()}
+    if len(tags) != 1:
+        raise ValueError("Review mixed package releases before building the profile")
+    tag, = tags
+    match = re.fullmatch(r"v0\.1\.0-alpha\.([1-9][0-9]*)", tag)
+    if not match:
+        raise ValueError("Review the release verification link")
+    alpha = match[1]
     output = [
         "# Agent Domain Platforms",
         "",
@@ -81,7 +105,8 @@ def profile(tasks):
     for domain, repo, title, _ in DOMAINS:
         item = tasks[domain]
         card = item["worked_example"]
-        if item["source_distribution"]["url"] != SOURCE + repo or card["input_kind"] != "synthetic":
+        url = package_source(item, domain, repo)
+        if card["input_kind"] != "synthetic":
             raise ValueError(f"Review the profile links for {domain}")
         if any("|" in card[k] or "\n" in card[k] for k in ("question", "before", "after")):
             raise ValueError(f"Review the profile cells for {domain}")
@@ -89,7 +114,7 @@ def profile(tasks):
         if not re.fullmatch(r"[0-9a-f]{40}", revision):
             raise ValueError(f"Check the sample revision for {domain}")
         samples = f"{SOURCE}{ORG}/tree/{revision}/examples/verified/{domain}/sample"
-        output.append(f"| [{title}]({SOURCE}{repo}) | [{card['question']}]({item['url']}#example) "
+        output.append(f"| [{title}]({url}) | [{card['question']}]({item['url']}#example) "
                       f"| {card['before']}. {card['after']}. [Files]({samples}) |")
     receipt = tasks["subtitles"]["worked_example"]["local_source"]
     available = {d for d, v in tasks.items() if v["worked_example"]["local_source"]}
@@ -113,7 +138,7 @@ def profile(tasks):
         f"- [Releases]({SOURCE}{ORG}/releases) and [capability index]({SOURCE}{ORG}/blob/main/capabilities.json) "
         "provide versioned archives, SHA-256 hashes, constraints and command arguments.",
         "", "```sh", f"skills add {ROOT} --list", "```", "",
-        f"[Source and contributions]({SOURCE}{ORG}) · [Alpha 9 verification]({SOURCE}{ORG}/blob/v0.1.0-alpha.9/docs/verification-alpha9.md) "
+        f"[Source and contributions]({SOURCE}{ORG}) · [Alpha {alpha} verification]({SOURCE}{ORG}/blob/{tag}/docs/verification-alpha{alpha}.md) "
         f"· [Report a result or blocker]({SOURCE}{ORG}/issues/new?template=workflow.yml)", "",
         "Reports are optional and public. Use a synthetic example and omit private information. "
         "Agents need user permission before posting.", "",
@@ -143,7 +168,7 @@ def build_files():
       <h2>{title}</h2>
       <p>{description}</p>
       <p><a href="{PORTAL}tasks/{domain}/#example">{escape(domains[domain]["worked_example"]["question"])}</a></p>
-      <p><a href="{PORTAL}tasks/{domain}/#your-files">Check your inputs</a> · <a href="{SOURCE}{repo}">Source</a> · <a href="/{DISCOVERY}/{domains[domain]['optional_agent_skill']['name']}/SKILL.md">Skill guide</a></p>
+      <p><a href="{PORTAL}tasks/{domain}/#your-files">Check your inputs</a> · <a href="{package_source(domains[domain], domain, repo)}">Source</a> · <a href="/{DISCOVERY}/{domains[domain]['optional_agent_skill']['name']}/SKILL.md">Skill guide</a></p>
     </li>"""
         for domain, repo, title, description in DOMAINS
     )
