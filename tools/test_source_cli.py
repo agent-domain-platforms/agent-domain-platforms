@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -33,6 +34,23 @@ class SourceWorkflowTests(unittest.TestCase):
             return json.loads(result.stdout.decode("utf-8"))
         self.assertNotEqual(result.returncode, 0)
         return result.stderr.decode("utf-8", "replace")
+
+    def test_lighting_runner_rejects_mismatched_package_before_import(self):
+        package = self.scratch / "package"
+        shutil.copytree(ROOT / "packages/lighting/examples", package / "examples")
+        script = ROOT / "examples/verified/lighting/run.py"
+        for label, name, version in (
+            ("wrong-version", "agent-domain-lighting", "99.0.0"),
+            ("wrong-package", "other-package", try_workflow.platforms()["lighting"]["version"]),
+        ):
+            with self.subTest(label=label):
+                (package / "pyproject.toml").write_text(
+                    f'[project]\nname = "{name}"\nversion = "{version}"\n', encoding="utf-8")
+                out = self.scratch / label
+                error = self.execute(script, "--package", package, "--out", out,
+                                     "--source-cli", ROOT / "tools/source_cli.py", ok=False)
+                self.assertIn("lighting", error)
+                self.assertFalse((out / "rig.sqlite").exists())
 
     def test_contracts_with_empty_path(self):
         self.assertEqual(set(source_cli.MODULES), try_workflow.CHECKOUT_DOMAINS)

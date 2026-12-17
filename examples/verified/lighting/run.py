@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 
@@ -16,6 +17,11 @@ def require(condition, message):
 
 
 def workflow(package: Path, out: Path, cli: Path, *, from_source: bool = False) -> dict:
+    with (package / "pyproject.toml").open("rb") as source:
+        project = tomllib.load(source)["project"]
+    version = project.get("version")
+    require(project.get("name") == "agent-domain-lighting" and isinstance(version, str) and version,
+            "Expected a versioned lighting package")
     examples = package / "examples"
     fixtures = ("design.mvr", "field-ok.csv", "field-rejected.csv", "mapping.json")
     mode = "--source-cli" if from_source else "--cli"
@@ -57,8 +63,10 @@ def workflow(package: Path, out: Path, cli: Path, *, from_source: bool = False) 
         return json.loads((out / filename).read_text(encoding="utf-8"))["report"]
 
     capability = call("capabilities")
-    require(capability.get("domain") == "lighting-patch" and capability.get("version") == "0.1.0a2",
-            "Expected the Alpha 9 lighting CLI (0.1.0a2)")
+    require(capability.get("domain") == "lighting-patch"
+            and capability.get("package") == project["name"]
+            and capability.get("version") == version,
+            "The lighting CLI must match the package name and version in pyproject.toml")
     design = call("import-mvr", "--file", examples / "design.mvr", operation="design")["revision"]
     good = call("import-patch", "--file", examples / "field-ok.csv", operation="patch-good")["revision"]
     candidate = call("propose", "--design", design, "--patch", good,
