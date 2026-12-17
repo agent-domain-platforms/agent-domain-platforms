@@ -22,7 +22,7 @@
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "f8d068eb8829c8378aa67c45e8c733c8bd682785f332c0be2213333569d17a70"
+    "sha256": "a67000e84e9304ca903b1fa99dac2e77d0954a3ded4bf8a34295a482e7ae76e8"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -95,7 +95,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/first-check.json",
-      "sha256": "a2d2652245d9420fdf6e65968843abf4b83fc1ef412ea95c7cc14ff9654fe621"
+      "sha256": "74da3881f624d3dc5444c61ab39089e629c8c2fffaad90e8eec85a5f9c8ef4f7"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/material-limit/verification.json",
@@ -1986,7 +1986,7 @@
         "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/pdf-preflight.py",
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#your-files",
         "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
-        "inspect": "Confirm version 0.1.0a5 in the active environment. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
+        "inspect": "Confirm that the installed CLI version matches version_check.expected before inspecting the PDF. Read result.closed_outlines and review result.open_paths, result.findings and result.reader_warnings. If result.target.fit is requires_piece_and_material_mapping, map the outlines to piece and material IDs before editing. A fit of inconclusive calls for manual review. For optional sizing, read result.reference.reference_minus_measured_mm.",
         "writes": "Prints a JSON report to stdout. The command preserves the PDF bytes and creates no project store.",
         "limit": "Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.",
         "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",

@@ -3,6 +3,7 @@ import copy
 import hashlib
 import io
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -23,6 +24,23 @@ BASE = "https://example.org/"
 
 
 class FirstChecks(unittest.TestCase):
+    def test_current_check_guidance_does_not_request_a_different_package_version(self):
+        site = ROOT / "site"
+        profiles = json.loads((site / "selection.json").read_bytes())["profiles"]
+        by_domain = {p["domain"]: p for p in profiles}
+        for package in PLATFORMS:
+            domain, version = package["domain"], package["version"]
+            intake = json.loads((site / "tasks" / domain / "first-check.json").read_bytes())
+            selection = by_domain[domain]
+            self.assertEqual(selection["version"], version)
+            self.assertEqual(intake["version_check"]["expected"], version)
+            # Historical results may name older releases. Current directions must agree.
+            for field, text in (("inspect", intake["inspect"]),
+                                ("check_before_accepting", selection["check_before_accepting"])):
+                with self.subTest(domain=domain, field=field):
+                    versions = re.findall(r"\b\d+\.\d+\.\d+(?:a\d+|-alpha\.\d+)\b", text)
+                    self.assertFalse(set(versions) - {version})
+
     def test_organization_accepts_both_reviewed_source_routes(self):
         tag = "v0.1.0-alpha.123"
         base = organization.SOURCE + organization.ORG

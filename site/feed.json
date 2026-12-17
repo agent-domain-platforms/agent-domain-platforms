@@ -268,7 +268,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
-          "sha256": "a2d2652245d9420fdf6e65968843abf4b83fc1ef412ea95c7cc14ff9654fe621"
+          "sha256": "74da3881f624d3dc5444c61ab39089e629c8c2fffaad90e8eec85a5f9c8ef4f7"
         },
         "example_input": "synthetic",
         "example_source": "1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86",
