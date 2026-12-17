@@ -1,8 +1,8 @@
 # Agent Domain Packaging
 
-Repository prerelease `v0.1.0-alpha.9` ships the Python package `agent-domain-packaging` version `0.1.0a4`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+The target repository prerelease is `v0.1.0-alpha.10` for Python package `agent-domain-packaging` version `0.1.0a5`. Use the release links once the assets are published. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
-Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. This version adds opt-in digital EAN-13 quiet-zone inspection and experimental SKU-specific candidate generation from one SVG template.
+Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. Alpha.4 added opt-in digital EAN-13 quiet-zone inspection and experimental SKU-specific candidate generation from one SVG template.
 
 | Platform layer | Alpha.4 profile | Extension boundary |
 |---|---|---|
@@ -12,23 +12,23 @@ Agent Domain Packaging is a local platform for external agents to compose packag
 
 ## Installation and scope
 
-Before installing, match the archive name and package version to the release manifest. Compare the archive's SHA-256 against both the manifest and `SHA256SUMS`. Stop if any value differs. From the directory containing the wheel, run:
+Once the target release assets are published, match the archive name and package version to the release manifest. Compare the archive's SHA-256 against both the manifest and `SHA256SUMS`. Stop if any value differs. From the directory containing the wheel, run:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\agent_domain_packaging-0.1.0a4-py3-none-any.whl
+Get-FileHash -Algorithm SHA256 .\agent_domain_packaging-0.1.0a5-py3-none-any.whl
 ```
 
 Install the verified wheel and check the installed CLI:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .\agent_domain_packaging-0.1.0a4-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install .\agent_domain_packaging-0.1.0a5-py3-none-any.whl
 .\.venv\Scripts\adp-packaging.exe describe
 ```
 
-Continue only if `describe` reports `ok: true`, `result.package: "agent-domain-packaging"`, and `result.version: "0.1.0a4"`. Stop on a mismatch.
+Continue only if `describe` reports `ok: true`, `result.package: "agent-domain-packaging"`, and `result.version: "0.1.0a5"`. Stop on a mismatch. For the bare `adp-packaging` commands below, activate that environment or use its CLI executable path.
 
-To install from the source distribution, substitute `agent_domain_packaging-0.1.0a4.tar.gz` in the install command. To build from a checkout, install `build` and run `python -m build` from this package directory, then install the wheel under `dist`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
+To install from the source distribution, substitute `agent_domain_packaging-0.1.0a5.tar.gz` in the install command. To build from a checkout, install `build` and run `python -m build` from this package directory, then install `dist/agent_domain_packaging-0.1.0a5-py3-none-any.whl`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
 
 For installation on a disconnected machine, bring the wheel and compatible dependency wheels in an offline wheelhouse and install with `pip install --no-index --find-links WHEELHOUSE WHEEL`. `describe` returns the capability descriptor bundled with the installed build. See this checkout's [capability card](capability.json) for the latest documentation. Local workflow checks do not establish public discovery, autonomous selection, or task-level costs.
 
@@ -68,7 +68,7 @@ Existing state, source revisions, and receipts remain readable. The alpha.4 vali
 
 ## Compare font sizes in a development build
 
-The pinned Alpha 9 wheel above predates `compare-font-sizes`. Build and install this checkout to try the command, and check that `describe` lists it. Each size uses the same stored revision, field, anchor, and approval specification. Pass 1 to 8 distinct positive sizes in effective page millimetres. A known historical revision works for comparison. Applying a size still requires an active revision.
+The Alpha 9 wheel predates `compare-font-sizes`. Use the local `0.1.0a5` build or the target wheel once published. Check that `describe` lists the command. Each size uses the same stored revision, field, anchor, and approval specification. Pass 1 to 8 distinct positive sizes in effective page millimetres. A known historical revision works for comparison. Applying a size still requires an active revision.
 
 From the package directory in PowerShell, prepare the synthetic work order and stage its approved copy:
 
@@ -94,7 +94,7 @@ After a lost response, repeat the same request with the same completed output di
 
 ## Audit two approvals in a development build
 
-Build and install this checkout and check that `describe` lists `audit-sku-ean13`. The pinned Alpha 9 wheel predates it. Each input must be a complete ApprovalSpec v1 JSON file with a distinct `sku.id`, its matching approved copy field, and a valid 13-digit `barcode.expected` string under `EAN-13`. The command preserves leading zeroes.
+The Alpha 9 wheel predates `audit-sku-ean13`. Use the local `0.1.0a5` build or the target wheel once published. Check that `describe` lists the command. Each input must be a complete ApprovalSpec v1 JSON file with a distinct `sku.id`, its matching approved copy field, and a valid 13-digit `barcode.expected` string under `EAN-13`. The command preserves leading zeroes.
 
 From this package directory in PowerShell, prepare synthetic approvals and run the audit:
 

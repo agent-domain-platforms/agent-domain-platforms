@@ -29,7 +29,7 @@ class LocalReportTests(unittest.TestCase):
         return json.loads(out.getvalue() if ok else err.getvalue())
 
     def test_report_only_emits_fixed_fields(self):
-        sample = {"ok": True, "version": "0.1.0a2", "schema_version": 1,
+        sample = {"ok": True, "version": report.RULES["lighting"]["version"], "schema_version": 1,
                   "revision": "revision:" + "a" * 64, "rows": 3, "sha256": "b" * 64,
                   "note": "do-not-print-body", "user": {"file": str(self.file)}}
         self.file.write_text(json.dumps(sample), encoding="utf-8")

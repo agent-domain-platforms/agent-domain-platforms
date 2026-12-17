@@ -10,7 +10,7 @@ import { Sandy } from '@freesewing/sandy';
 import { pluginTheme } from '@freesewing/plugin-theme';
 
 const ENGINE = '4.10.2';
-const ADP = '0.1.0-alpha.4';
+const ADP = '0.1.0-alpha.5';
 const require = createRequire(import.meta.url);
 const cli = require.resolve('agent-domain-garment/bin/adp-garment.mjs');
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));

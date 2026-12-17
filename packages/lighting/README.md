@@ -8,11 +8,13 @@ independent footprint evidence.
 
 ## Verify the release wheel
 
-Repository prerelease tag `v0.1.0-alpha.9` ships Python package
-`agent-domain-lighting` version `0.1.0a2`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) ·
-[Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl) ·
-[release-manifest.json](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) ·
-[SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+The target repository prerelease tag is `v0.1.0-alpha.10` for Python package
+`agent-domain-lighting` version `0.1.0a3`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) ·
+[Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl) ·
+[release-manifest.json](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) ·
+[SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+
+Use the release links once the prerelease is published.
 
 Match the wheel filename and package version against the manifest. Compare
 the wheel's SHA-256 with both the manifest and `SHA256SUMS` before installing
@@ -20,7 +22,7 @@ it in a Python 3.11+ virtual environment. Stop if any value differs.
 
 In that environment, run `adp-lighting capabilities`. Continue only if the
 JSON reports `ok: true`, `package: "agent-domain-lighting"`, and
-`version: "0.1.0a2"`. The installed CLI can check its version and capabilities
+`version: "0.1.0a3"`. The installed CLI can check its version and capabilities
 without a source checkout.
 
 ## Quick start from source
@@ -247,5 +249,7 @@ own design MVR, and console interoperability, are still unverified.
 python -m pip install build pytest
 python -m pytest -q
 python -m build
-python -m pip install --no-deps dist/agent_domain_lighting-0.1.0a2-py3-none-any.whl
+python -m pip install --no-deps dist/agent_domain_lighting-0.1.0a3-py3-none-any.whl
 ```
+
+The build produces the wheel and the source archive `dist/agent_domain_lighting-0.1.0a3.tar.gz`.

@@ -1,7 +1,7 @@
 # Subtitle recut review
 
-Repository prerelease `v0.1.0-alpha.9` ships `agent-domain-subtitles` version
-`0.1.0a3`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+Target repository prerelease `v0.1.0-alpha.10` is planned to ship `agent-domain-subtitles` version
+`0.1.0a4`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 Apply one or more source-clock deletions to independently segmented Korean
 and English subtitles. Review every cue that straddles a cut, then commit the
@@ -14,18 +14,19 @@ profile. The library runs locally on Python 3.11+ and uses the standard library.
 
 ## Quick start
 
-Match the downloaded wheel's filename and version to the manifest, and compare
+After the target release is published, match the downloaded wheel's filename
+and version to the manifest, and compare
 its SHA-256 with the manifest and `SHA256SUMS`. If any value differs, stop
 before installing. From the directory containing the wheel, use an active
 Python 3.11+ virtual environment.
 
 ```sh
-python -m pip install --no-index --no-deps ./agent_domain_subtitles-0.1.0a3-py3-none-any.whl
+python -m pip install --no-index --no-deps ./agent_domain_subtitles-0.1.0a4-py3-none-any.whl
 adp-subtitles capabilities
 ```
 
 Proceed only if the JSON reports `ok: true`, `result.name: "agent-domain-subtitles"`
-and `result.version: "0.1.0a3"`. Run the examples from `packages/subtitles`
+and `result.version: "0.1.0a4"`. Run the examples from `packages/subtitles`
 with a fresh `review.db`.
 
 ### Review and commit a recut
@@ -259,5 +260,6 @@ in an active virtual environment.
 
 Run `python -m pytest` from this directory with pytest installed. With `build`,
 `setuptools>=77` and `wheel` installed, run `python -m build --no-isolation` to
-build the wheel and source archive. The `examples/` inputs are original and
+build `agent_domain_subtitles-0.1.0a4-py3-none-any.whl` and
+`agent_domain_subtitles-0.1.0a4.tar.gz`. The `examples/` inputs are original and
 redistributable under Apache-2.0.

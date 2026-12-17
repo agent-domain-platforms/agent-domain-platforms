@@ -1,9 +1,9 @@
 {
-  "project_id": "project_d312e6ed-631c-4568-bdbc-4d0369f4c3fb",
-  "revision_id": "revision_f713c175cd260043829a8ad0863d7fda166f6cf8395067099df726515b9dea3d",
-  "candidate_hash": "142b533969982f6f80053a3906d05f06783591f468b152f021b5dd23ba6164cc",
-  "artifact_id": "artifact_6907a2632855be327a225b4174f46e96473bfa2e16a28158519d15ec195178e8",
-  "validation_id": "validation_964a719175ea4dc1750a8e9837b48cb971c79167941ecab9188b004b4fa6e3f2",
+  "project_id": "project_821b0e9a-432b-4031-98ec-83985a52291b",
+  "revision_id": "revision_55f6687a07ff9939db8c1bc08fb9d305c67409ce571f0d9ddc1ecdffcecbde14",
+  "candidate_hash": "9714739e73b53383aa68c756e31c5db727d55a6996e12095c53678c9c4b6fb44",
+  "artifact_id": "artifact_c8b4f812187a86898a287fc8c553b215c0227961674bd4b372cde5ab2873a2a1",
+  "validation_id": "validation_0425482d4bdee0828e855386bf3c2b7da32ebd2ef191627182b54711990add9e",
   "engine_version": "4.10.2",
   "ruleset": "sandy-straight-geometry-v1",
   "settings": {
@@ -19,7 +19,7 @@
     "waistband_overlap_ratio": 0.03
   },
   "files": {
-    "pattern.json": "b6d10266f8a575d39d4ab657b7e99b65ae47908a99130fe0b9d625a1ed001539",
-    "pattern.svg": "b242cd40dc89569a850241acf0986827402db7191283736ccec7ba3766df0ee9"
+    "pattern.json": "4bd81ee90874767c7932553e7641549f630f24d409ca2890835b61e071c508d0",
+    "pattern.svg": "84a3e2eea3fcac1324ed8147934eba022e24a19c2efa2636ed75ff1254d6112e"
   }
 }

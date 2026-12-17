@@ -61,8 +61,8 @@ def run(out):
     typst = os.environ.get("ADP_TYPST") or shutil.which("typst")
     fonts = Path(os.environ["ADP_FONT_DIR"]).resolve()
     require(cli and typst, "Put the installed adp-publishing and Typst executables on PATH")
-    require(json.loads(subprocess.check_output([cli, "--version"]))["version"] == "0.1.0a5",
-            "This recipe requires agent-domain-publishing 0.1.0a5")
+    require(json.loads(subprocess.check_output([cli, "--version"]))["version"] == "0.1.0a6",
+            "This recipe requires agent-domain-publishing 0.1.0a6")
     typst_version = subprocess.check_output([typst, "--version"], text=True).strip()
     require(typst_version.split()[1] == "0.15.1", f"Unsupported runtime: {typst_version}")
     require(sha256(fonts / "NotoSansKR.ttf") == FONT_HASH, "Font does not match the approved hash")
@@ -135,7 +135,7 @@ def run(out):
                     "--creation-timestamp", "0", str(out / "publication.typ"), str(publication)], check=True)
     checks = readback(catalog, publication, edition["revision_id"])
     evidence = {
-        "publishing_version": "0.1.0a5", "typst_version": typst_version,
+        "publishing_version": "0.1.0a6", "typst_version": typst_version,
         "python": platform.python_version(), "pypdfium2": version("pypdfium2"),
         "pillow": version("Pillow"), "font_sha256": FONT_HASH,
         "rejected_commit": "VALIDATION_FAILED", "rejection_preserved_head": True,

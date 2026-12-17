@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "name": "agent-domain-platforms",
-  "release": "0.1.0-alpha.9",
+  "release": "0.1.0-alpha.10",
   "status": "experimental-alpha",
   "description": "Independent domain platforms for external agents composing operations over shared domain state.",
   "selection_instructions": "Match task phrases, inputs, limits and prerequisites before installation. Verify the archive against the manifest for its release tag. Use released_capability_url and capability_response_pointer for the exact command contract.",
@@ -10,7 +10,7 @@
     {
       "domain": "publishing",
       "name": "agent-domain-publishing",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "runtime": "python>=3.11",
       "cli": "adp-publishing",
       "capability": "packages/publishing/src/agent_domain_publishing/capability.json",
@@ -21,16 +21,16 @@
       "introduction": "docs/platforms/publishing.md",
       "release_assets": [
         {
-          "filename": "agent_domain_publishing-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl",
-          "sha256": "48f914fb0d67d93d9eedfe63fb5c0ea46a5f606903220bda1ccf2975b7fa332f",
-          "size_bytes": 60166
+          "filename": "agent_domain_publishing-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl",
+          "sha256": "0949657a113f0f126cb5f61335f9d1ae4625db94e6a6b10bf17b0e25d849afac",
+          "size_bytes": 62744
         },
         {
-          "filename": "agent_domain_publishing-0.1.0a5.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5.tar.gz",
-          "sha256": "e4992b03a5e47620e91f95765f34c7cc0d5bfd1500a675fe8edaa93f67efe4e2",
-          "size_bytes": 83170
+          "filename": "agent_domain_publishing-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6.tar.gz",
+          "sha256": "e80b8324df0d6326225172fc03beb88f9c3bc601f52c4f96ebde634798eb4f3d",
+          "size_bytes": 88474
         }
       ],
       "install_argv": [
@@ -38,7 +38,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-publishing",
@@ -63,7 +63,7 @@
           "instructions": "packages/publishing/README.md#install-locally"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Reflow a four-column A4 product table while tracking row IDs and page changes",
@@ -92,21 +92,16 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "publishing",
-        "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-        "commit": "2a173f21dbd8c04fc3a0a4540764f27fccdfd202",
-        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/2a173f21dbd8c04fc3a0a4540764f27fccdfd202/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/publishing"
-        }
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/publishing",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     },
     {
       "domain": "weaving",
       "name": "agent-domain-weaving",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "runtime": "python>=3.10",
       "cli": "adp-weaving",
       "capability": "packages/weaving/src/agent_domain_weaving/capability.json",
@@ -117,16 +112,16 @@
       "introduction": "docs/platforms/weaving.md",
       "release_assets": [
         {
-          "filename": "agent_domain_weaving-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl",
-          "sha256": "8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0",
-          "size_bytes": 32657
+          "filename": "agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+          "sha256": "43ce6cdc061e7e65e34f60427ffa782124216fd2094678add501a419d939d3db",
+          "size_bytes": 36408
         },
         {
-          "filename": "agent_domain_weaving-0.1.0a5.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5.tar.gz",
-          "sha256": "83b95fb16701ce1750d49dc7e27cc953b3967658ca8699322719ebf77f01f619",
-          "size_bytes": 47812
+          "filename": "agent_domain_weaving-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6.tar.gz",
+          "sha256": "4dfad87a9ff50724e6361bc6ea304d6508a6d990bece5894a497e9128cda9a34",
+          "size_bytes": 55699
         }
       ],
       "install_argv": [
@@ -134,7 +129,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-weaving",
@@ -151,7 +146,7 @@
           "requirement": "Local export filesystem supporting hard links; output directory must exist"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/weaving/src/agent_domain_weaving/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/weaving/src/agent_domain_weaving/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Search for treadling changes that meet float limits across repeat boundaries",
@@ -181,21 +176,16 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "weaving",
-        "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "97cc8458ee69aa2137191ced3ed0698998692f20",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/97cc8458ee69aa2137191ced3ed0698998692f20/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/weaving"
-        }
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/weaving",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     },
     {
       "domain": "garment",
       "name": "agent-domain-garment",
-      "version": "0.1.0-alpha.4",
+      "version": "0.1.0-alpha.5",
       "runtime": "node>=22",
       "cli": "adp-garment",
       "capability": "packages/garment/capability.json",
@@ -206,10 +196,10 @@
       "introduction": "docs/platforms/garment.md",
       "release_assets": [
         {
-          "filename": "agent-domain-garment-0.1.0-alpha.4.tgz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
-          "sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
-          "size_bytes": 51172
+          "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
+          "sha256": "a086647fb7a1cefdea12c7665bf5b4c49da60b73ee85a74dce953dbe78a98ad5",
+          "size_bytes": 59790
         }
       ],
       "install_argv": [
@@ -217,7 +207,7 @@
         "install",
         "--no-audit",
         "--no-fund",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz"
       ],
       "capability_argv": [
         "npm",
@@ -240,7 +230,7 @@
           "tested_node": "24.22.3"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length",
@@ -275,21 +265,16 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "garment",
-        "url": "https://github.com/agent-domain-platforms/garment-patterns",
-        "commit": "b1c67881d599ff9691936d5aee5a7d7a5913013c",
-        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/b1c67881d599ff9691936d5aee5a7d7a5913013c/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/garment"
-        }
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/garment",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     },
     {
       "domain": "packaging",
       "name": "agent-domain-packaging",
-      "version": "0.1.0a4",
+      "version": "0.1.0a5",
       "runtime": "python>=3.12,<3.14",
       "cli": "adp-packaging",
       "capability": "packages/packaging/capability.json",
@@ -300,16 +285,16 @@
       "introduction": "docs/platforms/packaging.md",
       "release_assets": [
         {
-          "filename": "agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-          "sha256": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478",
-          "size_bytes": 51596
+          "filename": "agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "sha256": "101c18c591f3921b8c31eeda20e4e078c4d39c6a662bf5943b92ef117481d7c2",
+          "size_bytes": 58602
         },
         {
-          "filename": "agent_domain_packaging-0.1.0a4.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4.tar.gz",
-          "sha256": "83ec8bfba519fc98a711aebe3c3df3dc7a3d3d49535de1a70dd28a8199af281b",
-          "size_bytes": 73762
+          "filename": "agent_domain_packaging-0.1.0a5.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz",
+          "sha256": "83892be72e27dba21324386df14d4a32159f0a51ce4ba23bbac5312397a8ea90",
+          "size_bytes": 84211
         }
       ],
       "install_argv": [
@@ -317,7 +302,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-packaging",
@@ -330,7 +315,7 @@
           "requirement": "python>=3.12,<3.14"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/packaging/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Check left and right EAN-13 quiet zones in the rendered label PDF",
@@ -360,21 +345,16 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "packaging",
-        "url": "https://github.com/agent-domain-platforms/packaging-labels",
-        "commit": "eb75f3925732ce58da3abb319ecd4971195a408d",
-        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/eb75f3925732ce58da3abb319ecd4971195a408d/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/packaging"
-        }
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/packaging",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     },
     {
       "domain": "stained-glass",
       "name": "agent-domain-stained-glass",
-      "version": "0.1.0a5",
+      "version": "0.1.0a6",
       "runtime": "python>=3.11",
       "cli": "adp-stained-glass",
       "capability": "packages/stained-glass/capability.json",
@@ -385,16 +365,16 @@
       "introduction": "docs/platforms/stained-glass.md",
       "release_assets": [
         {
-          "filename": "agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
-          "sha256": "0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6",
-          "size_bytes": 53713
+          "filename": "agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "sha256": "69483dfee7f01f6459143bffdb4dd6d14660b227e63e15a6111d5898d7b2fa8b",
+          "size_bytes": 59643
         },
         {
-          "filename": "agent_domain_stained_glass-0.1.0a5.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5.tar.gz",
-          "sha256": "d9a90c05e4fb2dcceddbc8a1e28fdc843924bc9253141e902cce63717003dd44",
-          "size_bytes": 82756
+          "filename": "agent_domain_stained_glass-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz",
+          "sha256": "f36a2d7391b0bfe3289a3f6008521835b1c2eea9fd6c9d21873846e1e52b7946",
+          "size_bytes": 93509
         }
       ],
       "install_argv": [
@@ -402,7 +382,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-stained-glass",
@@ -415,7 +395,7 @@
           "requirement": "python>=3.11"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/stained-glass/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Inspect straight PDF paths for open ends, closed contours and scale discrepancies",
@@ -446,21 +426,16 @@
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "stained-glass",
-        "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "9ddcfc7db86d01a9669f689452f7dc0813aa80ce",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/9ddcfc7db86d01a9669f689452f7dc0813aa80ce/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/stained-glass"
-        }
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/stained-glass",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     },
     {
       "domain": "quilting",
       "name": "agent-domain-quilting",
-      "version": "0.1.0a2",
+      "version": "0.1.0a3",
       "runtime": "python>=3.11",
       "cli": "adp-quilting",
       "capability": "packages/quilting/src/adp_quilting/capabilities.json",
@@ -471,16 +446,16 @@
       "introduction": "docs/tasks/quilting.md",
       "release_assets": [
         {
-          "filename": "agent_domain_quilting-0.1.0a2-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl",
-          "sha256": "13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad",
-          "size_bytes": 24458
+          "filename": "agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+          "sha256": "43235383f10d045a1e9bf9b7187630679208aa1cd636c2178e9766633e4cce43",
+          "size_bytes": 30645
         },
         {
-          "filename": "agent_domain_quilting-0.1.0a2.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2.tar.gz",
-          "sha256": "720c62285b71757a32c961e354e5726f4cbe7c5a8e3b2f199d06e4ebe03c8a6a",
-          "size_bytes": 33889
+          "filename": "agent_domain_quilting-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3.tar.gz",
+          "sha256": "acc55cf680a75a79fa004d76760211ac6901731243befe5335c0e4899dd97d7e",
+          "size_bytes": 44554
         }
       ],
       "install_argv": [
@@ -488,7 +463,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_quilting-0.1.0a2-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-quilting",
@@ -509,7 +484,7 @@
           "requirement": "Install the pdf extra for text PDF inspection."
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/quilting/src/adp_quilting/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/quilting/src/adp_quilting/capabilities.json",
       "selection_hints": {
         "task_phrases": [
           "Recalculate cuts, assembly counts and purchases from a new quilt grid",
@@ -533,21 +508,16 @@
         "contract": "Check the versioned capability file before installation."
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "quilting",
-        "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-        "commit": "4130da8e569b4fa1b17f20ec3f6346f59762713d",
-        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/4130da8e569b4fa1b17f20ec3f6346f59762713d/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/quilting"
-        }
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/quilting",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     },
     {
       "domain": "subtitles",
       "name": "agent-domain-subtitles",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "runtime": "python>=3.11",
       "cli": "adp-subtitles",
       "capability": "packages/subtitles/src/agent_domain_subtitles/capabilities.json",
@@ -558,16 +528,16 @@
       "introduction": "docs/tasks/subtitles.md",
       "release_assets": [
         {
-          "filename": "agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
-          "sha256": "83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82",
-          "size_bytes": 26144
+          "filename": "agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "sha256": "413345ca5c5776ec581e50c7d371736a166f97b2f65a9aa5a40ee9f2cf582d63",
+          "size_bytes": 29120
         },
         {
-          "filename": "agent_domain_subtitles-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3.tar.gz",
-          "sha256": "801327bb3b55f17163aac5e475f22496e014ed57bceea708d2219428d833833e",
-          "size_bytes": 34189
+          "filename": "agent_domain_subtitles-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4.tar.gz",
+          "sha256": "29e1c18bd5b404f975cb38a4f222c8c7e7286b1e09605ffcc5c5ed9700fb3e67",
+          "size_bytes": 40428
         }
       ],
       "install_argv": [
@@ -575,7 +545,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-subtitles",
@@ -596,7 +566,7 @@
           "requirement": "ZIP export requires an existing local output directory with hard link support."
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
       "selection_hints": {
         "task_phrases": [
           "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review",
@@ -620,21 +590,16 @@
         "contract": "Check the versioned capability file before installation."
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "subtitles",
-        "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-        "commit": "16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58",
-        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/subtitles"
-        }
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/subtitles",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     },
     {
       "domain": "lighting",
       "name": "agent-domain-lighting",
-      "version": "0.1.0a2",
+      "version": "0.1.0a3",
       "runtime": "python>=3.11",
       "cli": "adp-lighting",
       "capability": "packages/lighting/src/adp_lighting/capabilities.json",
@@ -645,16 +610,16 @@
       "introduction": "docs/tasks/lighting.md",
       "release_assets": [
         {
-          "filename": "agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-          "sha256": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0",
-          "size_bytes": 27473
+          "filename": "agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "sha256": "128319e0ca88c689f883e87d752ffcd48ed41bd9a6a0832b9366c12f9e708be2",
+          "size_bytes": 32770
         },
         {
-          "filename": "agent_domain_lighting-0.1.0a2.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2.tar.gz",
-          "sha256": "3b73ed356b769dbfe604321672a932dc5b7f18dd2173d7e6957a61176214f272",
-          "size_bytes": 39031
+          "filename": "agent_domain_lighting-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3.tar.gz",
+          "sha256": "8bf284e9f5eee9c9bba32eb602d07e5aa58a481804f221ea2b755446ab974973",
+          "size_bytes": 47455
         }
       ],
       "install_argv": [
@@ -662,7 +627,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-lighting",
@@ -683,7 +648,7 @@
           "requirement": "Writing an artifact requires an existing local output directory with hard link support."
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/lighting/src/adp_lighting/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/lighting/src/adp_lighting/capabilities.json",
       "selection_hints": {
         "task_phrases": [
           "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping",
@@ -706,15 +671,10 @@
         "contract": "Check the versioned capability file before installation."
       },
       "source_distribution": {
+        "kind": "monorepo",
         "domain": "lighting",
-        "url": "https://github.com/agent-domain-platforms/lighting-patch",
-        "commit": "bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f",
-        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f/source-manifest.json",
-        "canonical_source": {
-          "tag": "v0.1.0-alpha.9",
-          "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-          "path": "packages/lighting"
-        }
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/lighting",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     }
   ],
@@ -732,13 +692,13 @@
   "catalog": "docs/catalog.md",
   "distribution": {
     "channel": "github-releases",
-    "tag": "v0.1.0-alpha.9",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "tag": "v0.1.0-alpha.10",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "registry_publications": [],
-    "verification": "docs/verification-alpha9.md",
-    "source_ref": "v0.1.0-alpha.9",
+    "verification": "docs/verification-alpha10.md",
+    "source_ref": "v0.1.0-alpha.10",
     "availability": "Check the release URL for publication status and the manifest for source commit and hosted checks."
   },
   "discovery_evidence": "docs/agent-discovery-2026-12-10.json",

@@ -475,7 +475,7 @@ class FirstChecks(unittest.TestCase):
             item = copy.deepcopy(PLATFORMS[0])
             item["release_assets"][0][field] = bad
             with self.subTest(field=field), self.assertRaises(ValueError):
-                first_checks.release_install(item, "v0.1.0-alpha.9")
+                first_checks.release_install(item, "v" + json.loads((ROOT / "capabilities.json").read_bytes())["release"])
 
     def test_version_and_fixtures(self):
         for item in PLATFORMS:

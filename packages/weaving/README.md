@@ -1,8 +1,8 @@
 # Agent Domain Platform · Weaving
 
-Repository release `v0.1.0-alpha.9` ships Python package `agent-domain-weaving` version `0.1.0a5`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_weaving-0.1.0a5-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+Target repository release `v0.1.0-alpha.10` is for Python package `agent-domain-weaving` version `0.1.0a6`. Use these release assets once published. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl) · [Source archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
-After [installing the pinned wheel](#install-and-build), run `adp-weaving --version` from that virtual environment. Stop unless the JSON has `ok: true`, `result.name: "agent-domain-weaving"`, and `result.version: "0.1.0a5"`.
+After [installing the pinned wheel](#install-and-build), run `adp-weaving --version` from that virtual environment. Stop unless the JSON has `ok: true`, `result.name: "agent-domain-weaving"`, and `result.version: "0.1.0a6"`.
 
 **First result with the [synthetic four-shaft WIF](examples/repeat-boundary.wif)**
 
@@ -33,15 +33,15 @@ The float report covers both faces and finite or repeated boundaries. The caller
 
 From `packages/weaving`, use CPython 3.10 or newer in a local virtual environment. The installed CLI uses the standard library only and runs offline. The examples use PowerShell 7.3 or newer. On POSIX, use `.venv/bin/python` and `.venv/bin/adp-weaving`.
 
-For the pinned release above, match the wheel filename and package version to its manifest, then compare the downloaded wheel's SHA-256 with the manifest and `SHA256SUMS`. Stop if any value differs. For another tag, use that tag's assets and expected package version together.
+Once the target release is published, match the wheel filename and package version to its manifest. Compare the downloaded wheel's SHA-256 with the manifest and `SHA256SUMS`, and stop if any value differs. For another tag, use that tag's assets and expected package version together.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\agent_domain_weaving-0.1.0a5-py3-none-any.whl
+Get-FileHash -Algorithm SHA256 .\agent_domain_weaving-0.1.0a6-py3-none-any.whl
 ```
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install --no-index --no-deps .\agent_domain_weaving-0.1.0a5-py3-none-any.whl
+.\.venv\Scripts\python -m pip install --no-index --no-deps .\agent_domain_weaving-0.1.0a6-py3-none-any.whl
 .\.venv\Scripts\adp-weaving --version
 ```
 
@@ -53,13 +53,13 @@ python -m venv .venv
 .\.venv\Scripts\adp-weaving --version
 ```
 
-Build the source archive and wheel locally, then install the wheel into a fresh environment.
+Build `dist/agent_domain_weaving-0.1.0a6.tar.gz` and the wheel locally. Install the wheel into a fresh environment and check that `capabilities` reports `result.version` as `0.1.0a6`.
 
 ```powershell
 .\.venv\Scripts\python -m pip install build
 .\.venv\Scripts\python -m build
 python -m venv .release-validation/wheel
-.\.release-validation\wheel\Scripts\python -m pip install --no-index --no-deps .\dist\agent_domain_weaving-0.1.0a5-py3-none-any.whl
+.\.release-validation\wheel\Scripts\python -m pip install --no-index --no-deps .\dist\agent_domain_weaving-0.1.0a6-py3-none-any.whl
 .\.release-validation\wheel\Scripts\adp-weaving capabilities
 ```
 

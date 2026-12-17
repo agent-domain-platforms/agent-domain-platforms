@@ -1,6 +1,6 @@
 # agent-domain-garment
 
-GitHub prerelease tag `v0.1.0-alpha.9` ships `agent-domain-garment` version `0.1.0-alpha.4`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+The target GitHub prerelease is `v0.1.0-alpha.10` with `agent-domain-garment` version `0.1.0-alpha.5`. The planned release links are for use after publication. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Target npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 The restricted FreeSewing Sandy profile supports a 40 or 50 mm finished waistband height and an experimental three-size batch. Agents can inspect state, edit candidates, regenerate geometry, validate, commit and export. A size batch preserves its committed base and reports each size independently.
 
@@ -8,18 +8,18 @@ This source checkout contains the unreleased `diagnose-scale` command for Sandy 
 
 Node.js **22+** is required. Python, an AI provider and a hosted service are not required. Eight direct FreeSewing dependencies remain pinned to **4.10.2**. The source candidate also pins the Saxes XML parser to 6.0.0. The `--help` option and `capability` command return the same JSON card. See [capability.json](capability.json).
 
-## Install the published package
+## Install the Alpha 10 target package
 
-Match the archive filename and package version to the release manifest. Compare the downloaded archive's SHA-256 with both the manifest and `SHA256SUMS`. Stop if any value differs. In a consumer npm project:
+For pre-release testing, use the locally built archive from the source steps below. When downloading a release archive, match the filename and package version to the release manifest. Compare the archive's SHA-256 with both the manifest and `SHA256SUMS`. Stop if any value differs. Run these commands in a consumer npm project.
 
 ```sh
-npm install ./agent-domain-garment-0.1.0-alpha.4.tgz
+npm install ./agent-domain-garment-0.1.0-alpha.5.tgz
 npm exec --offline -- adp-garment capability
 ```
 
-Installation needs registry access or a populated cache for dependencies. The installed CLI returns its capability card under `result`. Stop unless the response has `ok: true`, `result.package.name` equal to `agent-domain-garment`, and `result.package.version` equal to `0.1.0-alpha.4`. The older `0.1.0-alpha.3` archive predates the waistband-height and three-size workflows.
+Installation needs registry access or a populated cache for dependencies. The installed CLI returns its capability card under `result`. Stop unless the response has `ok: true`, `result.package.name` equal to `agent-domain-garment`, and `result.package.version` equal to `0.1.0-alpha.5`. The older `0.1.0-alpha.3` archive predates the waistband-height and three-size workflows.
 
-Contributors need **pnpm 11.25.0 and Node.js 22.13+** for the source lockfile workflow. From this package directory:
+Contributors need **pnpm 11.25.0 and Node.js 22.13+** for the source lockfile workflow. Run these commands from this package directory. `pnpm pack` produces `agent-domain-garment-0.1.0-alpha.5.tgz` for local testing.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -71,7 +71,7 @@ Individual edits link `revision_id`, `candidate_id`, `candidate_hash`, `artifact
 
 ## Workflow 1: choose height, validate, commit, export
 
-Run these PowerShell examples in a consumer project after installing the published archive. Use new state/output paths for a new run. IDs come from `.result`.
+Run these PowerShell examples in a consumer project after installing the archive described above. Use new state/output paths for a new run. IDs come from `.result`.
 
 ```powershell
 function Invoke-Garment {

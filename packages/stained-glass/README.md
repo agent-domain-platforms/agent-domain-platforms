@@ -1,8 +1,8 @@
 # Stained glass domain platform
 
-Repository prerelease `v0.1.0-alpha.9` provides the Python package `agent-domain-stained-glass` version `0.1.0a5`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_stained_glass-0.1.0a5-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+The target repository prerelease `v0.1.0-alpha.10` provides the Python package `agent-domain-stained-glass` version `0.1.0a6`. Use these links once the release is published. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
-After installing the pinned wheel, run `adp-stained-glass --version` in its virtual environment. Stop if the top-level JSON fields `name` and `version` differ from `agent-domain-stained-glass` and `0.1.0a5`.
+After installing the candidate, run `adp-stained-glass --version` in its virtual environment. Expect `name` to be `agent-domain-stained-glass` and `version` to be `0.1.0a6`. Confirm the same version in `result.version` from `adp-stained-glass capabilities`.
 
 The Alpha 9 wheel predates `seam-range`. Use an installation whose `capabilities` lists that command for the [seam range example](#compare-a-seam-range-with-material-reassignment).
 
@@ -37,12 +37,12 @@ Python `0.1.0a5` adds a read-only straight-vector PDF report and an experimental
 
 ## Install and inspect capabilities
 
-Use Python 3.11 or newer. Match the wheel's filename, size and package version to the release manifest. Compare its SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs. Run these commands from the download directory.
+Use Python 3.11 or newer. For a published download, match the archive's filename, size and package version to the release manifest. Compare its SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs. Run these commands from the directory containing the candidate wheel.
 
 ```sh
 python -m venv .venv
 # Activate .venv/bin/activate on POSIX, or .venv\Scripts\Activate.ps1 in PowerShell.
-python -m pip install ./agent_domain_stained_glass-0.1.0a5-py3-none-any.whl
+python -m pip install ./agent_domain_stained_glass-0.1.0a6-py3-none-any.whl
 adp-stained-glass --version
 adp-stained-glass capabilities
 ```
@@ -209,7 +209,7 @@ The guide uses the same durable delivery contract as the design export. For exam
 
 `inspect-pdf` reads a local PDF without a project store. Select a one-based page and give the region in millimeters from the bottom-left of its MediaBox, after applying the caller's scale factor. The default factor is 1. The report includes the PDF user-unit conversion, document digest, path coordinates and their source operation indexes. These are the PDF's document coordinates. Printer output requires separate measurement.
 
-Run the [synthetic example](examples/pdf-preflight.py) from a source checkout or unpacked source distribution with `0.1.0a5` installed. Use a fresh directory.
+Run the [synthetic example](examples/pdf-preflight.py) from a source checkout or unpacked source distribution with `0.1.0a6` installed. Use a fresh directory.
 
 ```sh
 python examples/pdf-preflight.py glass-pdf-example
@@ -295,5 +295,7 @@ Build using the same activated package-local `.venv`, so no global tools are ins
 python -m pip install build
 python -m build
 ```
+
+The local candidate artifacts are `dist/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl` and `dist/agent_domain_stained_glass-0.1.0a6.tar.gz`.
 
 These commands produce local build artifacts; they do not publish a package. Original release code, documentation and the synthetic fixture use Apache-2.0. Dependency licenses and local code provenance are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

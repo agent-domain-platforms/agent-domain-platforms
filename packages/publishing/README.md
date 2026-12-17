@@ -1,8 +1,8 @@
 # Agent Domain Publishing
 
-GitHub prerelease tag `v0.1.0-alpha.9` ships Python package `agent-domain-publishing` version `0.1.0a5`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS)
+The target GitHub prerelease is `v0.1.0-alpha.10` for Python package `agent-domain-publishing` version `0.1.0a6`. Use these links after publication. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl) · [Source archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
-Verify the wheel before [installing locally](#install-locally). The version check in the same virtual environment must report `{"version": "0.1.0a5"}` before you run a workflow.
+Verify the wheel before [installing locally](#install-locally). The version check in the same virtual environment must report `{"version": "0.1.0a6"}` before you run a workflow.
 
 An open-source local publishing core that lets external agents compose operations on source records, documents, assets, layouts, and editions. Use `fixed-card-a4@2` for editable two-card layouts and bounded copy/placement comparison. Use `catalog-table-a4@1` to insert or edit rows and track their movement across A4 pages.
 
@@ -20,17 +20,17 @@ The CLI exposes individual operations. An agent can inspect a candidate, change 
 
 1. Install Python 3.11 or later and [Typst CLI 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1). Put Typst on PATH or set `ADP_TYPST` to its executable.
 2. Place the pinned [Noto Sans KR TTF](https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf) in a dedicated directory as `NotoSansKR.ttf` and set `ADP_FONT_DIR` to that directory. The file SHA-256 is `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. The renderer excludes system fonts.
-3. Use the pinned release assets above. Match the archive filename and package version to the manifest, and compare the archive's SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs. You can also build the two archives from this checkout as described below.
+3. After the target release is published, use the pinned assets above. Match the archive filename and package version to the manifest, and compare the archive's SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs. You can also build the two archives from this checkout as described below.
 4. Create a virtual environment and install the verified archive from the location where you saved it.
 
 ```text
 python -m venv .venv
 # Activate .venv for your shell, then:
-python -m pip install ./agent_domain_publishing-0.1.0a5-py3-none-any.whl
+python -m pip install ./agent_domain_publishing-0.1.0a6-py3-none-any.whl
 adp-publishing --version
 ```
 
-Stop if the version command fails or the JSON `version` differs from `0.1.0a5`. Once the version matches, try the example.
+Stop if the version command fails or the JSON `version` differs from `0.1.0a6`. Once the version matches, try the example.
 
 ```sh
 adp-publishing capabilities
@@ -40,7 +40,7 @@ adp-publishing --state demo inspect
 
 For example, set the runtime location in PowerShell with `$env:ADP_TYPST = 'C:\tools\typst.exe'` and `$env:ADP_FONT_DIR = 'C:\tools\adp-fonts'`, replaced with paths on your machine. On POSIX shells, export the same environment variables.
 
-To install from the source archive, pass `./agent_domain_publishing-0.1.0a5.tar.gz` to `pip install` instead. From a checkout, run `python -m pip install .` in this package directory. The core runs offline once dependencies are available and needs no browser, model key, service account, or network endpoint.
+To install from the source archive, pass `./agent_domain_publishing-0.1.0a6.tar.gz` to `pip install` instead. From a checkout, run `python -m pip install .` in this package directory. The core runs offline once dependencies are available and needs no browser, model key, service account, or network endpoint.
 
 ## Insert a catalog row and verify page movement
 
@@ -167,7 +167,7 @@ The `fixed-card-ink@1` policy checks conservative glyph bounds against all four 
 python -m pip install build
 python -m build
 # In a fresh virtual environment, install the built wheel:
-python -m pip install dist/agent_domain_publishing-0.1.0a5-py3-none-any.whl
+python -m pip install dist/agent_domain_publishing-0.1.0a6-py3-none-any.whl
 python -m unittest discover -s tests -v
 ```
 

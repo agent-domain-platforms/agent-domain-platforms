@@ -15,7 +15,7 @@ import sys
 # Never use the input to select a schema or compose output strings.
 RULES = {
     "publishing": {
-        "version": "0.1.0a5",
+        "version": "0.1.0a6",
         "operation": "validate",
         "summary": "The exact four-column A4 table candidate passed layout validation with a checked PDF artifact and a row-to-page map.",
         "fields": {
@@ -36,7 +36,7 @@ RULES = {
         }
     },
     "weaving": {
-        "version": "0.1.0a5",
+        "version": "0.1.0a6",
         "operation": "verify",
         "summary": "The WIF snapshot passed its configured digital float limit.",
         "fields": {
@@ -56,7 +56,7 @@ RULES = {
         }
     },
     "garment": {
-        "version": "0.1.0-alpha.4",
+        "version": "0.1.0-alpha.5",
         "operation": "export",
         "summary": "The CLI reported an export of a committed Sandy revision with checksums for the pattern JSON and SVG.",
         "fields": {
@@ -76,13 +76,13 @@ RULES = {
         }
     },
     "packaging": {
-        "version": "0.1.0a4",
+        "version": "0.1.0a5",
         "operation": "validate",
         "summary": "The exported label PDF passed validation, including the required EAN-13 quiet-zone check.",
         "fields": {
             "/ok": True,
             "/result/status": "pass",
-            "/result/validator": "basic-label-v1@0.1.0a4+quiet-zone.1",
+            "/result/validator": "basic-label-v1@0.1.0a5+quiet-zone.1",
             "/result/pdf/observations/barcode_quiet_zone/status": "pass",
             "/result/issues": [],
             "/result/pdf/status": "pass",
@@ -100,7 +100,7 @@ RULES = {
         }
     },
     "stained-glass": {
-        "version": "0.1.0a5",
+        "version": "0.1.0a6",
         "operation": "validate",
         "summary": "A two-piece candidate passed geometry validation and the supplied material-area checks.",
         "fields": {
@@ -117,7 +117,7 @@ RULES = {
         }
     },
     "quilting": {
-        "version": "0.1.0a2",
+        "version": "0.1.0a3",
         "operation": "verify-export",
         "summary": "The exported quilt kit passed internal checks for its cutting and purchase tables.",
         "fields": {
@@ -129,7 +129,7 @@ RULES = {
         }
     },
     "subtitles": {
-        "version": "0.1.0a3",
+        "version": "0.1.0a4",
         "operation": "verify",
         "summary": "The subtitle ZIP matched the recorded artifact checksum and committed revision.",
         "fields": {
@@ -149,12 +149,12 @@ RULES = {
         }
     },
     "lighting": {
-        "version": "0.1.0a2",
+        "version": "0.1.0a3",
         "operation": "verify-csv",
         "summary": "The handoff CSV rows matched the selected committed revision.",
         "fields": {
             "/ok": True,
-            "/version": "0.1.0a2",
+            "/version": "0.1.0a3",
             "/schema_version": 1
         },
         "types": {

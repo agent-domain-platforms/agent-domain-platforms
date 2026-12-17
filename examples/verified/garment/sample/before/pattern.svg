@@ -346,7 +346,7 @@ transform="scale(1)">
 <path  class="scalebox metric fill-bg" id="fs-5" d="M -50,430.67 L -50,480.67 L 50,480.67 L 50,430.67 L -50,430.67 z" />
 <text  class="text-4xl fill-note font-bold left" transform="matrix(1, 0, 0, 1, 0, 0) rotate(0 -5.116975481326067e-14 360.6655134996809)" x="0" y="360.67"><tspan>1 </tspan>
 </text>
-<text  class="text-sm fill-current left" transform="matrix(1, 0, 0, 1, 0, 0) rotate(0 -5.116975481326067e-14 360.6655134996809)" x="0" y="364.67"><tspan>Monday, Dec 14, 2026 </tspan>
+<text  class="text-sm fill-current left" transform="matrix(1, 0, 0, 1, 0, 0) rotate(0 -5.116975481326067e-14 360.6655134996809)" x="0" y="364.67"><tspan>Thursday, Dec 17, 2026 </tspan>
 </text>
 <text  transform="matrix(1, 0, 0, 1, 0, 0) rotate(0 -5.116975481326067e-14 360.6655134996809)" class="text-lg fill-current font-bold left" x="0" y="376.67"><tspan>skirt </tspan>
 </text>
@@ -388,7 +388,7 @@ transform="scale(1)">
 </text>
 <text  class="text-4xl fill-note font-bold left" transform="matrix(1, 0, 0, 1, 0, 0) rotate(0 201.4 2.4664386534827693e-14)" x="201.4" y="0"><tspan>2 </tspan>
 </text>
-<text  class="text-sm fill-current left" transform="matrix(1, 0, 0, 1, 0, 0) rotate(0 201.4 2.4664386534827693e-14)" x="201.4" y="4"><tspan>Monday, Dec 14, 2026 </tspan>
+<text  class="text-sm fill-current left" transform="matrix(1, 0, 0, 1, 0, 0) rotate(0 201.4 2.4664386534827693e-14)" x="201.4" y="4"><tspan>Thursday, Dec 17, 2026 </tspan>
 </text>
 <text  transform="matrix(1, 0, 0, 1, 0, 0) rotate(0 201.4 2.4664386534827693e-14)" class="text-lg fill-current font-bold left" x="201.4" y="16"><tspan>straightWaistband </tspan>
 </text>

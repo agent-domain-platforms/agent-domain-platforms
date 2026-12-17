@@ -1,6 +1,6 @@
 {
   "domain": "garment",
-  "version": "0.1.0-alpha.4",
+  "version": "0.1.0-alpha.5",
   "ok": true,
   "before": {
     "waistband_height_mm": 40.0,
@@ -44,13 +44,13 @@
     "after/manifest.json"
   ],
   "sha256": {
-    "before/pattern.svg": "b242cd40dc89569a850241acf0986827402db7191283736ccec7ba3766df0ee9",
-    "before/pattern.json": "b6d10266f8a575d39d4ab657b7e99b65ae47908a99130fe0b9d625a1ed001539",
-    "before/manifest.json": "441d5bea7f7a108cfc10c8e306372cf790bd4f364d155253af61d84db72dc255",
-    "after/pattern.svg": "32b14f7e351b3681b6025d3ff6e439295402cfd6a827a7d6196ac722ac21b6f8",
-    "after/pattern.json": "2eed1ad06b16cfeb0130e4126d7a55c1d918abe390153c4c173737d8f1d11305",
-    "after/manifest.json": "fa54efae082afd2a377041d5c2adfd436b00d93a2f549dc5bc4cac89c5487816"
+    "before/pattern.svg": "84a3e2eea3fcac1324ed8147934eba022e24a19c2efa2636ed75ff1254d6112e",
+    "before/pattern.json": "4bd81ee90874767c7932553e7641549f630f24d409ca2890835b61e071c508d0",
+    "before/manifest.json": "74f2350886cd606f0755b92e1a102e845380689d3a5db83d8a9ae8d875f5b5a7",
+    "after/pattern.svg": "17649008a370b048fb52cbe11c337f6a1aa4fd21697b0022e16243eab7f15e56",
+    "after/pattern.json": "8a4b841db803ac82ada2ebe5ff29d73b39be29798ee3f21272d2fe1938a36afb",
+    "after/manifest.json": "38b98acdfd784cc20e173c4de89db64a8032e4a7339a233d195231b837a28420"
   },
-  "package_source": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
+  "package_source": "a086647fb7a1cefdea12c7665bf5b4c49da60b73ee85a74dce953dbe78a98ad5",
   "input_kind": "synthetic"
 }
