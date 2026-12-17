@@ -6,11 +6,11 @@
     {
       "domain": "publishing",
       "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-      "commit": "2a173f21dbd8c04fc3a0a4540764f27fccdfd202",
-      "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/2a173f21dbd8c04fc3a0a4540764f27fccdfd202/source-manifest.json",
+      "commit": "9c4153cbfcd9c9e923685fccd47b489096c601e3",
+      "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/9c4153cbfcd9c9e923685fccd47b489096c601e3/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.9",
-        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+        "tag": "v0.1.0-alpha.10",
+        "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/publishing"
       },
       "description": "Generate a Typst PDF catalog with a fixed four-column A4 table or two product cards. Check text overflow and approved images. The CSV example keeps leading zeros in product IDs and prices and tracks rows across page breaks.",
@@ -30,11 +30,11 @@
     {
       "domain": "weaving",
       "url": "https://github.com/agent-domain-platforms/weaving-wif",
-      "commit": "97cc8458ee69aa2137191ced3ed0698998692f20",
-      "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/97cc8458ee69aa2137191ced3ed0698998692f20/source-manifest.json",
+      "commit": "dba53f6f2841e0fbce61539c424058e4c7492d7e",
+      "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/dba53f6f2841e0fbce61539c424058e4c7492d7e/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.9",
-        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+        "tag": "v0.1.0-alpha.10",
+        "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/weaving"
       },
       "description": "Edit threading and treadling in four- or eight-shaft WIF weaving drafts. Preserve metadata and colors, inspect the drawdown, and check for long floats across a repeat boundary. Use the Python CLI to search for treadling changes within a float limit.",
@@ -53,11 +53,11 @@
     {
       "domain": "garment",
       "url": "https://github.com/agent-domain-platforms/garment-patterns",
-      "commit": "b1c67881d599ff9691936d5aee5a7d7a5913013c",
-      "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/b1c67881d599ff9691936d5aee5a7d7a5913013c/source-manifest.json",
+      "commit": "2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960",
+      "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.9",
-        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+        "tag": "v0.1.0-alpha.10",
+        "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/garment"
       },
       "description": "Redraft a FreeSewing Sandy half-circle skirt pattern and export SVG. Check seam lengths at the waistband, adjust band height while keeping the same total length, and validate three sizes.",
@@ -79,11 +79,11 @@
     {
       "domain": "packaging",
       "url": "https://github.com/agent-domain-platforms/packaging-labels",
-      "commit": "eb75f3925732ce58da3abb319ecd4971195a408d",
-      "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/eb75f3925732ce58da3abb319ecd4971195a408d/source-manifest.json",
+      "commit": "b7a1053c950ac41fe3d617339ea190a6462692d5",
+      "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/b7a1053c950ac41fe3d617339ea190a6462692d5/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.9",
-        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+        "tag": "v0.1.0-alpha.10",
+        "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/packaging"
       },
       "description": "Edit SVG label copy and check text bounds, font size and barcode quiet zones in the PDF. A PyMuPDF and ZXing-C++ example verifies the rendered EAN-13 (EAN13) barcode. Compare two SKU variants with separate approvals.",
@@ -105,11 +105,11 @@
     {
       "domain": "stained-glass",
       "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-      "commit": "9ddcfc7db86d01a9669f689452f7dc0813aa80ce",
-      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/9ddcfc7db86d01a9669f689452f7dc0813aa80ce/source-manifest.json",
+      "commit": "166d9ed0abd870c665122bf6ce9998a40f02706d",
+      "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/166d9ed0abd870c665122bf6ce9998a40f02706d/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.9",
-        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+        "tag": "v0.1.0-alpha.10",
+        "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/stained-glass"
       },
       "description": "Use adp-stained-glass (agent-domain-stained-glass) to edit a two-piece stained glass panel in millimetres. Move a shared seam, check material area limits and export SVG and DXF. Verify DXF with ezdxf. Split rectangular pieces and inspect straight paths, open ends and scale in a vector PDF pattern.",
@@ -128,11 +128,11 @@
     {
       "domain": "quilting",
       "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-      "commit": "4130da8e569b4fa1b17f20ec3f6346f59762713d",
-      "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/4130da8e569b4fa1b17f20ec3f6346f59762713d/source-manifest.json",
+      "commit": "8348998d8a3fa331d5e3f09ef873ae3bf1092700",
+      "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/8348998d8a3fa331d5e3f09ef873ae3bf1092700/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.9",
-        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+        "tag": "v0.1.0-alpha.10",
+        "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/quilting"
       },
       "description": "Quilt yardage calculator for estimating fabric requirements from a rectangular grid with a fixed center panel. Resize one pattern size independently and check the cutting list, block counts and purchases. Review cutting rows from a text PDF. The Excel example checks saved cuts with openpyxl.",
@@ -153,11 +153,11 @@
     {
       "domain": "subtitles",
       "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-      "commit": "16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58",
-      "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/16dbb7c9dba3b73d8c97b5c49e40e29de32b4d58/source-manifest.json",
+      "commit": "771ba2117864b9c623ce1d8b7217c342a1a9fc8d",
+      "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/771ba2117864b9c623ce1d8b7217c342a1a9fc8d/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.9",
-        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+        "tag": "v0.1.0-alpha.10",
+        "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/subtitles"
       },
       "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks cue timing and drift.",
@@ -182,11 +182,11 @@
     {
       "domain": "lighting",
       "url": "https://github.com/agent-domain-platforms/lighting-patch",
-      "commit": "bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f",
-      "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/bfa7a27f8ca3d1dae9ff1aa6ac48918793d42b7f/source-manifest.json",
+      "commit": "b6a1779f21a842637ee1dd6b74ddea914d94e07e",
+      "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/b6a1779f21a842637ee1dd6b74ddea914d94e07e/source-manifest.json",
       "canonical_source": {
-        "tag": "v0.1.0-alpha.9",
-        "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+        "tag": "v0.1.0-alpha.10",
+        "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/lighting"
       },
       "description": "Detect DMX overlap and address collisions. Compare an MVR lighting design with a patch CSV offline, read grandMA3 Patch2PDF and check single-break GDTF footprints. Match fixtures by UUID or explicit mapping. The pymvr example checks a saved CSV by UUID.",

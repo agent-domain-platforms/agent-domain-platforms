@@ -14,14 +14,10 @@ import first_checks
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / ".release-validation/unassisted-recovery/distributions"
 REPOSITORY = "https://github.com/agent-domain-platforms/agent-domain-platforms"
-RELEASE = "v0.1.0-alpha.9"
-GUIDES = "skills-v0.1.4"
-# Reviewed CLI and setup guidance. Package contents still come from RELEASE.
-CHECKS = "5eaaacf58e575ce589e3daa7192fdf0daaa77772"
-PINS = {
-    RELEASE: "4b6ef1711a040f9af9815b120792714997d471dc",
-    GUIDES: "179f7463e95366e89d1ffb6c6e530c9964080c50",
-}
+RELEASE = "v0.1.0-alpha.10"
+GUIDES = "skills-v0.1.5"
+CHECKS = "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8"
+PINS = {RELEASE: CHECKS, GUIDES: CHECKS}
 DOMAINS = {
     "quilting": {
         "repo": "quilting-patterns",
@@ -32,6 +28,8 @@ DOMAINS = {
         "tag": RELEASE,
         "summary": "Recalculate cuts, assembly counts and purchases from a new quilt grid. Extract cutting rows from a text PDF with page and line evidence for review.",
         "workflows": (
+            "Compare alternative column counts around a fixed center panel.",
+            "Experimental. Compare cutting rows and purchase lengths at different usable fabric widths.",
             "Recalculate cuts, assembly counts and purchases from a new quilt grid.",
             "Experimental — Extract cutting rows from a text PDF with page and line evidence for review.",
             "Audit a cutting table and inspect individual findings even when the CLI exits successfully.",
@@ -50,6 +48,8 @@ DOMAINS = {
         "export_requirement": "ZIP export requires an existing local output directory with hard link support.",
         "summary": "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.",
         "workflows": (
+            "Review Korean and English cue decisions by deletion interval.",
+            "Experimental. Flag short remaining cues using a caller-supplied duration threshold.",
             "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review.",
             "Experimental — Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.",
             "Apply one or more original-time deletions, review partial cues per language and validate the revised candidate.",
@@ -69,6 +69,8 @@ DOMAINS = {
         "export_requirement": "Writing an artifact requires an existing local output directory with hard link support.",
         "summary": "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
         "workflows": (
+            "Compare two patch validations against one MVR design.",
+            "Experimental. Find contiguous free DMX slots within one universe.",
             "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping.",
             "Experimental — Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
             "Import both files, resolve fixture identity, inspect the proposed patch and export the review.",
@@ -86,6 +88,8 @@ DOMAINS = {
         "integration_title": "Typst native package and checked catalog PDF integration",
         "summary": "Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.",
         "workflows": (
+            "Plan cell edits from two CSV price lists with matching row IDs and order.",
+            "Experimental. Move a row and inspect the resulting page breaks in a four-column PDF.",
             "Reflow a four-column A4 product table while tracking row IDs and page changes.",
             "Experimental — Compare approved copy and layout alternatives within a render budget.",
             "Update approved copy and its image binding, validate the candidate PDF, then commit and export.",
@@ -102,6 +106,8 @@ DOMAINS = {
         "integration_title": "Bounded WIF exchange with Weave Generator",
         "summary": "Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.",
         "workflows": (
+            "Compare a source WIF with an export and an explicit list of intended edits.",
+            "Experimental. Protect selected drawdown crossings during a treadling search.",
             "Search for treadling changes that meet float limits across repeat boundaries.",
             "Experimental — Edit a four- or eight-shaft WIF while preserving metadata and color assignments.",
             "Reassign the shaft for one warp end and update selected picks on the same candidate, then derive, validate and export.",
@@ -118,6 +124,8 @@ DOMAINS = {
         "integration_title": "Direct FreeSewing Sandy regeneration and SVG comparison",
         "summary": "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
         "workflows": (
+            "Check the physical scale of a Sandy SVG against its reference rectangle.",
+            "Experimental. Change waist and waist-to-floor measurements together in a single candidate.",
             "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length.",
             "Experimental — Check three explicit sizes together before exporting a pattern set.",
             "Adjust the natural waist and waist-to-floor measurements in one project, validating and committing each change.",
@@ -134,6 +142,8 @@ DOMAINS = {
         "integration_title": "Independent PyMuPDF and ZXing-C++ PDF readback",
         "summary": "Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
         "workflows": (
+            "Compare label font sizes against one approval and inspect PDF evidence.",
+            "Experimental. Check two SKU and EAN-13 pairs for a repeated code.",
             "Check left and right EAN-13 quiet zones in the rendered label PDF.",
             "Experimental — Generate two SKU variants from one template and check each approval separately.",
             "Apply approved wording and placement, export a candidate PDF, and confirm the revision after the SVG and PDF checks pass.",
@@ -150,6 +160,8 @@ DOMAINS = {
         "integration_title": "Native ezdxf entity and material-area readback",
         "summary": "Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.",
         "workflows": (
+            "Find seam positions within material limits for two rectangular pieces.",
+            "Experimental. Generate a three-strip SVG guide with two specified seam gaps.",
             "Inspect straight PDF paths for open ends, closed contours and scale discrepancies.",
             "Experimental — Split a rectangular piece vertically and track the resulting three pieces.",
             "Move the seam, inspect material area overages, and reassign an existing material on the candidate before validating and committing.",

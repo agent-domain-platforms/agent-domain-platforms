@@ -4,8 +4,6 @@ The eight domain repositories provide independently usable source checkouts of t
 
 [Published repositories and pinned snapshots](../domain-distributions.json)
 
-Until the eight source repositories are synchronized, the inventory pins the previous release. For Alpha 10 use the [central guide](../README.md) and check the archive hashes.
-
 ## Start with a local input
 
 Open `capabilities.json` and verify the SHA-256 of the adjacent `first-check.json` against
@@ -24,9 +22,9 @@ Develop and review code in this monorepo. The [generator](../tools/build_domain_
 
 | Domains | Package tag | Catalog tag used by the current generator |
 | --- | --- | --- |
-| All eight packages | alpha.9 | alpha.9 |
+| All eight packages | alpha.10 | alpha.10 |
 
-All eight checkouts include an optional Skill, a Python launcher, a domain-specific example and its synthetic outputs from `skills-v0.1.4`. The same tag pins the site catalog used for the example and the Git attributes that preserve sample bytes. The package source and release assets still come from alpha.9.
+All eight checkouts include an optional Skill, a Python launcher, a domain-specific example and its synthetic outputs from `skills-v0.1.5`. The same tag pins the site catalog used for the example and the Git attributes that preserve sample bytes. The package source and release assets still come from alpha.10.
 
 The local `capabilities.json` gives the relative paths and command arguments under `worked_example`. Start with `plan_argv` and `verify_sample_argv` from the checkout root. They need Python 3.12 and run offline. For weaving, quilting with JSON input, subtitles and lighting, `local_source` provides `run_argv`, `verify_argv`, `summary_argv` and the `cli_prefix` for local input. These commands use the included source and Python's standard library. The optional quilt PDF reader requires an installation.
 

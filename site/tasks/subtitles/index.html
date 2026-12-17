@@ -159,7 +159,7 @@ field valid &lt; ready.json
 </code></pre>
 <p>Four cuts flag three Korean cues (<code>ko:3</code>, <code>ko:5</code>, <code>ko:6</code>) and three English cues (<code>en:2</code>, <code>en:5</code>, <code>en:7</code>). Validation prints <code>False</code> and commit returns <code>UNRESOLVED_BOUNDARIES</code>. Validation prints <code>True</code> after the example decisions. Review each boundary before choosing keep or drop for your own files.</p>
 <p>See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/subtitles/README.md">package guide</a> for installation, commit and retry, and ZIP verification on a local filesystem with hard-link support.</p>
-<section><h2>Tagged package source</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/subtitles">Source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a></p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/subtitles-recut">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/subtitles-recut/blob/771ba2117864b9c623ce1d8b7217c342a1a9fc8d/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/pysubs2-subtitles/">pysubs2 bilingual SRT readback</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
@@ -171,7 +171,7 @@ Pass each search word separately. Compare results and check the repository befor
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
 <pre><code>e0bcf02076c15c9af17b19e6ac018d09703c59ca14eb5fd3c6cec8a3f059a76c</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 srt cut list
-gh skill preview agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.5</code></pre>
+gh skill preview agent-domain-platforms/subtitles-recut retime-srt-cuts@771ba2117864b9c623ce1d8b7217c342a1a9fc8d</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
 <pre><code>gh skill install agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.5 --agent codex --scope project</code></pre>

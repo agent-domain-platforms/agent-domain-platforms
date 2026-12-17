@@ -143,7 +143,7 @@ adp-weaving capabilities
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic draft task. An independent parser confirmed the drawdown and repeating floats, and a byte comparison confirmed that only the requested numeric values changed. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
 <h2>Complete colors without a default</h2>
 <p>The current package accepts an omitted <code>WARP.Color</code> or <code>WEFT.Color</code> only when every corresponding end or pick has a valid explicit palette entry. It validates any supplied default and rejects an incomplete list without a default. It does not invent colors, add headers or loosen the four-shaft structural profile. Saved failed alpha3 requests replay their original failure; use a new operation ID for a new attempt after upgrading. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha6.md">Targeted archive and compatibility verification</a></p>
-<section><h2>Tagged package source</h2><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/weaving">Source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">Release manifest</a></p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/weaving-wif">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/weaving-wif/blob/dba53f6f2841e0fbce61539c424058e4c7492d7e/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/wif-interoperability/">WIF interoperability example</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
@@ -155,7 +155,7 @@ Pass each search word separately. Compare results and check the repository befor
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
 <pre><code>e34a692fbeed299e1d18cc9cb866cb36336365413a78e354012a9f4298b43e04</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 wif float
-gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.5</code></pre>
+gh skill preview agent-domain-platforms/weaving-wif wif-weaving@dba53f6f2841e0fbce61539c424058e4c7492d7e</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
 <pre><code>gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.5 --agent codex --scope project</code></pre>

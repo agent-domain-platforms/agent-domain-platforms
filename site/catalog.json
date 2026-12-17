@@ -376,16 +376,34 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/agent-domain-platforms",
-          "pdf-product-cards@skills-v0.1.5"
+          "agent-domain-platforms/publishing-pdf",
+          "pdf-product-cards@9c4153cbfcd9c9e923685fccd47b489096c601e3"
         ],
         "installs": false
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "publishing",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/publishing",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/publishing-pdf",
+        "commit": "9c4153cbfcd9c9e923685fccd47b489096c601e3",
+        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/9c4153cbfcd9c9e923685fccd47b489096c601e3/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.10",
+          "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+          "path": "packages/publishing"
+        },
+        "description": "Generate a Typst PDF catalog with a fixed four-column A4 table or two product cards. Check text overflow and approved images. The CSV example keeps leading zeros in product IDs and prices and tracks rows across page breaks.",
+        "topics": [
+          "pdf",
+          "pdf-generation",
+          "publishing",
+          "catalog",
+          "typst",
+          "python",
+          "cli",
+          "agent-skills",
+          "agent-domain-platforms",
+          "typst-template"
+        ]
       },
       "integration_example": {
         "title": "Typst product-card PDF workflow",
@@ -763,16 +781,33 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/agent-domain-platforms",
-          "wif-weaving@skills-v0.1.5"
+          "agent-domain-platforms/weaving-wif",
+          "wif-weaving@dba53f6f2841e0fbce61539c424058e4c7492d7e"
         ],
         "installs": false
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "weaving",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/weaving",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/weaving-wif",
+        "commit": "dba53f6f2841e0fbce61539c424058e4c7492d7e",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/dba53f6f2841e0fbce61539c424058e4c7492d7e/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.10",
+          "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+          "path": "packages/weaving"
+        },
+        "description": "Edit threading and treadling in four- or eight-shaft WIF weaving drafts. Preserve metadata and colors, inspect the drawdown, and check for long floats across a repeat boundary. Use the Python CLI to search for treadling changes within a float limit.",
+        "topics": [
+          "weaving",
+          "wif",
+          "drawdown",
+          "textiles",
+          "python",
+          "cli",
+          "agent-skills",
+          "agent-domain-platforms",
+          "weaving-drafts"
+        ]
       },
       "integration_example": {
         "title": "WIF interoperability example",
@@ -1181,16 +1216,36 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/agent-domain-platforms",
-          "freesewing-sandy-pattern@skills-v0.1.5"
+          "agent-domain-platforms/garment-patterns",
+          "freesewing-sandy-pattern@2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960"
         ],
         "installs": false
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "garment",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/garment",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/garment-patterns",
+        "commit": "2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960",
+        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.10",
+          "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+          "path": "packages/garment"
+        },
+        "description": "Redraft a FreeSewing Sandy half-circle skirt pattern and export SVG. Check seam lengths at the waistband, adjust band height while keeping the same total length, and validate three sizes.",
+        "topics": [
+          "agent-domain-platforms",
+          "agent-skills",
+          "cli",
+          "freesewing",
+          "freesewing-sandy",
+          "garment-patterns",
+          "nodejs",
+          "parametric-design",
+          "patternmaking",
+          "sewing-pattern",
+          "sewing-patterns",
+          "svg"
+        ]
       },
       "integration_example": {
         "title": "FreeSewing Sandy pattern workflow",
@@ -1506,16 +1561,36 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/agent-domain-platforms",
-          "ean13-label-editing@skills-v0.1.5"
+          "agent-domain-platforms/packaging-labels",
+          "ean13-label-editing@b7a1053c950ac41fe3d617339ea190a6462692d5"
         ],
         "installs": false
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "packaging",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/packaging",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/packaging-labels",
+        "commit": "b7a1053c950ac41fe3d617339ea190a6462692d5",
+        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/b7a1053c950ac41fe3d617339ea190a6462692d5/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.10",
+          "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+          "path": "packages/packaging"
+        },
+        "description": "Edit SVG label copy and check text bounds, font size and barcode quiet zones in the PDF. A PyMuPDF and ZXing-C++ example verifies the rendered EAN-13 (EAN13) barcode. Compare two SKU variants with separate approvals.",
+        "topics": [
+          "packaging",
+          "svg",
+          "pdf",
+          "label-design",
+          "ean-13",
+          "barcode",
+          "python",
+          "cli",
+          "agent-skills",
+          "agent-domain-platforms",
+          "zxing-cpp",
+          "pymupdf"
+        ]
       },
       "integration_example": {
         "title": "PyMuPDF and ZXing label readback",
@@ -1807,16 +1882,33 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/agent-domain-platforms",
-          "stained-glass-panels@skills-v0.1.5"
+          "agent-domain-platforms/stained-glass-design",
+          "stained-glass-panels@166d9ed0abd870c665122bf6ce9998a40f02706d"
         ],
         "installs": false
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "stained-glass",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/stained-glass",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/stained-glass-design",
+        "commit": "166d9ed0abd870c665122bf6ce9998a40f02706d",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/166d9ed0abd870c665122bf6ce9998a40f02706d/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.10",
+          "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+          "path": "packages/stained-glass"
+        },
+        "description": "Use adp-stained-glass (agent-domain-stained-glass) to edit a two-piece stained glass panel in millimetres. Move a shared seam, check material area limits and export SVG and DXF. Verify DXF with ezdxf. Split rectangular pieces and inspect straight paths, open ends and scale in a vector PDF pattern.",
+        "topics": [
+          "stained-glass",
+          "svg",
+          "dxf",
+          "geometry",
+          "python",
+          "cli",
+          "agent-skills",
+          "agent-domain-platforms",
+          "ezdxf"
+        ]
       },
       "integration_example": {
         "title": "ezdxf stained-glass readback",
@@ -2124,16 +2216,35 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/agent-domain-platforms",
-          "quilt-cutting-list@skills-v0.1.5"
+          "agent-domain-platforms/quilting-patterns",
+          "quilt-cutting-list@8348998d8a3fa331d5e3f09ef873ae3bf1092700"
         ],
         "installs": false
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "quilting",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/quilting",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/quilting-patterns",
+        "commit": "8348998d8a3fa331d5e3f09ef873ae3bf1092700",
+        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/8348998d8a3fa331d5e3f09ef873ae3bf1092700/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.10",
+          "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+          "path": "packages/quilting"
+        },
+        "description": "Quilt yardage calculator for estimating fabric requirements from a rectangular grid with a fixed center panel. Resize one pattern size independently and check the cutting list, block counts and purchases. Review cutting rows from a text PDF. The Excel example checks saved cuts with openpyxl.",
+        "topics": [
+          "agent-domain-platforms",
+          "agent-skills",
+          "cli",
+          "fabric",
+          "patchwork",
+          "python",
+          "quilt",
+          "quilt-patterns",
+          "quilting",
+          "sewing",
+          "yardage"
+        ]
       },
       "integration_example": {
         "title": "Read a quilt cutting list back from Excel with openpyxl",
@@ -2517,16 +2628,39 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/agent-domain-platforms",
-          "retime-srt-cuts@skills-v0.1.5"
+          "agent-domain-platforms/subtitles-recut",
+          "retime-srt-cuts@771ba2117864b9c623ce1d8b7217c342a1a9fc8d"
         ],
         "installs": false
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "subtitles",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/subtitles",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/subtitles-recut",
+        "commit": "771ba2117864b9c623ce1d8b7217c342a1a9fc8d",
+        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/771ba2117864b9c623ce1d8b7217c342a1a9fc8d/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.10",
+          "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+          "path": "packages/subtitles"
+        },
+        "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks cue timing and drift.",
+        "topics": [
+          "agent-domain-platforms",
+          "agent-skills",
+          "captions",
+          "cli",
+          "edl",
+          "pysubs2",
+          "python",
+          "retiming",
+          "srt",
+          "srt-editor",
+          "subrip",
+          "subtitle-editor",
+          "subtitle-sync",
+          "subtitles",
+          "video-editing"
+        ]
       },
       "integration_example": {
         "title": "pysubs2 bilingual SRT readback",
@@ -2896,16 +3030,37 @@
           "gh",
           "skill",
           "preview",
-          "agent-domain-platforms/agent-domain-platforms",
-          "mvr-dmx-patch@skills-v0.1.5"
+          "agent-domain-platforms/lighting-patch",
+          "mvr-dmx-patch@b6a1779f21a842637ee1dd6b74ddea914d94e07e"
         ],
         "installs": false
       },
       "source_distribution": {
-        "kind": "monorepo",
         "domain": "lighting",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/lighting",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/lighting-patch",
+        "commit": "b6a1779f21a842637ee1dd6b74ddea914d94e07e",
+        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/b6a1779f21a842637ee1dd6b74ddea914d94e07e/source-manifest.json",
+        "canonical_source": {
+          "tag": "v0.1.0-alpha.10",
+          "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+          "path": "packages/lighting"
+        },
+        "description": "Detect DMX overlap and address collisions. Compare an MVR lighting design with a patch CSV offline, read grandMA3 Patch2PDF and check single-break GDTF footprints. Match fixtures by UUID or explicit mapping. The pymvr example checks a saved CSV by UUID.",
+        "topics": [
+          "agent-domain-platforms",
+          "agent-skills",
+          "cli",
+          "csv",
+          "dmx",
+          "dmx512",
+          "fixtures",
+          "gdtf",
+          "lighting",
+          "lighting-design",
+          "mvr",
+          "python",
+          "stage-lighting"
+        ]
       },
       "integration_example": {
         "title": "Match an MVR design to a handoff CSV by UUID with pymvr",
