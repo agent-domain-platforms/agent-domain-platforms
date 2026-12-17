@@ -42,8 +42,8 @@
   "release_install": {
     "filename": "agent_domain_quilting-0.1.0a3-py3-none-any.whl",
     "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl",
-    "sha256": "43235383f10d045a1e9bf9b7187630679208aa1cd636c2178e9766633e4cce43",
-    "size_bytes": 30645,
+    "sha256": "b0477487b12e3c4b5d597b4070a2171da2e006289040347f402f21482c3dd5d8",
+    "size_bytes": 30679,
     "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
     "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [
@@ -64,7 +64,7 @@
   "limit": "The JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.",
   "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
   "local_alternative": {
-    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip",
     "cwd": "packages/quilting",
     "replace_installed_cli_with": [
       "python",

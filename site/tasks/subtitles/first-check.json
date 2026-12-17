@@ -52,8 +52,8 @@
   "release_install": {
     "filename": "agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
     "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
-    "sha256": "413345ca5c5776ec581e50c7d371736a166f97b2f65a9aa5a40ee9f2cf582d63",
-    "size_bytes": 29120,
+    "sha256": "065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39",
+    "size_bytes": 29149,
     "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
     "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [
@@ -74,7 +74,7 @@
   "limit": "Use known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.",
   "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
   "local_alternative": {
-    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip",
     "cwd": "packages/subtitles",
     "replace_installed_cli_with": [
       "python",

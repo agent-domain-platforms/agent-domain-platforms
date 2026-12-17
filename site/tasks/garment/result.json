@@ -46,11 +46,11 @@
   "sha256": {
     "before/pattern.svg": "84a3e2eea3fcac1324ed8147934eba022e24a19c2efa2636ed75ff1254d6112e",
     "before/pattern.json": "4bd81ee90874767c7932553e7641549f630f24d409ca2890835b61e071c508d0",
-    "before/manifest.json": "74f2350886cd606f0755b92e1a102e845380689d3a5db83d8a9ae8d875f5b5a7",
+    "before/manifest.json": "8574d66a7947b965c0045f9ea1e42d1d9824a60be6de000ff7ffcbacfeb3bb25",
     "after/pattern.svg": "17649008a370b048fb52cbe11c337f6a1aa4fd21697b0022e16243eab7f15e56",
     "after/pattern.json": "8a4b841db803ac82ada2ebe5ff29d73b39be29798ee3f21272d2fe1938a36afb",
-    "after/manifest.json": "38b98acdfd784cc20e173c4de89db64a8032e4a7339a233d195231b837a28420"
+    "after/manifest.json": "d145a93fd6b4a658e43a7888707c326b5b5b832942b7b4088e5a163e0a32309b"
   },
-  "package_source": "a086647fb7a1cefdea12c7665bf5b4c49da60b73ee85a74dce953dbe78a98ad5",
+  "package_source": "e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6",
   "input_kind": "synthetic"
 }

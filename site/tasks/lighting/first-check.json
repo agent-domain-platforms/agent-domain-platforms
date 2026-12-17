@@ -51,8 +51,8 @@
   "release_install": {
     "filename": "agent_domain_lighting-0.1.0a3-py3-none-any.whl",
     "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl",
-    "sha256": "128319e0ca88c689f883e87d752ffcd48ed41bd9a6a0832b9366c12f9e708be2",
-    "size_bytes": 32770,
+    "sha256": "b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e",
+    "size_bytes": 32819,
     "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
     "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [
@@ -73,7 +73,7 @@
   "limit": "This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.",
   "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
   "local_alternative": {
-    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip",
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip",
     "cwd": "packages/lighting",
     "replace_installed_cli_with": [
       "python",

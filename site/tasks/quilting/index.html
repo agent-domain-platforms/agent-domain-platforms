@@ -17,7 +17,7 @@
   "softwareVersion": "0.1.0a3",
   "applicationCategory": "DeveloperApplication",
   "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/README.md",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/quilting/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,10 +48,10 @@
 <div><dt>Before</dt><dd>The pattern lists 18 inches where 22½ are needed</dd></div>
 <div><dt>After</dt><dd>Moving from 12 to 20 blocks requires 36 inches and preserves the other size</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/sample/audit-wrong-yardage.json">audit-wrong-yardage.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/sample/kit.json">kit.json</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/quilting/sample/audit-wrong-yardage.json">audit-wrong-yardage.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/quilting/sample/kit.json">kit.json</a> <a href="result.json">Checked result (JSON)</a></p>
 <details class="local-example">
 <summary>Run offline with Python 3.12</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested source ZIP</a>. From its root, use a fresh output folder.
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip">tested source ZIP</a>. From its root, use a fresh output folder.
 These commands run the bundled example directly from local source and recheck the outputs.</p>
 <pre><code>python -I -S -B tools/try_workflow.py quilting --checkout --out local-quilting
 python -I -S -B tools/try_workflow.py quilting --verify local-quilting</code></pre>
@@ -59,8 +59,8 @@ python -I -S -B tools/try_workflow.py quilting --verify local-quilting</code></p
 The receipt identifies the source as <code>local-checkout</code>.</p>
 </details>
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/quilting/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/quilting/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py quilting --plan
 python tools/try_workflow.py quilting --out trial-quilting
 python tools/try_workflow.py quilting --verify trial-quilting</code></pre>
@@ -84,10 +84,10 @@ Leave out source files and private details. Agents need user permission to post.
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
 <p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md">prerequisites</a> first.
-Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl">agent_domain_quilting-0.1.0a3-py3-none-any.whl</a> (30,645 bytes).
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl">agent_domain_quilting-0.1.0a3-py3-none-any.whl</a> (30,679 bytes).
 Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
 and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  43235383f10d045a1e9bf9b7187630679208aa1cd636c2178e9766633e4cce43</code></pre>
+<pre><code>SHA-256  b0477487b12e3c4b5d597b4070a2171da2e006289040347f402f21482c3dd5d8</code></pre>
 <p>In your activated Python virtual environment, run this from the directory containing the verified file.
 The package manager may fetch dependencies.</p>
 <pre><code>python -m pip install ./agent_domain_quilting-0.1.0a3-py3-none-any.whl</code></pre>
@@ -97,7 +97,7 @@ The package manager may fetch dependencies.</p>
 Stop if the field is missing or different.</p>
 </details>
 <details class="source"><summary>Use the source ZIP without installing</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested ZIP</a>. In <code>packages/quilting</code>,
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip">tested ZIP</a>. In <code>packages/quilting</code>,
 use Python 3.12 and run the following check.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py quilting --version</code></pre>
 <p>Confirm <code>/result/version</code> is <code>0.1.0a3</code>.

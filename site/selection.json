@@ -19,7 +19,7 @@
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
-        "sha256": "e963532afa3263f678192d5199dfb0341234d1a5b8319af2d6eff520291927f1"
+        "sha256": "7d794141090b822de9479dc71f49d21ec398a92c207f79c6f8e7a9a380755d79"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/",
@@ -46,7 +46,7 @@
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
-        "sha256": "55e1bb783b9685c920a4ccf503aaff4425d7070a44086ed71000bbcaa158a51a"
+        "sha256": "94e7461e7d1cf896c6ed3b9aa29454e4580dea7ad6511f7959174be2512d4ee1"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/",
@@ -73,7 +73,7 @@
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
-        "sha256": "b33e07543026b984698e9f00f0336bf995bd0701bf2137dff927e832d5ac4ae1"
+        "sha256": "78c719dc77e1383a944368c3aed35d8bd46b54dcd8d0da1dbe567c05f87d3d9f"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/",
@@ -100,7 +100,7 @@
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
-        "sha256": "0d7d3872e18b5e3b42b744579f0039bc74faabf6ac3cf77a51420527a6cb67fa"
+        "sha256": "d780ec0d88a94206c5230fc32218fa63b80abfaf567a6bcdddeae7ebbefd3b6c"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/",
@@ -127,7 +127,7 @@
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
-        "sha256": "03cfc2e618498eb5edd047d22a9a5fc6473350a76d5b5cf0855cebc9eedab0ee"
+        "sha256": "a2d2652245d9420fdf6e65968843abf4b83fc1ef412ea95c7cc14ff9654fe621"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/",
@@ -154,7 +154,7 @@
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
-        "sha256": "1500ab5b5f1369e9fd9e71e06c425fe3219ba240331b17dac5e9f8504bb2c69c"
+        "sha256": "df30937a26736259100cb800132decbd3ed6f996b78969e1588fbe6044ef5d5a"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/",
@@ -181,7 +181,7 @@
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
-        "sha256": "1b62443d286d8e0874dbab6e95c9dc32a8d3508a450b891bd44b7fb1cb6f564c"
+        "sha256": "9c23153266a042a969a607badc04b7f44ea898b808a9b66747fcbe099af97e21"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/",
@@ -208,7 +208,7 @@
       },
       "first_check": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
-        "sha256": "1c055bb493c6c0c2eeb7cfe2b779b423fef13fcf3af175f04bb5ca212684985d"
+        "sha256": "1517f4199fb53e5e1d0184c2b9c13e925d635401d82a470965b9bca55513a7b2"
       },
       "example": {
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/",

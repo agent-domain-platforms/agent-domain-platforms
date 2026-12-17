@@ -45,8 +45,8 @@
   "release_install": {
     "filename": "agent_domain_publishing-0.1.0a6-py3-none-any.whl",
     "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl",
-    "sha256": "0949657a113f0f126cb5f61335f9d1ae4625db94e6a6b10bf17b0e25d849afac",
-    "size_bytes": 62744,
+    "sha256": "e3510e7b6855a6f654daa840198f0db3f0b84edc6b650d73f5f73506079a0246",
+    "size_bytes": 62785,
     "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
     "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [

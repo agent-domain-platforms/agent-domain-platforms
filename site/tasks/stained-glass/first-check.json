@@ -73,8 +73,8 @@
   "release_install": {
     "filename": "agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
     "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
-    "sha256": "69483dfee7f01f6459143bffdb4dd6d14660b227e63e15a6111d5898d7b2fa8b",
-    "size_bytes": 59643,
+    "sha256": "08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9",
+    "size_bytes": 59741,
     "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
     "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [

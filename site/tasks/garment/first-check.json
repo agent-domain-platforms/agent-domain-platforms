@@ -59,8 +59,8 @@
   "release_install": {
     "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",
     "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
-    "sha256": "a086647fb7a1cefdea12c7665bf5b4c49da60b73ee85a74dce953dbe78a98ad5",
-    "size_bytes": 59790,
+    "sha256": "e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6",
+    "size_bytes": 59906,
     "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
     "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS",
     "local_argv": [

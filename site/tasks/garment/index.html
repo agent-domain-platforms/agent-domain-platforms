@@ -17,7 +17,7 @@
   "softwareVersion": "0.1.0-alpha.5",
   "applicationCategory": "DeveloperApplication",
   "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/README.md",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/garment/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -48,11 +48,11 @@
 <div><dt>Before</dt><dd>40 mm band and 475 mm panel</dd></div>
 <div><dt>After</dt><dd>50 mm band and 465 mm panel, still 515 mm in total</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/sample/before/pattern.svg">before/pattern.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/sample/after/pattern.svg">after/pattern.svg</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/garment/sample/before/pattern.svg">before/pattern.svg</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/garment/sample/after/pattern.svg">after/pattern.svg</a> <a href="result.json">Checked result (JSON)</a></p>
 
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/e7b12dcc9496752609e3db2779ab02f2b70bb840.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Also install Node.js 22+ and npm.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e7b12dcc9496752609e3db2779ab02f2b70bb840/examples/verified/garment/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip">tested project ZIP</a>. Start in its root directory with Python 3.12. Also install Node.js 22+ and npm.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86/examples/verified/garment/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py garment --plan
 python tools/try_workflow.py garment --out trial-garment
 python tools/try_workflow.py garment --verify trial-garment</code></pre>
@@ -76,10 +76,10 @@ Leave out source files and private details. Agents need user permission to post.
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
 <p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md">prerequisites</a> first.
-Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz">agent-domain-garment-0.1.0-alpha.5.tgz</a> (59,790 bytes).
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz">agent-domain-garment-0.1.0-alpha.5.tgz</a> (59,906 bytes).
 Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
 and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  a086647fb7a1cefdea12c7665bf5b4c49da60b73ee85a74dce953dbe78a98ad5</code></pre>
+<pre><code>SHA-256  e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6</code></pre>
 <p>In your consumer npm project, run this from the directory containing the verified file.
 The package manager may fetch dependencies.</p>
 <pre><code>npm install --no-audit --no-fund ./agent-domain-garment-0.1.0-alpha.5.tgz</code></pre>
