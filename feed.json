@@ -13,8 +13,9 @@
         "publishing",
         "agent-domain-publishing"
       ],
-      "content_text": "agent-domain-publishing 0.1.0a6\n\nSynthetic example. One A4 page with 11 rows. SKU-011 starts page 2 with all four headings repeated.\n\nUse fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
+      "content_text": "agent-domain-publishing 0.1.0a6\n\nSynthetic example. One A4 page with 11 rows. SKU-011 starts page 2 with all four headings repeated.\n\nFind which cells changed between two price lists before updating the A4 catalog.\nMove an existing product ahead of another and check which products change pages in the A4 catalog.\nCompare requirements at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#workflows\n\nUse fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
       "_adp": {
+        "workflow_guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#workflows",
         "package": "agent-domain-publishing",
         "version": "0.1.0a6",
         "license": "Apache-2.0",
@@ -67,8 +68,9 @@
         "weaving",
         "agent-domain-weaving"
       ],
-      "content_text": "agent-domain-weaving 0.1.0a6\n\nSynthetic example. Treadle 1 at pick 2 leaves an unbounded warp float. Treadle 4 passes the three-crossing limit on both faces.\n\nAccepts 4 or 8 shafts and 1 to 8 treadles, with one shaft per warp end and one treadle per pick. Use a compatible editor for liftplans, multiple assignments, or other loom profiles. Check physical weaving and loom control separately.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
+      "content_text": "agent-domain-weaving 0.1.0a6\n\nSynthetic example. Treadle 1 at pick 2 leaves an unbounded warp float. Treadle 4 passes the three-crossing limit on both faces.\n\nCheck that my exported weaving draft contains only the threading and treadling edits I approved.\nFind an allowed treadle setting that meets my float limit and preserves which yarn is on top at selected crossings.\nCompare requirements at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#workflows\n\nAccepts 4 or 8 shafts and 1 to 8 treadles, with one shaft per warp end and one treadle per pick. Use a compatible editor for liftplans, multiple assignments, or other loom profiles. Check physical weaving and loom control separately.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
       "_adp": {
+        "workflow_guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#workflows",
         "package": "agent-domain-weaving",
         "version": "0.1.0a6",
         "license": "Apache-2.0",
@@ -121,8 +123,9 @@
         "garment",
         "agent-domain-garment"
       ],
-      "content_text": "agent-domain-garment 0.1.0-alpha.5\n\nSynthetic example. 40 mm band and 475 mm panel. 50 mm band and 465 mm panel, still 515 mm in total.\n\nOnly the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
+      "content_text": "agent-domain-garment 0.1.0-alpha.5\n\nSynthetic example. 40 mm band and 475 mm panel. 50 mm band and 465 mm panel, still 515 mm in total.\n\nCheck why my Sandy skirt SVG calibration box shrank even though the page size stayed the same.\nChange the Sandy skirt waist to 800 mm and waist-to-floor measurement to 1160 mm in one edit before regenerating.\nCompare requirements at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#workflows\n\nOnly the Sandy half-circle profile with a straight waistband is supported. Nominal finished length is half of waistToFloor. Use a pattern editor for other designs or CAD files, and check physical fit separately.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
       "_adp": {
+        "workflow_guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#workflows",
         "package": "agent-domain-garment",
         "version": "0.1.0-alpha.5",
         "license": "Apache-2.0",
@@ -179,8 +182,9 @@
         "packaging",
         "agent-domain-packaging"
       ],
-      "content_text": "agent-domain-packaging 0.1.0a5\n\nSynthetic example. Both label PDFs decode to the same EAN-13. The marked PDF fails both quiet zones and cannot be committed.\n\nUse an editable source SVG for this profile. If you only have a final PDF, need outlined text or an arbitrary die shape, or need spot-color or physical print checks, use a separate preflight workflow.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
+      "content_text": "agent-domain-packaging 0.1.0a5\n\nSynthetic example. Both label PDFs decode to the same EAN-13. The marked PDF fails both quiet zones and cannot be committed.\n\nFind which proposed font sizes fit the approved product name at its current anchor.\nCheck whether these two products were assigned the same EAN-13 in their approval files.\nCompare requirements at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#workflows\n\nUse an editable source SVG for this profile. If you only have a final PDF, need outlined text or an arbitrary die shape, or need spot-color or physical print checks, use a separate preflight workflow.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
       "_adp": {
+        "workflow_guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#workflows",
         "package": "agent-domain-packaging",
         "version": "0.1.0a5",
         "license": "Apache-2.0",
@@ -233,8 +237,9 @@
         "stained-glass",
         "agent-domain-stained-glass"
       ],
-      "content_text": "agent-domain-stained-glass 0.1.0a6\n\nSynthetic example. Two rectangles total 6,000 mm². Three pieces of 1,500, 2,100 and 2,400 mm² keep both material totals.\n\nUse a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
+      "content_text": "agent-domain-stained-glass 0.1.0a6\n\nSynthetic example. Two rectangles total 6,000 mm². Three pieces of 1,500, 2,100 and 2,400 mm² keep both material totals.\n\nFind how far I can move the vertical seam while staying within the area budget for each glass material.\nMake an SVG cut guide for my three-strip panel with a 2 mm gap at each of its two vertical seams.\nCompare requirements at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#workflows\n\nUse a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
       "_adp": {
+        "workflow_guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#workflows",
         "package": "agent-domain-stained-glass",
         "version": "0.1.0a6",
         "license": "Apache-2.0",
@@ -287,8 +292,9 @@
         "quilting",
         "agent-domain-quilting"
       ],
-      "content_text": "agent-domain-quilting 0.1.0a3\n\nSynthetic example. The pattern lists 18 inches where 22½ are needed. Moving from 12 to 20 blocks requires 36 inches and preserves the other size.\n\nThe JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
+      "content_text": "agent-domain-quilting 0.1.0a3\n\nSynthetic example. The pattern lists 18 inches where 22½ are needed. Moving from 12 to 20 blocks requires 36 inches and preserves the other size.\n\nResize a rectangular quilt grid around a fixed center panel without changing the number of rows.\nCompare how two usable widths change the strip count and fabric length I need to buy for one quilt size.\nCompare requirements at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#workflows\n\nThe JSON audit covers rectangular blocks, a fixed center panel, quarter-inch seams, and straight strip cuts. PDF review compares documented pipe or fixed-column text tables to JSON, up to 8 MiB and 32 pages. Use a separate workflow for scans, unsupported layouts, or yardage without a structured pattern.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
       "_adp": {
+        "workflow_guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#workflows",
         "package": "agent-domain-quilting",
         "version": "0.1.0a3",
         "license": "Apache-2.0",
@@ -341,8 +347,9 @@
         "subtitles",
         "agent-domain-subtitles"
       ],
-      "content_text": "agent-domain-subtitles 0.1.0a4\n\nSynthetic example. Four cuts leave six cues to review across two SRT tracks. After those decisions the Korean cue at 9.000 s starts at 5.800 s.\n\nUse known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
+      "content_text": "agent-domain-subtitles 0.1.0a4\n\nSynthetic example. Four cuts leave six cues to review across two SRT tracks. After those decisions the Korean cue at 9.000 s starts at 5.800 s.\n\nShow which Korean and English subtitle cues cross each video cut so I can decide what to keep.\nFlag subtitle cues that the edit shortened to less than half a second so I can review them.\nCompare requirements at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#workflows\n\nUse known deletions in the original timeline. Use another workflow for translation, audio alignment, insertions, speed changes, reordered edits or other subtitle formats.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
       "_adp": {
+        "workflow_guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#workflows",
         "package": "agent-domain-subtitles",
         "version": "0.1.0a4",
         "license": "Apache-2.0",
@@ -395,8 +402,9 @@
         "lighting",
         "agent-domain-lighting"
       ],
-      "content_text": "agent-domain-lighting 0.1.0a3\n\nSynthetic example. Three fixtures match by UUID or an explicit mapping. The update overlaps slots 5–8 in universe 1, so the original handoff stays intact.\n\nThis check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
+      "content_text": "agent-domain-lighting 0.1.0a3\n\nSynthetic example. Three fixtures match by UUID or an explicit mapping. The update overlaps slots 5–8 in universe 1, so the original handoff stays intact.\n\nDid my revised field patch clear the DMX overlaps and fixture footprint mismatches?\nFind the first run of eight free DMX slots in universe 1 without changing the patch.\nCompare requirements at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#workflows\n\nThis check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.\n\nCheck your inputs and installed version at https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
       "_adp": {
+        "workflow_guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#workflows",
         "package": "agent-domain-lighting",
         "version": "0.1.0a3",
         "license": "Apache-2.0",

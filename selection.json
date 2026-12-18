@@ -28,7 +28,11 @@
         "sha256": "2bb01275889578f884b8b4ac53a861c14c9f4c4bd1cabbd650691a3c72547cf2",
         "pointer": "/rejected/diagnostic",
         "expected": "DESCRIPTION_OVERFLOW"
-      }
+      },
+      "workflow_commands": [
+        "plan-table-edits",
+        "move-row"
+      ]
     },
     {
       "domain": "weaving",
@@ -55,7 +59,11 @@
         "sha256": "980f53fec1555280529ceee2c6a8626b9f10eb708766c902ebcd8cba288b51d3",
         "pointer": "/manual_plan_comparisons/0/planned_minus_design_ends",
         "expected": -8
-      }
+      },
+      "workflow_commands": [
+        "compare-edits",
+        "search --protect"
+      ]
     },
     {
       "domain": "garment",
@@ -82,7 +90,11 @@
         "sha256": "4becfd642ca5c76cb7ab2151feca9534a0fc1002017e230eda56b5ad9549fd23",
         "pointer": "/rejections/prior_revision_validation",
         "expected": "VALIDATION_MISMATCH"
-      }
+      },
+      "workflow_commands": [
+        "diagnose-scale",
+        "edit-measurements"
+      ]
     },
     {
       "domain": "packaging",
@@ -109,7 +121,11 @@
         "sha256": "072f334d028fdaf53bee6bc7610d922090c306782e530e01d341e266a925874d",
         "pointer": "/accepted/independent_pdf_readback/ean13",
         "expected": "2345678901234"
-      }
+      },
+      "workflow_commands": [
+        "compare-font-sizes",
+        "audit-sku-ean13"
+      ]
     },
     {
       "domain": "stained-glass",
@@ -136,7 +152,11 @@
         "sha256": "ef03f0ada8b95cf64b1db5af5db9547d1b71dd30658c118eba0c07a2c915dc92",
         "pointer": "/seam_only/valid",
         "expected": false
-      }
+      },
+      "workflow_commands": [
+        "seam-range",
+        "export-strip-cut-guide"
+      ]
     },
     {
       "domain": "quilting",
@@ -163,7 +183,11 @@
         "sha256": "597827946ce8df9a9ae8ca0f7812a39b753df1c16d6bd632e91d2b77142a0fef",
         "pointer": "/accepted/after/purchase_length_inches",
         "expected": 36.0
-      }
+      },
+      "workflow_commands": [
+        "propose-grid",
+        "compare-fabric-widths"
+      ]
     },
     {
       "domain": "subtitles",
@@ -190,7 +214,11 @@
         "sha256": "0bb907402022335792ebc19217ce95a18b4e94b18626150cc6229c6d081494b0",
         "pointer": "/boundary_cue_count",
         "expected": 6
-      }
+      },
+      "workflow_commands": [
+        "review",
+        "review --min-duration-ms"
+      ]
     },
     {
       "domain": "lighting",
@@ -217,7 +245,16 @@
         "sha256": "5c988310906ef67556fec921e25f8cec1eb07b5b4f63b617c8cc2d48110d2585",
         "pointer": "/gdtf_checked/collision/slots/0",
         "expected": 7
-      }
+      },
+      "workflow_commands": [
+        "compare-validations",
+        "suggest-free-slots"
+      ]
     }
-  ]
+  ],
+  "workflow_index": {
+    "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
+    "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
+    "sha256": "e8217cf88d3656ceeb6ee17f51609b664e8b479a7a978dbed3aca47382344d78"
+  }
 }
