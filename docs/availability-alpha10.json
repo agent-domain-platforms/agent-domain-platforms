@@ -1,0 +1,47 @@
+{
+  "weaving": {
+    "card_sha256": "52f162a6066661d4b12ca37c15f56f277623f655ed2f5d0394e99a5d3225bbca",
+    "corrections": [
+      {
+        "json_pointer": "/task_intents/3",
+        "archived": "compare a WIF export with the approved threading and treadling values (development checkout)",
+        "reviewed": "compare a WIF export with the approved threading and treadling values"
+      },
+      {
+        "json_pointer": "/task_intents/5",
+        "archived": "rank treadling alternatives while preserving selected pick and warp-end crossings (development checkout)",
+        "reviewed": "rank treadling alternatives while preserving selected pick and warp-end crossings"
+      },
+      {
+        "json_pointer": "/commands/inspect/input_rejection_sha256/release_status",
+        "archived": "development checkout only",
+        "reviewed": "available in 0.1.0a6"
+      },
+      {
+        "json_pointer": "/commands/compare-edits/release_status",
+        "archived": "development checkout only",
+        "reviewed": "available in 0.1.0a6"
+      },
+      {
+        "json_pointer": "/commands/search/protected_crossings/release_status",
+        "archived": "development checkout only",
+        "reviewed": "available in 0.1.0a6"
+      }
+    ]
+  },
+  "garment": {
+    "card_sha256": "660d208f5a1c06b3c4c9220277cbb6a0c66397304a89652f4722cd1b786490cf",
+    "corrections": [
+      {
+        "json_pointer": "/commands/edit-measurements/availability",
+        "archived": "unreleased source candidate",
+        "reviewed": "Available in GitHub prerelease v0.1.0-alpha.10 (package 0.1.0-alpha.5)."
+      },
+      {
+        "json_pointer": "/commands/diagnose-scale/availability",
+        "archived": "unreleased source candidate",
+        "reviewed": "Available in GitHub prerelease v0.1.0-alpha.10 (package 0.1.0-alpha.5)."
+      }
+    ]
+  }
+}

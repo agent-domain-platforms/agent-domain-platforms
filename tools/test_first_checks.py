@@ -497,6 +497,46 @@ class FirstChecks(unittest.TestCase):
                 self.assertTrue((ROOT / "integrations" / slug).is_dir())
         self.assertEqual(first_checks.setup_ref("v1.2.3"), "v1.2.3")
 
+    def test_reviewed_guides_and_release_card_corrections(self):
+        site = ROOT / "site"
+        catalog = json.loads((site / "catalog.json").read_bytes())
+        commands = json.loads((site / "commands.json").read_bytes())
+        if commands["release"] != "0.1.0-alpha.10":
+            self.assertTrue(all("capability_corrections" not in task for task in catalog["tasks"]))
+            return
+        cards = commands["platforms"]
+        fingerprints = {card["domain"]: card["card_sha256"] for card in cards}
+        rows = {t["domain"]: t for t in catalog["tasks"]}
+        for domain, task in rows.items():
+            with self.subTest(domain=domain):
+                self.assertNotEqual(task["readme_url"], task["release_readme_url"])
+                self.assertEqual(task["readme_url"], task["first_check"]["setup_url"])
+                note = task.get("capability_corrections")
+                if domain not in ("weaving", "garment"):
+                    self.assertIsNone(note)
+                    continue
+                self.assertEqual(note["card_sha256"], fingerprints[domain])
+                self.assertEqual(len(note["corrections"]), 5 if domain == "weaving" else 2)
+                path = next(p["capability"] for p in PLATFORMS if p["domain"] == domain)
+                if (ROOT / ".git").exists():
+                    raw = subprocess.check_output(
+                        ["git", "show", "refs/tags/v0.1.0-alpha.10:" + path], cwd=ROOT)
+                else:
+                    raw = (ROOT / path).read_bytes()
+                card = check_commands.document(raw)
+                self.assertEqual(check_commands.fingerprint(card), note["card_sha256"])
+                pointers = set()
+                for item in note["corrections"]:
+                    self.assertNotEqual(item["archived"], item["reviewed"])
+                    pointer = item["json_pointer"]
+                    self.assertTrue(pointer.startswith(("/commands/", "/task_intents/")))
+                    self.assertNotIn(pointer, pointers)
+                    pointers.add(pointer)
+                    archived = card
+                    for field in pointer[1:].split("/"):
+                        archived = archived[int(field)] if isinstance(archived, list) else archived[field]
+                    self.assertEqual(archived, item["archived"])
+
     def test_sample_inputs_are_local_and_complete(self):
         catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
         for task in catalog["tasks"]:

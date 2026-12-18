@@ -264,7 +264,7 @@ def task_entry(platform, title, url, skill):
         if "instructions" in entry:
             entry["instructions"] = github_file(entry["instructions"], package_tag)
         prerequisites.append(entry)
-    return {
+    entry = {
         "domain": platform["domain"],
         "name": platform["name"],
         "title": title,
@@ -287,6 +287,12 @@ def task_entry(platform, title, url, skill):
         "source_distribution": platform["source_distribution"],
         "integration_example": integration_recipe(platform),
     }
+    domain = platform["domain"]
+    if package_tag == "v0.1.0-alpha.10" and domain in ("weaving", "garment"):
+        # Keep the CLI response and release fingerprint intact, including in shallow clones.
+        corrections = json.loads((ROOT / "docs/availability-alpha10.json").read_bytes())[domain]
+        entry["capability_corrections"] = corrections
+    return entry
 
 
 def catalog_csv_example(package_links):

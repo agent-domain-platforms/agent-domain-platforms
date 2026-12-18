@@ -18,6 +18,8 @@ belongs to a conditional step. The lighting example uses its map at the proposal
 
 ## Source of truth
 
+The release tag pins the package code, capability data and examples. For Alpha 10 the generator copies only the package README from the [reviewed installation guides](https://github.com/agent-domain-platforms/agent-domain-platforms/commit/19b845fbe2f8b7c17875456193a65ed743322352). Its exact source commit is recorded in the manifest. Use `setup_url` for installation and `release_readme_url` to inspect the archived text.
+
 Develop and review code in this monorepo. The [generator](../tools/build_domain_distributions.py) reads pinned local Git objects. It preserves package paths so relative commands and examples work. Each checkout names the original archive and SHA-256.
 
 | Domains | Package tag | Catalog tag used by the current generator |

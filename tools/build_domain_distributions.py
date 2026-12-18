@@ -430,7 +430,7 @@ See the [package README]({docs}) for setup and the [domain index](capabilities.j
 
 ## Source and contributions
 
-The checked-in package source, tests and fixtures come from the tagged monorepo release. Contribute changes to the [canonical monorepo]({REPOSITORY}/blob/main/CONTRIBUTING.md) under {source}. The [source manifest](source-manifest.json) records source commits and file digests. To regenerate, use the recorded version of the [generator]({REPOSITORY}/blob/main/tools/build_domain_distributions.py) in a canonical checkout with the referenced tags and run the following from its root. Replace new-output-directory with a path that does not exist.
+Package code, capability data, tests and fixtures come from the tagged release. The [reviewed setup guide]({check["setup_url"]}) may contain later documentation fixes. Contribute changes to the [canonical monorepo]({REPOSITORY}/blob/main/CONTRIBUTING.md) under {source}. The [source manifest](source-manifest.json) records source commits and file digests. To regenerate, use the recorded version of the [generator]({REPOSITORY}/blob/main/tools/build_domain_distributions.py) in a canonical checkout with the referenced tags and run the following from its root. Replace new-output-directory with a path that does not exist.
 
 {code_fence}sh
 python tools/build_domain_distributions.py --domain {platform['domain']} --output new-output-directory
@@ -493,6 +493,9 @@ def materialize(output, platform, config, task):
         "files": {},
     }
     files = manifest["files"]
+    # Keep runtime files pinned to the release, including the original capability card.
+    guide_ref = first_checks.setup_ref(tag)
+    guide_commit = commit if guide_ref == tag else guide_ref
     groups = [(tag, ("LICENSE", ".gitignore", source)),
               (GUIDES, (".gitattributes", "tools/try_workflow.py", example_dir, skill_dir))]
     required = [platform["readme"], platform["capability"], f"{source}/THIRD_PARTY_NOTICES.md",
@@ -503,8 +506,12 @@ def materialize(output, platform, config, task):
         required.append("tools/source_cli.py")
     for ref, paths in groups:
         for path, content, executable in tracked_files(PINS[ref], *paths):
+            source_commit = PINS[ref]
+            if ref == tag and path == platform["readme"] and guide_commit != commit:
+                content = git("show", f"{guide_commit}:{path}")
+                source_commit = guide_commit
             write_file(destination, path, content, executable)
-            files[path] = {"source_commit": PINS[ref], "source_path": path, "sha256": digest(content)}
+            files[path] = {"source_commit": source_commit, "source_path": path, "sha256": digest(content)}
     check_path = f"site/tasks/{platform['domain']}/first-check.json"
     check = json.loads(git("show", f"{CHECKS}:{check_path}"))
     if (check["domain"] != platform["domain"] or check["cwd"] != source
@@ -513,6 +520,7 @@ def materialize(output, platform, config, task):
             or check["version_check"]["argv"] != platform["capability_argv"]
             or check["release_install"] != first_checks.release_install(platform, tag)):
         raise ValueError(f"First check does not match the selected release for {source}")
+    check["setup_url"] = f"{REPOSITORY}/blob/{guide_ref}/{platform['readme']}"
     check["sample_inputs"] = first_checks.sample_inputs(check, destination)
     for row in check["sample_inputs"]["files"]:
         item = files[f"{source}/{row['source']}"]

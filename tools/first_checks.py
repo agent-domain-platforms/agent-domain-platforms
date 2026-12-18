@@ -22,7 +22,10 @@ CONDITIONS = {
 
 def setup_ref(tag):
     # The reviewed install guides were improved after the immutable release.
-    return {"v0.1.0-alpha.9": "6afa5a40560d8206dbf87dff8513748d9eca2c0f"}.get(tag, tag)
+    return {
+        "v0.1.0-alpha.9": "6afa5a40560d8206dbf87dff8513748d9eca2c0f",
+        "v0.1.0-alpha.10": "19b845fbe2f8b7c17875456193a65ed743322352",
+    }.get(tag, tag)
 
 
 def release_install(item, tag):
