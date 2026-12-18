@@ -1,0 +1,85 @@
+"""Publish task choices bound to the checked installer and released command names."""
+
+from html import escape
+import re
+
+
+FIELDS = ("intent", "requires", "stop_if", "inspect", "example")
+
+
+def validate(source, commands, platforms):
+    """Reject mismatched releases, duplicate profiles and unreviewed executable text."""
+    cards = {card["domain"]: card for card in commands["platforms"]}
+    rows = source["domains"]
+    if (source["release"] != commands["release"] or len(rows) != len(platforms)
+            or set(rows) != set(cards) or set(rows) != {p["domain"] for p in platforms}):
+        raise ValueError("Workflow coverage must match the command index and release")
+    for platform in platforms:
+        domain = platform["domain"]
+        card, row = cards[domain], rows[domain]
+        installs = [a for a in platform["release_assets"] if a["filename"].endswith((".tgz", ".whl"))]
+        if (len(installs) != 1 or row["installer_sha256"] != installs[0]["sha256"]
+                or row["version"] != card["version"] or row["version"] != platform["version"]
+                or card["package"] != platform["name"]):
+            raise ValueError(f"Workflow installer mismatch for {domain}")
+        seen = set()
+        for item in row["workflows"]:
+            command = item["command"]
+            option = item.get("option")
+            if (set(item) != {"command", "experimental", *FIELDS} | ({"option"} if option else set())
+                    or command not in card["commands"] or type(item["experimental"]) is not bool
+                    or (option is not None and (not isinstance(option, str)
+                                                or not re.fullmatch("--[a-z][a-z0-9-]*", option)))
+                    or any(not isinstance(item[k], str) or not item[k].isprintable()
+                           or not item[k].strip() or len(item[k]) > 160 for k in FIELDS)):
+                raise ValueError(f"Invalid workflow for {domain}")
+            key = command, option
+            if key in seen:
+                raise ValueError(f"Duplicate workflow for {domain}")
+            seen.add(key)
+        if not seen:
+            raise ValueError(f"Missing workflows for {domain}")
+    return rows
+
+
+def label(item):
+    return " ".join(item[k] for k in ("command", "option") if k in item)
+
+
+def build(entries, commands):
+    profiles = []
+    for task in entries:
+        check = task["first_check"]
+        profiles.append({
+            "domain": task["domain"], "package": task["name"], "version": task["version"],
+            "cli": task["cli"], "guide": task["url"] + "#workflows",
+            "setup_url": task["readme_url"], "first_check": check["json_url"],
+            "version_check": check["version_check"],
+            "installer_sha256": check["release_install"]["sha256"],
+            "workflows": task["workflows"],
+        })
+    return {
+        "schema_version": "1", "release": commands["release"],
+        "scope": "Match the inputs and exclusions before choosing a CLI. Command and option names "
+                 "are identifiers only. Get arguments and prerequisites from setup_url. "
+                 "Check the installed version. Synthetic observations describe one run. "
+                 "Inspect your own result before committing or exporting.",
+        "profiles": profiles,
+    }
+
+
+def render(items):
+    parts = ['<section id="workflows"><h2>Choose a workflow</h2>',
+             '<p><a href="../../workflows.json">Compare inputs and stop conditions (JSON)</a> '
+             '· <a href="#your-files">Check the installed version</a></p>']
+    for row in items:
+        marker = " · Experimental" if row["experimental"] else ""
+        parts.append(
+            f'<details class="fit"><summary>{escape(row["intent"])}</summary>'
+            f'<p><code>{escape(label(row))}</code>{marker}</p>'
+            f'<p><strong>Input</strong> · {escape(row["requires"])}</p>'
+            f'<p><strong>When to stop</strong> · {escape(row["stop_if"])}</p>'
+            f'<p><strong>Check</strong> · {escape(row["inspect"])}</p>'
+            f'<p><strong>Synthetic example</strong> · {escape(row["example"])}</p></details>'
+        )
+    return "".join(parts) + "</section>"

@@ -4,6 +4,7 @@
 
 [Compare eight input profiles and stop conditions](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json) · [GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json). See each task guide for other profiles.
 
+[Choose a workflow by task, input and stop conditions](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) · [GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json)
 [Workflow feed with package versions and synthetic results](https://agent-domain-platforms.github.io/agent-domain-platforms/feed.json)
 [Commands by release and capability response fingerprints](https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json) · [Offline comparison](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-commands-before-chaining-edits)
 
@@ -20,6 +21,25 @@
 - [Audit a quilt cutting list and fabric yardage by size](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/) · [GitHub guide](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/quilting.md)
 - [Retime Korean and English SRT subtitles after video cuts](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/) · [GitHub guide](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/subtitles.md)
 - [Compare an MVR lighting design with a DMX patch CSV](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/) · [GitHub guide](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/lighting.md)
+
+## Match an input to a workflow
+
+- [Find which cells changed between two price lists before updating the A4 catalog.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#workflows) · `plan-table-edits`
+- [Move an existing product ahead of another and check which products change pages in the A4 catalog.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#workflows) · `move-row` (experimental)
+- [Check that my exported weaving draft contains only the threading and treadling edits I approved.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#workflows) · `compare-edits`
+- [Find an allowed treadle setting that meets my float limit and preserves which yarn is on top at selected crossings.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#workflows) · `search --protect` (experimental)
+- [Check why my Sandy skirt SVG calibration box shrank even though the page size stayed the same.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#workflows) · `diagnose-scale`
+- [Change the Sandy skirt waist to 800 mm and waist-to-floor measurement to 1160 mm in one edit before regenerating.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#workflows) · `edit-measurements` (experimental)
+- [Find which proposed font sizes fit the approved product name at its current anchor.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#workflows) · `compare-font-sizes`
+- [Check whether these two products were assigned the same EAN-13 in their approval files.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#workflows) · `audit-sku-ean13` (experimental)
+- [Find how far I can move the vertical seam while staying within the area budget for each glass material.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#workflows) · `seam-range`
+- [Make an SVG cut guide for my three-strip panel with a 2 mm gap at each of its two vertical seams.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#workflows) · `export-strip-cut-guide` (experimental)
+- [Resize a rectangular quilt grid around a fixed center panel without changing the number of rows.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#workflows) · `propose-grid`
+- [Compare how two usable widths change the strip count and fabric length I need to buy for one quilt size.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#workflows) · `compare-fabric-widths` (experimental)
+- [Show which Korean and English subtitle cues cross each video cut so I can decide what to keep.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#workflows) · `review`
+- [Flag subtitle cues that the edit shortened to less than half a second so I can review them.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#workflows) · `review --min-duration-ms` (experimental)
+- [Did my revised field patch clear the DMX overlaps and fixture footprint mismatches?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#workflows) · `compare-validations`
+- [Find the first run of eight free DMX slots in universe 1 without changing the patch.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#workflows) · `suggest-free-slots` (experimental)
 
 ## Find a repository by task
 

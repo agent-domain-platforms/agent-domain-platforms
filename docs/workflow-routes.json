@@ -1,0 +1,199 @@
+{
+  "release": "0.1.0-alpha.10",
+  "domains": {
+    "publishing": {
+      "version": "0.1.0a6",
+      "installer_sha256": "e3510e7b6855a6f654daa840198f0db3f0b84edc6b650d73f5f73506079a0246",
+      "workflows": [
+        {
+          "command": "plan-table-edits",
+          "experimental": false,
+          "intent": "Find which cells changed between two price lists before updating the A4 catalog.",
+          "requires": "Convert both CSVs with id, name, price and spec columns to JSON. Supply the current catalog-table-a4@1 revision and its matching prior snapshot.",
+          "stop_if": "Stop if an ID is duplicated, added, removed or reordered, or if the prior snapshot differs from the current revision.",
+          "inspect": "Check changed_cells and edits. Apply nonempty edits with edit-row, then require validate to return passed true.",
+          "example": "Among three rows, only row 007 changed. Its price went from 002690 to 000790 with the leading zeros preserved."
+        },
+        {
+          "command": "move-row",
+          "experimental": true,
+          "intent": "Move an existing product ahead of another and check which products change pages in the A4 catalog.",
+          "requires": "A catalog-table-a4@1 workspace, a current revision or its candidate, and the IDs of the row and its existing anchor.",
+          "stop_if": "Stop if either ID is absent, both IDs are the same, or the row is already immediately before its anchor.",
+          "inspect": "Check candidate_id, then require passed true and review pagination.moved_rows before committing and checking the exported PDF.",
+          "example": "Moving SKU-012 before SKU-001 put it on page 1 and sent SKU-011 to page 2 in the synthetic table."
+        }
+      ]
+    },
+    "weaving": {
+      "version": "0.1.0a6",
+      "installer_sha256": "d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f",
+      "workflows": [
+        {
+          "command": "compare-edits",
+          "experimental": false,
+          "intent": "Check that my exported weaving draft contains only the threading and treadling edits I approved.",
+          "requires": "A supported 4- or 8-shaft WIF 1.1 original and export up to 1 MiB each, plus a JSON list of section, one-based index and final value.",
+          "stop_if": "Stop for liftplan or dual encoding, an unreadable file, or edit approvals outside THREADING and TREADLING.",
+          "inspect": "After ok is true, accept only if result.matches is true. If false, locate the difference with result.first_mismatch.",
+          "example": "A synthetic four-shaft export with two approved edits and one altered comment byte returned matches false."
+        },
+        {
+          "command": "search",
+          "option": "--protect",
+          "experimental": true,
+          "intent": "Find an allowed treadle setting that meets my float limit and preserves which yarn is on top at selected crossings.",
+          "requires": "A supported WIF workspace and ref, an operation ID, allowed picks and treadles, a float limit in crossings, and one-based [pick, warp end] pairs.",
+          "stop_if": "Stop for duplicate or out-of-range crossings or a search beyond three picks, four treadles per pick, or 64 combinations.",
+          "inspect": "Check ok and result.passing. If empty, inspect result.rejected. Otherwise apply the selected edits to result.input_ref and verify before committing.",
+          "example": "In a synthetic four-shaft draft, protecting ends 1 through 3 at pick 2 excluded both allowed treadles as protected_crossing_changed."
+        }
+      ]
+    },
+    "garment": {
+      "version": "0.1.0-alpha.5",
+      "installer_sha256": "e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6",
+      "workflows": [
+        {
+          "command": "diagnose-scale",
+          "experimental": false,
+          "intent": "Check why my Sandy skirt SVG calibration box shrank even though the page size stayed the same.",
+          "requires": "A UTF-8 Sandy SVG export with a viewport in millimetres, a proportional viewBox and the metric reference path.",
+          "stop_if": "Stop if the SVG uses px units or a scaled reference path, or if the task needs physical print or projector calibration.",
+          "inspect": "Read result.status even if ok is true. Accept scale only on pass and compare result.measured_mm with result.expected_mm.",
+          "example": "Doubling both viewBox spans in a synthetic Sandy SVG kept the page size fixed and produced a 50 by 25 mm box with mismatch status."
+        },
+        {
+          "command": "edit-measurements",
+          "experimental": true,
+          "intent": "Change the Sandy skirt waist to 800 mm and waist-to-floor measurement to 1160 mm in one edit before regenerating.",
+          "requires": "Use committed sandy-straight-v1 state, its current revision ID, an operation ID, and JSON with numeric waist and waistToFloor in mm.",
+          "stop_if": "Stop for a stale base, extra fields, waist outside 400–1600 mm, or waistToFloor outside 900–1200 mm.",
+          "inspect": "Check both values in result.settings.measurements. Use result.candidate_id to regenerate and require result.passed from validate before committing.",
+          "example": "A synthetic 760 mm waist and 1030 mm waist-to-floor became 800 and 1160 mm in one candidate while HEAD stayed unchanged."
+        }
+      ]
+    },
+    "packaging": {
+      "version": "0.1.0a5",
+      "installer_sha256": "46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a",
+      "workflows": [
+        {
+          "command": "compare-font-sizes",
+          "experimental": false,
+          "intent": "Find which proposed font sizes fit the approved product name at its current anchor.",
+          "requires": "Use a stored SVG label revision, ApprovalSpec v1, one editable Helvetica field, 1 to 8 distinct finite positive sizes in mm, and a separate proof folder.",
+          "stop_if": "Stop for PDF-only artwork, outlined text, unsupported cut shapes, automatic layout changes, or physical print approval.",
+          "inspect": "Read result.candidates[].status and issues. Open a passing proof, then patch, export, and validate before committing.",
+          "example": "On the sample label, 5 mm crossed the safe edge and 4 mm was too small. Only 4.25 mm passed. Its PDF decoded to EAN-13 2345678901234."
+        },
+        {
+          "command": "audit-sku-ean13",
+          "experimental": true,
+          "intent": "Check whether these two products were assigned the same EAN-13 in their approval files.",
+          "requires": "Use exactly two ApprovalSpec v1 JSON files for distinct SKUs with valid EAN-13 strings and matching approved SKU copy.",
+          "stop_if": "Stop if an approval is missing, both files name the same SKU, or the task requires scanning artwork or reissuing a code.",
+          "inspect": "Check result.status and both result.entries[].status values. On review, investigate the shared code and input indexes in result.issues.",
+          "example": "Sample SKUs REFILL-A and REFILL-B declared EAN-13 1234567890135. Both entries returned review."
+        }
+      ]
+    },
+    "stained-glass": {
+      "version": "0.1.0a6",
+      "installer_sha256": "08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9",
+      "workflows": [
+        {
+          "command": "seam-range",
+          "experimental": false,
+          "intent": "Find how far I can move the vertical seam while staying within the area budget for each glass material.",
+          "requires": "A current committed two-rectangle panel in mm, its full-height vertical seam ID, and at least one supplied material area cap in mm².",
+          "stop_if": "Stop for a stale revision, curved seams, nonrectangular pieces, or a task that needs stock nesting or fabrication approval.",
+          "inspect": "Read result.nominal_range_mm and result.suggestion.x_mm. If a move is suggested, require result.valid=true from validate before committing.",
+          "example": "For a 100 × 60 mm panel with amber and blue limits of 4,200 and 6,000 mm², the closest suggestion to x = 80 mm was x = 70 mm."
+        },
+        {
+          "command": "export-strip-cut-guide",
+          "experimental": true,
+          "intent": "Make an SVG cut guide for my three-strip panel with a 2 mm gap at each of its two vertical seams.",
+          "requires": "A current committed three-strip revision in mm, both vertical seam IDs, one finite nonnegative total gap per seam in mm, and an operation ID.",
+          "stop_if": "Stop if a strip or a positive gap would vanish, or if the task needs curved seams, DXF cut guides or physical cutting approval.",
+          "inspect": "Require ok and result.verified to be true, then check result.verification.gap_mm_by_seam and result.verification.net_area_mm2.",
+          "example": "Two 2 mm seam gaps in a synthetic 100 by 60 mm three-strip panel yield a verified SVG guide of 5,760 mm²."
+        }
+      ]
+    },
+    "quilting": {
+      "version": "0.1.0a3",
+      "installer_sha256": "b0477487b12e3c4b5d597b4070a2171da2e006289040347f402f21482c3dd5d8",
+      "workflows": [
+        {
+          "command": "propose-grid",
+          "experimental": false,
+          "intent": "Resize a rectangular quilt grid around a fixed center panel without changing the number of rows.",
+          "requires": "Use a local store, current revision, size ID, integer columns and rows, and an operation ID for the fixed-panel rectangular grid.",
+          "stop_if": "Stop if the base is stale or damaged, or if the requested row count leaves no centered alternative.",
+          "inspect": "On grid_invalid, read error.alternatives. Use a new operation ID to propose a chosen grid, then validate before selecting or committing.",
+          "example": "A synthetic 5x4 request offered 4x4 and 6x4. The 6x4 option needs 20 blocks and 36 inches of block fabric."
+        },
+        {
+          "command": "compare-fabric-widths",
+          "experimental": true,
+          "intent": "Compare how two usable widths change the strip count and fabric length I need to buy for one quilt size.",
+          "requires": "Use pattern JSON for the fixed-panel rectangular grid, a size ID, an assigned fabric ID, and two positive widths in integer eighth-inches.",
+          "stop_if": "Stop on invalid units or an unsupported grid. Skip a width if a cut cannot fit or the result exceeds the integer limit.",
+          "inspect": "Check scenarios[].feasible even on exit 0. Read strips and purchase_ticks for feasible widths and findings for infeasible widths.",
+          "example": "The 20-block example used 5 strips and 36 inches at 34 inches of usable width. At 33⅞ inches, it used 7 strips and 49½ inches."
+        }
+      ]
+    },
+    "subtitles": {
+      "version": "0.1.0a4",
+      "installer_sha256": "065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39",
+      "workflows": [
+        {
+          "command": "review",
+          "experimental": false,
+          "intent": "Show which Korean and English subtitle cues cross each video cut so I can decide what to keep.",
+          "requires": "Local workspace with a candidate or revision from Korean and English UTF-8 SRTs and ordered non-overlapping JSON cuts in source milliseconds.",
+          "stop_if": "Stop if the cuts overlap, use the edited timeline, or require moving footage or changing its speed.",
+          "inspect": "Check ok, read result.cut_groups, then collect one keep or drop per result.pending ID. Commit only after validation returns result.valid true.",
+          "example": "Four synthetic cuts leave six distinct cues pending, including English cue 7 in the last cut group."
+        },
+        {
+          "command": "review",
+          "option": "--min-duration-ms",
+          "experimental": true,
+          "intent": "Flag subtitle cues that the edit shortened to less than half a second so I can review them.",
+          "requires": "Local workspace with a resolved candidate or committed revision and a nonnegative integer threshold in milliseconds.",
+          "stop_if": "Stop for a negative or fractional threshold, or choose another tool to flag cues that were already short and stayed the same length.",
+          "inspect": "Check ok and result.min_duration_ms, then inspect cue_id and remaining_ms in result.warnings. Use validate separately before committing.",
+          "example": "At a 500 ms threshold, the review flagged English cue 2 at 100 ms and skipped Korean cue 3 at exactly 500 ms."
+        }
+      ]
+    },
+    "lighting": {
+      "version": "0.1.0a3",
+      "installer_sha256": "b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e",
+      "workflows": [
+        {
+          "command": "compare-validations",
+          "experimental": false,
+          "intent": "Did my revised field patch clear the DMX overlaps and fixture footprint mismatches?",
+          "requires": "In one store, supply two fully matched field CSV validations using the default profile for the same GDTF-checked MVR design.",
+          "stop_if": "Stop if either revision uses Patch2PDF, has unmatched fixtures, or refers to a different design.",
+          "inspect": "Check ok for execution, then after.valid and the footprint_mismatches and address_conflicts groups before deciding whether to commit.",
+          "example": "Increasing a fixture footprint from 4 to 8 slots left universe 1 slots 7–8 in conflict and the revised validation stayed invalid."
+        },
+        {
+          "command": "suggest-free-slots",
+          "experimental": true,
+          "intent": "Find the first run of eight free DMX slots in universe 1 without changing the patch.",
+          "requires": "Supply one stored patch or validation, a universe from 1 to 63999, and a start slot and width from 1 to 512.",
+          "stop_if": "Stop if you need to span universes, apply a patch, or rely on declared widths when actual footprints are unknown.",
+          "inspect": "Check ok, then use the inclusive candidate as an option. If candidate is null, read reason before changing the request.",
+          "example": "With universe 1 slots 1–8 occupied, the first eight-slot candidate from slot 1 was 9–16."
+        }
+      ]
+    }
+  }
+}

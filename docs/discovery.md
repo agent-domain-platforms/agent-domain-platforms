@@ -73,6 +73,12 @@ Have files ready? Use the [first checks for local files](first-checks/README.md)
 
 ## Alpha 10 workflows
 
+[Match a task to an installed command](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) · [GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json)
+
+Compare `intent`, `requires` and `stop_if` before choosing a workflow. Follow `setup_url` to check prerequisites and use `version_check` to verify the installed CLI. Each `command` and optional `option` names a feature. Read the package guide for its arguments. Use `inspect` to check your response. The examples summarize synthetic runs with the listed packages. A valid result for your files can have different values.
+
+For example, if you need to resize a grid around a fixed center panel, first check the quilt profile. For a change in usable fabric width, choose `compare-fabric-widths` and inspect feasibility for both widths before comparing lengths.
+
 [GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Verification and limits](verification-alpha10.md) · [Machine-readable index](../capabilities.json)
 
 | Package | Version | Workflow | Experimental workflow |

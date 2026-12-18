@@ -2,7 +2,7 @@
 
 Open-source libraries for quilt pattern audits, multilingual subtitle retiming, stage lighting patch reconciliation, WIF weaving edits, product-card PDFs, FreeSewing Sandy patterns, EAN-13 labels and stained-glass SVG/DXF. Agents can validate edits against a saved revision and recover from failed candidates.
 
-[Compare supported inputs and stop conditions](site/selection.json) · [Raw JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json)
+[Find a workflow by task](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) · [Compare supported inputs and stop conditions](site/selection.json) · [Raw JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json)
 
 [Check which commands ship together](site/commands.json) · [Compare an installed CLI with its release](docs/discovery.md#check-commands-before-chaining-edits)
 

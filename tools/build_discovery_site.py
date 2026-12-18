@@ -21,6 +21,7 @@ import observed_checks
 import selection_guide
 import workflow_examples
 import workflow_report
+import workflow_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -366,7 +367,7 @@ original PDF stay unchanged.</p>
     }
 
 
-def write_task(platform, skill_ref):
+def write_task(platform, skill_ref, routes):
     domain = platform["domain"]
     title, body = task_guide(domain)
     url = f"{BASE}tasks/{domain}/"
@@ -424,7 +425,8 @@ def write_task(platform, skill_ref):
     write(f"tasks/{domain}/first-check.json", json_text(intake) + "\n")
     write(f"tasks/{domain}/result.json", json_text(evidence) + "\n")
     body = "\n".join(filter(None, (
-        '<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a></p>',
+        '<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a> · <a href="#workflows">Choose a workflow</a></p>',
+        workflow_routes.render(routes),
         workflow_examples.render_example(example, domain),
         f'<h2>More checks you can reproduce</h2><ul>{links}</ul>' if notes else "",
         first_checks.render(intake), body,
@@ -485,12 +487,20 @@ def write_task(platform, skill_ref):
     content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
     return {**task_entry(platform, title, url, skill), "worked_example": example,
-            "first_check": intake, "additional_checks": notes,
+            "first_check": intake, "additional_checks": notes, "workflows": routes,
             "repository_guide": github_file(f"docs/tasks/{domain}.md")}
+
+
+def workflow_link():
+    return {"url": BASE + "workflows.json", "repository_copy": RAW_SITE + "workflows.json",
+            "sha256": hashlib.sha256(OUTPUTS["workflows.json"]).hexdigest()}
 
 
 def write_home(entries):
     selection = selection_guide.build(entries, OUTPUTS, BASE)
+    selection["workflow_index"] = workflow_link()
+    for profile, entry in zip(selection["profiles"], entries, strict=True):
+        profile["workflow_commands"] = [workflow_routes.label(w) for w in entry["workflows"]]
     write("selection.json", json_text(selection) + "\n")
     profiles = {row["domain"]: row for row in selection["profiles"]}
     description = (
@@ -513,6 +523,7 @@ def write_home(entries):
 <p><a lang="ko" href="ko/">한국어 가이드 · 입력 파일과 실행 방법</a></p>
 <p>See the input, checked output and limitations for each task before installing. Each guide includes a reproducible example with synthetic data.</p>
 <p><a href="selection.json">Compare input requirements and reasons to stop (JSON)</a> before downloading the full catalog.</p>
+<p><a href="workflows.json">Choose a workflow by task (JSON)</a> using input requirements, stopping conditions and synthetic results.</p>
 <p><a href="commands.json">Check which commands ship together (JSON)</a> before planning a sequence of edits.</p>
 <p><a href="feed.json">Subscribe to the workflow feed (JSON)</a> for package versions, input checks and example results.</p>
 <ul class="tasks">
@@ -568,6 +579,7 @@ def workflow_feed(entries, copies):
     for task in entries:
         check, example = task["first_check"], task["worked_example"]
         first, result = check["json_url"], example["evidence_url"]
+        choices = "\n".join(w["intent"] for w in task["workflows"])
         items.append({
             "id": f"{task['url']}#{task['version']}",
             "url": task["url"],
@@ -576,9 +588,11 @@ def workflow_feed(entries, copies):
             "content_text": (
                 f"{task['name']} {task['version']}\n\n"
                 f"Synthetic example. {example['before']}. {example['after']}.\n\n"
+                f"{choices}\nCompare requirements at {task['url']}#workflows\n\n"
                 f"{check['limit']}\n\nCheck your inputs and installed version at {first}"
             ),
             "_adp": {
+                "workflow_guide": task["url"] + "#workflows",
                 "package": task["name"], "version": task["version"], "license": task["license"],
                 "release_tag": check["release_tag"], "setup_url": check["setup_url"],
                 "version_check": check["version_check"], "release_install": check["release_install"],
@@ -638,7 +652,6 @@ def write_indexes(index, entries, integrations):
         if path.startswith("tasks/") and path.endswith((".json", ".wif"))
     }
     write("feed.json", json_text(workflow_feed(entries, copies)) + "\n")
-    write("commands.json", json_text(command_index(index)) + "\n")
     write("catalog.json", json_text({
         "schema_version": "1",
         "name": index["name"],
@@ -660,6 +673,7 @@ def write_indexes(index, entries, integrations):
             "scope": "Offline byte comparison against a trusted checkout. No installation or upload.",
         },
         "repository_catalog": RAW_SITE + "catalog.json",
+        "workflow_index": workflow_link(),
         "selection": {"url": BASE + "selection.json", "repository_copy": RAW_SITE + "selection.json",
                       "sha256": hashlib.sha256(OUTPUTS["selection.json"]).hexdigest()},
         "data_copies": copies,
@@ -691,6 +705,8 @@ def write_indexes(index, entries, integrations):
         f"[Compare eight input profiles and stop conditions]({BASE}selection.json) · "
         f"[GitHub copy]({RAW_SITE}selection.json). See each task guide for other profiles.",
         "",
+        f"[Choose a workflow by task, input and stop conditions]({BASE}workflows.json) · "
+        f"[GitHub copy]({RAW_SITE}workflows.json)",
         f"[Workflow feed with package versions and synthetic results]({BASE}feed.json)",
         f"[Commands by release and capability response fingerprints]({BASE}commands.json) · "
         f"[Offline comparison]({github_file('docs/discovery.md')}#check-commands-before-chaining-edits)",
@@ -703,6 +719,12 @@ def write_indexes(index, entries, integrations):
         "",
         f"- [한국어 가이드 · 여덟 가지 작업과 오프라인 실행]({BASE}ko/)",
         *(f"- [{entry['title']}]({entry['url']}) · [GitHub guide]({entry['repository_guide']})" for entry in entries),
+        "",
+        "## Match an input to a workflow",
+        "",
+        *(f"- [{w['intent']}]({entry['url']}#workflows) · `{workflow_routes.label(w)}`"
+          + (" (experimental)" if w["experimental"] else "")
+          for entry in entries for w in entry["workflows"]),
         "",
         "## Find a repository by task",
         "",
@@ -853,7 +875,16 @@ def main():
             if distribution["canonical_source"]["tag"] != asset["url"].split("/download/")[1].split("/")[0]:
                 raise ValueError(f"{item['domain']}: source tag differs from the package release")
         item["source_distribution"] = distribution
-    entries = [write_task(platform, args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(platform["domain"], SKILL_REF)) for platform in index["platforms"]]
+    commands = command_index(index)
+    write("commands.json", json_text(commands) + "\n")
+    source = check_commands.document((ROOT / "docs/workflow-routes.json").read_bytes())
+    rows = workflow_routes.validate(source, commands, index["platforms"])
+    entries = []
+    for platform in index["platforms"]:
+        domain = platform["domain"]
+        skill_ref = args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(domain, SKILL_REF)
+        entries.append(write_task(platform, skill_ref, rows[domain]["workflows"]))
+    write("workflows.json", json_text(workflow_routes.build(entries, commands)) + "\n")
     write_home(entries)
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
     write("ko/index.html", page(
