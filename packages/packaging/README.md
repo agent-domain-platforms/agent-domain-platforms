@@ -1,6 +1,6 @@
 # Agent Domain Packaging
 
-The target repository prerelease is `v0.1.0-alpha.10` for Python package `agent-domain-packaging` version `0.1.0a5`. Use the release links once the assets are published. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+GitHub prerelease `v0.1.0-alpha.10` includes the Python package `agent-domain-packaging` version `0.1.0a5`. [GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. Alpha.4 added opt-in digital EAN-13 quiet-zone inspection and experimental SKU-specific candidate generation from one SVG template.
 
@@ -12,7 +12,7 @@ Agent Domain Packaging is a local platform for external agents to compose packag
 
 ## Installation and scope
 
-Once the target release assets are published, match the archive name and package version to the release manifest. Compare the archive's SHA-256 against both the manifest and `SHA256SUMS`. Stop if any value differs. From the directory containing the wheel, run:
+Download the archive and verification files from the GitHub prerelease above. Match the archive name and package version to the release manifest. Compare the archive's SHA-256 against both the manifest and `SHA256SUMS`. Stop if any value differs. From the directory containing the wheel, run:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\agent_domain_packaging-0.1.0a5-py3-none-any.whl
@@ -28,7 +28,7 @@ py -3.12 -m venv .venv
 
 Continue only if `describe` reports `ok: true`, `result.package: "agent-domain-packaging"`, and `result.version: "0.1.0a5"`. Stop on a mismatch. For the bare `adp-packaging` commands below, activate that environment or use its CLI executable path.
 
-To install from the source distribution, substitute `agent_domain_packaging-0.1.0a5.tar.gz` in the install command. To build from a checkout, install `build` and run `python -m build` from this package directory, then install `dist/agent_domain_packaging-0.1.0a5-py3-none-any.whl`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
+To install from the source distribution, use `agent_domain_packaging-0.1.0a5.tar.gz` in the hash and install commands. To build from a checkout, install `build` and run `python -m build` from this package directory, then install `dist/agent_domain_packaging-0.1.0a5-py3-none-any.whl`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
 
 For installation on a disconnected machine, bring the wheel and compatible dependency wheels in an offline wheelhouse and install with `pip install --no-index --find-links WHEELHOUSE WHEEL`. `describe` returns the capability descriptor bundled with the installed build. See this checkout's [capability card](capability.json) for the latest documentation. Local workflow checks do not establish public discovery, autonomous selection, or task-level costs.
 
@@ -55,7 +55,7 @@ On ordinary execution the exit status describes the command. `validate` can exit
 | `audit-sku-ean13 --spec APPROVAL_A --spec APPROVAL_B` | Reads two ApprovalSpecs and flags both entries if distinct SKUs declare the same EAN-13. Run without `--state` or an operation ID. |
 | `inspect [--revision REV]` | Returns source objects, approval spec, active and committed revisions. Declared semantic fields include anchor position and effective `font_size_mm`. A historical revision remains inspectable. |
 | `patch --base-revision REV --field ID [--text TEXT] [--x MM] [--y MM] [--font-size-mm MM]` | Changes one declared copy field in the active revision and returns a candidate revision. Size is a finite, positive number in page millimetres after transforms. A size-only patch preserves the anchor and other objects. |
-| `compare-font-sizes --revision REV --field ID --font-size-mm MM [--font-size-mm MM ...] --out DIR` | Compares caller-supplied sizes in a development build. Writes a separate receipt and passing proof PDFs while leaving the job unchanged. |
+| `compare-font-sizes --revision REV --field ID --font-size-mm MM [--font-size-mm MM ...] --out DIR` | Compares caller-supplied sizes for one copy field. Writes a separate receipt and passing proof PDFs while leaving the job unchanged. |
 | `export --revision REV` | Renders the active candidate, or the committed revision when no candidate is active. Returns an artifact ID, SHA-256 and PDF path. |
 | `validate --revision REV --artifact PDF_ID` | Returns status, issues, and a validation reference bound to the exact source, PDF, and approval spec hashes. |
 | `commit --revision REV --validation CHECK_ID` | Promotes the active revision only if matching evidence passes and the PDF bytes still match. |
@@ -64,11 +64,11 @@ On ordinary execution the exit status describes the command. `validate` can exit
 
 An edit produces a new revision, so existing PDFs and validation results still refer to the prior revision. An abandoned or failed candidate cannot advance the committed revision. Repeating an operation with the same ID and normalized arguments returns its original result. Reusing an ID for different arguments returns `OPERATION_CONFLICT`. `STALE_REVISION`, `STALE_ARTIFACT`, and `STALE_VALIDATION` call for a fresh inspection and evidence tied to the current revision. If the export response or its materialized file is lost, replay the same export to redeliver the recorded bytes. `status` itself only reads the receipt. Keep the same state directory at the same path across runs. The SQLite state and PDF artifacts form one local job.
 
-Existing state, source revisions, and receipts remain readable. The alpha.4 validator is `basic-label-v1@0.1.0a4+quiet-zone.1`. To commit after upgrading, validate the current revision and its PDF with a new operation ID. Replaying an old validation retrieves its historical result, and a commit with that evidence returns `STALE_VALIDATION`.
+Existing state, source revisions, and receipts remain readable. Alpha.4 used validator `basic-label-v1@0.1.0a4+quiet-zone.1`. The Alpha 10 wheel uses `basic-label-v1@0.1.0a5+quiet-zone.1`. To commit after upgrading, validate the current revision and its PDF with a new operation ID. Replaying an old validation retrieves its historical result, and a commit with that evidence returns `STALE_VALIDATION`.
 
-## Compare font sizes in a development build
+## Compare font sizes
 
-The Alpha 9 wheel predates `compare-font-sizes`. Use the local `0.1.0a5` build or the target wheel once published. Check that `describe` lists the command. Each size uses the same stored revision, field, anchor, and approval specification. Pass 1 to 8 distinct positive sizes in effective page millimetres. A known historical revision works for comparison. Applying a size still requires an active revision.
+The Alpha 10 wheel includes `compare-font-sizes`. Check that `describe` lists the command. Each size uses the same stored revision, field, anchor, and approval specification. Pass 1 to 8 distinct positive sizes in effective page millimetres. A known historical revision works for comparison. Applying a size still requires an active revision. The Alpha 9 wheel predates this command.
 
 From the package directory in PowerShell, prepare the synthetic work order and stage its approved copy:
 
@@ -92,9 +92,9 @@ The command keeps the current candidate and confirmed revision in place. Its `co
 
 After a lost response, repeat the same request with the same completed output directory. Replay checks the SHA-256 of the complete saved request and result and the bytes of every retained PDF, then returns the saved result without rendering again. An unreadable or changed receipt, including one from an earlier development build without a checksum, returns `INVALID_COMPARISON_RECEIPT`. Different requests and damaged PDFs still return `COMPARISON_OUTPUT_CONFLICT` and `COMPARISON_PROOF_MISMATCH` respectively. To recover from a rejected or incomplete output, keep it for inspection and run the comparison in a fresh output directory. The checksum covers accidental changes. Anyone who can rewrite the receipt can also replace its checksum.
 
-## Audit two approvals in a development build
+## Audit two approvals
 
-The Alpha 9 wheel predates `audit-sku-ean13`. Use the local `0.1.0a5` build or the target wheel once published. Check that `describe` lists the command. Each input must be a complete ApprovalSpec v1 JSON file with a distinct `sku.id`, its matching approved copy field, and a valid 13-digit `barcode.expected` string under `EAN-13`. The command preserves leading zeroes.
+The Alpha 10 wheel includes `audit-sku-ean13`. Check that `describe` lists the command. Each input must be a complete ApprovalSpec v1 JSON file with a distinct `sku.id`, its matching approved copy field, and a valid 13-digit `barcode.expected` string under `EAN-13`. The command preserves leading zeroes. The Alpha 9 wheel predates this command.
 
 From this package directory in PowerShell, prepare synthetic approvals and run the audit:
 

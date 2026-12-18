@@ -1,7 +1,7 @@
-# Subtitle recut review
+# Subtitle recut review for Korean and English SRT
 
-Target repository prerelease `v0.1.0-alpha.10` is planned to ship `agent-domain-subtitles` version
-`0.1.0a4`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+GitHub prerelease `v0.1.0-alpha.10` includes `agent-domain-subtitles` version
+`0.1.0a4`. [Alpha 10 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [0.1.0a4 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 Apply one or more source-clock deletions to independently segmented Korean
 and English subtitles. Review every cue that straddles a cut, then commit the
@@ -14,10 +14,9 @@ profile. The library runs locally on Python 3.11+ and uses the standard library.
 
 ## Quick start
 
-After the target release is published, match the downloaded wheel's filename
-and version to the manifest, and compare
-its SHA-256 with the manifest and `SHA256SUMS`. If any value differs, stop
-before installing. From the directory containing the wheel, use an active
+Match the downloaded wheel's filename and version to the release manifest.
+Compare its SHA-256 with the manifest and `SHA256SUMS`. If any value differs,
+stop before installing. From the directory containing the wheel, use an active
 Python 3.11+ virtual environment.
 
 ```sh
@@ -26,8 +25,9 @@ adp-subtitles capabilities
 ```
 
 Proceed only if the JSON reports `ok: true`, `result.name: "agent-domain-subtitles"`
-and `result.version: "0.1.0a4"`. Run the examples from `packages/subtitles`
-with a fresh `review.db`.
+and `result.version: "0.1.0a4"`. Run the examples from `packages/subtitles` in
+the tagged source with a fresh `review.db` and the CLI from the installed wheel.
+[Alpha 10 example files](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/subtitles/examples)
 
 ### Review and commit a recut
 
@@ -107,11 +107,11 @@ the emitted review rows correspond to those numbers in order. For ZIP integrity,
 specified revision. The destination directory must exist on a local filesystem
 that supports hard links. An existing file with different bytes is preserved.
 
-### Review boundary cues by cut in a development build
+### Review boundary cues by cut
 
-After installing from this checkout, use `review` with the `candidate` or
-`revision` variable from the walkthrough. Run the candidate command before
-choosing decisions. Run the revision command after committing.
+Use the installed CLI with the `candidate` or `revision` variable from the
+walkthrough. Run the candidate command before choosing decisions. Run the
+revision command after committing.
 
 ```sh
 adp-subtitles --state review.db review --candidate "$candidate" > cut-review.json
@@ -135,8 +135,8 @@ tracks and cuts. Revision reviews also check the saved validation evidence.
 If those records disagree, stop on `CANDIDATE_INCONSISTENT` or
 `VALIDATION_MISMATCH`. The view leaves the workspace intact.
 
-To flag short cues in a development build, review the resolved candidate or
-committed revision with `--min-duration-ms`.
+To flag shortened cues below a duration threshold, review the resolved
+candidate or committed revision with `--min-duration-ms`.
 
 ```sh
 adp-subtitles --state review.db review --candidate "$resolved" --min-duration-ms 500

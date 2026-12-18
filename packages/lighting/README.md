@@ -6,26 +6,32 @@ start address and channel footprint. The resulting CSV is an offline handoff.
 With GDTF checking enabled, the MVR's embedded fixture mode also supplies
 independent footprint evidence.
 
-## Verify the release wheel
+## Install the GitHub prerelease
 
-The target repository prerelease tag is `v0.1.0-alpha.10` for Python package
+GitHub prerelease `v0.1.0-alpha.10` provides Python package
 `agent-domain-lighting` version `0.1.0a3`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) ·
 [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl) ·
 [release-manifest.json](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) ·
 [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
-Use the release links once the prerelease is published.
-
 Match the wheel filename and package version against the manifest. Compare
 the wheel's SHA-256 with both the manifest and `SHA256SUMS` before installing
 it in a Python 3.11+ virtual environment. Stop if any value differs.
 
-In that environment, run `adp-lighting capabilities`. Continue only if the
-JSON reports `ok: true`, `package: "agent-domain-lighting"`, and
+From the directory containing the verified wheel, run these commands in
+that environment:
+
+```sh
+python -m pip install --no-deps agent_domain_lighting-0.1.0a3-py3-none-any.whl
+adp-lighting capabilities
+```
+
+Continue only if the JSON reports `ok: true`,
+`package: "agent-domain-lighting"`, and
 `version: "0.1.0a3"`. The installed CLI can check its version and capabilities
 without a source checkout.
 
-## Quick start from source
+## Run the bundled examples from source
 
 The demo commands below use the checkout's bundled scripts and fixtures.
 From this package directory, using Python 3.11 or later:
@@ -85,10 +91,9 @@ can recover receipts from an existing store.
 
 ### Compare two patch validations
 
-In a source checkout that includes `compare-validations`, import the design
-once with `--with-gdtf`. Import each version of the field CSV, propose with
-that design revision, and use the `validation` reference returned by each
-`validate`. Both candidates may have blocking footprint or overlap findings.
+With the installed CLI, import the design once with `--with-gdtf`. Import
+each version of the field CSV and propose with that design revision. Use the
+`validation` reference returned by each `validate`. Both candidates may have blocking footprint or overlap findings.
 
 ```sh
 adp-lighting --store rig.sqlite compare-validations --before BEFORE_VALIDATION --after AFTER_VALIDATION
@@ -116,9 +121,8 @@ exports remain available through their original references.
 
 ### Suggest a contiguous slot range
 
-In a source checkout that includes `suggest-free-slots`, pass the patch
-`revision` returned by `import-patch` or the stored reference returned by
-`validate` as the occupancy source.
+With the installed CLI, pass the patch `revision` returned by `import-patch`
+or the stored reference returned by `validate` as the occupancy source.
 
 ```sh
 adp-lighting --store rig.sqlite suggest-free-slots --patch PATCH_REVISION --universe 1 --start 1 --width 8

@@ -1,10 +1,10 @@
 # Stained glass domain platform
 
-The target repository prerelease `v0.1.0-alpha.10` provides the Python package `agent-domain-stained-glass` version `0.1.0a6`. Use these links once the release is published. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+GitHub prerelease `v0.1.0-alpha.10` provides the Python package `agent-domain-stained-glass` version `0.1.0a6`. [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
-After installing the candidate, run `adp-stained-glass --version` in its virtual environment. Expect `name` to be `agent-domain-stained-glass` and `version` to be `0.1.0a6`. Confirm the same version in `result.version` from `adp-stained-glass capabilities`.
+After installing the wheel, run `adp-stained-glass --version` in its virtual environment. Expect `name` to be `agent-domain-stained-glass` and `version` to be `0.1.0a6`. Confirm the same version in `result.version` from `adp-stained-glass capabilities`.
 
-The Alpha 9 wheel predates `seam-range`. Use an installation whose `capabilities` lists that command for the [seam range example](#compare-a-seam-range-with-material-reassignment).
+The Alpha 9 wheel predates `seam-range`. Alpha 10 includes both the seam range query and the three-strip cut guide. [Seam range example](#compare-a-seam-range-with-material-reassignment) · [Three-strip cut guide example](#export-a-three-strip-svg-cut-guide)
 
 A local CLI for external agents to inspect a structured glass-pattern model, propose an edit, validate that candidate, commit it, and export checked geometry. It does not establish whether glass can be cut, assembled safely, or manufactured successfully.
 
@@ -14,11 +14,11 @@ The release provides reusable state and stable references rather than a sequence
 
 The intended platform lets external agents reuse domain objects and compose observation, partial edits, validation feedback, retries, and exports. The layers below distinguish that direction from what this alpha implements.
 
-| Layer | Current alpha | Planned extension; not implemented |
+| Layer | Alpha 10 | Planned extensions |
 | --- | --- | --- |
-| Input adapters | Explicit JSON for the declared profile | PDF and source SVG/DXF adapters with unit, topology and conversion-loss diagnostics |
+| Input adapters | Explicit JSON for the declared profile and read-only straight-vector PDF inspection | PDF, SVG and DXF pattern import with unit, topology and conversion-loss diagnostics |
 | Common domain objects | Panel, pieces, shared seam, a stable registry of material IDs, and revision/candidate references | Rich materials and a general `ShapeConstraint`/`Profile` model; today constraints are the fixed profile and caller-supplied area maxima |
-| Edit, validate, material, export operations | Uniform scale, one vertical seam move, material reassignment, geometry checks, projected material area, checked SVG/DXF design output, a separate SVG shared-seam cut guide, and an experimental vertical split | Curved boundaries, general local edits, arbitrary splits and merges, and maker-validated process profiles |
+| Edit, validate, material, export operations | Uniform scale, one vertical seam move, seam range queries, material reassignment, geometry checks, projected material area, checked SVG/DXF design output, SVG cut guides for two or three strips, and an experimental vertical split | Curved boundaries, general local edits, arbitrary splits and merges, and maker-validated process profiles |
 | State and receipts | Candidate-bound validation, optimistic commit, durable retry receipts and artifact freshness | Broader adapter and operation composition; no distributed collaboration promise |
 
 Adding adapters or operations must preserve these shared objects, expose unsupported cases, and carry conversion/provenance information. An API or MCP wrapper alone is not the product goal. Agent discovery and autonomous tool selection have not been evaluated in this release.
@@ -37,7 +37,7 @@ Python `0.1.0a5` adds a read-only straight-vector PDF report and an experimental
 
 ## Install and inspect capabilities
 
-Use Python 3.11 or newer. For a published download, match the archive's filename, size and package version to the release manifest. Compare its SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs. Run these commands from the directory containing the candidate wheel.
+Use Python 3.11 or newer. Download the wheel from the GitHub release and match its filename, size and package version to the release manifest. Compare its SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs. Run these commands from the directory containing the downloaded wheel.
 
 ```sh
 python -m venv .venv
@@ -234,7 +234,7 @@ The committed `three-vertical-rectangles-mm-v1` profile supports area reporting,
 
 ## Export a three-strip SVG cut guide
 
-Use a local build whose `capabilities` lists `export-strip-cut-guide`. From a current committed three-strip mm revision, pass exactly one finite nonnegative total gap for each seam returned by `inspect`. Each facing edge moves inward by half that seam's gap. Use an explicit zero to leave a seam's edges in place. The guide preserves the source revision and ordinary SVG/DXF design outputs.
+With the Alpha 10 wheel installed, run `export-strip-cut-guide` on a current committed three-strip mm revision. Pass exactly one finite nonnegative total gap for each seam returned by `inspect`. Each facing edge moves inward by half that seam's gap. Use an explicit zero to leave a seam's edges in place. The guide preserves the source revision and ordinary SVG/DXF design outputs.
 
 For the [split example](examples/split-piece.py) with the two seam IDs `seam-split` and `seam-1`, substitute the committed revision for `REV` and use its store.
 
@@ -296,6 +296,6 @@ python -m pip install build
 python -m build
 ```
 
-The local candidate artifacts are `dist/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl` and `dist/agent_domain_stained_glass-0.1.0a6.tar.gz`.
+Building version `0.1.0a6` writes `dist/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl` and `dist/agent_domain_stained_glass-0.1.0a6.tar.gz` locally. Publication uses a separate release step.
 
-These commands produce local build artifacts; they do not publish a package. Original release code, documentation and the synthetic fixture use Apache-2.0. Dependency licenses and local code provenance are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Original release code, documentation and the synthetic fixture use Apache-2.0. Dependency licenses and local code provenance are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

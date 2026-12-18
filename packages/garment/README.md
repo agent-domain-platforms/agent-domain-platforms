@@ -1,23 +1,25 @@
 # agent-domain-garment
 
-The target GitHub prerelease is `v0.1.0-alpha.10` with `agent-domain-garment` version `0.1.0-alpha.5`. The planned release links are for use after publication. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Target npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+GitHub prerelease `v0.1.0-alpha.10` includes `agent-domain-garment` `0.1.0-alpha.5`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 The restricted FreeSewing Sandy profile supports a 40 or 50 mm finished waistband height and an experimental three-size batch. Agents can inspect state, edit candidates, regenerate geometry, validate, commit and export. A size batch preserves its committed base and reports each size independently.
 
-This source checkout contains the unreleased `diagnose-scale` command for Sandy SVG exports and `edit-measurements` for changing two dimensions in one candidate. Use a source checkout or an archive built from this source to try these commands.
+This release includes `diagnose-scale` for Sandy SVG exports and `edit-measurements` for changing two dimensions in one candidate.
 
-Node.js **22+** is required. Python, an AI provider and a hosted service are not required. Eight direct FreeSewing dependencies remain pinned to **4.10.2**. The source candidate also pins the Saxes XML parser to 6.0.0. The `--help` option and `capability` command return the same JSON card. See [capability.json](capability.json).
+Node.js **22+** is required. Python, an AI provider and a hosted service are not required. Eight direct FreeSewing dependencies remain pinned to **4.10.2**. The package also pins the Saxes XML parser to 6.0.0. The `--help` option and `capability` command return the same JSON card. See [capability.json](capability.json).
 
-## Install the Alpha 10 target package
+## Install from GitHub
 
-For pre-release testing, use the locally built archive from the source steps below. When downloading a release archive, match the filename and package version to the release manifest. Compare the archive's SHA-256 with both the manifest and `SHA256SUMS`. Stop if any value differs. Run these commands in a consumer npm project.
+Download `agent-domain-garment-0.1.0-alpha.5.tgz` from the GitHub prerelease. Match the filename and package version to the release manifest. Compare the archive's SHA-256 with both the manifest and `SHA256SUMS`. Stop if any value differs. Run these commands in a consumer npm project.
 
 ```sh
 npm install ./agent-domain-garment-0.1.0-alpha.5.tgz
 npm exec --offline -- adp-garment capability
 ```
 
-Installation needs registry access or a populated cache for dependencies. The installed CLI returns its capability card under `result`. Stop unless the response has `ok: true`, `result.package.name` equal to `agent-domain-garment`, and `result.package.version` equal to `0.1.0-alpha.5`. The older `0.1.0-alpha.3` archive predates the waistband-height and three-size workflows.
+Installation needs registry access or a populated cache for dependencies. The installed CLI returns its capability card under `result`. Stop unless the response has `ok: true`, `result.package.name` equal to `agent-domain-garment`, and `result.package.version` equal to `0.1.0-alpha.5`. The installed `availability` fields for `diagnose-scale` and `edit-measurements` retain their pre-publication labels.
+
+The older `0.1.0-alpha.3` archive predates the waistband-height and three-size workflows.
 
 Contributors need **pnpm 11.25.0 and Node.js 22.13+** for the source lockfile workflow. Run these commands from this package directory. `pnpm pack` produces `agent-domain-garment-0.1.0-alpha.5.tgz` for local testing.
 
@@ -57,12 +59,12 @@ Every state command takes `--state <state.json>`. `capability`, `--help` and `ve
 | `init` | `--input <settings.json> --operation-id <id>`; new state only |
 | `inspect` | Optional one of `--candidate <id>`, `--revision <id>`, `--grade <id>`; default head |
 | `edit` | `--base <revision-id> --field waist\|waistToFloor\|seam_allowance_mm\|waistband_finished_height_mm --value <value> --operation-id <id>` |
-| `edit-measurements` (source candidate) | `--base <revision-id> --input <measurements.json> --operation-id <id>` |
+| `edit-measurements` | `--base <revision-id> --input <measurements.json> --operation-id <id>` |
 | `regenerate` | `--candidate <id> --operation-id <id>` |
 | `validate` | `--candidate <id> [--artifact <id>] --operation-id <id>` |
 | `commit` | `--candidate <id> --validation <id> --operation-id <id>` |
 | `export` | `[--revision <id>] --out <new-directory> --operation-id <id>` |
-| `diagnose-scale` (source candidate) | `--svg <pattern.svg> [--state <state.json> [--revision <id>]]` |
+| `diagnose-scale` | `--svg <pattern.svg> [--state <state.json> [--revision <id>]]` |
 | `grade` | `--base <committed-revision-id> --input <size-table.json> --operation-id <id>` |
 | `export-grade` | `--grade <grade-id> --out <new-directory> --operation-id <id>` |
 | `status` | `--operation-id <id>` |
@@ -71,7 +73,7 @@ Individual edits link `revision_id`, `candidate_id`, `candidate_hash`, `artifact
 
 ## Workflow 1: choose height, validate, commit, export
 
-Run these PowerShell examples in a consumer project after installing the archive described above. Use new state/output paths for a new run. IDs come from `.result`.
+Run these PowerShell examples in a consumer project after installing the GitHub archive. Use new state/output paths for a new run. IDs come from `.result`.
 
 ```powershell
 function Invoke-Garment {
@@ -93,27 +95,25 @@ For a source checkout, replace the helper's invocation with `& node ./bin/adp-ga
 
 ### Change waist and waist-to-floor in one candidate
 
-From the package directory with source dependencies installed, use a fresh state path. The input shape contains exactly `measurements.waist` and `measurements.waistToFloor`. Both are finite numbers in mm. Waist accepts 400–1600 mm and waist-to-floor accepts 900–1200 mm, inclusive. The operation inherits the other settings from the current committed Sandy revision.
+In the consumer project, use the `Invoke-Garment` helper from workflow 1 and a fresh state path. The input shape contains exactly `measurements.waist` and `measurements.waistToFloor`. Both are finite numbers in mm. Waist accepts 400–1600 mm and waist-to-floor accepts 900–1200 mm, inclusive. The operation inherits the other settings from the current committed Sandy revision.
 
 ```powershell
 $pairState = './sandy-pair-state.json'
-$pairBase = node ./bin/adp-garment.mjs init --state $pairState --input ./examples/sandy.json --operation-id pair-init | ConvertFrom-Json
-if (-not $pairBase.ok) { throw $pairBase.error.message }
+$pairBase = Invoke-Garment init --state $pairState --input ./node_modules/agent-domain-garment/examples/sandy.json --operation-id pair-init
 '{"measurements":{"waist":800,"waistToFloor":1160}}' | Set-Content -Encoding utf8 ./sandy-measurements.json
-$pair = node ./bin/adp-garment.mjs edit-measurements --state $pairState --base $pairBase.result.revision_id --input ./sandy-measurements.json --operation-id pair-edit | ConvertFrom-Json
-if (-not $pair.ok) { throw $pair.error.message }
-$pair.result.settings.measurements
+$pair = Invoke-Garment edit-measurements --state $pairState --base $pairBase.revision_id --input ./sandy-measurements.json --operation-id pair-edit
+$pair.settings.measurements
 ```
 
 Success creates one candidate. Use its `candidate_id` with `regenerate`, `validate` and `commit`, then export the resulting revision as in workflow 1. An out-of-range pair returns `INVALID_INPUT` and leaves both committed dimensions and all existing candidates intact. Parsed requests use the measurement values and base revision for retry matching. Use a new operation ID after changing either value.
 
 ### Diagnose a Sandy SVG's document scale
 
-From the package directory with source dependencies installed, run this after exporting a Sandy pattern. Pass the SVG alone to check an exported or copied file. Add `--state` to compare its bytes with a committed revision. Omit `--revision` to use that state's head.
+From the consumer project, run these commands after exporting a Sandy pattern. Pass the SVG alone to check an exported or copied file. Add `--state` to compare its bytes with a committed revision. Omit `--revision` to use that state's head.
 
 ```powershell
-node ./bin/adp-garment.mjs diagnose-scale --svg ./out-height-50/pattern.svg
-node ./bin/adp-garment.mjs diagnose-scale --svg ./out-height-50/pattern.svg --state $state --revision $committed.revision_id
+npm exec --offline -- adp-garment diagnose-scale --svg ./out-height-50/pattern.svg
+npm exec --offline -- adp-garment diagnose-scale --svg ./out-height-50/pattern.svg --state $state --revision $committed.revision_id
 ```
 
 Read `result.status` even when `ok` is `true`. The command expects the Sandy export's `scalebox metric` path to measure 100 × 50 mm. A supported marked rectangle returns `pass` or `mismatch` with `measured_mm`. The report includes the explicit `viewport_mm`, `view_box`, path spans in `metric_box_user_units`, and `units_per_mm`. For each axis, divide the `viewBox` span by the viewport length in mm, then divide the path span by that ratio. Doubling both `viewBox` spans while retaining the original viewport changes the reported size to 50 × 25 mm. The 0.000001 mm comparison tolerance covers numeric calculation.

@@ -4,9 +4,9 @@
 
 ## Install
 
-The target repository prerelease `v0.1.0-alpha.10` is planned to ship the Python package `agent-domain-quilting` at version `0.1.0a3`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl) · [Source archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+The GitHub prerelease `v0.1.0-alpha.10` includes Python package `agent-domain-quilting` version `0.1.0a3`. [Alpha 10 prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Python wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl) · [Source archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
-Once the target release is published, match the wheel filename and package version to the manifest, then compare its SHA-256 with the manifest and `SHA256SUMS`. Stop if any value differs. Install the verified wheel in your virtual environment with `python -m pip install ./agent_domain_quilting-0.1.0a3-py3-none-any.whl`. Run `adp-quilting capabilities` from that environment and stop unless the JSON reports `package: "agent-domain-quilting"` and `version: "0.1.0a3"`.
+Match the wheel filename and package version to the manifest, then compare its SHA-256 with the manifest and `SHA256SUMS`. Stop if any value differs. Install the verified wheel in your virtual environment with `python -m pip install ./agent_domain_quilting-0.1.0a3-py3-none-any.whl`. Run `adp-quilting capabilities` from that environment and stop unless the JSON reports `package: "agent-domain-quilting"` and `version: "0.1.0a3"`.
 
 For local development, run `python -m pip install .` from this package directory or install a wheel built from your checkout. Use `python -m pip install ".[pdf]"` for optional PDF review. The base CLI and Python API use the standard library. PDF review uses pypdf and runs offline after installation. The examples are included in the source distribution.
 
@@ -24,7 +24,7 @@ adp-quilting audit examples/wrong-size.json
 
 ## Compare usable fabric widths
 
-From the package directory, run this example with the CLI built from this checkout. The Alpha 9 wheel predates the comparison command.
+From the package directory, run this example with the installed Alpha 10 CLI. The Alpha 9 wheel predates the comparison command.
 
 ```sh
 adp-quilting compare-fabric-widths examples/valid-revised.json small blocks 272 271
@@ -38,7 +38,7 @@ A scenario that would emit an integer above 9,007,199,254,740,991 is reported as
 
 ## Check measured block dimensions
 
-Run this read-only check with the CLI built from this checkout. The Alpha 9 wheel predates this command.
+Run this read-only check from the package directory with the installed Alpha 10 CLI. The Alpha 9 wheel predates this command.
 
 ```sh
 adp-quilting check-trim examples/trim-measurements.json
@@ -70,7 +70,7 @@ adp-quilting verify-export kit.json
 
 `propose-grid BASE SIZE_ID COLUMNS ROWS --operation-id ID` generates the assembly, cutting and purchase tables for one size. Its `generation` record shows the before/after tables, pieces per strip, strip counts, fabric widths and purchase increments, seam allowance, and center panel. In the example the block count goes from 12 to 20 and the block fabric purchase from 22½ to 36 inches. A candidate must still pass validation and be selected before commit.
 
-The alternatives preview is available from this source checkout. The Alpha 9 wheel reports the centering error without previews.
+The Alpha 10 CLI includes alternatives in the centering error. The Alpha 9 wheel reports the centering error without previews.
 
 Before proposing the valid 6×4 grid above, you can try `adp-quilting --store quilt.sqlite propose-grid "$base" small 5 4 --operation-id try-odd-grid`. Exit code 2 and `error.code: grid_invalid` indicate that the proposed grid cannot center the panel. Read `error.alternatives` for the nearest feasible narrower and wider grids at the requested row count, in that order when both exist. Each preview lists the block count, strip plan and rounded purchases in eighth-inches. In this example, 4×4 is the current grid and 6×4 previews 20 blocks and 36 inches of block fabric. If the row count prevents centering, the list is empty. A size or numeric limit can leave only one option.
 
