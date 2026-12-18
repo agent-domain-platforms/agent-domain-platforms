@@ -54,7 +54,7 @@
     "expected": "0.1.0-alpha.5",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/garment/README.md",
   "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
   "release_install": {
     "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",

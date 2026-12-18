@@ -22,12 +22,12 @@
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "529d4a887de876497ed0138f8cc65e82d2c978e0d784829b6fcd860309d99859"
+    "sha256": "fcfc43efc9254072aae50e8a0ac4dee9a061c3d2c659ed2e353dab851f810880"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/first-check.json",
-      "sha256": "78c719dc77e1383a944368c3aed35d8bd46b54dcd8d0da1dbe567c05f87d3d9f"
+      "sha256": "f65a5de338207ebdf7d5862b286ab56557c5c52baef8775e9d151d202bf53299"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/result.json",
@@ -43,7 +43,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/first-check.json",
-      "sha256": "1517f4199fb53e5e1d0184c2b9c13e925d635401d82a470965b9bca55513a7b2"
+      "sha256": "962beccde5abad56180486c23ecdb4815d400b29b895d4b3fe303d5767bd27da"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/gdtf-footprint/verification.json",
@@ -55,7 +55,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/first-check.json",
-      "sha256": "d780ec0d88a94206c5230fc32218fa63b80abfaf567a6bcdddeae7ebbefd3b6c"
+      "sha256": "4e5fd74c8490628ac6186b9182ce3021fff0aa05caf6c0fb40cd68e0eff15247"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/label-fit/verification.json",
@@ -75,7 +75,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/first-check.json",
-      "sha256": "7d794141090b822de9479dc71f49d21ec398a92c207f79c6f8e7a9a380755d79"
+      "sha256": "8073920a1a164944f0b6efb4236454ae0d57e9b172548c09e21ce8601d97b652"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/result.json",
@@ -83,7 +83,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/first-check.json",
-      "sha256": "df30937a26736259100cb800132decbd3ed6f996b78969e1588fbe6044ef5d5a"
+      "sha256": "3d21d6452b52be836202f9cd1ec0eb94ee37befe21c57606be4bb0580a949e66"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/fixed-center-panel/verification.json",
@@ -95,7 +95,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/first-check.json",
-      "sha256": "74da3881f624d3dc5444c61ab39089e629c8c2fffaad90e8eec85a5f9c8ef4f7"
+      "sha256": "be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/material-limit/verification.json",
@@ -111,7 +111,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/first-check.json",
-      "sha256": "9c23153266a042a969a607badc04b7f44ea898b808a9b66747fcbe099af97e21"
+      "sha256": "30805c2a4805167d1b7e9a696de76ce7eb1ebccd9b4363d858d253a6531d8662"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/result.json",
@@ -131,7 +131,7 @@
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/first-check.json",
-      "sha256": "94e7461e7d1cf896c6ed3b9aa29454e4580dea7ad6511f7959174be2512d4ee1"
+      "sha256": "e1dfa996100fd8dc7052d840e22f72a6cdca038a866d742c64853fce23c29aed"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/preserve-wif/verification.json",
@@ -273,7 +273,7 @@
       "version": "0.1.0a6",
       "license": "Apache-2.0",
       "cli": "adp-publishing",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md",
       "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
       "install_argv": [
         "python",
@@ -377,15 +377,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/publishing-pdf",
-          "pdf-product-cards@9c4153cbfcd9c9e923685fccd47b489096c601e3"
+          "pdf-product-cards@311d829754e9b8e386e417e2b72e653ef87dfb06"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "publishing",
         "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-        "commit": "9c4153cbfcd9c9e923685fccd47b489096c601e3",
-        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/9c4153cbfcd9c9e923685fccd47b489096c601e3/source-manifest.json",
+        "commit": "311d829754e9b8e386e417e2b72e653ef87dfb06",
+        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/311d829754e9b8e386e417e2b72e653ef87dfb06/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -523,7 +523,7 @@
           "expected": "0.1.0a6",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md",
         "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
         "release_install": {
           "filename": "agent_domain_publishing-0.1.0a6-py3-none-any.whl",
@@ -686,7 +686,7 @@
       "version": "0.1.0a6",
       "license": "Apache-2.0",
       "cli": "adp-weaving",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md",
       "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
       "install_argv": [
         "python",
@@ -782,15 +782,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/weaving-wif",
-          "wif-weaving@dba53f6f2841e0fbce61539c424058e4c7492d7e"
+          "wif-weaving@8a6940da380afa25c4f37fdf8dfb73d4f9ef07a4"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "weaving",
         "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "dba53f6f2841e0fbce61539c424058e4c7492d7e",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/dba53f6f2841e0fbce61539c424058e4c7492d7e/source-manifest.json",
+        "commit": "8a6940da380afa25c4f37fdf8dfb73d4f9ef07a4",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/8a6940da380afa25c4f37fdf8dfb73d4f9ef07a4/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -817,6 +817,36 @@
         "cli_version": "0.1.0a6",
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/wif-interoperability/check.py",
         "script_sha256": "dd7326f774ab2a0bb130002803d7e706a71200eb84dcfb4ea6ac111e53d475e4"
+      },
+      "capability_corrections": {
+        "card_sha256": "52f162a6066661d4b12ca37c15f56f277623f655ed2f5d0394e99a5d3225bbca",
+        "corrections": [
+          {
+            "json_pointer": "/task_intents/3",
+            "archived": "compare a WIF export with the approved threading and treadling values (development checkout)",
+            "reviewed": "compare a WIF export with the approved threading and treadling values"
+          },
+          {
+            "json_pointer": "/task_intents/5",
+            "archived": "rank treadling alternatives while preserving selected pick and warp-end crossings (development checkout)",
+            "reviewed": "rank treadling alternatives while preserving selected pick and warp-end crossings"
+          },
+          {
+            "json_pointer": "/commands/inspect/input_rejection_sha256/release_status",
+            "archived": "development checkout only",
+            "reviewed": "available in 0.1.0a6"
+          },
+          {
+            "json_pointer": "/commands/compare-edits/release_status",
+            "archived": "development checkout only",
+            "reviewed": "available in 0.1.0a6"
+          },
+          {
+            "json_pointer": "/commands/search/protected_crossings/release_status",
+            "archived": "development checkout only",
+            "reviewed": "available in 0.1.0a6"
+          }
+        ]
       },
       "worked_example": {
         "question": "Which treadle will shorten this float?",
@@ -997,7 +1027,7 @@
           "expected": "0.1.0a6",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md",
         "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
         "release_install": {
           "filename": "agent_domain_weaving-0.1.0a6-py3-none-any.whl",
@@ -1116,7 +1146,7 @@
       "version": "0.1.0-alpha.5",
       "license": "Apache-2.0",
       "cli": "adp-garment",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/garment/README.md",
       "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
       "install_argv": [
         "npm",
@@ -1217,15 +1247,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/garment-patterns",
-          "freesewing-sandy-pattern@2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960"
+          "freesewing-sandy-pattern@b501d845d2f3cc4ec605ad07f63f35559c145257"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "garment",
         "url": "https://github.com/agent-domain-platforms/garment-patterns",
-        "commit": "2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960",
-        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/2a4a75b22adb72e0bda2dd64ed3d233b4b7ff960/source-manifest.json",
+        "commit": "b501d845d2f3cc4ec605ad07f63f35559c145257",
+        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/b501d845d2f3cc4ec605ad07f63f35559c145257/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -1255,6 +1285,21 @@
         "cli_version": "0.1.0-alpha.5",
         "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/run.mjs",
         "script_sha256": "aa9e8f44f863347fed334ca1ad5f71c06905f5368a78a02097457b4e38cab4ac"
+      },
+      "capability_corrections": {
+        "card_sha256": "660d208f5a1c06b3c4c9220277cbb6a0c66397304a89652f4722cd1b786490cf",
+        "corrections": [
+          {
+            "json_pointer": "/commands/edit-measurements/availability",
+            "archived": "unreleased source candidate",
+            "reviewed": "Available in GitHub prerelease v0.1.0-alpha.10 (package 0.1.0-alpha.5)."
+          },
+          {
+            "json_pointer": "/commands/diagnose-scale/availability",
+            "archived": "unreleased source candidate",
+            "reviewed": "Available in GitHub prerelease v0.1.0-alpha.10 (package 0.1.0-alpha.5)."
+          }
+        ]
       },
       "worked_example": {
         "question": "Can a taller waistband keep the same skirt length?",
@@ -1395,7 +1440,7 @@
           "expected": "0.1.0-alpha.5",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/garment/README.md",
         "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
         "release_install": {
           "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",
@@ -1469,7 +1514,7 @@
       "version": "0.1.0a5",
       "license": "Apache-2.0",
       "cli": "adp-packaging",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/packaging/README.md",
       "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
       "install_argv": [
         "python",
@@ -1562,15 +1607,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/packaging-labels",
-          "ean13-label-editing@b7a1053c950ac41fe3d617339ea190a6462692d5"
+          "ean13-label-editing@1b8ffb142966013e8ad9a7bc0cd6bb6fc265432e"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "packaging",
         "url": "https://github.com/agent-domain-platforms/packaging-labels",
-        "commit": "b7a1053c950ac41fe3d617339ea190a6462692d5",
-        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/b7a1053c950ac41fe3d617339ea190a6462692d5/source-manifest.json",
+        "commit": "1b8ffb142966013e8ad9a7bc0cd6bb6fc265432e",
+        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/1b8ffb142966013e8ad9a7bc0cd6bb6fc265432e/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -1713,7 +1758,7 @@
           "expected": "0.1.0a5",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/packaging/README.md",
         "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
         "release_install": {
           "filename": "agent_domain_packaging-0.1.0a5-py3-none-any.whl",
@@ -1789,7 +1834,7 @@
       "version": "0.1.0a6",
       "license": "Apache-2.0",
       "cli": "adp-stained-glass",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md",
       "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
       "install_argv": [
         "python",
@@ -1883,15 +1928,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/stained-glass-design",
-          "stained-glass-panels@166d9ed0abd870c665122bf6ce9998a40f02706d"
+          "stained-glass-panels@a0e31ba2face9a7e3f354dccff3458e2beadd04c"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "stained-glass",
         "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "166d9ed0abd870c665122bf6ce9998a40f02706d",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/166d9ed0abd870c665122bf6ce9998a40f02706d/source-manifest.json",
+        "commit": "a0e31ba2face9a7e3f354dccff3458e2beadd04c",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/a0e31ba2face9a7e3f354dccff3458e2beadd04c/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -2056,7 +2101,7 @@
           "expected": "0.1.0a6",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md",
         "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
         "release_install": {
           "filename": "agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
@@ -2123,7 +2168,7 @@
       "version": "0.1.0a3",
       "license": "Apache-2.0",
       "cli": "adp-quilting",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/quilting/README.md",
       "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
       "install_argv": [
         "python",
@@ -2217,15 +2262,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/quilting-patterns",
-          "quilt-cutting-list@8348998d8a3fa331d5e3f09ef873ae3bf1092700"
+          "quilt-cutting-list@f295489df68844b78fc2e2ab69641e09205d9521"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "quilting",
         "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-        "commit": "8348998d8a3fa331d5e3f09ef873ae3bf1092700",
-        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/8348998d8a3fa331d5e3f09ef873ae3bf1092700/source-manifest.json",
+        "commit": "f295489df68844b78fc2e2ab69641e09205d9521",
+        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/f295489df68844b78fc2e2ab69641e09205d9521/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -2433,7 +2478,7 @@
           "expected": "0.1.0a3",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/quilting/README.md",
         "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
         "release_install": {
           "filename": "agent_domain_quilting-0.1.0a3-py3-none-any.whl",
@@ -2548,7 +2593,7 @@
       "version": "0.1.0a4",
       "license": "Apache-2.0",
       "cli": "adp-subtitles",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/subtitles/README.md",
       "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md",
       "install_argv": [
         "python",
@@ -2643,15 +2688,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/subtitles-recut",
-          "retime-srt-cuts@771ba2117864b9c623ce1d8b7217c342a1a9fc8d"
+          "retime-srt-cuts@ffee97d30d26c85a5a2daff985df71438437510e"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "subtitles",
         "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-        "commit": "771ba2117864b9c623ce1d8b7217c342a1a9fc8d",
-        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/771ba2117864b9c623ce1d8b7217c342a1a9fc8d/source-manifest.json",
+        "commit": "ffee97d30d26c85a5a2daff985df71438437510e",
+        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/ffee97d30d26c85a5a2daff985df71438437510e/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -2843,7 +2888,7 @@
           "expected": "0.1.0a4",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/subtitles/README.md",
         "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md",
         "release_install": {
           "filename": "agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
@@ -2952,7 +2997,7 @@
       "version": "0.1.0a3",
       "license": "Apache-2.0",
       "cli": "adp-lighting",
-      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
+      "readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/lighting/README.md",
       "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
       "install_argv": [
         "python",
@@ -3045,15 +3090,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/lighting-patch",
-          "mvr-dmx-patch@b6a1779f21a842637ee1dd6b74ddea914d94e07e"
+          "mvr-dmx-patch@a8806db6f0c6b05bd7b018d00c8a69cce4f59459"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "lighting",
         "url": "https://github.com/agent-domain-platforms/lighting-patch",
-        "commit": "b6a1779f21a842637ee1dd6b74ddea914d94e07e",
-        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/b6a1779f21a842637ee1dd6b74ddea914d94e07e/source-manifest.json",
+        "commit": "a8806db6f0c6b05bd7b018d00c8a69cce4f59459",
+        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/a8806db6f0c6b05bd7b018d00c8a69cce4f59459/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -3269,7 +3314,7 @@
           "expected": "0.1.0a3",
           "stop_on_mismatch": true
         },
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/lighting/README.md",
         "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
         "release_install": {
           "filename": "agent_domain_lighting-0.1.0a3-py3-none-any.whl",

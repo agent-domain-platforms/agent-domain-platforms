@@ -71,11 +71,11 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Check whether your product rows fit a four-column A4 catalog and see which page each row lands on.</p>
 <p><strong>Check the fit first.</strong> Use fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md">Set up version 0.1.0a6</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md">Set up version 0.1.0a6</a> ·
 <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/resources/table-example.json">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md">prerequisites</a> first.
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md">prerequisites</a> first.
 Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl">agent_domain_publishing-0.1.0a6-py3-none-any.whl</a> (62,785 bytes).
 Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
 and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
@@ -149,7 +149,7 @@ adp-publishing capabilities
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/examples/slot-swap-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/publishing.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.4 wheel and completed one supplied synthetic task. It independently checked approved image pixels, card placement, and measured ink within all ten final text fields. The earlier alpha.3 trial remains partial because description ink crossed a field boundary. These trials measure execution with a supplied package. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha4-consumer-results.md">Alpha.4 results and PDF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#publishing-accepted-output-failed-the-strict-boundary-condition">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/publishing-pdf">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/publishing-pdf/blob/9c4153cbfcd9c9e923685fccd47b489096c601e3/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/publishing-pdf">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/publishing-pdf/blob/311d829754e9b8e386e417e2b72e653ef87dfb06/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/typst-publishing/">Typst product-card PDF workflow</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
@@ -161,7 +161,7 @@ Pass each search word separately. Compare results and check the repository befor
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
 <pre><code>e2fe4b626d341d970daf8ae07ecdb73578b185df3d57b8a6e9a42fe304404935</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog
-gh skill preview agent-domain-platforms/publishing-pdf pdf-product-cards@9c4153cbfcd9c9e923685fccd47b489096c601e3</code></pre>
+gh skill preview agent-domain-platforms/publishing-pdf pdf-product-cards@311d829754e9b8e386e417e2b72e653ef87dfb06</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
 <pre><code>gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.5 --agent codex --scope project</code></pre>

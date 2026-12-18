@@ -19,7 +19,7 @@
         "version": "0.1.0a6",
         "license": "Apache-2.0",
         "release_tag": "v0.1.0-alpha.10",
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md",
         "version_check": {
           "argv": [
             "adp-publishing",
@@ -48,7 +48,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
-          "sha256": "7d794141090b822de9479dc71f49d21ec398a92c207f79c6f8e7a9a380755d79"
+          "sha256": "8073920a1a164944f0b6efb4236454ae0d57e9b172548c09e21ce8601d97b652"
         },
         "example_input": "synthetic",
         "example_source": "1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86",
@@ -73,7 +73,7 @@
         "version": "0.1.0a6",
         "license": "Apache-2.0",
         "release_tag": "v0.1.0-alpha.10",
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md",
         "version_check": {
           "argv": [
             "adp-weaving",
@@ -102,7 +102,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
-          "sha256": "94e7461e7d1cf896c6ed3b9aa29454e4580dea7ad6511f7959174be2512d4ee1"
+          "sha256": "e1dfa996100fd8dc7052d840e22f72a6cdca038a866d742c64853fce23c29aed"
         },
         "example_input": "synthetic",
         "example_source": "1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86",
@@ -127,7 +127,7 @@
         "version": "0.1.0-alpha.5",
         "license": "Apache-2.0",
         "release_tag": "v0.1.0-alpha.10",
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/garment/README.md",
         "version_check": {
           "argv": [
             "npm",
@@ -160,7 +160,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
-          "sha256": "78c719dc77e1383a944368c3aed35d8bd46b54dcd8d0da1dbe567c05f87d3d9f"
+          "sha256": "f65a5de338207ebdf7d5862b286ab56557c5c52baef8775e9d151d202bf53299"
         },
         "example_input": "synthetic",
         "example_source": "1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86",
@@ -185,7 +185,7 @@
         "version": "0.1.0a5",
         "license": "Apache-2.0",
         "release_tag": "v0.1.0-alpha.10",
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/packaging/README.md",
         "version_check": {
           "argv": [
             "adp-packaging",
@@ -214,7 +214,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
-          "sha256": "d780ec0d88a94206c5230fc32218fa63b80abfaf567a6bcdddeae7ebbefd3b6c"
+          "sha256": "4e5fd74c8490628ac6186b9182ce3021fff0aa05caf6c0fb40cd68e0eff15247"
         },
         "example_input": "synthetic",
         "example_source": "1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86",
@@ -239,7 +239,7 @@
         "version": "0.1.0a6",
         "license": "Apache-2.0",
         "release_tag": "v0.1.0-alpha.10",
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md",
         "version_check": {
           "argv": [
             "adp-stained-glass",
@@ -268,7 +268,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
-          "sha256": "74da3881f624d3dc5444c61ab39089e629c8c2fffaad90e8eec85a5f9c8ef4f7"
+          "sha256": "be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e"
         },
         "example_input": "synthetic",
         "example_source": "1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86",
@@ -293,7 +293,7 @@
         "version": "0.1.0a3",
         "license": "Apache-2.0",
         "release_tag": "v0.1.0-alpha.10",
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/quilting/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/quilting/README.md",
         "version_check": {
           "argv": [
             "adp-quilting",
@@ -322,7 +322,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
-          "sha256": "df30937a26736259100cb800132decbd3ed6f996b78969e1588fbe6044ef5d5a"
+          "sha256": "3d21d6452b52be836202f9cd1ec0eb94ee37befe21c57606be4bb0580a949e66"
         },
         "example_input": "synthetic",
         "example_source": "1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86",
@@ -347,7 +347,7 @@
         "version": "0.1.0a4",
         "license": "Apache-2.0",
         "release_tag": "v0.1.0-alpha.10",
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/subtitles/README.md",
         "version_check": {
           "argv": [
             "adp-subtitles",
@@ -376,7 +376,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
-          "sha256": "9c23153266a042a969a607badc04b7f44ea898b808a9b66747fcbe099af97e21"
+          "sha256": "30805c2a4805167d1b7e9a696de76ce7eb1ebccd9b4363d858d253a6531d8662"
         },
         "example_input": "synthetic",
         "example_source": "1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86",
@@ -401,7 +401,7 @@
         "version": "0.1.0a3",
         "license": "Apache-2.0",
         "release_tag": "v0.1.0-alpha.10",
-        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/lighting/README.md",
+        "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/lighting/README.md",
         "version_check": {
           "argv": [
             "adp-lighting",
@@ -430,7 +430,7 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
-          "sha256": "1517f4199fb53e5e1d0184c2b9c13e925d635401d82a470965b9bca55513a7b2"
+          "sha256": "962beccde5abad56180486c23ecdb4815d400b29b895d4b3fe303d5767bd27da"
         },
         "example_input": "synthetic",
         "example_source": "1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86",

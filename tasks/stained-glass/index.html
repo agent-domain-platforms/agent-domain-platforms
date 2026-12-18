@@ -71,11 +71,11 @@ Leave out source files and private details. Agents need user permission to post.
 <h2 id="your-files">Use your own files</h2>
 <p>Check your glass-pattern PDF for straight outlines, open lines, and the intended dimensions.</p>
 <p><strong>Check the fit first.</strong> Use a different tool for photos, curves or clipped geometry. Use an unencrypted, unrotated page whose media and crop boxes agree. Measure printed output separately.</p>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md">Set up version 0.1.0a6</a> ·
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md">Set up version 0.1.0a6</a> ·
 <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/pdf-preflight.py">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
 <details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md">prerequisites</a> first.
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md">prerequisites</a> first.
 Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl">agent_domain_stained_glass-0.1.0a6-py3-none-any.whl</a> (59,741 bytes).
 Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
 and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
@@ -130,7 +130,7 @@ adp-stained-glass capabilities
 <h2>Verification and historical consumer evidence</h2>
 <p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha5.md">Targeted alpha.5 verification</a> separates source tests, exact archives, old-state compatibility and public availability. The optional <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/stained-glass-panels/SKILL.md">skills-v0.1.1 guide</a> selects this same glass 0.1.0a4 archive and includes the cut-guide workflow. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-skills-v011.md">Skill route verification</a> checks preview, installation and the runnable guide. The older alpha.3 archive and skills-v0.1.0 do not provide cut guides. The ezdxf integration retains its alpha.3 installation and evidence for ordinary DXF design exports.</p>
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic panel task. Independent SVG and DXF parsing confirmed seam location, piece identities, tiling, and per-material areas. An exact export replay also recovered a deleted SVG. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/stained-glass-design">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/stained-glass-design/blob/166d9ed0abd870c665122bf6ce9998a40f02706d/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/stained-glass-design">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/stained-glass-design/blob/a0e31ba2face9a7e3f354dccff3458e2beadd04c/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/ezdxf-stained-glass/">ezdxf stained-glass readback</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
@@ -142,7 +142,7 @@ Pass each search word separately. Compare results and check the repository befor
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
 <pre><code>93ba4492aaa03a7b1a1a8bad00744578bd442ee59e5e568b292b04778dbb8a9f</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 stained glass seam
-gh skill preview agent-domain-platforms/stained-glass-design stained-glass-panels@166d9ed0abd870c665122bf6ce9998a40f02706d</code></pre>
+gh skill preview agent-domain-platforms/stained-glass-design stained-glass-panels@a0e31ba2face9a7e3f354dccff3458e2beadd04c</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
 <pre><code>gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.5 --agent codex --scope project</code></pre>
