@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "release": "0.1.0-alpha.10",
-  "scope": "Match the inputs and exclusions before choosing a CLI. Command and option names are identifiers only. Get arguments and prerequisites from setup_url. Check the installed version. Synthetic observations describe one run. Inspect your own result before committing or exporting.",
+  "scope": "Match the inputs and exclusions before choosing a CLI. Command and option names are identifiers only. Get arguments and prerequisites from setup_url. Check the installed version. Synthetic observations describe one run. Inspect your own result before committing or exporting. Each integration has its own limits. In sample_readback mode the script reads saved files. Check new outputs separately with fresh_export_check.",
   "profiles": [
     {
       "domain": "publishing",
@@ -21,6 +21,18 @@
         "stop_on_mismatch": true
       },
       "installer_sha256": "e3510e7b6855a6f654daa840198f0db3f0b84edc6b650d73f5f73506079a0246",
+      "integration": {
+        "title": "Typst product-card PDF workflow",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/typst-publishing",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a6",
+        "cli_version_role": "setup_target",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/typst-publishing/run.py",
+        "script_sha256": "e7acdffb5bf2e91ba9f549453bb8ee948161aa33506d6941b4539ce49414e015",
+        "checks": "Reads slot-swap-task.json and compares catalog.pdf with the second page of publication.pdf after Typst inserts the committed cards.",
+        "limit": "CSV snapshot comparison, table row moves and multi-page catalog insertion are outside this fixed two-card example."
+      },
       "workflows": [
         {
           "command": "plan-table-edits",
@@ -60,6 +72,18 @@
         "stop_on_mismatch": true
       },
       "installer_sha256": "d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f",
+      "integration": {
+        "title": "WIF interoperability example",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/wif-interoperability",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a6",
+        "cli_version_role": "setup_target",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/wif-interoperability/check.py",
+        "script_sha256": "dd7326f774ab2a0bb130002803d7e706a71200eb84dcfb4ea6ac111e53d475e4",
+        "checks": "Reads the bundled four-shaft WIF, stages it for Weave Generator, and checks that both tools produce the same drawdown after editing.",
+        "limit": "Weave Generator may discard metadata when resaving. Use compare-edits for preservation checks and search --protect for protected crossings."
+      },
       "workflows": [
         {
           "command": "compare-edits",
@@ -104,6 +128,18 @@
         "stop_on_mismatch": true
       },
       "installer_sha256": "e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6",
+      "integration": {
+        "title": "FreeSewing Sandy pattern workflow",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/freesewing-sandy",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0-alpha.5",
+        "cli_version_role": "setup_target",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/freesewing-sandy/run.mjs",
+        "script_sha256": "aa9e8f44f863347fed334ca1ad5f71c06905f5368a78a02097457b4e38cab4ac",
+        "checks": "Reads public-task.json and sandy.json, then checks that the exported pattern JSON and SVG match a native FreeSewing draft.",
+        "limit": "Use separate CLI workflows for diagnose-scale and edit-measurements. The runner requires a fresh output directory."
+      },
       "workflows": [
         {
           "command": "diagnose-scale",
@@ -143,6 +179,18 @@
         "stop_on_mismatch": true
       },
       "installer_sha256": "46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a",
+      "integration": {
+        "title": "PyMuPDF and ZXing label readback",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pymupdf-zxing-label",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a5",
+        "cli_version_role": "setup_target",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pymupdf-zxing-label/check.py",
+        "script_sha256": "80c83279db5db5bdc1971e7c62f5f81882bab3b3b6d9129a8d6b2632bacda61e",
+        "checks": "Reads the sample SVG and ApprovalSpec from the checkout, then checks that the EAN-13 decoded from the exported PDF matches the approval.",
+        "limit": "Use separate commands for font size comparisons and duplicate EAN-13 checks. This script cannot assess physical print quality."
+      },
       "workflows": [
         {
           "command": "compare-font-sizes",
@@ -182,6 +230,18 @@
         "stop_on_mismatch": true
       },
       "installer_sha256": "08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9",
+      "integration": {
+        "title": "ezdxf stained-glass readback",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/ezdxf-stained-glass",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a6",
+        "cli_version_role": "setup_target",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/ezdxf-stained-glass/check.py",
+        "script_sha256": "9e95aea09a82a51925bd579f38a0cbb77a66f635649033a40e30d39503e94631",
+        "checks": "Reads the exported DXF with ezdxf and checks both piece outlines and their shared seam in millimetres after reassigning glass.",
+        "limit": "This recipe covers two rectangles and leaves seam-range, three-strip SVG guides, CAD round trips and physical cutting untested."
+      },
       "workflows": [
         {
           "command": "seam-range",
@@ -221,6 +281,32 @@
         "stop_on_mismatch": true
       },
       "installer_sha256": "b0477487b12e3c4b5d597b4070a2171da2e006289040347f402f21482c3dd5d8",
+      "integration": {
+        "title": "Read a quilt cutting list back from Excel with openpyxl",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/openpyxl-quilting/",
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/openpyxl-quilting",
+        "mode": "sample_readback",
+        "cli_version": null,
+        "cli_version_role": null,
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/openpyxl-quilting/check.py",
+        "script_sha256": "b473d58eced301a35ed6f1d7553ee49285f8887303610088517d4ed203fa926c",
+        "fresh_export_check": {
+          "cli_version": "0.1.0a3",
+          "argv_template": [
+            "adp-quilting",
+            "verify-export",
+            "{kit_json}"
+          ],
+          "success": {
+            "exit_code": 0,
+            "json_pointer": "/valid",
+            "equals": true
+          },
+          "scope": "Check kit contents and table consistency. Verify store provenance separately."
+        },
+        "checks": "Reads a saved quilt kit and its matching receipt and checks that cut rows survive an in-memory XLSX round-trip.",
+        "limit": "Use separate CLI commands to propose a grid, compare fabric widths, or export and verify a fresh kit."
+      },
       "workflows": [
         {
           "command": "propose-grid",
@@ -260,6 +346,18 @@
         "stop_on_mismatch": true
       },
       "installer_sha256": "065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39",
+      "integration": {
+        "title": "pysubs2 bilingual SRT readback",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pysubs2-subtitles",
+        "mode": "package_workflow",
+        "cli_version": "0.1.0a4",
+        "cli_version_role": "setup_target",
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pysubs2-subtitles/check.py",
+        "script_sha256": "9291442733cb619f5dca01fc1bc34aa048bee2b7d8fcd1e42d0587a1feb25886",
+        "checks": "Reads two source SRTs plus cuts and decisions JSON, then checks the exported SRTs against source text and expected times with pysubs2.",
+        "limit": "The script uses fixed synthetic inputs. Run review separately to group cues by cut or check shortened cues."
+      },
       "workflows": [
         {
           "command": "review",
@@ -300,6 +398,37 @@
         "stop_on_mismatch": true
       },
       "installer_sha256": "b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e",
+      "integration": {
+        "title": "Match an MVR design to a handoff CSV by UUID with pymvr",
+        "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymvr-lighting/",
+        "source_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pymvr-lighting",
+        "mode": "sample_readback",
+        "cli_version": null,
+        "cli_version_role": null,
+        "script_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/integrations/pymvr-lighting/check.py",
+        "script_sha256": "9a9c65217c18c8113bdec151c5458e7361eb3b56bf8413775b6fc82cad47551d",
+        "fresh_export_check": {
+          "cli_version": "0.1.0a3",
+          "argv_template": [
+            "adp-lighting",
+            "--store",
+            "{store}",
+            "verify-csv",
+            "--revision",
+            "{revision}",
+            "--file",
+            "{handoff_csv}"
+          ],
+          "success": {
+            "exit_code": 0,
+            "json_pointer": "/ok",
+            "equals": true
+          },
+          "scope": "Compare CSV rows with the committed patch in the original store."
+        },
+        "checks": "Reads design.mvr and a saved handoff.csv to match fixture UUIDs with names, layers and position references.",
+        "limit": "Address-only changes can pass. Use the original store and committed revision with verify-csv to check patch values."
+      },
       "workflows": [
         {
           "command": "compare-validations",

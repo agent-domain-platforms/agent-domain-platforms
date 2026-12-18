@@ -56,6 +56,7 @@ def build(entries, commands):
             "setup_url": task["readme_url"], "first_check": check["json_url"],
             "version_check": check["version_check"],
             "installer_sha256": check["release_install"]["sha256"],
+            "integration": task["integration_example"],
             "workflows": task["workflows"],
         })
     return {
@@ -63,7 +64,9 @@ def build(entries, commands):
         "scope": "Match the inputs and exclusions before choosing a CLI. Command and option names "
                  "are identifiers only. Get arguments and prerequisites from setup_url. "
                  "Check the installed version. Synthetic observations describe one run. "
-                 "Inspect your own result before committing or exporting.",
+                 "Inspect your own result before committing or exporting. "
+                 "Each integration has its own limits. In sample_readback mode the script "
+                 "reads saved files. Check new outputs separately with fresh_export_check.",
         "profiles": profiles,
     }
 

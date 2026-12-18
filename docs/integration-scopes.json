@@ -1,0 +1,50 @@
+{
+  "publishing": {
+    "mode": "package_workflow",
+    "script_sha256": "e7acdffb5bf2e91ba9f549453bb8ee948161aa33506d6941b4539ce49414e015",
+    "checks": "Reads slot-swap-task.json and compares catalog.pdf with the second page of publication.pdf after Typst inserts the committed cards.",
+    "limit": "CSV snapshot comparison, table row moves and multi-page catalog insertion are outside this fixed two-card example."
+  },
+  "weaving": {
+    "mode": "package_workflow",
+    "script_sha256": "dd7326f774ab2a0bb130002803d7e706a71200eb84dcfb4ea6ac111e53d475e4",
+    "checks": "Reads the bundled four-shaft WIF, stages it for Weave Generator, and checks that both tools produce the same drawdown after editing.",
+    "limit": "Weave Generator may discard metadata when resaving. Use compare-edits for preservation checks and search --protect for protected crossings."
+  },
+  "garment": {
+    "mode": "package_workflow",
+    "script_sha256": "aa9e8f44f863347fed334ca1ad5f71c06905f5368a78a02097457b4e38cab4ac",
+    "checks": "Reads public-task.json and sandy.json, then checks that the exported pattern JSON and SVG match a native FreeSewing draft.",
+    "limit": "Use separate CLI workflows for diagnose-scale and edit-measurements. The runner requires a fresh output directory."
+  },
+  "packaging": {
+    "mode": "package_workflow",
+    "script_sha256": "80c83279db5db5bdc1971e7c62f5f81882bab3b3b6d9129a8d6b2632bacda61e",
+    "checks": "Reads the sample SVG and ApprovalSpec from the checkout, then checks that the EAN-13 decoded from the exported PDF matches the approval.",
+    "limit": "Use separate commands for font size comparisons and duplicate EAN-13 checks. This script cannot assess physical print quality."
+  },
+  "stained-glass": {
+    "mode": "package_workflow",
+    "script_sha256": "9e95aea09a82a51925bd579f38a0cbb77a66f635649033a40e30d39503e94631",
+    "checks": "Reads the exported DXF with ezdxf and checks both piece outlines and their shared seam in millimetres after reassigning glass.",
+    "limit": "This recipe covers two rectangles and leaves seam-range, three-strip SVG guides, CAD round trips and physical cutting untested."
+  },
+  "quilting": {
+    "mode": "sample_readback",
+    "script_sha256": "b473d58eced301a35ed6f1d7553ee49285f8887303610088517d4ed203fa926c",
+    "checks": "Reads a saved quilt kit and its matching receipt and checks that cut rows survive an in-memory XLSX round-trip.",
+    "limit": "Use separate CLI commands to propose a grid, compare fabric widths, or export and verify a fresh kit."
+  },
+  "subtitles": {
+    "mode": "package_workflow",
+    "script_sha256": "9291442733cb619f5dca01fc1bc34aa048bee2b7d8fcd1e42d0587a1feb25886",
+    "checks": "Reads two source SRTs plus cuts and decisions JSON, then checks the exported SRTs against source text and expected times with pysubs2.",
+    "limit": "The script uses fixed synthetic inputs. Run review separately to group cues by cut or check shortened cues."
+  },
+  "lighting": {
+    "mode": "sample_readback",
+    "script_sha256": "9a9c65217c18c8113bdec151c5458e7361eb3b56bf8413775b6fc82cad47551d",
+    "checks": "Reads design.mvr and a saved handoff.csv to match fixture UUIDs with names, layers and position references.",
+    "limit": "Address-only changes can pass. Use the original store and committed revision with verify-csv to check patch values."
+  }
+}

@@ -211,6 +211,17 @@ Review the guide and get permission before installing it for this Codex project.
 </section>"""
 
 
+def checked_scope(record, recipe):
+    """Keep reviewed limits tied to the script that was actually inspected."""
+    if (set(record) != {"checks", "limit", "mode", "script_sha256"}
+            or record["mode"] != recipe["mode"]
+            or record["script_sha256"] != recipe["script_sha256"]
+            or any(not isinstance(record[k], str) or not record[k].isprintable()
+                   or not record[k].strip() or len(record[k]) > 160 for k in ("checks", "limit"))):
+        raise ValueError(f"Review the integration scope for {recipe['url']}")
+    return {k: record[k] for k in ("checks", "limit")}
+
+
 def integration_recipe(platform):
     """Keep a replay of saved files distinct from a run of the package itself."""
     domain = platform["domain"]
@@ -229,6 +240,7 @@ def integration_recipe(platform):
         "source_url": f"{REPO}/tree/main/integrations/{slug}",
         "mode": "package_workflow" if uses_cli else "sample_readback",
         "cli_version": platform["version"] if uses_cli else None,
+        "cli_version_role": "setup_target" if uses_cli else None,
         "script_url": github_file(script.as_posix()),
         "script_sha256": hashlib.sha256((ROOT / script).read_bytes()).hexdigest(),
     }
@@ -367,7 +379,19 @@ original PDF stay unchanged.</p>
     }
 
 
-def write_task(platform, skill_ref, routes):
+def package_navigation(name, intake, task_path):
+    """Both kinds of example point back to the same version and workflow checks."""
+    return (
+        f'<p>Current package <code>{escape(name)} {escape(intake["version"])}</code>'
+        f' · <a href="{escape(intake["setup_url"])}">Installation guide</a>'
+        f' · <a href="{task_path}#your-files">Supported inputs</a>'
+        f' · <a href="{task_path}first-check.json">Version check (JSON)</a></p>'
+        f'<p><a href="{task_path}#workflows">Choose a workflow for this package</a>'
+        f' · <a href="{BASE}workflows.json">Compare all workflows (JSON)</a></p>'
+    )
+
+
+def write_task(platform, skill_ref, routes, scope):
     domain = platform["domain"]
     title, body = task_guide(domain)
     url = f"{BASE}tasks/{domain}/"
@@ -384,12 +408,7 @@ def write_task(platform, skill_ref, routes):
                             if domain == "quilting" else "Use a trusted source checkout."),
         }
     # The example's evidence may predate the package used for new input.
-    package_links = (
-        f'<p>Current package <code>{escape(platform["name"])} {escape(intake["version"])}</code>'
-        f' · <a href="{escape(intake["setup_url"])}">Installation guide</a>'
-        ' · <a href="../#your-files">Supported inputs</a>'
-        ' · <a href="../first-check.json">Version check (JSON)</a></p>'
-    )
+    package_links = package_navigation(platform["name"], intake, "../")
     notes = observed_checks.build_notes(domain, BASE, render_guide, page, write, package_links)
     if domain == "publishing":
         table = catalog_csv_example(package_links)
@@ -461,15 +480,15 @@ def write_task(platform, skill_ref, routes):
             f'<p><a href="{escape(distribution["url"])}">Source, tests and examples</a>'
             f' · <a href="{escape(distribution["manifest_url"])}">Release manifest</a></p></section>'
         )
-    integration_section = ""
-    if domain in INTEGRATIONS:
-        integration_slug, integration_title = INTEGRATIONS[domain]
-        integration_section = (
-            '<section><h2>Existing-tool integration example</h2>'
-            f'<p><a href="../../integrations/{integration_slug}/">{escape(integration_title)}</a>'
-            ' documents the runnable example, external-tool boundary and verification limits. '
-            'It does not expand the released input profile.</p></section>'
-        )
+    entry = task_entry(platform, title, url, skill)
+    recipe = entry["integration_example"]
+    recipe.update(checked_scope(scope, recipe))
+    integration_slug, integration_title = INTEGRATIONS[domain]
+    integration_section = (
+        '<section><h2>Existing-tool integration example</h2>'
+        f'<p><a href="../../integrations/{integration_slug}/">{escape(integration_title)}</a></p>'
+        f'<p>{escape(recipe["checks"])} {escape(recipe["limit"])}</p></section>'
+    )
     skill_html = skill_section(skill, discovery_commands(platform, skill)) if skill else ""
     rule = workflow_report.RULES[domain]
     if rule["version"] != platform["version"]:
@@ -486,7 +505,7 @@ def write_task(platform, skill_ref, routes):
     )
     content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
     write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
-    return {**task_entry(platform, title, url, skill), "worked_example": example,
+    return {**entry, "worked_example": example,
             "first_check": intake, "additional_checks": notes, "workflows": routes,
             "repository_guide": github_file(f"docs/tasks/{domain}.md")}
 
@@ -534,26 +553,33 @@ def write_home(entries):
 
 def write_integrations(entries):
     guide_entries = []
-    recipes = {task["domain"]: task["integration_example"] for task in entries}
+    tasks = {task["domain"]: task for task in entries}
     for domain, (slug, label) in INTEGRATIONS.items():
         title, body = render_guide(Path(f"docs/integrations/{slug}.md"))
-        recipe = recipes[domain]
+        task = tasks[domain]
+        recipe = task["integration_example"]
+        links = package_navigation(task["name"], task["first_check"], f"../../tasks/{domain}/")
         url = recipe["url"]
-        mode = (f'Runs the package CLI {recipe["cli_version"]}'
+        mode = (f'Current setup uses package CLI {recipe["cli_version"]}'
                 if recipe["mode"] == "package_workflow" else "Reads saved sample files without running the CLI")
         write(f"integrations/{slug}/index.html", page(
             f"{title} | {NAME}",
             f"{label}: runnable example, supported profile and recorded verification limits.",
             url, f'<article><h1>{escape(title)}</h1><p><strong>{escape(mode)}.</strong> '
             f'<a href="{escape(recipe["script_url"])}">Review the script</a></p>'
-            f'<p><a href="../../tasks/{domain}/#example">See the checked example</a> · '
-            f'<a href="../../tasks/{domain}/#your-files">Try your own files</a></p>{body}</article>', "../../",
+            f'<p>{escape(recipe["checks"])} {escape(recipe["limit"])}</p>'
+            '<p>For recorded runs, check the version listed with each result.</p>'
+            f'{links}<p><a href="../../tasks/{domain}/#example">See the checked example</a></p>'
+            f'{body}</article>', "../../",
         ))
         guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug, "scope": mode,
+                              "mode": recipe["mode"], "workflow_guide": task["url"] + "#workflows",
+                              "first_check": task["first_check"]["json_url"],
                               "repository_guide": github_file(f"docs/integrations/{slug}.md")})
     items = "\n".join(
         f'<li><a href="{entry["slug"]}/">{escape(entry["title"])}</a>'
-        f' · {escape(entry["scope"])} · <a href="{escape(entry["repository_guide"])}">GitHub guide</a></li>'
+        f' · {escape(entry["scope"])} · <a href="{escape(entry["workflow_guide"])}">Workflows</a>'
+        f' · <a href="{escape(entry["repository_guide"])}">GitHub guide</a></li>'
         for entry in guide_entries
     )
     content = (
@@ -879,11 +905,14 @@ def main():
     write("commands.json", json_text(commands) + "\n")
     source = check_commands.document((ROOT / "docs/workflow-routes.json").read_bytes())
     rows = workflow_routes.validate(source, commands, index["platforms"])
+    scopes = check_commands.document((ROOT / "docs/integration-scopes.json").read_bytes())
+    if set(scopes) != set(rows):
+        raise ValueError("Review integration coverage for each published domain")
     entries = []
     for platform in index["platforms"]:
         domain = platform["domain"]
         skill_ref = args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(domain, SKILL_REF)
-        entries.append(write_task(platform, skill_ref, rows[domain]["workflows"]))
+        entries.append(write_task(platform, skill_ref, rows[domain]["workflows"], scopes[domain]))
     write("workflows.json", json_text(workflow_routes.build(entries, commands)) + "\n")
     write_home(entries)
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
