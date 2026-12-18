@@ -255,6 +255,6 @@
   "workflow_index": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-    "sha256": "e8217cf88d3656ceeb6ee17f51609b664e8b479a7a978dbed3aca47382344d78"
+    "sha256": "926d463d27082a50ffa36043a0eafdb0ece5a8b614be41e7c93c26148d5149ac"
   }
 }
