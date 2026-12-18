@@ -377,15 +377,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/publishing-pdf",
-          "pdf-product-cards@311d829754e9b8e386e417e2b72e653ef87dfb06"
+          "pdf-product-cards@2605285b5d9353a79a66dbabd815829c77d54f33"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "publishing",
         "url": "https://github.com/agent-domain-platforms/publishing-pdf",
-        "commit": "311d829754e9b8e386e417e2b72e653ef87dfb06",
-        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/311d829754e9b8e386e417e2b72e653ef87dfb06/source-manifest.json",
+        "commit": "2605285b5d9353a79a66dbabd815829c77d54f33",
+        "manifest_url": "https://github.com/agent-domain-platforms/publishing-pdf/blob/2605285b5d9353a79a66dbabd815829c77d54f33/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -782,15 +782,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/weaving-wif",
-          "wif-weaving@8a6940da380afa25c4f37fdf8dfb73d4f9ef07a4"
+          "wif-weaving@05a79f430117a90371826f1ecf7b1165f08414a9"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "weaving",
         "url": "https://github.com/agent-domain-platforms/weaving-wif",
-        "commit": "8a6940da380afa25c4f37fdf8dfb73d4f9ef07a4",
-        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/8a6940da380afa25c4f37fdf8dfb73d4f9ef07a4/source-manifest.json",
+        "commit": "05a79f430117a90371826f1ecf7b1165f08414a9",
+        "manifest_url": "https://github.com/agent-domain-platforms/weaving-wif/blob/05a79f430117a90371826f1ecf7b1165f08414a9/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -1247,15 +1247,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/garment-patterns",
-          "freesewing-sandy-pattern@b501d845d2f3cc4ec605ad07f63f35559c145257"
+          "freesewing-sandy-pattern@d3f1d83eb14e1e45edba8efb6bb7746dd19c9fe2"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "garment",
         "url": "https://github.com/agent-domain-platforms/garment-patterns",
-        "commit": "b501d845d2f3cc4ec605ad07f63f35559c145257",
-        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/b501d845d2f3cc4ec605ad07f63f35559c145257/source-manifest.json",
+        "commit": "d3f1d83eb14e1e45edba8efb6bb7746dd19c9fe2",
+        "manifest_url": "https://github.com/agent-domain-platforms/garment-patterns/blob/d3f1d83eb14e1e45edba8efb6bb7746dd19c9fe2/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -1607,15 +1607,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/packaging-labels",
-          "ean13-label-editing@1b8ffb142966013e8ad9a7bc0cd6bb6fc265432e"
+          "ean13-label-editing@5804acbff2ce5f713c9d46bc7f7fdda352e8f10b"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "packaging",
         "url": "https://github.com/agent-domain-platforms/packaging-labels",
-        "commit": "1b8ffb142966013e8ad9a7bc0cd6bb6fc265432e",
-        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/1b8ffb142966013e8ad9a7bc0cd6bb6fc265432e/source-manifest.json",
+        "commit": "5804acbff2ce5f713c9d46bc7f7fdda352e8f10b",
+        "manifest_url": "https://github.com/agent-domain-platforms/packaging-labels/blob/5804acbff2ce5f713c9d46bc7f7fdda352e8f10b/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -1928,15 +1928,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/stained-glass-design",
-          "stained-glass-panels@a0e31ba2face9a7e3f354dccff3458e2beadd04c"
+          "stained-glass-panels@2f5142618f46cfcc7ad0d2a1fbdec90e0e4be52d"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "stained-glass",
         "url": "https://github.com/agent-domain-platforms/stained-glass-design",
-        "commit": "a0e31ba2face9a7e3f354dccff3458e2beadd04c",
-        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/a0e31ba2face9a7e3f354dccff3458e2beadd04c/source-manifest.json",
+        "commit": "2f5142618f46cfcc7ad0d2a1fbdec90e0e4be52d",
+        "manifest_url": "https://github.com/agent-domain-platforms/stained-glass-design/blob/2f5142618f46cfcc7ad0d2a1fbdec90e0e4be52d/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -2262,15 +2262,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/quilting-patterns",
-          "quilt-cutting-list@f295489df68844b78fc2e2ab69641e09205d9521"
+          "quilt-cutting-list@3ee57bd88e1f2f6dd2cc7c3289270828f3663442"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "quilting",
         "url": "https://github.com/agent-domain-platforms/quilting-patterns",
-        "commit": "f295489df68844b78fc2e2ab69641e09205d9521",
-        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/f295489df68844b78fc2e2ab69641e09205d9521/source-manifest.json",
+        "commit": "3ee57bd88e1f2f6dd2cc7c3289270828f3663442",
+        "manifest_url": "https://github.com/agent-domain-platforms/quilting-patterns/blob/3ee57bd88e1f2f6dd2cc7c3289270828f3663442/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -2688,15 +2688,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/subtitles-recut",
-          "retime-srt-cuts@ffee97d30d26c85a5a2daff985df71438437510e"
+          "retime-srt-cuts@293a67906c725c80d48347a3edadf725b9524efc"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "subtitles",
         "url": "https://github.com/agent-domain-platforms/subtitles-recut",
-        "commit": "ffee97d30d26c85a5a2daff985df71438437510e",
-        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/ffee97d30d26c85a5a2daff985df71438437510e/source-manifest.json",
+        "commit": "293a67906c725c80d48347a3edadf725b9524efc",
+        "manifest_url": "https://github.com/agent-domain-platforms/subtitles-recut/blob/293a67906c725c80d48347a3edadf725b9524efc/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -3090,15 +3090,15 @@
           "skill",
           "preview",
           "agent-domain-platforms/lighting-patch",
-          "mvr-dmx-patch@a8806db6f0c6b05bd7b018d00c8a69cce4f59459"
+          "mvr-dmx-patch@730de232288c8dc529e9d63675904f918a49eb7b"
         ],
         "installs": false
       },
       "source_distribution": {
         "domain": "lighting",
         "url": "https://github.com/agent-domain-platforms/lighting-patch",
-        "commit": "a8806db6f0c6b05bd7b018d00c8a69cce4f59459",
-        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/a8806db6f0c6b05bd7b018d00c8a69cce4f59459/source-manifest.json",
+        "commit": "730de232288c8dc529e9d63675904f918a49eb7b",
+        "manifest_url": "https://github.com/agent-domain-platforms/lighting-patch/blob/730de232288c8dc529e9d63675904f918a49eb7b/source-manifest.json",
         "canonical_source": {
           "tag": "v0.1.0-alpha.10",
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
