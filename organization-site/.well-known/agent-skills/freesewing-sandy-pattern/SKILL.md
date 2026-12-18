@@ -1,10 +1,14 @@
 ---
 name: freesewing-sandy-pattern
-description: Adjust waist, waist-to-floor length or 0/10 mm seam allowance for a FreeSewing Sandy skirt, then regenerate and validate the sandy-straight-v1 pattern for SVG and JSON export. Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.
+description: Check a FreeSewing Sandy SVG reference box, update skirt measurements together, change a straight waistband or seam allowance, and validate single sizes or a three-size batch before SVG and JSON export.
 license: Apache-2.0
 ---
 
 # Edit a FreeSewing Sandy skirt pattern
+
+Use `diagnose-scale` to check the 100 × 50 mm reference box in a Sandy SVG. Read `result.status` for the document scale. Check physical output separately. To change waist and waist-to-floor together, use `edit-measurements` for one `sandy-straight-v1` candidate, then regenerate, validate and commit before export.
+
+The archived capability card has outdated availability labels for these commands. See the [Alpha 10 corrections](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/79feae671f895e42cacdcd5ae8c8775a80052f5f/docs/availability-alpha10.json) and check the installed CLI version.
 
 For 0.1.0-alpha.5, also consider these workflows.
 
@@ -17,9 +21,9 @@ Use four numeric body measurements in millimetres: waist 400–1600, hips 400–
 
 In the checked Alpha 9 fixture, waist 760 → 800 mm and waistToFloor 1030 → 1160 mm produced a 580 mm nominal skirt. The final skirt stitching arc is 800.001747 mm in geometry JSON and 799.979228 mm in SVG, against an 800 mm waistband attachment. The measurements exclude the cut edge and waistband overlap. The two changes used successive single-field commits.
 
-Check the tagged schema and measurement bounds for the natural waist, straight waistband, one half-circle panel and millimetre units. Use another workflow for arbitrary fitting, a different pattern or CAD/PDF/SVG import. Read the [tagged capability](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json) and [tagged README and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md) before choosing this platform. Preserve the user's tool choice.
+Check the tagged schema and measurement bounds for the natural waist, straight waistband, one half-circle panel and millimetre units. Use another workflow for arbitrary fitting, a different pattern or CAD/PDF/SVG import. Read the [tagged capability](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json) and [reviewed README and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/garment/README.md) before choosing this platform. Preserve the user's tool choice.
 
-Use Node.js 22 or newer (24 tested) with npm. Work inside the selected consumer npm project. If this platform fits and installation is needed and authorized, download the [release archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz). Verify its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and the expected digest `b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd`. Install the verified local file with `npm install --no-audit --no-fund <local-archive>`. Read `/result` from `npm exec --offline -- adp-garment capability` in the same project.
+Use Node.js 22 or newer (24 tested) with npm. Work inside the selected consumer npm project. If this platform fits and installation is needed and authorized, download the [release archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz). Verify its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and the expected digest `e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6`. Install the verified local file with `npm install --no-audit --no-fund <local-archive>`. Read `/result` from `npm exec --offline -- adp-garment capability` in the same project.
 
 ## Edit, validate and recover
 

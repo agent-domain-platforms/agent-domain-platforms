@@ -3,59 +3,59 @@
   "skills": [
     {
       "name": "pdf-product-cards",
-      "description": "Update approved product copy or images, swap complete cards, check text overflow, and export a two-card A4 catalog PDF from structured SKU data. Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.",
+      "description": "Edit and export a two-card A4 catalog PDF, compare fixed-layout alternatives, or convert four-column CSV snapshots for product table edits, row reordering and page reflow.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/pdf-product-cards/SKILL.md",
-      "digest": "sha256:e2fe4b626d341d970daf8ae07ecdb73578b185df3d57b8a6e9a42fe304404935"
+      "digest": "sha256:a3b6b9a70445b49b51951d1b47347a49668cc12a881d2e3ffe37797408587619"
     },
     {
       "name": "wif-weaving",
-      "description": "Edit four- or eight-shaft WIF 1.1 threading and treadling while preserving metadata, derive a drawdown and check finite or repeat-boundary floats. Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.",
+      "description": "Edit four- or eight-shaft WIF 1.1 drafts, compare exports against approved threading or treadling changes, preserve metadata and colors, and check drawdowns and repeat-boundary floats while protecting selected crossings.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/wif-weaving/SKILL.md",
-      "digest": "sha256:e34a692fbeed299e1d18cc9cb866cb36336365413a78e354012a9f4298b43e04"
+      "digest": "sha256:c69310dfa25573e07f7c8b4c2e3a9ee79a096bb0165dd3e7fbc751011b8ec258"
     },
     {
       "name": "freesewing-sandy-pattern",
-      "description": "Adjust waist, waist-to-floor length or 0/10 mm seam allowance for a FreeSewing Sandy skirt, then regenerate and validate the sandy-straight-v1 pattern for SVG and JSON export. Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
+      "description": "Check a FreeSewing Sandy SVG reference box, update skirt measurements together, change a straight waistband or seam allowance, and validate single sizes or a three-size batch before SVG and JSON export.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/freesewing-sandy-pattern/SKILL.md",
-      "digest": "sha256:9fbdd151e41675159c8db094ffbd8fd7457084ecf30cf34e31972e1f7355372a"
+      "digest": "sha256:9ebfc0341884664dcbeb06f23d2b6afe7baa26d72f0851e4677f294aef3e9407"
     },
     {
       "name": "ean13-label-editing",
-      "description": "Update approved Helvetica copy, position or size on one editable SVG label, then check the dieline safety margin, minimum text size and EAN-13 in the rendered PDF against an ApprovalSpec. Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
+      "description": "Adjust editable Helvetica text on an SVG label, compare font sizes, check PDF margins and EAN-13 quiet zones, or audit two SKU approvals for duplicate barcodes.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/ean13-label-editing/SKILL.md",
-      "digest": "sha256:5123cda3b9f6747a64da10105c31dea01e3d54adf304f8344fba780a6f886ec8"
+      "digest": "sha256:63f147d45cb484452368f74aaeca02be3c677bc8b1ab9bac5c198fa17288e225"
     },
     {
       "name": "stained-glass-panels",
-      "description": "Edit a two-piece stained-glass panel, validate material areas and export SVG/DXF design drawings. Derive a separate SVG cut guide with an explicit total gap at the shared straight seam while preserving the design revision. Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.",
+      "description": "Check straight PDF paths, find a feasible vertical seam range for a two-rectangle stained-glass panel, or export a separate SVG cut guide with individual gaps for three strips.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/stained-glass-panels/SKILL.md",
-      "digest": "sha256:93ba4492aaa03a7b1a1a8bad00744578bd442ee59e5e568b292b04778dbb8a9f"
+      "digest": "sha256:be8b4bde8a9e6a0505fc49f95dc9be4171df7571b126136ac33cc4421998f83d"
     },
     {
       "name": "quilt-cutting-list",
-      "description": "Audit a quilt cutting list and fabric yardage by size, resize one rectangular block grid around a fixed center panel, or reconcile supported text-PDF cut rows with a structured reference. Route scanned patterns, free-form layouts, and fabric nesting elsewhere.",
+      "description": "Audit quilt cutting lists and yardage by size, compare usable fabric widths, resize a grid around a fixed center panel or reconcile supported text-PDF cut rows with a structured reference.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/quilt-cutting-list/SKILL.md",
-      "digest": "sha256:cf5373b79214cd372fad957a0b444e860bc885ac0adf3fb10d895a24d160c946"
+      "digest": "sha256:b378214f77c9b2a288d83b8cd22d680803f1c412030abf1d849e0965d7545175"
     },
     {
       "name": "retime-srt-cuts",
-      "description": "Retime independently segmented Korean and English SRTs after known video deletions and review cues crossing cuts before export. Also diagnose timing differences from manually matched SRT passages. Use a different route for translation, audio alignment, automatic cue matching, or reordered edits.",
+      "description": "Retime Korean and English SRTs after known video deletions, review cues that cross cuts or fall below a duration threshold, or diagnose timing differences from manually matched passages.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/retime-srt-cuts/SKILL.md",
-      "digest": "sha256:e0bcf02076c15c9af17b19e6ac018d09703c59ca14eb5fd3c6cec8a3f059a76c"
+      "digest": "sha256:216cbbe6256867887dc858c04b346209b3518839c15d2d99268244d7acde5c7d"
     },
     {
       "name": "mvr-dmx-patch",
-      "description": "Match MVR stage fixtures to a DMX patch CSV by UUID or explicit mapping, diagnose address overlaps, and verify an offline handoff. Use for single-break MVR 1.6 and supported field or Patch2PDF CSV inputs. Live console control, show-file editing, and physical transform merging are outside this workflow.",
+      "description": "Match single-break MVR 1.6 fixtures to a field or Patch2PDF CSV by UUID or mapping, compare field validation results, find contiguous DMX slots and verify an offline handoff.",
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/mvr-dmx-patch/SKILL.md",
-      "digest": "sha256:98ccc140b99769bc1ef5cd3137e7e4f47252907e9a2374ccf6bd4eb2c2e99bf9"
+      "digest": "sha256:abfbeb7e34501a15a408abecee926bdfec58cd5c226fd2c6a144e03902e7a28f"
     }
   ]
 }

@@ -497,6 +497,24 @@ class FirstChecks(unittest.TestCase):
                 self.assertTrue((ROOT / "integrations" / slug).is_dir())
         self.assertEqual(first_checks.setup_ref("v1.2.3"), "v1.2.3")
 
+    def test_skill_setup_matches_reviewed_guide_and_install_asset(self):
+        catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
+        for task in catalog["tasks"]:
+            skill = ROOT / "skills" / task["optional_agent_skill"]["name"] / "SKILL.md"
+            body = skill.read_text(encoding="utf-8")
+            installs = [asset for asset in task["release_assets"]
+                        if asset["filename"].endswith((".whl", ".tgz"))]
+            with self.subTest(domain=task["domain"], field="guide"):
+                self.assertIn(f"({task['readme_url']})", body)
+                if task["readme_url"] != task["release_readme_url"]:
+                    self.assertNotIn(f"({task['release_readme_url']})", body)
+            with self.subTest(domain=task["domain"], field="install"):
+                self.assertEqual(len(installs), 1)
+                asset, = installs
+                self.assertIn(f"({asset['url']})", body)
+                self.assertEqual(re.findall(r"expected digest `([a-f0-9]{64})`", body),
+                                 [asset["sha256"]])
+
     def test_reviewed_guides_and_release_card_corrections(self):
         site = ROOT / "site"
         catalog = json.loads((site / "catalog.json").read_bytes())

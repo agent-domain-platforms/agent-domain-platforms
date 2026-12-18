@@ -1,21 +1,23 @@
 ---
 name: stained-glass-panels
-description: Edit a two-piece stained-glass panel, validate material areas and export SVG/DXF design drawings. Derive a separate SVG cut guide with an explicit total gap at the shared straight seam while preserving the design revision. Inspect straight PDF paths for open ends, closed contours and scale discrepancies. Split a rectangular piece vertically and track the resulting three pieces.
+description: Check straight PDF paths, find a feasible vertical seam range for a two-rectangle stained-glass panel, or export a separate SVG cut guide with individual gaps for three strips.
 license: Apache-2.0
 ---
 
-# Edit two-piece stained-glass panels
+# Check rectangular stained-glass panels and export cut guides
+
+Use `seam-range` to find the nominal range for a vertical seam in a committed two-rectangle panel under supplied material-area caps, then validate the proposed move. Use `export-strip-cut-guide` to produce a separate SVG guide from a committed three-strip panel with a supplied total gap for each vertical seam.
 
 For 0.1.0a6, also consider these workflows.
 
 - Inspect straight PDF paths for open ends, closed contours and scale discrepancies.
 - Experimental — Split a rectangular piece vertically and track the resulting three pieces.
 
-Check the tagged README for the workflow-specific input format. The instructions below cover the original profile.
+Check the reviewed README for the workflow-specific input format. The instructions below cover the original profile.
 
-Check for structured JSON with explicit millimetres, two tiling rectangles, one full-height vertical seam and declared material IDs. Choose another workflow for generic SVG/DXF import, curves, nesting, process-specific allowance recommendations, DXF cut guides or physical fabrication verification. Read the [tagged capability](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json) and [tagged README and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md) before choosing this platform. Preserve the user's tool choice.
+Check for structured JSON with explicit millimetres, two tiling rectangles, one full-height vertical seam and declared material IDs. Choose another workflow for generic SVG/DXF import, curves, nesting, process-specific allowance recommendations, DXF cut guides or physical fabrication verification. Read the [tagged capability](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json) and [reviewed README and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md) before choosing this platform. Preserve the user's tool choice.
 
-Use Python 3.11 or newer (3.12 tested). If this platform fits and installation is needed and authorized, download the [glass 0.1.0a6 release archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl). Verify its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and the expected digest `0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6`. Install the verified local file with `python -m pip install <local-wheel>` in a dedicated virtual environment. Read `/result` from `adp-stained-glass capabilities`. The repository release is alpha.9; the glass package version is 0.1.0a6. Earlier glass 0.1.0a3 and Skill skills-v0.1.0 do not provide cut guides.
+Use Python 3.11 or newer (3.12 tested). If this platform fits and installation is needed and authorized, download the [glass 0.1.0a6 release archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl). Verify its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and the expected digest `08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9`. Install the verified local file with `python -m pip install <local-wheel>` in a dedicated virtual environment. Read `/result` from `adp-stained-glass capabilities`. The repository release is alpha.9; the glass package version is 0.1.0a6. Earlier glass 0.1.0a3 and Skill skills-v0.1.0 do not provide cut guides.
 
 Inspect the local store and current revision. Choose a scale, seam or existing-material edit. Validate the exact candidate geometry and material areas before committing. Export the committed revision and independently inspect SVG or DXF units, geometry and material IDs. After interrupted delivery, query `status --operation-id ID` for `result.delivery.state` and the current path. Resolve the path issue and replay the exact export request and ID to restore the stored bytes.
 

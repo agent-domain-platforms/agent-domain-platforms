@@ -130,18 +130,18 @@ adp-packaging describe
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/pymupdf-zxing-label/">PyMuPDF and ZXing label readback</a> documents the runnable example, external-tool boundary and verification limits. It does not expand the released input profile.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.5/skills/ean13-label-editing/SKILL.md">Skill guide</a> or find repositories by task.
+<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/ean13-label-editing/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
 <details><summary>Check a copy from another directory</summary>
 <p>Compare the SHA-256 of the unmodified SKILL.md file with the
-<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.5/skills/ean13-label-editing/SKILL.md">pinned source</a> at <code>skills-v0.1.5</code>.
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/ean13-label-editing/SKILL.md">pinned source</a> at <code>skills-v0.1.6</code>.
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
-<pre><code>5123cda3b9f6747a64da10105c31dea01e3d54adf304f8344fba780a6f886ec8</code></pre></details>
+<pre><code>63f147d45cb484452368f74aaeca02be3c677bc8b1ab9bac5c198fa17288e225</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 barcode quiet zone
 gh skill preview agent-domain-platforms/packaging-labels ean13-label-editing@1b8ffb142966013e8ad9a7bc0cd6bb6fc265432e</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
-<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.5 --agent codex --scope project</code></pre>
+<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.6 --agent codex --scope project</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>
 <h2 id="report">Optional local report</h2><p>For the <code>validate</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py packaging --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>packaging</code> 0.1.0a5. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
