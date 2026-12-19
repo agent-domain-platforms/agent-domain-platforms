@@ -26,7 +26,7 @@ Develop and review code in this monorepo. The [generator](../tools/build_domain_
 | --- | --- | --- |
 | All eight packages | alpha.10 | alpha.10 |
 
-All eight checkouts include an optional Skill, a Python launcher, a domain-specific example and its synthetic outputs from `skills-v0.1.6`. The same tag pins the site catalog used for the example and the Git attributes that preserve sample bytes. The package source and release assets still come from alpha.10.
+All eight checkouts include an optional Skill, a Python launcher, a domain-specific example and its synthetic outputs from `skills-v0.1.7`. The same tag pins the site catalog used for the example and the Git attributes that preserve sample bytes. The package source and release assets still come from alpha.10.
 
 The local `capabilities.json` gives the relative paths and command arguments under `worked_example`. Start with `plan_argv` and `verify_sample_argv` from the checkout root. They need Python 3.12 and run offline. For weaving, quilting with JSON input, subtitles and lighting, `local_source` provides `run_argv`, `verify_argv`, `summary_argv` and the `cli_prefix` for local input. These commands use the included source and Python's standard library. The optional quilt PDF reader requires an installation.
 

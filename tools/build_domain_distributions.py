@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / ".release-validation/unassisted-recovery/distributions"
 REPOSITORY = "https://github.com/agent-domain-platforms/agent-domain-platforms"
 RELEASE = "v0.1.0-alpha.10"
-GUIDES = "skills-v0.1.6"
+GUIDES = "skills-v0.1.7"
 CHECKS = "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8"
-PINS = {RELEASE: CHECKS, GUIDES: "e7e458c927105c0700c9cfc2065c6bba062672b2"}
+PINS = {RELEASE: CHECKS, GUIDES: "9365c4adb07c4ff262194fe51f66584b6f1158af"}
 DOMAINS = {
     "quilting": {
         "repo": "quilting-patterns",
