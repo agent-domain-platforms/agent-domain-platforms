@@ -228,7 +228,7 @@ gh search repos --topic agent-skills --json fullName,description,url --limit 30 
 </code></pre>
 <p>For example, <code>typst csv catalog</code> and <code>"typst csv catalog"</code> produce different searches. The quoted argument looks for the phrase. In our GitHub CLI 2.106.1 check, the separate words found the example repository and the phrase missed it. These are suggested queries for navigation. Search rankings change, and following these examples does not demonstrate independent discovery.</p>
 <p>Before choosing, compare the supported inputs, local writes, setup and export limits. Inspect the repository and its <code>skills/</code> folder. Use the repository, Skill name and revision from your chosen result. Preview the WIF guide from the tagged central release.</p>
-<pre><code class="language-sh">gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.6
+<pre><code class="language-sh">gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.7
 </code></pre>
 <p>The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">task catalog</a> supplies separate argument arrays for topic search and pinned preview under <code>tasks[].discovery</code>. Review any command before use. Finding a repository or previewing a guide does not establish that the package ran.</p>
 <p>Our December 16 checks found one of the eight exact Skill names with an organization filter. The same organization's code search for <code>SKILL.md</code> found only the publishing copy. A control lookup for the central README returned an incomplete response. We cannot determine the reason or indexing schedule from those observations.</p>
@@ -247,9 +247,9 @@ gh search repos --topic agent-skills --json fullName,description,url --limit 30 
 <p>For automated routing, read the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">JSON catalog</a>. Each task carries selection hints, exclusions, prerequisites, exact release URLs, checksums, installation arguments and the versioned capability URL. Compare those constraints with the task before retrieving or executing a package. A mismatch is a reason to select another tool.</p>
 <h2 id="preview-a-skill-or-use-the-package-directly">Preview a Skill or use the package directly</h2>
 <p>Select a guide by task. The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">JSON catalog</a> provides each guide, preview command, supported inputs, disqualifying conditions and a checked example. Review the guide first and respect the user’s existing tool choice.</p>
-<p>The eight <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.6/skills">optional Skill guides</a> pair with the alpha 10 release. Preview a guide and review its supported inputs before installation.</p>
-<pre><code class="language-sh">gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.6
-gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.6 --agent codex --scope project
+<p>The eight <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.7/skills">optional Skill guides</a> pair with the alpha 10 release. Preview a guide and review its supported inputs before installation.</p>
+<pre><code class="language-sh">gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.7
+gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.7 --agent codex --scope project
 </code></pre>
 <p>Choose the matching host and project scope. A Skill supplies instructions. Install the selected domain package and prerequisites separately if needed. Verify the archive SHA-256, query its capabilities, and use a fresh local workspace. Resolve the operation and evidence references returned by the CLI rather than inventing IDs. Keep the last accepted revision until the candidate has passed its required checks. Independently inspect the delivered output.</p>
 <h2 id="evidence-and-limits">Evidence and limits</h2>

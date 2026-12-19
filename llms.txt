@@ -34,7 +34,7 @@
 - [Check whether these two products were assigned the same EAN-13 in their approval files.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#workflows) · `audit-sku-ean13` (experimental)
 - [Find how far I can move the vertical seam while staying within the area budget for each glass material.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#workflows) · `seam-range`
 - [Make an SVG cut guide for my three-strip panel with a 2 mm gap at each of its two vertical seams.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#workflows) · `export-strip-cut-guide` (experimental)
-- [Resize a rectangular quilt grid around a fixed center panel without changing the number of rows.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#workflows) · `propose-grid`
+- [Propose new column and row counts for a quilt grid around a fixed center panel.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#workflows) · `propose-grid`
 - [Compare how two usable widths change the strip count and fabric length I need to buy for one quilt size.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#workflows) · `compare-fabric-widths` (experimental)
 - [Show which Korean and English subtitle cues cross each video cut so I can decide what to keep.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#workflows) · `review`
 - [Flag subtitle cues that the edit shortened to less than half a second so I can review them.](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#workflows) · `review --min-duration-ms` (experimental)

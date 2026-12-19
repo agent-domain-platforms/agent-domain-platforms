@@ -127,22 +127,22 @@ adp-packaging describe
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/consumer/task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/packaging.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic label task. Independent PDF inspection confirmed that the final Helvetica copy fit at the required anchor, unrelated artwork was preserved, and the rendered EAN-13 decoded as expected. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/packaging-labels">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/packaging-labels/blob/5804acbff2ce5f713c9d46bc7f7fdda352e8f10b/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/packaging-labels">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/packaging-labels/blob/0aada80380744460bcc20d1e0f2ee0248950ffa5/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/pymupdf-zxing-label/">PyMuPDF and ZXing label readback</a></p><p>Reads the sample SVG and ApprovalSpec from the checkout, then checks that the EAN-13 decoded from the exported PDF matches the approval. Use separate commands for font size comparisons and duplicate EAN-13 checks. This script cannot assess physical print quality.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
-<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/ean13-label-editing/SKILL.md">Skill guide</a> or find repositories by task.
+<p>Try a <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/ean13-label-editing/SKILL.md">Skill guide</a> or find repositories by task.
 Pass each search word separately. Compare results and check the repository before previewing this example.</p>
 <details><summary>Check a copy from another directory</summary>
 <p>Compare the SHA-256 of the unmodified SKILL.md file with the
-<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/ean13-label-editing/SKILL.md">pinned source</a> at <code>skills-v0.1.6</code>.
+<a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.7/skills/ean13-label-editing/SKILL.md">pinned source</a> at <code>skills-v0.1.7</code>.
 If they differ, inspect the source before using the guide. A directory's rendered page can differ from the file.</p>
-<pre><code>63f147d45cb484452368f74aaeca02be3c677bc8b1ab9bac5c198fa17288e225</code></pre></details>
+<pre><code>455f13b0f324c6fb3565422fa68b9878bb1cde48bbbc7e5b455e78c2a78cc06c</code></pre></details>
 <pre><code>gh search repos --topic agent-skills --json fullName,description,url --limit 30 barcode quiet zone
-gh skill preview agent-domain-platforms/packaging-labels ean13-label-editing@5804acbff2ce5f713c9d46bc7f7fdda352e8f10b</code></pre>
+gh skill preview agent-domain-platforms/packaging-labels ean13-label-editing@0aada80380744460bcc20d1e0f2ee0248950ffa5</code></pre>
 <p>The preview uses the source snapshot. The optional installation below uses the centrally tagged guide.
 Review the guide and get permission before installing it for this Codex project.</p>
-<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.6 --agent codex --scope project</code></pre>
+<pre><code>gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.7 --agent codex --scope project</code></pre>
 <p><a href="https://cli.github.com/manual/gh_skill_install">GitHub CLI skill installation manual</a></p>
 </section>
 <h2 id="report">Optional local report</h2><p>For the <code>validate</code> step, review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/workflow-report.md">local reporting guide</a>. From the main checkout, run this command to inspect the expected response. No upload occurs.</p><pre><code>python -I -B tools/workflow_report.py packaging --describe</code></pre><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml">Report a workflow result or blocker</a> for <code>packaging</code> 0.1.0a5. Reports are optional and public. Use a synthetic example and omit private data. Agents need user permission before posting.</p>
