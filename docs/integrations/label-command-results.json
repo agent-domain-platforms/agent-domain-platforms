@@ -1,0 +1,68 @@
+{
+  "domain": "packaging",
+  "package": "agent-domain-packaging",
+  "package_version": "0.1.0a5",
+  "synthetic": true,
+  "scope": "Separate CLI checks on synthetic inputs. The approval audit compares declarations. It does not verify a printed barcode.",
+  "archive_sha256": "46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a",
+  "commands": {
+    "compare-font-sizes": {
+      "field": "product",
+      "anchor_mm": [
+        33,
+        28
+      ],
+      "candidates": [
+        {
+          "font_size_mm": 5,
+          "status": "fail",
+          "issue_codes": [
+            "TEXT_UNSAFE"
+          ]
+        },
+        {
+          "font_size_mm": 4,
+          "status": "fail",
+          "issue_codes": [
+            "FONT_TOO_SMALL"
+          ]
+        },
+        {
+          "font_size_mm": 4.25,
+          "status": "pass",
+          "issue_codes": []
+        }
+      ],
+      "commit_eligible": false
+    },
+    "audit-sku-ean13": {
+      "status": "review",
+      "entries": [
+        {
+          "index": 0,
+          "sku_id": "REFILL-A",
+          "ean13": "1234567890135",
+          "input_sha256": "048456ed979818d922093c54d439309c9a470d77c6a65d2e7261b6992aa6ab96",
+          "status": "review"
+        },
+        {
+          "index": 1,
+          "sku_id": "REFILL-B",
+          "ean13": "1234567890135",
+          "input_sha256": "e278a6d7baa8f9924258334fbca7736cc38edf14e0c53910d5220ce9b30452c5",
+          "status": "review"
+        }
+      ],
+      "issues": [
+        {
+          "code": "EAN13_SHARED_BY_MULTIPLE_SKUS",
+          "ean13": "1234567890135",
+          "input_indexes": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

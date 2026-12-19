@@ -16,7 +16,11 @@ Before running the recipe, use `adp-packaging describe` and check that `/result/
 python integrations/pymupdf-zxing-label/check.py label-output
 ```
 
-The recipe copies the approval JSON into its output folder and encodes the task's 4.25 mm minimum there. The CLI rejects the first PDF at the original size. A size-only edit retains the product anchor and the next CLI validation passes. Before committing, the recipe matches the PDF hash against the export receipt. PyMuPDF opens that PDF, checks the page size, measures Helvetica text spans and their bounds inside the specified safe area, and rasterizes the approved barcode region in grayscale at 600 DPI. ZXing-C++ reads the EAN-13 from those pixels. [PyMuPDF text extraction](https://pymupdf.readthedocs.io/en/latest/app1.html) · [PyMuPDF rasterization](https://pymupdf.readthedocs.io/en/latest/recipes-images.html) · [ZXing-C++ Python bindings](https://github.com/zxing-cpp/zxing-cpp/blob/master/wrappers/python/README.md)
+The recipe copies the approval JSON into its output folder and encodes the task's 4.25 mm minimum there. The first PDF exports at the original size. The subsequent `validate` call reports `fail` with `TEXT_UNSAFE`. A size-only edit retains the product anchor and the next CLI validation passes. Before committing, the recipe matches the PDF hash against the export receipt. PyMuPDF opens that PDF, checks the page size, measures Helvetica text spans and their bounds inside the specified safe area, and rasterizes the approved barcode region in grayscale at 600 DPI. ZXing-C++ reads the EAN-13 from those pixels. [PyMuPDF text extraction](https://pymupdf.readthedocs.io/en/latest/app1.html) · [PyMuPDF rasterization](https://pymupdf.readthedocs.io/en/latest/recipes-images.html) · [ZXing-C++ Python bindings](https://github.com/zxing-cpp/zxing-cpp/blob/master/wrappers/python/README.md)
+
+## Separate label checks
+
+Two [recorded CLI checks](label-command-results.json) used package 0.1.0a5 with synthetic inputs. The font comparison flagged unsafe text at 5 mm and undersized type at 4 mm. The 4.25 mm candidate passed. The approval audit flagged the same EAN-13 on two distinct SKUs for review. These checks run separately from the PyMuPDF and ZXing recipe.
 
 ## Observed scope
 

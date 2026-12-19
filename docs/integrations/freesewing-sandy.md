@@ -42,7 +42,7 @@ The native draft uses a width ratio of 0.04 when height is absent. For an explic
 | Automatic height | 50 mm | 530 mm | 580 mm |
 | Explicit 40 mm | 40 mm | 540 mm | 580 mm |
 
-Both runs matched the native FreeSewing geometry and SVG bytes. Checking only the total length would miss the 10 mm difference in each part.
+Both [recorded Alpha 9 runs](sandy-height-result.json) used package 0.1.0-alpha.4 and matched the native FreeSewing geometry and SVG bytes. Checking only the total length would miss the 10 mm difference in each part.
 
 ## Which edges to measure for the waist join
 

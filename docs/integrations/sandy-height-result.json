@@ -1,0 +1,27 @@
+{
+  "domain": "garment",
+  "package": "agent-domain-garment",
+  "package_version": "0.1.0-alpha.4",
+  "synthetic": true,
+  "scope": "Sandy waistband height comparison. Measurements rounded to 0.001 mm. Physical fit and print scale were not tested.",
+  "sandy_version": "4.10.2",
+  "archive_sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
+  "cases": [
+    {
+      "mode": "automatic",
+      "height_mm": 50,
+      "panel_mm": 530,
+      "total_mm": 580,
+      "svg_sha256": "939a08e401f1aac01a1ccfdca72a07e5092ea048f6c6e58accc283424aaf6e8e",
+      "native_parts_equal": true
+    },
+    {
+      "mode": "explicit_40_mm",
+      "height_mm": 40,
+      "panel_mm": 540,
+      "total_mm": 580,
+      "svg_sha256": "1de0fe8e3ed58b5d1bb373b6129fc26e92b92e6345fcc8b1720236e9da086f02",
+      "native_parts_equal": true
+    }
+  ]
+}

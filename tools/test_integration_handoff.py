@@ -41,6 +41,41 @@ class IntegrationHandoff(unittest.TestCase):
         cls.catalog = json.loads((SITE / "catalog.json").read_bytes())
         cls.tasks = cls.catalog["tasks"]
 
+    def test_version_evidence_is_traceable_in_the_catalog_and_at_the_link(self):
+        for task in self.tasks:
+            guide = Page(task["integration_example"]["url"])
+            for example in [task["worked_example"], *task["additional_checks"]]:
+                with self.subTest(url=example["evidence_url"]):
+                    relative = example["evidence_url"].removeprefix(site.BASE)
+                    data = json.loads((SITE / relative).read_bytes())
+                    info = example["evidence_version"]
+                    if info["pointer"] is None:
+                        self.assertIsNone(info["recorded"])
+                        self.assertIsNone(info["matches_current"])
+                        self.assertTrue({"package_version", "version", "cli_version"}.isdisjoint(data))
+                        self.assertIn("Package version absent from this result", "".join(guide.text))
+                        continue
+                    value = data
+                    for part in info["pointer"].removeprefix("/").split("/"):
+                        value = value[part]
+                    self.assertEqual(info["recorded"], value)
+                    self.assertIs(info["matches_current"], value == task["version"])
+                    if example is task["worked_example"]:
+                        self.assertTrue(info["matches_current"])
+                    self.assertIn("Recorded with " + value, "".join(guide.text))
+
+    def test_result_version_does_not_guess_from_release_or_setup(self):
+        self.assertEqual(site.evidence_version({"release": "v1.2"}, "1.2"),
+                         dict(recorded=None, pointer=None, matches_current=None))
+        for field in ("version", "cli_version"):
+            self.assertEqual(site.evidence_version({field: {"version": "0.1.0a2"}}, "0.1.0a3"),
+                             dict(recorded="0.1.0a2", pointer=f"/{field}/version",
+                                  matches_current=False))
+        for bad in ({"version": ""}, {"version": 1}, {"version": {}},
+                    {"package_version": "1", "version": "2"}):
+            with self.assertRaises(ValueError):
+                site.evidence_version(bad, "2")
+
     def test_public_guides_resolve_aliases_and_offline_evidence(self):
         for task in self.tasks:
             with self.subTest(domain=task["domain"]):
@@ -74,6 +109,35 @@ class IntegrationHandoff(unittest.TestCase):
                                         intake["setup_url"], task["url"] + "#your-files"):
                         self.assertIn(destination, page.links)
                     self.assertIn(task["version"], "".join(page.text))
+
+    def test_subtitle_readback_and_historical_summary_have_distinct_scopes(self):
+        task = next(t for t in self.tasks if t["domain"] == "subtitles")
+        description = task["source_distribution"]["description"]
+        self.assertIn("checks exported cue timing and text", description)
+        self.assertIn("diagnose-timing separately", description)
+        summary = next(c for c in task["additional_checks"] if c["url"].endswith("/cut-list/"))
+        self.assertIn("original run used adp-subtitles 0.1.0a3", "".join(Page(summary["url"]).text))
+        self.assertIsNone(summary["evidence_version"]["recorded"])
+
+    def test_separate_workflow_results_match_their_sources(self):
+        found = {}
+        for task in self.tasks:
+            if "related_workflow_result" not in task:
+                continue
+            item = task["related_workflow_result"]
+            path = SITE / item["evidence_url"].removeprefix(site.BASE)
+            page = Page(task["integration_example"]["url"])
+            self.assertIn(item["evidence_url"], page.links)
+            self.assertEqual(sha256(path.read_bytes()).hexdigest(), item["sha256"])
+            doc = found[task["domain"]] = json.loads(path.read_bytes())
+            self.assertEqual(doc, json.loads((ROOT / "docs/integrations" / path.name).read_bytes()))
+            self.assertEqual(doc["package_version"], item["evidence_version"]["recorded"])
+            self.assertEqual(doc["package_version"] == task["version"], item["evidence_version"]["matches_current"])
+        self.assertEqual([case["total_mm"] for case in found["garment"]["cases"]], [580, 580])
+        labels = found["packaging"]["commands"]
+        self.assertEqual([v["status"] for v in labels["compare-font-sizes"]["candidates"]],
+                         ["fail", "fail", "pass"])
+        self.assertEqual(labels["audit-sku-ean13"]["status"], "review")
 
     def test_saved_results_and_installation_versions_are_distinct(self):
         for domain, slug in [("weaving", "preserve-wif"), ("quilting", "fixed-center-panel")]:

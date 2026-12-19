@@ -160,7 +160,7 @@
         "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/subtitles"
       },
-      "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks cue timing and drift.",
+      "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks exported cue timing and text. Use diagnose-timing separately to check drift.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",

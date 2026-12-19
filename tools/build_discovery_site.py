@@ -406,6 +406,36 @@ def distribution_name(task):
     return source["url"].rstrip("/").rsplit("/", 1)[-1]
 
 
+def evidence_version(record, current):
+    """Report only the package version in the linked JSON, independent of setup and tags."""
+    fields = []
+    for key in ("package_version", "version", "cli_version"):
+        if key not in record:
+            continue
+        value, pointer = record[key], "/" + key
+        if isinstance(value, dict):
+            value, pointer = value.get("version"), pointer + "/version"
+        if not isinstance(value, str) or not value.strip() or value != value.strip():
+            raise ValueError(f"Invalid package version in result at {pointer}")
+        fields.append((value, pointer))
+    if not fields:
+        return dict(recorded=None, pointer=None, matches_current=None)
+    if len({value for value, _ in fields}) != 1:
+        raise ValueError("Conflicting package versions in result")
+    version, pointer = fields[0]
+    return dict(recorded=version, pointer=pointer, matches_current=version == current)
+
+
+def result_link(item, label):
+    info = item["evidence_version"]
+    if info["recorded"] is None:
+        description = "Package version absent from this result"
+    else:
+        status = "current" if info["matches_current"] else "different from current"
+        description = f'Recorded with {escape(info["recorded"])} ({status})'
+    return f'<a href="{escape(item["evidence_url"])}">{label}</a> · {description}'
+
+
 def write_task(platform, skill_ref, routes, scope):
     domain = platform["domain"]
     title, body = task_guide(domain)
@@ -458,6 +488,11 @@ def write_task(platform, skill_ref, routes, scope):
     intake["sample_inputs"] = intake.pop("sample_inputs")
     write(f"tasks/{domain}/first-check.json", json_text(intake) + "\n")
     write(f"tasks/{domain}/result.json", json_text(evidence) + "\n")
+    for item in [example, *notes]:
+        path = item["evidence_url"].removeprefix(BASE)
+        if not path.startswith(f"tasks/{domain}/") or path not in OUTPUTS:
+            raise ValueError(f"Missing result for {domain} at {path}")
+        item["evidence_version"] = evidence_version(json.loads(OUTPUTS[path]), platform["version"])
     body = "\n".join(filter(None, (
         '<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a> · <a href="#workflows">Choose a workflow</a></p>',
         workflow_routes.render(routes),
@@ -575,7 +610,7 @@ def related_checks(task):
     example = task["worked_example"]
     items = "".join(
         f'<li><a href="{escape(note["url"])}">{escape(note["title"])}</a> '
-        f'· <a href="{escape(note["evidence_url"])}">Verification JSON</a></li>'
+        f'· {result_link(note, "Verification JSON")}</li>'
         for note in task["additional_checks"]
     )
     return (
@@ -583,22 +618,41 @@ def related_checks(task):
         f'<p><a href="{escape(task["url"])}">{escape(task["title"])}</a> with '
         f'<code>{escape(task["cli"])}</code> · '
         f'<a href="{escape(task["source_distribution"]["url"])}">{escape(distribution_name(task))}</a></p>'
-        '<p>These examples have their own inputs and recorded versions. '
-        'The integration script above checks only the scope described in its guide.</p>'
+        f'<p>Current package <code>{escape(task["name"])} {escape(task["version"])}</code>. '
+        'Each result covers its own example inputs. The integration script checks only the '
+        'scope described in its guide.</p>'
         f'<ul><li><a href="{escape(task["url"])}#example">{escape(example["question"])}</a> '
-        f'· <a href="{escape(example["evidence_url"])}">Sample result JSON</a></li>{items}</ul></section>'
+        f'· {result_link(example, "Sample result JSON")}</li>{items}</ul></section>'
     )
 
 
 def write_integrations(entries):
     guide_entries = []
     tasks = {task["domain"]: task for task in entries}
+    summaries = {
+        "garment": ("sandy-height-result.json", "Waistband height comparison"),
+        "packaging": ("label-command-results.json", "Font size and shared EAN-13 checks"),
+    }
     for domain, (slug, label) in INTEGRATIONS.items():
         title, body = render_guide(Path(f"docs/integrations/{slug}.md"))
         task = tasks[domain]
         recipe = task["integration_example"]
         links = package_navigation(task["name"], task["first_check"], f"../../tasks/{domain}/")
         url = recipe["url"]
+        summary_link = ""
+        if domain in summaries:
+            filename, summary_label = summaries[domain]
+            payload = (ROOT / "docs/integrations" / filename).read_text(encoding="utf-8").encode("utf-8")
+            data = json.loads(payload)
+            if data["domain"] != domain or data["package"] != task["name"] or data["synthetic"] is not True:
+                raise ValueError(f"Unexpected integration evidence in {filename}")
+            write(f"integrations/{slug}/{filename}", payload)
+            summary = task["related_workflow_result"] = {
+                "title": summary_label, "scope": data["scope"], "input_kind": "synthetic",
+                "evidence_url": url + filename, "sha256": hashlib.sha256(payload).hexdigest(),
+                "evidence_version": evidence_version(data, task["version"]),
+            }
+            summary_link = f'<p>{result_link(summary, summary_label + " (JSON)")}</p>'
         mode = (f'Current setup uses package CLI {recipe["cli_version"]}'
                 if recipe["mode"] == "package_workflow" else "Reads saved sample files without running the CLI")
         write(f"integrations/{slug}/index.html", page(
@@ -608,7 +662,7 @@ def write_integrations(entries):
             f'<a href="{escape(recipe["script_url"])}">Review the script</a></p>'
             f'<p>{escape(recipe["checks"])} {escape(recipe["limit"])}</p>'
             '<p>For recorded runs, check the version listed with each result.</p>'
-            f'{related_checks(task)}{links}'
+            f'{related_checks(task)}{summary_link}{links}'
             f'{body}</article>', "../../",
         ))
         guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug, "scope": mode,

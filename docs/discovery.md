@@ -67,6 +67,8 @@ python tools/try_workflow.py subtitles --verify trial-subtitles
 
 Choose a domain in the [public catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json). Each worked_example entry includes the exact argument lists, sample result, artifacts, hashes and source revision. Examples use synthetic data. No data is uploaded.
 
+Before using a saved result, read `evidence_version` on the task's `worked_example` or an entry in `additional_checks`. The `recorded` value comes from the JSON at `evidence_url`. Follow its `pointer` in that file to verify the value. If `matches_current` is false, the recorded package differs from the one in the task's installation instructions. If the file omits a package version, all three fields are null. A version match applies only to the example inputs and checks shown.
+
 To check a bundled run and prepare a local summary, use `python tools/try_workflow.py subtitles --summary local-subtitles` with your output folder. It sends nothing. If you report a result, select whether you viewed a sample, ran an example or used your own files.
 
 Have files ready? Use the [first checks for local files](first-checks/README.md). Each `first_check` in the public catalog lists input requirements, an installed version check, commands with example filenames and fields to inspect before proceeding.

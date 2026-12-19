@@ -203,6 +203,12 @@ def build_recovery(domain, base, render_guide, page, write, package_links):
     if domain == "weaving":
         note = (f'<p>The checked JSON uses <code>adp-weaving {escape(record["version"])}</code>. '
                 'The walkthrough below describes a previous run with 0.1.0a5.</p>')
+    if domain == "subtitles":
+        # The original run log identifies the CLI. The published summary omits it.
+        if hashlib.sha256(proof).hexdigest() != "0bb907402022335792ebc19217ce95a18b4e94b18626150cc6229c6d081494b0":
+            raise ValueError("Review the recorded subtitle CLI version for the updated cut list")
+        note = ('<p>The original run used <code>adp-subtitles 0.1.0a3</code>. '
+                'Its JSON summary records the cuts and cue times but omits the package version.</p>')
     illustration = quilt_comparison(record) if domain == "quilting" else ""
     items = "".join(f"<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>" for label, value in metrics)
     companion = ""

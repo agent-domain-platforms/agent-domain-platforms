@@ -708,7 +708,12 @@
           "examples/verified/publishing/sample"
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
-        "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+        "feedback": "No automatic uploads. Obtain permission before posting any optional public report.",
+        "evidence_version": {
+          "recorded": "0.1.0a6",
+          "pointer": "/version",
+          "matches_current": true
+        }
       },
       "first_check": {
         "domain": "publishing",
@@ -852,7 +857,12 @@
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/verification.json",
               "sha256": "2bb01275889578f884b8b4ac53a861c14c9f4c4bd1cabbd650691a3c72547cf2"
             }
-          ]
+          ],
+          "evidence_version": {
+            "recorded": "0.1.0a5",
+            "pointer": "/package_version",
+            "matches_current": false
+          }
         },
         {
           "title": "How do I turn a CSV price list into an A4 PDF catalog with Typst?",
@@ -901,6 +911,11 @@
             "status_pointer": "/status",
             "requirements": "Python 3.11+ standard library and a directory supporting hard links for the request.",
             "limits": "Text table only. Requires a new local output path. Rendering and validation are separate."
+          },
+          "evidence_version": {
+            "recorded": "0.1.0a5",
+            "pointer": "/version",
+            "matches_current": false
           }
         }
       ],
@@ -1215,7 +1230,12 @@
           "examples/verified/weaving/sample"
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
-        "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+        "feedback": "No automatic uploads. Obtain permission before posting any optional public report.",
+        "evidence_version": {
+          "recorded": "0.1.0a6",
+          "pointer": "/version",
+          "matches_current": true
+        }
       },
       "first_check": {
         "domain": "weaving",
@@ -1356,7 +1376,12 @@
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json",
               "sha256": "d6c868e4f602cc8817e68a25083ab96ff871882dfff07f20e04c0d5f4aa08231"
             }
-          ]
+          ],
+          "evidence_version": {
+            "recorded": "0.1.0a6",
+            "pointer": "/version",
+            "matches_current": true
+          }
         },
         {
           "title": "What happens when a six-pick repeat starts over?",
@@ -1368,7 +1393,12 @@
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/eight-shaft-seam.wif",
               "sha256": "d9101ba20014171665fba3c2284bf81b43219ac79109fe4bc67d01f0cb6306c3"
             }
-          ]
+          ],
+          "evidence_version": {
+            "recorded": "0.1.0a5",
+            "pointer": "/cli_version/version",
+            "matches_current": false
+          }
         },
         {
           "title": "Will the planned warp bouts cover all 72 ends?",
@@ -1384,7 +1414,12 @@
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/eight-shaft-missing-end.wif",
               "sha256": "83b6e88c907b2d04f04e6cc7e3b8b0d81be4f8a3b10c112522b041c2e8e523f2"
             }
-          ]
+          ],
+          "evidence_version": {
+            "recorded": "0.1.0a5",
+            "pointer": "/version/version",
+            "matches_current": false
+          }
         }
       ],
       "workflows": [
@@ -1658,7 +1693,12 @@
           "examples/verified/garment/sample"
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
-        "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+        "feedback": "No automatic uploads. Obtain permission before posting any optional public report.",
+        "evidence_version": {
+          "recorded": "0.1.0-alpha.5",
+          "pointer": "/version",
+          "matches_current": true
+        }
       },
       "first_check": {
         "domain": "garment",
@@ -1769,14 +1809,24 @@
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/verification.json",
               "sha256": "4becfd642ca5c76cb7ab2151feca9534a0fc1002017e230eda56b5ad9549fd23"
             }
-          ]
+          ],
+          "evidence_version": {
+            "recorded": "0.1.0-alpha.4",
+            "pointer": "/package_version",
+            "matches_current": false
+          }
         },
         {
           "title": "Why can the scale box shrink when the page size stays the same?",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/",
           "input_kind": "synthetic",
           "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/verification.json",
-          "files": []
+          "files": [],
+          "evidence_version": {
+            "recorded": "0.1.0-alpha.4",
+            "pointer": "/package_version",
+            "matches_current": false
+          }
         }
       ],
       "workflows": [
@@ -1799,7 +1849,19 @@
           "example": "A synthetic 760 mm waist and 1030 mm waist-to-floor became 800 and 1160 mm in one candidate while HEAD stayed unchanged."
         }
       ],
-      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/garment.md"
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/garment.md",
+      "related_workflow_result": {
+        "title": "Waistband height comparison",
+        "scope": "Sandy waistband height comparison. Measurements rounded to 0.001 mm. Physical fit and print scale were not tested.",
+        "input_kind": "synthetic",
+        "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/sandy-height-result.json",
+        "sha256": "9877197efbb04414d3e824e252baab8127c29aac66cadbbc8696282a3dedf0c6",
+        "evidence_version": {
+          "recorded": "0.1.0-alpha.4",
+          "pointer": "/package_version",
+          "matches_current": false
+        }
+      }
     },
     {
       "domain": "packaging",
@@ -2010,7 +2072,12 @@
           "examples/verified/packaging/sample"
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
-        "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+        "feedback": "No automatic uploads. Obtain permission before posting any optional public report.",
+        "evidence_version": {
+          "recorded": "0.1.0a5",
+          "pointer": "/version",
+          "matches_current": true
+        }
       },
       "first_check": {
         "domain": "packaging",
@@ -2119,7 +2186,12 @@
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/verification.json",
               "sha256": "072f334d028fdaf53bee6bc7610d922090c306782e530e01d341e266a925874d"
             }
-          ]
+          ],
+          "evidence_version": {
+            "recorded": "0.1.0a4",
+            "pointer": "/package_version",
+            "matches_current": false
+          }
         }
       ],
       "workflows": [
@@ -2142,7 +2214,19 @@
           "example": "Sample SKUs REFILL-A and REFILL-B declared EAN-13 1234567890135. Both entries returned review."
         }
       ],
-      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/packaging.md"
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/packaging.md",
+      "related_workflow_result": {
+        "title": "Font size and shared EAN-13 checks",
+        "scope": "Separate CLI checks on synthetic inputs. The approval audit compares declarations. It does not verify a printed barcode.",
+        "input_kind": "synthetic",
+        "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/label-command-results.json",
+        "sha256": "2b1eabb454a1752ce3e843a23b2cff47dff001b603ebb301fcbc4e20c84ec777",
+        "evidence_version": {
+          "recorded": "0.1.0a5",
+          "pointer": "/package_version",
+          "matches_current": true
+        }
+      }
     },
     {
       "domain": "stained-glass",
@@ -2351,7 +2435,12 @@
           "examples/verified/stained-glass/sample"
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
-        "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+        "feedback": "No automatic uploads. Obtain permission before posting any optional public report.",
+        "evidence_version": {
+          "recorded": "0.1.0a6",
+          "pointer": "/version",
+          "matches_current": true
+        }
       },
       "first_check": {
         "domain": "stained-glass",
@@ -2476,7 +2565,12 @@
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json",
               "sha256": "ef03f0ada8b95cf64b1db5af5db9547d1b71dd30658c118eba0c07a2c915dc92"
             }
-          ]
+          ],
+          "evidence_version": {
+            "recorded": "0.1.0a5",
+            "pointer": "/package_version",
+            "matches_current": false
+          }
         }
       ],
       "workflows": [
@@ -2782,7 +2876,12 @@
           "examples/verified/quilting/sample"
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
-        "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+        "feedback": "No automatic uploads. Obtain permission before posting any optional public report.",
+        "evidence_version": {
+          "recorded": "0.1.0a3",
+          "pointer": "/version",
+          "matches_current": true
+        }
       },
       "first_check": {
         "domain": "quilting",
@@ -2924,6 +3023,11 @@
             "input": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/quilting/examples/valid-original.json",
             "expected_json": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json",
             "limits": "Synthetic two-size pattern. Whole rectangular blocks and a fixed center panel."
+          },
+          "evidence_version": {
+            "recorded": "0.1.0a3",
+            "pointer": "/version",
+            "matches_current": true
           }
         }
       ],
@@ -3067,7 +3171,7 @@
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
           "path": "packages/subtitles"
         },
-        "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks cue timing and drift.",
+        "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks exported cue timing and text. Use diagnose-timing separately to check drift.",
         "topics": [
           "agent-domain-platforms",
           "agent-skills",
@@ -3205,7 +3309,12 @@
           "examples/verified/subtitles/sample"
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
-        "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+        "feedback": "No automatic uploads. Obtain permission before posting any optional public report.",
+        "evidence_version": {
+          "recorded": "0.1.0a4",
+          "pointer": "/version",
+          "matches_current": true
+        }
       },
       "first_check": {
         "domain": "subtitles",
@@ -3351,7 +3460,12 @@
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/verification.json",
               "sha256": "0bb907402022335792ebc19217ce95a18b4e94b18626150cc6229c6d081494b0"
             }
-          ]
+          ],
+          "evidence_version": {
+            "recorded": null,
+            "pointer": null,
+            "matches_current": null
+          }
         }
       ],
       "workflows": [
@@ -3656,7 +3770,12 @@
           "examples/verified/lighting/sample"
         ],
         "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
-        "feedback": "No automatic uploads. Obtain permission before posting any optional public report."
+        "feedback": "No automatic uploads. Obtain permission before posting any optional public report.",
+        "evidence_version": {
+          "recorded": "0.1.0a3",
+          "pointer": "/version",
+          "matches_current": true
+        }
       },
       "first_check": {
         "domain": "lighting",
@@ -3801,7 +3920,12 @@
               "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/verification.json",
               "sha256": "5c988310906ef67556fec921e25f8cec1eb07b5b4f63b617c8cc2d48110d2585"
             }
-          ]
+          ],
+          "evidence_version": {
+            "recorded": "0.1.0a2",
+            "pointer": "/version",
+            "matches_current": false
+          }
         }
       ],
       "workflows": [
