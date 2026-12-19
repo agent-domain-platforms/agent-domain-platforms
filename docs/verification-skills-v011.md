@@ -1,6 +1,8 @@
 # Agent Skill v0.1.1 installation route
 
-The previous glass Skill selected 0.1.0a3, while the current catalog selected 0.1.0a4. That split prevented a consumer following the Skill from accessing the new explicit-gap SVG guide. The immutable skills-v0.1.1 tag selects the already verified alpha.5 wheel, retains its SHA-256 and documents revision, replay and unsupported-process boundaries. The other four Skill files are byte-identical to skills-v0.1.0. No package binary or old tag was replaced.
+For new work, [choose a Skill by input](../skills/README.md) or [check a cached guide](discovery.md#check-a-skill-from-a-directory).
+
+At the time of this test, the previous glass Skill selected 0.1.0a3 while the catalog selected 0.1.0a4. That split prevented a consumer following the Skill from accessing the new explicit-gap SVG guide. The immutable skills-v0.1.1 tag selects the already verified alpha.5 wheel, retains its SHA-256 and documents revision, replay and unsupported-process boundaries. The other four Skill files are byte-identical to skills-v0.1.0. No package binary or old tag was replaced.
 
 Maintainer verification on 2026-12-12 used a fresh project and virtual environment:
 

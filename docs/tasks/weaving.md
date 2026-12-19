@@ -13,7 +13,7 @@ Up to three selected picks and four allowed treadles per pick for bounded search
 
 ## Inputs and limits
 
-The WIF 1.1 profile accepts ASCII or UTF-8, including an optional UTF-8 BOM, up to 1 MiB. It requires four or eight shafts, 1–8 treadles, at most 400 ends and 400 picks, explicit rising or sinking shed, dense threading, tie-up and treadling, one shaft per end, one treadle per pick, and RGB range `0,255` when a palette is supplied. Output is WIF and JSON drawdown and float reports. Choose another route for liftplan or dual encoding, sparse or multiple loom assignments, other shaft counts, new draft generation, or loom control.
+The WIF 1.1 profile accepts ASCII or UTF-8, including an optional UTF-8 BOM, up to 1 MiB. It requires four or eight shafts, 1–8 treadles, at most 400 ends and 400 picks, explicit rising or sinking shed, dense threading, tie-up and treadling, one shaft per end, one treadle per pick, and RGB range `0,255` when a palette is supplied. A treadle may tie up several distinct shafts. Output is WIF and JSON drawdown and float reports. Choose another route for liftplan or dual encoding, sparse loom assignments, multiple shafts per warp end or multiple treadles per pick, other shaft counts, new draft generation, or loom control.
 
 ## Compose and check the edit
 

@@ -1,7 +1,7 @@
 {
   "domain": "weaving",
-  "use_when": "Use a 4- or 8-shaft WIF 1.1 with 1 to 8 treadles and single assignments to read warp ends and compare the total with an entered bout plan.",
-  "choose_another_when": "Choose another tool for liftplans, multiple assignments, other shaft counts, automatic bout splitting, or verification of the physical warp.",
+  "use_when": "Compare warp ends with a bout plan for 4- or 8-shaft WIF 1.1 with 1 to 8 treadles, one shaft per end and one treadle per pick. Multi-shaft tie-ups are allowed.",
+  "choose_another_when": "Choose another tool for liftplans, multiple shafts per end or treadles per pick, other shaft counts, automatic bout splitting or physical warp checks.",
   "check_before_accepting": "After inspect succeeds, compare result.domain.ends with the sum of the entered bout counts and treat equality as a check of the total only.",
   "example": "bouts",
   "observed": "The synthetic plan totals 64 ends, which is 8 short of the 72-end WIF draft.",

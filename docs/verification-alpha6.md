@@ -1,6 +1,6 @@
 # Weaving 0.1.0a4: complete color lists without a default
 
-Working with a new WIF file? [Start with the Alpha 9 input limits](tasks/weaving.md) and [inspect the changed bytes and repeat boundary](../examples/decisions/weaving/README.md). The color-list test below used the Alpha 6 release.
+For a new draft, [check the supported WIF profiles](tasks/weaving.md). The [weaving Skill](../skills/wif-weaving/SKILL.md) covers export comparison and protected crossings. [Inspect the earlier repeat-boundary example](../examples/decisions/weaving/README.md) to compare changed bytes. The color-list test below used Alpha 6.
 
 The public 0.1.0a3 parser rejected an external four-shaft draft even though all 32 warp and 32 weft threads had valid explicit colors. It required an additional axis-wide Color value. The WIF 1.1 reference makes that default optional. The new package accepts omission only when that axis has a complete valid color list, validates every supplied default, and still rejects missing colors that would require guessing. Required identity fields, structural limits and the four-shaft profile remain unchanged.
 

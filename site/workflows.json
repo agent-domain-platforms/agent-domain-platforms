@@ -99,7 +99,7 @@
           "option": "--protect",
           "experimental": true,
           "intent": "Find an allowed treadle setting that meets my float limit and preserves which yarn is on top at selected crossings.",
-          "requires": "A supported WIF workspace and ref, an operation ID, allowed picks and treadles, a float limit in crossings, and one-based [pick, warp end] pairs.",
+          "requires": "Use the current WIF revision or its candidate, an operation ID, allowed picks and treadles, a float limit and one-based [pick, warp end] pairs.",
           "stop_if": "Stop for duplicate or out-of-range crossings or a search beyond three picks, four treadles per pick, or 64 combinations.",
           "inspect": "Check ok and result.passing. If empty, inspect result.rejected. Otherwise apply the selected edits to result.input_ref and verify before committing.",
           "example": "In a synthetic four-shaft draft, protecting ends 1 through 3 at pick 2 excluded both allowed treadles as protected_crossing_changed."
@@ -311,10 +311,10 @@
         {
           "command": "propose-grid",
           "experimental": false,
-          "intent": "Resize a rectangular quilt grid around a fixed center panel without changing the number of rows.",
+          "intent": "Propose new column and row counts for a quilt grid around a fixed center panel.",
           "requires": "Use a local store, current revision, size ID, integer columns and rows, and an operation ID for the fixed-panel rectangular grid.",
-          "stop_if": "Stop if the base is stale or damaged, or if the requested row count leaves no centered alternative.",
-          "inspect": "On grid_invalid, read error.alternatives. Use a new operation ID to propose a chosen grid, then validate before selecting or committing.",
+          "stop_if": "Stop on stale or damaged state. If a proposal fails without usable alternatives, review the grid constraints before trying other dimensions.",
+          "inspect": "On grid_invalid, check findings. Centering errors may offer error.alternatives with the requested rows. Propose a choice with a new ID and validate it.",
           "example": "A synthetic 5x4 request offered 4x4 and 6x4. The 6x4 option needs 20 blocks and 36 inches of block fabric."
         },
         {
@@ -365,7 +365,7 @@
           "intent": "Show which Korean and English subtitle cues cross each video cut so I can decide what to keep.",
           "requires": "Local workspace with a candidate or revision from Korean and English UTF-8 SRTs and ordered non-overlapping JSON cuts in source milliseconds.",
           "stop_if": "Stop if the cuts overlap, use the edited timeline, or require moving footage or changing its speed.",
-          "inspect": "Check ok, read result.cut_groups, then collect one keep or drop per result.pending ID. Commit only after validation returns result.valid true.",
+          "inspect": "Check ok and result.cut_groups. For a candidate, decide each result.pending ID and validate before committing. A revision has no pending choices.",
           "example": "Four synthetic cuts leave six distinct cues pending, including English cue 7 in the last cut group."
         },
         {
@@ -373,7 +373,7 @@
           "option": "--min-duration-ms",
           "experimental": true,
           "intent": "Flag subtitle cues that the edit shortened to less than half a second so I can review them.",
-          "requires": "Local workspace with a resolved candidate or committed revision and a nonnegative integer threshold in milliseconds.",
+          "requires": "Use a nonnegative integer threshold in ms. For full coverage, choose a resolved candidate or a revision. Cues without output times are skipped.",
           "stop_if": "Stop for a negative or fractional threshold, or choose another tool to flag cues that were already short and stayed the same length.",
           "inspect": "Check ok and result.min_duration_ms, then inspect cue_id and remaining_ms in result.warnings. Use validate separately before committing.",
           "example": "At a 500 ms threshold, the review flagged English cue 2 at 100 ms and skipped Korean cue 3 at exactly 500 ms."

@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Quilt cutting list
 
-Run `propose-grid` with the local store, current revision, size, columns, rows and an operation ID. On `grid_invalid`, inspect `error.alternatives` for centered grids. For `compare-fabric-widths`, supply the pattern JSON, size, fabric and two usable widths in integer eighths of an inch. Compare each scenario's feasibility, strip count and purchase length.
+Run `propose-grid` with the local store, current revision, size, columns, rows and an operation ID. A centering failure may return `error.alternatives` with the requested row count. If the list is absent or empty, inspect the findings and stop. Propose a selected alternative with a fresh operation ID. For `compare-fabric-widths`, supply the pattern JSON, size, fabric and two usable widths in integer eighths of an inch. Compare each scenario's feasibility, strip count and purchase length.
 
 Use structured JSON with two named sizes, identical rectangular blocks, a fixed rectangular center panel, quarter-inch seams, and explicit usable fabric width and cut direction. JSON dimensions use eighth-inches.
 

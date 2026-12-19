@@ -1,6 +1,8 @@
 # Publishing alpha 4 correction verification
 
-Working on a new catalog? [Check the Alpha 9 product-card inputs](../examples/decisions/publishing/fit.md) or [build a four-column table from CSV](../examples/decisions/publishing/table-csv/README.md). The measurements below apply to the Alpha 4 release.
+For a new catalog, [check the inputs for fixed cards or paginated tables](tasks/publishing.md). The [publishing Skill](../skills/pdf-product-cards/SKILL.md) explains how to compare two price lists or move a row. The measurements below apply to Alpha 4.
+
+For the earlier examples, [check the card layout](../examples/decisions/publishing/fit.md) or [build a four-column table from CSV](../examples/decisions/publishing/table-csv/README.md).
 
 This targeted release changes publishing to Python `0.1.0a4`. Weaving, garment, packaging and stained glass retain their exact alpha 3 archives and contracts. The newest repository release is not a shared version for all five packages; resolve each archive through its own index entry and release manifest.
 

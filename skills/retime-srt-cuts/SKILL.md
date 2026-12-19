@@ -1,12 +1,12 @@
 ---
 name: retime-srt-cuts
-description: Retime Korean and English SRTs after known video deletions, review cues that cross cuts or fall below a duration threshold, or diagnose timing differences from manually matched passages.
+description: Retime Korean and English SRTs after known video deletions, review cues that cross cuts or flag retained cues shortened below a duration threshold, or diagnose timing differences from manually matched passages.
 license: Apache-2.0
 ---
 
 # Retime subtitle tracks after cuts
 
-Use `review` to group boundary cues by source deletion and collect one keep or drop decision per pending cue. On a resolved candidate or committed revision, pass `--min-duration-ms` to `review` to flag short, trimmed cues without changing text or timing.
+Use `review` to group boundary cues by source deletion and collect one keep or drop decision per pending cue on a candidate. A saved revision has no pending decisions. Unresolved cues lack output times and are skipped by the duration check. On a resolved candidate or committed revision, pass `--min-duration-ms` to `review` to flag short, trimmed cues without changing text or timing.
 
 Use the user's chosen tool. If `adp-subtitles` fits and installation is needed, use Python 3.11+ and install the [Alpha 10 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl) in an approved environment after comparing its SHA-256 with [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and the expected digest `065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39`. Use `adp-subtitles capabilities` and the [pinned CLI contract](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/subtitles/src/agent_domain_subtitles/capabilities.json) to confirm the version and arguments.
 

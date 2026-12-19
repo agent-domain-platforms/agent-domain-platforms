@@ -11,8 +11,8 @@
       "choose_another_when": "Use the table profile for paginated four-column rows and another tool to edit existing PDF files or lay out variable-height rows.",
       "check_before_accepting": "Match this profile's CLI version, Typst 0.15.1 and the pinned Noto Sans KR font. Require validate to return passed=true for this candidate.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/pdf-product-cards/SKILL.md",
-      "skill_sha256": "a3b6b9a70445b49b51951d1b47347a49668cc12a881d2e3ffe37797408587619",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/pdf-product-cards/SKILL.md",
+      "skill_sha256": "4c4b231156a3564ad1c4b43cf320b1131865b789739faa150a68cf6a9789952f",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/",
         "mode": "package_workflow"
@@ -40,12 +40,12 @@
       "domain": "weaving",
       "package": "agent-domain-weaving",
       "version": "0.1.0a6",
-      "use_when": "Use a 4- or 8-shaft WIF 1.1 with 1 to 8 treadles and single assignments to read warp ends and compare the total with an entered bout plan.",
-      "choose_another_when": "Choose another tool for liftplans, multiple assignments, other shaft counts, automatic bout splitting, or verification of the physical warp.",
+      "use_when": "Compare warp ends with a bout plan for 4- or 8-shaft WIF 1.1 with 1 to 8 treadles, one shaft per end and one treadle per pick. Multi-shaft tie-ups are allowed.",
+      "choose_another_when": "Choose another tool for liftplans, multiple shafts per end or treadles per pick, other shaft counts, automatic bout splitting or physical warp checks.",
       "check_before_accepting": "After inspect succeeds, compare result.domain.ends with the sum of the entered bout counts and treat equality as a check of the total only.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/wif-weaving/SKILL.md",
-      "skill_sha256": "c69310dfa25573e07f7c8b4c2e3a9ee79a096bb0165dd3e7fbc751011b8ec258",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/wif-weaving/SKILL.md",
+      "skill_sha256": "571d2c50de82e4c6c11efc4e603368b4a8c4225344e76d16e032ec1a2b49a429",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/",
         "mode": "package_workflow"
@@ -77,8 +77,8 @@
       "choose_another_when": "Use another tool to import PDF, SVG or CAD patterns, draft a different skirt profile, or assess physical fit.",
       "check_before_accepting": "Compare the unfolded skirt stitching arc with the waistband attachment and require passing validation tied to the current candidate and artifact.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/freesewing-sandy-pattern/SKILL.md",
-      "skill_sha256": "9ebfc0341884664dcbeb06f23d2b6afe7baa26d72f0851e4677f294aef3e9407",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/freesewing-sandy-pattern/SKILL.md",
+      "skill_sha256": "d3c9078afa0b2ed4963ed6a9f1d03bc1017b4d97c730dd7a86e9ff77f93066aa",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/",
         "mode": "package_workflow"
@@ -110,8 +110,8 @@
       "choose_another_when": "Choose another workflow for PDF-only artwork, outlined text, other cut shapes, or physical print approval.",
       "check_before_accepting": "Require validate result.status=pass for the exact PDF and revision, with glyph ink inside the safe area, any approved font floor met, and matching EAN-13.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/ean13-label-editing/SKILL.md",
-      "skill_sha256": "63f147d45cb484452368f74aaeca02be3c677bc8b1ab9bac5c198fa17288e225",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/ean13-label-editing/SKILL.md",
+      "skill_sha256": "455f13b0f324c6fb3565422fa68b9878bb1cde48bbbc7e5b455e78c2a78cc06c",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/",
         "mode": "package_workflow"
@@ -143,8 +143,8 @@
       "choose_another_when": "Use another tool for curved seams or editable PDF import, and verify cutting feasibility and fabrication tolerances with a physical check.",
       "check_before_accepting": "Require result.valid=true for the exact candidate with every intended area cap, even if the validate command exits successfully.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/stained-glass-panels/SKILL.md",
-      "skill_sha256": "be8b4bde8a9e6a0505fc49f95dc9be4171df7571b126136ac33cc4421998f83d",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/stained-glass-panels/SKILL.md",
+      "skill_sha256": "8ad588a0b15a264b5225271e631e8c88581979f31fc9140348d6d423386101fc",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/ezdxf-stained-glass/",
         "mode": "package_workflow"
@@ -176,8 +176,8 @@
       "choose_another_when": "Use another workflow to estimate fabric stretch or shrinkage, assess real sewing fit, or calculate yardage without a structured pattern.",
       "check_before_accepting": "Check audit or candidate validation for valid=true. Stop if grid_invalid prevents centering and distinguish rounded purchase length from cut length.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/quilt-cutting-list/SKILL.md",
-      "skill_sha256": "b378214f77c9b2a288d83b8cd22d680803f1c412030abf1d849e0965d7545175",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/quilt-cutting-list/SKILL.md",
+      "skill_sha256": "a374fccb95219cde5f84fcde373a18d41d313d0cd4aaa1bbb5f5c31b8788b3a8",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/openpyxl-quilting/",
         "mode": "sample_readback"
@@ -209,8 +209,8 @@
       "choose_another_when": "Choose another tool for automatic boundary decisions, speed changes, reordered footage, translation, or audio alignment.",
       "check_before_accepting": "Compare source and proposed times in result.rows, review every ID in result.pending, and commit only when validation returns result.valid as true.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/retime-srt-cuts/SKILL.md",
-      "skill_sha256": "216cbbe6256867887dc858c04b346209b3518839c15d2d99268244d7acde5c7d",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/retime-srt-cuts/SKILL.md",
+      "skill_sha256": "378f57cfa854529b055779013b077e7d755264051cd941e343dff65418d6dbc2",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/",
         "mode": "package_workflow"
@@ -242,8 +242,8 @@
       "choose_another_when": "Choose another tool for live console patching, show-file edits, multipatch, multiple DMX breaks, or GDTF geometry references.",
       "check_before_accepting": "Use import-mvr --with-gdtf to check mode widths, then require valid to be true in the validate JSON before committing.",
       "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
-      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/mvr-dmx-patch/SKILL.md",
-      "skill_sha256": "abfbeb7e34501a15a408abecee926bdfec58cd5c226fd2c6a144e03902e7a28f",
+      "skill_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/mvr-dmx-patch/SKILL.md",
+      "skill_sha256": "21fc458363660cabc7df8b6392bd41b19d4490c22ed4fc27f985dd0646141895",
       "integration": {
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymvr-lighting/",
         "mode": "sample_readback"
@@ -271,6 +271,6 @@
   "workflow_index": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-    "sha256": "926d463d27082a50ffa36043a0eafdb0ece5a8b614be41e7c93c26148d5149ac"
+    "sha256": "e3366b86bc50efdd78aa8fa2644b5ab58437adb8ff6ecd6bf2d9e0eaff01092a"
   }
 }

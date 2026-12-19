@@ -127,7 +127,7 @@ Each guide links the tools, inputs, outputs and limits of a reproducible example
 | SVG label, Helvetica, safe area, EAN-13 PDF verification | [Label editing and checks](docs/tasks/packaging.md) | [ean13-label-editing](skills/ean13-label-editing/SKILL.md) |
 | Stained glass, shared seam, material area, SVG DXF | [Rectangular panel editing](docs/tasks/stained-glass.md) | [stained-glass-panels](skills/stained-glass-panels/SKILL.md) |
 
-The [eight optional Skills](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.6/skills) help an agent decide whether the current profile fits and operate the existing domain platform. They do not extend its supported inputs or require an internal LLM. Inspect the constraints before installing. GitHub CLI provides a public skill search, for example `gh skill search WIF --json repo,skillName,description,path`. Search visibility depends on indexing and relevance; publication alone does not establish discovery or adoption.
+The [eight optional Skills](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.7/skills) help an agent decide whether the current profile fits and operate the existing domain platform. They do not extend its supported inputs or require an internal LLM. Inspect the constraints before installing. GitHub CLI provides a public skill search, for example `gh skill search WIF --json repo,skillName,description,path`. Search visibility depends on indexing and relevance; publication alone does not establish discovery or adoption.
 
 ## Platforms and first profiles
 

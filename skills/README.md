@@ -1,0 +1,18 @@
+# Choose an Agent Skill by input
+
+Use the task guide to check the input type before installing anything. Each Skill describes a separate CLI. The versions here are package versions for [Alpha 10](../docs/verification-alpha10.md).
+
+| Skill and package version | Inputs and limits | Workflow | Experimental workflow |
+| --- | --- | --- | --- |
+| [pdf-product-cards](pdf-product-cards/SKILL.md) `0.1.0a6` | [A4 product cards or tables](../docs/tasks/publishing.md). Card JSON and approved PNGs, or four-column tables. Compare ordered snapshots or move a saved row. Existing PDFs cannot be edited. | `plan-table-edits` | `move-row` |
+| [wif-weaving](wif-weaving/SKILL.md) `0.1.0a6` | [Treadled WIF 1.1](../docs/tasks/weaving.md). Four or eight shafts. One shaft per warp end and one treadle per pick. Multi-shaft tie-ups work. Liftplans are unsupported. | `compare-edits` | `search --protect` |
+| [freesewing-sandy-pattern](freesewing-sandy-pattern/SKILL.md) `0.1.0-alpha.5` | [Sandy skirt](../docs/tasks/garment.md). Use an exported Sandy SVG for the scale check. Update a saved straight-waistband pattern with waist and waist-to-floor measurements in mm. | `diagnose-scale` | `edit-measurements` |
+| [ean13-label-editing](ean13-label-editing/SKILL.md) `0.1.0a5` | [Product labels](../docs/tasks/packaging.md). Use editable SVG and approval data for font proofs. The duplicate barcode check takes just two SKU approval JSON files. | `compare-font-sizes` | `audit-sku-ean13` |
+| [stained-glass-panels](stained-glass-panels/SKILL.md) `0.1.0a6` | [Stained-glass panels](../docs/tasks/stained-glass.md). Use two rectangles and area limits for seam placement. Three strips need two explicit gaps for a guide. Frame fit is outside scope. | `seam-range` | `export-strip-cut-guide` |
+| [quilt-cutting-list](quilt-cutting-list/SKILL.md) `0.1.0a3` | [Quilt pattern](../docs/tasks/quilting.md). Use a fixed-panel grid and a size ID. Supply row and column counts to resize, or two usable widths in integer eighth-inches to compare yardage. | `propose-grid` | `compare-fabric-widths` |
+| [retime-srt-cuts](retime-srt-cuts/SKILL.md) `0.1.0a4` | [Korean and English subtitles](../docs/tasks/subtitles.md). Use paired SRTs and ordered source-time deletions. Short-cue warnings cover retained cues shortened by these edits. | `review` | `review --min-duration-ms` |
+| [mvr-dmx-patch](mvr-dmx-patch/SKILL.md) `0.1.0a3` | [Stage lighting](../docs/tasks/lighting.md). Compare two default field CSV validations of one MVR design. Slot search reads a stored patch or validation and reserves nothing. | `compare-validations` | `suggest-free-slots` |
+
+Read the [workflow index](../site/workflows.json) for required state, stop conditions and results to inspect. The experimental column follows the workflow index. A package can also group these commands under its general alpha status.
+
+Use the [selection index](../site/selection.json) to match the Skill name, guide digest and installer digest. If a directory offers an older copy, [compare its file or installer hash](../docs/discovery.md#check-a-skill-from-a-directory) and check the installed CLI version before applying changes.

@@ -27,7 +27,7 @@ import workflow_routes
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 BASE = "https://agent-domain-platforms.github.io/agent-domain-platforms/"
-SKILL_REF = "skills-v0.1.6"
+SKILL_REF = "skills-v0.1.7"
 SKILL_REFS = {}
 OWNER_REPO = "agent-domain-platforms/agent-domain-platforms"
 REPO = f"https://github.com/{OWNER_REPO}"

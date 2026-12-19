@@ -1,6 +1,6 @@
 ---
 name: mvr-dmx-patch
-description: Match single-break MVR 1.6 fixtures to a field or Patch2PDF CSV by UUID or mapping, compare field validation results, find contiguous DMX slots and verify an offline handoff.
+description: Match single-break MVR 1.6 fixtures to a field or Patch2PDF CSV by UUID or mapping, compare two default field CSV validations, find contiguous DMX slots and verify an offline handoff.
 license: Apache-2.0
 ---
 
@@ -8,7 +8,7 @@ license: Apache-2.0
 
 Use `compare-validations` with two fully matched default field CSV validations of the same GDTF-checked design. Compare footprint mismatches and DMX overlaps and inspect `/after/valid` before committing. Use `suggest-free-slots` on a saved patch or validation to find a contiguous range in one universe. If `/candidate` is null, read `/reason`. The command does not reserve any addresses.
 
-Respect the user's tool choice. If they choose this CLI and installation is authorized and needed, use the [Alpha 10 wheel for 0.1.0a3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl) and verify its digest against [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and the expected digest `b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e`. Use Python 3.11+ and a local output filesystem with hard-link support.
+Respect the user's tool choice. If they choose this CLI and installation is authorized and needed, use the [Alpha 10 wheel for 0.1.0a3](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl) and verify its digest against [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and the expected digest `b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e`. Use Python 3.11+. The two read-only checks above can run without creating output files. For `write-artifact`, choose a local output filesystem with hard-link support.
 
 - **Field CSV:** Use `field_id,uuid,name,universe,address,footprint`. Map field IDs to MVR UUIDs explicitly when UUIDs are absent. Locations come from MVR and addresses from the field patch. Names are review hints.
 - **Patch2PDF:** Use `import-patch --profile ma3-patch2pdf-v1`, explicit decimal FID-to-UUID mapping, and `import-mvr --with-gdtf`. Fixture types and modes must match. Embedded single-break GDTF 1.2 supplies footprints. For field CSV, `--with-gdtf` additionally detects understated footprints and hidden overlaps. Missing or unknown modes block commitment when GDTF checking is required or enabled.

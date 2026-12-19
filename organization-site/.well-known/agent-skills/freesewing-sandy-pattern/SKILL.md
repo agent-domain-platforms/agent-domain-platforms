@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Edit a FreeSewing Sandy skirt pattern
 
-Use `diagnose-scale` to check the 100 × 50 mm reference box in a Sandy SVG. Read `result.status` for the document scale. Check physical output separately. To change waist and waist-to-floor together, use `edit-measurements` for one `sandy-straight-v1` candidate, then regenerate, validate and commit before export.
+Use `diagnose-scale` to check the 100 × 50 mm reference box in a Sandy SVG. Read `result.status` for the document scale. Check physical output separately. To change waist and waist-to-floor together, pass JSON containing just `waist` and `waistToFloor` in mm to `edit-measurements` for one `sandy-straight-v1` candidate, then regenerate, validate and commit before export.
 
 The archived capability card has outdated availability labels for these commands. See the [Alpha 10 corrections](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/79feae671f895e42cacdcd5ae8c8775a80052f5f/docs/availability-alpha10.json) and check the installed CLI version.
 
@@ -17,7 +17,7 @@ For 0.1.0-alpha.5, also consider these workflows.
 
 ## Choose the waist-and-length workflow
 
-Use four numeric body measurements in millimetres: waist 400–1600, hips 400–2000, waistToFloor 900–1200, and waistToHips 100–400. Set seam allowance to 0 or 10 mm, and overlap to 0 or 0.03. Keep the synthetic fixture and any user input unchanged. An omitted finished waistband height uses Sandy’s automatic 40/50 mm selection.
+Initialize a new pattern with four numeric body measurements in millimetres, waist 400–1600, hips 400–2000, waistToFloor 900–1200, and waistToHips 100–400. Set seam allowance to 0 or 10 mm, and overlap to 0 or 0.03. Keep the synthetic fixture and any user input unchanged. An omitted finished waistband height uses Sandy’s automatic 40/50 mm selection.
 
 In the checked Alpha 9 fixture, waist 760 → 800 mm and waistToFloor 1030 → 1160 mm produced a 580 mm nominal skirt. The final skirt stitching arc is 800.001747 mm in geometry JSON and 799.979228 mm in SVG, against an 800 mm waistband attachment. The measurements exclude the cut edge and waistband overlap. The two changes used successive single-field commits.
 

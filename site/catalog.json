@@ -243,12 +243,12 @@
   "workflow_index": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-    "sha256": "926d463d27082a50ffa36043a0eafdb0ece5a8b614be41e7c93c26148d5149ac"
+    "sha256": "e3366b86bc50efdd78aa8fa2644b5ab58437adb8ff6ecd6bf2d9e0eaff01092a"
   },
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "4716780fd430cf712012bc4c3a375503dac864908e3b17d1af9d7803ec281163"
+    "sha256": "35e3f5c2d3b170c704d50a7153068931c4c74b458d5c53134f8f94a82cc8a3aa"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -575,13 +575,13 @@
       },
       "optional_agent_skill": {
         "name": "pdf-product-cards",
-        "reference": "skills-v0.1.6",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/pdf-product-cards/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/pdf-product-cards/SKILL.md",
-        "sha256": "a3b6b9a70445b49b51951d1b47347a49668cc12a881d2e3ffe37797408587619",
+        "reference": "skills-v0.1.7",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/pdf-product-cards/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.7/skills/pdf-product-cards/SKILL.md",
+        "sha256": "4c4b231156a3564ad1c4b43cf320b1131865b789739faa150a68cf6a9789952f",
         "search": "gh skill search product-cards",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.6",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.6 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.7",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms pdf-product-cards@skills-v0.1.7 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -1004,13 +1004,13 @@
       },
       "optional_agent_skill": {
         "name": "wif-weaving",
-        "reference": "skills-v0.1.6",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/wif-weaving/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/wif-weaving/SKILL.md",
-        "sha256": "c69310dfa25573e07f7c8b4c2e3a9ee79a096bb0165dd3e7fbc751011b8ec258",
+        "reference": "skills-v0.1.7",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/wif-weaving/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.7/skills/wif-weaving/SKILL.md",
+        "sha256": "571d2c50de82e4c6c11efc4e603368b4a8c4225344e76d16e032ec1a2b49a429",
         "search": "gh skill search wif",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.6",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.6 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.7",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.7 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -1402,7 +1402,7 @@
           "option": "--protect",
           "experimental": true,
           "intent": "Find an allowed treadle setting that meets my float limit and preserves which yarn is on top at selected crossings.",
-          "requires": "A supported WIF workspace and ref, an operation ID, allowed picks and treadles, a float limit in crossings, and one-based [pick, warp end] pairs.",
+          "requires": "Use the current WIF revision or its candidate, an operation ID, allowed picks and treadles, a float limit and one-based [pick, warp end] pairs.",
           "stop_if": "Stop for duplicate or out-of-range crossings or a search beyond three picks, four treadles per pick, or 64 combinations.",
           "inspect": "Check ok and result.passing. If empty, inspect result.rejected. Otherwise apply the selected edits to result.input_ref and verify before committing.",
           "example": "In a synthetic four-shaft draft, protecting ends 1 through 3 at pick 2 excluded both allowed treadles as protected_crossing_changed."
@@ -1493,13 +1493,13 @@
       },
       "optional_agent_skill": {
         "name": "freesewing-sandy-pattern",
-        "reference": "skills-v0.1.6",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/freesewing-sandy-pattern/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/freesewing-sandy-pattern/SKILL.md",
-        "sha256": "9ebfc0341884664dcbeb06f23d2b6afe7baa26d72f0851e4677f294aef3e9407",
+        "reference": "skills-v0.1.7",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/freesewing-sandy-pattern/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.7/skills/freesewing-sandy-pattern/SKILL.md",
+        "sha256": "d3c9078afa0b2ed4963ed6a9f1d03bc1017b4d97c730dd7a86e9ff77f93066aa",
         "search": "gh skill search sandy",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.6",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.6 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.7",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms freesewing-sandy-pattern@skills-v0.1.7 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -1875,13 +1875,13 @@
       },
       "optional_agent_skill": {
         "name": "ean13-label-editing",
-        "reference": "skills-v0.1.6",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/ean13-label-editing/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/ean13-label-editing/SKILL.md",
-        "sha256": "63f147d45cb484452368f74aaeca02be3c677bc8b1ab9bac5c198fa17288e225",
+        "reference": "skills-v0.1.7",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/ean13-label-editing/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.7/skills/ean13-label-editing/SKILL.md",
+        "sha256": "455f13b0f324c6fb3565422fa68b9878bb1cde48bbbc7e5b455e78c2a78cc06c",
         "search": "gh skill search ean13",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.6",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.6 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.7",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms ean13-label-editing@skills-v0.1.7 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -2219,13 +2219,13 @@
       },
       "optional_agent_skill": {
         "name": "stained-glass-panels",
-        "reference": "skills-v0.1.6",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/stained-glass-panels/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/stained-glass-panels/SKILL.md",
-        "sha256": "be8b4bde8a9e6a0505fc49f95dc9be4171df7571b126136ac33cc4421998f83d",
+        "reference": "skills-v0.1.7",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/stained-glass-panels/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.7/skills/stained-glass-panels/SKILL.md",
+        "sha256": "8ad588a0b15a264b5225271e631e8c88581979f31fc9140348d6d423386101fc",
         "search": "gh skill search stained-glass",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.6",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.6 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.7",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms stained-glass-panels@skills-v0.1.7 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -2577,13 +2577,13 @@
       },
       "optional_agent_skill": {
         "name": "quilt-cutting-list",
-        "reference": "skills-v0.1.6",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/quilt-cutting-list/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/quilt-cutting-list/SKILL.md",
-        "sha256": "b378214f77c9b2a288d83b8cd22d680803f1c412030abf1d849e0965d7545175",
+        "reference": "skills-v0.1.7",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/quilt-cutting-list/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.7/skills/quilt-cutting-list/SKILL.md",
+        "sha256": "a374fccb95219cde5f84fcde373a18d41d313d0cd4aaa1bbb5f5c31b8788b3a8",
         "search": "gh skill search quilt-cutting-list",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.6",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.6 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.7",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms quilt-cutting-list@skills-v0.1.7 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -2931,10 +2931,10 @@
         {
           "command": "propose-grid",
           "experimental": false,
-          "intent": "Resize a rectangular quilt grid around a fixed center panel without changing the number of rows.",
+          "intent": "Propose new column and row counts for a quilt grid around a fixed center panel.",
           "requires": "Use a local store, current revision, size ID, integer columns and rows, and an operation ID for the fixed-panel rectangular grid.",
-          "stop_if": "Stop if the base is stale or damaged, or if the requested row count leaves no centered alternative.",
-          "inspect": "On grid_invalid, read error.alternatives. Use a new operation ID to propose a chosen grid, then validate before selecting or committing.",
+          "stop_if": "Stop on stale or damaged state. If a proposal fails without usable alternatives, review the grid constraints before trying other dimensions.",
+          "inspect": "On grid_invalid, check findings. Centering errors may offer error.alternatives with the requested rows. Propose a choice with a new ID and validate it.",
           "example": "A synthetic 5x4 request offered 4x4 and 6x4. The 6x4 option needs 20 blocks and 36 inches of block fabric."
         },
         {
@@ -3025,13 +3025,13 @@
       },
       "optional_agent_skill": {
         "name": "retime-srt-cuts",
-        "reference": "skills-v0.1.6",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/retime-srt-cuts/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/retime-srt-cuts/SKILL.md",
-        "sha256": "216cbbe6256867887dc858c04b346209b3518839c15d2d99268244d7acde5c7d",
+        "reference": "skills-v0.1.7",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/retime-srt-cuts/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.7/skills/retime-srt-cuts/SKILL.md",
+        "sha256": "378f57cfa854529b055779013b077e7d755264051cd941e343dff65418d6dbc2",
         "search": "gh skill search retime-srt-cuts",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.6",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.6 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.7",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms retime-srt-cuts@skills-v0.1.7 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
@@ -3361,7 +3361,7 @@
           "intent": "Show which Korean and English subtitle cues cross each video cut so I can decide what to keep.",
           "requires": "Local workspace with a candidate or revision from Korean and English UTF-8 SRTs and ordered non-overlapping JSON cuts in source milliseconds.",
           "stop_if": "Stop if the cuts overlap, use the edited timeline, or require moving footage or changing its speed.",
-          "inspect": "Check ok, read result.cut_groups, then collect one keep or drop per result.pending ID. Commit only after validation returns result.valid true.",
+          "inspect": "Check ok and result.cut_groups. For a candidate, decide each result.pending ID and validate before committing. A revision has no pending choices.",
           "example": "Four synthetic cuts leave six distinct cues pending, including English cue 7 in the last cut group."
         },
         {
@@ -3369,7 +3369,7 @@
           "option": "--min-duration-ms",
           "experimental": true,
           "intent": "Flag subtitle cues that the edit shortened to less than half a second so I can review them.",
-          "requires": "Local workspace with a resolved candidate or committed revision and a nonnegative integer threshold in milliseconds.",
+          "requires": "Use a nonnegative integer threshold in ms. For full coverage, choose a resolved candidate or a revision. Cues without output times are skipped.",
           "stop_if": "Stop for a negative or fractional threshold, or choose another tool to flag cues that were already short and stayed the same length.",
           "inspect": "Check ok and result.min_duration_ms, then inspect cue_id and remaining_ms in result.warnings. Use validate separately before committing.",
           "example": "At a 500 ms threshold, the review flagged English cue 2 at 100 ms and skipped Korean cue 3 at exactly 500 ms."
@@ -3452,13 +3452,13 @@
       },
       "optional_agent_skill": {
         "name": "mvr-dmx-patch",
-        "reference": "skills-v0.1.6",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.6/skills/mvr-dmx-patch/SKILL.md",
-        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.6/skills/mvr-dmx-patch/SKILL.md",
-        "sha256": "abfbeb7e34501a15a408abecee926bdfec58cd5c226fd2c6a144e03902e7a28f",
+        "reference": "skills-v0.1.7",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.7/skills/mvr-dmx-patch/SKILL.md",
+        "raw_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/skills-v0.1.7/skills/mvr-dmx-patch/SKILL.md",
+        "sha256": "21fc458363660cabc7df8b6392bd41b19d4490c22ed4fc27f985dd0646141895",
         "search": "gh skill search mvr-dmx-patch",
-        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.6",
-        "install": "gh skill install agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.6 --agent codex --scope project"
+        "preview": "gh skill preview agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.7",
+        "install": "gh skill install agent-domain-platforms/agent-domain-platforms mvr-dmx-patch@skills-v0.1.7 --agent codex --scope project"
       },
       "discovery": {
         "search_argv": [
