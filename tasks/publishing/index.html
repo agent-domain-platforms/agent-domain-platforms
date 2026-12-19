@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reflow a catalog table or edit two A4 product cards with Typst | Agent Domain Platforms</title>
+<title>Reflow a catalog table or edit two A4 product cards with Typst | publishing-pdf | Agent Domain Platforms</title>
 <meta name="description" content="Experimental alpha. Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/">
 <link rel="stylesheet" href="../../site.css">
@@ -24,7 +24,11 @@
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "USD"
-  }
+  },
+  "alternateName": [
+    "publishing-pdf",
+    "adp-publishing"
+  ]
 }
 </script>
 </head>
@@ -150,7 +154,7 @@ adp-publishing capabilities
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/examples/slot-swap-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/publishing.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.4 wheel and completed one supplied synthetic task. It independently checked approved image pixels, card placement, and measured ink within all ten final text fields. The earlier alpha.3 trial remains partial because description ink crossed a field boundary. These trials measure execution with a supplied package. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha4-consumer-results.md">Alpha.4 results and PDF</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#publishing-accepted-output-failed-the-strict-boundary-condition">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/publishing-pdf">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/publishing-pdf/blob/9bf5fb2246b72c1d888bea3a8bf3e73d0ce6a0d7/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/publishing-pdf">publishing-pdf source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/publishing-pdf/blob/9bf5fb2246b72c1d888bea3a8bf3e73d0ce6a0d7/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/typst-publishing/">Typst product-card PDF workflow</a></p><p>Reads slot-swap-task.json and compares catalog.pdf with the second page of publication.pdf after Typst inserts the committed cards. CSV snapshot comparison, table row moves and multi-page catalog insertion are outside this fixed two-card example.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>

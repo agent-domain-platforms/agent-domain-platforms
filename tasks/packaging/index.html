@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inspect EAN-13 quiet zones and generate two approved SKU labels | Agent Domain Platforms</title>
+<title>Inspect EAN-13 quiet zones and generate two approved SKU labels | packaging-labels | Agent Domain Platforms</title>
 <meta name="description" content="Experimental alpha. Edit an approved SVG label and verify the rendered PDF. Decode EAN-13, measure barcode quiet zones and check the copy and barcode for two separate SKU variants.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/">
 <link rel="stylesheet" href="../../site.css">
@@ -24,7 +24,11 @@
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "USD"
-  }
+  },
+  "alternateName": [
+    "packaging-labels",
+    "adp-packaging"
+  ]
 }
 </script>
 </head>
@@ -127,7 +131,7 @@ adp-packaging describe
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/consumer/task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/packaging.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic label task. Independent PDF inspection confirmed that the final Helvetica copy fit at the required anchor, unrelated artwork was preserved, and the rendered EAN-13 decoded as expected. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/packaging-labels">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/packaging-labels/blob/0aada80380744460bcc20d1e0f2ee0248950ffa5/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/packaging-labels">packaging-labels source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/packaging-labels/blob/0aada80380744460bcc20d1e0f2ee0248950ffa5/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/pymupdf-zxing-label/">PyMuPDF and ZXing label readback</a></p><p>Reads the sample SVG and ApprovalSpec from the checkout, then checks that the EAN-13 decoded from the exported PDF matches the approval. Use separate commands for font size comparisons and duplicate EAN-13 checks. This script cannot assess physical print quality.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>

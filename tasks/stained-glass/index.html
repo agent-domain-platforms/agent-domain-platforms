@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inspect vector PDF paths and split rectangular stained-glass pieces | Agent Domain Platforms</title>
+<title>Inspect vector PDF paths and split rectangular stained-glass pieces | stained-glass-design | Agent Domain Platforms</title>
 <meta name="description" content="Experimental alpha. Check a stained glass panel in millimetres, split rectangular pieces and verify SVG and DXF exports. Inspect straight paths, open ends and scale in vector PDF patterns.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/">
 <link rel="stylesheet" href="../../site.css">
@@ -24,7 +24,11 @@
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "USD"
-  }
+  },
+  "alternateName": [
+    "stained-glass-design",
+    "adp-stained-glass"
+  ]
 }
 </script>
 </head>
@@ -129,9 +133,9 @@ adp-stained-glass capabilities
 </code></pre>
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/material-recovery-task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/stained-glass.md">Platform overview</a></p>
 <h2>Verification and historical consumer evidence</h2>
-<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha5.md">Targeted alpha.5 verification</a> separates source tests, exact archives, old-state compatibility and public availability. The optional <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/stained-glass-panels/SKILL.md">skills-v0.1.1 guide</a> selects this same glass 0.1.0a4 archive and includes the cut-guide workflow. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-skills-v011.md">Skill route verification</a> checks preview, installation and the runnable guide. The older alpha.3 archive and skills-v0.1.0 do not provide cut guides. The ezdxf integration retains its alpha.3 installation and evidence for ordinary DXF design exports.</p>
+<p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha5.md">Targeted alpha.5 verification</a> separates source tests, exact archives, old-state compatibility and public availability. The optional <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.1/skills/stained-glass-panels/SKILL.md">skills-v0.1.1 guide</a> selects the earlier glass 0.1.0a4 archive and includes the cut-guide workflow. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-skills-v011.md">Skill route verification</a> checks preview, installation and the runnable guide. The older alpha.3 archive and skills-v0.1.0 do not provide cut guides. The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/integrations/ezdxf-stained-glass.md">ezdxf integration</a> uses 0.1.0a6 for new runs. Its recorded 0.1.0a5 and 0.1.0a3 runs check ordinary DXF exports.</p>
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic panel task. Independent SVG and DXF parsing confirmed seam location, piece identities, tiling, and per-material areas. An exact export replay also recovered a deleted SVG. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/stained-glass-design">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/stained-glass-design/blob/e44dde4476656de0ca60feb14f42f7eb31989ffc/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/stained-glass-design">stained-glass-design source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/stained-glass-design/blob/e44dde4476656de0ca60feb14f42f7eb31989ffc/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/ezdxf-stained-glass/">ezdxf stained-glass readback</a></p><p>Reads the exported DXF with ezdxf and checks both piece outlines and their shared seam in millimetres after reassigning glass. This recipe covers two rectangles and leaves seam-range, three-strip SVG guides, CAD round trips and physical cutting untested.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>
