@@ -105,6 +105,26 @@ The first command reports the reference only. With a file, `match` (exit 0) mean
 
 Without a checkout, compare the SHA-256 of the original file with `skill_sha256` in the [selection index](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json). Look up the same domain in the [catalog](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json). If the hashes differ, review `optional_agent_skill.raw_url` and check the input limits before choosing a version. The Skill tag and package version identify different artifacts.
 
+### When a listing shows only an installer digest
+
+Use the Skill name or domain from the [selection index](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json). Compare the displayed SHA-256 with `installer_sha256` for a Python wheel or npm archive. Use `skill_sha256` only for the original guide. A missing directory page can still be resolved by looking up `skill_name` and following `skill_url`.
+
+From a trusted current checkout, replace the final argument with the 64 hexadecimal characters shown in the listing.
+
+```sh
+python -I -B tools/check_skill.py wif-weaving --installer-sha256 DISPLAYED_SHA256
+```
+
+| Result | Exit | Next step |
+| --- | ---: | --- |
+| `installer_current` | 0 | Check the actual download against `installer.sha256` and run the package version check before using it. |
+| `installer_historical` | 1 | Review `observed_release` and `observed_package_version`. Use `setup` for the current instructions. |
+| `installer_other_domain` | 1 | Confirm the intended package before choosing a file. |
+| `installer_unknown` | 1 | Stop and check the publisher's release information. The local history may be incomplete. |
+| `invalid_input` or `reference_unavailable` | 2 | Check the digest format and the selected domain or Skill name. |
+
+The optional `sha256:` prefix is accepted. The checker reads the local catalog without fetching files or running a Skill. A displayed checksum cannot prove the contents of a downloaded file. The [archive history](../docs/installer-history.json) covers the wheels and npm packages in Alpha 1 through Alpha 9. Source tarballs are outside this comparison.
+
 ## Search without a project name
 
 Try a small set of task words. A repository search can find a tool even if its Skill is missing from GitHub code search. Pass the words as separate arguments to GitHub CLI. The `agent-skills` topic narrows the results to repositories that advertise Skills. Remove it to compare a broader set of tools.

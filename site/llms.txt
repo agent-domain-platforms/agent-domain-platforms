@@ -44,6 +44,7 @@
 ## Find a repository by task
 
 Before using a cached Skill, compare the original SKILL.md bytes to skill_sha256 in selection.json. Open optional_agent_skill.raw_url in catalog.json if they differ.
+For a listing that shows a wheel or npm archive digest, compare installer_sha256 instead. [Check a directory listing](https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/#check-a-skill-from-a-directory).
 
 Try separate keywords when Skill search misses a guide. Check the repository and its supported inputs.
 - publishing: `gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog`

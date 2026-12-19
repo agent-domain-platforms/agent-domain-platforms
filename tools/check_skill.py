@@ -1,4 +1,4 @@
-"""Compare an untrusted SKILL.md with a trusted local catalog, without loading the Skill."""
+"""Compare a guide or a displayed installer digest with a trusted local catalog offline."""
 import argparse
 import hashlib
 import json
@@ -10,16 +10,74 @@ ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 1024 * 1024
 
 
-def reference(domain):
+def validate_history(history, tasks):
+    """Allow only distinct archived installers belonging to a catalog package."""
+    available = {t["domain"]: t for t in tasks}
+    seen = {t["first_check"]["release_install"]["sha256"] for t in tasks}
+    if not isinstance(history, list) or not history or len(seen) != len(tasks):
+        raise ValueError("Invalid installer list")
+    for item in history:
+        if not isinstance(item, dict) or set(item) != {
+                "domain", "tag", "filename", "sha256", "package_version"}:
+            raise ValueError("Unexpected installer record")
+        if not all(isinstance(v, str) for v in item.values()):
+            raise ValueError("Expected string fields")
+        task = available.get(item["domain"])
+        version, digest = item["package_version"], item["sha256"]
+        if (task is None or not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+", item["tag"])
+                or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:a|-alpha\.)[0-9]+", version)
+                or not re.fullmatch("[a-f0-9]{64}", digest) or digest in seen):
+            raise ValueError("Invalid or duplicate archived installer")
+        name = task["name"]
+        expected = (f"{name}-{version}.tgz" if item["domain"] == "garment"
+                    else f"{name.replace('-', '_')}-{version}-py3-none-any.whl")
+        if item["filename"] != expected or item["tag"] == task["first_check"]["release_tag"]:
+            raise ValueError("Archived installer does not match its package")
+        seen.add(digest)
+
+
+def compare_installer(task, supplied, history, tasks=()):
+    """Classify a digest from a listing. A match says nothing about downloaded bytes."""
+    value = supplied.lower().removeprefix("sha256:")
+    if not re.fullmatch("[a-f0-9]{64}", value):
+        return {"status": "invalid_input"}
+    if value == task["first_check"]["release_install"]["sha256"]:
+        return {"status": "installer_current"}
+    if any(t["first_check"]["release_install"]["sha256"] == value for t in tasks):
+        return {"status": "installer_other_domain"}
+    for row in history:
+        if row["sha256"] == value:
+            if row["domain"] != task["domain"]:
+                return {"status": "installer_other_domain"}
+            return {"status": "installer_historical", "observed_release": row["tag"],
+                    "observed_package_version": row["package_version"]}
+    return {"status": "installer_unknown"}
+
+
+def lookup(identifier, catalog):
+    task, = (row for row in catalog["tasks"]
+             if identifier in (row["domain"], row["optional_agent_skill"]["name"]))
+    return task
+
+
+def describe(task):
     """Only the fixed project catalog supplies expected hashes and locations."""
-    rows = json.loads((ROOT / "site/catalog.json").read_bytes())["tasks"]
-    task, = (row for row in rows if row["domain"] == domain)
     skill = task["optional_agent_skill"]
-    if not re.fullmatch(r"[a-f0-9]{64}", skill["sha256"]):
-        raise ValueError("Missing digest")
-    return {"domain": domain, "package_version": task["version"], "name": skill["name"],
+    check = task["first_check"]
+    installer = check["release_install"]
+    if (check["version_check"]["expected"] != task["version"]
+            or check["setup_url"] != task["readme_url"]
+            or not all(re.fullmatch(r"[a-f0-9]{64}", item["sha256"]) for item in (skill, installer))):
+        raise ValueError("Invalid catalog reference")
+    return {"domain": task["domain"], "package_version": task["version"], "name": skill["name"],
             "reference": skill["reference"], "sha256": skill["sha256"],
-            "source": skill["raw_url"], "guide": task["url"]}
+            "source": skill["raw_url"], "guide": task["url"], "setup": task["readme_url"],
+            "release_tag": check["release_tag"], "version_check": check["version_check"],
+            "installer": {k: installer[k] for k in ("filename", "sha256", "url", "size_bytes")}}
+
+
+def reference(domain):
+    return describe(lookup(domain, json.loads((ROOT / "site/catalog.json").read_bytes())))
 
 
 def compare(stream, expected):
@@ -32,11 +90,21 @@ def compare(stream, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("domain", help="Domain key in the checkout's site/catalog.json")
-    parser.add_argument("--file", help="Raw SKILL.md, or - for stdin. Omit to inspect the reference.")
+    parser.add_argument("domain", help="Exact domain key or Skill name from this checkout")
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--file", help="Raw SKILL.md, or - for stdin. Omit to inspect the reference.")
+    inputs.add_argument("--installer-sha256", help="SHA-256 shown for the wheel or npm archive")
     args = parser.parse_args()
     try:
-        result = reference(args.domain)
+        catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
+        task = lookup(args.domain, catalog)
+        result = describe(task)
+        if args.installer_sha256 is not None:
+            history = catalog["skill_check"]["installer_history"]
+            validate_history(history, catalog["tasks"])
+            outcome = compare_installer(task, args.installer_sha256, history, catalog["tasks"])
+            print(json.dumps({**result, **outcome}))
+            return {"installer_current": 0, "invalid_input": 2}.get(outcome["status"], 1)
     except (ValueError, KeyError, TypeError, OSError):
         print('{"status":"reference_unavailable"}')
         return 2

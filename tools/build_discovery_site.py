@@ -16,6 +16,7 @@ from markdown import Markdown
 from markdown.treeprocessors import Treeprocessor
 
 import check_commands
+import check_skill
 import first_checks
 import observed_checks
 import selection_guide
@@ -85,7 +86,10 @@ def render_guide(source):
     title, body = (ROOT / source).read_text(encoding="utf-8-sig").split("\n", 1)
     if not title.startswith("# "):
         raise ValueError(f"{source} must start with a level-one heading")
-    renderer = Markdown(extensions=["fenced_code", "tables"])
+    extensions = ["fenced_code", "tables"]
+    if source == Path("docs/discovery.md"):
+        extensions.append("toc")  # Stable anchors for discovery links in llms.txt.
+    renderer = Markdown(extensions=extensions)
     renderer.treeprocessors.register(RepositoryLinks(source), "repository_links", 5)
     return title[2:].strip(), renderer.convert(body)
 
@@ -520,6 +524,8 @@ def write_home(entries):
     selection["workflow_index"] = workflow_link()
     for profile, entry in zip(selection["profiles"], entries, strict=True):
         profile["workflow_commands"] = [workflow_routes.label(w) for w in entry["workflows"]]
+        profile["skill_name"] = entry["optional_agent_skill"]["name"]
+        profile["installer_sha256"] = entry["first_check"]["release_install"]["sha256"]
     write("selection.json", json_text(selection) + "\n")
     profiles = {row["domain"]: row for row in selection["profiles"]}
     description = (
@@ -670,6 +676,8 @@ def command_index(index):
 
 
 def write_indexes(index, entries, integrations):
+    history = json.loads((ROOT / "docs/installer-history.json").read_bytes())
+    check_skill.validate_history(history, entries)
     # Only previously generated task data can be included. Hashing the catalog
     # itself here would create a circular dependency.
     copies = {
@@ -696,7 +704,11 @@ def write_indexes(index, entries, integrations):
             "script": github_file("tools/check_skill.py"),
             "sha256": hashlib.sha256((ROOT / "tools/check_skill.py").read_bytes()).hexdigest(),
             "guide": github_file("docs/discovery.md") + "#check-a-skill-from-a-directory",
-            "scope": "Offline byte comparison against a trusted checkout. No installation or upload.",
+            "scope": "Compare raw Skill bytes or the SHA-256 displayed for a wheel or npm archive "
+                     "against a trusted checkout. Installer references do not verify downloaded files.",
+            "installer_history": history,
+            "installer_argv_template": ["python", "-I", "-B", "tools/check_skill.py",
+                                        "{domain_or_skill}", "--installer-sha256", "{sha256}"],
         },
         "repository_catalog": RAW_SITE + "catalog.json",
         "workflow_index": workflow_link(),
@@ -756,6 +768,8 @@ def write_indexes(index, entries, integrations):
         "",
         "Before using a cached Skill, compare the original SKILL.md bytes to skill_sha256 in selection.json. "
         "Open optional_agent_skill.raw_url in catalog.json if they differ.",
+        "For a listing that shows a wheel or npm archive digest, compare installer_sha256 instead. "
+        f"[Check a directory listing]({BASE}discovery/#check-a-skill-from-a-directory).",
         "",
         "Try separate keywords when Skill search misses a guide. Check the repository and its supported inputs.",
         *(f"- {entry['domain']}: `{' '.join(entry['discovery']['search_argv'])}`" for entry in entries),

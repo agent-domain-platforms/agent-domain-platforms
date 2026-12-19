@@ -1,0 +1,212 @@
+[
+  {
+    "domain": "garment",
+    "package_version": "0.1.0-alpha.1",
+    "tag": "v0.1.0-alpha.1",
+    "filename": "agent-domain-garment-0.1.0-alpha.1.tgz",
+    "sha256": "5c8051ed5e5c0d4ea6a9f3c5e2a126735de385eb2dfdbe700981b4439a7dd3cb"
+  },
+  {
+    "domain": "garment",
+    "package_version": "0.1.0-alpha.2",
+    "tag": "v0.1.0-alpha.2",
+    "filename": "agent-domain-garment-0.1.0-alpha.2.tgz",
+    "sha256": "3dacba3074842d45ac03768aadf0b3d23eb1b20d8c3771847a9b86edcec75490"
+  },
+  {
+    "domain": "garment",
+    "package_version": "0.1.0-alpha.3",
+    "tag": "v0.1.0-alpha.3",
+    "filename": "agent-domain-garment-0.1.0-alpha.3.tgz",
+    "sha256": "0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630"
+  },
+  {
+    "domain": "garment",
+    "package_version": "0.1.0-alpha.4",
+    "tag": "v0.1.0-alpha.9",
+    "filename": "agent-domain-garment-0.1.0-alpha.4.tgz",
+    "sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd"
+  },
+  {
+    "domain": "lighting",
+    "package_version": "0.1.0a1",
+    "tag": "v0.1.0-alpha.7",
+    "filename": "agent_domain_lighting-0.1.0a1-py3-none-any.whl",
+    "sha256": "0dc411d502a5154e187ceff0ad0f75ce02b5908c5762f5c0fd9460550fdd241c"
+  },
+  {
+    "domain": "lighting",
+    "package_version": "0.1.0a2",
+    "tag": "v0.1.0-alpha.9",
+    "filename": "agent_domain_lighting-0.1.0a2-py3-none-any.whl",
+    "sha256": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0"
+  },
+  {
+    "domain": "packaging",
+    "package_version": "0.1.0a1",
+    "tag": "v0.1.0-alpha.1",
+    "filename": "agent_domain_packaging-0.1.0a1-py3-none-any.whl",
+    "sha256": "df32729ed89e273576359635fede7ce463bd1d2418aa31d55a5d4ce7949006af"
+  },
+  {
+    "domain": "packaging",
+    "package_version": "0.1.0a2",
+    "tag": "v0.1.0-alpha.2",
+    "filename": "agent_domain_packaging-0.1.0a2-py3-none-any.whl",
+    "sha256": "021d1793944cf931473f5312c93b5863a9d5f16244234ec6b1e6aa7136d1d030"
+  },
+  {
+    "domain": "packaging",
+    "package_version": "0.1.0a3",
+    "tag": "v0.1.0-alpha.3",
+    "filename": "agent_domain_packaging-0.1.0a3-py3-none-any.whl",
+    "sha256": "c06c02e5081863d0fa012e6699a87fc69bbffcd65da59c43295b25a8002fb82e"
+  },
+  {
+    "domain": "packaging",
+    "package_version": "0.1.0a4",
+    "tag": "v0.1.0-alpha.9",
+    "filename": "agent_domain_packaging-0.1.0a4-py3-none-any.whl",
+    "sha256": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478"
+  },
+  {
+    "domain": "publishing",
+    "package_version": "0.1.0a1",
+    "tag": "v0.1.0-alpha.1",
+    "filename": "agent_domain_publishing-0.1.0a1-py3-none-any.whl",
+    "sha256": "e1f8038d5d86ba77d7b21d572c24a0b92a84f0ac7a8d91ff9b8b461457a21091"
+  },
+  {
+    "domain": "publishing",
+    "package_version": "0.1.0a2",
+    "tag": "v0.1.0-alpha.2",
+    "filename": "agent_domain_publishing-0.1.0a2-py3-none-any.whl",
+    "sha256": "bc7cbb91f87fac594b4cc4b7041854bf4c8d251e36569afb7be1bccf5ba1ae30"
+  },
+  {
+    "domain": "publishing",
+    "package_version": "0.1.0a3",
+    "tag": "v0.1.0-alpha.3",
+    "filename": "agent_domain_publishing-0.1.0a3-py3-none-any.whl",
+    "sha256": "52786f37849d1ccb5d13e4272f923b8873e83232b70de93140e3a1fc18747e45"
+  },
+  {
+    "domain": "publishing",
+    "package_version": "0.1.0a4",
+    "tag": "v0.1.0-alpha.4",
+    "filename": "agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+    "sha256": "d7c2acc04df9cc1d4d6507adbdfc15a69837a2bfc221efa2f51d9a74b23cb517"
+  },
+  {
+    "domain": "publishing",
+    "package_version": "0.1.0a5",
+    "tag": "v0.1.0-alpha.9",
+    "filename": "agent_domain_publishing-0.1.0a5-py3-none-any.whl",
+    "sha256": "48f914fb0d67d93d9eedfe63fb5c0ea46a5f606903220bda1ccf2975b7fa332f"
+  },
+  {
+    "domain": "quilting",
+    "package_version": "0.1.0a1",
+    "tag": "v0.1.0-alpha.7",
+    "filename": "agent_domain_quilting-0.1.0a1-py3-none-any.whl",
+    "sha256": "ef5b052b5405351eeb7905fcb3085aecff3d122150b336e522eb0390d16a0147"
+  },
+  {
+    "domain": "quilting",
+    "package_version": "0.1.0a2",
+    "tag": "v0.1.0-alpha.9",
+    "filename": "agent_domain_quilting-0.1.0a2-py3-none-any.whl",
+    "sha256": "13b0c245efa68dc8ccd653b3643526290b64f438c38af7f3261696aafd8472ad"
+  },
+  {
+    "domain": "stained-glass",
+    "package_version": "0.1.0a1",
+    "tag": "v0.1.0-alpha.1",
+    "filename": "agent_domain_stained_glass-0.1.0a1-py3-none-any.whl",
+    "sha256": "fe4f99af1503e063fe3525d416da99f37dd9466875ebfdb7eed5a841111968af"
+  },
+  {
+    "domain": "stained-glass",
+    "package_version": "0.1.0a2",
+    "tag": "v0.1.0-alpha.2",
+    "filename": "agent_domain_stained_glass-0.1.0a2-py3-none-any.whl",
+    "sha256": "7c8be695db52665a9916207be0187e380e638dea56391ca3082b5bfc28c32e39"
+  },
+  {
+    "domain": "stained-glass",
+    "package_version": "0.1.0a3",
+    "tag": "v0.1.0-alpha.3",
+    "filename": "agent_domain_stained_glass-0.1.0a3-py3-none-any.whl",
+    "sha256": "0f40cf18b8ad4cbfb23ef98e793c1a9499dba61955502fc02609b74d37daaa73"
+  },
+  {
+    "domain": "stained-glass",
+    "package_version": "0.1.0a4",
+    "tag": "v0.1.0-alpha.5",
+    "filename": "agent_domain_stained_glass-0.1.0a4-py3-none-any.whl",
+    "sha256": "6301d84664eb999dc47c11d0fb87de25cc53589044f175f6d89f5f20866fa0f0"
+  },
+  {
+    "domain": "stained-glass",
+    "package_version": "0.1.0a5",
+    "tag": "v0.1.0-alpha.9",
+    "filename": "agent_domain_stained_glass-0.1.0a5-py3-none-any.whl",
+    "sha256": "0fd5d700a181850cebec62444ec64e83c804634e857a3e81f4f08ed0a7f916a6"
+  },
+  {
+    "domain": "subtitles",
+    "package_version": "0.1.0a1",
+    "tag": "v0.1.0-alpha.7",
+    "filename": "agent_domain_subtitles-0.1.0a1-py3-none-any.whl",
+    "sha256": "c50adb5a3bd04e8921efeb6ac6c8ac03b34c1385e240898ef1be799dc5499f68"
+  },
+  {
+    "domain": "subtitles",
+    "package_version": "0.1.0a2",
+    "tag": "v0.1.0-alpha.8",
+    "filename": "agent_domain_subtitles-0.1.0a2-py3-none-any.whl",
+    "sha256": "6881169c7aa6343ff35c33013c71ba770346d99eb7323ce6c0010cf2eb29ab89"
+  },
+  {
+    "domain": "subtitles",
+    "package_version": "0.1.0a3",
+    "tag": "v0.1.0-alpha.9",
+    "filename": "agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
+    "sha256": "83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82"
+  },
+  {
+    "domain": "weaving",
+    "package_version": "0.1.0a1",
+    "tag": "v0.1.0-alpha.1",
+    "filename": "agent_domain_weaving-0.1.0a1-py3-none-any.whl",
+    "sha256": "51972eadac963a1887ae83242f18f4c846c6d6b15a7e3b1a731a96580923094e"
+  },
+  {
+    "domain": "weaving",
+    "package_version": "0.1.0a2",
+    "tag": "v0.1.0-alpha.2",
+    "filename": "agent_domain_weaving-0.1.0a2-py3-none-any.whl",
+    "sha256": "4ceaf716bfd107658a8fc0fcf19a0056912d7c0b0b3501f9589ae8a7f283c01b"
+  },
+  {
+    "domain": "weaving",
+    "package_version": "0.1.0a3",
+    "tag": "v0.1.0-alpha.3",
+    "filename": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
+    "sha256": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a"
+  },
+  {
+    "domain": "weaving",
+    "package_version": "0.1.0a4",
+    "tag": "v0.1.0-alpha.6",
+    "filename": "agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+    "sha256": "5b44644c0f97f2c3e21b5dc12bbe8ab5091ee0cee081cc6ea46e53792e6b337f"
+  },
+  {
+    "domain": "weaving",
+    "package_version": "0.1.0a5",
+    "tag": "v0.1.0-alpha.9",
+    "filename": "agent_domain_weaving-0.1.0a5-py3-none-any.whl",
+    "sha256": "8058f94734e3677826a9e33c775d6eafc1549961d27d11f355ceccb5c0fd86a0"
+  }
+]
