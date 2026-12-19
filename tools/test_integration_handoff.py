@@ -41,6 +41,27 @@ class IntegrationHandoff(unittest.TestCase):
         cls.catalog = json.loads((SITE / "catalog.json").read_bytes())
         cls.tasks = cls.catalog["tasks"]
 
+    def test_public_guides_resolve_aliases_and_offline_evidence(self):
+        for task in self.tasks:
+            with self.subTest(domain=task["domain"]):
+                source = task["source_distribution"]["url"]
+                alias = source.rsplit("/", 1)[-1]
+                guide = Page(task["integration_example"]["url"])
+                self.assertIn(source, guide.links)
+                self.assertIn(alias, "".join(guide.text))
+                self.assertIn(alias, "".join(Page(task["url"]).text))
+                self.assertIn(task["cli"], "".join(guide.text))
+                self.assertIn(task["url"], guide.links)
+                self.assertIn(task["worked_example"]["evidence_url"], guide.links)
+                for note in task["additional_checks"]:
+                    self.assertIn(note["url"], guide.links)
+                    self.assertIn(note["evidence_url"], guide.links)
+                    path = note["evidence_url"].removeprefix(site.BASE)
+                    self.assertTrue(json.loads((SITE / path).read_bytes()))
+                for other in self.tasks:
+                    if other["domain"] != task["domain"]:
+                        self.assertNotIn(other["worked_example"]["evidence_url"], guide.links)
+
     def test_integration_and_example_pages_link_to_their_own_workflows(self):
         for task in self.tasks:
             intake = task["first_check"]
@@ -53,6 +74,17 @@ class IntegrationHandoff(unittest.TestCase):
                                         intake["setup_url"], task["url"] + "#your-files"):
                         self.assertIn(destination, page.links)
                     self.assertIn(task["version"], "".join(page.text))
+
+    def test_saved_results_and_installation_versions_are_distinct(self):
+        for domain, slug in [("weaving", "preserve-wif"), ("quilting", "fixed-center-panel")]:
+            record = json.loads((SITE / "tasks" / domain / slug / "verification.json").read_bytes())
+            guide = Page(f"{site.BASE}tasks/{domain}/{slug}/")
+            self.assertIn("Recorded package " + record["version"], "".join(guide.text))
+        glass = Page(site.BASE + "tasks/stained-glass/")
+        self.assertNotIn("retains its alpha.3 installation", "".join(glass.text))
+        table = Page(site.BASE + "tasks/publishing/csv-to-pdf/")
+        self.assertTrue(any(link.endswith("packages/publishing/README.md#plan-edits-from-two-csv-snapshots")
+                            for link in table.links))
 
     def test_script_scope_matches_live_recipes(self):
         index = json.loads((SITE / "workflows.json").read_bytes())

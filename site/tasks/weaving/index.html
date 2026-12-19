@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edit four- or eight-shaft WIF drafts and search for shorter floats | Agent Domain Platforms</title>
+<title>Edit four- or eight-shaft WIF drafts and search for shorter floats | weaving-wif | Agent Domain Platforms</title>
 <meta name="description" content="Experimental alpha. Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/">
 <link rel="stylesheet" href="../../site.css">
@@ -24,7 +24,11 @@
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "USD"
-  }
+  },
+  "alternateName": [
+    "weaving-wif",
+    "adp-weaving"
+  ]
 }
 </script>
 </head>
@@ -144,7 +148,7 @@ adp-weaving capabilities
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic draft task. An independent parser confirmed the drawdown and repeating floats, and a byte comparison confirmed that only the requested numeric values changed. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
 <h2>Complete colors without a default</h2>
 <p>The current package accepts an omitted <code>WARP.Color</code> or <code>WEFT.Color</code> only when every corresponding end or pick has a valid explicit palette entry. It validates any supplied default and rejects an incomplete list without a default. It does not invent colors, add headers or loosen the four-shaft structural profile. Saved failed alpha3 requests replay their original failure; use a new operation ID for a new attempt after upgrading. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/verification-alpha6.md">Targeted archive and compatibility verification</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/weaving-wif">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/weaving-wif/blob/67055bf986b59d257891534d2637c350d38fb3ec/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/weaving-wif">weaving-wif source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/weaving-wif/blob/67055bf986b59d257891534d2637c350d38fb3ec/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/wif-interoperability/">WIF interoperability example</a></p><p>Reads the bundled four-shaft WIF, stages it for Weave Generator, and checks that both tools produce the same drawdown after editing. Weave Generator may discard metadata when resaving. Use compare-edits for preservation checks and search --protect for protected crossings.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>

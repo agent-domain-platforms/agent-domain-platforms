@@ -312,7 +312,7 @@ def task_entry(platform, title, url, skill):
     return entry
 
 
-def catalog_csv_example(package_links):
+def catalog_csv_example(package_links, setup_url):
     """Keep the table import distinct from the two fixed product cards."""
     folder = Path("examples/decisions/publishing/table-csv")
     path = "tasks/publishing/csv-to-pdf/"
@@ -351,9 +351,13 @@ def catalog_csv_example(package_links):
         editions.append({"url": url + filename, "sha256": digest})
     write(path + "verification.json", proof)
     content = f"""<article class="measurement">
-<p class="eyebrow">Alpha 9 · catalog-table-a4@1 · Synthetic data</p>
+<p class="eyebrow">Alpha 9 · Direct row edit · catalog-table-a4@1 · Synthetic data</p>
 <h1>{title}</h1>
 {package_links}
+<p>Comparing two price lists? <a href="{escape(setup_url)}#plan-edits-from-two-csv-snapshots">Plan edits
+from two snapshots with Alpha 10</a>. Both lists must have the same unique IDs in the same order.
+Check the proposed price cell before applying it. The saved PDFs below show a separate
+single-file import followed by a direct row edit.</p>
 <p>Keep row IDs and prices as strings. The converter prepares an input request.
 The publishing CLI renders and checks the PDF.</p>
 <table><caption>Input from <a href="{sample}">sample.csv</a></caption>
@@ -395,6 +399,13 @@ def package_navigation(name, intake, task_path):
     )
 
 
+def distribution_name(task):
+    source = task["source_distribution"]
+    if source.get("kind") == "monorepo":
+        return task["name"]
+    return source["url"].rstrip("/").rsplit("/", 1)[-1]
+
+
 def write_task(platform, skill_ref, routes, scope):
     domain = platform["domain"]
     title, body = task_guide(domain)
@@ -415,7 +426,7 @@ def write_task(platform, skill_ref, routes, scope):
     package_links = package_navigation(platform["name"], intake, "../")
     notes = observed_checks.build_notes(domain, BASE, render_guide, page, write, package_links)
     if domain == "publishing":
-        table = catalog_csv_example(package_links)
+        table = catalog_csv_example(package_links, intake["setup_url"])
         notes.append(table)
         intake["table_csv"] = {"guide": table["url"], **table["prepare"]}
     links = "".join(f'<li><a href="{escape(n["url"])}">{escape(n["title"])}</a></li>' for n in notes)
@@ -470,9 +481,11 @@ def write_task(platform, skill_ref, routes, scope):
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
     }
     distribution = platform["source_distribution"]
+    alias = distribution_name(platform)
+    app["alternateName"] = list(dict.fromkeys((alias, platform["cli"])))
     source_section = (
         '<section><h2>Domain source repository</h2>'
-        f'<p><a href="{escape(distribution["url"])}">Released source, tests and examples</a>'
+        f'<p><a href="{escape(distribution["url"])}">{escape(alias)} source, tests and examples</a>'
         f' · <a href="{escape(distribution["manifest_url"])}">Pinned source manifest</a></p>'
         '<p>This generated distribution contains this domain’s released package. '
         'Its original package name, version and release archives are unchanged. '
@@ -508,7 +521,7 @@ def write_task(platform, skill_ref, routes, scope):
         'Use a synthetic example and omit private data. Agents need user permission before posting.</p>'
     )
     content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
-    write(f"tasks/{domain}/index.html", page(f"{title} | {NAME}", app["description"], url, content, "../../", app))
+    write(f"tasks/{domain}/index.html", page(f"{title} | {alias} | {NAME}", app["description"], url, content, "../../", app))
     return {**entry, "worked_example": example,
             "first_check": intake, "additional_checks": notes, "workflows": routes,
             "repository_guide": github_file(f"docs/tasks/{domain}.md")}
@@ -557,6 +570,26 @@ def write_home(entries):
     write("index.html", page(NAME, description, BASE, body, "./"))
 
 
+def related_checks(task):
+    """Link to the recorded task results independently of the integration recipe."""
+    example = task["worked_example"]
+    items = "".join(
+        f'<li><a href="{escape(note["url"])}">{escape(note["title"])}</a> '
+        f'· <a href="{escape(note["evidence_url"])}">Verification JSON</a></li>'
+        for note in task["additional_checks"]
+    )
+    return (
+        '<section id="checks"><h2>Related checks you can read without installing</h2>'
+        f'<p><a href="{escape(task["url"])}">{escape(task["title"])}</a> with '
+        f'<code>{escape(task["cli"])}</code> · '
+        f'<a href="{escape(task["source_distribution"]["url"])}">{escape(distribution_name(task))}</a></p>'
+        '<p>These examples have their own inputs and recorded versions. '
+        'The integration script above checks only the scope described in its guide.</p>'
+        f'<ul><li><a href="{escape(task["url"])}#example">{escape(example["question"])}</a> '
+        f'· <a href="{escape(example["evidence_url"])}">Sample result JSON</a></li>{items}</ul></section>'
+    )
+
+
 def write_integrations(entries):
     guide_entries = []
     tasks = {task["domain"]: task for task in entries}
@@ -569,13 +602,13 @@ def write_integrations(entries):
         mode = (f'Current setup uses package CLI {recipe["cli_version"]}'
                 if recipe["mode"] == "package_workflow" else "Reads saved sample files without running the CLI")
         write(f"integrations/{slug}/index.html", page(
-            f"{title} | {NAME}",
-            f"{label}: runnable example, supported profile and recorded verification limits.",
+            f"{title} | {distribution_name(task)} | {NAME}",
+            f"{label}. {recipe['checks']} {recipe['limit']}",
             url, f'<article><h1>{escape(title)}</h1><p><strong>{escape(mode)}.</strong> '
             f'<a href="{escape(recipe["script_url"])}">Review the script</a></p>'
             f'<p>{escape(recipe["checks"])} {escape(recipe["limit"])}</p>'
             '<p>For recorded runs, check the version listed with each result.</p>'
-            f'{links}<p><a href="../../tasks/{domain}/#example">See the checked example</a></p>'
+            f'{related_checks(task)}{links}'
             f'{body}</article>', "../../",
         ))
         guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug, "scope": mode,
@@ -584,6 +617,7 @@ def write_integrations(entries):
                               "repository_guide": github_file(f"docs/integrations/{slug}.md")})
     items = "\n".join(
         f'<li><a href="{entry["slug"]}/">{escape(entry["title"])}</a>'
+        f' · <a href="{entry["slug"]}/#checks">{escape(distribution_name(tasks[entry["domain"]]))} checks</a>'
         f' · {escape(entry["scope"])} · <a href="{escape(entry["workflow_guide"])}">Workflows</a>'
         f' · <a href="{escape(entry["repository_guide"])}">GitHub guide</a></li>'
         for entry in guide_entries

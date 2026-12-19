@@ -1,6 +1,8 @@
 # Exchange four-shaft WIF with Weave Generator
 
-This exchange uses the Alpha 10 wheel with the 0.1.0a6 reader. For recent draft editing and byte preservation, see [the Alpha 9 worked example](../../examples/decisions/weaving/README.md).
+Install the Alpha 10 wheel (0.1.0a6) for a new run. The recorded exchange below used 0.1.0a5. It checks the drawdown after a Weave Generator round trip.
+
+For a repeating float and WIF comments, start with the [weaving-wif byte comparison](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/). The [0.1.0a6 result](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json) covers the native CLI edit. The [earlier walkthrough](../../examples/decisions/weaving/README.md) describes the 0.1.0a5 run.
 
 Use [the runnable recipe](../../integrations/wif-interoperability/check.py) to check a four-shaft treadled draft in both `adp-weaving` and Weave Generator 1.0.0. The recipe runs the released CLI and the upstream WIF reader, writer and drawdown engine.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retime Korean and English SRT subtitles after video cuts | Agent Domain Platforms</title>
+<title>Retime Korean and English SRT subtitles after video cuts | subtitles-recut | Agent Domain Platforms</title>
 <meta name="description" content="Experimental alpha. Retime Korean and English SRT subtitles after multiple video cuts. Review cues crossing deleted intervals, import single-source 25 fps CMX 3600 EDL files and diagnose timing drift.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/">
 <link rel="stylesheet" href="../../site.css">
@@ -24,7 +24,11 @@
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "USD"
-  }
+  },
+  "alternateName": [
+    "subtitles-recut",
+    "adp-subtitles"
+  ]
 }
 </script>
 </head>
@@ -160,7 +164,7 @@ field valid &lt; ready.json
 </code></pre>
 <p>Four cuts flag three Korean cues (<code>ko:3</code>, <code>ko:5</code>, <code>ko:6</code>) and three English cues (<code>en:2</code>, <code>en:5</code>, <code>en:7</code>). Validation prints <code>False</code> and commit returns <code>UNRESOLVED_BOUNDARIES</code>. Validation prints <code>True</code> after the example decisions. Review each boundary before choosing keep or drop for your own files.</p>
 <p>See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/subtitles/README.md">package guide</a> for installation, commit and retry, and ZIP verification on a local filesystem with hard-link support.</p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/subtitles-recut">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/subtitles-recut/blob/661b775f8369d1055450ef3e4f97d4b35829da50/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/subtitles-recut">subtitles-recut source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/subtitles-recut/blob/661b775f8369d1055450ef3e4f97d4b35829da50/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/pysubs2-subtitles/">pysubs2 bilingual SRT readback</a></p><p>Reads two source SRTs plus cuts and decisions JSON, then checks the exported SRTs against source text and expected times with pysubs2. The script uses fixed synthetic inputs. Run review separately to group cues by cut or check shortened cues.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>

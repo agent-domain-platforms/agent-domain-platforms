@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check Sandy waistband height and export three skirt sizes | Agent Domain Platforms</title>
+<title>Check Sandy waistband height and export three skirt sizes | garment-patterns | Agent Domain Platforms</title>
 <meta name="description" content="Experimental alpha. Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/">
 <link rel="stylesheet" href="../../site.css">
@@ -24,7 +24,11 @@
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "USD"
-  }
+  },
+  "alternateName": [
+    "garment-patterns",
+    "adp-garment"
+  ]
 }
 </script>
 </head>
@@ -127,7 +131,7 @@ npm exec --offline -- adp-garment capability
 <p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/public-task.json">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/garment.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.3 npm archive and completed one supplied synthetic pattern task. It independently compared SVG seam geometry and JSON, checked the manifest, and confirmed rejection of stale references. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
-<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/garment-patterns">Released source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/garment-patterns/blob/53c99eadbccd7efa7d1a386a4c83b40fcb6597cc/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
+<section><h2>Domain source repository</h2><p><a href="https://github.com/agent-domain-platforms/garment-patterns">garment-patterns source, tests and examples</a> · <a href="https://github.com/agent-domain-platforms/garment-patterns/blob/53c99eadbccd7efa7d1a386a4c83b40fcb6597cc/source-manifest.json">Pinned source manifest</a></p><p>This generated distribution contains this domain’s released package. Its original package name, version and release archives are unchanged. Contribute source changes to the canonical monorepo.</p></section>
 <section><h2>Existing-tool integration example</h2><p><a href="../../integrations/freesewing-sandy/">FreeSewing Sandy pattern workflow</a></p><p>Reads public-task.json and sandy.json, then checks that the exported pattern JSON and SVG match a native FreeSewing draft. Use separate CLI workflows for diagnose-scale and edit-measurements. The runner requires a fresh output directory.</p></section>
 <section aria-labelledby="skill">
 <h2 id="skill">Optional agent skill</h2>

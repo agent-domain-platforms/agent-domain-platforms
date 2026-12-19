@@ -196,6 +196,13 @@ def build_recovery(domain, base, render_guide, page, write, package_links):
     proof = (ROOT / file).read_text(encoding="utf-8").encode("utf-8")
     record = json.loads(proof)
     metrics = measurement_summary(domain, record)
+    receipt_label = "Alpha 9"
+    if domain in {"weaving", "quilting"}:
+        receipt_label = f"Recorded package {record['version']}"
+    note = ""
+    if domain == "weaving":
+        note = (f'<p>The checked JSON uses <code>adp-weaving {escape(record["version"])}</code>. '
+                'The walkthrough below describes a previous run with 0.1.0a5.</p>')
     illustration = quilt_comparison(record) if domain == "quilting" else ""
     items = "".join(f"<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>" for label, value in metrics)
     companion = ""
@@ -205,12 +212,12 @@ def build_recovery(domain, base, render_guide, page, write, package_links):
         companion = f'<section id="inputs"><h2>{escape(heading)}</h2>{guide}</section>'
         action = '<a href="#inputs">Check my product data and images</a> · '
     content = f"""<article class="measurement">
-<p class="eyebrow">Alpha 9 · Synthetic input · {escape(domain)}</p>
+<p class="eyebrow">{escape(receipt_label)} · Synthetic input · {escape(domain)}</p>
 <h1>{escape(title)}</h1>
 {package_links}
 <dl class="readings">{items}</dl>
 <p>{action}<a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
-{illustration}{body}
+{note}{illustration}{body}
 {companion}
 <p><a href="../#your-files">Check your own inputs</a> · <a href="../">All {escape(domain)} workflows</a></p>
 </article>"""
