@@ -75,7 +75,7 @@
 </tr>
 </tbody>
 </table>
-<h2>Check commands before chaining edits</h2>
+<h2 id="check-commands-before-chaining-edits">Check commands before chaining edits</h2>
 <p>Use the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json">release command index</a> to check every step before opening a project. A development build can report the released version while exposing a different command set. With a trusted checkout and Python 3.11 or later, check a proposed lighting workflow offline.</p>
 <pre><code class="language-sh">python -I -S -B tools/check_commands.py lighting --require import-patch --require validate
 </code></pre>
@@ -85,13 +85,13 @@ python -I -S -B tools/check_commands.py lighting --response lighting.json --requ
 </code></pre>
 <p>Use <code>--response -</code> for standard input. The checker reads up to 1 MiB of JSON, runs no package code and sends no data. It removes the documented CLI wrapper, sorts object keys and hashes compact UTF-8 JSON with SHA-256. Array order matters. Require <code>match</code> when checking an installation. A match covers the declared interface only. Verify the package source separately and validate the actual input and revision before committing an edit.</p>
 <p>Exit code 0 means <code>reference</code> or <code>match</code>. Code 1 indicates a missing command or a different package, version or capability description. Code 2 indicates an invalid request, an unreadable reference or an invalid response.</p>
-<h2>Try a task before adopting the CLI</h2>
+<h2 id="try-a-task-before-adopting-the-cli">Try a task before adopting the CLI</h2>
 <p><strong>Python 3.12, no package install.</strong> Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip">checked source ZIP</a>. From its root, try a subtitle recut offline.</p>
 <pre><code class="language-sh">python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
 python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 </code></pre>
 <p>This checks four cuts in two tracks, holds six cues for review and exports the reviewed pair using bundled synthetic decisions. To try <code>weaving</code>, <code>quilting</code> (JSON) or <code>lighting</code>, change the domain in both commands and choose a new folder. The local run uses the extracted sources. The published package route below checks the release archive.</p>
-<h3>See the outputs or check a published package</h3>
+<h3 id="see-the-outputs-or-check-a-published-package">See the outputs or check a published package</h3>
 <p>See <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/README.md">eight examples and their checked outputs</a>. You can inspect the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/subtitles/sample">two subtitle tracks and review report</a> or <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/packaging/sample">compare two checked label PDFs</a> without installing software.</p>
 <p>From the root of the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip">tested source ZIP</a>, use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.</p>
 <pre><code class="language-sh">python tools/try_workflow.py subtitles --plan
@@ -101,7 +101,7 @@ python tools/try_workflow.py subtitles --verify trial-subtitles
 <p>Choose a domain in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">public catalog</a>. Each worked_example entry includes the exact argument lists, sample result, artifacts, hashes and source revision. Examples use synthetic data. No data is uploaded.</p>
 <p>To check a bundled run and prepare a local summary, use <code>python tools/try_workflow.py subtitles --summary local-subtitles</code> with your output folder. It sends nothing. If you report a result, select whether you viewed a sample, ran an example or used your own files.</p>
 <p>Have files ready? Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/first-checks/README.md">first checks for local files</a>. Each <code>first_check</code> in the public catalog lists input requirements, an installed version check, commands with example filenames and fields to inspect before proceeding.</p>
-<h2>Alpha 10 workflows</h2>
+<h2 id="alpha-10-workflows">Alpha 10 workflows</h2>
 <p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Match a task to an installed command</a> · <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json">GitHub copy</a></p>
 <p>Compare <code>intent</code>, <code>requires</code> and <code>stop_if</code> before choosing a workflow. Follow <code>setup_url</code> to check prerequisites and use <code>version_check</code> to verify the installed CLI. Each <code>command</code> and optional <code>option</code> names a feature. Read the package guide for its arguments. Use <code>inspect</code> to check your response. The examples summarize synthetic runs with the listed packages. A valid result for your files can have different values.</p>
 <p>For example, if you need to resize a grid around a fixed center panel, first check the quilt profile. For a change in usable fabric width, choose <code>compare-fabric-widths</code> and inspect feasibility for both widths before comparing lengths.</p>
@@ -166,14 +166,56 @@ python tools/try_workflow.py subtitles --verify trial-subtitles
 </tr>
 </tbody>
 </table>
-<h2>Check a Skill from a directory</h2>
+<h2 id="check-a-skill-from-a-directory">Check a Skill from a directory</h2>
 <p>An external directory can still describe an older release. To compare a cached file, use a trusted, up-to-date checkout of this project. From the checkout root, inspect the reference, then check the original file without installing or running the Skill.</p>
 <pre><code class="language-sh">python -I -B tools/check_skill.py weaving
 python -I -B tools/check_skill.py weaving --file path/to/SKILL.md
 </code></pre>
 <p>The first command reports the reference only. With a file, <code>match</code> (exit 0) means the bytes match the guide pinned by this checkout. <code>mismatch</code> (exit 1) can indicate an older version, a different guide, or changed line endings. An unavailable reference or invalid input exits 2. Use the raw file, up to 1 MiB, rather than rendered HTML. The checker reads local data and sends nothing. A match cannot establish that the package is installed, current or safe to run.</p>
 <p>Without a checkout, compare the SHA-256 of the original file with <code>skill_sha256</code> in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json">selection index</a>. Look up the same domain in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">catalog</a>. If the hashes differ, review <code>optional_agent_skill.raw_url</code> and check the input limits before choosing a version. The Skill tag and package version identify different artifacts.</p>
-<h2>Search without a project name</h2>
+<h3 id="when-a-listing-shows-only-an-installer-digest">When a listing shows only an installer digest</h3>
+<p>Use the Skill name or domain from the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json">selection index</a>. Compare the displayed SHA-256 with <code>installer_sha256</code> for a Python wheel or npm archive. Use <code>skill_sha256</code> only for the original guide. A missing directory page can still be resolved by looking up <code>skill_name</code> and following <code>skill_url</code>.</p>
+<p>From a trusted current checkout, replace the final argument with the 64 hexadecimal characters shown in the listing.</p>
+<pre><code class="language-sh">python -I -B tools/check_skill.py wif-weaving --installer-sha256 DISPLAYED_SHA256
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th style="text-align: right;">Exit</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>installer_current</code></td>
+<td style="text-align: right;">0</td>
+<td>Check the actual download against <code>installer.sha256</code> and run the package version check before using it.</td>
+</tr>
+<tr>
+<td><code>installer_historical</code></td>
+<td style="text-align: right;">1</td>
+<td>Review <code>observed_release</code> and <code>observed_package_version</code>. Use <code>setup</code> for the current instructions.</td>
+</tr>
+<tr>
+<td><code>installer_other_domain</code></td>
+<td style="text-align: right;">1</td>
+<td>Confirm the intended package before choosing a file.</td>
+</tr>
+<tr>
+<td><code>installer_unknown</code></td>
+<td style="text-align: right;">1</td>
+<td>Stop and check the publisher's release information. The local history may be incomplete.</td>
+</tr>
+<tr>
+<td><code>invalid_input</code> or <code>reference_unavailable</code></td>
+<td style="text-align: right;">2</td>
+<td>Check the digest format and the selected domain or Skill name.</td>
+</tr>
+</tbody>
+</table>
+<p>The optional <code>sha256:</code> prefix is accepted. The checker reads the local catalog without fetching files or running a Skill. A displayed checksum cannot prove the contents of a downloaded file. The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/installer-history.json">archive history</a> covers the wheels and npm packages in Alpha 1 through Alpha 9. Source tarballs are outside this comparison.</p>
+<h2 id="search-without-a-project-name">Search without a project name</h2>
 <p>Try a small set of task words. A repository search can find a tool even if its Skill is missing from GitHub code search. Pass the words as separate arguments to GitHub CLI. The <code>agent-skills</code> topic narrows the results to repositories that advertise Skills. Remove it to compare a broader set of tools.</p>
 <pre><code class="language-sh">gh search repos --topic agent-skills --json fullName,description,url --limit 30 typst csv catalog
 gh search repos --topic agent-skills --json fullName,description,url --limit 30 wif float
@@ -191,7 +233,7 @@ gh search repos --topic agent-skills --json fullName,description,url --limit 30 
 <p>The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">task catalog</a> supplies separate argument arrays for topic search and pinned preview under <code>tasks[].discovery</code>. Review any command before use. Finding a repository or previewing a guide does not establish that the package ran.</p>
 <p>Our December 16 checks found one of the eight exact Skill names with an organization filter. The same organization's code search for <code>SKILL.md</code> found only the publishing copy. A control lookup for the central README returned an incomplete response. We cannot determine the reason or indexing schedule from those observations.</p>
 <p><a href="https://cli.github.com/manual/gh_search_repos">Repository search</a> · <a href="https://cli.github.com/manual/gh_skill_search">Skill search</a> · <a href="https://docs.github.com/en/rest/search/search#timeouts-and-incomplete-results">Incomplete results</a></p>
-<h2>Compare the supported profile before installation</h2>
+<h2 id="compare-the-supported-profile-before-installation">Compare the supported profile before installation</h2>
 <ul>
 <li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/publishing.md">Publishing</a> - Plan cell edits from two CSV price lists with matching row IDs and order.</li>
 <li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/weaving.md">Weaving</a> - Compare a source WIF with an export and an explicit list of intended edits.</li>
@@ -203,14 +245,14 @@ gh search repos --topic agent-skills --json fullName,description,url --limit 30 
 <li><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/lighting.md">Lighting</a> - Compare two patch validations against one MVR design.</li>
 </ul>
 <p>For automated routing, read the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">JSON catalog</a>. Each task carries selection hints, exclusions, prerequisites, exact release URLs, checksums, installation arguments and the versioned capability URL. Compare those constraints with the task before retrieving or executing a package. A mismatch is a reason to select another tool.</p>
-<h2>Preview a Skill or use the package directly</h2>
+<h2 id="preview-a-skill-or-use-the-package-directly">Preview a Skill or use the package directly</h2>
 <p>Select a guide by task. The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json">JSON catalog</a> provides each guide, preview command, supported inputs, disqualifying conditions and a checked example. Review the guide first and respect the user’s existing tool choice.</p>
 <p>The eight <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.6/skills">optional Skill guides</a> pair with the alpha 10 release. Preview a guide and review its supported inputs before installation.</p>
 <pre><code class="language-sh">gh skill preview agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.6
 gh skill install agent-domain-platforms/agent-domain-platforms wif-weaving@skills-v0.1.6 --agent codex --scope project
 </code></pre>
 <p>Choose the matching host and project scope. A Skill supplies instructions. Install the selected domain package and prerequisites separately if needed. Verify the archive SHA-256, query its capabilities, and use a fresh local workspace. Resolve the operation and evidence references returned by the CLI rather than inventing IDs. Keep the last accepted revision until the candidate has passed its required checks. Independently inspect the delivered output.</p>
-<h2>Evidence and limits</h2>
+<h2 id="evidence-and-limits">Evidence and limits</h2>
 <p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery-recovery-protocol.json">published evaluation protocol</a> separates general web discovery, GitHub-assisted discovery, supplied-candidate checks, installation and execution. Tests are maintainer-run and use synthetic tasks. Search rankings and indexing vary over time. None of these checks measures independent organic adoption.</p>
 <p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery-recovery-2026-12-10.ko.md">December 10 results and output evidence</a> preserve 15 unsuccessful free-query trials. A separate fresh consumer received the weaving query above, selected this project from two public results, and completed installation, combined edits, rejected-candidate recovery and independent output checks. This verifies one query-assisted route; it does not establish spontaneous discovery.</p>
 <p>The <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/unassisted-discovery-2026-12-10.ko.md">earlier unassisted retest</a> followed publication of the five domain source repositories and organization navigation. Five fresh Agents received the unchanged tasks with no product, query or recommended route. Their reports recorded <strong>0/5 target exposures, 0/5 inspections and 0/5 selections</strong>. All began with existing tool names in their own queries and chose other tools plus custom application work. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/unassisted-discovery-results-2026-12-10.json">Queries, candidate choices and limitations</a> are public. These observations do not establish that an Agent inspected and rejected our platform, or that the new pages have been indexed.</p>

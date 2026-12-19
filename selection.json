@@ -32,7 +32,9 @@
       "workflow_commands": [
         "plan-table-edits",
         "move-row"
-      ]
+      ],
+      "skill_name": "pdf-product-cards",
+      "installer_sha256": "e3510e7b6855a6f654daa840198f0db3f0b84edc6b650d73f5f73506079a0246"
     },
     {
       "domain": "weaving",
@@ -63,7 +65,9 @@
       "workflow_commands": [
         "compare-edits",
         "search --protect"
-      ]
+      ],
+      "skill_name": "wif-weaving",
+      "installer_sha256": "d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f"
     },
     {
       "domain": "garment",
@@ -94,7 +98,9 @@
       "workflow_commands": [
         "diagnose-scale",
         "edit-measurements"
-      ]
+      ],
+      "skill_name": "freesewing-sandy-pattern",
+      "installer_sha256": "e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6"
     },
     {
       "domain": "packaging",
@@ -125,7 +131,9 @@
       "workflow_commands": [
         "compare-font-sizes",
         "audit-sku-ean13"
-      ]
+      ],
+      "skill_name": "ean13-label-editing",
+      "installer_sha256": "46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a"
     },
     {
       "domain": "stained-glass",
@@ -156,7 +164,9 @@
       "workflow_commands": [
         "seam-range",
         "export-strip-cut-guide"
-      ]
+      ],
+      "skill_name": "stained-glass-panels",
+      "installer_sha256": "08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9"
     },
     {
       "domain": "quilting",
@@ -187,7 +197,9 @@
       "workflow_commands": [
         "propose-grid",
         "compare-fabric-widths"
-      ]
+      ],
+      "skill_name": "quilt-cutting-list",
+      "installer_sha256": "b0477487b12e3c4b5d597b4070a2171da2e006289040347f402f21482c3dd5d8"
     },
     {
       "domain": "subtitles",
@@ -218,7 +230,9 @@
       "workflow_commands": [
         "review",
         "review --min-duration-ms"
-      ]
+      ],
+      "skill_name": "retime-srt-cuts",
+      "installer_sha256": "065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39"
     },
     {
       "domain": "lighting",
@@ -249,7 +263,9 @@
       "workflow_commands": [
         "compare-validations",
         "suggest-free-slots"
-      ]
+      ],
+      "skill_name": "mvr-dmx-patch",
+      "installer_sha256": "b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e"
     }
   ],
   "workflow_index": {
