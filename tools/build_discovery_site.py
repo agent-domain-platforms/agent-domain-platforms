@@ -936,7 +936,7 @@ def write_indexes(index, entries, integrations):
         "## Reproduce a specific check",
         "",
         "Each replay identifies its own input, package version and limitations. Check the version before reusing its results.",
-        *(f"- [{record['title']}]({record['guide']}) · [{record['command']} comparison (JSON)]({record['evidence_url']})"
+        *(f"- [{record['title']}]({record['guide']}) · [{workflow_routes.label(record)} comparison (JSON)]({record['evidence_url']})"
           for entry in entries for note in entry["additional_checks"] if (record := note.get("comparison"))),
         *(f"- [{note['title']}]({note['url']}) · [Replay with {note['replay']['evidence_version']['recorded']}]({note['replay']['evidence_url']})"
           for entry in entries for note in entry["additional_checks"] if "replay" in note),

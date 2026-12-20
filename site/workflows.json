@@ -402,7 +402,20 @@
           "inspect": "Check ok and result.min_duration_ms, then inspect cue_id and remaining_ms in result.warnings. Use validate separately before committing.",
           "example": "At a 500 ms threshold, the review flagged English cue 2 at 100 ms and skipped Korean cue 3 at exactly 500 ms."
         }
-      ]
+      ],
+      "comparisons": {
+        "review --min-duration-ms": {
+          "command": "review",
+          "option": "--min-duration-ms",
+          "title": "Does a 500 ms subtitle trigger a 500 ms warning?",
+          "description": "Review Korean and English SRT subtitles after cuts. Compare duration warnings at 500 and 501 ms and see which shortened cues need attention.",
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/#comparison",
+          "input_kind": "synthetic",
+          "package_version": "0.1.0a4",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/comparison.json",
+          "sha256": "625ae855a06cceee609d33715aba6a11e883c52408c222425bdd0ff05a0c6e91"
+        }
+      }
     },
     {
       "domain": "lighting",
@@ -472,7 +485,19 @@
           "inspect": "Check ok, then use the inclusive candidate as an option. If candidate is null, read reason before changing the request.",
           "example": "With universe 1 slots 1–8 occupied, the first eight-slot candidate from slot 1 was 9–16."
         }
-      ]
+      ],
+      "comparisons": {
+        "suggest-free-slots": {
+          "command": "suggest-free-slots",
+          "title": "Why can 14 free DMX slots be too few for a nine-slot fixture?",
+          "description": "Check an MVR design against a field patch and GDTF footprint. Compare continuous DMX address ranges with fragmented free slots in a separate offline CSV example.",
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/#comparison",
+          "input_kind": "synthetic",
+          "package_version": "0.1.0a3",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/comparison.json",
+          "sha256": "2676f8cb72bed35d1c581d357c15262c62ab1c625d9cf702a3a5aff4eeff8850"
+        }
+      }
     }
   ]
 }

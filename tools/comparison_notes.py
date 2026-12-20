@@ -6,18 +6,27 @@ from pathlib import Path
 import re
 
 import check_commands
+from workflow_routes import label as workflow_label
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "docs/evidence/comparisons"
 CASES = {
-    ("garment", "scale"): ("diagnose-scale", "Why can two SVG changes both halve a reference box?"),
-    ("packaging", "label-fit"): ("compare-font-sizes", "Which proposed font size fits without moving the barcode?"),
+    ("garment", "scale"): ({"command": "diagnose-scale"}, "Why can two SVG changes both halve a reference box?"),
+    ("packaging", "label-fit"): ({"command": "compare-font-sizes"}, "Which proposed font size fits without moving the barcode?"),
+    ("subtitles", "cut-list"): ({"command": "review", "option": "--min-duration-ms"},
+                                "Does a 500 ms subtitle trigger a 500 ms warning?"),
+    ("lighting", "gdtf-footprint"): ({"command": "suggest-free-slots"},
+                                    "Why can 14 free DMX slots be too few for a nine-slot fixture?"),
 }
 DESCRIPTIONS = {
     "garment": "Compare the SVG viewBox and reference path on a FreeSewing Sandy skirt pattern. "
                "Two different edits halve the calibration box while the page size stays fixed.",
     "packaging": "Compare font sizes for a longer product name on an editable SVG label. "
                  "Read the EAN-13 in the final PDF and check that the barcode stayed in place.",
+    "subtitles": "Review Korean and English SRT subtitles after cuts. Compare duration warnings "
+                 "at 500 and 501 ms and see which shortened cues need attention.",
+    "lighting": "Check an MVR design against a field patch and GDTF footprint. Compare continuous "
+                "DMX address ranges with fragmented free slots in a separate offline CSV example.",
 }
 
 
@@ -111,20 +120,108 @@ def label_fit(doc):
     )
 
 
+def duration_review(doc):
+    state = doc["state"]
+    if (state["unresolved_commit_error"] != "UNRESOLVED_BOUNDARIES"
+            or state["cut_groups_before"] != state["cut_groups_after"]
+            or state["decisions_before"] != state["decisions_after"]
+            or state["resolved_pending_before"] or state["resolved_pending_after"]
+            or not all(state[k] is True for k in ("candidate_view_unchanged", "committed_head_unchanged",
+                                                  "database_bytes_unchanged", "inputs_unchanged"))):
+        raise ValueError("Recheck the resolved candidate and its review state")
+    durations = {"en:2": (400, 100), "ko:3": (700, 500), "ko:6": (1000, 850), "en:1": (1000, 1000)}
+    examples = [{"cue_id": cue, "original_duration_ms": start, "remaining_ms": end,
+                 "shortened_by_ms": start - end}
+                for cue, (start, end) in durations.items() if cue in ("en:2", "ko:3", "en:1")]
+    if doc["cue_arithmetic"] != examples or len(state["cut_groups_before"]) != 4:
+        raise ValueError("Check the cue lengths, unchanged control and cut groups")
+    rows = []
+    for trial, threshold in zip(doc["reviews"], (None, 0, 500, 501, 1001), strict=True):
+        fields_present = threshold is not None
+        if (trial["threshold_ms"] != threshold or trial["pending_count"] != 0
+                or trial["cut_group_count"] != 4
+                or trial["warning_fields_present"] is not fields_present):
+            raise ValueError("Check the review options and pending choices")
+        if threshold is None:
+            if "warnings" in trial or "warning_arithmetic" in trial:
+                raise ValueError("A plain review omits the warning fields")
+            rows.append(("No option", "Absent", "Duration check omitted"))
+            continue
+        expected = {cue: end for cue, (start, end) in durations.items() if end < start and end < threshold}
+        warnings = trial["warnings"]
+        if (len(warnings) != len(expected) or {w["cue_id"]: w["remaining_ms"] for w in warnings} != expected):
+            raise ValueError("Duration warnings require a shortened cue strictly below the threshold")
+        for warning, arithmetic in zip(warnings, trial["warning_arithmetic"], strict=True):
+            cue = warning["cue_id"]
+            start, end = durations[cue]
+            if (arithmetic["cue_id"] != cue or arithmetic["original_duration_ms"] != start
+                    or arithmetic["remaining_ms"] != end or arithmetic["shortened_by_ms"] != start - end):
+                raise ValueError("Check the original and remaining cue lengths")
+        names = ", ".join(f'{w["cue_id"]} ({w["remaining_ms"]} ms)' for w in warnings)
+        rows.append((f"{threshold} ms", "Present", names or "Empty list"))
+    return (
+        "<p>The English cue en:2 went from 400 to 100 ms. The Korean cue ko:3 went from "
+        "700 to exactly 500 ms. We reviewed the same resolved candidate after four cuts.</p>"
+        + table(("Threshold", "Warning fields", "Flagged cues and remaining times"), rows)
+        + "<p>Only retained cues shortened to <em>less than</em> the threshold qualify. "
+        "The 501 ms check includes ko:3. An unchanged 1,000 ms cue stays unflagged at 1,001 ms.</p>"
+        "<p>Check for the warning fields before interpreting an empty list. Resolve boundary "
+        "decisions and validate separately before committing. The reviews left the candidate unchanged.</p>"
+    )
+
+
+def slot_ranges(doc):
+    saved = doc["preservation"]
+    if (doc["universe"] != 1 or doc["occupied"] != [[490, 497], [504, 504]]
+            or saved["head_before"] != saved["head_after"]
+            or not all(saved[k] is True for k in ("input_bytes_unchanged", "store_bytes_unchanged",
+                                                  "no_new_store_files"))):
+        raise ValueError("Check the field snapshot and occupied slots")
+    occupied = {slot for lo, hi in doc["occupied"] for slot in range(lo, hi + 1)}
+    if doc["fragmented_case"] != {"start": 497, "width": 9, "free_slots": 14,
+                                  "free_ranges": [[498, 503], [505, 512]], "largest_contiguous_run": 8}:
+        raise ValueError("Check the lengths of both free runs")
+    rows = []
+    for item, (start, width) in zip(doc["queries"], ((505, 8), (505, 9), (497, 8), (497, 9)), strict=True):
+        candidate = next(([i, i + width - 1] for i in range(start, 514 - width)
+                          if occupied.isdisjoint(range(i, i + width))), None)
+        reason = None
+        if candidate is None:
+            reason = "universe_boundary" if start + width - 1 > 512 else "no_contiguous_space"
+        if item != {"start": start, "width": width, "candidate": candidate, "reason": reason}:
+            raise ValueError("Review the inclusive DMX range and no-candidate reason")
+        rows.append((str(start), str(width), f"{candidate[0]}–{candidate[1]}" if candidate else "None",
+                     reason or "Available in snapshot"))
+    return (
+        "<p>This separate field CSV example uses declared widths in universe 1. Slots 490–497 "
+        "and 504 are occupied. From slot 497, the free runs are 498–503 and 505–512. "
+        "The longest run spans eight slots, even though fourteen slots are free.</p>"
+        + table(("Start", "Width", "Inclusive range", "Result"), rows)
+        + "<p>505–512 fits exactly. Starting at 505 leaves no ninth slot in this universe. "
+        "Starting at 497 leaves enough slots in total, but the fixture cannot straddle slot 504.</p>"
+        "<p>When <code>candidate</code> is null, read <code>reason</code>. "
+        "If occupancy is unverified, check the footprint data first. Suggestions leave the store "
+        "unchanged and do not reserve addresses or control a console.</p>"
+    )
+
+
+RENDERERS = {"garment": scale, "packaging": label_fit, "subtitles": duration_review, "lighting": slot_ranges}
+
+
 def build(platform, slug, base, write):
     domain = platform["domain"]
     if (domain, slug) not in CASES:
         return "", {}
-    command, title = CASES[domain, slug]
+    workflow, title = CASES[domain, slug]
     raw = (SOURCE / f"{domain}-{slug}.json").read_text(encoding="utf-8").encode()
     doc = check_commands.document(raw)
     if (doc["domain"] != domain or doc["package_version"] != platform["version"]
             or not doc["basis"].strip() or not doc["limits"]):
         raise ValueError(f"Review comparison evidence for {domain}")
-    content = scale(doc) if domain == "garment" else label_fit(doc)
+    content = RENDERERS[domain](doc)
     path = f"tasks/{domain}/{slug}/"
     write(path + "comparison.json", raw)
-    record = {"command": command, "title": title, "description": DESCRIPTIONS[domain],
+    record = {**workflow, "title": title, "description": DESCRIPTIONS[domain],
               "guide": base + path + "#comparison",
               "input_kind": "synthetic", "package_version": doc["package_version"],
               "evidence_url": base + path + "comparison.json", "sha256": sha256(raw).hexdigest()}
@@ -132,7 +229,7 @@ def build(platform, slug, base, write):
     section = (
         f'<section id="comparison"><h2>{escape(title)}</h2>'
         f'<p class="eyebrow">Synthetic comparison · {escape(platform["cli"])} '
-        f'{escape(command)} · {escape(doc["package_version"])}</p>{content}'
+        f'{escape(workflow_label(workflow))} · {escape(doc["package_version"])}</p>{content}'
         '<p><a href="comparison.json">Comparison data (JSON)</a> · '
         '<a href="../#workflows">Inputs and stop conditions</a></p>'
         f'<details><summary>Method and limits</summary><p>{escape(doc["basis"])}</p>'

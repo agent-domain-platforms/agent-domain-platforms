@@ -1,0 +1,247 @@
+{
+  "domain": "subtitles",
+  "package_version": "0.1.0a4",
+  "basis": "Queried one resolved candidate at multiple thresholds with the existing Alpha 10 installation. Independently mapped original SRT endpoints by subtracting elapsed deletions.",
+  "reviews": [
+    {
+      "threshold_ms": null,
+      "warning_fields_present": false,
+      "cut_group_count": 4,
+      "pending_count": 0
+    },
+    {
+      "threshold_ms": 0,
+      "warning_fields_present": true,
+      "warnings": [],
+      "warning_arithmetic": [],
+      "cut_group_count": 4,
+      "pending_count": 0
+    },
+    {
+      "threshold_ms": 500,
+      "warning_fields_present": true,
+      "warnings": [
+        {
+          "cue_id": "en:2",
+          "remaining_ms": 100
+        }
+      ],
+      "warning_arithmetic": [
+        {
+          "cue_id": "en:2",
+          "original_duration_ms": 400,
+          "remaining_ms": 100,
+          "shortened_by_ms": 300
+        }
+      ],
+      "cut_group_count": 4,
+      "pending_count": 0
+    },
+    {
+      "threshold_ms": 501,
+      "warning_fields_present": true,
+      "warnings": [
+        {
+          "cue_id": "ko:3",
+          "remaining_ms": 500
+        },
+        {
+          "cue_id": "en:2",
+          "remaining_ms": 100
+        }
+      ],
+      "warning_arithmetic": [
+        {
+          "cue_id": "ko:3",
+          "original_duration_ms": 700,
+          "remaining_ms": 500,
+          "shortened_by_ms": 200
+        },
+        {
+          "cue_id": "en:2",
+          "original_duration_ms": 400,
+          "remaining_ms": 100,
+          "shortened_by_ms": 300
+        }
+      ],
+      "cut_group_count": 4,
+      "pending_count": 0
+    },
+    {
+      "threshold_ms": 1001,
+      "warning_fields_present": true,
+      "warnings": [
+        {
+          "cue_id": "ko:3",
+          "remaining_ms": 500
+        },
+        {
+          "cue_id": "ko:6",
+          "remaining_ms": 850
+        },
+        {
+          "cue_id": "en:2",
+          "remaining_ms": 100
+        }
+      ],
+      "warning_arithmetic": [
+        {
+          "cue_id": "ko:3",
+          "original_duration_ms": 700,
+          "remaining_ms": 500,
+          "shortened_by_ms": 200
+        },
+        {
+          "cue_id": "ko:6",
+          "original_duration_ms": 1000,
+          "remaining_ms": 850,
+          "shortened_by_ms": 150
+        },
+        {
+          "cue_id": "en:2",
+          "original_duration_ms": 400,
+          "remaining_ms": 100,
+          "shortened_by_ms": 300
+        }
+      ],
+      "cut_group_count": 4,
+      "pending_count": 0
+    }
+  ],
+  "cue_arithmetic": [
+    {
+      "cue_id": "en:2",
+      "original_duration_ms": 400,
+      "remaining_ms": 100,
+      "shortened_by_ms": 300
+    },
+    {
+      "cue_id": "ko:3",
+      "original_duration_ms": 700,
+      "remaining_ms": 500,
+      "shortened_by_ms": 200
+    },
+    {
+      "cue_id": "en:1",
+      "original_duration_ms": 1000,
+      "remaining_ms": 1000,
+      "shortened_by_ms": 0
+    }
+  ],
+  "state": {
+    "unresolved_pending_count": 6,
+    "unresolved_commit_error": "UNRESOLVED_BOUNDARIES",
+    "manual_resolution_required": true,
+    "cut_groups_before": [
+      {
+        "cut_ms": [
+          2000,
+          3000
+        ],
+        "boundary_ids": [
+          "ko:3",
+          "en:2"
+        ]
+      },
+      {
+        "cut_ms": [
+          5000,
+          6200
+        ],
+        "boundary_ids": [
+          "ko:5"
+        ]
+      },
+      {
+        "cut_ms": [
+          8000,
+          9000
+        ],
+        "boundary_ids": [
+          "en:5"
+        ]
+      },
+      {
+        "cut_ms": [
+          9200,
+          9350
+        ],
+        "boundary_ids": [
+          "ko:6",
+          "en:7"
+        ]
+      }
+    ],
+    "cut_groups_after": [
+      {
+        "cut_ms": [
+          2000,
+          3000
+        ],
+        "boundary_ids": [
+          "ko:3",
+          "en:2"
+        ]
+      },
+      {
+        "cut_ms": [
+          5000,
+          6200
+        ],
+        "boundary_ids": [
+          "ko:5"
+        ]
+      },
+      {
+        "cut_ms": [
+          8000,
+          9000
+        ],
+        "boundary_ids": [
+          "en:5"
+        ]
+      },
+      {
+        "cut_ms": [
+          9200,
+          9350
+        ],
+        "boundary_ids": [
+          "ko:6",
+          "en:7"
+        ]
+      }
+    ],
+    "decisions_before": {
+      "ko:3": "keep",
+      "ko:5": "drop",
+      "ko:6": "keep",
+      "en:2": "keep",
+      "en:5": "keep",
+      "en:7": "drop"
+    },
+    "decisions_after": {
+      "ko:3": "keep",
+      "ko:5": "drop",
+      "ko:6": "keep",
+      "en:2": "keep",
+      "en:5": "keep",
+      "en:7": "drop"
+    },
+    "resolved_pending_before": [],
+    "resolved_pending_after": [],
+    "candidate_view_unchanged": true,
+    "committed_head_exists_before": true,
+    "committed_head_exists_after": true,
+    "committed_head_unchanged": true,
+    "database_bytes_unchanged": true,
+    "inputs_unchanged": true
+  },
+  "limits": [
+    "Synthetic Korean and English SRTs from a single source clock.",
+    "Duration warnings apply only to retained cues shortened by the edit. The threshold is exclusive.",
+    "Warnings are advisory. Resolving boundary choices and validating the candidate remain separate steps before commit.",
+    "The no-option response omits both warning fields. The zero threshold returns a present but empty warning list.",
+    "No export, audio or rendering check was run."
+  ]
+}

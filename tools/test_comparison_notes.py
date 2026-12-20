@@ -27,8 +27,10 @@ class ComparisonTests(unittest.TestCase):
                 linked.add((domain, command))
                 self.assertEqual(record["package_version"], task["version"])
                 self.assertEqual(record["input_kind"], "synthetic")
-                self.assertIn(command, [r["command"] for r in profile["workflows"]])
-                note, = [n for n in task["additional_checks"] if "comparison" in n]
+                self.assertEqual(command, workflow_routes.label(record))
+                self.assertIn(command, [workflow_routes.label(r) for r in profile["workflows"]])
+                note, = [n for n in task["additional_checks"]
+                         if "comparison" in n and workflow_routes.label(n["comparison"]) == command]
                 self.assertEqual(note["comparison"], record)
                 self.assertEqual(record["guide"], note["url"] + "#comparison")
                 self.assertEqual(record["evidence_url"], note["url"] + "comparison.json")
@@ -42,7 +44,34 @@ class ComparisonTests(unittest.TestCase):
                 self.assertEqual(page.count('id="comparison"'), 1)
                 self.assertIn('href="comparison.json"', page)
                 self.assertIn('href="replay.json"', page)
-        self.assertEqual(linked, {("garment", "diagnose-scale"), ("packaging", "compare-font-sizes")})
+        self.assertEqual(linked, {("garment", "diagnose-scale"), ("packaging", "compare-font-sizes"),
+                                  ("subtitles", "review --min-duration-ms"), ("lighting", "suggest-free-slots")})
+
+    def test_only_the_duration_option_links_to_warning_evidence(self):
+        html = (SITE / "tasks/subtitles/index.html").read_text(encoding="utf8")
+        for command, expected in (("review", False), ("review --min-duration-ms", True)):
+            block = html.split(f"</summary><p><code>{command}</code>", 1)[1].split("</details>", 1)[0]
+            self.assertEqual("cut-list/#comparison" in block, expected)
+
+    def test_absent_zero_and_exact_duration_thresholds_are_distinct(self):
+        for idx, change in ((0, {"warnings": []}), (1, {"warning_fields_present": False}),
+                            (2, {"warnings": [{"cue_id": "ko:3", "remaining_ms": 500}]})):
+            doc = sample("subtitles-cut-list")
+            doc["reviews"][idx].update(change)
+            with self.subTest(idx=idx), self.assertRaises(ValueError):
+                notes.duration_review(doc)
+        doc = sample("subtitles-cut-list")
+        doc["cue_arithmetic"][-1]["remaining_ms"] -= 1
+        with self.assertRaises(ValueError):
+            notes.duration_review(doc)
+
+    def test_slot_end_and_fragmentation_reasons(self):
+        for idx, change in ((0, {"candidate": [505, 513]}), (1, {"reason": "no_contiguous_space"}),
+                            (3, {"reason": "universe_boundary"})):
+            doc = sample("lighting-gdtf-footprint")
+            doc["queries"][idx].update(change)
+            with self.subTest(idx=idx), self.assertRaises(ValueError):
+                notes.slot_ranges(doc)
 
     def test_unsupported_transform_cannot_acquire_an_inferred_size(self):
         doc = sample("garment-scale")
@@ -65,3 +94,20 @@ class ComparisonTests(unittest.TestCase):
         for rows in ([], [{"command": "diagnose-scale"}] * 2):
             with self.assertRaises(ValueError):
                 workflow_routes.comparisons([note], rows)
+
+    def test_option_does_not_leak_into_a_bare_command(self):
+        plain = {"command": "review"}
+        timed = {**plain, "option": "--min-duration-ms"}
+        choices = [plain, timed]
+        note = {"comparison": timed}
+        self.assertEqual(workflow_routes.comparisons([note], choices), {"review --min-duration-ms": timed})
+        self.assertEqual(workflow_routes.comparisons([{"comparison": plain}, note], choices),
+                         {"review": plain, "review --min-duration-ms": timed})
+        with self.assertRaises(ValueError):
+            workflow_routes.comparisons([note], [plain])
+        with self.assertRaises(ValueError):
+            workflow_routes.comparisons([note, note], choices)
+        for bad in ({"command": "review --min-duration-ms"}, {**plain, "option": None},
+                    {**plain, "option": "--unknown"}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                workflow_routes.comparisons([{"comparison": bad}], choices)

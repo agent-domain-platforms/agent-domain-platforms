@@ -243,12 +243,12 @@
   "workflow_index": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-    "sha256": "480e3411d97a2de6204df00b390477504c4b0ccb5b143a9a08aa003954de9f51"
+    "sha256": "4144ea3ca156a3566ba7dc74f436563ce1c42579edf31cda00b22004622f0180"
   },
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "20d7561b9e7c080924103713a8d7b3e9f20091ee386284d8336baa3a3be303e3"
+    "sha256": "789e24ad1078ffc6e2826002765aed9233b264bb43dd2a0590c98230c4da32b1"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -278,6 +278,10 @@
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/first-check.json",
       "sha256": "2771e10fe2687fe857406d2f5841ade13446acafeaa9831b9eadaac462db398e"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/comparison.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/gdtf-footprint/comparison.json",
+      "sha256": "2676f8cb72bed35d1c581d357c15262c62ab1c625d9cf702a3a5aff4eeff8850"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/replay.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/lighting/gdtf-footprint/replay.json",
@@ -362,6 +366,10 @@
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/result.json",
       "sha256": "1e13c5484df4dfe9ee20745f87d5ff6022dcbea6bac1cb9e7aa1ccbc63f85e8a"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/comparison.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/cut-list/comparison.json",
+      "sha256": "625ae855a06cceee609d33715aba6a11e883c52408c222425bdd0ff05a0c6e91"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/replay.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/subtitles/cut-list/replay.json",
@@ -3574,6 +3582,17 @@
               "matches_current": true
             }
           },
+          "comparison": {
+            "command": "review",
+            "option": "--min-duration-ms",
+            "title": "Does a 500 ms subtitle trigger a 500 ms warning?",
+            "description": "Review Korean and English SRT subtitles after cuts. Compare duration warnings at 500 and 501 ms and see which shortened cues need attention.",
+            "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/#comparison",
+            "input_kind": "synthetic",
+            "package_version": "0.1.0a4",
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/comparison.json",
+            "sha256": "625ae855a06cceee609d33715aba6a11e883c52408c222425bdd0ff05a0c6e91"
+          },
           "title": "Retime two SRT files from one cut list and review boundary cues",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/",
           "input_kind": "synthetic",
@@ -4042,6 +4061,16 @@
               "pointer": "/package_version",
               "matches_current": true
             }
+          },
+          "comparison": {
+            "command": "suggest-free-slots",
+            "title": "Why can 14 free DMX slots be too few for a nine-slot fixture?",
+            "description": "Check an MVR design against a field patch and GDTF footprint. Compare continuous DMX address ranges with fragmented free slots in a separate offline CSV example.",
+            "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/#comparison",
+            "input_kind": "synthetic",
+            "package_version": "0.1.0a3",
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/comparison.json",
+            "sha256": "2676f8cb72bed35d1c581d357c15262c62ab1c625d9cf702a3a5aff4eeff8850"
           },
           "title": "Find a DMX overlap with an MVR file, patch CSV and GDTF footprint",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/",

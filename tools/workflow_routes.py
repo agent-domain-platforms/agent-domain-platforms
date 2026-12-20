@@ -47,16 +47,21 @@ def label(item):
 
 
 def comparisons(notes, workflows):
-    """Only attach evidence to the exact command it tested."""
+    """Match both parts of a workflow, including the absence of an option."""
     found = {}
     for note in notes:
         record = note.get("comparison")
         if record is None:
             continue
-        command = record["command"]
-        if command in found or sum(row["command"] == command for row in workflows) != 1:
-            raise ValueError(f"Comparison requires a unique workflow for {command}")
-        found[command] = record
+        matches = [row for row in workflows
+                   if row["command"] == record["command"]
+                   and row.get("option") == record.get("option")]
+        if len(matches) != 1 or "option" in record and not isinstance(record["option"], str):
+            raise ValueError(f"Comparison requires a unique workflow for {record['command']}")
+        key = label(matches[0])
+        if key in found:
+            raise ValueError(f"Duplicate comparison for {key}")
+        found[key] = record
     return found
 
 
@@ -95,7 +100,7 @@ def render(items, notes=()):
              '· <a href="#your-files">Check the installed version</a></p>']
     for row in items:
         marker = " · Experimental" if row["experimental"] else ""
-        record = evidence.get(row["command"])
+        record = evidence.get(label(row))
         link = (f'<p><a href="{escape(record["guide"])}">{escape(record["title"])}</a> · '
                 f'<a href="{escape(record["evidence_url"])}">Comparison data (JSON)</a></p>'
                 if record else "")

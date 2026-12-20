@@ -83,10 +83,12 @@ Have files ready? Use the [first checks for local files](first-checks/README.md)
 
 Compare `intent`, `requires` and `stop_if` before choosing a workflow. Follow `setup_url` to check prerequisites and use `version_check` to verify the installed CLI. Each `command` and optional `option` names a feature. Read the package guide for its arguments. Use `inspect` to check your response. The examples summarize synthetic runs with the listed packages. A valid result for your files can have different values.
 
-Some profiles include `comparisons` keyed by command. Check that `package_version` matches the profile and verify the SHA-256 of the bytes at `evidence_url` before using the measurements. The `guide` explains the example's decision and stopping conditions.
+Some profiles include `comparisons`. To find the matching record, start with the workflow's `command` and append a space and its `option` if present. For example, `review --min-duration-ms` and `review` have different lookup keys. Treat these keys as identifiers. Check that `package_version` matches the profile and verify the SHA-256 of the bytes at `evidence_url` before using the measurements. The `guide` explains the example's decision and stopping conditions.
 
 - [Compare changes to a Sandy SVG](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/#comparison). If two files show the same smaller calibration box, compare both their coordinate scale and reference paths. An unsupported parent transform leaves the measurement unknown.
 - [Compare label font sizes and verify the PDF barcode](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/#comparison). Choose among passing sizes only. The caller can leave the revision unchanged when all candidates fail.
+- [Check subtitle duration warnings at 500 and 501 ms](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/#comparison). A shortened 500 ms cue triggers a warning only above 500 ms. A plain review omits the warning fields.
+- [Find a contiguous DMX range](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/#comparison). Fourteen free slots in two runs can leave no room for a nine-slot fixture. Check the reason before changing the search start.
 
 For example, if you need to resize a grid around a fixed center panel, first check the quilt profile. For a change in usable fabric width, choose `compare-fabric-widths` and inspect feasibility for both widths before comparing lengths.
 
