@@ -30,6 +30,14 @@ Use `inspect` to find the current edition and its approved images. Chain `patch`
 
 The CLI connects the fixed Typst template, glyph-boundary checks, and edition state, so the caller can use candidate and validation references without wiring those pieces together.
 
+### Preserve exact wording and spaces on fixed cards
+
+The fixed-card PDF check normalizes text with Unicode NFKC and removes whitespace to locate glyphs in a field. It checks their bounds. For example, `5 cm` and `5cm` can match the same glyph span. A passing layout check alone cannot establish which space character the document uses.
+
+1. Compare the approved string with the candidate data returned by `inspect`, code point by code point. Include ordinary spaces (U+0020), no-break spaces (U+00A0) and narrow no-break spaces (U+202F). Stop on any difference.
+2. Validate that candidate, commit with its own passing receipt and check the saved revision's text again. Export the PDF for that revision.
+3. If the exact space or line break matters in the PDF, check the exported text mapping and rendered lines separately. In a synthetic Alpha 10 card, PDFium extracted both no-break variants as ordinary spaces. An extraction that loses the distinction leaves the spacing requirement unverified.
+
 ## Install 0.1.0a6 from alpha 10
 
 Use Python 3.11 or later in a local environment. Rendering also requires Typst 0.15.1 and the pinned Noto Sans KR font in a dedicated `ADP_FONT_DIR`. Follow the tagged README’s runtime setup. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)

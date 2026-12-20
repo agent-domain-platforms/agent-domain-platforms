@@ -2,7 +2,7 @@
   "domain": "publishing",
   "use_when": "Check text fit in two fixed A4 cards from v1 document JSON with literal SKU-A and SKU-B and approved 700 × 300 RGB PNGs.",
   "choose_another_when": "Use the table profile for paginated four-column rows and another tool to edit existing PDF files or lay out variable-height rows.",
-  "check_before_accepting": "Match this profile's CLI version, Typst 0.15.1 and the pinned Noto Sans KR font. Require validate to return passed=true for this candidate.",
+  "check_before_accepting": "Match CLI version, Typst 0.15.1 and pinned Noto Sans KR. Require passed=true for this candidate. Check exact copy separately. Glyph matching ignores spaces.",
   "example": "card-overflow",
   "observed": "The synthetic SKU-A description in card-B measured 790.2 pt against a 198.425 pt limit and was rejected with DESCRIPTION_OVERFLOW.",
   "pointer": "/rejected/diagnostic",

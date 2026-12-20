@@ -248,7 +248,7 @@
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "7e2e5259f30432880cce357b2e5bc00abbacd1b0552166899f93d07c98099b67"
+    "sha256": "8c1abdf1bb3ee580cdad554d2d11a31d379c956ee1f7033416d1ec2350d94309"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
