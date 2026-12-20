@@ -11,7 +11,7 @@ NOTES = {
         "bouts": "Will the planned warp bouts cover all 72 ends?",
     },
     "garment": {
-        "scale": "Why can the scale box shrink when the page size stays the same?",
+        "scale": "Check SVG scale on a FreeSewing Sandy pattern using the viewBox",
     },
 }
 
@@ -83,12 +83,12 @@ def scale_diagram(data):
 # describes one synthetic run. It never stands for an external user's work.
 RECOVERY = {
     "quilting": ("How can I resize a quilt around a fixed center panel?", "fixed-center-panel"),
-    "lighting": ("Why did the CSV miss a DMX overlap in universe 1?", "gdtf-footprint"),
-    "subtitles": ("How does one video cut list retime two SRT tracks?", "cut-list"),
+    "lighting": ("Find a DMX overlap with an MVR file, patch CSV and GDTF footprint", "gdtf-footprint"),
+    "subtitles": ("Retime two SRT files from one cut list and review boundary cues", "cut-list"),
     "publishing": ("How do I keep a card swap and new image when the copy overflows?", "card-overflow"),
     "weaving": ("Which WIF bytes change when I fix a repeating float?", "preserve-wif"),
     "garment": ("Does the skirt stitching line still match the resized waistband?", "waist-seam"),
-    "packaging": ("Will longer label text fit without moving the barcode?", "label-fit"),
+    "packaging": ("Fit label text and verify the EAN-13 barcode in the exported PDF", "label-fit"),
     "stained-glass": ("Can I keep the new seam when one glass color runs short?", "material-limit"),
 }
 
@@ -182,7 +182,66 @@ def measurement_summary(domain, record):
     raise ValueError(domain)
 
 
-def build_recovery(domain, base, render_guide, page, write, package_links):
+REPLAYS = {
+    ("garment", "scale"): (
+        "A doubled viewBox reduced a 100 × 50 mm reference to 50 × 25 mm in document space. "
+        "The scale check reported a mismatch. A missing reference gave an indeterminate result."
+    ),
+    ("packaging", "label-fit"): (
+        "Only the 4.25 mm candidate passed. The 5 mm line overflowed and 4 mm fell below the "
+        "approved minimum. The rendered barcode kept its value and position across the three PDFs."
+    ),
+    ("subtitles", "cut-list"): (
+        "Six cues required review. The first commit failed with unresolved boundaries. "
+        "After review the verified export contained four Korean and three English cues."
+    ),
+    ("lighting", "gdtf-footprint"): (
+        "The Tour8 mode occupied eight slots. Correcting the width alone left an overlap on "
+        "slots 7 and 8. Starting the second fixture at slot 9 passed validation. The repair stayed uncommitted."
+    ),
+}
+
+
+def validate_replay(record, domain, original):
+    """Bind a separate measurement to the exact historical example it revisits."""
+    version = record.get("package_version")
+    limits = record.get("limitations")
+    if (record.get("domain") != domain
+            or record.get("original_sha256") != hashlib.sha256(original).hexdigest()
+            or not isinstance(version, str) or not version.strip() or version != version.strip()
+            or not isinstance(record.get("basis"), str) or not record["basis"].strip()
+            or not isinstance(record.get("observations"), dict) or not record["observations"]
+            or not isinstance(limits, list) or not limits
+            or not all(isinstance(item, str) and item.strip() for item in limits)):
+        raise ValueError(f"Check the {domain} replay and its original measurements")
+
+
+def replay_for(platform, slug, original, base, write):
+    domain = platform["domain"]
+    summary = REPLAYS.get((domain, slug))
+    if not summary:
+        return "", {}
+    src = ROOT / "docs/evidence/replays" / f"{domain}-{slug}.json"
+    raw = src.read_text(encoding="utf-8").encode("utf-8")
+    doc = json.loads(raw)
+    validate_replay(doc, domain, original)
+    path = f"tasks/{domain}/{slug}/replay.json"
+    write(path, raw)
+    replay = {"evidence_url": base + path, "sha256": hashlib.sha256(raw).hexdigest()}
+    limits = "".join(f"<li>{escape(line)}</li>" for line in doc["limitations"])
+    section = f"""<section id="replay">
+<h2>Reproduction with <code>{escape(platform["cli"])} {escape(doc["package_version"])}</code></h2>
+<p>{escape(summary)}</p>
+<p><a href="replay.json">Read the replay measurements (JSON)</a></p>
+<details><summary>How this was checked and what it covers</summary>
+<p>{escape(doc["basis"])}</p><ul>{limits}</ul></details>
+</section>
+<h2>Original example</h2>"""
+    return section, {"replay": replay}
+
+
+def build_recovery(platform, base, render_guide, page, write, package_links):
+    domain = platform["domain"]
     title, slug = RECOVERY[domain]
     folder = Path("examples/decisions") / domain
     path = f"tasks/{domain}/{slug}/"
@@ -217,10 +276,14 @@ def build_recovery(domain, base, render_guide, page, write, package_links):
         heading, guide = render_guide(folder / "fit.md")
         companion = f'<section id="inputs"><h2>{escape(heading)}</h2>{guide}</section>'
         action = '<a href="#inputs">Check my product data and images</a> · '
+    section, extra = replay_for(platform, slug, proof, base, write)
+    prefix = "" if section else f"{escape(receipt_label)} · "
+    if section:
+        section += f'\n<p class="eyebrow">{escape(receipt_label)}</p>'
     content = f"""<article class="measurement">
-<p class="eyebrow">{escape(receipt_label)} · Synthetic input · {escape(domain)}</p>
+<p class="eyebrow">{prefix}Synthetic input · {escape(domain)}</p>
 <h1>{escape(title)}</h1>
-{package_links}
+{package_links}{section}
 <dl class="readings">{items}</dl>
 <p>{action}<a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
 {note}{illustration}{body}
@@ -229,12 +292,13 @@ def build_recovery(domain, base, render_guide, page, write, package_links):
 </article>"""
     write(path + "index.html", page(title, name, url, content, "../../../"))
     write(path + "verification.json", proof)
-    return {"title": title, "url": url, "input_kind": "synthetic", "evidence_url": url + "verification.json",
+    return {**extra, "title": title, "url": url, "input_kind": "synthetic", "evidence_url": url + "verification.json",
             "files": [{"url": url + "verification.json", "sha256": hashlib.sha256(proof).hexdigest()}]}
 
 
-def build_notes(domain, base, render_guide, page, write, package_links):
-    notes = [build_recovery(domain, base, render_guide, page, write, package_links)] if domain in RECOVERY else []
+def build_notes(platform, base, render_guide, page, write, package_links):
+    domain = platform["domain"]
+    notes = [build_recovery(platform, base, render_guide, page, write, package_links)] if domain in RECOVERY else []
     for slug, title in NOTES.get(domain, {}).items():
         root = Path("docs/first-checks") / f"{domain}-{slug}"
         path = f"tasks/{domain}/{slug}/"
@@ -254,17 +318,18 @@ def build_notes(domain, base, render_guide, page, write, package_links):
         write(path + "verification.json", proof)
         links = "".join(f'<a download href="{escape(Path(r["url"]).name)}">{escape(Path(r["url"]).name)}</a> · '
                         for r in resources)
+        section, extra = replay_for(platform, slug, proof, base, write)
         content = f"""<article class="measurement">
 <p class="eyebrow">Synthetic input · {escape(label)}</p>
 <h1>{escape(title)}</h1>
-{package_links}
+{package_links}{section}
 {diagram}
 <p>{links}<a href="verification.json">Checked data (JSON)</a></p>
 {body}
 <p><a href="../#your-files">Check your own inputs</a> · <a href="../">All {escape(domain)} workflows</a></p>
 </article>"""
         write(path + "index.html", page(title, label, url, content, "../../../"))
-        notes.append({"title": title, "url": url, "input_kind": "synthetic",
+        notes.append({**extra, "title": title, "url": url, "input_kind": "synthetic",
                       "evidence_url": url + "verification.json", "files": resources})
     return notes
 

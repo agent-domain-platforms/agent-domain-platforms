@@ -64,6 +64,72 @@ class IntegrationHandoff(unittest.TestCase):
                         self.assertTrue(info["matches_current"])
                     self.assertIn("Recorded with " + value, "".join(guide.text))
 
+    def test_replay_files_preserve_the_original_and_name_the_package(self):
+        expected = {"garment": "scale", "lighting": "gdtf-footprint",
+                    "packaging": "label-fit", "subtitles": "cut-list"}
+        found = {}
+        for task in self.tasks:
+            domain = task["domain"]
+            for case in task["additional_checks"]:
+                if "replay" not in case:
+                    continue
+                with self.subTest(url=case["url"]):
+                    replay = case["replay"]
+                    folder = case["url"].removeprefix(site.BASE)
+                    self.assertNotIn(domain, found)
+                    found[domain] = folder.rstrip("/").split("/")[-1]
+                    self.assertEqual(case["evidence_url"], case["url"] + "verification.json")
+                    self.assertEqual(replay["evidence_url"], case["url"] + "replay.json")
+                    on_disk = (SITE / folder / "replay.json").read_bytes()
+                    doc = json.loads(on_disk)
+                    self.assertEqual(doc["domain"], domain)
+                    self.assertEqual(doc["package_version"], replay["evidence_version"]["recorded"])
+                    self.assertIs(replay["evidence_version"]["matches_current"],
+                                  doc["package_version"] == task["version"])
+                    self.assertEqual(sha256(on_disk).hexdigest(), replay["sha256"])
+                    self.assertEqual(self.catalog["data_copies"][replay["evidence_url"]]["sha256"],
+                                     replay["sha256"])
+                    self.assertEqual(sha256((SITE / folder / "verification.json").read_bytes()).hexdigest(),
+                                     doc["original_sha256"])
+                    for url in (case["url"], task["integration_example"]["url"]):
+                        page = Page(url)
+                        self.assertIn(replay["evidence_url"], page.links)
+                        self.assertIn(case["evidence_url"], page.links)
+                    self.assertIn(doc["package_version"], "".join(Page(case["url"]).text))
+                    self.assertIn(task["cli"], "".join(Page(case["url"]).text))
+        self.assertEqual(expected, found)
+
+    def test_replay_outcomes_and_stopping_points(self):
+        def observations(domain, slug):
+            return json.loads((SITE / "tasks" / domain / slug / "replay.json").read_bytes())["observations"]
+
+        scale = observations("garment", "scale")
+        self.assertEqual(scale["doubled_viewBox"]["document_mm"], [50, 25])
+        self.assertEqual(scale["missing_reference"]["cli_status"], "indeterminate")
+        label = observations("packaging", "label-fit")
+        self.assertEqual([c["size_mm"] for c in label["candidates"] if c["validation"] == "pass"], [4.25])
+        self.assertTrue(label["barcode_position_and_region_pixels_match_original_and_all_candidates"])
+        subs = observations("subtitles", "cut-list")
+        self.assertEqual(subs["boundary_cue_count"], 6)
+        self.assertEqual(subs["output_cue_counts"], {"ko": 4, "en": 3})
+        self.assertFalse(subs["unresolved_validation_valid"])
+        self.assertTrue(subs["export_verified"])
+        patch = observations("lighting", "gdtf-footprint")
+        self.assertEqual(patch["gdtf_checked"]["collision"]["slots"], [7, 8])
+        self.assertEqual(patch["correction"]["second_fixture_new_start_slot"], 9)
+        self.assertTrue(patch["correction"]["repaired_valid"])
+        self.assertFalse(patch["correction"]["repaired_committed"])
+
+    def test_replay_validation_rejects_wrong_source_and_domain(self):
+        check = {"domain": "lighting", "package_version": "0.1.0a3",
+                 "original_sha256": sha256(b"input").hexdigest(),
+                 "observations": {"passed": False}, "basis": "Synthetic test",
+                 "limitations": ["One fixture."]}
+        for override in ({"domain": "garment"}, {"original_sha256": "0" * 64},
+                         {"package_version": ""}, {"limitations": []}, {"observations": {}}):
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                site.observed_checks.validate_replay({**check, **override}, "lighting", b"input")
+
     def test_result_version_does_not_guess_from_release_or_setup(self):
         self.assertEqual(site.evidence_version({"release": "v1.2"}, "1.2"),
                          dict(recorded=None, pointer=None, matches_current=None))

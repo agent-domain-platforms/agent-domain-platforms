@@ -1,0 +1,71 @@
+{
+  "domain": "packaging",
+  "package_version": "0.1.0a5",
+  "basis": "Alpha 10 installed CLI on a fresh local job with a synthetic editable SVG label and ApprovalSpec v1. Compared the requested sizes, then exported and validated each candidate. Reopened the explicitly confirmed PDF in PyMuPDF and decoded the rendered barcode region with ZXing-C++.",
+  "observations": {
+    "page_mm": [
+      120,
+      100
+    ],
+    "approved_minimum_mm": 4.25,
+    "safe_right_edge_mm": 106,
+    "product_anchor_mm": [
+      33,
+      28
+    ],
+    "candidates": [
+      {
+        "size_mm": 5,
+        "validation": "fail",
+        "issues": [
+          "TEXT_UNSAFE"
+        ],
+        "pdf_ink_right_mm": 110.345
+      },
+      {
+        "size_mm": 4.25,
+        "validation": "pass",
+        "issues": [],
+        "pdf_ink_right_mm": 98.7433
+      },
+      {
+        "size_mm": 4,
+        "validation": "fail",
+        "issues": [
+          "FONT_TOO_SMALL"
+        ],
+        "pdf_ink_right_mm": 94.876
+      }
+    ],
+    "confirmed_size_mm": 4.25,
+    "confirmed_span_bbox_mm": [
+      33,
+      23.4313,
+      98.892,
+      29.2708
+    ],
+    "confirmed_ean13": "2345678901234",
+    "declared_barcode_region_mm": [
+      25,
+      52,
+      95,
+      88
+    ],
+    "decoded_barcode_bbox_mm": [
+      36.2373,
+      54.991,
+      83.693,
+      76.962
+    ],
+    "barcode_render_dpi": 600,
+    "barcode_position_and_region_pixels_match_original_and_all_candidates": true,
+    "confirmed_pdf_sha256": "cecb668d08166769eb77bea0ec9bee567f615d5546eec9d36b7c4230cc74454f",
+    "historical_pdf_byte_identical": true
+  },
+  "limitations": [
+    "The synthetic digital sample covers one supported editable label and three requested sizes.",
+    "Barcode position was directly compared in 600 DPI grayscale crops in page coordinates. This does not establish physical print registration or barcode grade.",
+    "The ApprovalSpec barcode quiet-zone rule was unset. Ink behavior, scanner tolerance, ownership and production approval were outside this replay."
+  ],
+  "original_sha256": "072f334d028fdaf53bee6bc7610d922090c306782e530e01d341e266a925874d"
+}

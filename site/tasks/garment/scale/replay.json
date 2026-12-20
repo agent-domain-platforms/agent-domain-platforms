@@ -1,0 +1,53 @@
+{
+  "domain": "garment",
+  "package_version": "0.1.0-alpha.5",
+  "basis": "Offline replay with the installed Alpha 10 diagnose-scale CLI and a separate Python XML and coordinate calculation. Both the historical synthetic Sandy export and a new export of the same settings were checked.",
+  "observations": {
+    "viewport_mm": [
+      1538.02,
+      741.22
+    ],
+    "expected_reference_mm": [
+      100,
+      50
+    ],
+    "original": {
+      "viewBox": [
+        0,
+        0,
+        1538.02,
+        741.22
+      ],
+      "document_mm": [
+        100,
+        50
+      ],
+      "cli_status": "pass"
+    },
+    "doubled_viewBox": {
+      "viewBox": [
+        0,
+        0,
+        3076.04,
+        1482.44
+      ],
+      "document_mm": [
+        50,
+        25
+      ],
+      "cli_status": "mismatch"
+    },
+    "missing_reference": {
+      "document_mm": null,
+      "cli_status": "indeterminate",
+      "reason": "metric_box_missing"
+    },
+    "diagnosis_can_return_ok_true_for_a_mismatch": true
+  },
+  "limitations": [
+    "Synthetic Sandy exports with an explicit millimetre viewport and the marked metric rectangle.",
+    "Measures intrinsic SVG document dimensions. Printing, projector calibration, rendering in an external app, and garment fitting were not tested.",
+    "This replay does not establish support for arbitrary SVG or group transformations."
+  ],
+  "original_sha256": "f7780811eabc12cb18878baffcead56eb77f5b9828f53c134e02d6979477d087"
+}

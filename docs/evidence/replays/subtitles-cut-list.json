@@ -1,0 +1,67 @@
+{
+  "domain": "subtitles",
+  "package_version": "0.1.0a4",
+  "basis": "Replayed the four-cut synthetic example from a fresh workspace using the existing installed Alpha 10 wheel and independently reread both exported SRTs with pysubs2.",
+  "observations": {
+    "cuts_ms": [
+      [
+        2000,
+        3000
+      ],
+      [
+        5000,
+        6200
+      ],
+      [
+        8000,
+        9000
+      ],
+      [
+        9200,
+        9350
+      ]
+    ],
+    "boundary_cue_count": 6,
+    "output_cue_counts": {
+      "ko": 4,
+      "en": 3
+    },
+    "cue_examples": {
+      "en:3": {
+        "original_ms": [
+          3000,
+          4600
+        ],
+        "output_ms": [
+          2000,
+          3600
+        ],
+        "deleted_before_cue_ms": 1000,
+        "deleted_inside_cue_ms": 0
+      },
+      "ko:6": {
+        "original_ms": [
+          9000,
+          10000
+        ],
+        "output_ms": [
+          5800,
+          6650
+        ],
+        "deleted_before_cue_ms": 3200,
+        "deleted_inside_cue_ms": 150
+      }
+    },
+    "unresolved_validation_valid": false,
+    "unresolved_commit_error": "UNRESOLVED_BOUNDARIES",
+    "committed_head_after_rejection": false,
+    "resolved_validation_valid": true,
+    "export_verified": true,
+    "matches_historical_cut_list_summary": true
+  },
+  "limitations": [
+    "Synthetic Korean and English UTF-8 SRTs with deletion-only cuts.",
+    "This replay checks cue text and timing, including cut boundaries. It does not assess audio, rendering or the short-duration warning option."
+  ],
+  "original_sha256": "0bb907402022335792ebc19217ce95a18b4e94b18626150cc6229c6d081494b0"
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How does one video cut list retime two SRT tracks?</title>
+<title>Retime two SRT files from one cut list and review boundary cues</title>
 <meta name="description" content="Apply a video cut list to Korean and English SRT subtitles">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/">
 <link rel="stylesheet" href="../../../site.css">
@@ -19,9 +19,17 @@
 </nav></header>
 <main class="shell" id="main">
 <article class="measurement">
-<p class="eyebrow">Alpha 9 · Synthetic input · subtitles</p>
-<h1>How does one video cut list retime two SRT tracks?</h1>
-<p>Current package <code>agent-domain-subtitles 0.1.0a4</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/subtitles/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p>
+<p class="eyebrow">Synthetic input · subtitles</p>
+<h1>Retime two SRT files from one cut list and review boundary cues</h1>
+<p>Current package <code>agent-domain-subtitles 0.1.0a4</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/subtitles/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p><section id="replay">
+<h2>Reproduction with <code>adp-subtitles 0.1.0a4</code></h2>
+<p>Six cues required review. The first commit failed with unresolved boundaries. After review the verified export contained four Korean and three English cues.</p>
+<p><a href="replay.json">Read the replay measurements (JSON)</a></p>
+<details><summary>How this was checked and what it covers</summary>
+<p>Replayed the four-cut synthetic example from a fresh workspace using the existing installed Alpha 10 wheel and independently reread both exported SRTs with pysubs2.</p><ul><li>Synthetic Korean and English UTF-8 SRTs with deletion-only cuts.</li><li>This replay checks cue text and timing, including cut boundaries. It does not assess audio, rendering or the short-duration warning option.</li></ul></details>
+</section>
+<h2>Original example</h2>
+<p class="eyebrow">Alpha 9</p>
 <dl class="readings"><div><dt>Cuts</dt><dd>4</dd></div><div><dt>Cues for review</dt><dd>6</dd></div><div><dt>Korean cue 6 start</dt><dd>9 → 5.8 s</dd></div></dl>
 <p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
 <p>The original run used <code>adp-subtitles 0.1.0a3</code>. Its JSON summary records the cuts and cue times but omits the package version.</p><p>Use one cut list to retime two independently segmented SRT tracks after deleting parts of a video. In this four-cut example, both tracks move to the edited timeline. Six cues need review before the retimed subtitles can be committed.</p>

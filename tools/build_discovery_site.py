@@ -454,7 +454,7 @@ def write_task(platform, skill_ref, routes, scope):
         }
     # The example's evidence may predate the package used for new input.
     package_links = package_navigation(platform["name"], intake, "../")
-    notes = observed_checks.build_notes(domain, BASE, render_guide, page, write, package_links)
+    notes = observed_checks.build_notes(platform, BASE, render_guide, page, write, package_links)
     if domain == "publishing":
         table = catalog_csv_example(package_links, intake["setup_url"])
         notes.append(table)
@@ -488,7 +488,8 @@ def write_task(platform, skill_ref, routes, scope):
     intake["sample_inputs"] = intake.pop("sample_inputs")
     write(f"tasks/{domain}/first-check.json", json_text(intake) + "\n")
     write(f"tasks/{domain}/result.json", json_text(evidence) + "\n")
-    for item in [example, *notes]:
+    replays = [note["replay"] for note in notes if "replay" in note]
+    for item in [example, *notes, *replays]:
         path = item["evidence_url"].removeprefix(BASE)
         if not path.startswith(f"tasks/{domain}/") or path not in OUTPUTS:
             raise ValueError(f"Missing result for {domain} at {path}")
@@ -610,7 +611,9 @@ def related_checks(task):
     example = task["worked_example"]
     items = "".join(
         f'<li><a href="{escape(note["url"])}">{escape(note["title"])}</a> '
-        f'· {result_link(note, "Verification JSON")}</li>'
+        f'· {result_link(note, "Verification JSON")}'
+        + (f' · {result_link(note["replay"], "Replay JSON")}' if "replay" in note else "")
+        + '</li>'
         for note in task["additional_checks"]
     )
     return (

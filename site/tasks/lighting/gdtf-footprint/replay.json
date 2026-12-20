@@ -1,0 +1,50 @@
+{
+  "domain": "lighting",
+  "package_version": "0.1.0a3",
+  "basis": "Offline reproduction with examples/decisions/lighting/reproduce.py using the repository source CLI. Its lighting package files matched the Alpha 10 wheel.",
+  "observations": {
+    "inputs": "The same synthetic MVR and field CSV were used for both checks. The CSV fixture UUID matched the MVR fixture and its embedded Tour8 mode.",
+    "declared_only": {
+      "valid": true,
+      "errors": 0
+    },
+    "gdtf_checked": {
+      "valid": false,
+      "errors": 2,
+      "footprint": {
+        "declared_slots": 4,
+        "gdtf_slots": 8,
+        "mode": "Tour8"
+      },
+      "collision": {
+        "universe": 1,
+        "slots": [
+          7,
+          8
+        ],
+        "csv_records": [
+          2,
+          3
+        ]
+      },
+      "commit_exit": 2,
+      "retry_replayed": true
+    },
+    "correction": {
+      "width_only_valid": false,
+      "second_fixture_new_start_slot": 9,
+      "repaired_valid": true,
+      "repaired_committed": false
+    },
+    "previous_handoff": {
+      "rows": 3,
+      "preserved": true
+    }
+  },
+  "limitations": [
+    "Synthetic MVR 1.6 single-break fixtures and one physical GDTF 1.2 DMX break.",
+    "Repaired candidate was validated and left uncommitted.",
+    "No multipatch, break overrides, geometry references or live console operations were exercised."
+  ],
+  "original_sha256": "5c988310906ef67556fec921e25f8cec1eb07b5b4f63b617c8cc2d48110d2585"
+}

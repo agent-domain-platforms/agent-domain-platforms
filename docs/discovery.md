@@ -10,6 +10,8 @@ Use the main checkout for the integration script and the guide's release asset f
 
 To verify a sample claim, download the linked `example.evidence` file, compare its SHA-256 and resolve `example.pointer` in **that file**. Check both the type and value against `example.expected`. A matching example still requires separate validation on your own files.
 
+Some entries in `tasks[].additional_checks` include a separate `replay`. Check its `evidence_version.matches_current` before relying on that run. Verify the replay bytes against `replay.sha256`, then check the original result against `original_sha256` in the replay file. Read `basis`, `observations` and `limitations` together. For example, a passing lighting repair can still be an uncommitted candidate.
+
 If a task page is unavailable, open the [GitHub catalog](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/catalog.json). Each task includes its first check, example commands and a `repository_guide` link. For an empty or unavailable task JSON or WIF file, look up its exact public URL in `data_copies`. Compare the downloaded bytes with the listed SHA-256. If the digest differs, refresh the catalog and verify again before using the file. These copies track the main branch. The release package and skill references have their own version pins.
 
 | Task | Package guide | Supported starting point |

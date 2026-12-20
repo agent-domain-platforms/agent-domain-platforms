@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Will longer label text fit without moving the barcode?</title>
+<title>Fit label text and verify the EAN-13 barcode in the exported PDF</title>
 <meta name="description" content="Verify longer copy on an editable EAN-13 label">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/">
 <link rel="stylesheet" href="../../../site.css">
@@ -19,9 +19,17 @@
 </nav></header>
 <main class="shell" id="main">
 <article class="measurement">
-<p class="eyebrow">Alpha 9 · Synthetic input · packaging</p>
-<h1>Will longer label text fit without moving the barcode?</h1>
-<p>Current package <code>agent-domain-packaging 0.1.0a5</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/packaging/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p>
+<p class="eyebrow">Synthetic input · packaging</p>
+<h1>Fit label text and verify the EAN-13 barcode in the exported PDF</h1>
+<p>Current package <code>agent-domain-packaging 0.1.0a5</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/packaging/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p><section id="replay">
+<h2>Reproduction with <code>adp-packaging 0.1.0a5</code></h2>
+<p>Only the 4.25 mm candidate passed. The 5 mm line overflowed and 4 mm fell below the approved minimum. The rendered barcode kept its value and position across the three PDFs.</p>
+<p><a href="replay.json">Read the replay measurements (JSON)</a></p>
+<details><summary>How this was checked and what it covers</summary>
+<p>Alpha 10 installed CLI on a fresh local job with a synthetic editable SVG label and ApprovalSpec v1. Compared the requested sizes, then exported and validated each candidate. Reopened the explicitly confirmed PDF in PyMuPDF and decoded the rendered barcode region with ZXing-C++.</p><ul><li>The synthetic digital sample covers one supported editable label and three requested sizes.</li><li>Barcode position was directly compared in 600 DPI grayscale crops in page coordinates. This does not establish physical print registration or barcode grade.</li><li>The ApprovalSpec barcode quiet-zone rule was unset. Ink behavior, scanner tolerance, ownership and production approval were outside this replay.</li></ul></details>
+</section>
+<h2>Original example</h2>
+<p class="eyebrow">Alpha 9</p>
 <dl class="readings"><div><dt>Right edge before</dt><dd>110.345 mm</dd></div><div><dt>Maximum</dt><dd>106.000 mm</dd></div><div><dt>Right edge after</dt><dd>98.743 mm</dd></div></dl>
 <p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
 <p>On the Alpha 9 packaging build (<code>0.1.0a4</code>), the approved line overflowed at its original 5.0 mm size and passed at 4.25 mm with its original anchor. A later overflowing candidate could not replace the confirmed proof.</p>
