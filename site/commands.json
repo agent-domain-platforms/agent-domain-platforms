@@ -228,5 +228,79 @@
       "response_pointer": "",
       "card_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/lighting/src/adp_lighting/capabilities.json"
     }
-  ]
+  ],
+  "identifiers": {
+    "publishing": [
+      "adp-publishing",
+      "agent-domain-platforms/publishing-pdf",
+      "agent-domain-publishing",
+      "https://github.com/agent-domain-platforms/publishing-pdf",
+      "pdf-product-cards",
+      "publishing",
+      "publishing-pdf"
+    ],
+    "weaving": [
+      "adp-weaving",
+      "agent-domain-platforms/weaving-wif",
+      "agent-domain-weaving",
+      "https://github.com/agent-domain-platforms/weaving-wif",
+      "weaving",
+      "weaving-wif",
+      "wif-weaving"
+    ],
+    "garment": [
+      "adp-garment",
+      "agent-domain-garment",
+      "agent-domain-platforms/garment-patterns",
+      "freesewing-sandy-pattern",
+      "garment",
+      "garment-patterns",
+      "https://github.com/agent-domain-platforms/garment-patterns"
+    ],
+    "packaging": [
+      "adp-packaging",
+      "agent-domain-packaging",
+      "agent-domain-platforms/packaging-labels",
+      "ean13-label-editing",
+      "https://github.com/agent-domain-platforms/packaging-labels",
+      "packaging",
+      "packaging-labels"
+    ],
+    "stained-glass": [
+      "adp-stained-glass",
+      "agent-domain-platforms/stained-glass-design",
+      "agent-domain-stained-glass",
+      "https://github.com/agent-domain-platforms/stained-glass-design",
+      "stained-glass",
+      "stained-glass-design",
+      "stained-glass-panels"
+    ],
+    "quilting": [
+      "adp-quilting",
+      "agent-domain-platforms/quilting-patterns",
+      "agent-domain-quilting",
+      "https://github.com/agent-domain-platforms/quilting-patterns",
+      "quilt-cutting-list",
+      "quilting",
+      "quilting-patterns"
+    ],
+    "subtitles": [
+      "adp-subtitles",
+      "agent-domain-platforms/subtitles-recut",
+      "agent-domain-subtitles",
+      "https://github.com/agent-domain-platforms/subtitles-recut",
+      "retime-srt-cuts",
+      "subtitles",
+      "subtitles-recut"
+    ],
+    "lighting": [
+      "adp-lighting",
+      "agent-domain-lighting",
+      "agent-domain-platforms/lighting-patch",
+      "https://github.com/agent-domain-platforms/lighting-patch",
+      "lighting",
+      "lighting-patch",
+      "mvr-dmx-patch"
+    ]
+  }
 }

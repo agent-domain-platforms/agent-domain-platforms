@@ -573,12 +573,7 @@ def workflow_link():
 def write_home(entries):
     selection = selection_guide.build(entries, OUTPUTS, BASE)
     selection["workflow_index"] = workflow_link()
-    seen_names = set()
     for profile, entry in zip(selection["profiles"], entries, strict=True):
-        names = check_skill.identifiers(entry)
-        if seen_names.intersection(names):
-            raise ValueError("Ambiguous package identifier")
-        seen_names.update(names)
         profile.update(check_skill.identity(entry))
         profile["installer_url"] = entry["first_check"]["release_install"]["url"]
         profile["workflow_commands"] = [workflow_routes.label(w) for w in entry["workflows"]]
@@ -858,7 +853,7 @@ def write_indexes(index, entries, integrations):
         "",
         f"- [한국어 가이드 · 여덟 가지 작업과 오프라인 실행]({BASE}ko/)",
         *(f"- [{entry['title']}]({entry['url']}) · [GitHub guide]({entry['repository_guide']}) · "
-          f"[{check_skill.identity(entry)['repository']}]({entry['source_distribution']['url']}) · "
+          f"[{distribution_name(entry)}]({entry['source_distribution']['url']}) · "
           f"{entry['name']} {entry['version']} · {entry['cli']}" for entry in entries),
         "",
         "## Match an input to a workflow",
@@ -1025,7 +1020,6 @@ def main():
                 raise ValueError(f"{item['domain']}: source tag differs from the package release")
         item["source_distribution"] = distribution
     commands = command_index(index)
-    write("commands.json", json_text(commands) + "\n")
     source = check_commands.document((ROOT / "docs/workflow-routes.json").read_bytes())
     rows = workflow_routes.validate(source, commands, index["platforms"])
     scopes = check_commands.document((ROOT / "docs/integration-scopes.json").read_bytes())
@@ -1036,6 +1030,8 @@ def main():
         domain = platform["domain"]
         skill_ref = args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(domain, SKILL_REF)
         entries.append(write_task(platform, skill_ref, rows[domain]["workflows"], scopes[domain]))
+    commands["identifiers"] = check_skill.identifier_index(entries)
+    write("commands.json", json_text(commands) + "\n")
     write("workflows.json", json_text(workflow_routes.build(entries, commands)) + "\n")
     write_home(entries)
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))

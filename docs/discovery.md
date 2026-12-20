@@ -104,7 +104,13 @@ A reference to [weaving-wif](https://github.com/agent-domain-platforms/weaving-w
 
 ```sh
 python -I -B tools/check_skill.py weaving-wif
+python -I -S -B tools/check_commands.py weaving-wif --require search --require compare-edits
+python -I -S -B tools/try_workflow.py weaving-wif --plan
 ```
+
+Keep the same identifier for all three checks. The first command identifies the installer. The second checks whether both operations ship in that release. The third describes the bundled example without installing a package or running the example. Compare the domain and version in the three results before continuing. A command can be available even when the bundled example does not use it.
+
+The [command index](https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json) groups accepted names under `identifiers` by domain. Match the entire value. A tagged source link for a single package identifies that package only. The shared repository name cannot select a domain.
 
 An exact domain, Skill name, package name, CLI name, repository name, `owner/repository` or listed GitHub repository URL returns the same reference. The command reads the local catalog without fetching URLs or installing software. An unknown or ambiguous name returns `reference_unavailable` and exit code 2.
 

@@ -100,9 +100,18 @@ def compare(entry, response):
     return "match"
 
 
+def resolve(identifier, index):
+    names = index.get("identifiers", {})
+    if not isinstance(names, dict) or any(not isinstance(v, list) for v in names.values()):
+        raise ValueError("Malformed command aliases")
+    entry, = (row for row in index["platforms"]
+              if row["domain"] == identifier or identifier in names.get(row["domain"], []))
+    return entry
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("domain", help="Key from site/commands.json")
+    parser.add_argument("domain", help="Exact domain, repository, package, CLI or Skill from site/commands.json")
     parser.add_argument("--require", action="append", default=[], metavar="COMMAND",
                         help="Repeat for each required command")
     parser.add_argument("--response", metavar="FILE", help="Saved CLI JSON or - for standard input")
@@ -112,7 +121,7 @@ def main(argv=None):
         return 2
     try:
         index = document((ROOT / "site/commands.json").read_bytes())
-        entry, = (r for r in index["platforms"] if r["domain"] == args.domain)
+        entry = resolve(args.domain, index)
         missing = sorted(set(args.require) - set(entry["commands"]))
         output = {**entry, "release": index["release"], "missing": missing, "response_checked": False}
     except (OSError, TypeError, KeyError, ValueError, RecursionError):

@@ -95,7 +95,15 @@ Each repository below contains the selected release's source, tests, CLI contrac
 | Retime two SRT subtitle tracks and review cues across cuts | [subtitles-recut](https://github.com/agent-domain-platforms/subtitles-recut) | `agent-domain-subtitles` | `adp-subtitles` |
 | MVR fixture matching and DMX patch CSV validation | [lighting-patch](https://github.com/agent-domain-platforms/lighting-patch) | `agent-domain-lighting` | `adp-lighting` |
 
-To resolve a repository name offline in this checkout, run `python -I -B tools/check_skill.py weaving-wif`. It reports the matching package, CLI, installer URL and SHA-256. Use the release asset identified by the catalog. A repository name alone does not identify a package on a registry.
+Use the same repository name to [identify an installer, check commands and preview an example](docs/discovery.md#find-a-package-from-a-repository-name). These lookups work offline from the central checkout.
+
+```sh
+python -I -B tools/check_skill.py weaving-wif
+python -I -S -B tools/check_commands.py weaving-wif --require search --require compare-edits
+python -I -S -B tools/try_workflow.py weaving-wif --plan
+```
+
+Compare the domain and version before using the release asset and SHA-256 from the first result. A repository name alone does not identify a package on a registry.
 
 Each distribution's `source-manifest.json` identifies its canonical release commit and file hashes. [Generation tool](tools/build_domain_distributions.py) · [Organization navigation](https://agent-domain-platforms.github.io/)
 

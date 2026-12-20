@@ -56,7 +56,16 @@ def compare_installer(task, supplied, history, tasks=()):
 
 def identity(task):
     """Keep repository, distribution and command names distinct."""
-    url = task["source_distribution"]["url"]
+    source = task["source_distribution"]
+    url = source["url"]
+    if source.get("kind") == "monorepo":
+        domain = task["domain"]
+        tag = task["first_check"]["release_tag"]
+        expected = f"https://github.com/agent-domain-platforms/agent-domain-platforms/tree/{tag}/packages/{domain}"
+        if (source.get("domain") != domain or not re.fullmatch(r"v[0-9][A-Za-z0-9.-]*", tag)
+                or not re.fullmatch(r"[a-z0-9-]+", domain) or url != expected):
+            raise ValueError("Unexpected tagged package source")
+        return {"repository": None, "repository_url": url, "package": task["name"], "cli": task["cli"]}
     match = re.fullmatch(r"https://github\.com/agent-domain-platforms/([a-z0-9-]+)", url)
     if not match:
         raise ValueError("Unexpected source repository")
@@ -66,8 +75,24 @@ def identity(task):
 
 def identifiers(task):
     names = identity(task)
-    return {task["domain"], task["optional_agent_skill"]["name"], *names.values(),
-            names["repository_url"].removeprefix("https://github.com/")}
+    result = {task["domain"], task["optional_agent_skill"]["name"], names["package"],
+              names["cli"], names["repository_url"]}
+    if names["repository"]:
+        result.update((names["repository"], names["repository_url"].removeprefix("https://github.com/")))
+    return result
+
+
+def identifier_index(tasks):
+    """Do not let a repository or Skill alias shadow another domain."""
+    result = {}
+    seen = set()
+    for task in tasks:
+        names = identifiers(task)
+        if seen.intersection(names):
+            raise ValueError("Ambiguous package identifier")
+        seen.update(names)
+        result[task["domain"]] = sorted(names)
+    return result
 
 
 def lookup(identifier, catalog):

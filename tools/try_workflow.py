@@ -46,6 +46,29 @@ def platforms():
     return {item["domain"]: item for item in catalog["platforms"]}
 
 
+def resolve_domain(identifier, index):
+    """Read only the trusted checkout. Never use an alias as a path or executable."""
+    if identifier in index:
+        return identifier
+    try:
+        commands = json.loads((ROOT / "site/commands.json").read_bytes())
+        if any(not isinstance(names, list) for names in commands["identifiers"].values()):
+            raise ValueError("Malformed command aliases")
+        domain, = (key for key, names in commands["identifiers"].items()
+                   if identifier in names)
+        item = index[domain]
+        entry, = (row for row in commands["platforms"] if row["domain"] == domain)
+        asset = item["release_assets"][0]
+        expected_url = f"{RELEASES}v{commands['release']}/{asset['filename']}"
+        if (entry["package"] == item["name"] and entry["version"] == item["version"]
+                and entry["capability_argv"] == item["capability_argv"]
+                and asset["url"] == expected_url):
+            return domain
+    except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError, RecursionError):
+        pass
+    raise argparse.ArgumentTypeError("Unknown, ambiguous or stale identifier. Check site/commands.json.")
+
+
 def plan(item):
     node = item["domain"] == "garment"
     local = item["domain"] in CHECKOUT_DOMAINS
@@ -236,7 +259,8 @@ def main():
             stream.reconfigure(encoding="utf-8")
     index = platforms()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("domain", choices=sorted(index))
+    parser.add_argument("domain", type=lambda name: resolve_domain(name, index),
+                        help="Exact domain, repository, package, CLI or Skill from site/commands.json")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--plan", action="store_true", help="Print the task, input limits and setup without installing")
     action.add_argument("--out", type=Path, help="Run the example and create this new directory")

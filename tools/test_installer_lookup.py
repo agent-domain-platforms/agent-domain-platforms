@@ -1,11 +1,16 @@
 """Verify directory checks offline, including older package digests."""
+import argparse
+import copy
 import json
 from pathlib import Path
 import subprocess
 import sys
 import unittest
+from unittest import mock
 
+import check_commands
 import check_skill
+import try_workflow
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,10 +29,13 @@ class InstallerLookup(unittest.TestCase):
         for p in profiles:
             task = self.tasks[p["domain"]]
             url = task["source_distribution"]["url"]
-            slug = url.rsplit("/", 1)[1]
+            tagged = task["source_distribution"].get("kind") == "monorepo"
+            slug = None if tagged else url.rsplit("/", 1)[1]
             expected = check_skill.reference(task["domain"])
-            for identifier in (slug, "agent-domain-platforms/" + slug, url, task["name"],
-                               task["cli"], task["optional_agent_skill"]["name"]):
+            names = [task["domain"], url, task["name"], task["cli"], task["optional_agent_skill"]["name"]]
+            if slug:
+                names.extend((slug, "agent-domain-platforms/" + slug))
+            for identifier in names:
                 with self.subTest(identifier=identifier):
                     self.assertEqual(check_skill.reference(identifier), expected)
             for field, value in (("repository", slug), ("repository_url", url),
@@ -37,11 +45,63 @@ class InstallerLookup(unittest.TestCase):
             self.assertEqual(p["installer_url"], expected["installer"]["url"])
             self.assertEqual(p["installer_sha256"], expected["installer"]["sha256"])
 
+    def test_reference_command_and_plan_agree_for_all_identifiers(self):
+        index = check_commands.document((SITE / "commands.json").read_bytes())
+        platforms = try_workflow.platforms()
+        self.assertEqual(index["identifiers"], check_skill.identifier_index(self.tasks.values()))
+        for domain, names in index["identifiers"].items():
+            task = self.tasks[domain]
+            for name in names:
+                with self.subTest(name=name):
+                    command = check_commands.resolve(name, index)
+                    key = try_workflow.resolve_domain(name, platforms)
+                    self.assertEqual((domain, domain), (command["domain"], key))
+                    self.assertEqual(command["version"], task["version"])
+                    self.assertEqual(try_workflow.plan(platforms[key])["archive"]["url"],
+                                     task["first_check"]["release_install"]["url"])
+
+    def test_tagged_source_is_scoped_to_one_package(self):
+        task = self.tasks["weaving"]
+        base = "https://github.com/agent-domain-platforms/agent-domain-platforms"
+        url = base + "/tree/" + task["first_check"]["release_tag"] + "/packages/weaving"
+        source = dict(kind="monorepo", domain="weaving", url=url)
+        row = dict(task, source_distribution=source)
+        self.assertIsNone(check_skill.identity(row)["repository"])
+        self.assertIn(url, check_skill.identifiers(row))
+        self.assertNotIn("agent-domain-platforms", check_skill.identifiers(row))
+        self.assertNotIn(base, check_skill.identifiers(row))
+        for other in (url + "/extra", url.replace("/weaving", "/lighting"), base):
+            with self.assertRaises(ValueError):
+                check_skill.identity(dict(task, source_distribution=dict(source, url=other)))
+
+    def test_stale_ambiguous_and_unknown_names_stop_before_any_setup(self):
+        index = check_commands.document((SITE / "commands.json").read_bytes())
+        platforms = try_workflow.platforms()
+        name = self.tasks["weaving"]["cli"]
+        stale = dict(index, release="0.0.0")
+        duplicate = copy.deepcopy(index)
+        duplicate["identifiers"]["lighting"].append(name)
+        malformed = dict(index, identifiers={"weaving": name})
+        for bad in (duplicate, malformed):
+            with self.assertRaises(ValueError):
+                check_commands.resolve(name, bad)
+        for doc in (stale, duplicate, malformed):
+            with mock.patch.object(Path, "read_bytes", return_value=json.dumps(doc).encode()):
+                with self.assertRaises(argparse.ArgumentTypeError):
+                    try_workflow.resolve_domain(name, platforms)
+        for invalid in ("../weaving", "https://example.org/weaving", "adp-weaving "):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                try_workflow.resolve_domain(invalid, platforms)
+            with self.assertRaises(ValueError):
+                check_commands.resolve(invalid, index)
+
     def test_ambiguous_or_unlisted_identifiers_have_no_fallback(self):
         first, second = list(self.tasks.values())[:2]
         catalog = {"tasks": [first, {**second, "cli": first["name"]}]}
         with self.assertRaises(ValueError):
             check_skill.lookup(first["name"], catalog)
+        with self.assertRaises(ValueError):
+            check_skill.identifier_index(catalog["tasks"])
         for name in ("unknown/weaving-wif", "https://example.org/weaving-wif",
                      "weaving-wif?x=1", "weaving-wif.git", "../weaving-wif", "weaving-wif "):
             with self.subTest(name=name), self.assertRaises(ValueError):

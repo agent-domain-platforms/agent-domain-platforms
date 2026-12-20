@@ -6,15 +6,15 @@
   "command_check": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/commands.json",
-    "index_sha256": "ba6abb63e7bf810322459770986e70d1451540698b2080d1dd2f11e038d214d0",
+    "index_sha256": "f24929edebeace8187aa484a8c1a16a1899d0fbd56bb24d26e5dbf813ea3e969",
     "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/check_commands.py",
-    "sha256": "b51f0e67cdbd75f74e3b3dae9f08406400dc47b71dc361d40b40b03db4a5b5a9",
+    "sha256": "dab4b37c132d5303b7db594a0e8e24adb73b771d5e2e54b675ddb787a12c7c1e",
     "guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-commands-before-chaining-edits",
     "scope": "Check declared commands and optionally compare a saved capability response offline."
   },
   "skill_check": {
     "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/check_skill.py",
-    "sha256": "d3978780d1ecf5a7929f8f2dff6b01bf06574a6c4b4969065923c0e9126dc40b",
+    "sha256": "57f6b06bd772f702a2de4453436dc7f0643741059c13c55a95cdc74c7e037d6c",
     "guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-a-skill-from-a-directory",
     "scope": "Compare raw Skill bytes or the SHA-256 displayed for a wheel or npm archive against a trusted checkout. Installer references do not verify downloaded files.",
     "installer_history": [
