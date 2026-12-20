@@ -19,9 +19,17 @@
 </nav></header>
 <main class="shell" id="main">
 <article class="measurement">
-<p class="eyebrow">Recorded package 0.1.0a3 · Synthetic input · quilting</p>
+<p class="eyebrow">Synthetic input · quilting</p>
 <h1>How can I resize a quilt around a fixed center panel?</h1>
-<p>Current package <code>agent-domain-quilting 0.1.0a3</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/quilting/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p>
+<p>Current package <code>agent-domain-quilting 0.1.0a3</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/quilting/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p><section id="replay">
+<h2>Reproduction with <code>adp-quilting 0.1.0a3</code></h2>
+<p>A second check varies the usable fabric width for the same 20 block cuts. At 25½ inches three pieces fit in each strip. At 25⅜ inches only two fit. Rounding to 4½-inch purchase increments raised the required length from 49½ to 67½ inches.</p>
+<p><a href="replay.json">Read the replay measurements (JSON)</a></p>
+<details><summary>How this was checked and what it covers</summary>
+<p>Alpha 10 compare-fabric-widths on the synthetic 6 by 4 small grid with a fixed 16 by 12 inch center panel. It needs 20 block cuts of 8.5 by 6.5 inches. Widths and lengths use integer eighth-inches and purchases round up in 4.5-inch increments.</p><ul><li>Synthetic fixed-direction rectangular cuts for one selected size and fabric. No pattern, revision, or kit is modified.</li><li>The usable widths are hypothetical. No fabric behavior, rotated cuts, or nesting was evaluated.</li><li>This run compares widths on an existing revised pattern. The fixed-center decision separately changes grid size at a fixed 40-inch usable width.</li></ul></details>
+</section>
+<h2>Original example</h2>
+<p class="eyebrow">Recorded package 0.1.0a3</p>
 <dl class="readings"><div><dt>Blocks</dt><dd>12 → 20</dd></div><div><dt>Fabric strips</dt><dd>3 → 5</dd></div><div><dt>Buy for blocks</dt><dd>22.5 → 36 in</dd></div></dl>
 <p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
 <figure class="reading"><figcaption>Same 16 × 12 inch panel, three grid widths</figcaption><div class="panel-grids"><div><strong>Original · 4 × 4</strong>

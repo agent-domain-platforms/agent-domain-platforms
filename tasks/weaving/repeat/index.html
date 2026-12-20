@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What happens when a six-pick repeat starts over?</title>
+<title>Check long floats across an eight-shaft WIF repeat boundary</title>
 <meta name="description" content="Eight-shaft WIF repeat-boundary check">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/">
 <link rel="stylesheet" href="../../../site.css">
@@ -20,8 +20,15 @@
 <main class="shell" id="main">
 <article class="measurement">
 <p class="eyebrow">Synthetic input · Eight-shaft WIF repeat-boundary check</p>
-<h1>What happens when a six-pick repeat starts over?</h1>
-<p>Current package <code>agent-domain-weaving 0.1.0a6</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p>
+<h1>Check long floats across an eight-shaft WIF repeat boundary</h1>
+<p>Current package <code>agent-domain-weaving 0.1.0a6</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p><section id="replay">
+<h2>Reproduction with <code>adp-weaving 0.1.0a6</code></h2>
+<p>The eight-shaft WIF passed the three-crossing limit in a single pass. Repeating the picks revealed a float spanning four crossings across the join. An independent calculation agreed with the CLI in all four repeat modes.</p>
+<p><a href="replay.json">Read the replay measurements (JSON)</a></p>
+<details><summary>How this was checked and what it covers</summary>
+<p>Alpha 10 installed CLI and an independent calculation on the same public synthetic eight-shaft WIF from the Alpha 9 repeat example.</p><ul><li>One synthetic rising-shed WIF with a supported tie-up and single assignments.</li><li>This checks one unedited export and digital float counts. It does not test edits, physical weaving, loom control, or external editors.</li></ul></details>
+</section>
+<h2>Original example</h2>
 <figure class="reading">
 <figcaption>Warp end 6 · pick numbers from the synthetic WIF</figcaption>
 <p>One pass through the six rows</p>

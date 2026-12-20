@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "status": "experimental-alpha",
-  "scope": "One use case per package. Check the full guide for other profiles. The first check covers setup and may use a different sample. Each pointer refers only to its linked synthetic evidence file. An integration runs the package CLI (package_workflow) or reads existing files (sample_readback). Review the optional Skill before using it. Validate your own candidate separately before committing.",
+  "scope": "One use case per package. Check the full guide for other profiles. The first check covers setup and may use a different sample. Each pointer refers only to its linked synthetic evidence file. Replays may cover another case. Compare their versions with the package version. An integration runs the package CLI (package_workflow) or reads existing files (sample_readback). Review the optional Skill before using it. Validate your own candidate separately before committing.",
   "profiles": [
     {
       "domain": "publishing",
@@ -21,7 +21,15 @@
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
         "sha256": "8073920a1a164944f0b6efb4236454ae0d57e9b172548c09e21ce8601d97b652"
       },
+      "replays": [
+        {
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/replay.json",
+          "sha256": "305c040f344e702606b18d424a90cedcbe879776c12d909bc8651b4e7d61d205",
+          "version": "0.1.0a6"
+        }
+      ],
       "example": {
+        "recorded_version": "0.1.0a5",
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/",
         "observed": "The synthetic SKU-A description in card-B measured 790.2 pt against a 198.425 pt limit and was rejected with DESCRIPTION_OVERFLOW.",
         "evidence": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/verification.json",
@@ -54,7 +62,15 @@
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
         "sha256": "e1dfa996100fd8dc7052d840e22f72a6cdca038a866d742c64853fce23c29aed"
       },
+      "replays": [
+        {
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/replay.json",
+          "sha256": "b9283e8f7a8bd926e5534819ddf3392f7f91abeb43a382c5bb655f531189c094",
+          "version": "0.1.0a6"
+        }
+      ],
       "example": {
+        "recorded_version": "0.1.0a5",
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/",
         "observed": "The synthetic plan totals 64 ends, which is 8 short of the 72-end WIF draft.",
         "evidence": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/verification.json",
@@ -87,7 +103,15 @@
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
         "sha256": "f65a5de338207ebdf7d5862b286ab56557c5c52baef8775e9d151d202bf53299"
       },
+      "replays": [
+        {
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/replay.json",
+          "sha256": "a33ae70c3dbb7b7764b52ae72141c7a6d485180872151681af0241d2ae78fefa",
+          "version": "0.1.0-alpha.5"
+        }
+      ],
       "example": {
+        "recorded_version": "0.1.0-alpha.4",
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/",
         "observed": "The synthetic waist-seam example returned VALIDATION_MISMATCH when a prior revision's validation was supplied for the new candidate.",
         "evidence": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/verification.json",
@@ -120,7 +144,15 @@
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
         "sha256": "4e5fd74c8490628ac6186b9182ce3021fff0aa05caf6c0fb40cd68e0eff15247"
       },
+      "replays": [
+        {
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/replay.json",
+          "sha256": "5217ef13c7d876e9ff57c4c6f3c0f3a32bef24e10bf8ae14a9f083c7fd40e315",
+          "version": "0.1.0a5"
+        }
+      ],
       "example": {
+        "recorded_version": "0.1.0a4",
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/",
         "observed": "At 5 mm ink exceeded the safe area, at 4 mm the font floor failed, and the passing 4.25 mm PDF decoded EAN-13 2345678901234.",
         "evidence": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/verification.json",
@@ -153,7 +185,15 @@
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
         "sha256": "be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e"
       },
+      "replays": [
+        {
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/replay.json",
+          "sha256": "a4c86e319e8349d5709e773baabbd23cd87069297dc99092cbaa78b82f8cf09d",
+          "version": "0.1.0a6"
+        }
+      ],
       "example": {
+        "recorded_version": "0.1.0a5",
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/",
         "observed": "In the synthetic example, moving the seam from x=60 to x=80 mm failed validation because amber area was 4,800 mm² against a 4,200 mm² cap.",
         "evidence": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json",
@@ -186,7 +226,15 @@
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
         "sha256": "3d21d6452b52be836202f9cd1ec0eb94ee37befe21c57606be4bb0580a949e66"
       },
+      "replays": [
+        {
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/replay.json",
+          "sha256": "32b692565c45e7a6810b43a4a51007099565a2cbd5294322fad20f9ed87c3174",
+          "version": "0.1.0a3"
+        }
+      ],
       "example": {
+        "recorded_version": "0.1.0a3",
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/",
         "observed": "The synthetic 6x4 grid requires 36 inches of block fabric after purchase rounding.",
         "evidence": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json",
@@ -219,7 +267,15 @@
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
         "sha256": "30805c2a4805167d1b7e9a696de76ce7eb1ebccd9b4363d858d253a6531d8662"
       },
+      "replays": [
+        {
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/replay.json",
+          "sha256": "9a5b6607086f0b70972105ac7bf28d6754c3410898be8009e227f892eb821c42",
+          "version": "0.1.0a4"
+        }
+      ],
       "example": {
+        "recorded_version": null,
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/",
         "observed": "Four deletion intervals flag six distinct boundary cues for review in the synthetic Korean and English cut-list example.",
         "evidence": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/verification.json",
@@ -252,7 +308,15 @@
         "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
         "sha256": "962beccde5abad56180486c23ecdb4815d400b29b895d4b3fe303d5767bd27da"
       },
+      "replays": [
+        {
+          "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/replay.json",
+          "sha256": "2ac08d39bdca71bb645e0588880df2ea49d4915617893c5c27e2b93a3bf9bd7f",
+          "version": "0.1.0a3"
+        }
+      ],
       "example": {
+        "recorded_version": "0.1.0a2",
         "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/",
         "observed": "On synthetic inputs, GDTF checking found a universe 1 overlap starting at slot 7 and blocked the commit.",
         "evidence": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/verification.json",

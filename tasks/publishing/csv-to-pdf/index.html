@@ -19,13 +19,21 @@
 </nav></header>
 <main class="shell" id="main">
 <article class="measurement">
-<p class="eyebrow">Alpha 9 · Direct row edit · catalog-table-a4@1 · Synthetic data</p>
+<p class="eyebrow">catalog-table-a4@1 · Synthetic data</p>
 <h1>How do I turn a CSV price list into an A4 PDF catalog with Typst?</h1>
 <p>Current package <code>agent-domain-publishing 0.1.0a6</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p>
 <p>Comparing two price lists? <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md#plan-edits-from-two-csv-snapshots">Plan edits
 from two snapshots with Alpha 10</a>. Both lists must have the same unique IDs in the same order.
-Check the proposed price cell before applying it. The saved PDFs below show a separate
-single-file import followed by a direct row edit.</p>
+Check the proposed price cell before applying it.</p>
+<section id="replay">
+<h2>Reproduction with <code>adp-publishing 0.1.0a6</code></h2>
+<p>Both workflows preserved the leading zeros in product 007 and changed one price. Planning the edit from two CSV snapshots produced the same PDF as editing the row directly. A reordered input was rejected without changing the committed catalog.</p>
+<p><a href="replay.json">Read the replay measurements (JSON)</a></p>
+<details><summary>How this was checked and what it covers</summary>
+<p>Two fresh synthetic workflows against the verified Alpha 10 wheel using Typst 0.15.1. PDFium checked the exported PDF cells and Poppler rendered the pages for visual review.</p><ul><li>This is a fixed four-column A4 table test with synthetic input. The historical test was replayed on Alpha 10 with only its version guard and corresponding labels changed.</li><li>The converter reads CSV and emits JSON. Planning proposes field edits, leaves committed state and input files intact, and does not test PDF fit. Review edits, validate the exact candidate, commit and check the exported PDF.</li><li>Both snapshots need matching ordered unique IDs and a before snapshot equal to the current committed table. Only the chosen synthetic example establishes that one price cell changed.</li><li>This does not check arbitrary layouts, existing PDF editing, live website behavior, a fresh install or physical print output.</li></ul></details>
+</section>
+<h2>Original example</h2>
+<p>The saved Alpha 9 PDFs below show a single-file import followed by a direct row edit.</p>
 <p>Keep row IDs and prices as strings. The converter prepares an input request.
 The publishing CLI renders and checks the PDF.</p>
 <table><caption>Input from <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/sample.csv">sample.csv</a></caption>
