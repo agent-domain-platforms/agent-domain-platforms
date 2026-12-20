@@ -110,6 +110,12 @@ python -I -S -B tools/try_workflow.py weaving-wif --plan
 
 Keep the same identifier for all three checks. The first command identifies the installer. The second checks whether both operations ship in that release. The third describes the bundled example without installing a package or running the example. Compare the domain and version in the three results before continuing. A command can be available even when the bundled example does not use it.
 
+For the WIF request above, `missing` is empty. Inside `bundled_example`, `requested_in_example` lists `search` and `requested_outside_example` lists `compare-edits`. Plan a separate check for the comparison. Only undeclared commands enter `missing`. The release check keeps its existing exit codes.
+
+The [command index](../site/commands.json) has a `bundled_examples` entry per domain. Its command list comes from reviewing the default installed-package path in the synthetic example, including expected rejections. The list omits setup and source-checkout probes. It gives neither call order nor proof that a command succeeded. `recorded_checks` names the assertions in the saved result. Both offline tools leave `runtime_verified` false. Use `--plan` in a current checkout to compare the driver and sample hashes before running the example.
+
+When the driver, saved result or release changes, review the calls and evidence again and update [the reviewed command sets](example-commands.json) before regenerating the index. The site build rejects stale file hashes, duplicate names and commands outside the release contract.
+
 The [command index](https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json) groups accepted names under `identifiers` by domain. Match the entire value. A tagged source link for a single package identifies that package only. The shared repository name cannot select a domain.
 
 An exact domain, Skill name, package name, CLI name, repository name, `owner/repository` or listed GitHub repository URL returns the same reference. The command reads the local catalog without fetching URLs or installing software. An unknown or ambiguous name returns `reference_unavailable` and exit code 2.

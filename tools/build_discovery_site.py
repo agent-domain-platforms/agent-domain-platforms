@@ -740,6 +740,41 @@ def workflow_feed(entries, copies):
     }
 
 
+def bundled_examples(entries, commands, reviews):
+    """Bind the reviewed default call set to the driver and its synthetic evidence."""
+    platforms = {row["domain"]: row for row in commands["platforms"]}
+    if set(reviews) != set(platforms) or {e["domain"] for e in entries} != set(platforms):
+        raise ValueError("Review one example per released domain")
+    result = {}
+    for entry in entries:
+        domain = entry["domain"]
+        row = platforms[domain]
+        review = reviews[domain]
+        example = entry["worked_example"]
+        folder = ROOT / "examples/verified" / domain
+        driver = (folder / "run.py").read_bytes()
+        raw = (folder / "sample/workflow-result.json").read_bytes()
+        receipt = check_commands.document(raw)
+        checks = receipt.get("checks")
+        names = review["commands"]
+        if (not names or names != sorted(set(names)) or not set(names) <= set(row["commands"])
+                or review["driver_sha256"] != hashlib.sha256(driver).hexdigest()
+                or review["sample_sha256"] != hashlib.sha256(raw).hexdigest()
+                or review["sample_sha256"] != example["files"]["workflow-result.json"]["sha256"]
+                or receipt.get("ok") is not True or receipt.get("domain") != domain
+                or receipt.get("version") != row["version"] or entry["version"] != row["version"]
+                or not isinstance(checks, dict) or not checks or any(v is not True for v in checks.values())):
+            raise ValueError(f"Recheck bundled example commands and sample for {domain}")
+        result[domain] = {
+            "basis": "static_review_default_installed_driver", "runtime_verified": False,
+            "version": row["version"], "question": example["question"], "commands": names,
+            "driver_sha256": review["driver_sha256"], "sample_sha256": review["sample_sha256"],
+            "recorded_checks": sorted(checks), "evidence_url": example["evidence_url"],
+            "guide_url": example["guide_url"],
+        }
+    return result
+
+
 def command_index(index):
     """Prefer the tagged source even if a development CLI still reports the release version."""
     tag = "v" + index["release"]
@@ -1031,6 +1066,8 @@ def main():
         skill_ref = args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(domain, SKILL_REF)
         entries.append(write_task(platform, skill_ref, rows[domain]["workflows"], scopes[domain]))
     commands["identifiers"] = check_skill.identifier_index(entries)
+    reviews = check_commands.document((ROOT / "docs/example-commands.json").read_bytes())
+    commands["bundled_examples"] = bundled_examples(entries, commands, reviews)
     write("commands.json", json_text(commands) + "\n")
     write("workflows.json", json_text(workflow_routes.build(entries, commands)) + "\n")
     write_home(entries)

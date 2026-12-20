@@ -69,6 +69,24 @@ def resolve_domain(identifier, index):
     raise argparse.ArgumentTypeError("Unknown, ambiguous or stale identifier. Check site/commands.json.")
 
 
+def example_scope(item):
+    domain = item["domain"]
+    folder = EXAMPLES / domain
+    try:
+        index = json.loads((ROOT / "site/commands.json").read_bytes())
+        example = index["bundled_examples"][domain]
+        entry, = (row for row in index["platforms"] if row["domain"] == domain)
+        names = example["commands"]
+        require(example["version"] == item["version"] == entry["version"]
+                and names and names == sorted(set(names)) and set(names) <= set(entry["commands"])
+                and example["driver_sha256"] == sha256(folder / "run.py")
+                and example["sample_sha256"] == sha256(folder / "sample" / RECEIPT),
+                "Bundled example differs from the reviewed command index")
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        raise ExampleError("Bundled example scope unavailable") from exc
+    return example
+
+
 def plan(item):
     node = item["domain"] == "garment"
     local = item["domain"] in CHECKOUT_DOMAINS
@@ -80,6 +98,7 @@ def plan(item):
         "setup": "Temporary npm project" if node else "Temporary virtual environment",
         "dependencies": "Installation can contact package registries. Use --cli for a preinstalled copy.",
         "input": "Bundled synthetic fixtures only",
+        "bundled_example": example_scope(item),
         "checkout_available": local,
         "checkout_argv": ["python", "-I", "-S", "-B", "tools/try_workflow.py", item["domain"],
                           "--checkout", "--out", "local-" + item["domain"]] if local else None,

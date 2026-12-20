@@ -105,6 +105,8 @@ python -I -S -B tools/try_workflow.py weaving-wif --plan
 
 Compare the domain and version before using the release asset and SHA-256 from the first result. A repository name alone does not identify a package on a registry.
 
+In this example, both requested commands ship with the release. The bundled WIF example uses `search` and leaves `compare-edits` for a separate check. Inspect `bundled_example.requested_outside_example` before relying on the sample for your workflow.
+
 Each distribution's `source-manifest.json` identifies its canonical release commit and file hashes. [Generation tool](tools/build_domain_distributions.py) · [Organization navigation](https://agent-domain-platforms.github.io/)
 
 ## Examples for existing toolchains

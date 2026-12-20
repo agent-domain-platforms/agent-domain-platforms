@@ -123,7 +123,17 @@ def main(argv=None):
         index = document((ROOT / "site/commands.json").read_bytes())
         entry = resolve(args.domain, index)
         missing = sorted(set(args.require) - set(entry["commands"]))
+        example = index["bundled_examples"][entry["domain"]]
+        covered = set(example["commands"])
+        if (example["version"] != entry["version"] or not covered
+                or sorted(covered) != example["commands"] or not covered <= set(entry["commands"])):
+            raise ValueError("Inconsistent example reference")
+        declared = set(args.require).intersection(entry["commands"])
         output = {**entry, "release": index["release"], "missing": missing, "response_checked": False}
+        output["bundled_example"] = {
+            **example, "requested_in_example": sorted(declared & covered),
+            "requested_outside_example": sorted(declared - covered),
+        }
     except (OSError, TypeError, KeyError, ValueError, RecursionError):
         print('{"status":"reference_unavailable"}')
         return 2

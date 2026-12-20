@@ -1,0 +1,115 @@
+{
+  "publishing": {
+    "driver_sha256": "4d12632704ba0d2743d34d1bb78fe0cfe72cab5593cfc15929960e7b940e617c",
+    "sample_sha256": "67d667921e93faa92311036074248f35eddf728306f30eaaf9ac73b3ab5fb8d2",
+    "commands": [
+      "commit",
+      "export",
+      "init",
+      "insert-row",
+      "inspect",
+      "validate"
+    ]
+  },
+  "weaving": {
+    "driver_sha256": "2b03f9f5cc2123fa557587cb9deea49eab8aa8d62caa32bc5c5b4db4cef6ac77",
+    "sample_sha256": "d6c868e4f602cc8817e68a25083ab96ff871882dfff07f20e04c0d5f4aa08231",
+    "commands": [
+      "commit",
+      "derive",
+      "export",
+      "import",
+      "inspect",
+      "patch",
+      "rethread",
+      "search",
+      "verify"
+    ]
+  },
+  "garment": {
+    "driver_sha256": "458f8e55876c9e23870e6343499ee485a16ad75d5c707797d64084c53a51c783",
+    "sample_sha256": "bd2503e3e023ddc2364657253acdeaaca70ad8d4c83a20551cc9e6149e55ea2d",
+    "commands": [
+      "commit",
+      "edit",
+      "export",
+      "init",
+      "regenerate",
+      "validate",
+      "version"
+    ]
+  },
+  "packaging": {
+    "driver_sha256": "0833a54bc8966a20504507b19bac44a09217b7b854c369fb3269ad73dde79bd5",
+    "sample_sha256": "6d421d4383ff022cad774ae9867a5ea904137c15d5134b346acadc1b462a2991",
+    "commands": [
+      "commit",
+      "describe",
+      "export",
+      "init",
+      "patch",
+      "status",
+      "validate"
+    ]
+  },
+  "stained-glass": {
+    "driver_sha256": "24d3326cc53e8ae914afc541923662ad340a6393023a1100a4ac662201f0d654",
+    "sample_sha256": "1e13c5484df4dfe9ee20745f87d5ff6022dcbea6bac1cb9e7aa1ccbc63f85e8a",
+    "commands": [
+      "area",
+      "commit",
+      "export",
+      "init",
+      "inspect",
+      "split-piece",
+      "validate"
+    ]
+  },
+  "quilting": {
+    "driver_sha256": "ca5433ff8214b58bd1540ec0c7fd80502ad9ff7674a42a06316f43662e2082d5",
+    "sample_sha256": "daf2c19c1b6d93c82630197d9a446659dc39375ec9e543544dc01a66be2f331e",
+    "commands": [
+      "audit",
+      "capabilities",
+      "commit",
+      "export",
+      "init",
+      "inspect",
+      "propose-grid",
+      "select",
+      "validate",
+      "verify-export"
+    ]
+  },
+  "subtitles": {
+    "driver_sha256": "65aebc1a7189813762d3921655636c946046d66419531b16d070297b0064c577",
+    "sample_sha256": "82c36593d6b55c62d818b709fea64c2ebe8ed130ff7de9938293d3e1b1595dc0",
+    "commands": [
+      "capabilities",
+      "commit",
+      "export",
+      "propose",
+      "resolve",
+      "status",
+      "validate",
+      "verify"
+    ]
+  },
+  "lighting": {
+    "driver_sha256": "3e7cc18832dbbac3f32148d993a1a7fbec6839b0894a04279405c0f19081a48a",
+    "sample_sha256": "fadc42bf5bf3f9e3a47a83f0cfd1bb6fb854b6fbe3d7b9236bcd7c06013e467c",
+    "commands": [
+      "capabilities",
+      "commit",
+      "export-csv",
+      "export-review",
+      "import-mvr",
+      "import-patch",
+      "propose",
+      "status",
+      "validate",
+      "verify-csv",
+      "write-artifact"
+    ]
+  }
+}
