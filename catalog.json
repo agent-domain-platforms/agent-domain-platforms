@@ -243,12 +243,12 @@
   "workflow_index": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-    "sha256": "e3366b86bc50efdd78aa8fa2644b5ab58437adb8ff6ecd6bf2d9e0eaff01092a"
+    "sha256": "480e3411d97a2de6204df00b390477504c4b0ccb5b143a9a08aa003954de9f51"
   },
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "a5c46c8a702c4094118e7f6372a8a20fc785af483c67644a778460838a8e7c9c"
+    "sha256": "20d7561b9e7c080924103713a8d7b3e9f20091ee386284d8336baa3a3be303e3"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -258,6 +258,10 @@
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/result.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/result.json",
       "sha256": "bd2503e3e023ddc2364657253acdeaaca70ad8d4c83a20551cc9e6149e55ea2d"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/comparison.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/scale/comparison.json",
+      "sha256": "e6af47bed905e80d63763934b2e9715059c5a5cd298ac7caf4a6b1a6b76b4c44"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/replay.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/garment/scale/replay.json",
@@ -290,6 +294,10 @@
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/first-check.json",
       "sha256": "4e5fd74c8490628ac6186b9182ce3021fff0aa05caf6c0fb40cd68e0eff15247"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/comparison.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/label-fit/comparison.json",
+      "sha256": "27663da5c52f74f4086c45d89e47fe32a0cf87e0cc58bb8a1c13e759c545e5d9"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/replay.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/packaging/label-fit/replay.json",
@@ -1876,6 +1884,16 @@
               "matches_current": true
             }
           },
+          "comparison": {
+            "command": "diagnose-scale",
+            "title": "Why can two SVG changes both halve a reference box?",
+            "description": "Compare the SVG viewBox and reference path on a FreeSewing Sandy skirt pattern. Two different edits halve the calibration box while the page size stays fixed.",
+            "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/#comparison",
+            "input_kind": "synthetic",
+            "package_version": "0.1.0-alpha.5",
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/comparison.json",
+            "sha256": "e6af47bed905e80d63763934b2e9715059c5a5cd298ac7caf4a6b1a6b76b4c44"
+          },
           "title": "Check SVG scale on a FreeSewing Sandy pattern using the viewBox",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/",
           "input_kind": "synthetic",
@@ -2244,6 +2262,16 @@
               "pointer": "/package_version",
               "matches_current": true
             }
+          },
+          "comparison": {
+            "command": "compare-font-sizes",
+            "title": "Which proposed font size fits without moving the barcode?",
+            "description": "Compare font sizes for a longer product name on an editable SVG label. Read the EAN-13 in the final PDF and check that the barcode stayed in place.",
+            "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/#comparison",
+            "input_kind": "synthetic",
+            "package_version": "0.1.0a5",
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/comparison.json",
+            "sha256": "27663da5c52f74f4086c45d89e47fe32a0cf87e0cc58bb8a1c13e759c545e5d9"
           },
           "title": "Fit label text and verify the EAN-13 barcode in the exported PDF",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/",

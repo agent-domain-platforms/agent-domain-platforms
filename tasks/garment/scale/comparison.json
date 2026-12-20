@@ -1,0 +1,91 @@
+{
+  "domain": "garment",
+  "package_version": "0.1.0-alpha.5",
+  "basis": "Offline diagnose-scale runs with the installed Alpha 10 package and independent Python XML arithmetic on a synthetic Sandy export and three separately edited copies.",
+  "limits": [
+    "Controlled synthetic exports for the supported Sandy profile with a millimetre viewport.",
+    "The reported fields distinguish these controlled changes. They do not identify the cause of an arbitrary SVG change.",
+    "The scaled parent is outside this diagnostic subset. No dimensions are inferred for it.",
+    "No general SVG rendering, physical printing, projector calibration or garment fit was verified."
+  ],
+  "expected_mm": [
+    100,
+    50
+  ],
+  "viewport_mm": [
+    1538.02,
+    741.22
+  ],
+  "cases": [
+    {
+      "case": "original",
+      "status": "pass",
+      "reason": null,
+      "units_per_mm": [
+        1,
+        1
+      ],
+      "metric_box_user_units": [
+        100,
+        50
+      ],
+      "measured_mm": [
+        100,
+        50
+      ],
+      "input_sha256": "23b4f989652b6d8a21ff47f061fd8942c0ca4db6c887211cdb008194203edbb2",
+      "unchanged": true
+    },
+    {
+      "case": "double_viewbox",
+      "status": "mismatch",
+      "reason": null,
+      "units_per_mm": [
+        2,
+        2
+      ],
+      "metric_box_user_units": [
+        100,
+        50
+      ],
+      "measured_mm": [
+        50,
+        25
+      ],
+      "input_sha256": "1baa3cc5e93fbfedc5b36d626955b229f879433a55dce4de7b514c8db11479b0",
+      "unchanged": true
+    },
+    {
+      "case": "half_reference",
+      "status": "mismatch",
+      "reason": null,
+      "units_per_mm": [
+        1,
+        1
+      ],
+      "metric_box_user_units": [
+        50,
+        25
+      ],
+      "measured_mm": [
+        50,
+        25
+      ],
+      "input_sha256": "ee6e6f366b0b047cdff8e954879515c12b36ff3fc84432d19ca2cf006cc16899",
+      "unchanged": true
+    },
+    {
+      "case": "parent_scale",
+      "status": "indeterminate",
+      "reason": "unsupported_transform_or_style",
+      "units_per_mm": [
+        1,
+        1
+      ],
+      "metric_box_user_units": null,
+      "measured_mm": null,
+      "input_sha256": "f1b27d784cca1d67587c483e94ca2646120afd83214ab5f982a77eb966d161c9",
+      "unchanged": true
+    }
+  ]
+}
