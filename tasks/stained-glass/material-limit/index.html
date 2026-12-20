@@ -21,7 +21,21 @@
 <article class="measurement">
 <p class="eyebrow">Synthetic input · stained-glass</p>
 <h1>Compare a stained glass seam adjustment with a material change</h1>
-<p>Current package <code>agent-domain-stained-glass 0.1.0a6</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p><section id="replay">
+<div class="release"><p><a href="https://github.com/agent-domain-platforms/stained-glass-design">stained-glass-design</a> · Current package <code>agent-domain-stained-glass 0.1.0a6</code> · CLI <code>adp-stained-glass</code></p><details class="fit download" id="release"><summary>Download the GitHub release and verify its SHA-256</summary>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md">prerequisites</a> first.
+Use this release file instead of searching a registry for the repository name.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl">agent_domain_stained_glass-0.1.0a6-py3-none-any.whl</a> (59,741 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9</code></pre>
+<p>In your activated Python virtual environment, run this from the directory containing the verified file.
+The package manager may fetch dependencies.</p>
+<pre><code>python -m pip install ./agent_domain_stained_glass-0.1.0a6-py3-none-any.whl</code></pre>
+<p>Check the installed version before opening any input files.</p>
+<pre><code>adp-stained-glass capabilities</code></pre>
+<p>Expect <code>0.1.0a6</code> at <code>/result/version</code>.
+Stop if the field is missing or different.</p>
+</details></div><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p><section id="replay">
 <h2>Reproduction with <code>adp-stained-glass 0.1.0a6</code></h2>
 <p>Amber allowed a seam at 70 mm. At 80 mm the amber piece exceeded its area limit. Assigning the left piece to blue kept the seam at 80 mm. The two accepted designs were exported and checked independently in SVG and DXF.</p>
 <p><a href="replay.json">Read the replay measurements (JSON)</a></p>
@@ -33,7 +47,8 @@
 <dl class="readings"><div><dt>Left piece</dt><dd>4,800 mm²</dd></div><div><dt>Amber limit</dt><dd>4,200 mm²</dd></div><div><dt>Final seam</dt><dd>x = 80 mm</dd></div></dl>
 <p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
 <p>In the Alpha 9 synthetic trial, the seam moved from x = 60 mm to x = 80 mm. Reassigning the left piece to the already registered blue material let the new seam position pass the original limits. The ordinary SVG and DXF each measured 4,800 mm² for <code>left</code> and 1,200 mm² for <code>right</code>.</p>
-<h2>Run the checked example</h2>
+<h2>Run the Alpha 9 example</h2>
+<p>With Alpha 10 installed, use the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#workflows">current two-rectangle workflow</a> or inspect the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/#replay">Alpha 10 replay</a>. The historical script below checks for version <code>0.1.0a5</code> and stops when it sees <code>0.1.0a6</code>.</p>
 <p>Use the installed Alpha 9 wheel for stained-glass <code>0.1.0a5</code>. The inputs are the repository's <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/two-rectangles.json">tagged two-rectangle fixture</a> and explicit synthetic limits of <code>amber=4200</code> and <code>blue=6000</code> mm². Run <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/stained-glass/reproduce.py">reproduce.py</a> from the root of the central repository at <code>skills-v0.1.4</code>. Choose a fresh output directory.</p>
 <pre><code class="language-sh">adp-stained-glass --version
 python -B -O examples/decisions/stained-glass/reproduce.py --fixture packages/stained-glass/examples/two-rectangles.json --out choice-trial

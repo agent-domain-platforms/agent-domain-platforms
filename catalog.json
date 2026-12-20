@@ -1925,7 +1925,7 @@
     {
       "domain": "packaging",
       "name": "agent-domain-packaging",
-      "title": "Inspect EAN-13 quiet zones and generate two approved SKU labels",
+      "title": "Inspect EAN-13 quiet zones and generate label candidates for two SKUs",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
       "description": "Edit an approved SVG label and verify the rendered PDF. Decode EAN-13, measure barcode quiet zones and check the copy and barcode for two separate SKU variants.",
       "version": "0.1.0a5",

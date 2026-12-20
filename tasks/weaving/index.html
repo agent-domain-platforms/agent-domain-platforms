@@ -44,6 +44,21 @@
 <main class="shell" id="main">
 <article>
 <h1>Edit four- or eight-shaft WIF drafts and search for shorter floats</h1>
+<div class="release"><p><a href="https://github.com/agent-domain-platforms/weaving-wif">weaving-wif</a> · Current package <code>agent-domain-weaving 0.1.0a6</code> · CLI <code>adp-weaving</code></p><details class="fit download" id="release"><summary>Download the GitHub release and verify its SHA-256</summary>
+<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md">prerequisites</a> first.
+Use this release file instead of searching a registry for the repository name.
+Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl">agent_domain_weaving-0.1.0a6-py3-none-any.whl</a> (36,483 bytes).
+Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
+and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f</code></pre>
+<p>In your activated Python virtual environment, run this from the directory containing the verified file.
+The package manager may fetch dependencies.</p>
+<pre><code>python -m pip install ./agent_domain_weaving-0.1.0a6-py3-none-any.whl</code></pre>
+<p>Check the installed version before opening any input files.</p>
+<pre><code>adp-weaving capabilities</code></pre>
+<p>Expect <code>0.1.0a6</code> at <code>/result/version</code>.
+Stop if the field is missing or different.</p>
+</details></div>
 <p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a> · <a href="#workflows">Choose a workflow</a></p>
 <section id="workflows"><h2>Choose a workflow</h2><p><a href="../../workflows.json">Compare inputs and stop conditions (JSON)</a> · <a href="#your-files">Check the installed version</a></p><details class="fit"><summary>Check that my exported weaving draft contains only the threading and treadling edits I approved.</summary><p><code>compare-edits</code></p><p><strong>Input</strong> · A supported 4- or 8-shaft WIF 1.1 original and export up to 1 MiB each, plus a JSON list of section, one-based index and final value.</p><p><strong>When to stop</strong> · Stop for liftplan or dual encoding, an unreadable file, or edit approvals outside THREADING and TREADLING.</p><p><strong>Check</strong> · After ok is true, accept only if result.matches is true. If false, locate the difference with result.first_mismatch.</p><p><strong>Synthetic example</strong> · A synthetic four-shaft export with two approved edits and one altered comment byte returned matches false.</p></details><details class="fit"><summary>Find an allowed treadle setting that meets my float limit and preserves which yarn is on top at selected crossings.</summary><p><code>search --protect</code> · Experimental</p><p><strong>Input</strong> · Use the current WIF revision or its candidate, an operation ID, allowed picks and treadles, a float limit and one-based [pick, warp end] pairs.</p><p><strong>When to stop</strong> · Stop for duplicate or out-of-range crossings or a search beyond three picks, four treadles per pick, or 64 combinations.</p><p><strong>Check</strong> · Check ok and result.passing. If empty, inspect result.rejected. Otherwise apply the selected edits to result.input_ref and verify before committing.</p><p><strong>Synthetic example</strong> · In a synthetic four-shaft draft, protecting ends 1 through 3 at pick 2 excluded both allowed treadles as protected_crossing_changed.</p></details></section>
 <section class="worked" aria-labelledby="example">
@@ -87,20 +102,7 @@ Leave out source files and private details. Agents need user permission to post.
 <p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md">Set up version 0.1.0a6</a> ·
 <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/repeat-boundary.wif">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
-<details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md">prerequisites</a> first.
-Save <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl">agent_domain_weaving-0.1.0a6-py3-none-any.whl</a> (36,483 bytes).
-Match the filename, version and SHA-256 with the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json">manifest</a>
-and <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f</code></pre>
-<p>In your activated Python virtual environment, run this from the directory containing the verified file.
-The package manager may fetch dependencies.</p>
-<pre><code>python -m pip install ./agent_domain_weaving-0.1.0a6-py3-none-any.whl</code></pre>
-<p>Check the installed version before opening any input files.</p>
-<pre><code>adp-weaving capabilities</code></pre>
-<p>Expect <code>0.1.0a6</code> at <code>/result/version</code>.
-Stop if the field is missing or different.</p>
-</details>
+<p><a href="#release">Download and verification instructions</a></p>
 <details class="source"><summary>Use the source ZIP without installing</summary>
 <p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/67249bfd659bb55da6475d0f1894c1325de40b4c.zip">tested ZIP</a>. In <code>packages/weaving</code>,
 use Python 3.12 and run the following check.</p>
@@ -143,7 +145,7 @@ If it is missing or differs from <code>0.1.0a6</code>, stop and check your envir
 <pre><code class="language-sh">python -m pip install ./agent_domain_weaving-0.1.0a6-py3-none-any.whl
 adp-weaving capabilities
 </code></pre>
-<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/weaving/src/agent_domain_weaving/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md">Tagged README and command examples</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/shaft-reassignment-task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/weaving.md">Platform overview</a></p>
+<p><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/weaving/src/agent_domain_weaving/capability.json">Tagged capability JSON</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md">Setup and command examples for this release</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/shaft-reassignment-task.md">Tagged synthetic task</a> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/platforms/weaving.md">Platform overview</a></p>
 <h2>Historical consumer evidence</h2>
 <p>A fresh consumer installed the alpha.3 wheel and completed one supplied synthetic draft task. An independent parser confirmed the drawdown and repeating floats, and a byte comparison confirmed that only the requested numeric values changed. <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/alpha3-consumer-results.md#results">Alpha.3 results</a></p>
 <h2>Complete colors without a default</h2>
