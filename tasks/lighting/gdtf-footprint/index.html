@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why did the CSV miss a DMX overlap in universe 1?</title>
+<title>Find a DMX overlap with an MVR file, patch CSV and GDTF footprint</title>
 <meta name="description" content="Find a DMX patch overlap hidden by an understated GDTF footprint">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/">
 <link rel="stylesheet" href="../../../site.css">
@@ -19,9 +19,17 @@
 </nav></header>
 <main class="shell" id="main">
 <article class="measurement">
-<p class="eyebrow">Alpha 9 · Synthetic input · lighting</p>
-<h1>Why did the CSV miss a DMX overlap in universe 1?</h1>
-<p>Current package <code>agent-domain-lighting 0.1.0a3</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/lighting/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p>
+<p class="eyebrow">Synthetic input · lighting</p>
+<h1>Find a DMX overlap with an MVR file, patch CSV and GDTF footprint</h1>
+<p>Current package <code>agent-domain-lighting 0.1.0a3</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/lighting/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p><section id="replay">
+<h2>Reproduction with <code>adp-lighting 0.1.0a3</code></h2>
+<p>The Tour8 mode occupied eight slots. Correcting the width alone left an overlap on slots 7 and 8. Starting the second fixture at slot 9 passed validation. The repair stayed uncommitted.</p>
+<p><a href="replay.json">Read the replay measurements (JSON)</a></p>
+<details><summary>How this was checked and what it covers</summary>
+<p>Offline reproduction with examples/decisions/lighting/reproduce.py using the repository source CLI. Its lighting package files matched the Alpha 10 wheel.</p><ul><li>Synthetic MVR 1.6 single-break fixtures and one physical GDTF 1.2 DMX break.</li><li>Repaired candidate was validated and left uncommitted.</li><li>No multipatch, break overrides, geometry references or live console operations were exercised.</li></ul></details>
+</section>
+<h2>Original example</h2>
+<p class="eyebrow">Alpha 9</p>
 <dl class="readings"><div><dt>CSV width</dt><dd>4 slots</dd></div><div><dt>GDTF width</dt><dd>8 slots</dd></div><div><dt>Overlap</dt><dd>Slots 7–8</dd></div></dl>
 <p><a href="verification.json">Read the checked result (JSON)</a> · <a href="../#example">Try the first example</a></p>
 <p>The same MVR and patch CSV passed the declared-width check but failed with GDTF checking enabled. The fixture at universe 1, slot 1 was listed as four slots wide. Its embedded <code>Tour8</code> mode reserves eight, so it overlaps the next fixture on slots <strong>7–8</strong>.</p>

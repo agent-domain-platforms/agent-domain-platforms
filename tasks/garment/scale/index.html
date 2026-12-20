@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why can the scale box shrink when the page size stays the same?</title>
+<title>Check SVG scale on a FreeSewing Sandy pattern using the viewBox</title>
 <meta name="description" content="Check Sandy SVG scale before projector use">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/">
 <link rel="stylesheet" href="../../../site.css">
@@ -20,8 +20,15 @@
 <main class="shell" id="main">
 <article class="measurement">
 <p class="eyebrow">Synthetic input · Check Sandy SVG scale before projector use</p>
-<h1>Why can the scale box shrink when the page size stays the same?</h1>
-<p>Current package <code>agent-domain-garment 0.1.0-alpha.5</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/garment/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p>
+<h1>Check SVG scale on a FreeSewing Sandy pattern using the viewBox</h1>
+<p>Current package <code>agent-domain-garment 0.1.0-alpha.5</code> · <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/garment/README.md">Installation guide</a> · <a href="../#your-files">Supported inputs</a> · <a href="../first-check.json">Version check (JSON)</a></p><p><a href="../#workflows">Choose a workflow for this package</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">Compare all workflows (JSON)</a></p><section id="replay">
+<h2>Reproduction with <code>adp-garment 0.1.0-alpha.5</code></h2>
+<p>A doubled viewBox reduced a 100 × 50 mm reference to 50 × 25 mm in document space. The scale check reported a mismatch. A missing reference gave an indeterminate result.</p>
+<p><a href="replay.json">Read the replay measurements (JSON)</a></p>
+<details><summary>How this was checked and what it covers</summary>
+<p>Offline replay with the installed Alpha 10 diagnose-scale CLI and a separate Python XML and coordinate calculation. Both the historical synthetic Sandy export and a new export of the same settings were checked.</p><ul><li>Synthetic Sandy exports with an explicit millimetre viewport and the marked metric rectangle.</li><li>Measures intrinsic SVG document dimensions. Printing, projector calibration, rendering in an external app, and garment fitting were not tested.</li><li>This replay does not establish support for arbitrary SVG or group transformations.</li></ul></details>
+</section>
+<h2>Original example</h2>
 <figure class="reading">
 <figcaption>Metric reference rectangle in document space</figcaption>
 <div class="scale"><div><div class="box"></div>100 × 50 mm</div>

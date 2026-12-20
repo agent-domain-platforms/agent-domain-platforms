@@ -95,12 +95,12 @@ Open a task to review supported inputs, working directory and side effects. The 
 - [What happens when a six-pick repeat starts over?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/)
 - [Will the planned warp bouts cover all 72 ends?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/)
 - [Does the skirt stitching line still match the resized waistband?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/)
-- [Why can the scale box shrink when the page size stays the same?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/)
-- [Will longer label text fit without moving the barcode?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/)
+- [Check SVG scale on a FreeSewing Sandy pattern using the viewBox](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/)
+- [Fit label text and verify the EAN-13 barcode in the exported PDF](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/)
 - [Can I keep the new seam when one glass color runs short?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/)
 - [How can I resize a quilt around a fixed center panel?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/)
-- [How does one video cut list retime two SRT tracks?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/)
-- [Why did the CSV miss a DMX overlap in universe 1?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/)
+- [Retime two SRT files from one cut list and review boundary cues](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/)
+- [Find a DMX overlap with an MVR file, patch CSV and GDTF footprint](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/)
 
 ## Existing-tool examples
 
