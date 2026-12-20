@@ -6,9 +6,9 @@
   "command_check": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/commands.json",
-    "index_sha256": "f24929edebeace8187aa484a8c1a16a1899d0fbd56bb24d26e5dbf813ea3e969",
+    "index_sha256": "a2a54c363c39818d8f25f8e5f5d5ca460ec4e058ce6d1b45fe7afc640850289b",
     "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/check_commands.py",
-    "sha256": "dab4b37c132d5303b7db594a0e8e24adb73b771d5e2e54b675ddb787a12c7c1e",
+    "sha256": "124e20f3133a674727b68f9bfc26b19625aca0144e973385f57aae567cdca477",
     "guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-commands-before-chaining-edits",
     "scope": "Check declared commands and optionally compare a saved capability response offline."
   },
