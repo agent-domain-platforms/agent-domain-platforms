@@ -1,0 +1,59 @@
+{
+  "domain": "publishing",
+  "package_version": "0.1.0a6",
+  "basis": "Two fresh synthetic workflows against the verified Alpha 10 wheel using Typst 0.15.1. PDFium checked the exported PDF cells and Poppler rendered the pages for visual review.",
+  "observations": {
+    "single_csv_direct_edit": {
+      "passed": true,
+      "input_rows": 3,
+      "row_id": "007",
+      "price_before": "002690",
+      "price_after": "000790",
+      "other_prices": [
+        "001490",
+        "000325"
+      ],
+      "pdf_pages_each": 1,
+      "paper": "A4",
+      "header_cells_checked_per_pdf": 4,
+      "body_cells_checked_per_pdf": 12,
+      "input_csv_and_previous_pdf_unchanged": true
+    },
+    "two_csv_plan_then_apply": {
+      "passed": true,
+      "same_ordered_unique_ids_required": true,
+      "before_must_match_committed_revision": true,
+      "changed_cells": 1,
+      "row_id": "007",
+      "planned_changes": {
+        "price": "000790"
+      },
+      "exact_candidate_validation_passed": true,
+      "committed_revision": 1,
+      "export_matches_validation": true,
+      "same_plan_and_commit_replay": true,
+      "source_csvs_and_previous_pdf_unchanged": true,
+      "matched_single_csv_pdf_bytes": true
+    },
+    "expected_refusals": {
+      "duplicate_csv_id_at_conversion": "DUPLICATE_ROW_ID",
+      "removed_row_at_planning": "ROW_DELETED",
+      "reordered_rows_at_planning": "ROW_ORDER_CHANGED",
+      "oversized_cell_at_initial_validation": "TABLE_TEXT_OVERFLOW",
+      "rejected_plan_preserved_committed_state": true
+    },
+    "historical_comparison": {
+      "package_version": "0.1.0a5",
+      "operation": "Direct row edit from one converted CSV",
+      "fresh_before_and_after_pdf_hashes_match_historical_record": true
+    },
+    "unexpected_failures": []
+  },
+  "limitations": [
+    "This is a fixed four-column A4 table test with synthetic input. The historical test was replayed on Alpha 10 with only its version guard and corresponding labels changed.",
+    "The converter reads CSV and emits JSON. Planning proposes field edits, leaves committed state and input files intact, and does not test PDF fit. Review edits, validate the exact candidate, commit and check the exported PDF.",
+    "Both snapshots need matching ordered unique IDs and a before snapshot equal to the current committed table. Only the chosen synthetic example establishes that one price cell changed.",
+    "This does not check arbitrary layouts, existing PDF editing, live website behavior, a fresh install or physical print output."
+  ],
+  "original_sha256": "7bbdb75d68ff0d4dc7805bd74bb7bc5a2a76632ac782361ea64681bd7eff08cf"
+}

@@ -64,9 +64,42 @@ class IntegrationHandoff(unittest.TestCase):
                         self.assertTrue(info["matches_current"])
                     self.assertIn("Recorded with " + value, "".join(guide.text))
 
+    def test_selection_links_replays_without_relabeling_the_original(self):
+        index = json.loads((SITE / "selection.json").read_bytes())
+        home = Page(site.BASE)
+        plain = (SITE / "llms.txt").read_text(encoding="utf-8")
+        seen = set()
+        by_domain = {item["domain"]: item for item in index["profiles"]}
+        for task in self.tasks:
+            domain = task["domain"]
+            profile = by_domain[domain]
+            case = profile["example"]
+            original, = [n for n in task["additional_checks"] if n["evidence_url"] == case["evidence"]]
+            self.assertEqual(case["recorded_version"], original["evidence_version"]["recorded"])
+            linked = {n["replay"]["evidence_url"]: n for n in task["additional_checks"] if "replay" in n}
+            self.assertEqual(len(linked), len(profile["replays"]))
+            for row in profile["replays"]:
+                with self.subTest(url=row["url"]):
+                    note = linked.pop(row["url"])
+                    data = (SITE / row["url"].removeprefix(site.BASE)).read_bytes()
+                    self.assertEqual(row["sha256"], sha256(data).hexdigest())
+                    self.assertEqual(row["version"], json.loads(data)["package_version"])
+                    self.assertIn(row["url"], home.links)
+                    self.assertIn(note["url"], home.links)
+                    self.assertIn(row["url"], plain)
+                    self.assertIn(note["url"], plain)
+                    seen.add(domain)
+            self.assertFalse(linked)
+        self.assertEqual(seen, set(by_domain))
+        self.assertIsNone(by_domain["subtitles"]["example"]["recorded_version"])
+        self.assertNotEqual(by_domain["publishing"]["example"]["guide"] + "replay.json",
+                            by_domain["publishing"]["replays"][0]["url"])
+
     def test_replay_files_preserve_the_original_and_name_the_package(self):
         expected = {"garment": "scale", "lighting": "gdtf-footprint",
-                    "packaging": "label-fit", "subtitles": "cut-list"}
+                    "packaging": "label-fit", "subtitles": "cut-list",
+                    "publishing": "csv-to-pdf", "weaving": "repeat",
+                    "stained-glass": "material-limit", "quilting": "fixed-center-panel"}
         found = {}
         for task in self.tasks:
             domain = task["domain"]
@@ -119,6 +152,26 @@ class IntegrationHandoff(unittest.TestCase):
         self.assertEqual(patch["correction"]["second_fixture_new_start_slot"], 9)
         self.assertTrue(patch["correction"]["repaired_valid"])
         self.assertFalse(patch["correction"]["repaired_committed"])
+        prices = observations("publishing", "csv-to-pdf")
+        self.assertEqual(prices["single_csv_direct_edit"]["row_id"], "007")
+        self.assertEqual(prices["two_csv_plan_then_apply"]["changed_cells"], 1)
+        self.assertTrue(prices["two_csv_plan_then_apply"]["matched_single_csv_pdf_bytes"])
+        self.assertEqual(prices["expected_refusals"]["reordered_rows_at_planning"], "ROW_ORDER_CHANGED")
+        weave = observations("weaving", "repeat")
+        self.assertEqual(weave["input"]["shafts"], 8)
+        for row in weave["cases"]:
+            expected = 4 if row["policy"]["periodic_picks"] else 3
+            for engine in ("cli", "independent"):
+                self.assertEqual(row[engine]["longest_crossings"], expected)
+                self.assertIs(row[engine]["passed"], expected <= weave["float_limit_crossings"])
+        glass = observations("stained-glass", "material-limit")
+        self.assertTrue(glass["fixed_seam_with_initial_materials"]["commit_refused"])
+        for key, seam in (("keep_materials_if_seam_can_move", 70), ("keep_seam_if_material_can_change", 80)):
+            self.assertEqual(glass[key]["seam_x_mm"], seam)
+            self.assertEqual(set(glass[key]["independently_verified_formats"]), {"svg", "dxf"})
+        cuts = observations("quilting", "fixed-center-panel")["cases"]
+        self.assertEqual([(r["width_ticks"], r["pieces_per_strip"], r["purchase_ticks"])
+                          for r in cuts], [(204, 3, 396), (203, 2, 540)])
 
     def test_replay_validation_rejects_wrong_source_and_domain(self):
         check = {"domain": "lighting", "package_version": "0.1.0a3",

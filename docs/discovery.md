@@ -4,6 +4,8 @@
 
 Use the small JSON index to narrow the choice before fetching the full catalog. Each profile covers one task and identifies cases that need a different workflow. Follow its guide for other supported operations. The first check describes installation and local inputs. It may use a different example.
 
+Compare the profile's `version` with `example.recorded_version`. A null value means that the original file omits the package version. For a later measurement, read `replays` and verify the file from each `url` against its `sha256`. Read the replay's own inputs and limitations. The replay can cover a different task in the same domain. For example, the publishing profile illustrates card layout while its replay checks a CSV price list.
+
 If a Skill search misses the tool, open the profile's `skill_url` to inspect the tagged guide directly. No installation is required to read it. The [integration examples](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/) cover specific tasks with third-party tools. In `integration.mode`, `package_workflow` runs the package CLI and `sample_readback` checks saved files. A readback alone cannot confirm that your installation works.
 
 Use the main checkout for the integration script and the guide's release asset for the package. In the full catalog, check the script against `integration_example.script_sha256` before running it. If its bytes differ, stop and check the checkout and catalog versions. Review the code and get permission before installing software or writing files.

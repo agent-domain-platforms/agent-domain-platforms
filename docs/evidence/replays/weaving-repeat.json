@@ -1,0 +1,150 @@
+{
+  "domain": "weaving",
+  "package_version": "0.1.0a6",
+  "basis": "Alpha 10 installed CLI and an independent calculation on the same public synthetic eight-shaft WIF from the Alpha 9 repeat example.",
+  "observations": {
+    "input": {
+      "format": "WIF 1.1",
+      "shafts": 8,
+      "warp_ends": 8,
+      "picks": 6,
+      "bytes": 629,
+      "sha256": "d9101ba20014171665fba3c2284bf81b43219ac79109fe4bc67d01f0cb6306c3"
+    },
+    "float_limit_crossings": 3,
+    "cases": [
+      {
+        "case": "finite",
+        "policy": {
+          "max_float": 3,
+          "periodic_ends": false,
+          "periodic_picks": false
+        },
+        "cli": {
+          "exit_code": 0,
+          "ok": true,
+          "passed": true,
+          "longest_crossings": 3,
+          "violations": []
+        },
+        "independent": {
+          "passed": true,
+          "longest_crossings": 3,
+          "run_count": 87
+        }
+      },
+      {
+        "case": "ends-only",
+        "policy": {
+          "max_float": 3,
+          "periodic_ends": true,
+          "periodic_picks": false
+        },
+        "cli": {
+          "exit_code": 0,
+          "ok": true,
+          "passed": true,
+          "longest_crossings": 3,
+          "violations": []
+        },
+        "independent": {
+          "passed": true,
+          "longest_crossings": 3,
+          "run_count": 87
+        }
+      },
+      {
+        "case": "picks-only",
+        "policy": {
+          "max_float": 3,
+          "periodic_ends": false,
+          "periodic_picks": true
+        },
+        "cli": {
+          "exit_code": 0,
+          "ok": true,
+          "passed": false,
+          "longest_crossings": 4,
+          "violations": [
+            {
+              "kind": "warp",
+              "length": 4,
+              "side": "face",
+              "start": 4,
+              "thread": 5,
+              "unbound": false,
+              "wraps": true
+            }
+          ]
+        },
+        "independent": {
+          "passed": false,
+          "longest_crossings": 4,
+          "run_count": 86
+        }
+      },
+      {
+        "case": "both-axes",
+        "policy": {
+          "max_float": 3,
+          "periodic_ends": true,
+          "periodic_picks": true
+        },
+        "cli": {
+          "exit_code": 0,
+          "ok": true,
+          "passed": false,
+          "longest_crossings": 4,
+          "violations": [
+            {
+              "kind": "warp",
+              "length": 4,
+              "side": "face",
+              "start": 4,
+              "thread": 5,
+              "unbound": false,
+              "wraps": true
+            }
+          ]
+        },
+        "independent": {
+          "passed": false,
+          "longest_crossings": 4,
+          "run_count": 86
+        }
+      }
+    ],
+    "warp_end_6_face": {
+      "index_base": 1,
+      "finite_runs_as_picks": [
+        [
+          1,
+          2
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "repeated_run_as_picks": [
+        [
+          5,
+          6,
+          1,
+          2
+        ]
+      ],
+      "repeat_crossings": 4
+    },
+    "preservation": {
+      "source_unchanged": true,
+      "head_unchanged": true,
+      "unedited_export_byte_identical": true
+    }
+  },
+  "limitations": [
+    "One synthetic rising-shed WIF with a supported tie-up and single assignments.",
+    "This checks one unedited export and digital float counts. It does not test edits, physical weaving, loom control, or external editors."
+  ],
+  "original_sha256": "90d636ff8c7b8756dae8fc03bc93e7c7873c7d3e2164216fd41706757c04289c"
+}

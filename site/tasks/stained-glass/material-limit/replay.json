@@ -1,0 +1,99 @@
+{
+  "domain": "stained-glass",
+  "package_version": "0.1.0a6",
+  "basis": "Alpha 10 CLI replay of the synthetic Alpha 9 two-rectangle material-limit example, with independently reread design outputs for each accepted alternative.",
+  "observations": {
+    "panel_size_mm": [
+      100,
+      60
+    ],
+    "initial_seam_x_mm": 60,
+    "requested_seam_x_mm": 80,
+    "material_area_limits_mm2": {
+      "amber": 4200,
+      "blue": 6000
+    },
+    "fixed_seam_with_initial_materials": {
+      "candidate_valid": false,
+      "commit_refused": true,
+      "violation": {
+        "area_mm2": 4800,
+        "code": "MATERIAL_AREA_LIMIT",
+        "material_id": "amber",
+        "maximum_mm2": 4200
+      }
+    },
+    "keep_materials_if_seam_can_move": {
+      "nominal_range_mm": {
+        "maximum": "70",
+        "maximum_inclusive": true,
+        "minimum": "0",
+        "minimum_inclusive": false
+      },
+      "candidate_valid": true,
+      "panel_mm": [
+        100,
+        60
+      ],
+      "seam_x_mm": 70,
+      "piece_areas_mm2": {
+        "left": 4200,
+        "right": 1800
+      },
+      "piece_material_ids": {
+        "left": "amber",
+        "right": "blue"
+      },
+      "material_areas_mm2": {
+        "amber": 4200,
+        "blue": 1800
+      },
+      "independently_verified_formats": [
+        "dxf",
+        "svg"
+      ]
+    },
+    "keep_seam_if_material_can_change": {
+      "reassignment": {
+        "piece": "left",
+        "from_material": "amber",
+        "to_existing_material": "blue"
+      },
+      "candidate_valid": true,
+      "panel_mm": [
+        100,
+        60
+      ],
+      "seam_x_mm": 80,
+      "piece_areas_mm2": {
+        "left": 4800,
+        "right": 1200
+      },
+      "piece_material_ids": {
+        "left": "blue",
+        "right": "blue"
+      },
+      "material_areas_mm2": {
+        "amber": 0,
+        "blue": 6000
+      },
+      "independently_verified_formats": [
+        "dxf",
+        "svg"
+      ]
+    },
+    "state_preservation": {
+      "range_query_left_store_bytes_unchanged": true,
+      "initial_revision_preserved_before_either_commit": true,
+      "design_exports_before_choice": 0,
+      "alternatives_committed_on_separate_copies": true
+    },
+    "when_neither_can_change": "With the seam fixed at x=80 mm and both original material assignments and limits fixed, the candidate remains invalid."
+  },
+  "limitations": [
+    "The example uses two axis-aligned rectangles and one full-height vertical seam.",
+    "Areas are projected in-plane geometry under supplied material limits. Physical stock shape, cutting, fit, and glass properties were untested.",
+    "The checked files are ordinary generated SVG and DXF design exports. Third-party editing and format round trips were untested."
+  ],
+  "original_sha256": "ef03f0ada8b95cf64b1db5af5db9547d1b71dd30658c118eba0c07a2c915dc92"
+}

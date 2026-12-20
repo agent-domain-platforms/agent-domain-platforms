@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NOTES = {
     "weaving": {
-        "repeat": "What happens when a six-pick repeat starts over?",
+        "repeat": "Check long floats across an eight-shaft WIF repeat boundary",
         "bouts": "Will the planned warp bouts cover all 72 ends?",
     },
     "garment": {
@@ -89,7 +89,7 @@ RECOVERY = {
     "weaving": ("Which WIF bytes change when I fix a repeating float?", "preserve-wif"),
     "garment": ("Does the skirt stitching line still match the resized waistband?", "waist-seam"),
     "packaging": ("Fit label text and verify the EAN-13 barcode in the exported PDF", "label-fit"),
-    "stained-glass": ("Can I keep the new seam when one glass color runs short?", "material-limit"),
+    "stained-glass": ("Compare a stained glass seam adjustment with a material change", "material-limit"),
 }
 
 
@@ -183,6 +183,26 @@ def measurement_summary(domain, record):
 
 
 REPLAYS = {
+    ("publishing", "csv-to-pdf"): (
+        "Both workflows preserved the leading zeros in product 007 and changed one price. "
+        "Planning the edit from two CSV snapshots produced the same PDF as editing the row directly. "
+        "A reordered input was rejected without changing the committed catalog."
+    ),
+    ("weaving", "repeat"): (
+        "The eight-shaft WIF passed the three-crossing limit in a single pass. "
+        "Repeating the picks revealed a float spanning four crossings across the join. "
+        "An independent calculation agreed with the CLI in all four repeat modes."
+    ),
+    ("stained-glass", "material-limit"): (
+        "Amber allowed a seam at 70 mm. At 80 mm the amber piece exceeded its area limit. "
+        "Assigning the left piece to blue kept the seam at 80 mm. "
+        "The two accepted designs were exported and checked independently in SVG and DXF."
+    ),
+    ("quilting", "fixed-center-panel"): (
+        "A second check varies the usable fabric width for the same 20 block cuts. "
+        "At 25½ inches three pieces fit in each strip. At 25⅜ inches only two fit. "
+        "Rounding to 4½-inch purchase increments raised the required length from 49½ to 67½ inches."
+    ),
     ("garment", "scale"): (
         "A doubled viewBox reduced a 100 × 50 mm reference to 50 × 25 mm in document space. "
         "The scale check reported a mismatch. A missing reference gave an indeterminate result."

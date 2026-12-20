@@ -248,7 +248,7 @@
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "35e3f5c2d3b170c704d50a7153068931c4c74b458d5c53134f8f94a82cc8a3aa"
+    "sha256": "92aca8373f4e2e711e89aa4851965766c97e54ccd706f8e36d9416b57b5c79bb"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -307,6 +307,10 @@
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/card-overflow/verification.json",
       "sha256": "2bb01275889578f884b8b4ac53a861c14c9f4c4bd1cabbd650691a3c72547cf2"
     },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/replay.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/csv-to-pdf/replay.json",
+      "sha256": "305c040f344e702606b18d424a90cedcbe879776c12d909bc8651b4e7d61d205"
+    },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/csv-to-pdf/verification.json",
       "sha256": "7bbdb75d68ff0d4dc7805bd74bb7bc5a2a76632ac782361ea64681bd7eff08cf"
@@ -323,6 +327,10 @@
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/first-check.json",
       "sha256": "3d21d6452b52be836202f9cd1ec0eb94ee37befe21c57606be4bb0580a949e66"
     },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/replay.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/fixed-center-panel/replay.json",
+      "sha256": "32b692565c45e7a6810b43a4a51007099565a2cbd5294322fad20f9ed87c3174"
+    },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/fixed-center-panel/verification.json",
       "sha256": "597827946ce8df9a9ae8ca0f7812a39b753df1c16d6bd632e91d2b77142a0fef"
@@ -334,6 +342,10 @@
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/first-check.json",
       "sha256": "be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/replay.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/material-limit/replay.json",
+      "sha256": "a4c86e319e8349d5709e773baabbd23cd87069297dc99092cbaa78b82f8cf09d"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/material-limit/verification.json",
@@ -382,6 +394,10 @@
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/eight-shaft-seam.wif": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/repeat/eight-shaft-seam.wif",
       "sha256": "d9101ba20014171665fba3c2284bf81b43219ac79109fe4bc67d01f0cb6306c3"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/replay.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/repeat/replay.json",
+      "sha256": "b9283e8f7a8bd926e5534819ddf3392f7f91abeb43a382c5bb655f531189c094"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/repeat/verification.json",
@@ -881,6 +897,15 @@
           }
         },
         {
+          "replay": {
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/replay.json",
+            "sha256": "305c040f344e702606b18d424a90cedcbe879776c12d909bc8651b4e7d61d205",
+            "evidence_version": {
+              "recorded": "0.1.0a6",
+              "pointer": "/package_version",
+              "matches_current": true
+            }
+          },
           "title": "How do I turn a CSV price list into an A4 PDF catalog with Typst?",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/",
           "input_kind": "synthetic",
@@ -1400,7 +1425,16 @@
           }
         },
         {
-          "title": "What happens when a six-pick repeat starts over?",
+          "replay": {
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/replay.json",
+            "sha256": "b9283e8f7a8bd926e5534819ddf3392f7f91abeb43a382c5bb655f531189c094",
+            "evidence_version": {
+              "recorded": "0.1.0a6",
+              "pointer": "/package_version",
+              "matches_current": true
+            }
+          },
+          "title": "Check long floats across an eight-shaft WIF repeat boundary",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/",
           "input_kind": "synthetic",
           "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/verification.json",
@@ -2590,7 +2624,16 @@
       },
       "additional_checks": [
         {
-          "title": "Can I keep the new seam when one glass color runs short?",
+          "replay": {
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/replay.json",
+            "sha256": "a4c86e319e8349d5709e773baabbd23cd87069297dc99092cbaa78b82f8cf09d",
+            "evidence_version": {
+              "recorded": "0.1.0a6",
+              "pointer": "/package_version",
+              "matches_current": true
+            }
+          },
+          "title": "Compare a stained glass seam adjustment with a material change",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/",
           "input_kind": "synthetic",
           "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/verification.json",
@@ -3033,6 +3076,15 @@
       },
       "additional_checks": [
         {
+          "replay": {
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/replay.json",
+            "sha256": "32b692565c45e7a6810b43a4a51007099565a2cbd5294322fad20f9ed87c3174",
+            "evidence_version": {
+              "recorded": "0.1.0a3",
+              "pointer": "/package_version",
+              "matches_current": true
+            }
+          },
           "title": "How can I resize a quilt around a fixed center panel?",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/",
           "input_kind": "synthetic",

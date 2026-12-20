@@ -69,6 +69,18 @@ Try separate keywords when Skill search misses a guide. Check the repository and
 - [Which subtitles cross a cut?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/result.json) After those decisions the Korean cue at 9.000 s starts at 5.800 s.
 - [Which DMX slots collide?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/result.json) The update overlaps slots 5–8 in universe 1, so the original handoff stays intact.
 
+## Reproduce a specific check
+
+Each replay identifies its own input, package version and limitations. Check the version before reusing its results.
+- [How do I turn a CSV price list into an A4 PDF catalog with Typst?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/) · [Replay with 0.1.0a6](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/replay.json)
+- [Check long floats across an eight-shaft WIF repeat boundary](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/) · [Replay with 0.1.0a6](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/replay.json)
+- [Check SVG scale on a FreeSewing Sandy pattern using the viewBox](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/) · [Replay with 0.1.0-alpha.5](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/replay.json)
+- [Fit label text and verify the EAN-13 barcode in the exported PDF](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/) · [Replay with 0.1.0a5](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/replay.json)
+- [Compare a stained glass seam adjustment with a material change](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/) · [Replay with 0.1.0a6](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/replay.json)
+- [How can I resize a quilt around a fixed center panel?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/) · [Replay with 0.1.0a3](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/replay.json)
+- [Retime two SRT files from one cut list and review boundary cues](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/) · [Replay with 0.1.0a4](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/replay.json)
+- [Find a DMX overlap with an MVR file, patch CSV and GDTF footprint](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/) · [Replay with 0.1.0a3](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/replay.json)
+
 [Get the matching source and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip)
 
 The weaving, quilting (JSON), subtitle and lighting examples run offline after extraction with Python 3.12.
@@ -92,12 +104,12 @@ Open a task to review supported inputs, working directory and side effects. The 
 - [How do I keep a card swap and new image when the copy overflows?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/)
 - [How do I turn a CSV price list into an A4 PDF catalog with Typst?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/)
 - [Which WIF bytes change when I fix a repeating float?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/)
-- [What happens when a six-pick repeat starts over?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/)
+- [Check long floats across an eight-shaft WIF repeat boundary](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/)
 - [Will the planned warp bouts cover all 72 ends?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/)
 - [Does the skirt stitching line still match the resized waistband?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/waist-seam/)
 - [Check SVG scale on a FreeSewing Sandy pattern using the viewBox](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/)
 - [Fit label text and verify the EAN-13 barcode in the exported PDF](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/)
-- [Can I keep the new seam when one glass color runs short?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/)
+- [Compare a stained glass seam adjustment with a material change](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/)
 - [How can I resize a quilt around a fixed center panel?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/)
 - [Retime two SRT files from one cut list and review boundary cues](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/)
 - [Find a DMX overlap with an MVR file, patch CSV and GDTF footprint](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/)

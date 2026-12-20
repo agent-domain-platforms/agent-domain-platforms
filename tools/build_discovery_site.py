@@ -312,7 +312,7 @@ def task_entry(platform, title, url, skill):
     return entry
 
 
-def catalog_csv_example(package_links, setup_url):
+def catalog_csv_example(platform, package_links, setup_url):
     """Keep the table import distinct from the two fixed product cards."""
     folder = Path("examples/decisions/publishing/table-csv")
     path = "tasks/publishing/csv-to-pdf/"
@@ -350,14 +350,16 @@ def catalog_csv_example(package_links, setup_url):
         write(path + filename, pdf)
         editions.append({"url": url + filename, "sha256": digest})
     write(path + "verification.json", proof)
+    section, extra = observed_checks.replay_for(platform, "csv-to-pdf", proof, BASE, write)
     content = f"""<article class="measurement">
-<p class="eyebrow">Alpha 9 · Direct row edit · catalog-table-a4@1 · Synthetic data</p>
+<p class="eyebrow">catalog-table-a4@1 · Synthetic data</p>
 <h1>{title}</h1>
 {package_links}
 <p>Comparing two price lists? <a href="{escape(setup_url)}#plan-edits-from-two-csv-snapshots">Plan edits
 from two snapshots with Alpha 10</a>. Both lists must have the same unique IDs in the same order.
-Check the proposed price cell before applying it. The saved PDFs below show a separate
-single-file import followed by a direct row edit.</p>
+Check the proposed price cell before applying it.</p>
+{section}
+<p>The saved Alpha 9 PDFs below show a single-file import followed by a direct row edit.</p>
 <p>Keep row IDs and prices as strings. The converter prepares an input request.
 The publishing CLI renders and checks the PDF.</p>
 <table><caption>Input from <a href="{sample}">sample.csv</a></caption>
@@ -372,7 +374,7 @@ original PDF stay unchanged.</p>
 <a href="../">See all publishing workflows</a>.</p></article>"""
     write(path + "index.html", page(title, summary, url, content, "../../../"))
     return {
-        "title": title, "url": url, "input_kind": "synthetic",
+        **extra, "title": title, "url": url, "input_kind": "synthetic",
         "evidence_url": url + "verification.json",
         "files": [{"url": url + "verification.json", "sha256": hashlib.sha256(proof).hexdigest()}, *editions],
         "prepare": {
@@ -456,7 +458,7 @@ def write_task(platform, skill_ref, routes, scope):
     package_links = package_navigation(platform["name"], intake, "../")
     notes = observed_checks.build_notes(platform, BASE, render_guide, page, write, package_links)
     if domain == "publishing":
-        table = catalog_csv_example(package_links, intake["setup_url"])
+        table = catalog_csv_example(platform, package_links, intake["setup_url"])
         notes.append(table)
         intake["table_csv"] = {"guide": table["url"], **table["prepare"]}
     links = "".join(f'<li><a href="{escape(n["url"])}">{escape(n["title"])}</a></li>' for n in notes)
@@ -585,7 +587,7 @@ def write_home(entries):
     items = "\n".join(
         f'<li><h2><a href="tasks/{entry["domain"]}/">{escape(entry["title"])}</a></h2>'
         f'<p>{escape(entry["description"])}</p>'
-        f'{selection_guide.render(profiles[entry["domain"]])}'
+        f'{selection_guide.render(profiles[entry["domain"]], entry["additional_checks"])}'
         f'<p><a href="tasks/{entry["domain"]}/#example">{escape(entry["worked_example"]["question"])}</a>'
         f' · <a href="tasks/{entry["domain"]}/#your-files">Use your files</a>'
         f' · <a href="{escape(entry["repository_guide"])}">GitHub guide</a>'
@@ -871,6 +873,12 @@ def write_indexes(index, entries, integrations):
         "## Verified outputs from synthetic inputs",
         "",
         *(f"- [{entry['worked_example']['question']}]({entry['worked_example']['evidence_url']}) {entry['worked_example']['after']}." for entry in entries),
+        "",
+        "## Reproduce a specific check",
+        "",
+        "Each replay identifies its own input, package version and limitations. Check the version before reusing its results.",
+        *(f"- [{note['title']}]({note['url']}) · [Replay with {note['replay']['evidence_version']['recorded']}]({note['replay']['evidence_url']})"
+          for entry in entries for note in entry["additional_checks"] if "replay" in note),
         "",
         f"[Get the matching source and examples]({workflow_examples.ARCHIVE})",
         "",

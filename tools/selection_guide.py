@@ -46,9 +46,23 @@ def build(entries, outputs, base):
         prefix = f"tasks/{domain}/"
         example = prefix + row["example"] + "/"
         proof = example + "verification.json"
-        if not any(n["url"] == base + example and n["evidence_url"] == base + proof
-                   for n in task["additional_checks"]):
+        matches = [n for n in task["additional_checks"]
+                   if n["url"] == base + example and n["evidence_url"] == base + proof]
+        if len(matches) != 1:
             raise ValueError(f"Example outside the {domain} guide")
+        replays = []
+        for note in task["additional_checks"]:
+            if "replay" not in note:
+                continue
+            replay = note["replay"]
+            url = replay["evidence_url"]
+            if not url.startswith(base + prefix) or url != note["url"] + "replay.json":
+                raise ValueError(f"Replay outside the {domain} guide")
+            raw = outputs[url.removeprefix(base)]
+            version = replay["evidence_version"]["recorded"]
+            if sha256(raw).hexdigest() != replay["sha256"] or json.loads(raw)["package_version"] != version:
+                raise ValueError(f"Replay digest or version mismatch for {domain}")
+            replays.append({"url": url, "sha256": replay["sha256"], "version": version})
         evidence = outputs[proof]
         check_value(json.loads(evidence), row["pointer"], row["expected"])
         first = prefix + "first-check.json"
@@ -65,7 +79,9 @@ def build(entries, outputs, base):
             "skill_sha256": task["optional_agent_skill"]["sha256"],
             "integration": {k: task["integration_example"][k] for k in ("url", "mode")},
             "first_check": {"url": base + first, "sha256": sha256(outputs[first]).hexdigest()},
+            "replays": replays,
             "example": {
+                "recorded_version": matches[0]["evidence_version"]["recorded"],
                 "guide": base + example, "observed": row["observed"],
                 "evidence": base + proof, "sha256": sha256(evidence).hexdigest(),
                 "pointer": row["pointer"], "expected": row["expected"],
@@ -76,6 +92,7 @@ def build(entries, outputs, base):
         "scope": "One use case per package. Check the full guide for other profiles. "
                  "The first check covers setup and may use a different sample. "
                  "Each pointer refers only to its linked synthetic evidence file. "
+                 "Replays may cover another case. Compare their versions with the package version. "
                  "An integration runs the package CLI (package_workflow) or reads existing files "
                  "(sample_readback). Review the optional Skill before using it. "
                  "Validate your own candidate separately before committing.",
@@ -83,13 +100,22 @@ def build(entries, outputs, base):
     }
 
 
-def render(profile):
+def render(profile, checks):
     case = profile["example"]
+    recorded = case["recorded_version"]
+    label = f"Recorded with {escape(recorded)}" if recorded else "Version absent from the result"
+    links = "".join(
+        f'<p><a href="{escape(note["url"])}">{escape(note["title"])}</a> · '
+        f'<a href="{escape(note["replay"]["evidence_url"])}">Replay with '
+        f'{escape(note["replay"]["evidence_version"]["recorded"])} (JSON)</a></p>'
+        for note in checks if "replay" in note
+    )
     return (
         '<details class="fit"><summary>When to use this tool</summary>'
         f'<p>{escape(profile["use_when"])}</p>'
         f'<p>{escape(profile["choose_another_when"])}</p>'
         f'<p><strong>Before accepting a result.</strong> {escape(profile["check_before_accepting"])}</p>'
         f'<p><a href="{escape(case["guide"])}">Synthetic example</a> · {escape(case["observed"])} '
-        f'<a href="{escape(case["evidence"])}">Check the evidence (JSON)</a></p></details>'
+        f'<a href="{escape(case["evidence"])}">Check the evidence (JSON)</a> · {label}</p>'
+        f'{links}</details>'
     )

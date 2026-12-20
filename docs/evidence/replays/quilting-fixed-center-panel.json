@@ -1,0 +1,39 @@
+{
+  "domain": "quilting",
+  "package_version": "0.1.0a3",
+  "basis": "Alpha 10 compare-fabric-widths on the synthetic 6 by 4 small grid with a fixed 16 by 12 inch center panel. It needs 20 block cuts of 8.5 by 6.5 inches. Widths and lengths use integer eighth-inches and purchases round up in 4.5-inch increments.",
+  "observations": {
+    "cases": [
+      {
+        "width_ticks": 204,
+        "width_inches": 25.5,
+        "feasible": true,
+        "pieces_per_strip": 3,
+        "strips": 7,
+        "consumed_ticks": 364,
+        "purchase_ticks": 396,
+        "consumed_inches": 45.5,
+        "purchase_inches": 49.5,
+        "rounding_added_inches": 4
+      },
+      {
+        "width_ticks": 203,
+        "width_inches": 25.375,
+        "feasible": true,
+        "pieces_per_strip": 2,
+        "strips": 10,
+        "consumed_ticks": 520,
+        "purchase_ticks": 540,
+        "consumed_inches": 65,
+        "purchase_inches": 67.5,
+        "rounding_added_inches": 2.5
+      }
+    ]
+  },
+  "limitations": [
+    "Synthetic fixed-direction rectangular cuts for one selected size and fabric. No pattern, revision, or kit is modified.",
+    "The usable widths are hypothetical. No fabric behavior, rotated cuts, or nesting was evaluated.",
+    "This run compares widths on an existing revised pattern. The fixed-center decision separately changes grid size at a fixed 40-inch usable width."
+  ],
+  "original_sha256": "597827946ce8df9a9ae8ca0f7812a39b753df1c16d6bd632e91d2b77142a0fef"
+}
