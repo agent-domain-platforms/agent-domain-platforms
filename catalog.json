@@ -14,7 +14,7 @@
   },
   "skill_check": {
     "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/check_skill.py",
-    "sha256": "dcbd49df075a4bad46be70db44eafc711d09b2c22a3125ba840a116394b46c30",
+    "sha256": "d3978780d1ecf5a7929f8f2dff6b01bf06574a6c4b4969065923c0e9126dc40b",
     "guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-a-skill-from-a-directory",
     "scope": "Compare raw Skill bytes or the SHA-256 displayed for a wheel or npm archive against a trusted checkout. Installer references do not verify downloaded files.",
     "installer_history": [
@@ -248,7 +248,7 @@
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "92aca8373f4e2e711e89aa4851965766c97e54ccd706f8e36d9416b57b5c79bb"
+    "sha256": "7e2e5259f30432880cce357b2e5bc00abbacd1b0552166899f93d07c98099b67"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
