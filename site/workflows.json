@@ -159,7 +159,19 @@
           "inspect": "Check both values in result.settings.measurements. Use result.candidate_id to regenerate and require result.passed from validate before committing.",
           "example": "A synthetic 760 mm waist and 1030 mm waist-to-floor became 800 and 1160 mm in one candidate while HEAD stayed unchanged."
         }
-      ]
+      ],
+      "comparisons": {
+        "diagnose-scale": {
+          "command": "diagnose-scale",
+          "title": "Why can two SVG changes both halve a reference box?",
+          "description": "Compare the SVG viewBox and reference path on a FreeSewing Sandy skirt pattern. Two different edits halve the calibration box while the page size stays fixed.",
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/#comparison",
+          "input_kind": "synthetic",
+          "package_version": "0.1.0-alpha.5",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/comparison.json",
+          "sha256": "e6af47bed905e80d63763934b2e9715059c5a5cd298ac7caf4a6b1a6b76b4c44"
+        }
+      }
     },
     {
       "domain": "packaging",
@@ -210,7 +222,19 @@
           "inspect": "Check result.status and both result.entries[].status values. On review, investigate the shared code and input indexes in result.issues.",
           "example": "Sample SKUs REFILL-A and REFILL-B declared EAN-13 1234567890135. Both entries returned review."
         }
-      ]
+      ],
+      "comparisons": {
+        "compare-font-sizes": {
+          "command": "compare-font-sizes",
+          "title": "Which proposed font size fits without moving the barcode?",
+          "description": "Compare font sizes for a longer product name on an editable SVG label. Read the EAN-13 in the final PDF and check that the barcode stayed in place.",
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/#comparison",
+          "input_kind": "synthetic",
+          "package_version": "0.1.0a5",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/comparison.json",
+          "sha256": "27663da5c52f74f4086c45d89e47fe32a0cf87e0cc58bb8a1c13e759c545e5d9"
+        }
+      }
     },
     {
       "domain": "stained-glass",

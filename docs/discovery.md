@@ -83,6 +83,11 @@ Have files ready? Use the [first checks for local files](first-checks/README.md)
 
 Compare `intent`, `requires` and `stop_if` before choosing a workflow. Follow `setup_url` to check prerequisites and use `version_check` to verify the installed CLI. Each `command` and optional `option` names a feature. Read the package guide for its arguments. Use `inspect` to check your response. The examples summarize synthetic runs with the listed packages. A valid result for your files can have different values.
 
+Some profiles include `comparisons` keyed by command. Check that `package_version` matches the profile and verify the SHA-256 of the bytes at `evidence_url` before using the measurements. The `guide` explains the example's decision and stopping conditions.
+
+- [Compare changes to a Sandy SVG](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/#comparison). If two files show the same smaller calibration box, compare both their coordinate scale and reference paths. An unsupported parent transform leaves the measurement unknown.
+- [Compare label font sizes and verify the PDF barcode](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/#comparison). Choose among passing sizes only. The caller can leave the revision unchanged when all candidates fail.
+
 For example, if you need to resize a grid around a fixed center panel, first check the quilt profile. For a change in usable fabric width, choose `compare-fabric-widths` and inspect feasibility for both widths before comparing lengths.
 
 [GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Verification and limits](verification-alpha10.md) · [Machine-readable index](../capabilities.json)

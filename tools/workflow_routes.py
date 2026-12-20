@@ -46,6 +46,20 @@ def label(item):
     return " ".join(item[k] for k in ("command", "option") if k in item)
 
 
+def comparisons(notes, workflows):
+    """Only attach evidence to the exact command it tested."""
+    found = {}
+    for note in notes:
+        record = note.get("comparison")
+        if record is None:
+            continue
+        command = record["command"]
+        if command in found or sum(row["command"] == command for row in workflows) != 1:
+            raise ValueError(f"Comparison requires a unique workflow for {command}")
+        found[command] = record
+    return found
+
+
 def build(entries, commands):
     profiles = []
     for task in entries:
@@ -59,6 +73,9 @@ def build(entries, commands):
             "integration": task["integration_example"],
             "workflows": task["workflows"],
         })
+        evidence = comparisons(task["additional_checks"], task["workflows"])
+        if evidence:
+            profiles[-1]["comparisons"] = evidence
     return {
         "schema_version": "1", "release": commands["release"],
         "scope": "Match the inputs and exclusions before choosing a CLI. Command and option names "
@@ -71,18 +88,23 @@ def build(entries, commands):
     }
 
 
-def render(items):
+def render(items, notes=()):
+    evidence = comparisons(notes, items)
     parts = ['<section id="workflows"><h2>Choose a workflow</h2>',
              '<p><a href="../../workflows.json">Compare inputs and stop conditions (JSON)</a> '
              '· <a href="#your-files">Check the installed version</a></p>']
     for row in items:
         marker = " · Experimental" if row["experimental"] else ""
+        record = evidence.get(row["command"])
+        link = (f'<p><a href="{escape(record["guide"])}">{escape(record["title"])}</a> · '
+                f'<a href="{escape(record["evidence_url"])}">Comparison data (JSON)</a></p>'
+                if record else "")
         parts.append(
             f'<details class="fit"><summary>{escape(row["intent"])}</summary>'
             f'<p><code>{escape(label(row))}</code>{marker}</p>'
             f'<p><strong>Input</strong> · {escape(row["requires"])}</p>'
             f'<p><strong>When to stop</strong> · {escape(row["stop_if"])}</p>'
             f'<p><strong>Check</strong> · {escape(row["inspect"])}</p>'
-            f'<p><strong>Synthetic example</strong> · {escape(row["example"])}</p></details>'
+            f'<p><strong>Synthetic example</strong> · {escape(row["example"])}</p>{link}</details>'
         )
     return "".join(parts) + "</section>"

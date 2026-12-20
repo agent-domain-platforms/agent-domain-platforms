@@ -4,6 +4,8 @@ from html import escape
 import json
 from pathlib import Path
 
+import comparison_notes
+
 ROOT = Path(__file__).resolve().parents[1]
 NOTES = {
     "weaving": {
@@ -248,6 +250,7 @@ def replay_for(platform, slug, original, base, write):
     path = f"tasks/{domain}/{slug}/replay.json"
     write(path, raw)
     replay = {"evidence_url": base + path, "sha256": hashlib.sha256(raw).hexdigest()}
+    comparison, metadata = comparison_notes.build(platform, slug, base, write)
     limits = "".join(f"<li>{escape(line)}</li>" for line in doc["limitations"])
     section = f"""<section id="replay">
 <h2>Reproduction with <code>{escape(platform["cli"])} {escape(doc["package_version"])}</code></h2>
@@ -257,7 +260,7 @@ def replay_for(platform, slug, original, base, write):
 <p>{escape(doc["basis"])}</p><ul>{limits}</ul></details>
 </section>
 <h2>Original example</h2>"""
-    return section, {"replay": replay}
+    return comparison + section, {"replay": replay, **metadata}
 
 
 def build_recovery(platform, base, render_guide, page, write, package_links):
@@ -310,7 +313,8 @@ def build_recovery(platform, base, render_guide, page, write, package_links):
 {companion}
 <p><a href="../#your-files">Check your own inputs</a> · <a href="../">All {escape(domain)} workflows</a></p>
 </article>"""
-    write(path + "index.html", page(title, name, url, content, "../../../"))
+    description = extra.get("comparison", {}).get("description", name)
+    write(path + "index.html", page(title, description, url, content, "../../../"))
     write(path + "verification.json", proof)
     return {**extra, "title": title, "url": url, "input_kind": "synthetic", "evidence_url": url + "verification.json",
             "files": [{"url": url + "verification.json", "sha256": hashlib.sha256(proof).hexdigest()}]}
@@ -348,7 +352,8 @@ def build_notes(platform, base, render_guide, page, write, package_links):
 {body}
 <p><a href="../#your-files">Check your own inputs</a> · <a href="../">All {escape(domain)} workflows</a></p>
 </article>"""
-        write(path + "index.html", page(title, label, url, content, "../../../"))
+        description = extra.get("comparison", {}).get("description", label)
+        write(path + "index.html", page(title, description, url, content, "../../../"))
         notes.append({**extra, "title": title, "url": url, "input_kind": "synthetic",
                       "evidence_url": url + "verification.json", "files": resources})
     return notes

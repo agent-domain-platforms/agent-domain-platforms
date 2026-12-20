@@ -1,0 +1,133 @@
+{
+  "domain": "packaging",
+  "package_version": "0.1.0a5",
+  "basis": "Installed Alpha 10 CLI on the tagged synthetic refill label and ApprovalSpec v1, with an explicit 4.25 mm product-name floor.",
+  "approved_ean13": "2345678901234",
+  "decoded_ean13": "2345678901234",
+  "selection_rule": "The caller selects the largest passing value from the sizes supplied. If none pass, the caller leaves the active draft and confirmed revision in place.",
+  "comparisons": [
+    {
+      "case": "forward",
+      "candidates": [
+        {
+          "size_mm": 5.0,
+          "status": "fail",
+          "issues": [
+            "TEXT_UNSAFE"
+          ]
+        },
+        {
+          "size_mm": 4.25,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "size_mm": 4.4,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "size_mm": 4.0,
+          "status": "fail",
+          "issues": [
+            "FONT_TOO_SMALL"
+          ]
+        }
+      ],
+      "chosen_mm": 4.4,
+      "state_unchanged": true
+    },
+    {
+      "case": "reverse",
+      "candidates": [
+        {
+          "size_mm": 4.0,
+          "status": "fail",
+          "issues": [
+            "FONT_TOO_SMALL"
+          ]
+        },
+        {
+          "size_mm": 4.4,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "size_mm": 4.25,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "size_mm": 5.0,
+          "status": "fail",
+          "issues": [
+            "TEXT_UNSAFE"
+          ]
+        }
+      ],
+      "chosen_mm": 4.4,
+      "state_unchanged": true
+    },
+    {
+      "case": "no_pass",
+      "candidates": [
+        {
+          "size_mm": 5.0,
+          "status": "fail",
+          "issues": [
+            "TEXT_UNSAFE"
+          ]
+        },
+        {
+          "size_mm": 4.0,
+          "status": "fail",
+          "issues": [
+            "FONT_TOO_SMALL"
+          ]
+        }
+      ],
+      "chosen_mm": null,
+      "state_unchanged": true
+    }
+  ],
+  "confirmed_mm": 4.4,
+  "barcode_evidence": {
+    "source": "PyMuPDF grayscale PDF raster and ZXing-C++ EAN-13 detection",
+    "coordinate_system": "Page millimetres from the top-left. The decoder pixel corners include the PDF clip's pixel offset before conversion.",
+    "dpi": 600,
+    "approval_region_mm": [
+      25,
+      52,
+      95,
+      88
+    ],
+    "before_draft_decoder_bbox_mm": [
+      36.2373,
+      54.991,
+      83.693,
+      76.962
+    ],
+    "after_confirmed_decoder_bbox_mm": [
+      36.2373,
+      54.991,
+      83.693,
+      76.962
+    ],
+    "detector_coordinates_equal": true,
+    "barcode_crop_pixels_identical": true,
+    "product_anchor_before_mm": [
+      33.0,
+      28.0
+    ],
+    "product_anchor_after_mm": [
+      33.0,
+      28.0
+    ]
+  },
+  "limits": [
+    "Synthetic source and work order on one supported SVG label profile.",
+    "The comparison evaluates only supplied sizes, keeps a separate proof receipt, and never applies or commits a choice.",
+    "Coordinates are from the same decoder and the same 600 dpi digital render settings, with resolution limited to about 0.0423 mm per pixel.",
+    "Raster equality covers the declared barcode crop. It does not establish whole-page equality, GS1 allocation, or physical print grade."
+  ]
+}

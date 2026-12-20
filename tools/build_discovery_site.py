@@ -516,7 +516,7 @@ def write_task(platform, skill_ref, routes, scope):
     body = "\n".join(filter(None, (
         release_panel(platform, intake),
         '<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a> · <a href="#workflows">Choose a workflow</a></p>',
-        workflow_routes.render(routes),
+        workflow_routes.render(routes, notes),
         workflow_examples.render_example(example, domain),
         f'<h2>More checks you can reproduce</h2><ul>{links}</ul>' if notes else "",
         first_checks.render(intake), body,
@@ -636,6 +636,8 @@ def related_checks(task):
         f'<li><a href="{escape(note["url"])}">{escape(note["title"])}</a> '
         f'· {result_link(note, "Verification JSON")}'
         + (f' · {result_link(note["replay"], "Replay JSON")}' if "replay" in note else "")
+        + (f' · <a href="{escape(note["comparison"]["guide"])}">{escape(note["comparison"]["title"])}</a>'
+           if "comparison" in note else "")
         + '</li>'
         for note in task["additional_checks"]
     )
@@ -934,6 +936,8 @@ def write_indexes(index, entries, integrations):
         "## Reproduce a specific check",
         "",
         "Each replay identifies its own input, package version and limitations. Check the version before reusing its results.",
+        *(f"- [{record['title']}]({record['guide']}) · [{record['command']} comparison (JSON)]({record['evidence_url']})"
+          for entry in entries for note in entry["additional_checks"] if (record := note.get("comparison"))),
         *(f"- [{note['title']}]({note['url']}) · [Replay with {note['replay']['evidence_version']['recorded']}]({note['replay']['evidence_url']})"
           for entry in entries for note in entry["additional_checks"] if "replay" in note),
         "",
