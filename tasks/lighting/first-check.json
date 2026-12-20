@@ -73,7 +73,7 @@
   "limit": "This check trusts the CSV footprints. Patch2PDF needs its separate profile and matching embedded GDTF. Use another tool for multipatch or multiple-break fixtures, show-file edits, or live console control.",
   "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
   "local_alternative": {
-    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip",
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/67249bfd659bb55da6475d0f1894c1325de40b4c.zip",
     "cwd": "packages/lighting",
     "replace_installed_cli_with": [
       "python",

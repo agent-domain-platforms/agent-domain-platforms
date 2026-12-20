@@ -64,7 +64,7 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
-"sha256":"e1dfa996100fd8dc7052d840e22f72a6cdca038a866d742c64853fce23c29aed"
+"sha256":"746213597991bd0d50d6da61e57676b258fe186e760170de118a8464e69d2568"
 },
 "replays":[
 {
@@ -244,7 +244,7 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
-"sha256":"3d21d6452b52be836202f9cd1ec0eb94ee37befe21c57606be4bb0580a949e66"
+"sha256":"f41c5f069552aaac28649b0380ba430131953194186bbba0410aa31372e28798"
 },
 "replays":[
 {
@@ -289,7 +289,7 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
-"sha256":"30805c2a4805167d1b7e9a696de76ce7eb1ebccd9b4363d858d253a6531d8662"
+"sha256":"0f7094166c5896846fa310349915fbeb39dca88a9f5e5ca8cc8c1ca84cb2faa3"
 },
 "replays":[
 {
@@ -334,7 +334,7 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
-"sha256":"962beccde5abad56180486c23ecdb4815d400b29b895d4b3fe303d5767bd27da"
+"sha256":"2771e10fe2687fe857406d2f5841ade13446acafeaa9831b9eadaac462db398e"
 },
 "replays":[
 {

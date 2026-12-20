@@ -81,7 +81,7 @@ Each replay identifies its own input, package version and limitations. Check the
 - [Retime two SRT files from one cut list and review boundary cues](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/) · [Replay with 0.1.0a4](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/replay.json)
 - [Find a DMX overlap with an MVR file, patch CSV and GDTF footprint](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/) · [Replay with 0.1.0a3](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/replay.json)
 
-[Get the matching source and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/1b15f8a03825b1facd7b5c0b4f1089c3f54e4b86.zip)
+[Get the matching source and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/67249bfd659bb55da6475d0f1894c1325de40b4c.zip)
 
 The weaving, quilting (JSON), subtitle and lighting examples run offline after extraction with Python 3.12.
 Use worked_example.local_source in the catalog. Review the selected task and choose a fresh output directory.
