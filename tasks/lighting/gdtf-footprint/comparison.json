@@ -1,0 +1,77 @@
+{
+  "domain": "lighting",
+  "package_version": "0.1.0a3",
+  "basis": "Observed offline with the installed Alpha 10 CLI using one imported synthetic field CSV and one SQLite store. Slot arithmetic was checked separately.",
+  "universe": 1,
+  "occupied": [
+    [
+      490,
+      497
+    ],
+    [
+      504,
+      504
+    ]
+  ],
+  "queries": [
+    {
+      "start": 505,
+      "width": 8,
+      "candidate": [
+        505,
+        512
+      ],
+      "reason": null
+    },
+    {
+      "start": 505,
+      "width": 9,
+      "candidate": null,
+      "reason": "universe_boundary"
+    },
+    {
+      "start": 497,
+      "width": 8,
+      "candidate": [
+        505,
+        512
+      ],
+      "reason": null
+    },
+    {
+      "start": 497,
+      "width": 9,
+      "candidate": null,
+      "reason": "no_contiguous_space"
+    }
+  ],
+  "fragmented_case": {
+    "start": 497,
+    "width": 9,
+    "free_slots": 14,
+    "free_ranges": [
+      [
+        498,
+        503
+      ],
+      [
+        505,
+        512
+      ]
+    ],
+    "largest_contiguous_run": 8
+  },
+  "preservation": {
+    "input_bytes_unchanged": true,
+    "store_bytes_unchanged": true,
+    "no_new_store_files": true,
+    "head_before": null,
+    "head_after": null,
+    "method": "Compared SHA-256 of the input and SQLite store before and after queries and the invalid width request."
+  },
+  "limits": [
+    "Synthetic default field CSV using declared widths in one DMX universe.",
+    "Read-only address suggestions within the selected snapshot. No slot reservation, automatic universe change, patch application or console control.",
+    "No measured fixture occupancy or equipment safety verification."
+  ]
+}
