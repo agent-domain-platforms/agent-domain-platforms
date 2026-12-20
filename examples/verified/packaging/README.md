@@ -2,7 +2,7 @@
 
 The marked PDF passed a decode-only check and failed the quiet-zone check on both sides, while the previously confirmed clean PDF stayed unchanged.
 
-Run from the repository root with Python 3.12 and the installed Alpha 9 packaging CLI (package version `0.1.0a4`):
+Use Python 3.12 and the installed `adp-packaging` CLI matching the version in `packages/packaging/pyproject.toml`. Run `python -I -S -B tools/try_workflow.py packaging --plan` from the repository root to identify the package and archive before installation. The driver rejects a mismatched version.
 
 ```console
 python tools/try_workflow.py packaging --out trial-packaging
