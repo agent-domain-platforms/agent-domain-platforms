@@ -2,7 +2,9 @@
 
 In the Alpha 9 synthetic trial, the seam moved from x = 60 mm to x = 80 mm. Reassigning the left piece to the already registered blue material let the new seam position pass the original limits. The ordinary SVG and DXF each measured 4,800 mm² for `left` and 1,200 mm² for `right`.
 
-## Run the checked example
+## Run the Alpha 9 example
+
+With Alpha 10 installed, use the [current two-rectangle workflow](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#workflows) or inspect the [Alpha 10 replay](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/#replay). The historical script below checks for version `0.1.0a5` and stops when it sees `0.1.0a6`.
 
 Use the installed Alpha 9 wheel for stained-glass `0.1.0a5`. The inputs are the repository's [tagged two-rectangle fixture](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/stained-glass/examples/two-rectangles.json) and explicit synthetic limits of `amber=4200` and `blue=6000` mm². Run [reproduce.py](reproduce.py) from the root of the central repository at `skills-v0.1.4`. Choose a fresh output directory.
 

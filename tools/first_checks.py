@@ -168,6 +168,27 @@ def index_lines(tasks):
                f"`{json.dumps(check['argv'])}` → `{check['json_pointer']}`")
 
 
+def render_download(card):
+    """Use the same installation contract on task, example and integration pages."""
+    version = card["version_check"]
+    install = card["release_install"]
+    return f"""<details class="fit download" id="release"><summary>Download the GitHub release and verify its SHA-256</summary>
+<p>Review the <a href="{escape(card['setup_url'])}">prerequisites</a> first.
+Use this release file instead of searching a registry for the repository name.
+Save <a href="{escape(install['url'])}">{escape(install['filename'])}</a> ({install['size_bytes']:,} bytes).
+Match the filename, version and SHA-256 with the <a href="{escape(install['manifest_url'])}">manifest</a>
+and <a href="{escape(install['checksums_url'])}">checksums</a>. Stop on any mismatch.</p>
+<pre><code>SHA-256  {escape(install['sha256'])}</code></pre>
+<p>In your {escape(install['environment'])}, run this from the directory containing the verified file.
+The package manager may fetch dependencies.</p>
+<pre><code>{escape(" ".join(install['local_argv']))}</code></pre>
+<p>Check the installed version before opening any input files.</p>
+<pre><code>{escape(" ".join(version["argv"]))}</code></pre>
+<p>Expect <code>{escape(version["expected"])}</code> at <code>{escape(version["json_pointer"])}</code>.
+Stop if the field is missing or different.</p>
+</details>"""
+
+
 def render(card):
     fields = "".join(f"<li>{escape(text)}</li>" for text in card["inputs"])
     samples = "".join(
@@ -176,7 +197,6 @@ def render(card):
         f'<p>{escape(r["note"])}</p></li>' for r in card["sample_inputs"]["files"]
     )
     version = card["version_check"]
-    install = card["release_install"]
     parts = []
     for step in card["steps"]:
         if step.get("condition"):
@@ -201,20 +221,7 @@ For the file commands below, replace the installed CLI name with this prefix.{ex
 <p><a href="{escape(card["setup_url"])}">Set up version {escape(card["version"])}</a> ·
 <a href="{escape(card["fixture_url"])}">Reference file</a> ·
 <a href="first-check.json">First check (JSON)</a></p>
-<details class="download"><summary>Download and verify the package</summary>
-<p>Review the <a href="{escape(card['setup_url'])}">prerequisites</a> first.
-Save <a href="{escape(install['url'])}">{escape(install['filename'])}</a> ({install['size_bytes']:,} bytes).
-Match the filename, version and SHA-256 with the <a href="{escape(install['manifest_url'])}">manifest</a>
-and <a href="{escape(install['checksums_url'])}">checksums</a>. Stop on any mismatch.</p>
-<pre><code>SHA-256  {escape(install['sha256'])}</code></pre>
-<p>In your {escape(install['environment'])}, run this from the directory containing the verified file.
-The package manager may fetch dependencies.</p>
-<pre><code>{escape(" ".join(install['local_argv']))}</code></pre>
-<p>Check the installed version before opening any input files.</p>
-<pre><code>{escape(" ".join(version["argv"]))}</code></pre>
-<p>Expect <code>{escape(version["expected"])}</code> at <code>{escape(version["json_pointer"])}</code>.
-Stop if the field is missing or different.</p>
-</details>
+<p><a href="#release">Download and verification instructions</a></p>
 {alternative}
 <details class="samples"><summary>Prepare the example files</summary>
 <p>Use synthetic inputs from <code>{escape(card["cwd"])}</code>. Work with fresh copies.

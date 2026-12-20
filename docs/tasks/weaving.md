@@ -30,7 +30,7 @@ python -m pip install ./agent_domain_weaving-0.1.0a6-py3-none-any.whl
 adp-weaving capabilities
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/weaving/src/agent_domain_weaving/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/shaft-reassignment-task.md) · [Platform overview](../platforms/weaving.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/weaving/src/agent_domain_weaving/capability.json) · [Setup and command examples for this release](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/weaving/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/weaving/examples/shaft-reassignment-task.md) · [Platform overview](../platforms/weaving.md)
 
 ## Historical consumer evidence
 

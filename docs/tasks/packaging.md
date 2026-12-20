@@ -1,4 +1,4 @@
-# Inspect EAN-13 quiet zones and generate two approved SKU labels
+# Inspect EAN-13 quiet zones and generate label candidates for two SKUs
 
 Use `adp-packaging` to replace approved wording in an editable product label, check the actual PDF glyph bounds against a safe area, and read the EAN-13 value from rendered pixels. A font-size-only edit can keep the existing text anchor while fitting the approved copy.
 
@@ -30,7 +30,7 @@ python -m pip install ./agent_domain_packaging-0.1.0a5-py3-none-any.whl
 adp-packaging describe
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/consumer/task.md) · [Platform overview](../platforms/packaging.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json) · [Setup and command examples for this release](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/packaging/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/packaging/examples/consumer/task.md) · [Platform overview](../platforms/packaging.md)
 
 ## Historical consumer evidence
 

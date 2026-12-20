@@ -389,11 +389,28 @@ original PDF stay unchanged.</p>
     }
 
 
-def package_navigation(name, intake, task_path):
+def release_panel(platform, intake):
+    """Show the source name and the installable package together at the point of entry."""
+    source = platform["source_distribution"]
+    check = intake["version_check"]
+    if (platform["domain"] != intake["domain"] or platform["version"] != intake["version"]
+            or check["expected"] != platform["version"] or platform["cli"] not in check["argv"]
+            or first_checks.release_install(platform, intake["release_tag"]) != intake["release_install"]):
+        raise ValueError(f"Release and first check disagree for {platform['domain']}")
+    return (
+        '<div class="release">'
+        f'<p><a href="{escape(source["url"])}">{escape(distribution_name(platform))}</a>'
+        f' · Current package <code>{escape(platform["name"])} {escape(platform["version"])}</code>'
+        f' · CLI <code>{escape(platform["cli"])}</code></p>'
+        f'{first_checks.render_download(intake)}</div>'
+    )
+
+
+def package_navigation(platform, intake, task_path):
     """Both kinds of example point back to the same version and workflow checks."""
     return (
-        f'<p>Current package <code>{escape(name)} {escape(intake["version"])}</code>'
-        f' · <a href="{escape(intake["setup_url"])}">Installation guide</a>'
+        f'{release_panel(platform, intake)}'
+        f'<p><a href="{escape(intake["setup_url"])}">Installation guide</a>'
         f' · <a href="{task_path}#your-files">Supported inputs</a>'
         f' · <a href="{task_path}first-check.json">Version check (JSON)</a></p>'
         f'<p><a href="{task_path}#workflows">Choose a workflow for this package</a>'
@@ -455,7 +472,7 @@ def write_task(platform, skill_ref, routes, scope):
                             if domain == "quilting" else "Use a trusted source checkout."),
         }
     # The example's evidence may predate the package used for new input.
-    package_links = package_navigation(platform["name"], intake, "../")
+    package_links = package_navigation(platform, intake, "../")
     notes = observed_checks.build_notes(platform, BASE, render_guide, page, write, package_links)
     if domain == "publishing":
         table = catalog_csv_example(platform, package_links, intake["setup_url"])
@@ -497,6 +514,7 @@ def write_task(platform, skill_ref, routes, scope):
             raise ValueError(f"Missing result for {domain} at {path}")
         item["evidence_version"] = evidence_version(json.loads(OUTPUTS[path]), platform["version"])
     body = "\n".join(filter(None, (
+        release_panel(platform, intake),
         '<p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a> · <a href="#workflows">Choose a workflow</a></p>',
         workflow_routes.render(routes),
         workflow_examples.render_example(example, domain),
@@ -626,8 +644,7 @@ def related_checks(task):
         f'<p><a href="{escape(task["url"])}">{escape(task["title"])}</a> with '
         f'<code>{escape(task["cli"])}</code> · '
         f'<a href="{escape(task["source_distribution"]["url"])}">{escape(distribution_name(task))}</a></p>'
-        f'<p>Current package <code>{escape(task["name"])} {escape(task["version"])}</code>. '
-        'Each result covers its own example inputs. The integration script checks only the '
+        '<p>Each result covers its own example inputs. The integration script checks only the '
         'scope described in its guide.</p>'
         f'<ul><li><a href="{escape(task["url"])}#example">{escape(example["question"])}</a> '
         f'· {result_link(example, "Sample result JSON")}</li>{items}</ul></section>'
@@ -645,7 +662,7 @@ def write_integrations(entries):
         title, body = render_guide(Path(f"docs/integrations/{slug}.md"))
         task = tasks[domain]
         recipe = task["integration_example"]
-        links = package_navigation(task["name"], task["first_check"], f"../../tasks/{domain}/")
+        links = package_navigation(task, task["first_check"], f"../../tasks/{domain}/")
         url = recipe["url"]
         summary_link = ""
         if domain in summaries:
@@ -666,11 +683,11 @@ def write_integrations(entries):
         write(f"integrations/{slug}/index.html", page(
             f"{title} | {distribution_name(task)} | {NAME}",
             f"{label}. {recipe['checks']} {recipe['limit']}",
-            url, f'<article><h1>{escape(title)}</h1><p><strong>{escape(mode)}.</strong> '
+            url, f'<article><h1>{escape(title)}</h1>{links}<p><strong>{escape(mode)}.</strong> '
             f'<a href="{escape(recipe["script_url"])}">Review the script</a></p>'
             f'<p>{escape(recipe["checks"])} {escape(recipe["limit"])}</p>'
             '<p>For recorded runs, check the version listed with each result.</p>'
-            f'{related_checks(task)}{summary_link}{links}'
+            f'{related_checks(task)}{summary_link}'
             f'{body}</article>', "../../",
         ))
         guide_entries.append({"domain": domain, "title": title, "url": url, "slug": slug, "scope": mode,

@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+"""An agent can start at any task, worked example or integration URL."""
+import copy
+from html import unescape
+import json
+from pathlib import Path
+import unittest
+
+import build_discovery_site as site
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TASKS = json.loads((ROOT / "site/catalog.json").read_bytes())["tasks"]
+
+
+class ReleasePanelTests(unittest.TestCase):
+    def test_all_starting_pages_link_source_to_one_current_archive(self):
+        for task in TASKS:
+            card = task["first_check"]
+            archive = task["release_assets"][0]
+            source = task["source_distribution"]["url"]
+            pages = [task, task["integration_example"], *task["additional_checks"]]
+            for page in pages:
+                with self.subTest(url=page["url"]):
+                    path = page["url"].removeprefix(site.BASE)
+                    html = (ROOT / "site" / path / "index.html").read_text(encoding="utf-8")
+                    self.assertEqual(html.count('id="release"'), 1)
+                    main = html.split("</h1>", 1)[1]
+                    panel = main.split('<div class="release">', 1)[1].split("</div>", 1)[0]
+                    self.assertNotIn("<h2", main.split('<div class="release">', 1)[0])
+                    visible, download = unescape(panel).split("<details", 1)
+                    self.assertIn(f'href="{source}">{site.distribution_name(task)}</a>', visible)
+                    self.assertIn(f'{task["name"]} {task["version"]}', visible)
+                    self.assertIn(task["cli"], visible)
+                    self.assertIn(f'href="{archive["url"]}">{archive["filename"]}</a>', download)
+                    self.assertIn(f'{archive["size_bytes"]:,} bytes', download)
+                    self.assertIn(archive["sha256"], download)
+                    verify = card["version_check"]
+                    for value in (" ".join(verify["argv"]), verify["json_pointer"], verify["expected"]):
+                        self.assertIn(value, download)
+                    self.assertIn("./" + archive["filename"], download)
+                    self.assertLess(download.index(archive["sha256"]), download.index("./" + archive["filename"]))
+
+    def test_no_cross_domain_or_altered_release_card(self):
+        task = TASKS[0]
+        card = task["first_check"]
+        for key, value in (("sha256", "0" * 64), ("url", "https://example.org/package"),
+                           ("local_argv", ["pip", "install", site.distribution_name(task)])):
+            bad = copy.deepcopy(card)
+            bad["release_install"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                site.release_panel(task, bad)
+        with self.assertRaises(ValueError):
+            site.release_panel(task, TASKS[1]["first_check"])

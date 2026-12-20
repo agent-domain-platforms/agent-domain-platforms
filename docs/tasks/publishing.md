@@ -40,14 +40,14 @@ The fixed-card PDF check normalizes text with Unicode NFKC and removes whitespac
 
 ## Install 0.1.0a6 from alpha 10
 
-Use Python 3.11 or later in a local environment. Rendering also requires Typst 0.15.1 and the pinned Noto Sans KR font in a dedicated `ADP_FONT_DIR`. Follow the tagged README’s runtime setup. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+Use Python 3.11 or later in a local environment. Rendering also requires Typst 0.15.1 and the pinned Noto Sans KR font in a dedicated `ADP_FONT_DIR`. Follow the installation guide for the runtime setup. Download and verify the archive before installing. [Package archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 ```sh
 python -m pip install ./agent_domain_publishing-0.1.0a6-py3-none-any.whl
 adp-publishing capabilities
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/examples/slot-swap-task.json) · [Platform overview](../platforms/publishing.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/capability.json) · [Setup and command examples for this release](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/examples/slot-swap-task.json) · [Platform overview](../platforms/publishing.md)
 
 ## Historical consumer evidence
 

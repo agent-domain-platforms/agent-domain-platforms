@@ -13,7 +13,7 @@ Supported waistband settings or a complete table of three Sandy sizes in millime
 
 ## Inputs and limits
 
-The `sandy-straight-v1` profile accepts complete settings in millimetres and intact schema-1 project state from the CLI. It uses one half-circle skirt panel, a natural waist, and a straight waistband without gathering. Supported edits are waist from 400–1600 mm, `waistToFloor` from 900–1200 mm, and seam allowance of 0 or 10 mm. The settings also require hips, waist-to-hips, and an allowed waistband overlap ratio. Output includes `pattern.svg`, `pattern.json`, and a manifest with the committed revision and file hashes. Choose another route for existing PDF, SVG or CAD pattern import, other garment profiles, grading, or physical fit and print-scale certification.
+The `sandy-straight-v1` profile accepts complete settings in millimetres and intact schema-1 project state from the CLI. It uses one half-circle skirt panel, a natural waist, and a straight waistband without gathering. Supported edits are waist from 400–1600 mm, `waistToFloor` from 900–1200 mm, and seam allowance of 0 or 10 mm. The settings also require hips, waist-to-hips, and an allowed waistband overlap ratio. Output includes `pattern.svg`, `pattern.json`, and a manifest with the committed revision and file hashes. Choose another route for existing PDF, SVG or CAD pattern import, other garment profiles, automatic grading from one size, or physical fit and print-scale certification.
 
 ## Compose and check the edit
 
@@ -30,7 +30,7 @@ npm install ./agent-domain-garment-0.1.0-alpha.5.tgz
 npm exec --offline -- adp-garment capability
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/public-task.json) · [Platform overview](../platforms/garment.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json) · [Setup and command examples for this release](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/garment/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/garment/examples/public-task.json) · [Platform overview](../platforms/garment.md)
 
 ## Historical consumer evidence
 

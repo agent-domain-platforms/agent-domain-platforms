@@ -9,7 +9,7 @@ Use `adp-stained-glass` to move the shared seam in a two-piece stained-glass pat
 - Inspect straight PDF paths for open ends, closed contours and scale discrepancies.
 - **Experimental** — Split a rectangular piece vertically and track the resulting three pieces.
 
-Vector PDF page or area for inspection only, or a two-piece design for splitting. See the [CLI examples and input constraints](../../packages/stained-glass/README.md) before running. Choose another route for pDF-to-model conversion, unrestricted multi-piece editing or arbitrary SVG and DXF import.
+Vector PDF page or area for inspection only, or a two-piece design for splitting. See the [CLI examples and input constraints](../../packages/stained-glass/README.md) before running. Choose another route for PDF-to-model conversion, unrestricted multi-piece editing or arbitrary SVG and DXF import.
 
 ## Inputs and limits
 
@@ -36,7 +36,7 @@ python -m pip install ./agent_domain_stained_glass-0.1.0a6-py3-none-any.whl
 adp-stained-glass capabilities
 ```
 
-[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json) · [Tagged README and command examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/material-recovery-task.md) · [Platform overview](../platforms/stained-glass.md)
+[Tagged capability JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json) · [Setup and command examples for this release](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/stained-glass/README.md) · [Tagged synthetic task](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/stained-glass/examples/material-recovery-task.md) · [Platform overview](../platforms/stained-glass.md)
 
 ## Verification and historical consumer evidence
 

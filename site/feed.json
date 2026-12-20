@@ -177,7 +177,7 @@
     {
       "id": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#0.1.0a5",
       "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
-      "title": "Inspect EAN-13 quiet zones and generate two approved SKU labels",
+      "title": "Inspect EAN-13 quiet zones and generate label candidates for two SKUs",
       "tags": [
         "packaging",
         "agent-domain-packaging"
