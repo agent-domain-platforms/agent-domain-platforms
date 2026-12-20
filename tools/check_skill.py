@@ -54,9 +54,25 @@ def compare_installer(task, supplied, history, tasks=()):
     return {"status": "installer_unknown"}
 
 
+def identity(task):
+    """Keep repository, distribution and command names distinct."""
+    url = task["source_distribution"]["url"]
+    match = re.fullmatch(r"https://github\.com/agent-domain-platforms/([a-z0-9-]+)", url)
+    if not match:
+        raise ValueError("Unexpected source repository")
+    return {"repository": match[1], "repository_url": url,
+            "package": task["name"], "cli": task["cli"]}
+
+
+def identifiers(task):
+    names = identity(task)
+    return {task["domain"], task["optional_agent_skill"]["name"], *names.values(),
+            names["repository_url"].removeprefix("https://github.com/")}
+
+
 def lookup(identifier, catalog):
-    task, = (row for row in catalog["tasks"]
-             if identifier in (row["domain"], row["optional_agent_skill"]["name"]))
+    # Match one catalog row exactly, including for URLs. Never fetch user input.
+    task, = (row for row in catalog["tasks"] if identifier in identifiers(row))
     return task
 
 
@@ -69,7 +85,7 @@ def describe(task):
             or check["setup_url"] != task["readme_url"]
             or not all(re.fullmatch(r"[a-f0-9]{64}", item["sha256"]) for item in (skill, installer))):
         raise ValueError("Invalid catalog reference")
-    return {"domain": task["domain"], "package_version": task["version"], "name": skill["name"],
+    return {**identity(task), "domain": task["domain"], "package_version": task["version"], "name": skill["name"],
             "reference": skill["reference"], "sha256": skill["sha256"],
             "source": skill["raw_url"], "guide": task["url"], "setup": task["readme_url"],
             "release_tag": check["release_tag"], "version_check": check["version_check"],
@@ -90,14 +106,14 @@ def compare(stream, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("domain", help="Exact domain key or Skill name from this checkout")
+    parser.add_argument("identifier", help="Exact domain, Skill, package, CLI or source repository name, owner/name or URL")
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument("--file", help="Raw SKILL.md, or - for stdin. Omit to inspect the reference.")
     inputs.add_argument("--installer-sha256", help="SHA-256 shown for the wheel or npm archive")
     args = parser.parse_args()
     try:
         catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
-        task = lookup(args.domain, catalog)
+        task = lookup(args.identifier, catalog)
         result = describe(task)
         if args.installer_sha256 is not None:
             history = catalog["skill_check"]["installer_history"]

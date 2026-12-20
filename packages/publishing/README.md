@@ -1,10 +1,10 @@
 # Agent Domain Publishing
 
-An open-source local publishing core that lets external agents compose operations on source records, documents, assets, layouts, and editions. Use `fixed-card-a4@2` for editable two-card layouts and bounded copy/placement comparison. Use `catalog-table-a4@1` to insert, edit, or reorder rows and track their movement across A4 pages.
+[publishing-pdf](https://github.com/agent-domain-platforms/publishing-pdf) is the standalone GitHub source repository for the Python package `agent-domain-publishing`, which provides the `adp-publishing` command. Agents can combine edits, validation, and PDF export for two fixed A4 cards (`fixed-card-a4@2`) or a four-column catalog table with price-list comparison and row tracking (`catalog-table-a4@1`).
 
 ## Alpha 10 GitHub prerelease
 
-GitHub tag `v0.1.0-alpha.10` provides Python package `agent-domain-publishing` version `0.1.0a6`. [GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+The `v0.1.0-alpha.10` GitHub prerelease provides package version `0.1.0a6`. [GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 ## Platform and supported profile
 

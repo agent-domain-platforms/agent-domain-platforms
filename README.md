@@ -84,16 +84,18 @@ Choose a task and read the package's example before installing. Each package tar
 
 Each repository below contains the selected release's source, tests, CLI contract, a runnable example, checked output files and an optional agent skill. You can run the example or check the bundled files offline from that repository. Submit source changes here for all eight packages.
 
-| Domain | Source repository |
-| --- | --- |
-| Fixed-layout PDF publishing and product catalogs | [publishing-pdf](https://github.com/agent-domain-platforms/publishing-pdf) |
-| WIF weaving drafts, drawdown and repeating floats | [weaving-wif](https://github.com/agent-domain-platforms/weaving-wif) |
-| Parametric sewing patterns and seam geometry | [garment-patterns](https://github.com/agent-domain-platforms/garment-patterns) |
-| SVG packaging labels and checked PDF output | [packaging-labels](https://github.com/agent-domain-platforms/packaging-labels) |
-| Stained glass panel design and SVG/DXF export | [stained-glass-design](https://github.com/agent-domain-platforms/stained-glass-design) |
-| Quilt cutting lists and fabric yardage by size | [quilting-patterns](https://github.com/agent-domain-platforms/quilting-patterns) |
-| Retime two SRT subtitle tracks and review cues across cuts | [subtitles-recut](https://github.com/agent-domain-platforms/subtitles-recut) |
-| MVR fixture matching and DMX patch CSV validation | [lighting-patch](https://github.com/agent-domain-platforms/lighting-patch) |
+| Domain | Source repository | Package | Command |
+| --- | --- | --- | --- |
+| Fixed-layout PDF publishing and product catalogs | [publishing-pdf](https://github.com/agent-domain-platforms/publishing-pdf) | `agent-domain-publishing` | `adp-publishing` |
+| WIF weaving drafts, drawdown and repeating floats | [weaving-wif](https://github.com/agent-domain-platforms/weaving-wif) | `agent-domain-weaving` | `adp-weaving` |
+| Parametric sewing patterns and seam geometry | [garment-patterns](https://github.com/agent-domain-platforms/garment-patterns) | `agent-domain-garment` | `adp-garment` |
+| SVG packaging labels and checked PDF output | [packaging-labels](https://github.com/agent-domain-platforms/packaging-labels) | `agent-domain-packaging` | `adp-packaging` |
+| Stained glass panel design and SVG/DXF export | [stained-glass-design](https://github.com/agent-domain-platforms/stained-glass-design) | `agent-domain-stained-glass` | `adp-stained-glass` |
+| Quilt cutting lists and fabric yardage by size | [quilting-patterns](https://github.com/agent-domain-platforms/quilting-patterns) | `agent-domain-quilting` | `adp-quilting` |
+| Retime two SRT subtitle tracks and review cues across cuts | [subtitles-recut](https://github.com/agent-domain-platforms/subtitles-recut) | `agent-domain-subtitles` | `adp-subtitles` |
+| MVR fixture matching and DMX patch CSV validation | [lighting-patch](https://github.com/agent-domain-platforms/lighting-patch) | `agent-domain-lighting` | `adp-lighting` |
+
+To resolve a repository name offline in this checkout, run `python -I -B tools/check_skill.py weaving-wif`. It reports the matching package, CLI, installer URL and SHA-256. Use the release asset identified by the catalog. A repository name alone does not identify a package on a registry.
 
 Each distribution's `source-manifest.json` identifies its canonical release commit and file hashes. [Generation tool](tools/build_domain_distributions.py) · [Organization navigation](https://agent-domain-platforms.github.io/)
 

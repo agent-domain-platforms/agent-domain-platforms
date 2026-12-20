@@ -1,12 +1,14 @@
 # Stained glass domain platform
 
-GitHub prerelease `v0.1.0-alpha.10` provides the Python package `agent-domain-stained-glass` version `0.1.0a6`. [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+[stained-glass-design](https://github.com/agent-domain-platforms/stained-glass-design) is the domain source repository. Install the Python package `agent-domain-stained-glass` and run `adp-stained-glass` to propose a shared-seam move on a two-rectangle panel, validate it against material area limits, and export the committed design as checked SVG or DXF.
+
+GitHub prerelease `v0.1.0-alpha.10` provides package version `0.1.0a6`. [GitHub release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 After installing the wheel, run `adp-stained-glass --version` in its virtual environment. Expect `name` to be `agent-domain-stained-glass` and `version` to be `0.1.0a6`. Confirm the same version in `result.version` from `adp-stained-glass capabilities`.
 
 The Alpha 9 wheel predates `seam-range`. Alpha 10 includes both the seam range query and the three-strip cut guide. [Seam range example](#compare-a-seam-range-with-material-reassignment) · [Three-strip cut guide example](#export-a-three-strip-svg-cut-guide)
 
-A local CLI for external agents to inspect a structured glass-pattern model, propose an edit, validate that candidate, commit it, and export checked geometry. It does not establish whether glass can be cut, assembled safely, or manufactured successfully.
+The CLI does not establish whether glass can be cut, assembled safely, or manufactured successfully.
 
 The release provides reusable state and stable references rather than a sequence of stateless drawing commands. It runs locally without a model provider, network service, GUI, or account. Its synthetic example is not a maker's production pattern.
 

@@ -19,6 +19,34 @@ class InstallerLookup(unittest.TestCase):
         cls.tasks = {t["domain"]: t for t in cls.catalog["tasks"]}
         cls.history = json.loads((ROOT / "docs/installer-history.json").read_bytes())
 
+    def test_all_public_names_resolve_to_the_same_pinned_asset(self):
+        profiles = json.loads((SITE / "selection.json").read_bytes())["profiles"]
+        for p in profiles:
+            task = self.tasks[p["domain"]]
+            url = task["source_distribution"]["url"]
+            slug = url.rsplit("/", 1)[1]
+            expected = check_skill.reference(task["domain"])
+            for identifier in (slug, "agent-domain-platforms/" + slug, url, task["name"],
+                               task["cli"], task["optional_agent_skill"]["name"]):
+                with self.subTest(identifier=identifier):
+                    self.assertEqual(check_skill.reference(identifier), expected)
+            for field, value in (("repository", slug), ("repository_url", url),
+                                 ("package", task["name"]), ("cli", task["cli"])):
+                self.assertEqual(p[field], value)
+                self.assertEqual(expected[field], value)
+            self.assertEqual(p["installer_url"], expected["installer"]["url"])
+            self.assertEqual(p["installer_sha256"], expected["installer"]["sha256"])
+
+    def test_ambiguous_or_unlisted_identifiers_have_no_fallback(self):
+        first, second = list(self.tasks.values())[:2]
+        catalog = {"tasks": [first, {**second, "cli": first["name"]}]}
+        with self.assertRaises(ValueError):
+            check_skill.lookup(first["name"], catalog)
+        for name in ("unknown/weaving-wif", "https://example.org/weaving-wif",
+                     "weaving-wif?x=1", "weaving-wif.git", "../weaving-wif", "weaving-wif "):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                check_skill.reference(name)
+
     def test_offline_reference_links_and_cross_package_digest(self):
         guide = (SITE / "discovery/index.html").read_text(encoding="utf-8")
         self.assertEqual(guide.count('id="check-a-skill-from-a-directory"'), 1)

@@ -98,6 +98,18 @@ For example, if you need to resize a grid around a fixed center panel, first che
 | [agent-domain-subtitles](../packages/subtitles/README.md) | `0.1.0a4` | Review Korean and English cue decisions by deletion interval | Flag short remaining cues using a caller-supplied duration threshold |
 | [agent-domain-lighting](../packages/lighting/README.md) | `0.1.0a3` | Compare two patch validations against one MVR design | Find contiguous free DMX slots within one universe |
 
+## Find a package from a repository name
+
+A reference to [weaving-wif](https://github.com/agent-domain-platforms/weaving-wif) identifies a source repository. The Python package is `agent-domain-weaving`, its command is `adp-weaving`, and its optional Skill is `wif-weaving`. From the central checkout, resolve any of these names offline.
+
+```sh
+python -I -B tools/check_skill.py weaving-wif
+```
+
+An exact domain, Skill name, package name, CLI name, repository name, `owner/repository` or listed GitHub repository URL returns the same reference. The command reads the local catalog without fetching URLs or installing software. An unknown or ambiguous name returns `reference_unavailable` and exit code 2.
+
+Without a checkout, match the name in [selection.json](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json). Read `repository`, `repository_url`, `package`, `cli` and `skill_name` from the same profile. Compare the published asset at `installer_url` with `installer_sha256`, then follow the version check in `first_check`. Stop if the asset or version differs.
+
 ## Check a Skill from a directory
 
 An external directory can still describe an older release. To compare a cached file, use a trusted, up-to-date checkout of this project. From the checkout root, inspect the reference, then check the original file without installing or running the Skill.

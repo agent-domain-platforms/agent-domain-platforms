@@ -1,11 +1,13 @@
 # Subtitle recut review for Korean and English SRT
 
+[subtitles-recut](https://github.com/agent-domain-platforms/subtitles-recut) is
+the GitHub source repository for the `agent-domain-subtitles` package, which
+provides the `adp-subtitles` command. Use it to retime independently segmented
+Korean and English SRTs after video deletions on the original clock, review
+boundary cues, and export both tracks with a cue-by-cue review table.
+
 GitHub prerelease `v0.1.0-alpha.10` includes `agent-domain-subtitles` version
 `0.1.0a4`. [Alpha 10 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [0.1.0a4 wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
-
-Apply one or more source-clock deletions to independently segmented Korean
-and English subtitles. Review every cue that straddles a cut, then commit the
-paired revision and export the two SRTs with a cue-by-cue review table.
 
 The `subtitles-recut` domain connects a labeled source video and its tracks to
 the edit timeline, candidates, validation, committed revisions and artifacts.

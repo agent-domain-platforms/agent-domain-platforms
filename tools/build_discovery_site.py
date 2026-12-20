@@ -573,11 +573,19 @@ def workflow_link():
 def write_home(entries):
     selection = selection_guide.build(entries, OUTPUTS, BASE)
     selection["workflow_index"] = workflow_link()
+    seen_names = set()
     for profile, entry in zip(selection["profiles"], entries, strict=True):
+        names = check_skill.identifiers(entry)
+        if seen_names.intersection(names):
+            raise ValueError("Ambiguous package identifier")
+        seen_names.update(names)
+        profile.update(check_skill.identity(entry))
+        profile["installer_url"] = entry["first_check"]["release_install"]["url"]
         profile["workflow_commands"] = [workflow_routes.label(w) for w in entry["workflows"]]
         profile["skill_name"] = entry["optional_agent_skill"]["name"]
         profile["installer_sha256"] = entry["first_check"]["release_install"]["sha256"]
-    write("selection.json", json_text(selection) + "\n")
+    # Keep line breaks for text search without indenting the small lookup index.
+    write("selection.json", json.dumps(selection, ensure_ascii=False, indent=0, separators=(",", ":")) + "\n")
     profiles = {row["domain"]: row for row in selection["profiles"]}
     description = (
         "Open-source command-line tools for WIF weaving drafts, FreeSewing Sandy skirt patterns, "
@@ -849,7 +857,9 @@ def write_indexes(index, entries, integrations):
         "## Task guides",
         "",
         f"- [한국어 가이드 · 여덟 가지 작업과 오프라인 실행]({BASE}ko/)",
-        *(f"- [{entry['title']}]({entry['url']}) · [GitHub guide]({entry['repository_guide']})" for entry in entries),
+        *(f"- [{entry['title']}]({entry['url']}) · [GitHub guide]({entry['repository_guide']}) · "
+          f"[{check_skill.identity(entry)['repository']}]({entry['source_distribution']['url']}) · "
+          f"{entry['name']} {entry['version']} · {entry['cli']}" for entry in entries),
         "",
         "## Match an input to a workflow",
         "",

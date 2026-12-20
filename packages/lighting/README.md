@@ -1,7 +1,10 @@
 # Agent Domain Lighting
 
-`agent-domain-lighting` compares a design MVR with a field patch CSV. It
-uses the MVR's logical layer and position and the field table's universe,
+The [lighting-patch](https://github.com/agent-domain-platforms/lighting-patch)
+GitHub repository distributes the source for the Python package `agent-domain-lighting`.
+Use its `adp-lighting` CLI to compare a design MVR with a field patch CSV.
+
+The comparison uses the MVR's logical layer and position and the field table's universe,
 start address and channel footprint. The resulting CSV is an offline handoff.
 With GDTF checking enabled, the MVR's embedded fixture mode also supplies
 independent footprint evidence.

@@ -1,5 +1,7 @@
 # agent-domain-garment
 
+Browse the source in the [garment-patterns](https://github.com/agent-domain-platforms/garment-patterns) GitHub repository. Install the `agent-domain-garment` package from the release below and use `adp-garment` to edit FreeSewing Sandy skirt measurements, check the waistband-to-skirt seam, and export SVG.
+
 GitHub prerelease `v0.1.0-alpha.10` includes `agent-domain-garment` `0.1.0-alpha.5`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [npm archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 The restricted FreeSewing Sandy profile supports a 40 or 50 mm finished waistband height and an experimental three-size batch. Agents can inspect state, edit candidates, regenerate geometry, validate, commit and export. A size batch preserves its committed base and reports each size independently.

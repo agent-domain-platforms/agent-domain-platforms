@@ -169,6 +169,12 @@ python tools/try_workflow.py subtitles --verify trial-subtitles
 </tr>
 </tbody>
 </table>
+<h2 id="find-a-package-from-a-repository-name">Find a package from a repository name</h2>
+<p>A reference to <a href="https://github.com/agent-domain-platforms/weaving-wif">weaving-wif</a> identifies a source repository. The Python package is <code>agent-domain-weaving</code>, its command is <code>adp-weaving</code>, and its optional Skill is <code>wif-weaving</code>. From the central checkout, resolve any of these names offline.</p>
+<pre><code class="language-sh">python -I -B tools/check_skill.py weaving-wif
+</code></pre>
+<p>An exact domain, Skill name, package name, CLI name, repository name, <code>owner/repository</code> or listed GitHub repository URL returns the same reference. The command reads the local catalog without fetching URLs or installing software. An unknown or ambiguous name returns <code>reference_unavailable</code> and exit code 2.</p>
+<p>Without a checkout, match the name in <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json">selection.json</a>. Read <code>repository</code>, <code>repository_url</code>, <code>package</code>, <code>cli</code> and <code>skill_name</code> from the same profile. Compare the published asset at <code>installer_url</code> with <code>installer_sha256</code>, then follow the version check in <code>first_check</code>. Stop if the asset or version differs.</p>
 <h2 id="check-a-skill-from-a-directory">Check a Skill from a directory</h2>
 <p>An external directory can still describe an older release. To compare a cached file, use a trusted, up-to-date checkout of this project. From the checkout root, inspect the reference, then check the original file without installing or running the Skill.</p>
 <pre><code class="language-sh">python -I -B tools/check_skill.py weaving

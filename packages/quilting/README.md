@@ -1,6 +1,6 @@
 # Quilt pattern audit
 
-`agent-domain-quilting` is a local Python 3.11+ package for checking whether a quilt pattern's assembly counts, cutting instructions, and purchase lengths agree. Its first profile handles a grid of identical rectangular blocks surrounding a fixed rectangular center panel. It emits JSON suitable for another program to inspect and revise.
+The [quilting-patterns](https://github.com/agent-domain-platforms/quilting-patterns) source repository contains the Python 3.11+ package `agent-domain-quilting`. Its `adp-quilting` command reports in JSON whether assembly counts, cutting lists, and fabric purchase lengths agree for grids of identical rectangular blocks around a fixed rectangular center panel.
 
 ## Install
 
