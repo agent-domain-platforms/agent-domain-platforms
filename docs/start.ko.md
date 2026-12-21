@@ -21,6 +21,8 @@ python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 
 [삭제 구간을 넘는 대사 찾기](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files)에는 원본 영상 기준의 시작·종료 시각과 UTF-8 자막 두 개가 필요합니다. 두 언어의 자막 개수와 줄바꿈이 달라도 됩니다. 예제에서는 네 구간을 잘라 대사 여섯 개를 검토했고 원래 9초에 시작하던 대사는 5.8초에 시작했습니다. 번역과 음성 자동 정렬은 지원하지 않습니다.
 
+[편집 후 자막 길이 경고](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/#comparison)는 잘라내기로 길이가 줄어든 대사에만 적용됩니다. 500ms가 남은 대사는 기준을 500ms로 두면 표시되지 않고 501ms로 두면 표시됩니다.
+
 ### 직조 도안의 반복 경계와 경사 수량 확인
 
 [8종광 WIF 예제](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/)의 6번째 경사는 위사 1·2번과 5·6번 위로 지나갑니다. 도안을 반복하면 5→6→1→2가 이어져 한 번에 네 가닥을 넘습니다. 세 가닥을 허용한 예제에서는 이 지점이 검토 대상입니다.
@@ -31,9 +33,13 @@ python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 
 [사이즈별 원단 계산](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/)은 직사각형 블록과 고정 중앙 패널을 쓰는 패턴을 지원합니다. 예제에서 표에 적힌 18인치로는 22.5인치가 필요한 부분을 재단할 수 없었습니다. 한 사이즈만 12블록에서 20블록으로 바꾸자 36인치가 필요했습니다. 길이는 JSON에서 1/8인치 단위 정수로 입력합니다.
 
+[고정 패널과 블록 원단의 폭 비교](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/#comparison)에서는 8½인치 폭의 블록 20장을 재단합니다. 쓸 수 있는 폭이 17인치에서 16⅞인치로 줄면 한 줄에 두 장씩 놓던 블록을 한 장씩만 놓을 수 있습니다. 4½인치 단위로 사면 구매 길이가 67½인치에서 130½인치로 늘어납니다. 중앙 패널은 원단 폭이 16½인치에 못 미치면 지정 방향으로 한 장에 넣을 수 없습니다.
+
 ### 공연 전에 MVR과 현장 DMX 패치 CSV 대조
 
 [주소 충돌 예제](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/)에서는 조명 기구 세 대를 UUID 또는 지정한 대응표로 연결합니다. 유니버스 1의 5~8번 채널이 겹치면 기존 인계표를 유지합니다. 파일을 가져온 뒤 후보 검증 결과까지 읽으세요. 콘솔은 제어하지 않습니다.
+
+[기구 한 대에 연속 9개 주소가 필요한 경우](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/#comparison)에는 빈 주소의 합계보다 가장 긴 연속 구간을 확인하세요. 예제의 빈 주소 14개는 6개와 8개로 나뉘어 있습니다.
 
 ### 카탈로그 PDF의 페이지 넘김 확인
 
@@ -43,13 +49,19 @@ python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 
 [Sandy 스커트 배율 예제](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/)에서는 페이지 치수를 그대로 두고 SVG의 `viewBox` 폭과 높이를 두 배로 바꿨습니다. 기준 사각형이 문서상 100×50mm에서 50×25mm로 줄었습니다. 프로젝터를 쓴다면 재단면 위의 두 변도 따로 측정하세요.
 
+[서로 다른 SVG 변경을 구별하는 예제](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/#comparison)에서 기준 상자의 크기가 같아도 내부 도형이 달라질 수 있는 이유를 확인하세요.
+
 ### 라벨 PDF의 EAN-13 바코드 여백 확인
 
 [바코드가 읽혀도 검증이 실패하는 경우](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/)를 확인하세요. 두 PDF의 숫자는 동일하지만 한쪽은 바코드 좌우의 빈 영역이 침범돼 확정할 수 없었습니다. 편집 가능한 SVG와 승인 명세가 필요하며 물리적 인쇄 품질은 별도 확인 대상입니다.
 
+[글자 크기별 후보와 바코드 비교](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/#comparison)에서는 모든 후보가 검증에 실패하면 기존 라벨을 유지합니다.
+
 ### 스테인드글라스 조각 분할과 면적 비교
 
 [유리 조각을 둘에서 셋으로 나누는 예제](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/)의 면적은 각각 1,500·2,100·2,400㎟입니다. 합계 6,000㎟와 재료별 면적이 그대로인지 확인한 뒤 SVG와 DXF를 점검합니다. 사진이나 곡선을 자동으로 재단 도안으로 바꾸지는 않습니다.
+
+[색별 면적 한도와 이음선 위치](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/#comparison)를 함께 확인할 수 있습니다. 100×60mm 직사각형을 세로로 나눌 때 왼쪽 호박색 유리 4,200㎟와 오른쪽 파란 유리 1,800㎟를 쓰려면 이음선은 왼쪽에서 정확히 70mm에 있어야 합니다. 호박색 유리가 1㎟만 부족해도 두 색을 유지한 채 경계를 옮겨 해결할 수 없습니다. 실제 유리의 모양과 절단 여유는 별도로 확인하세요.
 
 ## Agent가 확인할 정보
 

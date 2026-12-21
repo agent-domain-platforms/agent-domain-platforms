@@ -89,6 +89,8 @@ Some profiles include `comparisons`. To find the matching record, start with the
 - [Compare label font sizes and verify the PDF barcode](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/#comparison). Choose among passing sizes only. The caller can leave the revision unchanged when all candidates fail.
 - [Check subtitle duration warnings at 500 and 501 ms](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/#comparison). A shortened 500 ms cue triggers a warning only above 500 ms. A plain review omits the warning fields.
 - [Find a contiguous DMX range](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/#comparison). Fourteen free slots in two runs can leave no room for a nine-slot fixture. Check the reason before changing the search start.
+- [Check whether a seam can fit two glass colors](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/#comparison). A single allowed position gives a range of width zero. A null range means the two area limits cannot both hold.
+- [Calculate fabric for an intact panel and twenty quilt blocks](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/#comparison). Reducing the usable width by ⅛ inch can double the number of strips. An intact panel that exceeds the width has no purchase length in that direction.
 
 For example, if you need to resize a grid around a fixed center panel, first check the quilt profile. For a change in usable fabric width, choose `compare-fabric-widths` and inspect feasibility for both widths before comparing lengths.
 

@@ -285,7 +285,19 @@
           "inspect": "Require ok and result.verified to be true, then check result.verification.gap_mm_by_seam and result.verification.net_area_mm2.",
           "example": "Two 2 mm seam gaps in a synthetic 100 by 60 mm three-strip panel yield a verified SVG guide of 5,760 mm²."
         }
-      ]
+      ],
+      "comparisons": {
+        "seam-range": {
+          "command": "seam-range",
+          "title": "Can a stained glass seam fit both colors exactly?",
+          "description": "Compare a seam adjustment with a material change in a stained glass pattern. Check exact area limits for two colors before committing a move.",
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/#comparison",
+          "input_kind": "synthetic",
+          "package_version": "0.1.0a6",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/comparison.json",
+          "sha256": "8abc1195e749afba34a55202385fcd4d65f34c93f1a37520feb570c10fe9b66e"
+        }
+      }
     },
     {
       "domain": "quilting",
@@ -350,7 +362,19 @@
           "inspect": "Check scenarios[].feasible even on exit 0. Read strips and purchase_ticks for feasible widths and findings for infeasible widths.",
           "example": "The 20-block example used 5 strips and 36 inches at 34 inches of usable width. At 33⅞ inches, it used 7 strips and 49½ inches."
         }
-      ]
+      ],
+      "comparisons": {
+        "compare-fabric-widths": {
+          "command": "compare-fabric-widths",
+          "title": "How can losing ⅛ inch of fabric width add 63 inches to a purchase?",
+          "description": "Compare two usable fabric widths for the same quilt. Calculate block yardage and check whether a fixed center panel still fits in one piece.",
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/#comparison",
+          "input_kind": "synthetic",
+          "package_version": "0.1.0a3",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/comparison.json",
+          "sha256": "7eec3652d5684a62e4125e555b46748d2db899a4ad1278e8bb5716c89e3c83e9"
+        }
+      }
     },
     {
       "domain": "subtitles",

@@ -1,0 +1,128 @@
+{
+  "domain": "stained-glass",
+  "package_version": "0.1.0a6",
+  "basis": "Observed Alpha 10 CLI responses on a synthetic two-rectangle fixture, checked against independent rational rectangle constraints.",
+  "panel_mm": [
+    100,
+    60
+  ],
+  "panel_area_mm2": 6000,
+  "original_x_mm": 60,
+  "preferred_x_mm": 80,
+  "independent_initial_material_areas_mm2": {
+    "amber": 3600,
+    "blue": 2400
+  },
+  "independent_preferred_position_material_areas_mm2": {
+    "amber": 4800,
+    "blue": 1200
+  },
+  "cases": [
+    {
+      "case": "Exact total",
+      "material_area_limits_mm2": {
+        "amber": 4200,
+        "blue": 1800
+      },
+      "total_material_limit_mm2": 6000,
+      "limit_total_minus_panel_area_mm2": 0,
+      "nominal_range_mm": {
+        "maximum": "70",
+        "maximum_inclusive": true,
+        "minimum": "70",
+        "minimum_inclusive": true
+      },
+      "suggestion": {
+        "material_areas_mm2": {
+          "amber": 4200.0,
+          "blue": 1800.0
+        },
+        "x_mm": 70.0
+      },
+      "independent_constraints_mm": {
+        "x_at_least_from_blue": "70",
+        "x_at_most_from_amber": "70"
+      },
+      "independent_areas_at_suggestion_mm2": {
+        "amber": 4200,
+        "blue": 1800
+      },
+      "nominal_width_mm": "0",
+      "store_unchanged_after_query": true
+    },
+    {
+      "case": "One square millimetre short",
+      "material_area_limits_mm2": {
+        "amber": 4199,
+        "blue": 1800
+      },
+      "total_material_limit_mm2": 5999,
+      "limit_total_minus_panel_area_mm2": -1,
+      "nominal_range_mm": null,
+      "suggestion": null,
+      "independent_constraints_mm": {
+        "x_at_least_from_blue": "70",
+        "x_at_most_from_amber": "4199/60"
+      },
+      "independent_areas_at_suggestion_mm2": null,
+      "nominal_width_mm": null,
+      "store_unchanged_after_query": true
+    },
+    {
+      "case": "One square millimetre extra",
+      "material_area_limits_mm2": {
+        "amber": 4200,
+        "blue": 1801
+      },
+      "total_material_limit_mm2": 6001,
+      "limit_total_minus_panel_area_mm2": 1,
+      "nominal_range_mm": {
+        "maximum": "70",
+        "maximum_inclusive": true,
+        "minimum": "4199/60",
+        "minimum_inclusive": true
+      },
+      "suggestion": {
+        "material_areas_mm2": {
+          "amber": 4200.0,
+          "blue": 1800.0
+        },
+        "x_mm": 70.0
+      },
+      "independent_constraints_mm": {
+        "x_at_least_from_blue": "4199/60",
+        "x_at_most_from_amber": "70"
+      },
+      "independent_areas_at_suggestion_mm2": {
+        "amber": 4200,
+        "blue": 1800
+      },
+      "nominal_width_mm": "1/60",
+      "store_unchanged_after_query": true
+    }
+  ],
+  "validation": {
+    "case": "Exact total",
+    "x_mm": 70.0,
+    "valid": true,
+    "material_areas_mm2": {
+      "amber": 4200.0,
+      "blue": 1800.0
+    },
+    "gap_area_mm2": 0.0,
+    "overlap_area_mm2": 0.0
+  },
+  "preservation": {
+    "all_queries_left_store_files_byte_identical": true,
+    "original_committed_revision_and_model_preserved": true,
+    "candidates_created": 1,
+    "commits": 0,
+    "exports": 0
+  },
+  "limits": [
+    "The model is a synthetic 100 by 60 mm panel made of two full-height rectangles. The material limits use projected in-plane area with no holes or process allowances.",
+    "Nominal bounds are exact rational numbers in millimetres for these supplied limits. Binary64 position probes produce the suggested point. The experiment checks the reported suggestions and tests one candidate at x=70 mm.",
+    "The candidate material-limit validator allows a numerical comparison tolerance of 1e-7 mm², as documented in the tagged source. The nominal bounds use no such margin. This experiment did not measure the tolerance threshold.",
+    "Physical stock shape, nesting, cutting, material properties and manufacturing fit were untested."
+  ]
+}

@@ -243,12 +243,12 @@
   "workflow_index": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-    "sha256": "4144ea3ca156a3566ba7dc74f436563ce1c42579edf31cda00b22004622f0180"
+    "sha256": "cb15b59c6665baa2f7ef0aa8f927ee58b7598ee4c69c24f6d30c63838e51a8ba"
   },
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "789e24ad1078ffc6e2826002765aed9233b264bb43dd2a0590c98230c4da32b1"
+    "sha256": "58fc1f579a0af045240c9fd58b928f67c13efca499dd46d0707c1910c2d944cc"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -339,6 +339,10 @@
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/first-check.json",
       "sha256": "f41c5f069552aaac28649b0380ba430131953194186bbba0410aa31372e28798"
     },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/comparison.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/fixed-center-panel/comparison.json",
+      "sha256": "7eec3652d5684a62e4125e555b46748d2db899a4ad1278e8bb5716c89e3c83e9"
+    },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/replay.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/quilting/fixed-center-panel/replay.json",
       "sha256": "32b692565c45e7a6810b43a4a51007099565a2cbd5294322fad20f9ed87c3174"
@@ -354,6 +358,10 @@
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/first-check.json",
       "sha256": "be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/comparison.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/material-limit/comparison.json",
+      "sha256": "8abc1195e749afba34a55202385fcd4d65f34c93f1a37520feb570c10fe9b66e"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/replay.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/stained-glass/material-limit/replay.json",
@@ -2669,6 +2677,16 @@
               "matches_current": true
             }
           },
+          "comparison": {
+            "command": "seam-range",
+            "title": "Can a stained glass seam fit both colors exactly?",
+            "description": "Compare a seam adjustment with a material change in a stained glass pattern. Check exact area limits for two colors before committing a move.",
+            "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/#comparison",
+            "input_kind": "synthetic",
+            "package_version": "0.1.0a6",
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/comparison.json",
+            "sha256": "8abc1195e749afba34a55202385fcd4d65f34c93f1a37520feb570c10fe9b66e"
+          },
           "title": "Compare a stained glass seam adjustment with a material change",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/",
           "input_kind": "synthetic",
@@ -3120,6 +3138,16 @@
               "pointer": "/package_version",
               "matches_current": true
             }
+          },
+          "comparison": {
+            "command": "compare-fabric-widths",
+            "title": "How can losing ⅛ inch of fabric width add 63 inches to a purchase?",
+            "description": "Compare two usable fabric widths for the same quilt. Calculate block yardage and check whether a fixed center panel still fits in one piece.",
+            "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/#comparison",
+            "input_kind": "synthetic",
+            "package_version": "0.1.0a3",
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/comparison.json",
+            "sha256": "7eec3652d5684a62e4125e555b46748d2db899a4ad1278e8bb5716c89e3c83e9"
           },
           "title": "How can I resize a quilt around a fixed center panel?",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/",

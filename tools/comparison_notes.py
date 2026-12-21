@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Bind reviewed, synthetic comparisons to the release and the relevant workflow."""
+from fractions import Fraction
 from hashlib import sha256
 from html import escape
 from pathlib import Path
@@ -17,6 +18,10 @@ CASES = {
                                 "Does a 500 ms subtitle trigger a 500 ms warning?"),
     ("lighting", "gdtf-footprint"): ({"command": "suggest-free-slots"},
                                     "Why can 14 free DMX slots be too few for a nine-slot fixture?"),
+    ("quilting", "fixed-center-panel"): ({"command": "compare-fabric-widths"},
+                                         "How can losing ⅛ inch of fabric width add 63 inches to a purchase?"),
+    ("stained-glass", "material-limit"): ({"command": "seam-range"},
+                                         "Can a stained glass seam fit both colors exactly?"),
 }
 DESCRIPTIONS = {
     "garment": "Compare the SVG viewBox and reference path on a FreeSewing Sandy skirt pattern. "
@@ -27,6 +32,10 @@ DESCRIPTIONS = {
                  "at 500 and 501 ms and see which shortened cues need attention.",
     "lighting": "Check an MVR design against a field patch and GDTF footprint. Compare continuous "
                 "DMX address ranges with fragmented free slots in a separate offline CSV example.",
+    "quilting": "Compare two usable fabric widths for the same quilt. Calculate block yardage "
+                "and check whether a fixed center panel still fits in one piece.",
+    "stained-glass": "Compare a seam adjustment with a material change in a stained glass pattern. "
+                     "Check exact area limits for two colors before committing a move.",
 }
 
 
@@ -205,7 +214,113 @@ def slot_ranges(doc):
     )
 
 
-RENDERERS = {"garment": scale, "packaging": label_fit, "subtitles": duration_review, "lighting": slot_ranges}
+def quilt_widths(doc):
+    if doc["size_id"] != "small":
+        raise ValueError("Check the quilt size")
+    # All lengths are integer eighths until the final display conversion.
+    specs = (("blocks", "block", 20, 68, 52, 136), ("center", "panel", 1, 132, 100, 132))
+    rows = []
+    for fabric, (name, piece, count, width, length, high) in zip(doc["fabrics"], specs, strict=True):
+        increment = fabric["purchase_increment_ticks"]
+        widths = [high, high - 1]
+        if (fabric["fabric_id"] != name or fabric["piece"] != piece or increment != 36
+                or fabric["cut_count"] != count or fabric["cut_width_ticks"] != width
+                or fabric["cut_length_ticks"] != length or fabric["input_width_ticks"] != widths
+                or fabric["reverse_order_matches"] is not True):
+            raise ValueError("Check the cut list and width order")
+        for scenario, usable in zip(fabric["scenarios"], widths, strict=True):
+            per_strip = usable // width
+            expected = dict(width_ticks=usable, width_inches=usable / 8,
+                            feasible=bool(per_strip), pieces_per_strip=per_strip)
+            if per_strip:
+                strips = (count + per_strip - 1) // per_strip
+                consumed = strips * length
+                buy = (consumed + increment - 1) // increment * increment
+                expected.update(strips=strips, consumed_ticks=consumed, purchase_ticks=buy,
+                                consumed_inches=consumed / 8, purchase_inches=buy / 8,
+                                rounding_added_inches=(buy - consumed) / 8)
+                result = (str(strips), f"{consumed / 8:g}", f"{buy / 8:g}")
+            else:
+                expected.update(finding="cut_exceeds_usable_width", purchase_length_available=False)
+                result = ("Cannot fit", "—", "—")
+            if expected != scenario:
+                raise ValueError("Recheck the strip counts and purchase rounding")
+            rows.append((name, f"{usable / 8:g}", str(per_strip), *result))
+    return (
+        "<p>The revised 6 × 4 quilt needs twenty 8½ × 6½ inch block cuts and one 16½ × 12½ inch "
+        "center panel, including seam allowances. Test each fabric separately, with the cut direction fixed.</p>"
+        + table(("Fabric", "Usable width (in)", "Cuts per strip", "Strips", "Used (in)", "Buy (in)"), rows)
+        + "<p>At 17 inches wide, two block cuts fit side by side. Losing ⅛ inch doubles the "
+        "strip count. Rounding each total up to the next 4½-inch buying increment changes "
+        "the purchase from 67½ to 130½ inches.</p>"
+        "<p>A 16⅜-inch width cannot fit the intact center panel. Check <code>feasible</code> "
+        "before reading a purchase length. Buying more length cannot fix this width limit.</p>"
+        "<p>With the CLI installed, run these commands in <code>packages/quilting/examples</code> "
+        "in the Alpha 10 source tree. Widths are in eighths of an inch.</p>"
+        "<pre><code>adp-quilting compare-fabric-widths valid-revised.json small blocks 136 135\n"
+        "adp-quilting compare-fabric-widths valid-revised.json small center 132 131</code></pre>"
+    )
+
+
+def glass_budget(doc):
+    width, height = doc["panel_mm"]
+    total = width * height
+    if ((width, height, total) != (100, 60, doc["panel_area_mm2"])
+            or doc["original_x_mm"] != 60 or doc["preferred_x_mm"] != 80):
+        raise ValueError("Check the two-rectangle panel and seam positions")
+
+    def areas(x):
+        return {"amber": height * x, "blue": height * (width - x)}
+
+    if (doc["independent_initial_material_areas_mm2"] != areas(60)
+            or doc["independent_preferred_position_material_areas_mm2"] != areas(80)):
+        raise ValueError("Check the reference material areas")
+    rows = []
+    for case, (amber, blue) in zip(doc["cases"], ((4200, 1800), (4199, 1800), (4200, 1801)), strict=True):
+        lo = width - Fraction(blue, height)
+        hi = Fraction(amber, height)
+        can_fit = lo <= hi
+        bounds = (dict(minimum=str(lo), maximum=str(hi), minimum_inclusive=True, maximum_inclusive=True)
+                  if can_fit else None)
+        # For both feasible examples the preferred point is to the right of the interval.
+        suggestion = {"x_mm": 70, "material_areas_mm2": areas(70)} if can_fit else None
+        if (case["material_area_limits_mm2"] != {"amber": amber, "blue": blue}
+                or case["total_material_limit_mm2"] != amber + blue
+                or case["limit_total_minus_panel_area_mm2"] != amber + blue - total
+                or case["independent_constraints_mm"] != {"x_at_least_from_blue": str(lo),
+                                                        "x_at_most_from_amber": str(hi)}
+                or case["nominal_range_mm"] != bounds
+                or case["nominal_width_mm"] != (str(hi - lo) if can_fit else None)
+                or case["suggestion"] != suggestion
+                or case["independent_areas_at_suggestion_mm2"] != (areas(70) if can_fit else None)
+                or case["store_unchanged_after_query"] is not True):
+            raise ValueError("Recheck the area limits, inclusive bounds and seam suggestion")
+        interval = "No solution"
+        if can_fit:
+            interval = f"x = {lo}" if lo == hi else f"{lo} ≤ x ≤ {hi}"
+        rows.append((str(amber), str(blue), interval, "70" if can_fit else "None"))
+    if (doc["validation"] != dict(case="Exact total", x_mm=70, valid=True,
+                                  material_areas_mm2=areas(70), gap_area_mm2=0, overlap_area_mm2=0)
+            or doc["preservation"] != dict(all_queries_left_store_files_byte_identical=True,
+                                           original_committed_revision_and_model_preserved=True,
+                                           candidates_created=1, commits=0, exports=0)):
+        raise ValueError("Check the candidate and the original committed revision")
+    return (
+        "<p>The panel measures 100 × 60 mm. Moving the seam from x = 60 to x = 80 mm "
+        "would require 4,800 mm² of amber glass. Keep both colors and ask "
+        "<code>seam-range</code> how close the seam can get to 80 mm.</p>"
+        + table(("Amber limit (mm²)", "Blue limit (mm²)", "Allowed x (mm)", "Suggested x (mm)"), rows)
+        + "<p>The amber piece needs 60 × x mm² and the blue piece needs 60 × (100 − x) mm². "
+        "With exactly 6,000 mm² between them, only x = 70 works. Even a 1 mm² shortfall "
+        "leaves no solution. One extra mm² of blue gives the seam 1/60 mm of latitude.</p>"
+        "<p>The exact-fit candidate passed validation without a commit. A single-point range "
+        "can be valid. A null range means the two limits cannot be met together. "
+        "Check the shape of the available glass separately before cutting.</p>"
+    )
+
+
+RENDERERS = {"garment": scale, "packaging": label_fit, "subtitles": duration_review,
+             "lighting": slot_ranges, "quilting": quilt_widths, "stained-glass": glass_budget}
 
 
 def build(platform, slug, base, write):

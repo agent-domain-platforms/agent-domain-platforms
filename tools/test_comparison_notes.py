@@ -37,7 +37,8 @@ class ComparisonTests(unittest.TestCase):
                 raw = (SITE / record["evidence_url"].removeprefix(site.BASE)).read_bytes()
                 self.assertEqual(sha256(raw).hexdigest(), record["sha256"])
                 self.assertEqual(json.loads(raw)["domain"], domain)
-                for url in (task["url"], task["integration_example"]["url"]):
+                for url in (task["url"], task["integration_example"]["url"], site.BASE + "ko/",
+                            site.BASE + "discovery/"):
                     html = (SITE / url.removeprefix(site.BASE) / "index.html").read_text(encoding="utf8")
                     self.assertIn(record["guide"], html)
                 page = (SITE / note["url"].removeprefix(site.BASE) / "index.html").read_text(encoding="utf8")
@@ -45,7 +46,32 @@ class ComparisonTests(unittest.TestCase):
                 self.assertIn('href="comparison.json"', page)
                 self.assertIn('href="replay.json"', page)
         self.assertEqual(linked, {("garment", "diagnose-scale"), ("packaging", "compare-font-sizes"),
-                                  ("subtitles", "review --min-duration-ms"), ("lighting", "suggest-free-slots")})
+                                  ("subtitles", "review --min-duration-ms"), ("lighting", "suggest-free-slots"),
+                                  ("stained-glass", "seam-range"), ("quilting", "compare-fabric-widths")})
+
+    def test_exact_seam_position_is_distinct_from_no_solution(self):
+        doc = sample("stained-glass-material-limit")
+        self.assertIn("4199/60 ≤ x ≤ 70", notes.glass_budget(doc))
+        for index, change in ((0, {"nominal_range_mm": None}), (1, {"suggestion": {"x_mm": 70}}),
+                              (2, {"nominal_width_mm": "0"})):
+            doc = sample("stained-glass-material-limit")
+            doc["cases"][index].update(change)
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                notes.glass_budget(doc)
+        doc = sample("stained-glass-material-limit")
+        doc["preservation"]["commits"] = 1
+        with self.assertRaises(ValueError):
+            notes.glass_budget(doc)
+
+    def test_fabric_rounding_and_infeasible_cut(self):
+        doc = sample("quilting-fixed-center-panel")
+        self.assertIn("130.5", notes.quilt_widths(doc))
+        for index, change in ((0, {"strips": 10}), (0, {"purchase_inches": 130}),
+                              (1, {"purchase_inches": 0}), (1, {"feasible": True})):
+            doc = sample("quilting-fixed-center-panel")
+            doc["fabrics"][index]["scenarios"][1].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                notes.quilt_widths(doc)
 
     def test_only_the_duration_option_links_to_warning_evidence(self):
         html = (SITE / "tasks/subtitles/index.html").read_text(encoding="utf8")
