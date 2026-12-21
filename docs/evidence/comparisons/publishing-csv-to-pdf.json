@@ -1,0 +1,85 @@
+{
+  "domain": "publishing",
+  "package_version": "0.1.0a6",
+  "basis": "Three synthetic comparisons on the existing verified Alpha 10 install. The tagged CSV converter prepared each JSON snapshot. Each plan request and its operation ID were repeated unchanged.",
+  "before": [
+    {
+      "id": "001",
+      "name": "Sample cup",
+      "price": "001250",
+      "spec": "250 ml"
+    },
+    {
+      "id": "002",
+      "name": "Sample bottle",
+      "price": "002800",
+      "spec": "500 ml"
+    }
+  ],
+  "after": [
+    {
+      "id": "001",
+      "name": "Sample cup",
+      "price": "000995",
+      "spec": "250 ml"
+    },
+    {
+      "id": "002",
+      "name": "Sample bottle",
+      "price": "002800",
+      "spec": "550 ml"
+    }
+  ],
+  "cases": [
+    {
+      "case": "identical",
+      "ok": true,
+      "changed_cells": 0,
+      "edits": [],
+      "exact_retry_same_response": true
+    },
+    {
+      "case": "changed",
+      "ok": true,
+      "changed_cells": 2,
+      "edits": [
+        {
+          "changes": {
+            "price": "000995"
+          },
+          "row_id": "001"
+        },
+        {
+          "changes": {
+            "spec": "550 ml"
+          },
+          "row_id": "002"
+        }
+      ],
+      "exact_retry_same_response": true
+    },
+    {
+      "case": "reversed_rows",
+      "ok": false,
+      "changed_cells": null,
+      "edits": null,
+      "exact_retry_same_response": true,
+      "error_code": "ROW_ORDER_CHANGED"
+    }
+  ],
+  "preservation": {
+    "input_csv_and_json_unchanged": true,
+    "current_revision_unchanged": true,
+    "preexisting_candidate_unchanged": true,
+    "revision_count": 1,
+    "candidate_count": 1,
+    "tested_state_entries_and_artifact_bytes_unchanged": true,
+    "new_plan_receipts": 3
+  },
+  "limits": [
+    "Both snapshots must contain the same unique row IDs in the same order. The before snapshot must match the current committed table. The reversed case swaps the two rows of the changed snapshot and leaves their field values unchanged.",
+    "A rejected response has no changed_cells or edits fields. Null represents that absence in this summary. Three planning receipts were stored, including the refusal.",
+    "Workspace init performs its normal baseline render. This experiment checks planning only. No proposed edit was applied, validated, committed or exported, and no PDF was independently read or visually checked.",
+    "Uses synthetic fixed four-column table data and an existing installation. No reinstallation, live service, customer files or print output were tested."
+  ]
+}

@@ -72,6 +72,8 @@ Try separate keywords when Skill search misses a guide. Check the repository and
 ## Reproduce a specific check
 
 Each replay identifies its own input, package version and limitations. Check the version before reusing its results.
+- [Which catalog cells changed between two CSV price lists?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/#comparison) · [plan-table-edits comparison (JSON)](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/comparison.json)
+- [Can a readable WIF export contain an unapproved color change?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/#comparison) · [compare-edits comparison (JSON)](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/comparison.json)
 - [Why can two SVG changes both halve a reference box?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/#comparison) · [diagnose-scale comparison (JSON)](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/comparison.json)
 - [Which proposed font size fits without moving the barcode?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/#comparison) · [compare-font-sizes comparison (JSON)](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/comparison.json)
 - [Can a stained glass seam fit both colors exactly?](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/#comparison) · [seam-range comparison (JSON)](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/comparison.json)

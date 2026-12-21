@@ -12,6 +12,10 @@ from workflow_routes import label as workflow_label
 
 SOURCE = Path(__file__).resolve().parents[1] / "docs/evidence/comparisons"
 CASES = {
+    ("publishing", "csv-to-pdf"): ({"command": "plan-table-edits"},
+                                   "Which catalog cells changed between two CSV price lists?"),
+    ("weaving", "repeat"): ({"command": "compare-edits"},
+                            "Can a readable WIF export contain an unapproved color change?"),
     ("garment", "scale"): ({"command": "diagnose-scale"}, "Why can two SVG changes both halve a reference box?"),
     ("packaging", "label-fit"): ({"command": "compare-font-sizes"}, "Which proposed font size fits without moving the barcode?"),
     ("subtitles", "cut-list"): ({"command": "review", "option": "--min-duration-ms"},
@@ -24,6 +28,10 @@ CASES = {
                                          "Can a stained glass seam fit both colors exactly?"),
 }
 DESCRIPTIONS = {
+    "publishing": "Compare CSV catalog snapshots before editing an A4 price list. Preserve leading zeros "
+                  "in prices and distinguish unchanged cells from a rejected row order.",
+    "weaving": "Check an eight-shaft WIF export against an approved treadling edit. Locate a missing "
+               "edit or an unexpected warp color change by byte, line and column.",
     "garment": "Compare the SVG viewBox and reference path on a FreeSewing Sandy skirt pattern. "
                "Two different edits halve the calibration box while the page size stays fixed.",
     "packaging": "Compare font sizes for a longer product name on an editable SVG label. "
@@ -46,6 +54,115 @@ def table(headings, rows):
         cells = "".join(f"<td>{escape(v)}</td>" for v in values)
         body.append(f'<tr><th scope="row">{escape(name)}</th>{cells}</tr>')
     return f'<table><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>'
+
+
+def catalog_changes(doc):
+    before, after = doc["before"], doc["after"]
+    fields = ("name", "price", "spec")
+    for snapshot in (before, after):
+        if ([r["id"] for r in snapshot] != ["001", "002"]
+                or any(set(r) != {"id", *fields} for r in snapshot)):
+            raise ValueError("Check the catalog columns and ordered row IDs")
+    edits = []
+    rows = []
+    for old, new in zip(before, after, strict=True):
+        changes = {f: new[f] for f in fields if old[f] != new[f]}
+        if changes:
+            edits.append({"row_id": old["id"], "changes": changes})
+            rows.extend((old["id"], f, old[f], changes[f]) for f in changes)
+    if rows != [("001", "price", "001250", "000995"), ("002", "spec", "500 ml", "550 ml")]:
+        raise ValueError("Recheck the changed catalog cells as text")
+    for trial, key, expected in zip(doc["cases"], ("identical", "changed", "reversed_rows"),
+                                    ([], edits, None), strict=True):
+        count = None if expected is None else sum(len(e["changes"]) for e in expected)
+        if (trial["case"] != key or trial["ok"] is not (expected is not None)
+                or trial["changed_cells"] != count or trial["edits"] != expected
+                or trial.get("error_code") != ("ROW_ORDER_CHANGED" if expected is None else None)
+                or trial["exact_retry_same_response"] is not True):
+            raise ValueError("Check the plan, refusal and replayed result")
+    saved = doc["preservation"]
+    if (saved["new_plan_receipts"] != 3 or saved["revision_count"] != 1 or saved["candidate_count"] != 1
+            or not all(saved[k] is True for k in ("input_csv_and_json_unchanged", "current_revision_unchanged",
+                                                  "preexisting_candidate_unchanged",
+                                                  "tested_state_entries_and_artifact_bytes_unchanged"))):
+        raise ValueError("Check the planning receipts and saved catalog state")
+    return (
+        "<p>Convert both four-column CSV files to JSON with prices and IDs kept as text. "
+        "The earlier snapshot must match the committed table. With identical snapshots, "
+        "<code>plan-table-edits</code> returned zero changes. A revised list produced two edits.</p>"
+        + table(("Row ID", "Column", "Before", "After"), rows)
+        + "<p>Reversing the two revised rows returned <code>ROW_ORDER_CHANGED</code>. "
+        "Stop on this error. A refusal has no edit list. Check the unique IDs and restore "
+        "the original row order before planning again.</p>"
+        "<p>Repeating each request with its original operation ID returned the same response. "
+        "Planning saved three receipts and left the committed revision and existing candidate "
+        "unchanged. Apply and validate the proposed edits separately before exporting a revised PDF.</p>"
+    )
+
+
+def wif_changes(doc):
+    fixture = "eight-shaft-twill.wif"
+    original = (SOURCE.parents[2] / "packages/weaving/examples" / fixture).read_bytes()
+    approved = original.replace(b"2 = 2  ; pick assignment", b"2 = 3  ; pick assignment", 1)
+    extra = approved.replace(b"[WARP COLORS]\n4=3", b"[WARP COLORS]\n4=2", 1)
+    if (doc["source_fixture"] != fixture or doc["source_sha256"] != sha256(original).hexdigest()
+            or doc["source_bytes"] != len(original) or doc["line_endings"] != "LF" or b"\r" in original
+            or doc["allowed_edits"] != [{"section": "TREADLING", "index": 2, "value": 3}]
+            or doc["expected_export_sha256"] != sha256(approved).hexdigest()
+            or len({original, approved, extra}) != 3
+            or doc["coordinates"] != dict(byte_offset_base=0, line_base=1, byte_column_base=1,
+                                         mismatch_basis="expected_export")
+            or doc["input_preservation"] != dict(original_unchanged=True, all_case_files_unchanged=True)):
+        raise ValueError("Review the original WIF, approved edit and coordinates")
+
+    def offsets(a, b):
+        return [i for i, pair in enumerate(zip(a, b, strict=True)) if pair[0] != pair[1]]
+
+    def location(i):
+        return dict(byte_offset=i, line=approved.count(b"\n", 0, i) + 1,
+                    byte_column=i - approved.rfind(b"\n", 0, i))
+
+    rows = []
+    variants = (("approved_only", "Approved edit only", approved),
+                ("missing_approved_edit", "Edit missing", original),
+                ("approved_plus_unapproved_warp_color", "Edit plus a warp color change", extra))
+    for trial, (key, label, exported) in zip(doc["cases"], variants, strict=True):
+        diffs = offsets(approved, exported)
+        changed = offsets(original, exported)
+        pick = 2 if exported == original else 3
+        color = 2 if exported == extra else 3
+        actual = []
+        for i in changed:
+            section, index = ("TREADLING", 2) if approved[i] != original[i] else ("WARP COLORS", 4)
+            actual.append(dict(section=section, index=index, before=int(chr(original[i])),
+                               after=int(chr(exported[i])), **location(i)))
+        first = None
+        where = "Exact match"
+        if diffs:
+            i = diffs[0]
+            first = dict(**location(i), coordinate_basis="expected_export", expected_byte=approved[i],
+                         exported_byte=exported[i])
+            where = f"Byte {i}, line {first['line']}, column {first['byte_column']}"
+        if (trial["case"] != key or trial["file_sha256"] != sha256(exported).hexdigest()
+                or trial["actual_changes"] != actual
+                or trial["inspection"] != dict(exit_code=0, ok=True, supported=True, profile="preserving-8shaft-v0.1",
+                                               treadling_pick_2=pick, warp_color_end_4=color)
+                or trial["comparison"] != dict(exit_code=0, ok=True, matches=not diffs, first_mismatch=first)
+                or trial["independent_byte_comparison"] != dict(
+                    byte_count=len(exported), matches_approved_expected_export=not diffs,
+                    offsets_vs_original=changed, offsets_vs_approved_expected_export=diffs, first_mismatch=first)):
+            raise ValueError("Check the exported WIF bytes against the approved result")
+        rows.append((label, str(pick), str(color), where))
+    return (
+        "<p>Approve one change in the separate eight-shaft sample <code>eight-shaft-twill.wif</code>. "
+        "Pick 2 should use treadle 3 instead of 2. Keep warp end 4 at color 3. "
+        "All three files passed inspection and all comparisons returned <code>ok: true</code>.</p>"
+        + table(("Export", "Treadle at pick 2", "Color at end 4", "First difference from approval"), rows)
+        + "<p>Accept the export only when <code>result.matches</code> is true. Otherwise use "
+        "<code>result.first_mismatch</code> to locate the first difference from the expected export. "
+        "Byte offsets start at zero. Lines and byte columns start at one. "
+        "The coordinates here apply to this LF sample only.</p>"
+    )
 
 
 def scale(doc):
@@ -319,7 +436,8 @@ def glass_budget(doc):
     )
 
 
-RENDERERS = {"garment": scale, "packaging": label_fit, "subtitles": duration_review,
+RENDERERS = {"publishing": catalog_changes, "weaving": wif_changes,
+             "garment": scale, "packaging": label_fit, "subtitles": duration_review,
              "lighting": slot_ranges, "quilting": quilt_widths, "stained-glass": glass_budget}
 
 

@@ -29,6 +29,8 @@ python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 
 [경사 묶음 수량 대조](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/)에서는 파일의 72가닥과 작업자가 입력한 수량 24+24+16을 비교합니다. 계획에서 8가닥이 부족합니다. 실제 감긴 실의 수는 현장에서 확인하세요.
 
+[8종광 WIF에서 승인한 수정만 반영됐는지 확인](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/#comparison)할 때는 `result.matches`를 보세요. 세 파일 모두 읽을 수 있지만 두 번째 위사의 발판 번호만 바꾼 파일 하나가 승인 내용과 일치합니다. 네 번째 경사의 색까지 달라진 파일에서는 52행 3열에서 첫 차이를 찾았습니다.
+
 ### 퀼트 재단표와 원단 구매량 검산
 
 [사이즈별 원단 계산](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/)은 직사각형 블록과 고정 중앙 패널을 쓰는 패턴을 지원합니다. 예제에서 표에 적힌 18인치로는 22.5인치가 필요한 부분을 재단할 수 없었습니다. 한 사이즈만 12블록에서 20블록으로 바꾸자 36인치가 필요했습니다. 길이는 JSON에서 1/8인치 단위 정수로 입력합니다.
@@ -44,6 +46,8 @@ python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 ### 카탈로그 PDF의 페이지 넘김 확인
 
 [상품 행 이동 예제](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/)에서는 A4 상품표에 행을 추가하자 SKU-011이 두 번째 페이지로 이동했고 열 제목 네 개가 반복됐습니다. 고정된 네 열에 넣을 JSON 자료와 지정 글꼴이 필요합니다. 완성 PDF를 역편집하는 기능은 없습니다.
+
+[두 CSV 가격표의 변경 셀 비교](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/#comparison)에서는 상품 001의 가격이 001250에서 000995로 바뀌고 상품 002의 규격이 500 ml에서 550 ml로 바뀝니다. 앞자리 0을 유지하려면 가격을 문자열로 처리하세요. 행 순서가 달라졌을 때는 변경 건수를 0으로 처리하지 말고 상품 ID와 순서를 먼저 확인하세요.
 
 ### 스커트 SVG의 기준 치수 확인
 

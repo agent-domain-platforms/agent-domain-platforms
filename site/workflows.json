@@ -52,7 +52,19 @@
           "inspect": "Check candidate_id, then require passed true and review pagination.moved_rows before committing and checking the exported PDF.",
           "example": "Moving SKU-012 before SKU-001 put it on page 1 and sent SKU-011 to page 2 in the synthetic table."
         }
-      ]
+      ],
+      "comparisons": {
+        "plan-table-edits": {
+          "command": "plan-table-edits",
+          "title": "Which catalog cells changed between two CSV price lists?",
+          "description": "Compare CSV catalog snapshots before editing an A4 price list. Preserve leading zeros in prices and distinguish unchanged cells from a rejected row order.",
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/#comparison",
+          "input_kind": "synthetic",
+          "package_version": "0.1.0a6",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/comparison.json",
+          "sha256": "2d6382fee799f35298dd3a15b8d4e8f64e72b5c1f02a5c81d69bc033bce345ab"
+        }
+      }
     },
     {
       "domain": "weaving",
@@ -104,7 +116,19 @@
           "inspect": "Check ok and result.passing. If empty, inspect result.rejected. Otherwise apply the selected edits to result.input_ref and verify before committing.",
           "example": "In a synthetic four-shaft draft, protecting ends 1 through 3 at pick 2 excluded both allowed treadles as protected_crossing_changed."
         }
-      ]
+      ],
+      "comparisons": {
+        "compare-edits": {
+          "command": "compare-edits",
+          "title": "Can a readable WIF export contain an unapproved color change?",
+          "description": "Check an eight-shaft WIF export against an approved treadling edit. Locate a missing edit or an unexpected warp color change by byte, line and column.",
+          "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/#comparison",
+          "input_kind": "synthetic",
+          "package_version": "0.1.0a6",
+          "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/comparison.json",
+          "sha256": "ba722c022a8f7b2be6fc59f3ccbea588fde246193bba8b3dfbc5781ab4d04148"
+        }
+      }
     },
     {
       "domain": "garment",

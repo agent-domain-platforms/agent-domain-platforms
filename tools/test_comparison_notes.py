@@ -45,9 +45,41 @@ class ComparisonTests(unittest.TestCase):
                 self.assertEqual(page.count('id="comparison"'), 1)
                 self.assertIn('href="comparison.json"', page)
                 self.assertIn('href="replay.json"', page)
-        self.assertEqual(linked, {("garment", "diagnose-scale"), ("packaging", "compare-font-sizes"),
+        self.assertEqual(linked, {("publishing", "plan-table-edits"), ("weaving", "compare-edits"),
+                                  ("garment", "diagnose-scale"), ("packaging", "compare-font-sizes"),
                                   ("subtitles", "review --min-duration-ms"), ("lighting", "suggest-free-slots"),
                                   ("stained-glass", "seam-range"), ("quilting", "compare-fabric-widths")})
+
+    def test_prices_are_text_and_a_refusal_has_no_count(self):
+        doc = sample("publishing-csv-to-pdf")
+        self.assertIn("<td>000995</td>", notes.catalog_changes(doc))
+        for change in ("number", "order", "refusal", "retry"):
+            doc = sample("publishing-csv-to-pdf")
+            if change == "number":
+                doc["after"][0]["price"] = 995
+            elif change == "order":
+                doc["after"].reverse()
+            elif change == "refusal":
+                doc["cases"][2]["changed_cells"] = 0
+            else:
+                doc["cases"][0]["exact_retry_same_response"] = False
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                notes.catalog_changes(doc)
+
+    def test_readable_wif_can_differ_from_the_approved_export(self):
+        doc = sample("weaving-repeat")
+        html = notes.wif_changes(doc)
+        for where in ("Byte 895, line 80, column 5", "Byte 694, line 52, column 3"):
+            self.assertIn(where, html)
+        for i in (1, 2):
+            doc = sample("weaving-repeat")
+            doc["cases"][i]["comparison"]["matches"] = True
+            with self.subTest(i=i), self.assertRaises(ValueError):
+                notes.wif_changes(doc)
+        doc = sample("weaving-repeat")
+        doc["cases"][2]["comparison"]["first_mismatch"]["byte_column"] -= 1
+        with self.assertRaises(ValueError):
+            notes.wif_changes(doc)
 
     def test_exact_seam_position_is_distinct_from_no_solution(self):
         doc = sample("stained-glass-material-limit")

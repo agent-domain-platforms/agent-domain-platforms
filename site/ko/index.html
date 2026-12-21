@@ -33,6 +33,7 @@ python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 <h3>직조 도안의 반복 경계와 경사 수량 확인</h3>
 <p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/">8종광 WIF 예제</a>의 6번째 경사는 위사 1·2번과 5·6번 위로 지나갑니다. 도안을 반복하면 5→6→1→2가 이어져 한 번에 네 가닥을 넘습니다. 세 가닥을 허용한 예제에서는 이 지점이 검토 대상입니다.</p>
 <p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/bouts/">경사 묶음 수량 대조</a>에서는 파일의 72가닥과 작업자가 입력한 수량 24+24+16을 비교합니다. 계획에서 8가닥이 부족합니다. 실제 감긴 실의 수는 현장에서 확인하세요.</p>
+<p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/#comparison">8종광 WIF에서 승인한 수정만 반영됐는지 확인</a>할 때는 <code>result.matches</code>를 보세요. 세 파일 모두 읽을 수 있지만 두 번째 위사의 발판 번호만 바꾼 파일 하나가 승인 내용과 일치합니다. 네 번째 경사의 색까지 달라진 파일에서는 52행 3열에서 첫 차이를 찾았습니다.</p>
 <h3>퀼트 재단표와 원단 구매량 검산</h3>
 <p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/">사이즈별 원단 계산</a>은 직사각형 블록과 고정 중앙 패널을 쓰는 패턴을 지원합니다. 예제에서 표에 적힌 18인치로는 22.5인치가 필요한 부분을 재단할 수 없었습니다. 한 사이즈만 12블록에서 20블록으로 바꾸자 36인치가 필요했습니다. 길이는 JSON에서 1/8인치 단위 정수로 입력합니다.</p>
 <p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/#comparison">고정 패널과 블록 원단의 폭 비교</a>에서는 8½인치 폭의 블록 20장을 재단합니다. 쓸 수 있는 폭이 17인치에서 16⅞인치로 줄면 한 줄에 두 장씩 놓던 블록을 한 장씩만 놓을 수 있습니다. 4½인치 단위로 사면 구매 길이가 67½인치에서 130½인치로 늘어납니다. 중앙 패널은 원단 폭이 16½인치에 못 미치면 지정 방향으로 한 장에 넣을 수 없습니다.</p>
@@ -41,6 +42,7 @@ python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 <p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/#comparison">기구 한 대에 연속 9개 주소가 필요한 경우</a>에는 빈 주소의 합계보다 가장 긴 연속 구간을 확인하세요. 예제의 빈 주소 14개는 6개와 8개로 나뉘어 있습니다.</p>
 <h3>카탈로그 PDF의 페이지 넘김 확인</h3>
 <p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/">상품 행 이동 예제</a>에서는 A4 상품표에 행을 추가하자 SKU-011이 두 번째 페이지로 이동했고 열 제목 네 개가 반복됐습니다. 고정된 네 열에 넣을 JSON 자료와 지정 글꼴이 필요합니다. 완성 PDF를 역편집하는 기능은 없습니다.</p>
+<p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/#comparison">두 CSV 가격표의 변경 셀 비교</a>에서는 상품 001의 가격이 001250에서 000995로 바뀌고 상품 002의 규격이 500 ml에서 550 ml로 바뀝니다. 앞자리 0을 유지하려면 가격을 문자열로 처리하세요. 행 순서가 달라졌을 때는 변경 건수를 0으로 처리하지 말고 상품 ID와 순서를 먼저 확인하세요.</p>
 <h3>스커트 SVG의 기준 치수 확인</h3>
 <p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/">Sandy 스커트 배율 예제</a>에서는 페이지 치수를 그대로 두고 SVG의 <code>viewBox</code> 폭과 높이를 두 배로 바꿨습니다. 기준 사각형이 문서상 100×50mm에서 50×25mm로 줄었습니다. 프로젝터를 쓴다면 재단면 위의 두 변도 따로 측정하세요.</p>
 <p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/#comparison">서로 다른 SVG 변경을 구별하는 예제</a>에서 기준 상자의 크기가 같아도 내부 도형이 달라질 수 있는 이유를 확인하세요.</p>
