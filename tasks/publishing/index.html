@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reflow a catalog table or edit two A4 product cards with Typst | publishing-pdf | Agent Domain Platforms</title>
-<meta name="description" content="Experimental alpha. Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.">
+<title>publishing-pdf 0.1.0a6 | Reflow a catalog table or edit two A4 product cards with Typst</title>
+<meta name="description" content="publishing-pdf 0.1.0a6 is an experimental CLI (adp-publishing). Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/">
 <link rel="stylesheet" href="../../site.css">
 <script type="application/ld+json">
@@ -13,7 +13,7 @@
   "@type": "SoftwareApplication",
   "name": "agent-domain-publishing",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
-  "description": "Experimental alpha. Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.",
+  "description": "publishing-pdf 0.1.0a6 is an experimental CLI (adp-publishing). Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.",
   "softwareVersion": "0.1.0a6",
   "applicationCategory": "DeveloperApplication",
   "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl",
@@ -142,6 +142,30 @@ If it is missing or differs from <code>0.1.0a6</code>, stop and check your envir
 <li>Check <code>edits</code>. An empty list needs no update. Otherwise review the proposed values, including leading zeros. Planning leaves the PDF unchanged.</li>
 <li>Apply approved rows with <code>edit-row</code>. Start with the plan's base reference, then use each new candidate reference for the next edit. Validate the last candidate, commit with its passing result and export that revision. Check the actual PDF text and page breaks before delivery.</li>
 </ol>
+<h3>How can I allow price changes only?</h3>
+<p>Check that the operation and base revision match the request and that the base is still current. For a successful plan, inspect the keys in every <code>edits[i].changes</code> object. A row count alone cannot tell you what changed.</p>
+<table>
+<thead>
+<tr>
+<th>Synthetic change for row <code>001</code></th>
+<th style="text-align: right;">Changed cells</th>
+<th>Caller decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"price":"000995"}</code></td>
+<td style="text-align: right;">1</td>
+<td>Check the new price against the approved list before staging.</td>
+</tr>
+<tr>
+<td><code>{"price":"000995","spec":"275 ml"}</code></td>
+<td style="text-align: right;">2</td>
+<td>Stop before staging. The same row also has a new specification.</td>
+</tr>
+</tbody>
+</table>
+<p>For this policy, require unique row IDs, exactly one <code>price</code> key per change, and a price string of 1–12 ASCII digits. Check that <code>changed_cells</code> equals the number of proposed rows. Reject the whole plan on a mixed edit or an error. With zero cells and an empty list, leave the edition alone. This check covers proposed edits. The rendered PDF still needs its own validation.</p>
 <h2>Workflows in 0.1.0a6</h2>
 <ul>
 <li>Plan cell edits from two CSV price lists with matching row IDs and order.</li>
