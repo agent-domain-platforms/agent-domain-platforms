@@ -137,11 +137,35 @@ If it is missing or differs from <code>0.1.0a4</code>, stop and check your envir
 <p>For EDL input, use video-only non-drop 25 fps cuts from one source. Timing diagnostics need explicit SRT cue correspondences. See the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/subtitles/README.md">CLI examples and input constraints</a> before running. Choose another route for reordered clips, variable speed, ambiguous timecode or automatic correction from timing diagnostics.</p>
 <h2>Check the inputs</h2>
 <ul>
-<li>Two UTF-8 SRT tracks with independent cue numbers and line breaks.</li>
+<li>Two UTF-8 SRT tracks timed to the same original video. Cue boundaries, numbers and line breaks can differ. Verify the shared timebase yourself before applying the cut list.</li>
 <li>One or more ordered, non-overlapping deletion intervals in original milliseconds. Each interval includes its start and excludes its end.</li>
 <li>Use another workflow if you need translation, audio alignment, insertions, speed changes or other subtitle formats.</li>
 </ul>
 <p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10">alpha 10 release</a> for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.</p>
+<h2>Which cues need a decision?</h2>
+<table>
+<thead>
+<tr>
+<th>What the cut removes</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All of a cue</td>
+<td>The cue drops out automatically.</td>
+</tr>
+<tr>
+<td>Part of a cue</td>
+<td>Review the remaining dialogue and choose keep or drop once for that cue ID.</td>
+</tr>
+<tr>
+<td>None of a cue</td>
+<td>The timestamp can shift because of an earlier cut. No decision is needed.</td>
+</tr>
+</tbody>
+</table>
+<p>Use the pending cue IDs for each language. Do not copy decisions across tracks by row number. A pending decision blocks commit even if the review command succeeded.</p>
 <h2>Try the example</h2>
 <p>With Python 3.11+ and <code>adp-subtitles</code> 0.1.0a4 installed, start at the checkout root in a POSIX shell. Use a fresh <code>review.db</code> with one writer.</p>
 <p>Use two UTF-8 SRTs and one or more ordered, non-overlapping cuts in original milliseconds. Each <code>[start_ms, end_ms)</code> includes its start and excludes its end. Single-source, video-only 25 fps non-drop applies to <code>import-edl</code> only.</p>
