@@ -29,7 +29,7 @@ If a task page is unavailable, open the [GitHub catalog](https://raw.githubuserc
 
 ## Match the files you have
 
-If you know the file types but have no package name, run the following from a trusted checkout. Supply one extension per file in any order. Leave out names, paths and file contents.
+Use the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip) with Python 3.12. Extract it and run the commands from its root. The matcher is a repository tool, so installing a domain package alone does not provide it. Supply one extension per file in any order. Leave out file names, paths and contents.
 
 ```sh
 python -I -S -B tools/try_workflow.py --match-inputs srt srt json
@@ -63,7 +63,7 @@ Exit code 0 means `reference` or `match`. Code 1 indicates a missing command or 
 
 ## Try a task before adopting the CLI
 
-**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip). From its root, try a subtitle recut offline.
+**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip). From its root, try a subtitle recut offline.
 
 ```sh
 python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
@@ -76,7 +76,7 @@ This checks four cuts in two tracks, holds six cues for review and exports the r
 
 See [eight examples and their checked outputs](../examples/verified/README.md). You can inspect the [two subtitle tracks and review report](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/subtitles/sample) or [compare two checked label PDFs](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/packaging/sample) without installing software.
 
-From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
+From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
 
 ~~~sh
 python tools/try_workflow.py subtitles --plan

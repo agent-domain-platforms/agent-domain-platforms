@@ -17,7 +17,7 @@
   "softwareVersion": "0.1.0a6",
   "applicationCategory": "DeveloperApplication",
   "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/weaving/README.md",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -60,7 +60,7 @@ The package manager may fetch dependencies.</p>
 Stop if the field is missing or different.</p>
 </details></div>
 <p><a href="#example">See a checked result</a> · <a href="#your-files">Start with your files</a> · <a href="#workflows">Choose a workflow</a></p>
-<section id="workflows"><h2>Choose a workflow</h2><p><a href="../../workflows.json">Compare inputs and stop conditions (JSON)</a> · <a href="#your-files">Check the installed version</a></p><details class="fit"><summary>Check that my exported weaving draft contains only the threading and treadling edits I approved.</summary><p><code>compare-edits</code></p><p><strong>Input</strong> · A supported 4- or 8-shaft WIF 1.1 original and export up to 1 MiB each, plus a JSON list of section, one-based index and final value.</p><p><strong>When to stop</strong> · Stop for liftplan or dual encoding, an unreadable file, or edit approvals outside THREADING and TREADLING.</p><p><strong>Check</strong> · After ok is true, accept only if result.matches is true. If false, locate the difference with result.first_mismatch.</p><p><strong>Synthetic example</strong> · A synthetic four-shaft export with two approved edits and one altered comment byte returned matches false.</p><p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/#comparison">Can a readable WIF export contain an unapproved color change?</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/comparison.json">Comparison data (JSON)</a></p></details><details class="fit"><summary>Find an allowed treadle setting that meets my float limit and preserves which yarn is on top at selected crossings.</summary><p><code>search --protect</code> · Experimental</p><p><strong>Input</strong> · Use the current WIF revision or its candidate, an operation ID, allowed picks and treadles, a float limit and one-based [pick, warp end] pairs.</p><p><strong>When to stop</strong> · Stop for duplicate or out-of-range crossings or a search beyond three picks, four treadles per pick, or 64 combinations.</p><p><strong>Check</strong> · Check ok and result.passing. If empty, inspect result.rejected. Otherwise apply the selected edits to result.input_ref and verify before committing.</p><p><strong>Synthetic example</strong> · In a synthetic four-shaft draft, protecting ends 1 through 3 at pick 2 excluded both allowed treadles as protected_crossing_changed.</p></details></section>
+<section id="workflows"><h2>Choose a workflow</h2><p><a href="../../workflows.json">Compare inputs and stop conditions (JSON)</a> · <a href="#your-files">Check the installed version</a></p><details class="fit"><summary>Check that my exported weaving draft contains only the threading and treadling edits I approved.</summary><p><code>compare-edits</code></p><p><strong>Input</strong> · A supported 4- or 8-shaft WIF 1.1 original and export up to 1 MiB each, plus a JSON list of section, one-based index and final value.</p><p><strong>When to stop</strong> · Stop for liftplan or dual encoding, an unreadable file, or edit approvals outside THREADING and TREADLING.</p><p><strong>Check</strong> · Require ok and result.matches. Check result.original_sha256 and result.exported_sha256 against trusted records. Stop if either hash differs or is missing.</p><p><strong>Synthetic example</strong> · A synthetic four-shaft export with two approved edits and one altered comment byte returned matches false.</p><p><a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/#comparison">Can a readable WIF export contain an unapproved color change?</a> · <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/comparison.json">Comparison data (JSON)</a></p><p><a href="#approved-file-pair">Check the original and export hashes</a></p></details><details class="fit"><summary>Find an allowed treadle setting that meets my float limit and preserves which yarn is on top at selected crossings.</summary><p><code>search --protect</code> · Experimental</p><p><strong>Input</strong> · Use the current WIF revision or its candidate, an operation ID, allowed picks and treadles, a float limit and one-based [pick, warp end] pairs.</p><p><strong>When to stop</strong> · Stop for duplicate or out-of-range crossings or a search beyond three picks, four treadles per pick, or 64 combinations.</p><p><strong>Check</strong> · Check ok and result.passing. If empty, inspect result.rejected. Otherwise apply the selected edits to result.input_ref and verify before committing.</p><p><strong>Synthetic example</strong> · In a synthetic four-shaft draft, protecting ends 1 through 3 at pick 2 excluded both allowed treadles as protected_crossing_changed.</p></details></section>
 <section class="worked" aria-labelledby="example">
 <p class="eyebrow">Verified example · synthetic input</p>
 <h2 id="example">Which treadle will shorten this float?</h2>
@@ -68,10 +68,10 @@ Stop if the field is missing or different.</p>
 <div><dt>Before</dt><dd>Treadle 1 at pick 2 leaves an unbounded warp float</dd></div>
 <div><dt>After</dt><dd>Treadle 4 passes the three-crossing limit on both faces</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/weaving/sample/float-check.json">float-check.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/weaving/sample/edited.wif">edited.wif</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/sample/float-check.json">float-check.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/sample/edited.wif">edited.wif</a> <a href="result.json">Checked result (JSON)</a></p>
 <details class="local-example">
 <summary>Run offline with Python 3.12</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/67249bfd659bb55da6475d0f1894c1325de40b4c.zip">tested source ZIP</a>. From its root, use a fresh output folder.
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">tested source ZIP</a>. From its root, use a fresh output folder.
 These commands run the bundled example directly from local source and recheck the outputs.</p>
 <pre><code>python -I -S -B tools/try_workflow.py weaving --checkout --out local-weaving
 python -I -S -B tools/try_workflow.py weaving --verify local-weaving</code></pre>
@@ -79,8 +79,8 @@ python -I -S -B tools/try_workflow.py weaving --verify local-weaving</code></pre
 The receipt identifies the source as <code>local-checkout</code>.</p>
 </details>
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/67249bfd659bb55da6475d0f1894c1325de40b4c.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/weaving/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py weaving --plan
 python tools/try_workflow.py weaving --out trial-weaving
 python tools/try_workflow.py weaving --verify trial-weaving</code></pre>
@@ -104,7 +104,7 @@ Leave out source files and private details. Agents need user permission to post.
 <a href="first-check.json">First check (JSON)</a></p>
 <p><a href="#release">Download and verification instructions</a></p>
 <details class="source"><summary>Use the source ZIP without installing</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/67249bfd659bb55da6475d0f1894c1325de40b4c.zip">tested ZIP</a>. In <code>packages/weaving</code>,
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">tested ZIP</a>. In <code>packages/weaving</code>,
 use Python 3.12 and run the following check.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py weaving --version</code></pre>
 <p>Confirm <code>/result/version</code> is <code>0.1.0a6</code>.
@@ -127,8 +127,10 @@ If it is missing or differs from <code>0.1.0a6</code>, stop and check your envir
 <p><strong>Read the result.</strong> Check result.profile after inspect and stop on error.code. Replace IMPORT_REF with import result.ref. Read verify result.data.passed even when ok is true. In result.data.violations, warp thread/start is end/pick and weft is pick/end, both zero-based. Read side and length in crossings. wraps crosses a repeat edge and unbound marks a float without a break.</p>
 </details></section>
 <p>Use <code>adp-weaving</code> to change a warp end’s shaft assignment or edit the treadling, derive a drawdown, and check float lengths across repeat boundaries before saving a new weaving draft. Export preserves comments, color metadata, line endings, and other accepted bytes outside the edited numeric tokens.</p>
+<p><a id="approved-file-pair"></a></p>
 <h2>Did the export change anything else?</h2>
 <p>Use <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/weaving/README.md#compare-an-export-with-approved-edits"><code>compare-edits</code></a> on the original WIF and a separate export. Supply the approved final assignments in <code>--allowed-edits</code>. For example, if pick 2 must use treadle 3 and nothing else may change, pass <code>[{"section":"TREADLING","index":2,"value":3}]</code>. An empty array requires identical bytes.</p>
+<p>Keep the original hash recorded at import. A matching pair can belong to another draft. Before accepting the result, compare <code>result.original_sha256</code> with that import record and <code>result.exported_sha256</code> with the export record. Stop if either record is missing or differs.</p>
 <table>
 <thead>
 <tr>

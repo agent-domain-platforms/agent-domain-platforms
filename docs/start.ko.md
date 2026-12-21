@@ -4,7 +4,15 @@
 
 ## 예제부터 실행하기
 
-Python 3.12가 있으면 [검증한 소스 ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/49b4cd13403150aca9add0789d34ffb72c9a55a0.zip)을 풀고 최상위 폴더에서 다음 두 명령을 실행하세요. 첫 명령은 한영 자막 예제를 처리합니다. 두 번째 명령은 저장된 파일이 실행 기록과 일치하는지 확인합니다. 새 결과 폴더 이름을 사용하세요.
+Python 3.12에서 [검증한 소스 ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip)을 풀고 최상위 폴더에서 실행하세요. 분야 이름을 모를 때는 파일마다 확장자만 하나씩 적어 예제 후보를 찾을 수 있습니다.
+
+```sh
+python -I -S -B tools/try_workflow.py --match-inputs srt srt json
+```
+
+SRT 파일 두 개와 편집 구간 JSON을 주면 한영 자막 예제가 나옵니다. `srt json`만 적으면 `missing_extensions`에 두 번째 `srt`가 표시됩니다. 실제 파일을 읽거나 도구를 자동으로 선택하지 않습니다. 여덟 입문 예제에 없는 작업은 [전체 작업 목록](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json)에서 확인하세요.
+
+다음 두 명령은 한영 자막 예제를 실행하고 저장된 파일을 실행 기록과 대조합니다. 결과 폴더에는 새 이름을 쓰세요.
 
 ```sh
 python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles

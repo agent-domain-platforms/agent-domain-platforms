@@ -5,6 +5,10 @@ import re
 
 
 FIELDS = ("intent", "requires", "stop_if", "inspect", "example")
+REVIEW_GUIDES = {
+    "plan-table-edits": ("price-only", "Check a price-only approval list"),
+    "compare-edits": ("approved-file-pair", "Check the original and export hashes"),
+}
 
 
 def validate(source, commands, platforms):
@@ -81,6 +85,10 @@ def build(entries, commands):
         evidence = comparisons(task["additional_checks"], task["workflows"])
         if evidence:
             profiles[-1]["comparisons"] = evidence
+        guides = {label(row): task["url"] + "#" + REVIEW_GUIDES[label(row)][0]
+                  for row in task["workflows"] if label(row) in REVIEW_GUIDES}
+        if guides:
+            profiles[-1]["review_guides"] = guides
     return {
         "schema_version": "1", "release": commands["release"],
         "scope": "Match the inputs and exclusions before choosing a CLI. Command and option names "
@@ -104,6 +112,9 @@ def render(items, notes=()):
         link = (f'<p><a href="{escape(record["guide"])}">{escape(record["title"])}</a> · '
                 f'<a href="{escape(record["evidence_url"])}">Comparison data (JSON)</a></p>'
                 if record else "")
+        if label(row) in REVIEW_GUIDES:
+            anchor, title = REVIEW_GUIDES[label(row)]
+            link += f'<p><a href="#{anchor}">{escape(title)}</a></p>'
         parts.append(
             f'<details class="fit"><summary>{escape(row["intent"])}</summary>'
             f'<p><code>{escape(label(row))}</code>{marker}</p>'

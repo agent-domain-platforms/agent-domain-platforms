@@ -330,7 +330,7 @@
         "validated_pdf_repeats_all_four_headers"
       ],
       "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/result.json",
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/publishing/README.md"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/publishing/README.md"
     },
     "weaving": {
       "basis": "static_review_default_installed_driver",
@@ -359,7 +359,7 @@
         "selected_candidate_committed"
       ],
       "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/result.json",
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/weaving/README.md"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/README.md"
     },
     "garment": {
       "basis": "static_review_default_installed_driver",
@@ -385,7 +385,7 @@
         "total_and_waist_attachment_preserved"
       ],
       "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/result.json",
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/garment/README.md"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/garment/README.md"
     },
     "packaging": {
       "basis": "static_review_default_installed_driver",
@@ -411,7 +411,7 @@
         "rejected_candidate_preserved_previous_revision"
       ],
       "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/result.json",
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/packaging/README.md"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/packaging/README.md"
     },
     "stained-glass": {
       "basis": "static_review_default_installed_driver",
@@ -439,7 +439,7 @@
         "zero_gap_and_overlap"
       ],
       "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/result.json",
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/stained-glass/README.md"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/stained-glass/README.md"
     },
     "quilting": {
       "basis": "static_review_default_installed_driver",
@@ -478,7 +478,7 @@
         "wrong_yardage_flagged"
       ],
       "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/result.json",
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/quilting/README.md"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/quilting/README.md"
     },
     "subtitles": {
       "basis": "static_review_default_installed_driver",
@@ -506,7 +506,7 @@
         "zip_verified_and_reread"
       ],
       "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/result.json",
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/subtitles/README.md"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/subtitles/README.md"
     },
     "lighting": {
       "basis": "static_review_default_installed_driver",
@@ -536,7 +536,7 @@
         "verified_handoff"
       ],
       "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/result.json",
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/67249bfd659bb55da6475d0f1894c1325de40b4c/examples/verified/lighting/README.md"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/lighting/README.md"
     }
   }
 }

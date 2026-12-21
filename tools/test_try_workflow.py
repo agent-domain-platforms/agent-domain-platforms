@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -130,6 +131,27 @@ class SummaryTests(unittest.TestCase):
 
 
 class InputMatches(unittest.TestCase):
+    def test_matcher_download_and_example_agree_across_entry_points(self):
+        root = runner.ROOT
+        item = json.loads((root / "site/catalog.json").read_bytes())["input_matcher"]
+        self.assertRegex(item["source_commit"], r"^[a-f0-9]{40}$")
+        prefix = "https://github.com/agent-domain-platforms/agent-domain-platforms/archive/"
+        url = prefix + item["source_commit"] + ".zip"
+        self.assertEqual(item["source_zip"], url)
+        argv = item["example_argv"]
+        self.assertEqual(argv[:6], ["python", "-I", "-S", "-B", "tools/try_workflow.py", "--match-inputs"])
+        matches = runner.match_inputs(argv[6:], runner.platforms())
+        self.assertEqual([(x["domain"], x["missing_extensions"]) for x in matches["candidates"]],
+                         [("subtitles", [])])
+        for path in ("README.md", "docs/discovery.md", "docs/start.ko.md", "site/ko/index.html",
+                     "site/discovery/index.html", "site/llms.txt"):
+            with self.subTest(path=path):
+                text = (root / path).read_text(encoding="utf-8")
+                links = re.findall(re.escape(prefix) + r"[a-f0-9]{40}\.zip", text)
+                self.assertEqual(set(links), {url})
+                if path != "site/llms.txt":
+                    self.assertIn(" ".join(argv), text)
+
     def match(self, *tokens):
         output = io.StringIO()
         with mock.patch.object(sys, "argv", ["try_workflow.py", "--match-inputs", *tokens]), \

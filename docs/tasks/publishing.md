@@ -18,9 +18,13 @@ Keep the original identifiers. The table accepts its own row IDs. The card templ
 3. Check `edits`. An empty list needs no update. Otherwise review the proposed values, including leading zeros. Planning leaves the PDF unchanged.
 4. Apply approved rows with `edit-row`. Start with the plan's base reference, then use each new candidate reference for the next edit. Validate the last candidate, commit with its passing result and export that revision. Check the actual PDF text and page breaks before delivery.
 
+<a id="price-only"></a>
+
 ### How can I allow price changes only?
 
 Check that the operation and base revision match the request and that the base is still current. For a successful plan, inspect the keys in every `edits[i].changes` object. A row count alone cannot tell you what changed.
+
+Before staging, compare the full set of proposed ID and price pairs with the approved changes. Keep both values as strings. For example, `790` differs from `000790` even when both pass the digit check. Stop on missing, extra or duplicate approvals. The caller supplies and checks the approval list.
 
 | Synthetic change for row `001` | Changed cells | Caller decision |
 | --- | ---: | --- |

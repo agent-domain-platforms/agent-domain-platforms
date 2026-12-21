@@ -10,8 +10,8 @@
           "experimental": false,
           "intent": "Find which cells changed between two price lists before updating the A4 catalog.",
           "requires": "Convert both CSVs with id, name, price and spec columns to JSON. Supply the current catalog-table-a4@1 revision and its matching prior snapshot.",
-          "stop_if": "Stop if an ID is duplicated, added, removed or reordered, or if the prior snapshot differs from the current revision.",
-          "inspect": "Check changed_cells and edits. Apply nonempty edits with edit-row, then require validate to return passed true.",
+          "stop_if": "Stop on duplicate, added, missing or reordered IDs or a stale snapshot. For price-only edits, match exact ID and price strings against approvals.",
+          "inspect": "Check changed_cells and each edits[i].changes key. A price-only plan must change only price. Apply approved edits with edit-row, then require validate to pass.",
           "example": "Among three rows, only row 007 changed. Its price went from 002690 to 000790 with the leading zeros preserved."
         },
         {
@@ -35,7 +35,7 @@
           "intent": "Check that my exported weaving draft contains only the threading and treadling edits I approved.",
           "requires": "A supported 4- or 8-shaft WIF 1.1 original and export up to 1 MiB each, plus a JSON list of section, one-based index and final value.",
           "stop_if": "Stop for liftplan or dual encoding, an unreadable file, or edit approvals outside THREADING and TREADLING.",
-          "inspect": "After ok is true, accept only if result.matches is true. If false, locate the difference with result.first_mismatch.",
+          "inspect": "Require ok and result.matches. Check result.original_sha256 and result.exported_sha256 against trusted records. Stop if either hash differs or is missing.",
           "example": "A synthetic four-shaft export with two approved edits and one altered comment byte returned matches false."
         },
         {

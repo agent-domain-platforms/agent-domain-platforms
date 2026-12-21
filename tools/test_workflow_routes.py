@@ -20,6 +20,22 @@ class WorkflowRoutes(unittest.TestCase):
         cls.commands = json.loads((SITE / "commands.json").read_bytes())
         cls.source = json.loads((ROOT / "docs/workflow-routes.json").read_bytes())
 
+    def test_caller_checks_have_direct_links(self):
+        profiles = json.loads((SITE / "workflows.json").read_bytes())["profiles"]
+        for domain, command, terms in [
+            ("publishing", "plan-table-edits", ("edits[i].changes", "price strings", "approvals")),
+            ("weaving", "compare-edits", ("result.matches", "result.original_sha256", "result.exported_sha256")),
+        ]:
+            profile = next(p for p in profiles if p["domain"] == domain)
+            case = next(c for c in profile["workflows"] if c["command"] == command)
+            for term in terms:
+                self.assertIn(term, case["stop_if"] + " " + case["inspect"])
+            page, anchor = profile["review_guides"][command].split("#")
+            self.assertEqual(page, profile["guide"].split("#")[0])
+            html = (SITE / "tasks" / domain / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(html.count(f'id="{anchor}"'), 1)
+            self.assertIn(f'href="#{anchor}"', html)
+
     def test_routes_from_catalog_selection_feed_and_guides(self):
         raw = (SITE / "workflows.json").read_bytes()
         index = json.loads(raw)
