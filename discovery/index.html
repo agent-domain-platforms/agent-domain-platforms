@@ -78,7 +78,7 @@
 </tbody>
 </table>
 <h2 id="match-the-files-you-have">Match the files you have</h2>
-<p>If you know the file types but have no package name, run the following from a trusted checkout. Supply one extension per file in any order. Leave out names, paths and file contents.</p>
+<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">checked source ZIP</a> with Python 3.12. Extract it and run the commands from its root. The matcher is a repository tool, so installing a domain package alone does not provide it. Supply one extension per file in any order. Leave out file names, paths and contents.</p>
 <pre><code class="language-sh">python -I -S -B tools/try_workflow.py --match-inputs srt srt json
 python -I -S -B tools/try_workflow.py --match-inputs mvr csv
 </code></pre>
@@ -96,14 +96,14 @@ python -I -S -B tools/check_commands.py lighting --response lighting.json --requ
 <p>Use <code>--response -</code> for standard input. The checker reads up to 1 MiB of JSON, runs no package code and sends no data. It removes the documented CLI wrapper, sorts object keys and hashes compact UTF-8 JSON with SHA-256. Array order matters. Require <code>match</code> when checking an installation. A match covers the declared interface only. Verify the package source separately and validate the actual input and revision before committing an edit.</p>
 <p>Exit code 0 means <code>reference</code> or <code>match</code>. Code 1 indicates a missing command or a different package, version or capability description. Code 2 indicates an invalid request, an unreadable reference or an invalid response.</p>
 <h2 id="try-a-task-before-adopting-the-cli">Try a task before adopting the CLI</h2>
-<p><strong>Python 3.12, no package install.</strong> Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip">checked source ZIP</a>. From its root, try a subtitle recut offline.</p>
+<p><strong>Python 3.12, no package install.</strong> Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">checked source ZIP</a>. From its root, try a subtitle recut offline.</p>
 <pre><code class="language-sh">python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
 python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 </code></pre>
 <p>This checks four cuts in two tracks, holds six cues for review and exports the reviewed pair using bundled synthetic decisions. To try <code>weaving</code>, <code>quilting</code> (JSON) or <code>lighting</code>, change the domain in both commands and choose a new folder. The local run uses the extracted sources. The published package route below checks the release archive.</p>
 <h3 id="see-the-outputs-or-check-a-published-package">See the outputs or check a published package</h3>
 <p>See <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/README.md">eight examples and their checked outputs</a>. You can inspect the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/subtitles/sample">two subtitle tracks and review report</a> or <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/packaging/sample">compare two checked label PDFs</a> without installing software.</p>
-<p>From the root of the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip">tested source ZIP</a>, use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.</p>
+<p>From the root of the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">tested source ZIP</a>, use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.</p>
 <pre><code class="language-sh">python tools/try_workflow.py subtitles --plan
 python tools/try_workflow.py subtitles --out trial-subtitles
 python tools/try_workflow.py subtitles --verify trial-subtitles
