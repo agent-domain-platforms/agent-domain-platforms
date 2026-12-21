@@ -243,12 +243,12 @@
   "workflow_index": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-    "sha256": "cb15b59c6665baa2f7ef0aa8f927ee58b7598ee4c69c24f6d30c63838e51a8ba"
+    "sha256": "f5af777da11cc4d2ef715468424f92f5d65e8c4326884c4b84aede29eca3d38a"
   },
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "58fc1f579a0af045240c9fd58b928f67c13efca499dd46d0707c1910c2d944cc"
+    "sha256": "5a31465ac9cfea3bc730b080748007087d798283607c6c2d9798e59eae91de7b"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -318,6 +318,10 @@
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/card-overflow/verification.json",
       "sha256": "2bb01275889578f884b8b4ac53a861c14c9f4c4bd1cabbd650691a3c72547cf2"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/comparison.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/csv-to-pdf/comparison.json",
+      "sha256": "2d6382fee799f35298dd3a15b8d4e8f64e72b5c1f02a5c81d69bc033bce345ab"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/replay.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/publishing/csv-to-pdf/replay.json",
@@ -414,6 +418,10 @@
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/preserve-wif/verification.json",
       "sha256": "d6c868e4f602cc8817e68a25083ab96ff871882dfff07f20e04c0d5f4aa08231"
+    },
+    "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/comparison.json": {
+      "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/repeat/comparison.json",
+      "sha256": "ba722c022a8f7b2be6fc59f3ccbea588fde246193bba8b3dfbc5781ab4d04148"
     },
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/eight-shaft-seam.wif": {
       "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/tasks/weaving/repeat/eight-shaft-seam.wif",
@@ -929,6 +937,16 @@
               "pointer": "/package_version",
               "matches_current": true
             }
+          },
+          "comparison": {
+            "command": "plan-table-edits",
+            "title": "Which catalog cells changed between two CSV price lists?",
+            "description": "Compare CSV catalog snapshots before editing an A4 price list. Preserve leading zeros in prices and distinguish unchanged cells from a rejected row order.",
+            "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/#comparison",
+            "input_kind": "synthetic",
+            "package_version": "0.1.0a6",
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/comparison.json",
+            "sha256": "2d6382fee799f35298dd3a15b8d4e8f64e72b5c1f02a5c81d69bc033bce345ab"
           },
           "title": "How do I turn a CSV price list into an A4 PDF catalog with Typst?",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/",
@@ -1457,6 +1475,16 @@
               "pointer": "/package_version",
               "matches_current": true
             }
+          },
+          "comparison": {
+            "command": "compare-edits",
+            "title": "Can a readable WIF export contain an unapproved color change?",
+            "description": "Check an eight-shaft WIF export against an approved treadling edit. Locate a missing edit or an unexpected warp color change by byte, line and column.",
+            "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/#comparison",
+            "input_kind": "synthetic",
+            "package_version": "0.1.0a6",
+            "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/comparison.json",
+            "sha256": "ba722c022a8f7b2be6fc59f3ccbea588fde246193bba8b3dfbc5781ab4d04148"
           },
           "title": "Check long floats across an eight-shaft WIF repeat boundary",
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/repeat/",

@@ -1,0 +1,177 @@
+{
+  "domain": "weaving",
+  "package_version": "0.1.0a6",
+  "basis": "Alpha 10 adp-weaving compare-edits and inspect on the released synthetic eight-shaft WIF, checked independently by parsing assignments and comparing ASCII LF bytes.",
+  "source_fixture": "eight-shaft-twill.wif",
+  "source_sha256": "6f591e50e89dd11f93e9b8eef487d5802e8a6dad9f3d5dcdead2461053439bb6",
+  "source_bytes": 1117,
+  "line_endings": "LF",
+  "allowed_edits": [
+    {
+      "section": "TREADLING",
+      "index": 2,
+      "value": 3
+    }
+  ],
+  "expected_export_sha256": "2250b9b6bfc7175f20c0cd82349ba2004c0b30ea9634f802dcb0aee85da59c32",
+  "coordinates": {
+    "byte_offset_base": 0,
+    "line_base": 1,
+    "byte_column_base": 1,
+    "mismatch_basis": "expected_export"
+  },
+  "cases": [
+    {
+      "case": "approved_only",
+      "file_sha256": "2250b9b6bfc7175f20c0cd82349ba2004c0b30ea9634f802dcb0aee85da59c32",
+      "inspection": {
+        "exit_code": 0,
+        "ok": true,
+        "profile": "preserving-8shaft-v0.1",
+        "supported": true,
+        "treadling_pick_2": 3,
+        "warp_color_end_4": 3
+      },
+      "actual_changes": [
+        {
+          "section": "TREADLING",
+          "index": 2,
+          "before": 2,
+          "after": 3,
+          "byte_offset": 895,
+          "line": 80,
+          "byte_column": 5
+        }
+      ],
+      "comparison": {
+        "exit_code": 0,
+        "ok": true,
+        "matches": true,
+        "first_mismatch": null
+      },
+      "independent_byte_comparison": {
+        "byte_count": 1117,
+        "matches_approved_expected_export": true,
+        "offsets_vs_original": [
+          895
+        ],
+        "offsets_vs_approved_expected_export": [],
+        "first_mismatch": null
+      }
+    },
+    {
+      "case": "missing_approved_edit",
+      "file_sha256": "6f591e50e89dd11f93e9b8eef487d5802e8a6dad9f3d5dcdead2461053439bb6",
+      "inspection": {
+        "exit_code": 0,
+        "ok": true,
+        "profile": "preserving-8shaft-v0.1",
+        "supported": true,
+        "treadling_pick_2": 2,
+        "warp_color_end_4": 3
+      },
+      "actual_changes": [],
+      "comparison": {
+        "exit_code": 0,
+        "ok": true,
+        "matches": false,
+        "first_mismatch": {
+          "byte_column": 5,
+          "byte_offset": 895,
+          "coordinate_basis": "expected_export",
+          "expected_byte": 51,
+          "exported_byte": 50,
+          "line": 80
+        }
+      },
+      "independent_byte_comparison": {
+        "byte_count": 1117,
+        "matches_approved_expected_export": false,
+        "offsets_vs_original": [],
+        "offsets_vs_approved_expected_export": [
+          895
+        ],
+        "first_mismatch": {
+          "byte_offset": 895,
+          "line": 80,
+          "byte_column": 5,
+          "expected_byte": 51,
+          "exported_byte": 50,
+          "coordinate_basis": "expected_export"
+        }
+      }
+    },
+    {
+      "case": "approved_plus_unapproved_warp_color",
+      "file_sha256": "57c9bd1cfca79587172e468c97b56e7d83aa16472f0a46d7735ac49c3f830ab2",
+      "inspection": {
+        "exit_code": 0,
+        "ok": true,
+        "profile": "preserving-8shaft-v0.1",
+        "supported": true,
+        "treadling_pick_2": 3,
+        "warp_color_end_4": 2
+      },
+      "actual_changes": [
+        {
+          "section": "WARP COLORS",
+          "index": 4,
+          "before": 3,
+          "after": 2,
+          "byte_offset": 694,
+          "line": 52,
+          "byte_column": 3
+        },
+        {
+          "section": "TREADLING",
+          "index": 2,
+          "before": 2,
+          "after": 3,
+          "byte_offset": 895,
+          "line": 80,
+          "byte_column": 5
+        }
+      ],
+      "comparison": {
+        "exit_code": 0,
+        "ok": true,
+        "matches": false,
+        "first_mismatch": {
+          "byte_column": 3,
+          "byte_offset": 694,
+          "coordinate_basis": "expected_export",
+          "expected_byte": 51,
+          "exported_byte": 50,
+          "line": 52
+        }
+      },
+      "independent_byte_comparison": {
+        "byte_count": 1117,
+        "matches_approved_expected_export": false,
+        "offsets_vs_original": [
+          694,
+          895
+        ],
+        "offsets_vs_approved_expected_export": [
+          694
+        ],
+        "first_mismatch": {
+          "byte_offset": 694,
+          "line": 52,
+          "byte_column": 3,
+          "expected_byte": 51,
+          "exported_byte": 50,
+          "coordinate_basis": "expected_export"
+        }
+      }
+    }
+  ],
+  "input_preservation": {
+    "original_unchanged": true,
+    "all_case_files_unchanged": true
+  },
+  "limits": [
+    "This tests one synthetic eight-shaft WIF with equal-size single-digit changes.",
+    "A supported readable WIF can still fail an approval comparison. The comparator does not test float policy, physical weaving, loom control, or editor interoperability."
+  ]
+}
