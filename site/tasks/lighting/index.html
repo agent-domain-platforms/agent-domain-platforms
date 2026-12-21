@@ -141,6 +141,13 @@ If it is missing or differs from <code>0.1.0a3</code>, stop and check your envir
 <li>UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping.</li>
 <li>Use another workflow if the task requires a physical transform merge, multipatch fixtures, multi-break fixtures or live console control.</li>
 </ul>
+<h2>Did moving the fixture resolve the overlap?</h2>
+<ol>
+<li>Decide where widths come from. The default field check uses declared CSV footprints. For a mode check, import the MVR with <code>--with-gdtf</code>. Verify that the embedded GDTF resource and selected single-break mode are supported. Resolve missing resources or modes before proceeding.</li>
+<li>Validate the original and revised field CSVs against the same GDTF-checked design revision. Match all fixtures by UUID or explicit mapping. Use the default field profile for both validations.</li>
+<li>Run <code>compare-validations</code> with the two stored validation IDs. Review both resolved and new overlaps. A successful comparison can describe an invalid revised patch. Check the revised validation before committing.</li>
+</ol>
+<p>The separate pymvr example checks fixture identity and location in a saved handoff. To detect an address edit, run <code>verify-csv</code> with the original store and committed revision.</p>
 <h2>Try the example</h2>
 <p>Install <code>agent-domain-lighting 0.1.0a3</code> in a Python 3.11+ virtual environment. Match the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10">release archive</a> digest against <code>SHA256SUMS</code>. Start at the checkout or extracted source distribution root. Use a fresh output directory on a local filesystem with hard-link support.</p>
 <pre><code class="language-sh">cd packages/lighting

@@ -13,11 +13,21 @@ For EDL input, use video-only non-drop 25 fps cuts from one source. Timing diagn
 
 ## Check the inputs
 
-- Two UTF-8 SRT tracks with independent cue numbers and line breaks.
+- Two UTF-8 SRT tracks timed to the same original video. Cue boundaries, numbers and line breaks can differ. Verify the shared timebase yourself before applying the cut list.
 - One or more ordered, non-overlapping deletion intervals in original milliseconds. Each interval includes its start and excludes its end.
 - Use another workflow if you need translation, audio alignment, insertions, speed changes or other subtitle formats.
 
 Use the [alpha 10 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.
+
+## Which cues need a decision?
+
+| What the cut removes | What to do |
+| --- | --- |
+| All of a cue | The cue drops out automatically. |
+| Part of a cue | Review the remaining dialogue and choose keep or drop once for that cue ID. |
+| None of a cue | The timestamp can shift because of an earlier cut. No decision is needed. |
+
+Use the pending cue IDs for each language. Do not copy decisions across tracks by row number. A pending decision blocks commit even if the review command succeeded.
 
 ## Try the example
 

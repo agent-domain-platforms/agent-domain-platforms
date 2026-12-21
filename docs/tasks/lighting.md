@@ -17,6 +17,14 @@ For Patch2PDF input, supply explicit mappings with compatible MVR fixture types 
 - UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping.
 - Use another workflow if the task requires a physical transform merge, multipatch fixtures, multi-break fixtures or live console control.
 
+## Did moving the fixture resolve the overlap?
+
+1. Decide where widths come from. The default field check uses declared CSV footprints. For a mode check, import the MVR with `--with-gdtf`. Verify that the embedded GDTF resource and selected single-break mode are supported. Resolve missing resources or modes before proceeding.
+2. Validate the original and revised field CSVs against the same GDTF-checked design revision. Match all fixtures by UUID or explicit mapping. Use the default field profile for both validations.
+3. Run `compare-validations` with the two stored validation IDs. Review both resolved and new overlaps. A successful comparison can describe an invalid revised patch. Check the revised validation before committing.
+
+The separate pymvr example checks fixture identity and location in a saved handoff. To detect an address edit, run `verify-csv` with the original store and committed revision.
+
 ## Try the example
 
 Install `agent-domain-lighting 0.1.0a3` in a Python 3.11+ virtual environment. Match the [release archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) digest against `SHA256SUMS`. Start at the checkout or extracted source distribution root. Use a fresh output directory on a local filesystem with hard-link support.

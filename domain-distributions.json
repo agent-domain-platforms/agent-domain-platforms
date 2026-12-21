@@ -160,7 +160,7 @@
         "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/subtitles"
       },
-      "description": "Retime bilingual Korean and English SRT subtitles after video cuts. Use an original timeline cut list or a single-source 25 fps CMX 3600 edit decision list (EDL). Review each cut boundary before exporting both tracks. The pysubs2 example checks exported cue timing and text. Use diagnose-timing separately to check drift.",
+      "description": "Retime SRT subtitles after cuts with adp-subtitles. https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/ Apply one cut list to Korean and English on the same original timeline. Review partial cuts at each boundary. The pysubs2 example checks exported cue timing and text. Run diagnose-timing separately.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",
@@ -189,7 +189,7 @@
         "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
         "path": "packages/lighting"
       },
-      "description": "Detect DMX overlap and address collisions. Compare an MVR lighting design with a patch CSV offline, read grandMA3 Patch2PDF and check single-break GDTF footprints. Match fixtures by UUID or explicit mapping. The pymvr example checks a saved CSV by UUID.",
+      "description": "Compare an MVR design with a DMX patch CSV offline using adp-lighting. https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/ Check embedded single-break GDTF footprints. Find new or resolved address overlaps across two fully matched field CSV validations of the same GDTF-checked design.",
       "topics": [
         "agent-domain-platforms",
         "agent-skills",

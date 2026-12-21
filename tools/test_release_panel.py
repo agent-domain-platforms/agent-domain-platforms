@@ -14,6 +14,20 @@ TASKS = json.loads((ROOT / "site/catalog.json").read_bytes())["tasks"]
 
 
 class ReleasePanelTests(unittest.TestCase):
+    def test_topic_descriptions_point_to_the_right_executable_and_task(self):
+        distributions = json.loads((ROOT / "domain-distributions.json").read_bytes())["repositories"]
+        by_domain = {d["domain"]: d for d in distributions}
+        for domain in ("lighting", "subtitles"):
+            with self.subTest(domain=domain):
+                task, = [t for t in TASKS if t["domain"] == domain]
+                summary = by_domain[domain]["description"]
+                self.assertEqual(task["source_distribution"]["description"], summary)
+                self.assertEqual([s for s in summary.split() if s.startswith("https://")], [task["url"]])
+                self.assertIn(task["cli"], summary.split(task["url"])[0].rstrip(". ").split())
+                html = (ROOT / "site" / task["url"].removeprefix(site.BASE) / "index.html").read_text("utf-8")
+                self.assertIn(task["cli"], html)
+                self.assertIn(task["first_check"]["release_install"]["url"], html)
+
     def test_all_starting_pages_link_source_to_one_current_archive(self):
         for task in TASKS:
             card = task["first_check"]
