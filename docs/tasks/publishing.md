@@ -18,6 +18,17 @@ Keep the original identifiers. The table accepts its own row IDs. The card templ
 3. Check `edits`. An empty list needs no update. Otherwise review the proposed values, including leading zeros. Planning leaves the PDF unchanged.
 4. Apply approved rows with `edit-row`. Start with the plan's base reference, then use each new candidate reference for the next edit. Validate the last candidate, commit with its passing result and export that revision. Check the actual PDF text and page breaks before delivery.
 
+### How can I allow price changes only?
+
+Check that the operation and base revision match the request and that the base is still current. For a successful plan, inspect the keys in every `edits[i].changes` object. A row count alone cannot tell you what changed.
+
+| Synthetic change for row `001` | Changed cells | Caller decision |
+| --- | ---: | --- |
+| `{"price":"000995"}` | 1 | Check the new price against the approved list before staging. |
+| `{"price":"000995","spec":"275 ml"}` | 2 | Stop before staging. The same row also has a new specification. |
+
+For this policy, require unique row IDs, exactly one `price` key per change, and a price string of 1–12 ASCII digits. Check that `changed_cells` equals the number of proposed rows. Reject the whole plan on a mixed edit or an error. With zero cells and an empty list, leave the edition alone. This check covers proposed edits. The rendered PDF still needs its own validation.
+
 ## Workflows in 0.1.0a6
 
 - Plan cell edits from two CSV price lists with matching row IDs and order.

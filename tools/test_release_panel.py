@@ -14,6 +14,24 @@ TASKS = json.loads((ROOT / "site/catalog.json").read_bytes())["tasks"]
 
 
 class ReleasePanelTests(unittest.TestCase):
+    def test_search_previews_identify_the_release_without_opening_the_page(self):
+        for task in TASKS:
+            with self.subTest(domain=task["domain"]):
+                path = task["url"].removeprefix(site.BASE)
+                html = (ROOT / "site" / path / "index.html").read_text("utf-8")
+                title = unescape(html.split("<title>", 1)[1].split("</title>", 1)[0])
+                summary = unescape(html.split('<meta name="description" content="', 1)[1].split('"', 1)[0])
+                app = json.loads(html.split('type="application/ld+json">', 1)[1].split("</script>", 1)[0])
+                alias = task["source_distribution"]["url"].rsplit("/", 1)[1]
+                identity = f"{alias} {task['first_check']['version']}"
+                self.assertTrue(title.startswith(identity + " | "))
+                self.assertIn(task["title"], title)
+                self.assertTrue(summary.startswith(identity + " "))
+                self.assertIn(task["cli"], summary.split(". ", 1)[0])
+                self.assertEqual(summary, app["description"])
+                self.assertEqual(app["softwareVersion"], task["version"])
+                self.assertEqual(app["name"], task["name"])
+
     def test_topic_descriptions_point_to_the_right_executable_and_task(self):
         distributions = json.loads((ROOT / "domain-distributions.json").read_bytes())["repositories"]
         by_domain = {d["domain"]: d for d in distributions}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edit four- or eight-shaft WIF drafts and search for shorter floats | weaving-wif | Agent Domain Platforms</title>
-<meta name="description" content="Experimental alpha. Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.">
+<title>weaving-wif 0.1.0a6 | Edit four- or eight-shaft WIF drafts and search for shorter floats</title>
+<meta name="description" content="weaving-wif 0.1.0a6 is an experimental CLI (adp-weaving). Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.">
 <link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/">
 <link rel="stylesheet" href="../../site.css">
 <script type="application/ld+json">
@@ -13,7 +13,7 @@
   "@type": "SoftwareApplication",
   "name": "agent-domain-weaving",
   "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
-  "description": "Experimental alpha. Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.",
+  "description": "weaving-wif 0.1.0a6 is an experimental CLI (adp-weaving). Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.",
   "softwareVersion": "0.1.0a6",
   "applicationCategory": "DeveloperApplication",
   "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
@@ -152,6 +152,9 @@ If it is missing or differs from <code>0.1.0a6</code>, stop and check your envir
 </tbody>
 </table>
 <p>The byte offset starts at zero. Line numbers and byte columns start at one. A byte match alone says nothing about whether a float crosses a repeat boundary.</p>
+<h3>Can the same drawdown hide a file change?</h3>
+<p>Yes. In a separate four-shaft test, we used a CRLF copy of the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/weaving/examples/repeat-boundary.wif">repeat-boundary draft</a> and approved only pick 2 on treadle 4. The export with the original line endings matched. Converting its 74 line endings to LF kept the parsed draft unchanged, but the comparison failed at byte 82 (line 1, byte column 83). The expected byte was 13 and the file contained 10.</p>
+<p>If preserving the original file matters, compare the bytes before opening and saving in a text editor. An ordinary Git diff detected this change in the test. A text comparison with <code>--ignore-cr-at-eol</code> hid it. Keep the original and recreate the export with its original line endings.</p>
 <h2>Workflows in 0.1.0a6</h2>
 <ul>
 <li>Compare a source WIF with an export and an explicit list of intended edits.</li>

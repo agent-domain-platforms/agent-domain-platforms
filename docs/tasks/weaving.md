@@ -14,6 +14,12 @@ Use [`compare-edits`](../../packages/weaving/README.md#compare-an-export-with-ap
 
 The byte offset starts at zero. Line numbers and byte columns start at one. A byte match alone says nothing about whether a float crosses a repeat boundary.
 
+### Can the same drawdown hide a file change?
+
+Yes. In a separate four-shaft test, we used a CRLF copy of the [repeat-boundary draft](../../packages/weaving/examples/repeat-boundary.wif) and approved only pick 2 on treadle 4. The export with the original line endings matched. Converting its 74 line endings to LF kept the parsed draft unchanged, but the comparison failed at byte 82 (line 1, byte column 83). The expected byte was 13 and the file contained 10.
+
+If preserving the original file matters, compare the bytes before opening and saving in a text editor. An ordinary Git diff detected this change in the test. A text comparison with `--ignore-cr-at-eol` hid it. Keep the original and recreate the export with its original line endings.
+
 ## Workflows in 0.1.0a6
 
 - Compare a source WIF with an export and an explicit list of intended edits.

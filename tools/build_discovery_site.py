@@ -522,12 +522,17 @@ def write_task(platform, skill_ref, routes, scope):
         first_checks.render(intake), body,
     )))
     skill = skill_data(domain, skill_ref) if domain in SKILLS else None
+    distribution = platform["source_distribution"]
+    alias = distribution_name(platform)
+    # A search preview may show just a title or just a description.
+    listing = f"{alias} {platform['version']}"
+    summary = f"{listing} is an experimental CLI ({platform['cli']}). {platform['intent']}"
     app = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": platform["name"],
         "url": url,
-        "description": f"Experimental alpha. {platform['intent']}",
+        "description": summary,
         "softwareVersion": platform["version"],
         "applicationCategory": "DeveloperApplication",
         "downloadUrl": platform["release_assets"][0]["url"],
@@ -536,8 +541,6 @@ def write_task(platform, skill_ref, routes, scope):
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
     }
-    distribution = platform["source_distribution"]
-    alias = distribution_name(platform)
     app["alternateName"] = list(dict.fromkeys((alias, platform["cli"])))
     source_section = (
         '<section><h2>Domain source repository</h2>'
@@ -577,7 +580,7 @@ def write_task(platform, skill_ref, routes, scope):
         'Use a synthetic example and omit private data. Agents need user permission before posting.</p>'
     )
     content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
-    write(f"tasks/{domain}/index.html", page(f"{title} | {alias} | {NAME}", app["description"], url, content, "../../", app))
+    write(f"tasks/{domain}/index.html", page(f"{listing} | {title}", summary, url, content, "../../", app))
     return {**entry, "worked_example": example,
             "first_check": intake, "additional_checks": notes, "workflows": routes,
             "repository_guide": github_file(f"docs/tasks/{domain}.md")}

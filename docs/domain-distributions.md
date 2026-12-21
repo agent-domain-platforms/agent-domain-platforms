@@ -46,6 +46,8 @@ CI validates the project and organization sites and checks that the pinned domai
 
 ## Web navigation and crawling
 
+When a search result shows a repository name, use the [task index](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json) to find the current guide. Each task page title starts with the repository name and current package version. Its description repeats both alongside the CLI. The release panel lists the installable package name, which can differ from the repository name. Match the package version and archive digest before running a command. A result pointing to an older commit describes that snapshot.
+
 The publishing, weaving, subtitle and lighting repository descriptions include the executable name and a direct link to the task guide. A reader who starts at a topic listing can use that guide to find the input profile and verified release archive even if the repository preview is unavailable. When updating a description, keep the GitHub About field and `domain-distributions.json` in sync. Check the published guide URL and CLI against the catalog. A visible description alone does not establish that anyone opened the guide or ran the package.
 
 The [organization site generator](../tools/build_organization_site.py) produces the landing page for `agent-domain-platforms.github.io`, a root sitemap and root `robots.txt` pointing to both sitemaps. The previous root `robots.txt` returned 404, which did not disallow crawling. Adding sitemap declarations improves the crawl entry path; it does not establish that an engine indexed or ranked the pages.
