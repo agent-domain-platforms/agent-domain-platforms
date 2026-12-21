@@ -127,6 +127,31 @@ If it is missing or differs from <code>0.1.0a6</code>, stop and check your envir
 <p><strong>Read the result.</strong> Check result.profile after inspect and stop on error.code. Replace IMPORT_REF with import result.ref. Read verify result.data.passed even when ok is true. In result.data.violations, warp thread/start is end/pick and weft is pick/end, both zero-based. Read side and length in crossings. wraps crosses a repeat edge and unbound marks a float without a break.</p>
 </details></section>
 <p>Use <code>adp-weaving</code> to change a warp end’s shaft assignment or edit the treadling, derive a drawdown, and check float lengths across repeat boundaries before saving a new weaving draft. Export preserves comments, color metadata, line endings, and other accepted bytes outside the edited numeric tokens.</p>
+<h2>Did the export change anything else?</h2>
+<p>Use <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/weaving/README.md#compare-an-export-with-approved-edits"><code>compare-edits</code></a> on the original WIF and a separate export. Supply the approved final assignments in <code>--allowed-edits</code>. For example, if pick 2 must use treadle 3 and nothing else may change, pass <code>[{"section":"TREADLING","index":2,"value":3}]</code>. An empty array requires identical bytes.</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok: false</code></td>
+<td>Check the source, the rules and file access. There is no comparison verdict.</td>
+</tr>
+<tr>
+<td><code>ok: true</code> and <code>result.matches: false</code></td>
+<td>Stop. Inspect <code>first_mismatch</code> for a missing edit or an unexpected change, such as an altered color. Keep both files and correct the export from the approved source.</td>
+</tr>
+<tr>
+<td><code>ok: true</code> and <code>result.matches: true</code></td>
+<td>Match the reported file hashes to the import and export records. Check the drawdown and use <code>verify</code> separately for the required float limits.</td>
+</tr>
+</tbody>
+</table>
+<p>The byte offset starts at zero. Line numbers and byte columns start at one. A byte match alone says nothing about whether a float crosses a repeat boundary.</p>
 <h2>Workflows in 0.1.0a6</h2>
 <ul>
 <li>Compare a source WIF with an export and an explicit list of intended edits.</li>

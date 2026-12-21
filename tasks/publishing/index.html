@@ -135,6 +135,13 @@ If it is missing or differs from <code>0.1.0a6</code>, stop and check your envir
 </tbody>
 </table>
 <p>Keep the original identifiers. The table accepts its own row IDs. The card template prints the two fixed SKU values, so substituting them can change the published content.</p>
+<h2>What changed between two price lists?</h2>
+<ol>
+<li>Start from the original UTF-8 CSV files with 1–100 rows each. Keep IDs and digit-only prices as strings. If a spreadsheet has already turned <code>001</code> into <code>1</code>, recover the source value before comparing. Use <code>csv_to_init.py</code> to convert each file to a separate JSON request. Use the previous request to initialize the table or check that its data matches the current revision.</li>
+<li>Follow the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/packages/publishing/README.md#plan-edits-from-two-csv-snapshots">two-snapshot example</a> to run <code>plan-table-edits</code>. Pass the two <code>data</code> objects and the current head revision. Keep the same unique IDs in the same order. Stop on <code>ROW_ORDER_CHANGED</code> and reconcile the order with the source owner. A corrected request needs a fresh operation ID.</li>
+<li>Check <code>edits</code>. An empty list needs no update. Otherwise review the proposed values, including leading zeros. Planning leaves the PDF unchanged.</li>
+<li>Apply approved rows with <code>edit-row</code>. Start with the plan's base reference, then use each new candidate reference for the next edit. Validate the last candidate, commit with its passing result and export that revision. Check the actual PDF text and page breaks before delivery.</li>
+</ol>
 <h2>Workflows in 0.1.0a6</h2>
 <ul>
 <li>Plan cell edits from two CSV price lists with matching row IDs and order.</li>

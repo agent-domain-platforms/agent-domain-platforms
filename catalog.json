@@ -681,7 +681,7 @@
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
           "path": "packages/publishing"
         },
-        "description": "Generate a Typst PDF catalog with a fixed four-column A4 table or two product cards. Check text overflow and approved images. The CSV example keeps leading zeros in product IDs and prices and tracks rows across page breaks.",
+        "description": "Build a Typst PDF catalog with adp-publishing. https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/ Convert two CSV price lists to JSON. Plan changes for the same row IDs in the same order. Apply approved edits to the four-column A4 table. Validate, commit and export the PDF.",
         "topics": [
           "pdf",
           "pdf-generation",
@@ -1143,7 +1143,7 @@
           "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
           "path": "packages/weaving"
         },
-        "description": "Edit threading and treadling in four- or eight-shaft WIF weaving drafts. Preserve metadata and colors, inspect the drawdown, and check for long floats across a repeat boundary. Use the Python CLI to search for treadling changes within a float limit.",
+        "description": "Check supported WIF 1.1 weaving drafts with adp-weaving. https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/ Derive the drawdown and verify floats across repeats on four or eight shafts. Compare an export with the original and approved threading or treadling edits to check every other byte.",
         "topics": [
           "weaving",
           "wif",
