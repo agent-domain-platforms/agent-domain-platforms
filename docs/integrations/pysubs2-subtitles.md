@@ -29,4 +29,6 @@ The [package walkthrough](../../packages/subtitles/README.md) drops the final En
 | Korean | 1, 3, 4, 6 | 5,800–6,650 |
 | English | 1, 3, 5, 7 | 5,800–6,350 |
 
+The [Alpha 10 result](srt-recut-result.json) pairs each source cue with its output number and times. Korean cue 6 and English cue 7 both become cue 4 in their respective exports. The source numbers in this sample match the order of the blocks. Check the numbering before applying a position-based lookup to other files.
+
 A successful run reports `"verified": true`, six reviewed boundaries and four cues per language. This maintainer check uses synthetic UTF-8 SRT tracks and pysubs2 1.9.1. The reader is optional. The check covers text and timing only. Audio, rendering, translation quality and editorial decisions need separate review.

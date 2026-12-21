@@ -129,6 +129,64 @@ class SummaryTests(unittest.TestCase):
         self.assertFalse(json.loads(error.getvalue())["ok"])
 
 
+class InputMatches(unittest.TestCase):
+    def match(self, *tokens):
+        output = io.StringIO()
+        with mock.patch.object(sys, "argv", ["try_workflow.py", "--match-inputs", *tokens]), \
+                mock.patch.object(runner, "execute", side_effect=AssertionError), \
+                mock.patch.object(runner, "urlopen", side_effect=AssertionError), \
+                contextlib.redirect_stdout(output):
+            self.assertEqual(runner.main(), 0)
+        result = json.loads(output.getvalue())
+        self.assertFalse(result["user_files_read"])
+        self.assertIsNone(result["selected"])
+        return {c["domain"]: c["missing_extensions"] for c in result["candidates"]}
+
+    def test_counts_and_order_do_not_hide_missing_tracks_or_extra_files(self):
+        self.assertEqual(self.match("JSON", ".SRT", "srt"), {"subtitles": []})
+        self.assertEqual(self.match("srt", "json"), {"subtitles": ["srt"]})
+        self.assertEqual(self.match("srt", "srt", "srt"), {})
+        self.assertEqual(self.match("mvr", "csv"), {"lighting": ["json"]})
+        self.assertEqual(self.match("wif", "txt"), {})
+
+    def test_optional_files_and_ambiguous_inputs(self):
+        self.assertEqual(self.match("pdf"), {"stained-glass": [], "quilting": ["json"]})
+        self.assertEqual(self.match("pdf", "json"), {"quilting": []})
+        self.assertEqual(self.match(".wif"), {"weaving": []})
+        matches = self.match("json")
+        self.assertEqual({k for k, v in matches.items() if not v},
+                         {"publishing", "garment", "quilting"})
+        self.assertEqual(matches["packaging"], ["svg"])
+
+    def test_every_sample_uses_its_target_files(self):
+        catalog = json.loads((runner.ROOT / "site/catalog.json").read_bytes())
+        for task in catalog["tasks"]:
+            files = task["first_check"]["sample_inputs"]["files"]
+            tokens = [Path(f["target"]).suffix for f in files if f["required"]]
+            self.assertEqual(self.match(*tokens)[task["domain"]], [])
+
+    def test_rejects_paths_missing_domain_and_conflicting_actions(self):
+        for args in (["--match-inputs", "draft.wif"], ["--match-inputs", "folder/x.srt"],
+                     ["weaving", "--match-inputs", "wif"], ["--match-inputs", "wif", "--out", "run"],
+                     ["--plan"], ["--match-inputs"]):
+            with mock.patch.object(sys, "argv", ["try_workflow.py", *args]), \
+                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+                runner.main()
+            self.assertEqual(error.exception.code, 2)
+
+    def test_stale_or_edited_data_stops_matching(self):
+        catalog = runner.platforms()
+        catalog["weaving"]["version"] = "stale"
+        with self.assertRaises(runner.ExampleError):
+            runner.match_inputs(["wif"], catalog)
+        original = Path.read_bytes
+        for target in ["selection.json", "first-check.json"]:
+            def read_changed(path):
+                return original(path) + (b" " if path.name == target else b"")
+            with mock.patch.object(Path, "read_bytes", read_changed), self.assertRaises(runner.ExampleError):
+                runner.match_inputs(["wif"], runner.platforms())
+
+
 class TrialTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

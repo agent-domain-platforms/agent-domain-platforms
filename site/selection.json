@@ -1,7 +1,7 @@
 {
 "schema_version":"1",
 "status":"experimental-alpha",
-"scope":"One use case per package. Check the full guide for other profiles. The first check covers setup and may use a different sample. Each pointer refers only to its linked synthetic evidence file. Replays may cover another case. Compare their versions with the package version. An integration runs the package CLI (package_workflow) or reads existing files (sample_readback). Review the optional Skill before using it. Validate your own candidate separately before committing.",
+"scope":"One use case per package. Check the full guide for other profiles. The first check covers setup and may use a different sample. Extensions count files in that sample only. Repeats mean multiple files. Check the input requirements before choosing. Each pointer refers only to its linked synthetic evidence file. Replays may cover another case. Compare their versions with the package version. An integration runs the package CLI (package_workflow) or reads existing files (sample_readback). Review the optional Skill before using it. Validate your own candidate separately before committing.",
 "profiles":[
 {
 "domain":"publishing",
@@ -19,7 +19,10 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
-"sha256":"8073920a1a164944f0b6efb4236454ae0d57e9b172548c09e21ce8601d97b652"
+"sha256":"8073920a1a164944f0b6efb4236454ae0d57e9b172548c09e21ce8601d97b652",
+"required_extensions":[
+"json"
+]
 },
 "replays":[
 {
@@ -64,7 +67,10 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
-"sha256":"746213597991bd0d50d6da61e57676b258fe186e760170de118a8464e69d2568"
+"sha256":"746213597991bd0d50d6da61e57676b258fe186e760170de118a8464e69d2568",
+"required_extensions":[
+"wif"
+]
 },
 "replays":[
 {
@@ -109,7 +115,10 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json",
-"sha256":"f65a5de338207ebdf7d5862b286ab56557c5c52baef8775e9d151d202bf53299"
+"sha256":"f65a5de338207ebdf7d5862b286ab56557c5c52baef8775e9d151d202bf53299",
+"required_extensions":[
+"json"
+]
 },
 "replays":[
 {
@@ -154,7 +163,11 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/first-check.json",
-"sha256":"4e5fd74c8490628ac6186b9182ce3021fff0aa05caf6c0fb40cd68e0eff15247"
+"sha256":"4e5fd74c8490628ac6186b9182ce3021fff0aa05caf6c0fb40cd68e0eff15247",
+"required_extensions":[
+"json",
+"svg"
+]
 },
 "replays":[
 {
@@ -199,7 +212,10 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/first-check.json",
-"sha256":"be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e"
+"sha256":"be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e",
+"required_extensions":[
+"pdf"
+]
 },
 "replays":[
 {
@@ -244,7 +260,13 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
-"sha256":"f41c5f069552aaac28649b0380ba430131953194186bbba0410aa31372e28798"
+"sha256":"f41c5f069552aaac28649b0380ba430131953194186bbba0410aa31372e28798",
+"required_extensions":[
+"json"
+],
+"optional_extensions":[
+"pdf"
+]
 },
 "replays":[
 {
@@ -289,7 +311,12 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
-"sha256":"0f7094166c5896846fa310349915fbeb39dca88a9f5e5ca8cc8c1ca84cb2faa3"
+"sha256":"0f7094166c5896846fa310349915fbeb39dca88a9f5e5ca8cc8c1ca84cb2faa3",
+"required_extensions":[
+"json",
+"srt",
+"srt"
+]
 },
 "replays":[
 {
@@ -334,7 +361,12 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
-"sha256":"2771e10fe2687fe857406d2f5841ade13446acafeaa9831b9eadaac462db398e"
+"sha256":"2771e10fe2687fe857406d2f5841ade13446acafeaa9831b9eadaac462db398e",
+"required_extensions":[
+"csv",
+"json",
+"mvr"
+]
 },
 "replays":[
 {

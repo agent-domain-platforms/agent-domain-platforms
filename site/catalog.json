@@ -248,7 +248,7 @@
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "5a31465ac9cfea3bc730b080748007087d798283607c6c2d9798e59eae91de7b"
+    "sha256": "fd29d40f51724826f7bc77b9a425993fd59d26e4bb4de64bf11c85bc6acdfcf1"
   },
   "data_copies": {
     "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/first-check.json": {
@@ -3699,7 +3699,19 @@
           "example": "At a 500 ms threshold, the review flagged English cue 2 at 100 ms and skipped Korean cue 3 at exactly 500 ms."
         }
       ],
-      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/subtitles.md"
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/subtitles.md",
+      "related_workflow_result": {
+        "title": "Bilingual SRT readback with both final cues kept",
+        "scope": "Text and millisecond timing after four cuts with both final captions retained.",
+        "input_kind": "synthetic",
+        "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pysubs2-subtitles/srt-recut-result.json",
+        "sha256": "497d779b6db34bccd4932ad7c8f27512314b75975afac9c02689915c00911b2c",
+        "evidence_version": {
+          "recorded": "0.1.0a4",
+          "pointer": "/package_version",
+          "matches_current": true
+        }
+      }
     },
     {
       "domain": "lighting",

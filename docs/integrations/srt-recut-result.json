@@ -1,0 +1,157 @@
+{
+  "package": "agent-domain-subtitles",
+  "synthetic": true,
+  "scope": "Text and millisecond timing after four cuts with both final captions retained.",
+  "wheel_sha256": "065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39",
+  "script_sha256": "9291442733cb619f5dca01fc1bc34aa048bee2b7d8fcd1e42d0587a1feb25886",
+  "domain": "subtitles",
+  "package_version": "0.1.0a4",
+  "reader": "pysubs2 1.9.1",
+  "basis": "Ran the unchanged Alpha 10 integration check once with a fresh local workspace and Python assertions enabled, keeping the final cue in each language.",
+  "observations": {
+    "synthetic": true,
+    "reviewed_boundary_count": 6,
+    "verified": true,
+    "output_cue_counts": {
+      "ko": 4,
+      "en": 4
+    },
+    "unresolved_commit_error": "UNRESOLVED_BOUNDARIES",
+    "tracks": {
+      "ko": {
+        "source_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "source_first_start_ms": 1000,
+        "source_last_end_ms": 10000,
+        "output_first_start_ms": 1000,
+        "output_last_end_ms": 6650,
+        "emitted_cues": [
+          {
+            "source_number": 1,
+            "output_number": 1,
+            "source_ms": [
+              1000,
+              2000
+            ],
+            "output_ms": [
+              1000,
+              2000
+            ]
+          },
+          {
+            "source_number": 3,
+            "output_number": 2,
+            "source_ms": [
+              2800,
+              3500
+            ],
+            "output_ms": [
+              2000,
+              2500
+            ]
+          },
+          {
+            "source_number": 4,
+            "output_number": 3,
+            "source_ms": [
+              3550,
+              4100
+            ],
+            "output_ms": [
+              2550,
+              3100
+            ]
+          },
+          {
+            "source_number": 6,
+            "output_number": 4,
+            "source_ms": [
+              9000,
+              10000
+            ],
+            "output_ms": [
+              5800,
+              6650
+            ]
+          }
+        ]
+      },
+      "en": {
+        "source_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "source_first_start_ms": 900,
+        "source_last_end_ms": 9700,
+        "output_first_start_ms": 900,
+        "output_last_end_ms": 6350,
+        "emitted_cues": [
+          {
+            "source_number": 1,
+            "output_number": 1,
+            "source_ms": [
+              900,
+              1900
+            ],
+            "output_ms": [
+              900,
+              1900
+            ]
+          },
+          {
+            "source_number": 3,
+            "output_number": 2,
+            "source_ms": [
+              3000,
+              4600
+            ],
+            "output_ms": [
+              2000,
+              3600
+            ]
+          },
+          {
+            "source_number": 5,
+            "output_number": 3,
+            "source_ms": [
+              6200,
+              8100
+            ],
+            "output_ms": [
+              4000,
+              5800
+            ]
+          },
+          {
+            "source_number": 7,
+            "output_number": 4,
+            "source_ms": [
+              9000,
+              9700
+            ],
+            "output_ms": [
+              5800,
+              6350
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Fixed synthetic UTF-8 SRT fixtures. Input header numbers match one-based block positions.",
+    "Readback checks source text and millisecond intervals. Audio, rendering, translation and editorial choices are outside this run.",
+    "The unchanged recipe uses a position-based source lookup. The separate local cross-check joined exported rows to source SRT header numbers on these same fixtures."
+  ]
+}

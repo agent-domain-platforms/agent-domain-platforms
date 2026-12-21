@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from contextlib import contextmanager
 import hashlib
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import shutil
 import subprocess
@@ -67,6 +69,49 @@ def resolve_domain(identifier, index):
     except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError, RecursionError):
         pass
     raise argparse.ArgumentTypeError("Unknown, ambiguous or stale identifier. Check site/commands.json.")
+
+
+def input_extension(token):
+    if not re.fullmatch(r"[.]?[a-zA-Z0-9]+", token):
+        raise argparse.ArgumentTypeError("Pass one extension per file, without names or paths.")
+    return token.removeprefix(".").lower()
+
+
+def match_inputs(extensions, index):
+    """Compare suffix counts with bundled first checks. Do not open user files."""
+    site = ROOT / "site"
+    raw = (site / "selection.json").read_bytes()
+    catalog = json.loads((site / "catalog.json").read_bytes())
+    require(hashlib.sha256(raw).hexdigest() == catalog["selection"]["sha256"],
+            "The selection index differs from the catalog.")
+    profiles = json.loads(raw)["profiles"]
+    require(Counter(p["domain"] for p in profiles) == Counter(index.keys()),
+            "The selection index must cover each domain in this checkout once.")
+    supplied = Counter(extensions)
+    candidates = []
+    for profile in profiles:
+        domain = profile["domain"]
+        item = index[domain]
+        require(profile["version"] == item["version"] and profile["package"] == item["name"],
+                "The selection index does not match this checkout.")
+        first = profile["first_check"]
+        required = Counter(first["required_extensions"])
+        available = required + Counter(first.get("optional_extensions", []))
+        if supplied - available:
+            continue
+        payload = (site / "tasks" / domain / "first-check.json").read_bytes()
+        require(hashlib.sha256(payload).hexdigest() == first["sha256"],
+                "First-check content differs from the selection index.")
+        check = json.loads(payload)
+        candidates.append({
+            "domain": domain, "version": item["version"], "task": check["task"],
+            "missing_extensions": sorted((required - supplied).elements()),
+            "inputs": check["inputs"], "limit": check["limit"], "first_check": first["url"],
+        })
+    candidates.sort(key=lambda c: (len(c["missing_extensions"]), c["domain"]))
+    return {"scope": "Bundled first checks only. Compare each task and its limits. "
+                     "A suffix match alone cannot establish compatibility.",
+            "user_files_read": False, "selected": None, "candidates": candidates}
 
 
 def example_scope(item):
@@ -278,9 +323,11 @@ def main():
             stream.reconfigure(encoding="utf-8")
     index = platforms()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("domain", type=lambda name: resolve_domain(name, index),
+    parser.add_argument("domain", nargs="?", type=lambda name: resolve_domain(name, index),
                         help="Exact domain, repository, package, CLI or Skill from site/commands.json")
     action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--match-inputs", nargs="+", type=input_extension, metavar="EXT",
+                        help="List first checks by file extensions, e.g. srt srt json. Omit the domain.")
     action.add_argument("--plan", action="store_true", help="Print the task, input limits and setup without installing")
     action.add_argument("--out", type=Path, help="Run the example and create this new directory")
     action.add_argument("--verify", type=Path, help="Recheck saved artifacts without installing or rerunning")
@@ -295,8 +342,19 @@ def main():
         parser.error("--cli, --checkout and --archive-dir require --out")
     if args.checkout and args.domain not in CHECKOUT_DOMAINS:
         parser.error("--checkout supports weaving, quilting (JSON), subtitles and lighting")
-    item = index[args.domain]
+    if args.match_inputs and args.domain:
+        parser.error("Omit the domain with --match-inputs")
+    if not args.match_inputs and not args.domain:
+        parser.error("This action requires a domain")
     try:
+        if args.match_inputs:
+            try:
+                matches = match_inputs(args.match_inputs, index)
+            except (KeyError, TypeError, RecursionError) as error:
+                raise ExampleError("Invalid local selection data. Check this checkout.") from error
+            print(dump(matches))
+            return 0
+        item = index[args.domain]
         if args.plan:
             result = plan(item)
         elif args.verify:

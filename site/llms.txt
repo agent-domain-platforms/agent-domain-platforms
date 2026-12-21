@@ -3,6 +3,7 @@
 > Task guides for open-source experimental alpha command-line tools.
 
 [Compare eight input profiles and stop conditions](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json) · [GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json). See each task guide for other profiles.
+[Match sample inputs by extension](https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/#match-the-files-you-have) using first_check.required_extensions and optional_extensions. Count repeated files.
 
 [Choose a workflow by task, input and stop conditions](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) · [GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json)
 [Workflow feed with package versions and synthetic results](https://agent-domain-platforms.github.io/agent-domain-platforms/feed.json)

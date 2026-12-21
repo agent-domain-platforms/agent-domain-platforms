@@ -20,6 +20,16 @@ This is an experimental alpha. The **platform architecture is broader than the f
 
 [한국어로 입력 조건과 실행 방법 보기](https://agent-domain-platforms.github.io/agent-domain-platforms/ko/)
 
+## Find a task by file extension
+
+From this checkout, list candidate checks for two subtitle tracks and a cut list. Pass one extension per file. The command reads the local indexes without opening your files or installing a package.
+
+```sh
+python -I -S -B tools/try_workflow.py --match-inputs srt srt json
+```
+
+Check the task, input requirements and limitations before choosing. [How partial and ambiguous matches work](docs/discovery.md#match-the-files-you-have)
+
 ## Try a task before adopting the CLI
 
 **Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b.zip). From its root, apply a [video cut list to Korean and English SRT subtitles](examples/decisions/subtitles/README.md) offline.

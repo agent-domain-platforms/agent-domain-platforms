@@ -663,6 +663,7 @@ def write_integrations(entries):
         "weaving": ("wif-exchange-result.json", "Four-shaft WIF exchange and lost metadata"),
         "garment": ("sandy-height-result.json", "Waistband height comparison"),
         "packaging": ("label-command-results.json", "Font size and shared EAN-13 checks"),
+        "subtitles": ("srt-recut-result.json", "Bilingual SRT readback with both final cues kept"),
     }
     for domain, (slug, label) in INTEGRATIONS.items():
         title, body = render_guide(Path(f"docs/integrations/{slug}.md"))
@@ -896,6 +897,8 @@ def write_indexes(index, entries, integrations):
         "",
         f"[Compare eight input profiles and stop conditions]({BASE}selection.json) · "
         f"[GitHub copy]({RAW_SITE}selection.json). See each task guide for other profiles.",
+        f"[Match sample inputs by extension]({BASE}discovery/#match-the-files-you-have) "
+        "using first_check.required_extensions and optional_extensions. Count repeated files.",
         "",
         f"[Choose a workflow by task, input and stop conditions]({BASE}workflows.json) · "
         f"[GitHub copy]({RAW_SITE}workflows.json)",

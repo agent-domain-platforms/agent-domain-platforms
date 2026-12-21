@@ -27,6 +27,21 @@ If a task page is unavailable, open the [GitHub catalog](https://raw.githubuserc
 | Recut translated subtitles and flag boundary cues | [Subtitles](tasks/subtitles.md) | Korean and English SRT tracks and one or more source-clock deletions |
 | Reconcile a lighting plot and a field patch | [Lighting](tasks/lighting.md) | Limited MVR 1.6, patch CSV and optional explicit mapping |
 
+## Match the files you have
+
+If you know the file types but have no package name, run the following from a trusted checkout. Supply one extension per file in any order. Leave out names, paths and file contents.
+
+```sh
+python -I -S -B tools/try_workflow.py --match-inputs srt srt json
+python -I -S -B tools/try_workflow.py --match-inputs mvr csv
+```
+
+The first command finds the bilingual subtitle example. Confirm that the two UTF-8 SRT tracks use the original video clock and the JSON describes cuts on that clock. The second returns `json` in `missing_extensions` because the sample CSV has a row without a fixture UUID and needs an explicit map. Other lighting inputs may already have matching UUIDs.
+
+The command checks the local index and matching guide digests. It never opens user files, installs a package or chooses a tool. With only `json`, several examples match. Read the returned tasks and limits. An empty candidate list means none of the eight introductory examples accommodates all supplied suffixes, including repeated files. The [full workflow index](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) covers additional operations.
+
+For a remote lookup, read each profile's `first_check.required_extensions` and optional `first_check.optional_extensions` in the [selection index](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json). Compare counts and follow `first_check.url` for the actual input contract. A match alone does not validate file contents.
+
 ## Check commands before chaining edits
 
 Use the [release command index](https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json) to check every step before opening a project. A development build can report the released version while exposing a different command set. With a trusted checkout and Python 3.11 or later, check a proposed lighting workflow offline.

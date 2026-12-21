@@ -283,6 +283,13 @@ class IntegrationHandoff(unittest.TestCase):
         self.assertEqual([v["status"] for v in labels["compare-font-sizes"]["candidates"]],
                          ["fail", "fail", "pass"])
         self.assertEqual(labels["audit-sku-ean13"]["status"], "review")
+        recut = found["subtitles"]["observations"]
+        self.assertTrue(recut["verified"])
+        self.assertEqual(recut["output_cue_counts"], {"ko": 4, "en": 4})
+        for lang, number, end in [("ko", 6, 6650), ("en", 7, 6350)]:
+            final = recut["tracks"][lang]["emitted_cues"][-1]
+            self.assertEqual((final["source_number"], final["output_number"]), (number, 4))
+            self.assertEqual(final["output_ms"], [5800, end])
 
     def test_saved_results_and_installation_versions_are_distinct(self):
         for domain, slug in [("weaving", "preserve-wif"), ("quilting", "fixed-center-panel")]:

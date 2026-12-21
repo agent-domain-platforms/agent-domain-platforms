@@ -77,6 +77,14 @@
 </tr>
 </tbody>
 </table>
+<h2 id="match-the-files-you-have">Match the files you have</h2>
+<p>If you know the file types but have no package name, run the following from a trusted checkout. Supply one extension per file in any order. Leave out names, paths and file contents.</p>
+<pre><code class="language-sh">python -I -S -B tools/try_workflow.py --match-inputs srt srt json
+python -I -S -B tools/try_workflow.py --match-inputs mvr csv
+</code></pre>
+<p>The first command finds the bilingual subtitle example. Confirm that the two UTF-8 SRT tracks use the original video clock and the JSON describes cuts on that clock. The second returns <code>json</code> in <code>missing_extensions</code> because the sample CSV has a row without a fixture UUID and needs an explicit map. Other lighting inputs may already have matching UUIDs.</p>
+<p>The command checks the local index and matching guide digests. It never opens user files, installs a package or chooses a tool. With only <code>json</code>, several examples match. Read the returned tasks and limits. An empty candidate list means none of the eight introductory examples accommodates all supplied suffixes, including repeated files. The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">full workflow index</a> covers additional operations.</p>
+<p>For a remote lookup, read each profile's <code>first_check.required_extensions</code> and optional <code>first_check.optional_extensions</code> in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json">selection index</a>. Compare counts and follow <code>first_check.url</code> for the actual input contract. A match alone does not validate file contents.</p>
 <h2 id="check-commands-before-chaining-edits">Check commands before chaining edits</h2>
 <p>Use the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json">release command index</a> to check every step before opening a project. A development build can report the released version while exposing a different command set. With a trusted checkout and Python 3.11 or later, check a proposed lighting workflow offline.</p>
 <pre><code class="language-sh">python -I -S -B tools/check_commands.py lighting --require import-patch --require validate

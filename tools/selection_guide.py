@@ -71,6 +71,19 @@ def build(entries, outputs, base):
                 or setup["version_check"]["expected"] != task["version"]
                 or setup["json_url"] != base + first):
             raise ValueError(f"First check mismatch for {domain}")
+        files = setup["sample_inputs"]["files"]
+        required, optional = [], []
+        for item in files:
+            suffix = Path(item["target"]).suffix.lower().lstrip(".")
+            if not re.fullmatch("[a-z0-9]+", suffix) or type(item["required"]) is not bool:
+                raise ValueError(f"Invalid first-check file for {domain}")
+            (required if item["required"] else optional).append(suffix)
+        if not required:
+            raise ValueError(f"No required first-check files for {domain}")
+        first_check = {"url": base + first, "sha256": sha256(outputs[first]).hexdigest(),
+                       "required_extensions": sorted(required)}
+        if optional:
+            first_check["optional_extensions"] = sorted(optional)
         profiles.append({
             "domain": domain, "package": task["name"], "version": task["version"],
             **{k: row[k] for k in TEXT[:3]},
@@ -78,7 +91,7 @@ def build(entries, outputs, base):
             "skill_url": task["optional_agent_skill"]["url"],
             "skill_sha256": task["optional_agent_skill"]["sha256"],
             "integration": {k: task["integration_example"][k] for k in ("url", "mode")},
-            "first_check": {"url": base + first, "sha256": sha256(outputs[first]).hexdigest()},
+            "first_check": first_check,
             "replays": replays,
             "example": {
                 "recorded_version": matches[0]["evidence_version"]["recorded"],
@@ -91,6 +104,7 @@ def build(entries, outputs, base):
         "schema_version": "1", "status": "experimental-alpha",
         "scope": "One use case per package. Check the full guide for other profiles. "
                  "The first check covers setup and may use a different sample. "
+                 "Extensions count files in that sample only. Repeats mean multiple files. Check the input requirements before choosing. "
                  "Each pointer refers only to its linked synthetic evidence file. "
                  "Replays may cover another case. Compare their versions with the package version. "
                  "An integration runs the package CLI (package_workflow) or reads existing files "
