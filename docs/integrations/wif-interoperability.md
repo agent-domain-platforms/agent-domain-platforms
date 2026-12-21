@@ -1,6 +1,12 @@
 # Exchange four-shaft WIF with Weave Generator
 
-Install the Alpha 10 wheel (0.1.0a6) for a new run. The recorded exchange below used 0.1.0a5. It checks the drawdown after a Weave Generator round trip.
+The [Alpha 10 exchange result](wif-exchange-result.json) records a round trip between `weaving-wif` (CLI `adp-weaving` 0.1.0a6) and Weave Generator 1.0.0. Both tools produced the same 4 × 4 drawdown. Saving again in Weave Generator removed production settings and notes. Keep the original WIF and the CLI export if those fields matter.
+
+| File | What the check established |
+| --- | --- |
+| Bundled WIF | The upstream reader rejected a private free-form line and then an inline comment. The original file remained unchanged. |
+| CLI export | Compared with the separately staged input, exactly two digits changed. Warp end 3 moved from shaft 3 to 1 and pick 2 from treadle 2 to 4. |
+| Weave Generator export | The threading, tie-up, treadling and palette survived. The file lost three whole-line comments, the TEXT and PRIVATE SYNTHETIC sections, and both sets of units, spacing and thickness. |
 
 For a repeating float and WIF comments, start with the [weaving-wif byte comparison](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/). The [0.1.0a6 result](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/preserve-wif/verification.json) covers the native CLI edit. The [earlier walkthrough](../../examples/decisions/weaving/README.md) describes the 0.1.0a5 run.
 
@@ -64,6 +70,6 @@ The JSON locates runs in the drawdown. Derive individual cells from the matrix a
 
 ## Observed scope
 
-The 0.1.0a5 wheel and Weave Generator 1.0.0 with NumPy 2.5.5 passed the exchange on Windows with Python 3.12.0. The first candidate had an unbounded warp float, and the accepted draft produced matching 4 × 4 drawdowns with no Weave Generator warnings. [Earlier 0.1.0a3 run](../../integrations/wif-interoperability/observed.json)
+We ran the 0.1.0a6 wheel on Windows with Python 3.12.0, Weave Generator 1.0.0 and NumPy 2.5.5. We checked the cached upstream files against recorded hashes. The run used the reader and writer directly, without the GUI or a loom. The staged input and CLI output matched the earlier 0.1.0a5 run byte for byte. The upstream writer includes a date, so its output digest can change between runs. [Earlier 0.1.0a3 run](../../integrations/wif-interoperability/observed.json)
 
-The exchange compares structure. The Weave Generator rewrite discarded comments, the TEXT and private sections, and production fields for warp and weft. Keep the original and the CLI export for those details. The byte-preservation check applies to the CLI's staged-input-to-output edit. The periodic float verdict comes from the CLI, and the downstream check compares interlacements. This result covers one rising-shed, four-shaft treadled fixture and its palette.
+This result covers one synthetic rising-shed, four-shaft treadled draft. The CLI checked periodic floats. The independent comparison checked interlacements. The semicolon inside the TEXT section's `Notes` value is part of the note. Count only whole-line comments when checking how many comment lines the external writer dropped from this fixture.

@@ -1,0 +1,132 @@
+{
+  "domain": "weaving",
+  "package": "agent-domain-weaving",
+  "package_version": "0.1.0a6",
+  "synthetic": true,
+  "scope": "One staged four-shaft WIF 1.1 draft. The CLI changed two digits. Weave Generator preserved the drawdown but dropped three whole-line comments, text, private data and production settings.",
+  "archive_sha256": "d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f",
+  "weave_generator": "1.0.0",
+  "numpy": "2.5.5",
+  "upstream_source_commit": "391fd1e962642045432e129e28a665b62355117f",
+  "input": {
+    "kind": "synthetic four-shaft rising-shed WIF 1.1",
+    "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e",
+    "bytes": 1035
+  },
+  "recipe": {
+    "sha256": "dd7326f774ab2a0bb130002803d7e706a71200eb84dcfb4ea6ac111e53d475e4",
+    "runs": 1,
+    "status": "pass",
+    "upstream_reader_rejections": 2,
+    "compatible_input_warnings": 0
+  },
+  "files": {
+    "reader-compatible-input.wif": {
+      "bytes": 1036,
+      "sha256": "3628300b45a0b988eef667a90341619aa3ff915eac23ce0d4ea1d136be5fea53"
+    },
+    "accepted.wif": {
+      "bytes": 1036,
+      "sha256": "45bf18cf1b7579bc733f9250706de1179f4b435aac46ed8085025c58480e6ddd"
+    },
+    "weave-generator-export.wif": {
+      "bytes": 668,
+      "sha256": "55b777d3b33bd3dab7cad9210533c1821f1b3853478ef44f077429509cc8de4d"
+    }
+  },
+  "native_edits": [
+    {
+      "section": "THREADING",
+      "warp_end": 3,
+      "from_shaft": 3,
+      "to_shaft": 1
+    },
+    {
+      "section": "TREADLING",
+      "pick": 2,
+      "from_treadle": 2,
+      "to_treadle": 4
+    }
+  ],
+  "native_byte_offsets_zero_based": [
+    677,
+    735
+  ],
+  "round_trip": {
+    "drawdown": [
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ]
+    ],
+    "geometry_equal": true,
+    "original_source_unchanged": true,
+    "removed_sections": [
+      "PRIVATE SYNTHETIC",
+      "TEXT"
+    ],
+    "removed_production_fields": {
+      "WARP": [
+        "spacing",
+        "thickness",
+        "units"
+      ],
+      "WEFT": [
+        "spacing",
+        "thickness",
+        "units"
+      ]
+    },
+    "comments_dropped": 3,
+    "rewritten_header_fields": [
+      "date",
+      "developers",
+      "source program",
+      "source version"
+    ],
+    "comment_count_basis": "Standalone WIF lines beginning with a semicolon after optional spaces or tabs.",
+    "text_notes_dropped": true
+  },
+  "repeat_policy": {
+    "limit_crossings": 3,
+    "repeat_ends": true,
+    "repeat_picks": true,
+    "rejected_option": {
+      "pick": 2,
+      "treadle": 1,
+      "reason": "unbounded face warp float on end 4"
+    },
+    "accepted_option": {
+      "pick": 2,
+      "treadle": 4,
+      "longest_crossings": 3
+    }
+  },
+  "limits": [
+    "This is the headless I/O path for one staged synthetic four-shaft WIF. It does not test the GUI, arbitrary inputs, physical weaving, or loom control.",
+    "The native CLI export preserves all staged bytes outside the two requested digits. The external writer preserves the decoded structure in this example and discards listed metadata.",
+    "The semicolon in TEXT Notes is part of the field value. The Notes value was lost with the TEXT section and is counted separately from standalone comments.",
+    "The external writer adds the run date. Its file hash records this run only.",
+    "Cached upstream source files were checked against existing hashes. The original archive was not rechecked."
+  ]
+}

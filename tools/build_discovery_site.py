@@ -660,6 +660,7 @@ def write_integrations(entries):
     guide_entries = []
     tasks = {task["domain"]: task for task in entries}
     summaries = {
+        "weaving": ("wif-exchange-result.json", "Four-shaft WIF exchange and lost metadata"),
         "garment": ("sandy-height-result.json", "Waistband height comparison"),
         "packaging": ("label-command-results.json", "Font size and shared EAN-13 checks"),
     }

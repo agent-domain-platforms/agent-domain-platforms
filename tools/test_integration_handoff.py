@@ -238,6 +238,32 @@ class IntegrationHandoff(unittest.TestCase):
         self.assertIn("original run used adp-subtitles 0.1.0a3", "".join(Page(summary["url"]).text))
         self.assertIsNone(summary["evidence_version"]["recorded"])
 
+    def test_wif_exchange_distinguishes_lost_notes_from_comments(self):
+        task = next(t for t in self.tasks if t["domain"] == "weaving")
+        result = task["related_workflow_result"]
+        record = json.loads((SITE / result["evidence_url"].removeprefix(site.BASE)).read_bytes())
+        self.assertEqual(record["recipe"]["sha256"], task["integration_example"]["script_sha256"])
+        fixture = (ROOT / "packages/weaving/examples/repeat-boundary.wif").read_bytes()
+        self.assertEqual(record["input"]["sha256"], sha256(fixture).hexdigest())
+        staged = fixture.replace(b"Opaque free-form payload", b"; Opaque free-form payload")
+        staged = staged.replace(b"4 = 1  ; keep the spacing and this comment",
+                                b"; keep the spacing and this comment\n4 = 1")
+        files = record["files"]
+        self.assertEqual(sha256(staged).hexdigest(), files["reader-compatible-input.wif"]["sha256"])
+        lines = staged.splitlines()
+        self.assertTrue(any(line.startswith(b"Notes=") and b";" in line for line in lines))
+        staged_comments = sum(line.lstrip().startswith(b";") for line in lines)
+        exchange = record["round_trip"]
+        self.assertEqual(exchange["comments_dropped"], staged_comments)
+        self.assertIn("TEXT", exchange["removed_sections"])
+        self.assertTrue(exchange["geometry_equal"])
+        edited = bytearray(staged)
+        warp, pick = record["native_byte_offsets_zero_based"]
+        self.assertEqual((edited[warp], edited[pick]), (ord("3"), ord("2")))
+        edited[warp], edited[pick] = ord("1"), ord("4")
+        self.assertEqual(sha256(edited).hexdigest(), files["accepted.wif"]["sha256"])
+        self.assertEqual(record["repeat_policy"]["accepted_option"]["longest_crossings"], 3)
+
     def test_separate_workflow_results_match_their_sources(self):
         found = {}
         for task in self.tasks:
