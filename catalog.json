@@ -1545,7 +1545,19 @@
           "example": "In a synthetic four-shaft draft, protecting ends 1 through 3 at pick 2 excluded both allowed treadles as protected_crossing_changed."
         }
       ],
-      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/weaving.md"
+      "repository_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/tasks/weaving.md",
+      "related_workflow_result": {
+        "title": "Four-shaft WIF exchange and lost metadata",
+        "scope": "One staged four-shaft WIF 1.1 draft. The CLI changed two digits. Weave Generator preserved the drawdown but dropped three whole-line comments, text, private data and production settings.",
+        "input_kind": "synthetic",
+        "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/wif-exchange-result.json",
+        "sha256": "05636bd760ffe444b516a438ba2e1187aae5b1614c4d6420794ff8de0001e8c9",
+        "evidence_version": {
+          "recorded": "0.1.0a6",
+          "pointer": "/package_version",
+          "matches_current": true
+        }
+      }
     },
     {
       "domain": "garment",
