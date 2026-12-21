@@ -1,0 +1,87 @@
+{
+  "domain": "quilting",
+  "package_version": "0.1.0a3",
+  "basis": "Alpha 10 compare-fabric-widths evaluated the small size in valid-revised.json. Each tick is one eighth of an inch. Each scenario divides usable width by cut width and rounds down to pieces per strip. It rounds cut count divided by pieces per strip up to whole strips, multiplies by cut length, then rounds up to the purchase increment.",
+  "size_id": "small",
+  "fabrics": [
+    {
+      "fabric_id": "blocks",
+      "piece": "block",
+      "cut_count": 20,
+      "cut_width_ticks": 68,
+      "cut_length_ticks": 52,
+      "purchase_increment_ticks": 36,
+      "input_width_ticks": [
+        136,
+        135
+      ],
+      "reverse_order_matches": true,
+      "scenarios": [
+        {
+          "width_ticks": 136,
+          "width_inches": 17.0,
+          "feasible": true,
+          "pieces_per_strip": 2,
+          "strips": 10,
+          "consumed_ticks": 520,
+          "purchase_ticks": 540,
+          "consumed_inches": 65.0,
+          "purchase_inches": 67.5,
+          "rounding_added_inches": 2.5
+        },
+        {
+          "width_ticks": 135,
+          "width_inches": 16.875,
+          "feasible": true,
+          "pieces_per_strip": 1,
+          "strips": 20,
+          "consumed_ticks": 1040,
+          "purchase_ticks": 1044,
+          "consumed_inches": 130.0,
+          "purchase_inches": 130.5,
+          "rounding_added_inches": 0.5
+        }
+      ]
+    },
+    {
+      "fabric_id": "center",
+      "piece": "panel",
+      "cut_count": 1,
+      "cut_width_ticks": 132,
+      "cut_length_ticks": 100,
+      "purchase_increment_ticks": 36,
+      "input_width_ticks": [
+        132,
+        131
+      ],
+      "reverse_order_matches": true,
+      "scenarios": [
+        {
+          "width_ticks": 132,
+          "width_inches": 16.5,
+          "feasible": true,
+          "pieces_per_strip": 1,
+          "strips": 1,
+          "consumed_ticks": 100,
+          "purchase_ticks": 108,
+          "consumed_inches": 12.5,
+          "purchase_inches": 13.5,
+          "rounding_added_inches": 1.0
+        },
+        {
+          "width_ticks": 131,
+          "width_inches": 16.375,
+          "feasible": false,
+          "pieces_per_strip": 0,
+          "finding": "cut_exceeds_usable_width",
+          "purchase_length_available": false
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "One synthetic rectangular 6 by 4 layout. Each comparison changes the selected fabric's usable width while keeping the other fabric and the pattern unchanged.",
+    "Fixed-direction strip cuts include a quarter-inch seam allowance at each edge. Calculated consumption and purchase are conditional on the stated usable width and 4.5-inch purchase increment.",
+    "No fabric stretch, defects, rotation, nesting, or suitability for physical cutting was evaluated. An infeasible width has no purchase length."
+  ]
+}
