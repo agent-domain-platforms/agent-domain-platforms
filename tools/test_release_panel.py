@@ -17,12 +17,13 @@ class ReleasePanelTests(unittest.TestCase):
     def test_topic_descriptions_point_to_the_right_executable_and_task(self):
         distributions = json.loads((ROOT / "domain-distributions.json").read_bytes())["repositories"]
         by_domain = {d["domain"]: d for d in distributions}
-        for domain in ("lighting", "subtitles"):
+        for domain in ("publishing", "weaving", "lighting", "subtitles"):
             with self.subTest(domain=domain):
                 task, = [t for t in TASKS if t["domain"] == domain]
                 summary = by_domain[domain]["description"]
                 self.assertEqual(task["source_distribution"]["description"], summary)
                 self.assertEqual([s for s in summary.split() if s.startswith("https://")], [task["url"]])
+                self.assertIn(task["url"], summary[:160])
                 self.assertIn(task["cli"], summary.split(task["url"])[0].rstrip(". ").split())
                 html = (ROOT / "site" / task["url"].removeprefix(site.BASE) / "index.html").read_text("utf-8")
                 self.assertIn(task["cli"], html)

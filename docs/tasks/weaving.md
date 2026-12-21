@@ -2,6 +2,18 @@
 
 Use `adp-weaving` to change a warp end’s shaft assignment or edit the treadling, derive a drawdown, and check float lengths across repeat boundaries before saving a new weaving draft. Export preserves comments, color metadata, line endings, and other accepted bytes outside the edited numeric tokens.
 
+## Did the export change anything else?
+
+Use [`compare-edits`](../../packages/weaving/README.md#compare-an-export-with-approved-edits) on the original WIF and a separate export. Supply the approved final assignments in `--allowed-edits`. For example, if pick 2 must use treadle 3 and nothing else may change, pass `[{"section":"TREADLING","index":2,"value":3}]`. An empty array requires identical bytes.
+
+| Result | Next step |
+| --- | --- |
+| `ok: false` | Check the source, the rules and file access. There is no comparison verdict. |
+| `ok: true` and `result.matches: false` | Stop. Inspect `first_mismatch` for a missing edit or an unexpected change, such as an altered color. Keep both files and correct the export from the approved source. |
+| `ok: true` and `result.matches: true` | Match the reported file hashes to the import and export records. Check the drawdown and use `verify` separately for the required float limits. |
+
+The byte offset starts at zero. Line numbers and byte columns start at one. A byte match alone says nothing about whether a float crosses a repeat boundary.
+
 ## Workflows in 0.1.0a6
 
 - Compare a source WIF with an export and an explicit list of intended edits.

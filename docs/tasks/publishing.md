@@ -11,6 +11,13 @@ Use `adp-publishing` for a fixed-layout product sheet made from structured produ
 
 Keep the original identifiers. The table accepts its own row IDs. The card template prints the two fixed SKU values, so substituting them can change the published content.
 
+## What changed between two price lists?
+
+1. Start from the original UTF-8 CSV files with 1–100 rows each. Keep IDs and digit-only prices as strings. If a spreadsheet has already turned `001` into `1`, recover the source value before comparing. Use `csv_to_init.py` to convert each file to a separate JSON request. Use the previous request to initialize the table or check that its data matches the current revision.
+2. Follow the [two-snapshot example](../../packages/publishing/README.md#plan-edits-from-two-csv-snapshots) to run `plan-table-edits`. Pass the two `data` objects and the current head revision. Keep the same unique IDs in the same order. Stop on `ROW_ORDER_CHANGED` and reconcile the order with the source owner. A corrected request needs a fresh operation ID.
+3. Check `edits`. An empty list needs no update. Otherwise review the proposed values, including leading zeros. Planning leaves the PDF unchanged.
+4. Apply approved rows with `edit-row`. Start with the plan's base reference, then use each new candidate reference for the next edit. Validate the last candidate, commit with its passing result and export that revision. Check the actual PDF text and page breaks before delivery.
+
 ## Workflows in 0.1.0a6
 
 - Plan cell edits from two CSV price lists with matching row IDs and order.
