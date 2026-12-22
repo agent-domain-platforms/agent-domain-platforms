@@ -34,6 +34,12 @@
     "inspect-gdtf": {"flags": ["--file", "--mode"], "output": ["fixture_type", "mode", "footprint", "offsets", "source_sha256"]},
     "propose": {"flags": ["--design", "--patch", "--operation-id", "--base (optional)", "--mapping (optional)"], "output": ["candidate", "base_revision"]},
     "validate": {"flags": ["--candidate", "--operation-id"], "output": ["validation", "valid", "counts", "error_count"]},
+    "audit-patch-identity": {
+      "flags": ["--before", "--after"],
+      "output": ["design", "profile", "before", "after", "reassigned", "reciprocal_swaps", "added_field_ids", "removed_field_ids"],
+      "effect": "Read-only audit of two valid stored validations for the same design revision and patch profile. Reports reused field IDs whose fixture UUID changed and reciprocal swaps. Row order and address-only moves do not count as identity changes.",
+      "interpretation": "An ok response means the audit ran. It does not approve a handoff. Check reassigned and reciprocal_swaps, then review added and removed field IDs. Incompatible design, patch profile or invalid validation returns a JSON error."
+    },
     "compare-validations": {
       "flags": ["--before", "--after"],
       "output": ["design", "before", "after", "footprint_mismatches", "address_conflicts"],

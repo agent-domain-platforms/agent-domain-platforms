@@ -1,0 +1,7 @@
+{
+  "units": "eighth-inch",
+  "piece": {"basis": "cut", "width": 44, "length": 44},
+  "orientation": "fixed",
+  "required_count": 10,
+  "stock": [{"id": "precut", "sheets": 1, "width": 144, "length": 168, "edge_trim": 0}]
+}

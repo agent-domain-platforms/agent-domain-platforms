@@ -229,6 +229,30 @@ side. Fewer than four anchors, ambiguous fits or unexplained offsets return
 an exact edit frame or modify either SRT. Both new commands run without a
 workspace and yield the same result for the same inputs.
 
+## Check an SRT for overlaps before retiming
+
+Run this read-only check for each track whose timing you want to inspect.
+It needs neither cuts nor matched reference cues.
+
+```sh
+adp-subtitles preflight-srt --srt examples/overlap-preflight.srt --track en
+```
+
+The synthetic example reports four pairs. Its only `trim_candidate` suggests
+ending original cue 10 at 1000 ms, where cue 40 starts. `result.overlaps` lists
+every positive within-track overlap using the original SRT cue numbers and
+half-open millisecond intervals. An empty list means no overlap. Cues that
+only touch are excluded. The source SHA-256 identifies the exact input bytes
+used for the report. Rerun the check if those bytes change.
+
+A trim is suggested only when the two cues each overlap just one other cue
+and the earlier cue starts and ends strictly earlier. Nested cues, coincident
+starts, equal ends and multiple overlaps require manual review and carry a
+null trim candidate. Confirm that the trim preserves intended dialogue before
+applying it in an editor. The check writes no files or workspace records,
+changes no text or timestamps, and does not assess drift, audio, or ASS
+conversion. A reported overlap can be intentional.
+
 ## Supported input
 
 - One or more ordered, non-overlapping deletion intervals in original video

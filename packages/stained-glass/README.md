@@ -56,6 +56,7 @@ adp-stained-glass [--store PATH] COMMAND
 
 capabilities
 inspect-pdf --pdf FILE --page N --region-mm X0 Y0 X1 Y1 [--scale FACTOR] [--outline ID --reference-mm WIDTH HEIGHT]
+inspect-linework --pdf FILE --page N --region-mm X0 Y0 X1 Y1 [--scale FACTOR] --near-mm MM
 init --model FILE --operation-id ID
 inspect [--ref REV_OR_CAND]
 scale --base REV --factor FLOAT --operation-id ID
@@ -221,6 +222,21 @@ adp-stained-glass inspect-pdf --pdf glass-pdf-example/synthetic-panel.pdf --page
 The example has two neighboring 50.8 × 50.8 mm outlines. The first outline's reference minus measured width is 0.2 mm. In another document, get the outline ID from the report before asking for a reference comparison.
 
 `target.fit` reports `requires_piece_and_material_mapping` when the selected outlines match the geometry of two touching full-height rectangular strips. Use `outside_profile` for observed vector geometry outside that shape and `inconclusive` for unsupported content or reader warnings. The command reads explicit open and closed painted paths; it leaves open endpoints and nested shapes as drawn. Partial bounds at the region edge, painted curves, clipped paths and unread form objects can limit the report. Text and styling are outside the geometry check. Encrypted, rotated or differently cropped pages are refused. The input budget is 32 MiB and 100,000 operations on the selected page. Native import, OCR and fabrication checks are outside this operation.
+
+## Inspect connections in straight PDF linework
+
+Run the [synthetic example](examples/linework-pdf.py) from the package directory with its runtime dependencies and a CLI whose `capabilities` lists `inspect-linework`. Choose a new PDF filename.
+
+```sh
+python examples/linework-pdf.py glass-linework.pdf
+adp-stained-glass inspect-linework --pdf glass-linework.pdf --page 1 --region-mm 0 0 60 44 --near-mm 0.5
+```
+
+The example returns one reverse-drawn duplicate spanning about 42.33 mm, one interior crossing and two unconnected endpoint observations for a single 0.353 mm gap. The frame and the lines that meet it at exact T junctions keep their original coordinates. Each finding references `segments[].id` and gives its location, with the shared span and length for overlaps or nearest point and distance for gaps. The segment records retain the PDF path IDs, operation indexes, original endpoints and lengths in scaled mm. Use `inspect-pdf` when the task is to compare the dimensions of a closed outline.
+
+Read `result.assessment` to distinguish `clear`, `issues_found` and `inconclusive` after a successful CLI call. Use `source_findings` and `reader_warnings` to explain skipped content. An empty selection is also inconclusive. Exact endpoint contact, including an endpoint on another segment's interior, counts as connected. With `--near-mm 0`, unconnected ends are still reported and proximity tagging is disabled. A connected crossing represented by explicit vertices is accepted as drawn. Unconnected ends can be intentional and need review.
+
+The command reads only the straight painted paths supported by the PDF preflight. It uses a selected region within 1,000,000 mm, at most 512 segments and at most 1,024 findings. No project store, path repair, SVG/DXF import, tracing from an image, or cutting assessment is performed. The distance threshold is for reporting in document coordinates.
 
 ## Split one rectangle into two strips
 

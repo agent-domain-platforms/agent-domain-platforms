@@ -10,11 +10,11 @@ from .state import Rejected, canonical, digest
 MAX_APPROVAL_BYTES = 64_000
 
 
-def unique_object(pairs):
+def unique_object(pairs, *, document="approval specification"):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise ValueError(f"Duplicate approval specification key: {key}")
+            raise ValueError(f"Duplicate {document} key: {key}")
         result[key] = value
     return result
 

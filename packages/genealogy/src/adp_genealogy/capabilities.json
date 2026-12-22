@@ -78,6 +78,35 @@
         "files"
       ]
     },
+    "preflight": {
+      "effect": "Read-only comparison of a received GEDCOM and media folder against a trusted before-move baseline, with no local state store required.",
+      "flags": [
+        "--ged",
+        "--media-root",
+        "--baseline"
+      ],
+      "output": [
+        "baseline",
+        "source_sha256",
+        "valid",
+        "attachment_check",
+        "inventory",
+        "counts",
+        "files",
+        "dangling_links"
+      ],
+      "file_evidence": {
+        "expected_path_status": ["matches", "different_bytes", "missing", "excluded", "no_baseline_digest", "unsupported_path"],
+        "content_status": ["at_expected_path", "elsewhere", "multiple_elsewhere", "not_found", "unverifiable"],
+        "received_reference": "The observed payload, local path and digest check for the corresponding slot. Null if the non-media structure does not match.",
+        "matching_paths": "Sorted paths with the expected digest. A location is evidence only, never an approved repair."
+      },
+      "exit_codes": {
+        "0": "All baseline paths and received links match, and attachment structure is preserved.",
+        "1": "Report includes findings or evidence gaps.",
+        "2": "Malformed or inaccessible input."
+      }
+    },
     "propose": {
       "flags": [
         "--revision",
@@ -169,6 +198,10 @@
       "inspect",
       "status",
       "verify"
+    ],
+    [
+      "baseline",
+      "preflight"
     ]
   ]
 }

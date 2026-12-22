@@ -7,6 +7,7 @@ import json
 import sqlite3
 
 from . import __version__
+from .filenames import match_filenames
 from .files import PhotoError
 from .workflow import run
 
@@ -22,6 +23,10 @@ def parser():
     cli.add_argument("--version", action="version", version=__version__)
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities")
+    filenames = commands.add_parser("match-filenames", help="Find RAW candidates by filename and scope")
+    filenames.add_argument("--root", required=True)
+    filenames.add_argument("--scopes", required=True)
+    filenames.add_argument("--selections", action="append", required=True)
 
     def add(name, required=(), *, mutation=False, method=None):
         command = commands.add_parser(name)
@@ -50,6 +55,9 @@ def main(argv=None):
         command = arguments.pop("command")
         if command == "capabilities":
             result = json.loads(files("adp_photo").joinpath("capabilities.json").read_text("utf-8"))
+        elif command == "match-filenames":
+            arguments.pop("workspace")
+            result = match_filenames(**arguments)
         else:
             workspace = arguments.pop("workspace")
             if not workspace:

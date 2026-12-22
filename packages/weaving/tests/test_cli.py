@@ -19,6 +19,7 @@ import unittest
 PACKAGE = Path(__file__).resolve().parents[1]
 FIXTURE = PACKAGE / "examples" / "repeat-boundary.wif"
 EIGHT_SHAFT = PACKAGE / "examples" / "eight-shaft-twill.wif"
+DIRECT_TIE = PACKAGE / "examples" / "direct-tie-preview.wif"
 ORIGINAL_DRAWDOWN = [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1], [1, 0, 0, 1]]
 EDITED_DRAWDOWN = [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]]
 WARP_COLORS = b"[WARP COLORS]\n1=1\n2=2\n3=1\n4=2\n"
@@ -169,6 +170,111 @@ class WeavingCliTests(unittest.TestCase):
                 self.assertEqual(sample.read_bytes(), malformed)
         head = self.cli("inspect", "--draft", original["draft_id"])["result"]
         self.assertEqual(head["ref"], original["ref"])
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_direct_tie_preview_compares_independent_lifts_and_repeat_boundaries(self):
+        original = DIRECT_TIE.read_bytes()
+        sample = self.sandbox / "direct.wif"
+        sample.write_bytes(original)
+        preview = ("preview-direct-tie", "--input", sample, "--max-float", 3)
+        # Hand-trace the example's permuted tie-up: 1→3, 2→1, 3→4, 4→2.
+        lifts = [[1, 2], [3], [3, 4], [1, 2]]
+        matrix = [[1, 0, 1, 0, 1], [0, 1, 0, 0, 0], [0, 1, 0, 1, 0], [1, 0, 1, 0, 1]]
+        reference = "--expected-lifts", json.dumps(lifts)
+        finite = self.cli(*preview, *reference)["result"]
+        self.assertEqual(finite["input_sha256"], hashlib.sha256(original).hexdigest())
+        self.assertEqual(finite["picks"], [
+            {"pick": pick, "treadles": treadles, "active_shafts": lifted}
+            for pick, (treadles, lifted) in enumerate(zip([[2, 4], [1], [1, 3], [2, 4]], lifts), 1)
+        ])
+        self.assertEqual(finite["drawdown"], matrix)
+        self.assertEqual(finite["liftplan_comparison"], {"matches": True, "mismatches": []})
+        self.assertEqual(finite["float_audit"]["boundary_runs"], [])
+        self.assertEqual(finite["float_audit"]["max_bounded_length"], 3)
+        self.assertTrue(finite["float_audit"]["passed"])
+
+        repeated = self.cli(*preview, *reference, "--periodic-ends", "--periodic-picks")["result"]
+        audit = repeated["float_audit"]
+        weft_wrap = {"kind": "weft", "side": "face", "thread": 1, "start": 2, "length": 4,
+                     "wraps": True, "unbound": False}
+        warp_wrap = {"kind": "warp", "side": "face", "thread": 0, "start": 3, "length": 2,
+                     "wraps": True, "unbound": False}
+        self.assertIn(warp_wrap, audit["boundary_runs"])
+        self.assertIn(weft_wrap, audit["boundary_runs"])
+        self.assertEqual(audit["max_bounded_length"], repeated_longest(matrix))
+        self.assertEqual(audit["violations"], [weft_wrap])
+        self.assertFalse(audit["passed"])
+        self.assertEqual(self.cli(*preview, *reference, "--periodic-ends", "--periodic-picks")["result"], repeated)
+
+        wrong = self.cli("preview-direct-tie", "--input", sample,
+                         "--expected-lifts", "[[2,1],[2],[4,3],[2,1]]")["result"]
+        self.assertEqual(wrong["liftplan_comparison"], {
+            "matches": False, "mismatches": [{"pick": 2, "expected_shafts": [2], "actual_shafts": [3]}],
+        })
+        self.assertIsNone(wrong["float_audit"]["passed"])
+        self.assertEqual(set(repeated) & {"ref", "artifact_id", "draft_id"}, set())
+        card = self.cli("capabilities")["result"]["commands"]["preview-direct-tie"]
+        self.assertEqual(set(card["result_fields"]), set(repeated))
+        self.assertEqual(card["profile"], repeated["profile"])
+        self.assertFalse(card["operation_id_required"])
+        self.assertEqual(sample.read_bytes(), original)
+        self.assertFalse(self.state.exists())
+
+    def test_direct_tie_preview_rejects_missing_duplicate_conflicting_or_unsupported_input(self):
+        original = DIRECT_TIE.read_bytes().replace(b"\r\n", b"\n")
+        sample = self.sandbox / "direct.wif"
+        cases = (
+            (b"\n2=1\n3=1,3", b"\n3=1,3", "UNSUPPORTED_SPARSE_OR_EXTRA", "TREADLING"),
+            (b"\n3=1,3\n", b"\n3=1,1\n", "DUPLICATE_ASSIGNMENT", "TREADLING"),
+            (b"\n3=1,3\n", b"\n3=0,3\n", "VALUE_OUT_OF_RANGE", "TREADLING"),
+            (b"[THREADING]\n1=1", b"[THREADING]\n1=1,3", "UNSUPPORTED_MULTI_ASSIGNMENT", "THREADING"),
+            (b"[TIEUP]\n1=3\n2=1", b"[TIEUP]\n1=3\n2=3", "UNSUPPORTED_DIRECT_TIEUP", None),
+            (b"[TIEUP]\n1=3", b"[TIEUP]\n1=1,3", "UNSUPPORTED_DIRECT_TIEUP", None),
+            (b"Rising Shed=yes", b"Rising Shed=no", "UNSUPPORTED_DIRECT_TIE_PROFILE", None),
+            (b"Treadles=4", b"Treadles=5", "UNSUPPORTED_DIRECT_TIE_PROFILE", None),
+            (b"TREADLING=true", b"TREADLING=false", "CONTENTS_MISMATCH", None),
+            (b"LIFTPLAN=false", b"LIFTPLAN=true", "CONTENTS_MISMATCH", None),
+            (b"LIFTPLAN=false", b"LIFTPLAN=true\n\n[LIFTPLAN]\n1=1,2", "UNSUPPORTED_LIFTPLAN_OR_DUAL", None),
+        )
+        for before, after, code, section in cases:
+            with self.subTest(code=code, before=before):
+                self.assertIn(before, original)
+                raw = original.replace(before, after, 1)
+                sample.write_bytes(raw)
+                response = self.cli("preview-direct-tie", "--input", sample, error=code)
+                if section is not None:
+                    self.assertEqual(response["error"]["details"]["section"], section)
+                self.assertEqual(sample.read_bytes(), raw)
+        self.cli("preview-direct-tie", "--input", EIGHT_SHAFT, error="UNSUPPORTED_DIRECT_TIE_PROFILE")
+        sample.write_bytes(original)
+        for reference in ("[", "null", "[[1,2]]", "[[1,2],[3,3],[3,4],[1,2]]", "[[1,2],[true],[3,4],[1,2]]"):
+            with self.subTest(reference=reference):
+                self.cli("preview-direct-tie", "--input", sample, "--expected-lifts", reference,
+                         error="INVALID_EXPECTED_LIFTS")
+        self.cli("preview-direct-tie", "--input", sample, "--max-float", "0", error="INVALID_FLOAT_LIMIT")
+        self.assertFalse(self.state.exists())
+
+    def test_direct_tie_preview_reports_unbound_floats_without_importing_or_changing_state(self):
+        draft = self.import_source()
+        before = self.cli("inspect", "--draft", draft["draft_id"])
+        raw = DIRECT_TIE.read_bytes().replace(b"\r\n", b"\n")
+        raw = raw.replace(b"\n2=1\n3=1,3\n", b"\n2=1,2\n3=1,2,3\n")
+        sample = self.sandbox / "unbound.wif"
+        sample.write_bytes(raw)
+        preview = self.cli("preview-direct-tie", "--input", sample, "--periodic-picks", "--max-float", 20)
+        audit = preview["result"]["float_audit"]
+        self.assertEqual(audit["unbound_run_count"], 2)
+        self.assertEqual([run["thread"] for run in audit["violations"] if run["unbound"]], [0, 4])
+        self.assertFalse(audit["passed"])
+        rejected = self.cli("inspect", "--input", sample, error="UNSUPPORTED_MULTI_ASSIGNMENT")
+        self.assertEqual(rejected["error"]["details"]["index"], 1)
+        self.cli("compare-edits", "--original", sample, "--exported", sample, "--allowed-edits", "[]",
+                 error="UNSUPPORTED_MULTI_ASSIGNMENT")
+        failed = self.operation("import", "multi-treadle", "--input", sample, error="UNSUPPORTED_MULTI_ASSIGNMENT")
+        self.assertEqual(self.operation("import", "multi-treadle", "--input", sample,
+                                       error="UNSUPPORTED_MULTI_ASSIGNMENT"), {**failed, "replayed": True})
+        self.assertEqual(self.cli("inspect", "--draft", draft["draft_id"]), before)
+        self.assertEqual(sample.read_bytes(), raw)
         self.assertEqual(self.source_path.read_bytes(), self.source)
 
     def test_color_range_allows_boundary_spacing_but_rejects_split_digits(self):

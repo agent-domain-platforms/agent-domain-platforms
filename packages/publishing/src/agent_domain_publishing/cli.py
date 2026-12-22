@@ -9,7 +9,7 @@ import sqlite3
 import sys
 
 from . import __version__
-from .engine import DomainError, Engine, capabilities, error_result
+from .engine import DomainError, Engine, capabilities, error_result, preflight_table
 from .store import Store, StoreError
 
 REQUEST_LIMIT = 48 * 1024 * 1024
@@ -35,6 +35,7 @@ def parser():
         "edit-row": "stage catalog-table field edits by row ID",
         "move-row": "stage a catalog-table row before another existing row",
         "plan-table-edits": "compare two ordered table inputs and propose edit-row requests",
+        "preflight-table": "predict fixed table pages and check expected records before rendering",
         "compare-layouts": "probe approved copy and card placements within a budget",
         "select-layout": "stage one passing comparison trial for validation",
         "validate": "check an exact candidate and report its evidence",
@@ -91,6 +92,8 @@ def load_request(args):
 def execute(args):
     if args.command == "capabilities":
         return capabilities()
+    if args.command == "preflight-table" and args.state is None:
+        return preflight_table(load_request(args))
     if args.state is None:
         raise DomainError("STATE_REQUIRED", "Supply --state before the command.")
     request = load_request(args)
@@ -100,7 +103,7 @@ def execute(args):
         workspace.mkdir(parents=True, exist_ok=True)
     elif not database.is_file():
         raise DomainError("NOT_INITIALIZED", "Initialize this workspace first.")
-    with Store(database) as store:
+    with Store(database, read_only=args.command == "preflight-table") as store:
         return Engine(store, workspace).run(args.command, request)
 
 

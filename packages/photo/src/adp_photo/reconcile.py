@@ -10,10 +10,11 @@ from .files import PhotoError, digest, file_digest, relative, source_file, token
 SELECTION = ("session_id", "selection_id")
 MAPPING = (*SELECTION, "asset_id", "jpeg", "raw")
 SIDECARS = ("session_id", "asset_id", "xmp")
+JPEG_SUFFIXES = {".jpg", ".jpeg"}
 RAW_SUFFIXES = {".arw", ".cr2", ".cr3", ".dng", ".nef", ".raf", ".rw2"}
 
 
-def csv_table(root, name, columns):
+def csv_table(root, name, columns, *, allow_empty=(), allow_duplicates=False):
     data = source_file(root, name).read_bytes()
     reader = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
     if tuple(next(reader, ())) != columns:
@@ -21,10 +22,12 @@ def csv_table(root, name, columns):
     rows = []
     seen = set()
     for row in reader:
-        if len(row) != len(columns) or not all(row):
+        if len(row) != len(columns) or any(
+            not value and column not in allow_empty for column, value in zip(columns, row, strict=True)
+        ):
             raise PhotoError("invalid_csv", f"{name} line {reader.line_num} has missing or extra cells")
         values = tuple(row)
-        if values in seen:
+        if not allow_duplicates and values in seen:
             raise PhotoError("invalid_csv", f"{name} line {reader.line_num} duplicates a row")
         seen.add(values)
         rows.append(dict(zip(columns, row, strict=True)))
@@ -61,7 +64,7 @@ def capture(root, inputs):
         if asset_spellings.setdefault(folded, key) != key:
             raise PhotoError("conflicting_evidence", f"Asset identity case collision: {key}")
         alias = token(row["selection_id"])
-        jpeg = portable_path(row["jpeg"], {".jpeg", ".jpg"})
+        jpeg = portable_path(row["jpeg"], JPEG_SUFFIXES)
         raw = portable_path(row["raw"], RAW_SUFFIXES)
         pair = {"jpeg": jpeg, "raw": raw}
         if assets.setdefault(key, pair) != pair:

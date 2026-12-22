@@ -71,6 +71,88 @@ class MigrationTests(unittest.TestCase):
         result = self.state("export", "--revision", revision, "--output", output, operation="export")
         return revision, result, output
 
+    def preflight(self, tree, *, media_root=None, baseline=None, code=0):
+        return self.call(
+            "preflight", "--ged", tree / "family.ged", "--media-root", media_root or tree,
+            "--baseline", baseline or self.evidence, code=code,
+        )
+
+    def test_preflight_against_complete_receipt_is_repeatable_and_read_only(self):
+        original = inventory(self.before)
+        report = self.preflight(self.before)
+        self.assertEqual(report, self.preflight(self.before))
+        self.assertTrue(report["valid"])
+        self.assertEqual(report["inventory"]["file_count"], 4)
+        self.assertEqual(report["attachment_check"], "matches_baseline")
+        self.assertEqual(report["counts"]["expected_path"], {"matches": 4})
+        self.assertEqual(report["counts"]["content"], {"at_expected_path": 4})
+        self.assertEqual(inventory(self.before), original)
+        self.assertFalse(self.store.exists())
+
+    def test_preflight_separates_wrong_bytes_relocated_copies_and_missing_content(self):
+        expected = self.before / "media/east/photo.png"
+        duplicate = self.after / "media/copy.png"
+        duplicate.write_bytes(expected.read_bytes())
+        original = inventory(self.after)
+        report = self.preflight(self.after, code=1)
+        rows = {row["id"]: row for row in report["files"]}
+        self.assertEqual(report["attachment_check"], "matches_baseline")
+        self.assertEqual(rows["@A@/FILE[1]"]["expected_path_status"], "different_bytes")
+        self.assertEqual(rows["@A@/FILE[1]"]["content_status"], "multiple_elsewhere")
+        self.assertEqual(rows["@A@/FILE[1]"]["matching_paths"], [
+            "media/copy.png", "media/west/photo.png",
+        ])
+        self.assertEqual(rows["@B@/FILE[1]"]["received_reference"]["status"], "different_bytes")
+        self.assertEqual(rows["@B@/FILE[1]"]["content_status"], "elsewhere")
+        self.assertEqual(rows["@B@/FILE[1]"]["matching_paths"], ["media/east/photo.png"])
+        self.assertEqual(rows["@C@/FILE[1]"]["expected_path_status"], "matches")
+        self.assertEqual(rows["@D@/FILE[1]"]["expected_path_status"], "missing")
+        self.assertEqual(rows["@D@/FILE[1]"]["content_status"], "not_found")
+        self.assertEqual(inventory(self.after), original)
+
+    def test_preflight_reports_tree_and_baseline_without_any_received_media(self):
+        empty = self.root / "empty_delivery"
+        empty.mkdir()
+        (empty / "family.ged").write_bytes((self.before / "family.ged").read_bytes())
+        evidence = empty / "baseline.json"
+        evidence.write_bytes(self.evidence.read_bytes())
+        report = self.preflight(empty, baseline=evidence, code=1)
+        self.assertTrue(report["inventory"]["empty"])
+        self.assertEqual(report["attachment_check"], "matches_baseline")
+        self.assertEqual(report["counts"]["expected_path"], {"missing": 4})
+        self.assertEqual(report["counts"]["content"], {"not_found": 4})
+
+    def test_preflight_distinguishes_changed_file_path_from_attachment_structure(self):
+        target = self.after / "media/healthy.png"
+        target.rename(target.with_name("received.png"))
+        ged = self.after / "family.ged"
+        original = ged.read_bytes()
+        ged.write_bytes(original.replace(b"media/healthy.png", b"./media/received.png"))
+        report = self.preflight(self.after, code=1)
+        row = next(row for row in report["files"] if row["id"] == "@C@/FILE[1]")
+        self.assertEqual(report["attachment_check"], "matches_baseline")
+        self.assertEqual(row["expected_path_status"], "missing")
+        self.assertEqual(row["content_status"], "elsewhere")
+        self.assertEqual(row["received_reference"]["status"], "matches")
+        self.assertFalse(row["received_reference"]["matches_baseline_path"])
+        ged.write_bytes(original.replace(b"1 OBJE @C@", b"1 OBJE @D@"))
+        report = self.preflight(self.after, code=1)
+        self.assertEqual(report["attachment_check"], "structure_mismatch")
+        self.assertTrue(all(row["received_reference"] is None for row in report["files"]))
+
+    def test_preflight_leaves_missing_baseline_evidence_unverified_and_rejects_tampering(self):
+        document = self.call("baseline", "--ged", self.after / "family.ged", "--media-root", self.after)
+        self.evidence.write_text(json.dumps(document), encoding="utf-8")
+        (self.after / "media/missing.png").write_bytes(b"received bytes with no trusted original digest")
+        report = self.preflight(self.after, code=1)
+        row = next(row for row in report["files"] if row["id"] == "@D@/FILE[1]")
+        self.assertEqual(row["expected_path_status"], "no_baseline_digest")
+        self.assertEqual(row["content_status"], "unverifiable")
+        self.assertIsNotNone(row["expected_path_sha256"])
+        document["baseline"]["references"]["@D@/FILE[1]"]["sha256"] = "a" * 64
+        self.evidence.write_text(json.dumps(document), encoding="utf-8")
+        self.assertIn("Invalid baseline", self.preflight(self.after, code=2)["error"])
+
     def test_repairs_shared_event_links_and_preserves_originals(self):
         before_input = inventory(self.before)
         after_input = inventory(self.after)
@@ -244,6 +326,7 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(candidate["plan"][-1]["resolution"], "baseline_file_missing")
         self.assertIn("media/junction", inventory(self.after)[1])
         self.call("inspect", "--ged", self.after / "family.ged", "--media-root", junction, code=2)
+        self.preflight(self.after, media_root=junction, code=2)
         revision, _, _ = self.complete()
         self.state("export", "--revision", revision, "--output", junction / "bad", operation="link", code=2)
         self.assertFalse((self.before / "media/bad").exists())

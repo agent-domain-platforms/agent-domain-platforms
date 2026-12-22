@@ -51,6 +51,43 @@ association, and reports the missing original. The result directory contains
 `tree.ged` and the proven media at their corresponding relative paths.
 It retains the BOM, line endings and the bytes outside the approved path payloads.
 
+## Check a received folder before planning repairs
+
+Use the trusted baseline from before the move and a received GEDCOM and media
+folder. This check needs no state store or previously exported artifact. The
+following example uses the generated inputs and baseline above. It exits with
+code 1 and still prints the JSON report.
+
+```sh
+adp-genealogy preflight --ged demo/after/family.ged --media-root demo/after --baseline demo/baseline.json
+```
+
+The report separates two kinds of file evidence for each attachment slot.
+
+- `expected_path_status` tells you whether the original relative path has
+  matching bytes, different bytes, or no usable file. A remote or unsafe path,
+  an excluded entry, or a missing baseline digest is reported separately.
+- `content_status` tells you where the expected bytes were found. One or several
+  other paths may match even when the original path contains different bytes.
+  The report lists all matching paths for review.
+
+`attachment_check` compares the received GEDCOM's non-media structure and
+attachment contexts with the baseline. If they differ, the folder comparison
+still runs and the report leaves each `received_reference` unverified. If the
+structure matches, `received_reference` shows the path and digest evidence for
+the file the received tree actually points to. A changed path can point to the
+right bytes while the original delivery path is still missing. Exit code 0
+requires matching structure, original paths and bytes for every slot. A report
+for a folder with no inventoried files sets `inventory.empty` to true. The
+supplied GEDCOM and baseline JSON are excluded from that count if placed in the
+media root. If links are unchanged but their files are missing, the structure
+can match and the report still exits with findings.
+
+Preflight reads local files and proposes no changes. It has no way to inspect
+Gramps Web's server state, ZIP importer or thumbnail cache. Matching stored
+bytes can establish file identity against the trusted baseline, while the
+app's display and reimport behavior require a separate check.
+
 ## Inspect and check a separately delivered copy
 
 ```sh

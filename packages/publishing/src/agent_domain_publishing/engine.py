@@ -16,7 +16,7 @@ import unicodedata
 from .alternatives import compare_layouts, select_layout
 from .render import VALIDATION_POLICY, load_example, render
 from .store import request_hash, sha256
-from .table_render import PROFILE as TABLE_PROFILE, VALIDATION_POLICY as TABLE_POLICY, render_table
+from .table_render import PROFILE as TABLE_PROFILE, ROWS_PER_PAGE, VALIDATION_POLICY as TABLE_POLICY, render_table
 
 PROFILE = "fixed-card-a4@2"
 LEGACY_PROFILE = "fixed-card-a4@1"
@@ -151,6 +151,62 @@ def check_table(data, path="/data"):
         seen.add(row["id"])
 
 
+def preflight_table(request, *, engine=None):
+    limits = ("max_pages", "expected_row_ids")
+    context = {}
+    if engine is None:
+        shape(request, (*limits, "data"))
+        data = request["data"]
+    else:
+        shape(request, limits, ("base_revision_id", "base_candidate_id"))
+        data, parent, base = engine.table_edit_base(request)
+        kind = "candidate" if "base_candidate_id" in request else "revision"
+        context = {"reference": edit_reference(kind, parent), "base_revision_id": base}
+
+    check_table(data)
+    max_pages = request["max_pages"]
+    if type(max_pages) is not int or max_pages < 1:
+        raise DomainError("INVALID_PAGE_BUDGET", "Use a positive integer page limit.", path="/max_pages")
+    expected_ids = request["expected_row_ids"]
+    if not isinstance(expected_ids, list) or not 1 <= len(expected_ids) <= MAX_TABLE_ROWS:
+        raise DomainError("INVALID_EXPECTED_ROWS", f"Supply 1–{MAX_TABLE_ROWS} ordered expected row IDs.",
+                          path="/expected_row_ids")
+    expected_set = set()
+    for index, value in enumerate(expected_ids):
+        path = f"/expected_row_ids/{index}"
+        row_id = checked_row_id(value, path)
+        if row_id in expected_set:
+            raise DomainError("DUPLICATE_ROW_ID", "Expected row IDs must be unique.", path=path, row_id=row_id)
+        expected_set.add(row_id)
+
+    actual_ids = [row["id"] for row in data["rows"]]
+    pages = [{"page": start // ROWS_PER_PAGE + 1, "row_ids": actual_ids[start:start + ROWS_PER_PAGE]}
+             for start in range(0, len(actual_ids), ROWS_PER_PAGE)]
+    prediction = {"record_count": len(actual_ids), "expected_record_count": len(expected_ids),
+                  "page_count": len(pages), "max_pages": max_pages, "pages": pages}
+    diagnostics = []
+    if len(pages) > max_pages:
+        diagnostics.append({"code": "TABLE_PAGE_BUDGET_EXCEEDED", "path": "/max_pages",
+                            "predicted_page_count": len(pages), "max_pages": max_pages})
+    if expected_ids != actual_ids:
+        actual_set = set(actual_ids)
+        missing = [row_id for row_id in expected_ids if row_id not in actual_set]
+        unexpected = [row_id for row_id in actual_ids if row_id not in expected_set]
+        first = next((i for i, pair in enumerate(zip(expected_ids, actual_ids)) if pair[0] != pair[1]),
+                     min(len(expected_ids), len(actual_ids)))
+        diagnostics.append({"code": "TABLE_RECORDS_MISMATCH", "path": "/expected_row_ids",
+                            "missing_row_ids": missing, "unexpected_row_ids": unexpected,
+                            "first_difference": {"index": first,
+                                                 "expected_row_id": expected_ids[first] if first < len(expected_ids) else None,
+                                                 "actual_row_id": actual_ids[first] if first < len(actual_ids) else None}})
+    report = {"profile": TABLE_PROFILE, "data_sha256": request_hash(data), **context,
+              "prediction": prediction, "diagnostics": diagnostics}
+    if diagnostics:
+        raise DomainError("TABLE_PREFLIGHT_BLOCKED", "Predicted output did not meet the requested limits or expected records.",
+                          **report)
+    return {"ok": True, **report}
+
+
 class Engine:
     def __init__(self, store, workspace):
         self.store = store
@@ -159,6 +215,8 @@ class Engine:
     def run(self, command, request):
         if command == "inspect":
             return self.inspect(request)
+        if command == "preflight-table":
+            return preflight_table(request, engine=self)
         if command == "status":
             shape(request, ("operation_id",))
             op = operation_id(request["operation_id"])

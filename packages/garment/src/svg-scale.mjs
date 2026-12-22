@@ -44,7 +44,7 @@ function readMetricPaths(xml) {
   return { root, paths };
 }
 
-function pathSpans(d) {
+function metricBox(d) {
   const match = rectangle.exec(d?.trim() ?? '');
   if (!match) return null;
   const [x1, y1, x2, y2, x3, y3, x4, y4, x5, y5] = match.slice(1).map(value => value === undefined ? null : Number(value));
@@ -57,10 +57,22 @@ function pathSpans(d) {
     const [nextX, nextY] = corners[(i + 1) % corners.length];
     return (x === nextX) !== (y === nextY);
   });
-  return aligned ? [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)] : null;
+  return aligned ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : null;
 }
 
-export function diagnoseScale(bytes) {
+function translatedBox(box, chain) {
+  const offset = [0, 0];
+  for (const { attrs } of chain) {
+    if (!attrs.transform) continue;
+    const [x, y = 0] = attrs.transform.match(new RegExp(number, 'g')).map(Number);
+    offset[0] += x;
+    offset[1] += y;
+  }
+  const placed = box.map((value, index) => value + offset[index % 2]);
+  return placed.every(Number.isFinite) ? placed : null;
+}
+
+export function inspectSvgScale(bytes) {
   let xml;
   try { xml = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
   catch { throw new DomainError('INVALID_SVG', 'The Sandy SVG must be UTF-8.'); }
@@ -70,7 +82,7 @@ export function diagnoseScale(bytes) {
     expected_mm: [...EXPECTED_MM], measured_mm: null, tolerance_mm: TOLERANCE_MM,
     viewport_mm: null, view_box: null, units_per_mm: null, metric_box_user_units: null,
   };
-  const indeterminate = reason => ({ ...report, reason });
+  const indeterminate = reason => ({ report: { ...report, reason }, metricBounds: null });
   if (root.name !== 'svg' || root.ns !== SVG_NS) return indeterminate('unsupported_root');
   const page = [root.attrs.width, root.attrs.height].map(value => mm.exec(value?.trim() ?? ''));
   if (page.some(match => !match)) return indeterminate('missing_mm_viewport');
@@ -92,11 +104,19 @@ export function diagnoseScale(bytes) {
   if (chain.some(({ attrs }) => Object.hasOwn(attrs, 'style') ||
       (Object.hasOwn(attrs, 'transform') && !translation.test(attrs.transform.trim()))))
     return indeterminate('unsupported_transform_or_style');
-  const spans = pathSpans(chain.at(-1).attrs.d);
+  const box = metricBox(chain.at(-1).attrs.d);
+  const spans = box && [box[2] - box[0], box[3] - box[1]];
   const measured = spans?.map((span, axis) => span / ratios[axis]);
   if (!measured?.every(value => Number.isFinite(value) && value > 0)) return indeterminate('unsupported_path');
   return {
-    ...report, measured_mm: measured, metric_box_user_units: spans,
-    status: measured.every((value, axis) => Math.abs(value - EXPECTED_MM[axis]) <= TOLERANCE_MM) ? 'pass' : 'mismatch',
+    report: {
+      ...report, measured_mm: measured, metric_box_user_units: spans,
+      status: measured.every((value, axis) => Math.abs(value - EXPECTED_MM[axis]) <= TOLERANCE_MM) ? 'pass' : 'mismatch',
+    },
+    metricBounds: translatedBox(box, chain),
   };
+}
+
+export function diagnoseScale(bytes) {
+  return inspectSvgScale(bytes).report;
 }

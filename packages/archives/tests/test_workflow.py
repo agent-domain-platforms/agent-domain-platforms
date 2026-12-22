@@ -11,7 +11,7 @@ from pathlib import Path
 from adp_archives.cli import main
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples"))
-from make_fixture import make_fixture, png, table
+from make_fixture import make_fixture, make_ocr_fixture, png, table
 
 
 class WorkflowTest(unittest.TestCase):
@@ -240,6 +240,113 @@ class WorkflowTest(unittest.TestCase):
         self.output.symlink_to(self.source, target_is_directory=True)
         self.cli("export", "--revision", committed["revision"], "--output", self.output,
                  "--operation-id", "bad-output", success=False)
+
+    def test_ocr_correction_approval_preserves_source_and_retry(self):
+        source, corrections = make_ocr_fixture(self.root)
+        imported = self.cli("import-batch", "--input", source, "--operation-id", "ocr-import")
+        original = self.cli("audit")
+        proposal = ["propose-ocr", "--base", imported["revision"], "--corrections", corrections,
+                    "--operation-id", "correct"]
+        candidate = self.cli(*proposal)["candidate"]
+        self.assertTrue(self.cli(*proposal)["replayed"])
+        evidence = self.validate(candidate)
+        self.assertTrue(evidence["valid"])
+        review, = evidence["ocr_corrections"]
+        self.assertEqual(review["page_id"], "p01")
+        self.assertEqual(review["issues"], [])
+        self.assertEqual(review["current_image_sha256"], review["prior_ocr_image_sha256"])
+        self.assertNotEqual(review["current_prior_ocr_sha256"], review["replacement_ocr_sha256"])
+        self.assertEqual(self.cli("audit"), original)
+        submitted = corrections / "ocr/edited-p01.txt"
+        replacement = submitted.read_bytes()
+        submitted.write_bytes(b"Changed after validation.\n")
+        self.assertIn("different request", self.cli(*proposal, success=False)["error"])
+        approved = self.commit(candidate, evidence)
+        self.assertTrue(self.commit(candidate, evidence)["replayed"])
+        self.assertEqual(approved["ocr_corrections"], evidence["ocr_corrections"])
+        self.assertEqual(approved["object"], imported["object"])
+        self.assertIn("Stale base", self.commit(candidate, evidence, "new-approval", success=False)["error"])
+        self.assertEqual(self.cli("audit", "--revision", imported["revision"]), original)
+        self.cli("export", "--revision", approved["revision"], "--output", self.output, "--operation-id", "delivery")
+        self.assertTrue(self.cli("verify-export", "--revision", approved["revision"],
+                                 "--output", self.output)["verified"])
+        for path in (source / "scans").iterdir():
+            self.assertEqual((self.output / "scans" / path.name).read_bytes(), path.read_bytes())
+        self.assertEqual((self.output / "ocr/p01.txt").read_bytes(), replacement)
+        self.assertEqual((self.output / "ocr/p02.txt").read_bytes(), (source / "ocr/p02.txt").read_bytes())
+        self.assertEqual((source / "ocr/p01.txt").read_bytes(), b"The resu1t is x2.\n")
+        self.assertEqual(approved["report"]["ocr_rework_page_ids"], [])
+        self.cli("export", "--revision", approved["revision"], "--output", corrections / "overwrite",
+                 "--operation-id", "overlap", success=False)
+
+    def test_ocr_correction_reports_binding_errors_and_rejects_entire_submission(self):
+        source, corrections = make_ocr_fixture(self.root)
+        (source / "expected.csv").write_text("page_id,kind\np01,page\np02,page\np03,page\n", encoding="utf-8")
+        with (source / "intake.csv").open("a", encoding="utf-8") as stream:
+            stream.write("s03,p03,page,p03.png\n")
+        (source / "scans/p03.png").write_bytes(png(33))
+        imported = self.cli("import-batch", "--input", source, "--operation-id", "ocr-import")
+        self.assertTrue(imported["report"]["valid_for_commit"])
+        audit = self.cli("audit")
+        with (corrections / "corrections.csv").open("a", encoding="utf-8") as stream:
+            stream.write(f"p02,{'0'*64},{'a'*64},p02.txt\n")
+            stream.write(f"p03,{hashlib.sha256(png(33)).hexdigest()},{'0'*64},p03.txt\n")
+            stream.write(f"p04,{'0'*64},{'0'*64},p04.txt\n")
+        for page in (2, 3, 4):
+            (corrections / "ocr" / f"p{page:02}.txt").write_bytes(b"Correction.\n")
+        candidate = self.cli("propose-ocr", "--base", imported["revision"], "--corrections", corrections,
+                             "--operation-id", "bad-bindings")["candidate"]
+        evidence = self.validate(candidate)
+        self.assertFalse(evidence["valid"])
+        self.assertEqual({row["page_id"]: row["issues"] for row in evidence["ocr_corrections"]}, {
+            "p01": [], "p02": ["image_mismatch", "prior_ocr_mismatch"],
+            "p03": ["missing_prior_ocr"], "p04": ["missing_scan", "missing_prior_ocr"],
+        })
+        self.commit(candidate, evidence, success=False)
+        self.assertEqual(self.cli("audit"), audit)
+        self.assertEqual(self.cli("status")["head"], imported["revision"])
+
+    def test_ocr_submission_requires_unique_page_and_exact_utf8_files(self):
+        source, corrections = make_ocr_fixture(self.root)
+        imported = self.cli("import-batch", "--input", source, "--operation-id", "ocr-import")
+        proposal = ["propose-ocr", "--base", imported["revision"], "--corrections", corrections,
+                    "--operation-id", "malformed"]
+        manifest = corrections / "corrections.csv"
+        text = manifest.read_text(encoding="utf-8")
+        manifest.write_text(text + text.splitlines()[1] + "\n", encoding="utf-8")
+        self.assertIn("duplicate page_id", self.cli(*proposal, success=False)["error"])
+        manifest.write_text(text, encoding="utf-8")
+        (corrections / "ocr/edited-p01.txt").unlink()
+        self.assertIn("Missing", self.cli(*proposal, success=False)["error"])
+        (corrections / "ocr/edited-p01.txt").write_bytes(b"\xff")
+        self.assertIn("utf-8", self.cli(*proposal, success=False)["error"])
+        self.assertEqual(self.cli("status")["head"], imported["revision"])
+
+    def test_ocr_correction_revalidates_against_the_current_rescan(self):
+        source, corrections = make_ocr_fixture(self.root)
+        imported = self.cli("import-batch", "--input", source, "--operation-id", "ocr-import")
+        rescan = self.root / "ocr-example-rescan"
+        (rescan / "scans").mkdir(parents=True)
+        (rescan / "scans/again.png").write_bytes(png(42))
+        table(rescan / "intake.csv", "scan_id,page_id,kind,file",
+              [("again", "p01", "page", "again.png")])
+        candidate = self.cli("propose", "--base", imported["revision"], "--rework", rescan,
+                             "--remove", "s01", "--operation-id", "rescan")["candidate"]
+        base = self.commit(candidate, self.validate(candidate, "scan-evidence"), "approve-scan")
+        self.assertEqual(base["report"]["ocr_rework_page_ids"], ["p01"])
+        proposal = ["propose-ocr", "--base", base["revision"], "--corrections", corrections]
+        stale = self.cli(*proposal, "--operation-id", "old-binding")["candidate"]
+        wrong = self.validate(stale, "old-image")
+        review, = wrong["ocr_corrections"]
+        self.assertEqual(review["issues"], ["image_mismatch"])
+        self.commit(stale, wrong, "reject-old-image", success=False)
+        manifest = corrections / "corrections.csv"
+        manifest.write_text(manifest.read_text(encoding="utf-8").replace(
+            review["submitted_image_sha256"], review["current_image_sha256"]), encoding="utf-8")
+        updated = self.cli(*proposal, "--operation-id", "current-binding")["candidate"]
+        approved = self.commit(updated, self.validate(updated), "approve-current-image")
+        self.assertEqual(approved["report"]["ocr_rework_page_ids"], [])
+        self.assertEqual((rescan / "scans/again.png").read_bytes(), png(42))
 
     @unittest.skipUnless(os.name == "nt", "Windows junction test")
     def test_windows_junctions_rejected(self):

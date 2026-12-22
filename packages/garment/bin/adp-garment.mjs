@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DomainError, failure, requireThat } from '../src/contracts.mjs';
 import { compareCommittedSvg, initialize, inspect, runOperation } from '../src/operations.mjs';
+import { checkProjection } from '../src/projection.mjs';
 import { findReceipt, queryState, transact } from '../src/state.mjs';
-import { diagnoseScale } from '../src/svg-scale.mjs';
+import { diagnoseScale, inspectSvgScale } from '../src/svg-scale.mjs';
 
 const schemas = {
   capability: { required: [] },
@@ -20,6 +21,7 @@ const schemas = {
   commit: { required: ['state', 'candidate', 'validation', 'operation-id'] },
   export: { required: ['state', 'out', 'operation-id'], optional: ['revision'] },
   'diagnose-scale': { required: ['svg'], optional: ['state', 'revision'] },
+  'check-projection': { required: ['state', 'svg', 'area'], optional: ['revision'] },
   grade: { required: ['state', 'base', 'input', 'operation-id'] },
   'export-grade': { required: ['state', 'grade', 'out', 'operation-id'] },
 };
@@ -67,6 +69,14 @@ function dispatch(command, flags) {
     const reference = state === undefined ? null
       : queryState(path.resolve(state), data => compareCommittedSvg(data, revision, result.svg_sha256));
     return success(command, { ...result, reference });
+  }
+  if (command === 'check-projection') {
+    const { state, svg, area, revision } = flags;
+    const placement = readInput(area);
+    const bytes = fs.readFileSync(svg);
+    const scale = inspectSvgScale(bytes);
+    const reference = queryState(path.resolve(state), data => compareCommittedSvg(data, revision, scale.report.svg_sha256));
+    return success(command, checkProjection(bytes, placement, reference, scale));
   }
   const { state, 'operation-id': operationId, ...args } = flags;
   const statePath = path.resolve(state);

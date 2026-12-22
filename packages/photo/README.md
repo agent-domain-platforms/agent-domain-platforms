@@ -13,6 +13,53 @@ no runtime dependencies. Run `adp-photo capabilities` for the command and
 profile description. Workflow commands return a JSON object on stdout and
 use exit code 2 with `ok: false` on failure.
 
+## Find RAW candidates from filenames
+
+Use `match-filenames` before preparing a JPEG–RAW mapping. It scans only the
+declared RAW directories, compares one or more UTF-8 selection CSVs, and
+returns a read-only JSON report. No workspace or operation ID is required.
+
+| CSV | Exact header | Values |
+| --- | --- | --- |
+| RAW scopes | `session_id,raw_dir` | Existing, non-overlapping folders relative to the source root. Folders are scanned recursively. Several disjoint folders may use the same session ID. |
+| Selection lists | `session_id,filename` | A JPEG filename, RAW filename or extensionless stem. An empty session cell searches all declared scopes. |
+
+Compare portable ASCII filenames case-insensitively. JPEG names and bare
+stems search all supported RAW extensions. A RAW filename also requires its
+extension to match. The report returns each list in input row order and uses
+these outcomes:
+
+- `matched` has one `match` with the session ID and root-relative RAW path.
+- `ambiguous` lists multiple in-scope candidates. Exact spelling gives no preference.
+- `missing` has no in-scope candidate. Other-session paths, if any, are listed separately.
+- `conflict` flags paths that collide by case or multiple rows in one list claiming the same RAW.
+- `invalid` identifies an unknown session or an unsupported extension.
+
+Only `matched` rows have a non-null `match`. A report with unresolved rows
+still exits 0. Invalid CSV structure, unsafe paths, missing scope directories
+and overlapping scopes exit 2. The report ID is reproducible for unchanged
+CSV bytes and enumerated RAW paths. The inventory digest covers names and
+session IDs.
+
+From `packages/photo`, generate a synthetic tree without a mapping CSV:
+
+```powershell
+$names = Join-Path ([IO.Path]::GetTempPath()) ("adp-photo-names-" + [guid]::NewGuid())
+python examples/make_fixture.py $names --filenames-only
+adp-photo match-filenames --root $names --scopes scopes.csv --selections initial-names.csv --selections latest-names.csv
+```
+
+The initial list has one match, one ambiguous name and two missing names
+(one exists in a different session). The latest list has two matches, two
+conflicting rows and one unsupported extension.
+
+Use unique candidates to prepare a reviewed mapping with the actual proof
+JPEG paths and stable asset IDs, then run the existing workflow below.
+Filename agreement alone cannot verify photo identity, recover a renamed
+image or identify a screenshot without a filename. The command only reads
+directory entries and CSVs. RAW decoding, media hashing and file copying
+are outside this command.
+
 ## Inputs
 
 Supply four UTF-8 CSV files (an initial BOM is accepted), using the exact

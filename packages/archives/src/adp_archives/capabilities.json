@@ -28,8 +28,14 @@
       "image_reuse_review": "Advisory exact-byte matches across distinct page IDs, omitting groups where every scan agrees with the trusted register that the page is blank."
     },
     "propose": {"flags": ["--base", "--rework", "--remove (repeatable)", "--operation-id"], "output": ["object", "candidate", "base_revision"]},
-    "validate": {"flags": ["--candidate", "--operation-id"], "output": ["candidate", "base_revision", "validation", "valid", "report"]},
-    "commit": {"flags": ["--candidate", "--validation", "--operation-id"], "output": ["object", "revision", "report"]},
+    "propose-ocr": {
+      "flags": ["--base", "--corrections", "--operation-id"],
+      "output": ["object", "candidate", "base_revision"],
+      "input": {"manifest": "corrections.csv", "columns": ["page_id", "image_sha256", "prior_ocr_sha256", "file"], "media_directory": "ocr", "media": "UTF-8 .txt"},
+      "effect": "Stage replacement text for existing OCR records. Validate and explicitly commit to change OCR. Scans and output OCR filenames are preserved."
+    },
+    "validate": {"flags": ["--candidate", "--operation-id"], "output": ["candidate", "base_revision", "validation", "valid", "report", "ocr_corrections (OCR candidate only)"]},
+    "commit": {"flags": ["--candidate", "--validation", "--operation-id"], "output": ["object", "revision", "report", "ocr_corrections (OCR candidate only)"]},
     "export": {"flags": ["--revision", "--output", "--operation-id"], "output": ["revision", "artifact", "verified", "ocr_rework_page_ids"]},
     "verify-export": {"flags": ["--revision", "--output"], "output": ["revision", "artifact", "verified", "ocr_rework_page_ids"]},
     "status": {"flags": ["--operation-id (optional)"], "output": ["head", "receipt (when requested)"]}

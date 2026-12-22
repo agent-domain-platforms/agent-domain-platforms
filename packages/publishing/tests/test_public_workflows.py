@@ -87,7 +87,10 @@ class PublicCliWorkflows(unittest.TestCase):
         command_dir = self.work / "commands"
         command_dir.mkdir(exist_ok=True)
         stem = f"{self.sequence:03d}-{command}"
-        args = [*self.command, "--state", str(state), command]
+        args = [*self.command]
+        if state is not None:
+            args.extend(("--state", str(state)))
+        args.append(command)
         if example:
             args.append("--example")
         input_text = ""

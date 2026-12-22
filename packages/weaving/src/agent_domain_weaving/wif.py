@@ -16,6 +16,7 @@ import re
 
 PROFILE_VERSION = 'preserving-4shaft-v0.1'
 PROFILES = {4: PROFILE_VERSION, 8: 'preserving-8shaft-v0.1'}
+DIRECT_TIE_PREVIEW_PROFILE = 'preview-4shaft-direct-tie-v0.1'
 MAX_SEARCH_PICKS = 3
 MAX_TREADLE_CHOICES = 4
 MAX_INPUT_BYTES = 1024 * 1024
@@ -111,6 +112,13 @@ class Loaded:
     document: Document
     domain: Domain
     diagnostics: tuple[dict, ...]
+
+
+@dataclass(frozen=True)
+class _DirectTieDraft:
+    threading: tuple[int, ...]
+    tieup: tuple[tuple[int, ...], ...]
+    treadling: tuple[tuple[int, ...], ...]
 
 
 def parse_document(raw: bytes) -> Document:
@@ -236,6 +244,10 @@ def _dense_assignments(fields, section: str, count: int, upper: int, single: boo
 
 def load(raw: bytes) -> Loaded:
     """Read a supported byte-preserving WIF document into an immutable draft."""
+    return _load(raw, direct_tie_preview=False)
+
+
+def _load(raw: bytes, *, direct_tie_preview: bool) -> Loaded | _DirectTieDraft:
     document = parse_document(raw)
     fields = document.fields()
     diagnostics = []
@@ -308,13 +320,20 @@ def load(raw: bytes) -> Loaded:
             for index in range(1, count + 1)
         )
 
-    domain = Domain(
-        shafts, treadles, ends, picks, rising,
-        _dense_assignments(fields, 'THREADING', ends, shafts, True),
-        _dense_assignments(fields, 'TIEUP', treadles, shafts, False),
-        _dense_assignments(fields, 'TREADLING', picks, treadles, True),
-        tuple(palette), colors('WARP', ends), colors('WEFT', picks),
-    )
+    if direct_tie_preview and (shafts != 4 or treadles != 4 or not rising):
+        raise Rejected('UNSUPPORTED_DIRECT_TIE_PROFILE', kind='unsupported',
+                       shafts=shafts, treadles=treadles, rising_shed=rising)
+    threading = _dense_assignments(fields, 'THREADING', ends, shafts, True)
+    tieup = _dense_assignments(fields, 'TIEUP', treadles, shafts, False)
+    if direct_tie_preview and set(tieup) != {(shaft,) for shaft in range(1, 5)}:
+        raise Rejected('UNSUPPORTED_DIRECT_TIEUP', kind='unsupported',
+                       reason='Each treadle must lift exactly one distinct shaft.')
+    treadling = _dense_assignments(fields, 'TREADLING', picks, treadles, not direct_tie_preview)
+    warp_colors, weft_colors = colors('WARP', ends), colors('WEFT', picks)
+    if direct_tie_preview:
+        return _DirectTieDraft(threading, tieup, treadling)
+    domain = Domain(shafts, treadles, ends, picks, rising, threading, tieup,
+                    treadling, tuple(palette), warp_colors, weft_colors)
     opaque_sections = [section for section in fields if section not in STRUCTURAL | {'WIF', 'CONTENTS'}]
     opaque_fields = [
         {'section': section, 'key': key}
@@ -391,6 +410,65 @@ def float_runs(matrix, periodic_ends: bool = False, periodic_picks: bool = False
         for thread, line in enumerate(lines)
         for start, length in _line_runs(line, periodic)
     ]
+
+
+def _compare_direct_tie_lifts(expected, actual: list[list[int]]) -> dict:
+    if not isinstance(expected, list) or len(expected) != len(actual):
+        raise Rejected('INVALID_EXPECTED_LIFTS', expected_pick_count=len(actual))
+    mismatches = []
+    for pick, (requested, lifted) in enumerate(zip(expected, actual), 1):
+        if (not isinstance(requested, list) or not 1 <= len(requested) <= 4
+                or any(type(shaft) is not int or not 1 <= shaft <= 4 for shaft in requested)
+                or len(set(requested)) != len(requested)):
+            raise Rejected('INVALID_EXPECTED_LIFTS', pick=pick,
+                           reason='Each row must contain one to four distinct shaft numbers from 1 through 4.')
+        reference = sorted(requested)
+        if reference != lifted:
+            mismatches.append({'pick': pick, 'expected_shafts': reference, 'actual_shafts': lifted})
+    return {'matches': not mismatches, 'mismatches': mismatches}
+
+
+def preview_direct_tie(
+    raw: bytes,
+    *,
+    periodic_ends: bool = False,
+    periodic_picks: bool = False,
+    max_float: int | None = None,
+    expected_lifts: list[list[int]] | None = None,
+) -> dict:
+    """Analyze simultaneous treadles on an explicit four-shaft direct tie-up."""
+    if max_float is not None and (type(max_float) is not int or max_float < 1):
+        raise Rejected('INVALID_FLOAT_LIMIT')
+    draft = _load(raw, direct_tie_preview=True)
+    active = [sorted(draft.tieup[treadle - 1][0] for treadle in row) for row in draft.treadling]
+    matrix = [[int(shaft in lifted) for shaft in draft.threading] for lifted in active]
+    comparison = None if expected_lifts is None else _compare_direct_tie_lifts(expected_lifts, active)
+    runs = float_runs(matrix, periodic_ends, periodic_picks)
+    violations = (
+        [run for run in runs if run['unbound'] or run['length'] > max_float]
+        if max_float is not None else []
+    )
+    return {
+        'profile': DIRECT_TIE_PREVIEW_PROFILE,
+        'input_sha256': sha(raw),
+        'picks': [
+            {'pick': pick, 'treadles': sorted(treadles), 'active_shafts': lifted}
+            for pick, (treadles, lifted) in enumerate(zip(draft.treadling, active), 1)
+        ],
+        'drawdown': matrix,
+        'liftplan_comparison': comparison,
+        'float_audit': {
+            'policy': {'periodic_ends': periodic_ends, 'periodic_picks': periodic_picks,
+                       'max_float': max_float},
+            'index_base': 0,
+            'max_bounded_length': max((run['length'] for run in runs if not run['unbound']), default=None),
+            'unbound_run_count': sum(run['unbound'] for run in runs),
+            'boundary_runs': [run for run in runs if run['wraps']],
+            'violations': violations,
+            'passed': None if max_float is None else not violations,
+        },
+        'manufacturing_validation': 'NOT_PERFORMED',
+    }
 
 
 def _search_result(matrix, policy, line_cache):

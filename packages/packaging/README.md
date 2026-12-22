@@ -57,6 +57,7 @@ On ordinary execution the exit status describes the command. `validate` can exit
 | `init --svg PATH --spec PATH` | Imports one label and returns the label ID and baseline revision. An imported baseline has no passing evidence yet. |
 | `derive-sku --svg TEMPLATE --spec APPROVAL --sku ID` | Checks the requested SKU against its approval and creates one unconfirmed candidate in a fresh state. Returns SKU, template and spec hashes, baseline and candidate revisions, and changed object IDs. |
 | `audit-sku-ean13 --spec APPROVAL_A --spec APPROVAL_B` | Reads two ApprovalSpecs and flags both entries if distinct SKUs declare the same EAN-13. Run without `--state` or an operation ID. |
+| `check-sheet-layout --spec SHEET.json` | Checks a declared rectangular sheet grid and artwork footprint against each label slot and the printer's printable bounds. Run without `--state`. |
 | `inspect [--revision REV]` | Returns source objects, approval spec, active and committed revisions. Declared semantic fields include anchor position and effective `font_size_mm`. A historical revision remains inspectable. |
 | `patch --base-revision REV --field ID [--text TEXT] [--x MM] [--y MM] [--font-size-mm MM]` | Changes one declared copy field in the active revision and returns a candidate revision. Size is a finite, positive number in page millimetres after transforms. A size-only patch preserves the anchor and other objects. |
 | `compare-font-sizes --revision REV --field ID --font-size-mm MM [--font-size-mm MM ...] --out DIR` | Compares caller-supplied sizes for one copy field. Writes a separate receipt and passing proof PDFs while leaving the job unchanged. |
@@ -110,6 +111,30 @@ adp-packaging audit-sku-ean13 --spec sku-audit-trial/approval-a.json --spec sku-
 Exit 0 means the audit completed. Read `result.status` for `pass` when the declarations have distinct EAN-13 values or `review` when both SKUs share one. In the shared case, both entries report `review` and the `EAN13_SHARED_BY_MULTIPLE_SKUS` issue identifies the two zero-based input indexes. Each entry carries its input order, SKU, EAN-13, status, and raw input SHA-256. Duplicate SKU IDs, malformed approvals, or unreadable files return exit 2 with a JSON error.
 
 Repeat the same command to obtain the same result from unchanged inputs. The audit reads local JSON and returns JSON to stdout. It writes no files and creates no label state. Review a shared number against the authorized product records. The audit covers the two submitted declarations. It does not inspect artwork or physical labels, confirm ownership, issue codes, or approve production.
+
+## Check sheet registration before a proof
+
+`check-sheet-layout` is available in this development checkout. Check for it in `describe`. Use measured sheet and slot dimensions, pitch, margins, the printer's printable rectangle, and the signed translation measured on a proof. For artwork from a single-label job, use its geometry only if the dimensions match the intended slot on the sheet. Supply the actual planned ink extents, including any mark that needs to fit inside the label. The command reads a separate JSON file and leaves artwork, barcodes, ApprovalSpecs and job state untouched.
+
+```powershell
+adp-packaging check-sheet-layout --spec examples/sheet-layout.json
+```
+
+The example uses synthetic dimensions. The six labels all extend past the right edge of their own slots, and `r1c3` and `r2c3` also extend past the printer rectangle. Read `result.status`, then `result.placements[]` for one-based IDs, slot and artwork bounds, clipping sides, margin violations and overlapping IDs. `result.correction` reports the inclusive additional X and Y ranges and the nearest adjustment. Here `nearest_delta_mm` is `[-4.0, 0.0]`. Adding this delta to the declared `[5, 0]` offset gives `[1, 0]`. Rerun the check with the updated value. When the layout cannot be corrected by translation, ranges are `null` and `reason_codes` identify the constraint. A geometry failure still exits 0 with `result.status: "fail"`. A malformed spec is rejected with exit 2.
+
+The spec requires these fields. Coordinates use top-left millimetres. Numeric measurements must be finite, bounded to ±10,000 mm and given in increments of 0.001 mm. The spec has a 16,000-byte limit and supports up to 256 slots.
+
+| Field | Meaning |
+| --- | --- |
+| `schema_version` | String `"1"`. Extra and duplicate keys are rejected. |
+| `sheet_size_mm`, `label_size_mm` | Positive `[width, height]` pairs for the sheet and each identical physical slot. |
+| `rows`, `columns`, `pitch_mm` | Positive integer grid counts and positive `[horizontal, vertical]` distances between adjacent slot origins. |
+| `margins_mm` | `[left, top, right, bottom]` reserved sheet edges. Left and top locate the first slot. |
+| `artwork_insets_mm` | `[left, top, right, bottom]` clearances from each nominal slot edge to the planned rectangular artwork bounds. Zero describes full-slot artwork. |
+| `printable_bbox_mm` | The measured or supplied printer boundary `[x0, y0, x1, y1]` inside the sheet. |
+| `offset_mm` | `[dx, dy]` artwork displacement. Positive values move right and down. |
+
+The returned `sheet_check_id` and `sheet_spec_sha256` bind the result to the exact input bytes. Repeating the same spec returns the same result. Edge contact is allowed. The check uses one translation across an axis-aligned grid. Use separate workflows for PDF imposition, artwork and barcode verification, printer calibration, scaling, skew, feed drift, bleed, and nonrectangular slots.
 
 ## Alpha.4 CLI examples
 

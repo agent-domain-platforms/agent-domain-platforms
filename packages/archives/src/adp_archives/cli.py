@@ -11,7 +11,7 @@ from .batch import image_reuse_review, read_batch, reconcile
 from .bundle import export_bundle, verify_bundle
 from .paths import ArchiveError, safe_path, separate, token
 from .store import open_store
-from .workflow import commit, import_batch, propose, validate
+from .workflow import commit, import_batch, propose, propose_ocr, validate
 
 
 class JsonParser(argparse.ArgumentParser):
@@ -34,6 +34,9 @@ def parser():
     proposal.add_argument("--base", required=True)
     proposal.add_argument("--rework", required=True)
     proposal.add_argument("--remove", action="append", default=[], metavar="SCAN_ID")
+    ocr = commands.add_parser("propose-ocr")
+    ocr.add_argument("--base", required=True)
+    ocr.add_argument("--corrections", required=True)
     commands.add_parser("validate").add_argument("--candidate", required=True)
     approval = commands.add_parser("commit")
     approval.add_argument("--candidate", required=True)
@@ -42,7 +45,7 @@ def parser():
         command = commands.add_parser(name)
         command.add_argument("--revision", required=True)
         command.add_argument("--output", required=True)
-    for name in ("import-batch", "propose", "validate", "commit", "export"):
+    for name in ("import-batch", "propose", "propose-ocr", "validate", "commit", "export"):
         commands.choices[name].add_argument("--operation-id", required=True)
     commands.add_parser("status").add_argument("--operation-id")
     return root
@@ -64,7 +67,7 @@ def run(args):
         batch, blobs = read_batch(source)
         with open_store(store_path, initialize=True, write=True) as store:
             return import_batch(store, operation_id, source, batch, blobs)
-    writes = command in {"propose", "validate", "commit", "export"}
+    writes = command in {"propose", "propose-ocr", "validate", "commit", "export"}
     with open_store(store_path, write=writes) as store:
         if command == "status":
             result = {"head": store.head()}
@@ -86,6 +89,10 @@ def run(args):
             if len(set(removals)) != len(removals):
                 raise ArchiveError("Repeated --remove scan ID")
             return propose(store, operation_id, args.base, source, removals)
+        if command == "propose-ocr":
+            source = safe_path(args.corrections)
+            separate(store_path, source)
+            return propose_ocr(store, operation_id, args.base, source)
         if command == "validate":
             return validate(store, operation_id, args.candidate)
         if command == "commit":

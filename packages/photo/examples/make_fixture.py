@@ -34,7 +34,7 @@ def table(root, name, header, rows):
         writer.writerows(rows)
 
 
-def make_fixture(root):
+def make_fixture(root, *, filenames_only=False):
     root.mkdir()
     mapping = []
     sidecars = []
@@ -57,6 +57,19 @@ def make_fixture(root):
         )
         mapping.extend((camera, alias, asset, jpeg, raw) for alias in aliases)
         sidecars.append((camera, asset, xmp))
+    if filenames_only:
+        table(root, "scopes.csv", ("session_id", "raw_dir"), (
+            ("cam-a", "cam-a/original"), ("cam-b", "cam-b/original"),
+        ))
+        table(root, "initial-names.csv", ("session_id", "filename"), (
+            ("cam-a", "img_0001.JPG"), ("", "IMG_0002.jpeg"), ("cam-b", "IMG_0003.NEF"),
+            ("", "IMG_missing.JPG"),
+        ))
+        table(root, "latest-names.csv", ("session_id", "filename"), (
+            ("cam-a", "IMG_0002.jpg"), ("cam-b", "IMG_0002.JPEG"), ("cam-a", "IMG_0004.NEF"),
+            ("cam-a", "IMG_0004.JPG"), ("cam-a", "IMG_0005.png"),
+        ))
+        return
     table(root, "before.csv", SELECTION, (
         ("cam-a", "IMG_0003"), ("cam-a", "IMG_0001"), ("cam-b", "IMG_0001"),
     ))
@@ -71,4 +84,6 @@ def make_fixture(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    make_fixture(parser.parse_args().root)
+    parser.add_argument("--filenames-only", action="store_true", help="Write filenames and scopes, without mapping CSVs")
+    options = parser.parse_args()
+    make_fixture(options.root, filenames_only=options.filenames_only)

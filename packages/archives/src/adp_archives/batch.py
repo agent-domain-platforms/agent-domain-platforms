@@ -11,6 +11,7 @@ from .store import digest
 EXPECTED = ("page_id", "kind")
 INTAKE = ("scan_id", "page_id", "kind", "file")
 OCR = ("page_id", "image_sha256", "file")
+OCR_CORRECTIONS = ("page_id", "image_sha256", "prior_ocr_sha256", "file")
 KINDS = {"page", "blank", "foldout"}
 IMAGE_TYPES = {"png", "tif", "tiff", "jpg", "jpeg"}
 MAX_BATCH = 512 * 1024 * 1024
@@ -37,6 +38,8 @@ def read_rows(path, columns, key, filenames=None):
             raise ArchiveError(f"{path.name}: unsupported page kind {row['kind']!r}")
         if "image_sha256" in row and not re.fullmatch(r"[0-9a-f]{64}", row["image_sha256"]):
             raise ArchiveError(f"{path.name}: invalid image SHA-256")
+        if "prior_ocr_sha256" in row and not re.fullmatch(r"[0-9a-f]{64}", row["prior_ocr_sha256"]):
+            raise ArchiveError(f"{path.name}: invalid prior OCR SHA-256")
         if filenames:
             stem, dot, extension = row["file"].rpartition(".")
             if not dot or extension not in filenames:
@@ -104,6 +107,58 @@ def read_rework(root):
     snapshot = Snapshot()
     snapshot.attach(intake, root / "scans")
     return intake, csv_hash, snapshot.blobs
+
+
+def read_ocr_corrections(root):
+    files = entries(root)
+    if files.keys() - {"corrections.csv", "ocr"}:
+        raise ArchiveError("An OCR correction directory accepts only corrections.csv and ocr/")
+    rows, csv_hash = read_rows(root / "corrections.csv", OCR_CORRECTIONS, "page_id", {"txt"})
+    if not rows:
+        raise ArchiveError("corrections.csv must contain at least one correction")
+    snapshot = Snapshot()
+    snapshot.attach(rows, root / "ocr", text_files=True)
+    return rows, csv_hash, snapshot.blobs
+
+
+def apply_ocr_corrections(batch, rows):
+    """Check an entire submission before changing any OCR rows."""
+    scans = defaultdict(list)
+    for scan in batch["intake"]:
+        scans[scan["page_id"]].append(scan)
+    prior_records = {record["page_id"]: record for record in batch["ocr"]}
+    updates = {}
+    review = []
+    for row in rows:
+        page = row["page_id"]
+        matching = scans[page]
+        current = matching[0]["sha256"] if len(matching) == 1 else None
+        prior = prior_records.get(page)
+        issues = []
+        if not matching:
+            issues.append("missing_scan")
+        elif len(matching) > 1:
+            issues.append("ambiguous_scan")
+        elif current != row["image_sha256"]:
+            issues.append("image_mismatch")
+        if prior is None:
+            issues.append("missing_prior_ocr")
+        elif prior["sha256"] != row["prior_ocr_sha256"]:
+            issues.append("prior_ocr_mismatch")
+        review.append({
+            "page_id": page, "issues": issues, "submitted_file": row["file"],
+            "submitted_image_sha256": row["image_sha256"], "current_image_sha256": current,
+            "submitted_prior_ocr_sha256": row["prior_ocr_sha256"],
+            "current_prior_ocr_sha256": prior["sha256"] if prior else None,
+            "prior_ocr_image_sha256": prior["image_sha256"] if prior else None,
+            "replacement_ocr_sha256": row["sha256"],
+        })
+        if not issues:
+            updates[page] = {**prior, "image_sha256": current, "sha256": row["sha256"],
+                             "size_bytes": row["size_bytes"]}
+    if len(updates) != len(rows):
+        return batch, review
+    return {**batch, "ocr": [updates.get(row["page_id"], row) for row in batch["ocr"]]}, review
 
 
 def image_reuse_review(batch):

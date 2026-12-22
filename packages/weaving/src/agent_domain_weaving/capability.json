@@ -11,7 +11,8 @@
     "compare a WIF export with the approved threading and treadling values (development checkout)",
     "rank caller-authorized treadling alternatives under a float limit before choosing an edit",
     "rank treadling alternatives while preserving selected pick and warp-end crossings (development checkout)",
-    "derive and compare finite and repeating float reports for a fixed revision"
+    "derive and compare finite and repeating float reports for a fixed revision",
+    "preview simultaneous treadles and compare active shafts with an independent liftplan on a four-shaft rising direct tie-up"
   ],
   "interface": {
     "command": "adp-weaving",
@@ -82,6 +83,36 @@
         "json_pointer": "/error/details/input_sha256",
         "condition": "inspect --input completely reads a file of at most 1 MiB and WIF validation rejects it"
       }
+    },
+    "preview-direct-tie": {
+      "release_status": "development checkout only",
+      "profile": "preview-4shaft-direct-tie-v0.1",
+      "required": ["--input PATH"],
+      "optional": ["--expected-lifts JSON", "--periodic-ends", "--periodic-picks", "--max-float N"],
+      "requires": [
+        "WIF 1.1 with the same size, header, CONTENTS, encoding and color rules as the editing profiles",
+        "exactly four shafts and four treadles with explicit rising shed",
+        "one distinct shaft per treadle in a dense one-to-one TIEUP",
+        "dense THREADING with one shaft per end and dense TREADLING with one to four distinct treadles per pick"
+      ],
+      "operation_id_required": false,
+      "result_fields": ["profile", "input_sha256", "picks", "drawdown", "liftplan_comparison", "float_audit", "manufacturing_validation"],
+      "pick_fields": ["pick", "treadles", "active_shafts"],
+      "pick_coordinate_base": 1,
+      "drawdown": "Array of rows in pick order and columns in warp-end order. A 1 means warp on the face.",
+      "expected_lifts": "Optional JSON array with one nonempty list of unique integers 1 through 4 per pick. Shaft order does not affect equality.",
+      "liftplan_comparison": {"fields": ["matches", "mismatches"], "mismatch_fields": ["pick", "expected_shafts", "actual_shafts"], "without_reference": null},
+      "float_audit": {
+        "fields": ["policy", "index_base", "max_bounded_length", "unbound_run_count", "boundary_runs", "violations", "passed"],
+        "coordinate_base": 0,
+        "periodic_ends": "Repeat warp ends across each weft pick.",
+        "periodic_picks": "Repeat weft picks along each warp end.",
+        "max_float": "Positive limit in crossings. A longer run or an unbound run fails.",
+        "without_limit": {"passed": null, "violations": []}
+      },
+      "errors": ["UNSUPPORTED_DIRECT_TIE_PROFILE", "UNSUPPORTED_DIRECT_TIEUP", "UNSUPPORTED_LIFTPLAN_OR_DUAL", "UNSUPPORTED_SPARSE_OR_EXTRA", "DUPLICATE_ASSIGNMENT", "INVALID_EXPECTED_LIFTS", "INVALID_FLOAT_LIMIT"],
+      "effects": "Read one WIF without opening a workspace or issuing an edit, export or evidence reference. Completed mismatches and float failures are reported under result with ok:true.",
+      "limits": "The result is a digital interlacement preview. It does not establish loom behavior or manufacturing validity and is not accepted by the editor."
     },
     "compare-edits": {
       "release_status": "development checkout only",

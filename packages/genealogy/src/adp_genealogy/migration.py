@@ -1,5 +1,6 @@
 """GEDCOM snapshots, evidence-based repair plans, and detached export checks."""
 
+import json
 import os
 import re
 from collections import Counter, defaultdict
@@ -81,7 +82,7 @@ def baseline(ged, media_root):
     return {"id": identity("baseline", payload), **payload}
 
 
-def load_baseline(data, tree):
+def read_baseline(data):
     if not isinstance(data, dict):
         raise ValueError("Invalid baseline document")
     data = data.get("baseline", data)
@@ -91,20 +92,19 @@ def load_baseline(data, tree):
     if set(payload) != {"profile", "source_sha256", "structure_sha256", "references"}:
         raise ValueError("Invalid baseline fields")
     if (
-        payload["profile"] != PROFILE or not isinstance(payload["source_sha256"], str)
-        or not HEX.fullmatch(payload["source_sha256"])
+        payload["profile"] != PROFILE
+        or any(not isinstance(payload[key], str) or not HEX.fullmatch(payload[key])
+               for key in ("source_sha256", "structure_sha256"))
         or data.get("id") != identity("baseline", payload)
     ):
         raise ValueError("Invalid baseline profile or digest")
-    if payload["structure_sha256"] != digest_json(tree.skeleton()):
-        raise ValueError("Baseline does not match the non-media structure and record IDs")
     refs = payload["references"]
-    if not isinstance(refs, dict) or refs.keys() != tree.slots.keys():
-        raise ValueError("Baseline does not cover the same media slots")
+    if not isinstance(refs, dict):
+        raise ValueError("Invalid baseline references")
     for slot, row in refs.items():
         if not isinstance(row, dict) or set(row) != {"payload", "sha256", "attachments"}:
             raise ValueError(f"Invalid baseline fields for {slot}")
-        if not isinstance(row["payload"], str) or row["attachments"] != tree.attachments(slot):
+        if not isinstance(row["payload"], str) or not isinstance(row["attachments"], list):
             raise ValueError(f"Invalid baseline payload or attachment evidence for {slot}")
         digest = row["sha256"]
         if digest is not None and (
@@ -113,6 +113,102 @@ def load_baseline(data, tree):
         ):
             raise ValueError(f"Invalid baseline digest for {slot}")
     return data
+
+
+def load_baseline(data, tree):
+    data = read_baseline(data)
+    if data["structure_sha256"] != digest_json(tree.skeleton()):
+        raise ValueError("Baseline does not match the non-media structure and record IDs")
+    refs = data["references"]
+    if refs.keys() != tree.slots.keys():
+        raise ValueError("Baseline does not cover the same media slots")
+    for slot, row in refs.items():
+        if row["attachments"] != tree.attachments(slot):
+            raise ValueError(f"Invalid baseline payload or attachment evidence for {slot}")
+    return data
+
+
+def receipt_path_status(path, expected, observed, excluded):
+    if path is None:
+        return "unsupported_path"
+    if any(path == entry or path.startswith(entry + "/") for entry in excluded):
+        return "excluded"
+    if expected is None:
+        return "no_baseline_digest"
+    if observed is None:
+        return "missing"
+    return "matches" if observed == expected else "different_bytes"
+
+
+def preflight(ged, media_root, baseline_file):
+    """Compare a received standalone tree and media folder with pre-move evidence."""
+    baseline_file = check(baseline_file)
+    evidence = read_baseline(json.loads(baseline_file.read_text(encoding="utf-8-sig")))
+    raw, tree, files, excluded = snapshot(ged, media_root)
+    root = absolute(media_root)
+    control_files = {
+        portable_key(path.relative_to(root).as_posix())
+        for path in (absolute(ged), baseline_file) if path.is_relative_to(root)
+    }
+    files = {path: digest for path, digest in files.items() if portable_key(path) not in control_files}
+    by_digest = defaultdict(list)
+    for path, digest in files.items():
+        by_digest[digest].append(path)
+
+    refs = evidence["references"]
+    same_structure = (
+        evidence["structure_sha256"] == digest_json(tree.skeleton())
+        and refs.keys() == tree.slots.keys()
+        and all(row["attachments"] == tree.attachments(slot) for slot, row in refs.items())
+    )
+    received = {row["id"]: row for row in describe(tree, files)} if same_structure else {}
+    rows = []
+    for slot, ref in sorted(refs.items()):
+        _, path = file_path(ref["payload"])
+        expected = ref["sha256"]
+        observed = files.get(path)
+        path_status = receipt_path_status(path, expected, observed, excluded)
+        matches = sorted(by_digest.get(expected, []))
+        if expected is None:
+            content_status = "unverifiable"
+        elif observed == expected:
+            content_status = "at_expected_path"
+        elif len(matches) > 1:
+            content_status = "multiple_elsewhere"
+        elif matches:
+            content_status = "elsewhere"
+        else:
+            content_status = "not_found"
+        reference = received.get(slot)
+        if reference is not None:
+            received_path = reference["path"]
+            reference = {
+                "payload": reference["payload"], "path": received_path, "sha256": reference["sha256"],
+                "matches_baseline_path": path is not None and path == received_path,
+                "status": receipt_path_status(received_path, expected, reference["sha256"], excluded),
+            }
+        rows.append({
+            "id": slot, "attachments": ref["attachments"],
+            "expected_payload": ref["payload"], "expected_path": path, "expected_sha256": expected,
+            "expected_path_sha256": observed, "expected_path_status": path_status,
+            "content_status": content_status, "matching_paths": matches,
+            "received_reference": reference,
+        })
+    valid = same_structure and not tree.dangling_links and all(
+        row["expected_path_status"] == "matches"
+        and row["received_reference"]["matches_baseline_path"]
+        for row in rows
+    )
+    return {
+        "baseline": evidence["id"], "source_sha256": sha256(raw), "valid": valid,
+        "attachment_check": "matches_baseline" if same_structure else "structure_mismatch",
+        "inventory": {"file_count": len(files), "empty": not files, "excluded_entries": excluded},
+        "counts": {
+            "expected_path": dict(Counter(row["expected_path_status"] for row in rows)),
+            "content": dict(Counter(row["content_status"] for row in rows)),
+        },
+        "files": rows, "dangling_links": tree.dangling_links,
+    }
 
 
 def import_source(store, ged, media_root):

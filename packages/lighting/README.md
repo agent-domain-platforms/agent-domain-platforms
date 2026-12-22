@@ -92,6 +92,39 @@ any width disagreement, missing resource or unknown mode. A default
 `import-mvr` and `import-patch` retain the original field CSV behavior and
 can recover receipts from an existing store.
 
+### Audit fixture bindings across patch versions
+
+Check for `audit-patch-identity` in `adp-lighting capabilities` before using
+this example. The Alpha 10 wheel predates this command.
+
+Run this audit before handing off a revised patch. Import both patches into
+one store, propose them against the same MVR design revision and validate
+each. Both reports must be valid and use the same CSV profile. Use the
+appropriate UUIDs or explicit mappings for each patch.
+
+For a synthetic example, import `examples/design.mvr` and use
+`examples/field-ok.csv` with `examples/mapping.json` for the first proposal.
+Use `examples/field-identity-swapped.csv` without a mapping for the second.
+Pass the two `validation` references from `validate`.
+
+```sh
+adp-lighting --store rig.sqlite audit-patch-identity --before BEFORE_VALIDATION --after AFTER_VALIDATION
+```
+
+Both patches validate individually. The audit reports two `reassigned`
+field IDs and the reciprocal pair `["front-01", "front-02"]` in
+`reciprocal_swaps`. Each reassignment includes the old and new fixture UUID,
+matching basis, patch record, design layer and position UUIDs, and field
+address. Use that evidence to investigate the change before committing.
+Added and removed field IDs are reported separately. Row reordering and
+address-only moves do not count as identity changes.
+
+The audit is read-only and takes no operation ID. An `ok: true` response
+means the comparison completed. It does not approve the handoff or infer
+which binding is correct. It reads the supported CSV identifiers and MVR
+fixture UUIDs. Native Lightwright IDs and values that change while all
+visible bindings stay fixed are outside this audit.
+
 ### Compare two patch validations
 
 With the installed CLI, import the design once with `--with-gdtf`. Import

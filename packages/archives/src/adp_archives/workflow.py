@@ -1,6 +1,6 @@
 """Snapshot, candidate, validation and approval operations."""
 
-from .batch import read_rework, reconcile
+from .batch import apply_ocr_corrections, read_ocr_corrections, read_rework, reconcile
 from .paths import ArchiveError
 
 
@@ -54,16 +54,41 @@ def propose(store, operation_id, base, root, removals):
     return store.mutate(operation_id, "propose", request, apply)
 
 
-def validation_body(candidate_ref, candidate):
-    return {"candidate": candidate_ref, "base_revision": candidate["base"],
-            "report": reconcile(candidate["state"])}
+def propose_ocr(store, operation_id, base, root):
+    rows, csv_hash, blobs = read_ocr_corrections(root)
+    change = {"rows": rows, "corrections_csv_sha256": csv_hash}
+
+    def apply():
+        revision = require_current(store, base)
+        state, _ = apply_ocr_corrections(revision["state"], rows)
+        store.put_blobs(blobs)
+        store.record_source(root)
+        candidate = store.put("candidate", {
+            "type": "ocr_correction", "base": base, "object": revision["object"],
+            "state": state, "change": change,
+        })
+        return {"candidate": candidate, "base_revision": base, "object": revision["object"]}
+
+    return store.mutate(operation_id, "propose-ocr", {"base": base, "source": str(root), **change}, apply)
+
+
+def validation_body(candidate_ref, candidate, base):
+    report = reconcile(candidate["state"])
+    evidence = {"candidate": candidate_ref, "base_revision": candidate["base"], "report": report}
+    if candidate.get("type") == "ocr_correction":
+        state, review = apply_ocr_corrections(base["state"], candidate["change"]["rows"])
+        if state != candidate["state"] or base["object"] != candidate["object"]:
+            raise ArchiveError("Stored OCR candidate does not match its base and submission")
+        evidence["ocr_corrections"] = review
+        report["valid_for_commit"] = report["valid_for_commit"] and not any(row["issues"] for row in review)
+    return evidence
 
 
 def validate(store, operation_id, candidate_ref):
     def apply():
         candidate = store.get(candidate_ref, "candidate")
-        require_current(store, candidate["base"])
-        evidence = validation_body(candidate_ref, candidate)
+        base = require_current(store, candidate["base"])
+        evidence = validation_body(candidate_ref, candidate, base)
         validation = store.put("validation", evidence)
         return {**evidence, "validation": validation, "valid": evidence["report"]["valid_for_commit"]}
 
@@ -73,17 +98,22 @@ def validate(store, operation_id, candidate_ref):
 def commit(store, operation_id, candidate_ref, validation_ref):
     def apply():
         candidate = store.get(candidate_ref, "candidate")
-        require_current(store, candidate["base"])
+        base = require_current(store, candidate["base"])
         evidence = store.get(validation_ref, "validation")
-        if evidence != validation_body(candidate_ref, candidate):
+        if evidence != validation_body(candidate_ref, candidate, base):
             raise ArchiveError("Validation does not match this candidate and its current evidence")
         if not evidence["report"]["valid_for_commit"]:
+            if candidate.get("type") == "ocr_correction":
+                raise ArchiveError("OCR candidate has unresolved page or correction findings")
             raise ArchiveError("Candidate has unresolved page reconciliation findings")
         revision = store.put("revision", {
             "object": candidate["object"], "stage": "committed", "parent": candidate["base"],
             "candidate": candidate_ref, "validation": validation_ref, "state": candidate["state"],
         })
         store.set_head(revision)
-        return {"revision": revision, "object": candidate["object"], "report": evidence["report"]}
+        result = {"revision": revision, "object": candidate["object"], "report": evidence["report"]}
+        if "ocr_corrections" in evidence:
+            result["ocr_corrections"] = evidence["ocr_corrections"]
+        return result
 
     return store.mutate(operation_id, "commit", {"candidate": candidate_ref, "validation": validation_ref}, apply)

@@ -55,6 +55,28 @@
       "numeric_limit": {"maximum": 9007199254740991, "out_of_range": "derived_integer_out_of_range", "paths_relative_to": "scenario"},
       "effect": "Read-only comparison in input order. Uses derived cuts and fixed direction. Infeasible scenarios carry findings and omit purchase totals."
     },
+    "check-cut-stock": {
+      "argv": ["adp-quilting", "check-cut-stock", "{inventory}"],
+      "effect": "Read-only count of identical rectangular cuts on finite sheets. Exit 0 includes a material shortfall. Invalid input exits 2.",
+      "input_contract": {
+        "stdin_argument": "-",
+        "units": "eighth-inch",
+        "required_fields": ["units", "piece", "orientation", "required_count", "stock"],
+        "additional_fields_allowed": false,
+        "maximum_integer": 9007199254740991,
+        "required_count_minimum": 1,
+        "piece_variants": {
+          "cut": {"required_fields": ["basis", "width", "length"]},
+          "finished": {"required_fields": ["basis", "width", "length", "seam_allowance"], "seam_allowance_minimum": 0, "per_edge": true}
+        },
+        "orientation": ["fixed", "uniform-quarter-turn"],
+        "stock": {"min_items": 1, "required_fields": ["id", "sheets", "width", "length", "edge_trim"], "unique_ids": true, "sheets_minimum": 0, "edge_trim_minimum": 0, "edge_trim_per_edge": true}
+      },
+      "example": {"inventory": "examples/cut-stock.json", "capacity": 9, "shortfall": 1, "sufficient": false},
+      "output": ["units", "orientation", "cut", "required_count", "capacity", "shortfall", "sufficient", "stock"],
+      "stock_fields": ["id", "sheets", "usable_width", "usable_length", "rotated", "across", "along", "pieces_per_sheet", "capacity", "sheets_needed_if_only_group", "extra_sheets_if_covering_shortfall"],
+      "limits": "Counts a regular grid per sheet. A quarter turn applies to every cut on that sheet. Sheet estimates are separate alternatives and null when no piece fits. No mixed layouts or combined scraps."
+    },
     "check-trim": {
       "argv": ["adp-quilting", "check-trim", "{measurements}"],
       "input": ["JSON file or stdin with units, target and measured blocks"],

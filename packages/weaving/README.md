@@ -29,7 +29,7 @@ Four- and eight-shaft WIF drafts share the same revision, candidate, drawdown, v
 - Edits replace numeric tokens on existing `THREADING` or `TREADLING` entries. Other bytes, including original line endings, whitespace, comments and accepted opaque metadata, are preserved. A no-op preserves all bytes. Opaque metadata has no manufacturing interpretation in this profile.
 - Liftplan, dual encoding, translations, sparse or zero loom assignments, multiple shafts or treadles per assignment, other shaft counts, contradictory declarations, duplicate or non-canonical structural keys, and unsupported encoding or colors produce explicit errors.
 
-In source builds with the expanded assignment diagnostic, `UNSUPPORTED_SPARSE_OR_EXTRA` includes the affected `section`, `expected_index_count`, sorted one-based `missing_indices`, and `unexpected_key_count`. The count covers keys outside the required range of 1 through `expected_index_count`. Use these details to locate the entries in the source WIF. The error leaves the file unchanged. A tie-up can connect one treadle to several shafts. If a pick uses several treadles, `UNSUPPORTED_MULTI_ASSIGNMENT` identifies the one-based pick in `error.details.index`. Use a tool that supports that draft's treadling or liftplan.
+In source builds with the expanded assignment diagnostic, `UNSUPPORTED_SPARSE_OR_EXTRA` includes the affected `section`, `expected_index_count`, sorted one-based `missing_indices`, and `unexpected_key_count`. The count covers keys outside the required range of 1 through `expected_index_count`. Use these details to locate the entries in the source WIF. The error leaves the file unchanged. A tie-up can connect one treadle to several shafts. The editor returns `UNSUPPORTED_MULTI_ASSIGNMENT` with the one-based pick in `error.details.index` when a pick uses several treadles. The source build offers a separate [direct-tie preview](#preview-a-four-shaft-direct-tie-up) for a limited subset of those drafts.
 
 The float report covers both faces and finite or repeated boundaries. The caller sets the policy. End, shaft, pick and treadle numbers in edits start at 1. Float record coordinates start at 0, and `unbound: true` marks a run that repeats without a break. Physical weaving, material performance, commercial editor compatibility and loom control remain unverified. An earlier test found that Weave Generator opened two preserved WIF outputs and dropped production metadata when it saved them. Export through this package preserves those bytes on the supported profile.
 
@@ -76,6 +76,7 @@ The Alpha 10 capability card labels `compare-edits`, `search --protect` and the 
 | Command | References and effects |
 | --- | --- |
 | `inspect` | Check a WIF path without a workspace, read a stored revision or candidate by `--ref`, or resolve the current head by `--draft`. |
+| `preview-direct-tie` (source build) | Read a four-shaft direct-tie WIF and report the combined lifts, drawdown and boundary floats. Optionally compare against expected lifts. |
 | `compare-edits` | Compare an original WIF and an export against the required final values of approved edits. Read `result.matches` for the verdict. |
 | `import` | Store a supported source WIF as a committed revision. Optionally pin the source SHA-256. |
 | `rethread` | Create a candidate with `--ref REF --end N --shaft N`. The end must already exist and the shaft must be in the draft. |
@@ -216,6 +217,20 @@ List each required final assignment once. In `THREADING`, the one-based `index` 
 A completed comparison returns `ok: true`. Accept the file only if `result.matches` is also true. A mismatch reports `first_mismatch` using a zero-based byte offset and a one-based line and byte column in the expected export. `expected_byte` and `exported_byte` are integers or `null` at EOF. Invalid originals or rules and file I/O errors return `ok: false`.
 
 Compare `result.original_sha256` with the original revision's import digest and `result.exported_sha256` with the export receipt when connecting the check to a workspace. The command does not access that workspace or write either input. Repeating it with the same file bytes and rules gives the same result. Both files are limited to 1 MiB. The comparison checks preservation of all other bytes and the approved final assignments. Use `verify` separately to check floats.
+
+### Preview a four-shaft direct tie-up
+
+In a source build, read the [synthetic direct-tie WIF](examples/direct-tie-preview.wif). The tie-up maps treadles 1–4 to shafts 3, 1, 4 and 2. Pressing treadles 4 and 2 together on pick 1 lifts shafts 1 and 2. Supply the independently traced shaft lists in pick order.
+
+```powershell
+adp-weaving preview-direct-tie --input examples/direct-tie-preview.wif --expected-lifts '[[1,2],[3],[3,4],[1,2]]' --max-float 3 --periodic-ends --periodic-picks
+```
+
+The comparison returns `result.liftplan_comparison.matches: true`. With both boundaries repeated, `result.float_audit.passed` is false because the face float on pick 2 spans four warp ends. With neither repeat flag, the longest float spans three crossings and the same limit passes. Compare these verdicts separately. A completed preview has `ok: true` even when the reference differs or the float limit fails. Without a limit, `result.float_audit.passed` is null. Without expected lifts, `result.liftplan_comparison` is null.
+
+Pick and shaft numbers start at 1. Drawdown rows follow pick order and columns follow warp-end order. A cell of 1 puts warp on the face. Float `thread` and `start` coordinates start at 0. `--periodic-ends` repeats the ends across each pick and `--periodic-picks` repeats the picks along each warp end. `boundary_runs` includes runs that wrap or stay unbroken across repeats. An unbroken run exceeds any finite limit.
+
+This preview requires explicit rising shed and exactly four shafts and four treadles, with a unique single shaft tied to each treadle. The WIF must also meet the existing header, color, size and dense assignment rules. Sinking shed, liftplan input, and other tie-ups are outside this profile. The command reads the input once, returns its digest and opens no workspace. It produces no editable reference, commit evidence, or WIF export. Physical loom behavior and fabric performance remain unverified.
 
 ## Verify the package
 

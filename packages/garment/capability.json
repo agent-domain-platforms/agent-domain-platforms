@@ -125,6 +125,33 @@
       "reference": "Null without state. Otherwise includes revision_id, artifact_id and matches_export, which compares SVG bytes to the recorded export of that committed revision.",
       "limits": "Document attributes only. No CSS layout, projector, printer or physical size validation. A missing or unsupported reference leaves measured_mm null."
     },
+    "check-projection": {
+      "availability": "unreleased source candidate",
+      "state_required": true,
+      "required_arguments": ["--state", "--svg", "--area"],
+      "optional_arguments": ["--revision"],
+      "default_revision": "head",
+      "input": "Unmodified SVG exported from the selected validated committed Sandy revision, plus a local JSON projection area. The SVG must have a 1:1 millimetre viewport and a 100 by 50 mm metric reference rectangle.",
+      "area_schema": {
+        "type": "object", "additionalProperties": false,
+        "required": ["unit", "width_mm", "height_mm", "margin_mm", "origin_mm"],
+        "properties": {
+          "unit": { "const": "mm" },
+          "width_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "height_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "margin_mm": { "type": "number", "minimum": 0 },
+          "origin_mm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+        }
+      },
+      "placement": "A uniform margin on all sides leaves positive usable width and height. origin_mm is the SVG viewport top-left measured from the projection area's top-left, in millimetres. Keep export placement and orientation. Only translate by this origin.",
+      "effect": "Read the committed export, check source scale and exact byte binding, then check cut and seam centerline bounds and the metric rectangle against the SVG viewport and the usable area. No resizing, repositioning of pieces, export, state write or operation receipt.",
+      "result_fields": ["status", "reason", "area", "usable_bounds_mm", "reference", "scale", "features"],
+      "result_statuses": ["pass", "mismatch", "indeterminate"],
+      "status_rule": "Read result.status even when ok is true. Only pass confirms fit for the stated document placement. Invalid area JSON, SVG XML or committed references return the nonzero error envelope.",
+      "feature_fields": ["part", "role", "document_bounds_mm", "projection_bounds_mm", "svg_viewport_overflow_mm", "usable_area_overflow_mm"],
+      "bounds_order": ["left", "top", "right", "bottom"],
+      "limits": "Exact committed Sandy export geometry only. Bounds cover line centers and the metric rectangle, with an arithmetic tolerance of 0.00000001 mm. No stroke visibility, layer selection, page tiling, optical calibration, or physical output guarantee."
+    },
     "status": { "state_required": true, "required_arguments": ["--operation-id"], "effect": "read a stored operation receipt, including recorded failures" },
     "grade": { "state_required": true, "required_arguments": ["--base", "--input", "--operation-id"], "effect": "generate and validate exactly three supplied sizes against one intact committed base without moving HEAD", "result_fields": ["grade_id", "project_id", "base_revision", "input_sha256", "passed", "sizes", "adjacent_deltas_mm"], "partial_failure": "the command can succeed with result.passed=false; inspect per-size error/failures" },
     "export-grade": { "state_required": true, "required_arguments": ["--grade", "--out", "--operation-id"], "effect": "export only an entirely passing set after reference and hash checks", "files": ["size-<id>.pattern.json", "size-<id>.pattern.svg", "manifest.json"], "existing_directory": "accepted only for the identical complete saved bundle" }

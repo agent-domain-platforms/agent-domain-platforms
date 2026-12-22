@@ -36,6 +36,20 @@ The calculation derives cuts from the specified size's grid and fabric. Each pie
 
 A scenario that would emit an integer above 9,007,199,254,740,991 is reported as infeasible with `derived_integer_out_of_range`. Its `paths` identify the affected fields relative to that scenario. The other width is still evaluated.
 
+## Check cuts against fabric on hand
+
+In a development checkout that declares `check-cut-stock` in `adp-quilting capabilities`, run this from the package directory:
+
+```sh
+adp-quilting check-cut-stock examples/cut-stock.json
+```
+
+One 18 × 21 inch sheet fits nine 5½-inch squares in a 3 × 3 grid. For ten requested pieces the report has `sufficient: false` and `shortfall: 1` even on exit 0. Two sheets of that type would cover the full requirement, or one more sheet would cover the shortfall.
+
+Use integer eighth-inches and group identical sheets under unique stock IDs. Width and length are the actual measured dimensions before deducting `edge_trim` once per edge. Use zero if the measurements are already usable. Supply a seam-inclusive piece with `basis: "cut"`, or use `basis: "finished"` and give the per-edge `seam_allowance`. Use `fixed` for directional cuts. `uniform-quarter-turn` checks both orientations and uses the better regular grid on each sheet, keeping the given direction on a tie.
+
+The report sums capacity across independent sheets. Each group's sheet estimates are alternatives for covering either the full requirement or the remaining shortfall. When a piece cannot fit, the group contributes zero capacity and both estimates are `null`. The calculation covers the declared grid and measurements and excludes mixed orientations or sizes on one sheet, arbitrary nesting, pooled scraps, and stretch. Invalid requests exit 2 with a JSON error. Pass `-` to read JSON from stdin. The command writes no state.
+
 ## Check measured block dimensions
 
 Run this read-only check from the package directory with the installed Alpha 10 CLI. The Alpha 9 wheel predates this command.

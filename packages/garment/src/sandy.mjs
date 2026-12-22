@@ -209,6 +209,41 @@ function exported(svg) {
   return { parts, view, width: mm('width'), height: mm('height') };
 }
 
+function cubicExtrema(segment, axis) {
+  const [p0, p1, p2, p3] = segment.slice(1).map(p => p[axis]);
+  const a = -p0 + 3 * p1 - 3 * p2 + p3;
+  const b = 2 * (p0 - 2 * p1 + p2);
+  const c = p1 - p0;
+  if (Math.abs(a) < 1e-12) return Math.abs(b) < 1e-12 ? [] : [-c / b];
+  const discriminant = b * b - 4 * a * c;
+  if (discriminant < 0) return [];
+  const root = Math.sqrt(discriminant);
+  return [(-b - root) / (2 * a), (-b + root) / (2 * a)];
+}
+
+function contourBounds({ ops, offset }) {
+  const points = segments(ops).flatMap(segment => {
+    if (segment[0] === 'L') return segment.slice(1);
+    const extrema = [0, 1].flatMap(axis => cubicExtrema(segment, axis));
+    return [segment[1], segment[4], ...extrema.filter(t => t > 0 && t < 1).map(t => at(segment, t))];
+  });
+  const xs = points.map(p => p[0]);
+  const ys = points.map(p => p[1]);
+  return [Math.min(...xs) + offset[0], Math.min(...ys) + offset[1],
+    Math.max(...xs) + offset[0], Math.max(...ys) + offset[1]];
+}
+
+export function projectionContours(svg) {
+  const { parts } = exported(svg);
+  return [SKIRT, BAND].flatMap(part => {
+    const { seam, sa } = parts[part];
+    if (!seam) fail('INVALID_SVG', `Missing seam contour for ${part}`);
+    const contours = [{ part, role: sa ? 'seam' : 'seam_and_cut', bounds: contourBounds(seam) }];
+    if (sa) contours.push({ part, role: 'cut', bounds: contourBounds(sa) });
+    return contours;
+  });
+}
+
 export function verify(settings, pattern, svg) {
   const checks = [];
   const check = (id, observed, expected, tolerance = 0) => {

@@ -76,6 +76,19 @@
       "store_required": false,
       "geometry_fit": ["requires_piece_and_material_mapping", "outside_profile", "inconclusive"]
     },
+    "inspect-linework": {
+      "profile": "straight-vector-pdf-linework-v1",
+      "input": ["pdf", "page (one-based)", "region-mm X0 Y0 X1 Y1", "scale (optional, default 1)", "near-mm (required, 0 disables proximity)"],
+      "output": ["document_sha256", "page", "input_scale", "origin", "region_mm", "units", "near_mm", "segments", "findings", "source_findings", "reader_warnings", "coverage", "assessment"],
+      "effect": "Read selected straight painted PDF paths without creating a project, changing paths, or assigning pieces or materials.",
+      "store_required": false,
+      "segment_fields": ["id", "path_id", "operation_index", "subpath_index", "points_mm", "length_mm"],
+      "findings": ["DANGLING_ENDPOINT", "NEAR_MISS", "DUPLICATE_SEGMENT", "PARTIAL_OVERLAP", "INTERIOR_CROSSING", "ZERO_LENGTH_SEGMENT"],
+      "topology": "Coordinates are scaled mm from the MediaBox lower-left. Exact endpoint contacts and T junctions are connected. Near misses are unrepaired. Finding rows reference local segment IDs.",
+      "limits": {"max_segments": 512, "max_findings": 1024, "max_region_coordinate_mm": 1000000, "max_near_mm": 1000000},
+      "budget_error": "UNSUPPORTED_LINEWORK",
+      "next_action": "Read assessment (clear, issues_found, inconclusive). Inspect finding locations in the source drawing. If coverage is partial, resolve source findings or reader warnings before trusting the selection."
+    },
     "init": {
       "input": [
         "model",

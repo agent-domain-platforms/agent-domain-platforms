@@ -11,9 +11,11 @@ from __future__ import annotations
 from contextlib import closing
 import copy
 import math
+import os
 from pathlib import Path
 import sqlite3
 import unittest
+from unittest.mock import patch as patch_environment
 
 try:
     from . import test_public_workflows as workflows
@@ -144,6 +146,61 @@ class TableAndComparisonWorkflows(unittest.TestCase):
     patch = workflows.PublicCliWorkflows.patch
     validate = workflows.PublicCliWorkflows.validate
 
+    def test_table_preflight_checks_limits_and_expected_ids_without_rendering(self):
+        # Unavailable Typst and font paths make accidental rendering fail.
+        self.enterContext(patch_environment.dict(os.environ, ADP_TYPST=str(self.work / "missing-typst"),
+                                                ADP_FONT_DIR=str(self.work / "missing-fonts")))
+        before = synthetic_table()
+        ids = [row["id"] for row in before["rows"]]
+        request = {"data": before, "expected_row_ids": ids, "max_pages": 1}
+        one = self.cli(None, "preflight-table", request)
+        self.assertEqual(one["prediction"], {"record_count": 11, "expected_record_count": 11, "page_count": 1,
+                                            "max_pages": 1, "pages": [{"page": 1, "row_ids": ids}]})
+        self.assertEqual(one["diagnostics"], [])
+        self.assertNotIn("validation_id", one)
+        self.assertEqual(self.cli(None, "preflight-table", request, via_stdin=True), one)
+
+        # Keep a leading zero in the row ID and include a field that still needs a fit check.
+        added = {"id": "012", "name": "W" * 100, "price": "000925", "spec": "75 mm"}
+        after = {**before, "rows": [*before["rows"], added]}
+        wanted = [*ids, "012"]
+        boundary = {**request, "data": after, "expected_row_ids": wanted}
+        blocked = self.cli(None, "preflight-table", boundary, expected_error="TABLE_PREFLIGHT_BLOCKED")["error"]
+        self.assertEqual(blocked["diagnostics"], [{"code": "TABLE_PAGE_BUDGET_EXCEEDED", "path": "/max_pages",
+                                                   "predicted_page_count": 2, "max_pages": 1}])
+        two = self.cli(None, "preflight-table", {**boundary, "max_pages": 2})
+        self.assertEqual(two["prediction"]["pages"], [{"page": 1, "row_ids": ids}, {"page": 2, "row_ids": ["012"]}])
+        self.assertEqual(two["data_sha256"], blocked["data_sha256"])
+        self.assertNotEqual(two["data_sha256"], one["data_sha256"])
+        self.assertEqual(two["prediction"]["record_count"], 12)
+
+        mismatch = self.cli(None, "preflight-table", {**boundary, "expected_row_ids": [*ids, "12"]},
+                            expected_error="TABLE_PREFLIGHT_BLOCKED")["error"]
+        self.assertEqual(mismatch["prediction"]["record_count"], mismatch["prediction"]["expected_record_count"])
+        self.assertEqual(mismatch["diagnostics"][1],
+                         {"code": "TABLE_RECORDS_MISMATCH", "path": "/expected_row_ids", "missing_row_ids": ["12"],
+                          "unexpected_row_ids": ["012"],
+                          "first_difference": {"index": 11, "expected_row_id": "12", "actual_row_id": "012"}})
+        reordered = self.cli(None, "preflight-table", {**boundary, "max_pages": 2, "expected_row_ids": list(reversed(wanted))},
+                             expected_error="TABLE_PREFLIGHT_BLOCKED")["error"]["diagnostics"][0]
+        self.assertEqual((reordered["missing_row_ids"], reordered["unexpected_row_ids"], reordered["first_difference"]["index"]),
+                         ([], [], 0))
+        extra_row = self.cli(None, "preflight-table", {**boundary, "max_pages": 2, "expected_row_ids": ids},
+                             expected_error="TABLE_PREFLIGHT_BLOCKED")["error"]["diagnostics"][0]
+        self.assertEqual(extra_row["first_difference"], {"index": 11, "expected_row_id": None, "actual_row_id": "012"})
+
+        oversized = {**before, "rows": [{**added, "id": f"A-{i}"} for i in range(101)]}
+        invalid_requests = (
+            ({"data": {**after, "rows": [*after["rows"], added]}}, "DUPLICATE_ROW_ID", "/data/rows/12/id"),
+            ({"expected_row_ids": [*wanted, "012"]}, "DUPLICATE_ROW_ID", "/expected_row_ids/12"),
+            ({"data": oversized}, "TABLE_ROW_LIMIT", "/data/rows"),
+            ({"max_pages": True}, "INVALID_PAGE_BUDGET", "/max_pages"),
+        )
+        for changes, code, path in invalid_requests:
+            with self.subTest(path=path):
+                error = self.cli(None, "preflight-table", {**boundary, **changes}, expected_error=code)["error"]
+                self.assertEqual(error["path"], path)
+
     def test_row_move_preserves_cells_across_pages_and_requires_exact_validation(self):
         state = self.work / "row-move"
         original = synthetic_table()
@@ -178,9 +235,25 @@ class TableAndComparisonWorkflows(unittest.TestCase):
         self.assertEqual(self.cli(state, "inspect", {"candidate_id": moved["candidate_id"]})["data"], expected)
         self.assertEqual(self.head(state)["head_revision_id"], initial["revision_id"])
 
+        ids = [row["id"] for row in expected["rows"]]
+        request_preflight = {moved["reference"]["request_field"]: moved["candidate_id"],
+                             "max_pages": 2, "expected_row_ids": ids}
+        store_path = state / "state.sqlite3"
+        store_hash = workflows.file_sha256(store_path)
+        prediction = self.cli(state, "preflight-table", request_preflight)
+        self.assertEqual(prediction["reference"], moved["reference"])
+        self.assertEqual(prediction["base_revision_id"], initial["revision_id"])
+        self.assertEqual(prediction["data_sha256"], moved["data_sha256"])
+        self.assertEqual(self.cli(state, "preflight-table", request_preflight), prediction)
+        self.cli(state, "preflight-table", {**request_preflight, "max_pages": 1}, expected_error="TABLE_PREFLIGHT_BLOCKED")
+        self.assertEqual(workflows.file_sha256(store_path), store_hash)
+        self.assertEqual(workflows.file_sha256(before_pdf), before_hash)
+
         checked = self.validate(state, "check-move", moved)
         self.assertIs(checked["passed"], True)
         self.assertEqual(checked["pagination"], independent_pagination(expected, original))
+        self.assertEqual({row_id: entry["page"] for entry in prediction["prediction"]["pages"] for row_id in entry["row_ids"]},
+                         checked["pagination"]["row_pages"])
         self.assertEqual(checked["pagination"]["moved_rows"], [
             {"row_id": "ROW-12", "from_page": 2, "to_page": 1},
             {"row_id": "ROW-11", "from_page": 1, "to_page": 2},
@@ -210,6 +283,12 @@ class TableAndComparisonWorkflows(unittest.TestCase):
         self.assertEqual(assert_table_pdf(self, after_pdf, expected), checked["pagination"]["row_pages"])
         self.assertEqual(workflows.file_sha256(before_pdf), before_hash)
         self.cli(state, "move-row", {**request, "operation_id": "stale-base"}, expected_error="STALE_REVISION")
+        self.cli(state, "preflight-table", request_preflight, expected_error="STALE_REVISION")
+        edition_ref = edition["reference"]
+        bound = self.cli(state, "preflight-table", {"max_pages": 2, "expected_row_ids": ids,
+                                                    edition_ref["request_field"]: edition_ref["id"]})
+        self.assertEqual(bound["reference"], edition_ref)
+        self.assertEqual(bound["prediction"], prediction["prediction"])
         self.assertEqual(self.head(state)["head_revision_id"], edition["revision_id"])
 
     def test_planned_price_change_round_trips_to_exact_pdf_and_replays(self):
@@ -406,6 +485,8 @@ class TableAndComparisonWorkflows(unittest.TestCase):
     def test_budgeted_comparison_preserves_state_and_only_selection_stages_candidate(self):
         state = self.work / "comparison"
         initial, first_export, initial_pdf = self.initialize(state)
+        self.cli(state, "preflight-table", {"base_revision_id": initial["revision_id"], "max_pages": 1,
+                                            "expected_row_ids": ["SKU-A", "SKU-B"]}, expected_error="UNSUPPORTED_PROFILE")
         prepared = self.patch(state, "comparison-prepare-image", initial["revision_id"], "image", workflows.ALTERNATE_IMAGE)
         before_inventory = staged_inventory(state)
         approved_text = "A comfortable sample cup for everyday use."

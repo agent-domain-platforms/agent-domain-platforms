@@ -196,6 +196,70 @@ def test_compare_validations_preserves_handoff_and_slots(cli, tmp_path):
     assert handoff.read_bytes() == original_csv and path.read_bytes() == original_store
 
 
+def test_patch_identity_audit_distinguishes_reuse_swaps_and_address_moves(cli, tmp_path):
+    db = tmp_path / "store.sqlite"
+    raw = (EXAMPLES / "field-ok.csv").read_bytes()
+    swapped = (EXAMPLES / "field-identity-swapped.csv").read_bytes()
+    mapping = (EXAMPLES / "mapping.json").read_bytes()
+    with open_store(db, create=True) as store:
+        design = workflow.import_source(store, "design", (EXAMPLES / "design-with-gdtf.mvr").read_bytes(),
+                                        with_gdtf=True)["revision"]
+        other_design = workflow.import_source(store, "design", (EXAMPLES / "design.mvr").read_bytes())["revision"]
+
+        def check(data, mapping=b"{}", *, design_ref=design, profile="field-v1"):
+            patch = workflow.import_source(store, "patch", data, profile=profile)["revision"]
+            candidate = workflow.propose(store, design_ref, patch, store.head(), mapping)["candidate"]
+            return workflow.validate(store, candidate)
+
+        baseline = check(raw, mapping)
+        revision = workflow.commit(store, baseline["candidate"], baseline["validation"])["revision"]
+        exchanged = check(swapped)
+        reuse = check(swapped.replace(b"front-02,", b"front-new,"))
+        header, *rows = raw.replace(b"Wash,1,30,8", b"Wash,1,31,8").splitlines()
+        reordered = check(b"\n".join([header, *reversed(rows)]) + b"\n", mapping)
+        invalid = check(raw.replace(b"front-03,", b"front-01,"), mapping)
+        other = check(raw, mapping, design_ref=other_design)
+        native = check((EXAMPLES / "patch2pdf-ok.csv").read_bytes(),
+                       (EXAMPLES / "patch2pdf-mapping.json").read_bytes(), profile="ma3-patch2pdf-v1")
+
+    artifact = cli("export-csv", "--revision", revision, "--operation-id", "identity-export")["artifact"]
+    handoff = tmp_path / "identity-handoff.csv"
+    cli("write-artifact", "--artifact", artifact, "--output", handoff)
+    original_store, original_csv = db.read_bytes(), handoff.read_bytes()
+    assert all(report["valid"] for report in (baseline, exchanged, reuse, reordered, other, native))
+    assert not invalid["valid"]
+
+    def audit(after, *, code=0, before=baseline):
+        return cli("audit-patch-identity", "--before", before["validation"], "--after", after["validation"], code=code)
+
+    findings = audit(exchanged)
+    assert audit(exchanged) == findings
+    assert findings["design"] == design and findings["profile"] == "field-v1"
+    assert findings["before"]["validation"] == baseline["validation"]
+    assert findings["after"]["validation"] == exchanged["validation"]
+    assert findings["reciprocal_swaps"] == [["front-01", "front-02"]]
+    first, second = findings["reassigned"]
+    assert [first["field_id"], second["field_id"]] == ["front-01", "front-02"]
+    assert first["before"]["fixture_uuid"] == second["after"]["fixture_uuid"]
+    assert first["after"]["fixture_uuid"] == second["before"]["fixture_uuid"]
+    assert second["before"]["basis"] == "mapping" and first["after"]["basis"] == "uuid"
+    assert first["before"]["position_uuid"] and first["before"]["layer_uuid"]
+    assert not findings["added_field_ids"] and not findings["removed_field_ids"]
+    partial = audit(reuse)
+    assert [row["field_id"] for row in partial["reassigned"]] == ["front-01"]
+    assert partial["added_field_ids"] == ["front-new"] and partial["removed_field_ids"] == ["front-02"]
+    assert not partial["reciprocal_swaps"]
+    for same in (audit(reordered), audit(baseline), audit(native, before=native)):
+        assert not any(same[key] for key in ("reassigned", "reciprocal_swaps", "added_field_ids", "removed_field_ids"))
+    assert "valid reports" in audit(invalid, code=2)["error"]
+    assert "same design revision" in audit(other, code=2)["error"]
+    assert "same patch profile" in audit(native, code=2)["error"]
+    assert "Unknown validation reference" in audit({"validation": "validation:" + "0" * 64}, code=2)["error"]
+    assert cli("status")["head"] == revision
+    assert cli("verify-csv", "--revision", revision, "--file", handoff)["rows"] == 3
+    assert db.read_bytes() == original_store and handoff.read_bytes() == original_csv
+
+
 def test_compare_rejects_corrupt_validation_without_writing(cli, tmp_path):
     path = tmp_path / "store.sqlite"
     with open_store(path, create=True) as store:

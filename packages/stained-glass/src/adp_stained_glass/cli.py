@@ -73,14 +73,19 @@ def parser():
     for command in (init, scale, move, split, reassign, validate, commit, export, cut_guide, strip_guide):
         command.add_argument("--operation-id", required=True)
     pdf = commands.add_parser("inspect-pdf", help="read selected straight vector paths in a PDF without a project store")
-    pdf.add_argument("--pdf", type=Path, required=True)
-    pdf.add_argument("--page", type=int, required=True, help="one-based page number")
-    pdf.add_argument("--region-mm", nargs=4, type=float, required=True, metavar=("X0", "Y0", "X1", "Y1"),
-                     help="axis-aligned region in scaled page mm, measured from its lower-left corner")
-    pdf.add_argument("--scale", type=float, default=1.0, help="caller-specified multiplier on PDF physical size, default 1")
+    linework = commands.add_parser("inspect-linework", help="check a local PDF region for line connectivity and overlaps")
+    for reader in (pdf, linework):
+        reader.add_argument("--pdf", type=Path, required=True)
+        reader.add_argument("--page", type=int, required=True, help="one-based page number")
+        reader.add_argument("--region-mm", nargs=4, type=float, required=True, metavar=("X0", "Y0", "X1", "Y1"),
+                            help="axis-aligned region in scaled page mm, measured from its lower-left corner")
+        reader.add_argument("--scale", type=float, default=1.0,
+                            help="caller-specified multiplier on PDF physical size, default 1")
     pdf.add_argument("--outline", metavar="CLOSED_ID", help="closed outline ID for the optional reference comparison")
     pdf.add_argument("--reference-mm", type=float, nargs=2, metavar=("WIDTH", "HEIGHT"),
                      help="caller-supplied comparison dimensions, with --outline")
+    linework.add_argument("--near-mm", type=float, required=True, metavar="MM",
+                          help="flag unconnected endpoints within this scaled-mm distance of another segment (0 disables)")
     status = commands.add_parser("status", help="read current head/artifact freshness or an immutable request receipt")
     status.add_argument("--operation-id")
     return cli
@@ -143,6 +148,9 @@ def execute(args):
     if command == "inspect_pdf":
         from .pdf_preflight import inspect_pdf
         return {"ok": True, "result": inspect_pdf(**values)}
+    if command == "inspect_linework":
+        from .linework import inspect_linework
+        return {"ok": True, "result": inspect_linework(**values)}
     if path is None:
         raise ContractError("INVALID_REQUEST", "Set --store to a local project directory before the command.")
     store = Store(path)

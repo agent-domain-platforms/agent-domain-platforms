@@ -2,6 +2,7 @@
 
 from .free_slots import free_range
 from .gdtf import attach_footprints
+from .identity_audit import audit_bindings
 from .inputs import FIELD_PROFILE, MA3_PROFILE, parse_ma3_patch, parse_mapping, parse_mvr, parse_patch
 from .patch_comparison import patch_delta
 from .reconcile import compare, handoff_rows, render_csv, verify_csv
@@ -78,6 +79,25 @@ def compare_validations(store: Store, before: str, after: str) -> dict:
         "before": {"candidate": old["candidate"], "validation": before, "valid": old["report"]["valid"]},
         "after": {"candidate": new["candidate"], "validation": after, "valid": new["report"]["valid"]},
         **patch_delta(old["report"], new["report"]),
+    }
+
+
+def audit_patch_identity(store: Store, before: str, after: str) -> dict:
+    old = checked_validation(store, before)
+    new = old if before == after else checked_validation(store, after)
+    design = old["inputs"]["design"]
+    if design != new["inputs"]["design"]:
+        raise StateError("Identity audit requires the same design revision")
+    if not old["report"]["valid"] or not new["report"]["valid"]:
+        raise StateError("Identity audit requires two valid reports with complete fixture matches")
+    profile = old["report"].get("patch_source", {}).get("profile", FIELD_PROFILE)
+    if profile != new["report"].get("patch_source", {}).get("profile", FIELD_PROFILE):
+        raise StateError("Identity audit requires the same patch profile")
+    return {
+        "design": design, "profile": profile,
+        "before": {"validation": before, "patch": old["inputs"]["patch"]},
+        "after": {"validation": after, "patch": new["inputs"]["patch"]},
+        **audit_bindings(old["report"]["matches"], new["report"]["matches"]),
     }
 
 

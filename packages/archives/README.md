@@ -83,6 +83,41 @@ leads for manual review because distinct pages can legitimately share an image.
 The query is read-only and leaves approval and export evidence unchanged. It
 does not detect images that differ after re-encoding or rescanning.
 
+## Approve an OCR correction without replacing a scan
+
+Use `propose-ocr` to stage operator-reviewed UTF-8 text for an existing OCR
+record. The correction directory contains a strict `corrections.csv` and a
+flat `ocr/` directory with exactly the listed `.txt` files. Use one row per
+target page with the header `page_id,image_sha256,prior_ocr_sha256,file`.
+From `audit --revision <base>`, use `current_image_sha256` for the target
+image and `sha256` for the existing OCR **text** digest in that page's
+`report.ocr_review` row. The `file` column names the submitted text file.
+Use a trusted page register and a page with exactly one current scan.
+
+```text
+adp-archives --store case/state.sqlite audit --revision <base>
+adp-archives --store case/state.sqlite propose-ocr --base <base> --corrections case/corrections --operation-id correct
+adp-archives --store case/state.sqlite validate --candidate <candidate> --operation-id check-text
+adp-archives --store case/state.sqlite commit --candidate <candidate> --validation <validation> --operation-id approve-text
+adp-archives --store case/state.sqlite export --revision <committed-revision> --output case/delivery --operation-id deliver-text
+adp-archives --store case/state.sqlite verify-export --revision <committed-revision> --output case/delivery
+```
+
+Validation lists per-page issues and the submitted and stored digests in
+`ocr_corrections`. Any missing or ambiguous scan, missing existing OCR,
+digest mismatch or unresolved batch validation blocks approval for the whole
+submission. Successful approval records the same review with the new
+revision. It preserves scan bytes, IDs and order, retains each output OCR
+filename, and replaces only the submitted OCR entries. For stale prior OCR,
+the correction text must have been reviewed against the current scan.
+The original image and prior OCR digest are binding evidence. Operators
+still decide whether the submitted text correctly transcribes the scan.
+
+Use `python examples/run_ocr_demo.py` with the installed CLI to reproduce
+an approval that edits one OCR file, preserves two scan images and verifies
+the export. The correction profile uses page-level text sidecars and does
+not edit searchable PDF layers or invoke an OCR engine.
+
 ## Compose a handoff audit
 
 Use the exported bundle as a new intake for a receiving team or downstream

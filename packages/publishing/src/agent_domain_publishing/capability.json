@@ -91,6 +91,17 @@
       "output": "edits contains one row_id and changes object per changed row, in table order. changed_cells counts literal field differences.",
       "apply": "Use reference for the first edit-row call, then each returned candidate reference for the next. Validate the final candidate before commit."
     },
+    "table_preflight": {
+      "profile": "catalog-table-a4@1",
+      "required": ["max_pages", "expected_row_ids"],
+      "max_pages": {"type": "integer", "min": 1},
+      "expected_row_ids": "1–100 unique literal row IDs in the independently expected output order.",
+      "without_state": "Supply the table data object or the data field of the CSV converter's init JSON.",
+      "with_state": "Supply exactly one base_revision_id or base_candidate_id for the current head. Returns a typed reference and base_revision_id.",
+      "output": "prediction contains record_count, expected_record_count, page_count, max_pages and ordered pages with page and row_ids. data_sha256 identifies the exact checked table.",
+      "blocked": "When a page or expected record gate fails, exit 1 with ok false and error.code TABLE_PREFLIGHT_BLOCKED. Read error.prediction and error.diagnostics for every failed gate.",
+      "scope": "Predicts fixed table allocation only. Does not invoke Typst, check text fit, create an artifact or store a receipt. Validate the exact candidate separately before commit."
+    },
     "card_comparison": {
       "profile": "fixed-card-a4@2",
       "stability": "experimental",
@@ -116,6 +127,7 @@
     "edit-row": {"profiles": ["catalog-table-a4@1"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "row_id", "changes object with name, price and/or spec"], "outputs": ["candidate_id", "candidate_sha256", "reference", "required_action"], "effect": "stage edits to one named row"},
     "move-row": {"profiles": ["catalog-table-a4@1"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "row_id", "before_id (required existing anchor)"], "outputs": ["candidate_id", "candidate_sha256", "reference", "required_action"], "effect": "stage a row immediately before the anchor while preserving all values and the relative order of other rows"},
     "plan-table-edits": {"profiles": ["catalog-table-a4@1"], "inputs": ["operation_id", "base_revision_id", "before", "after"], "outputs": ["base_revision_id", "reference", "changed_cells", "edits"], "effect": "store a plan receipt without staging a candidate or changing the committed revision"},
+    "preflight-table": {"profiles": ["catalog-table-a4@1"], "inputs": ["max_pages", "expected_row_ids", "data or one current edit base with --state"], "outputs": ["data_sha256", "prediction", "diagnostics", "reference and base_revision_id for a workspace input"], "effect": "none, no operation ID"},
     "compare-layouts": {"profiles": ["fixed-card-a4@2"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "sku", "descriptions", "placements", "budget"], "outputs": ["comparison_id", "reference", "trials", "counts", "budget"], "effect": "record bounded probes; leave candidates, validations, artifacts and head unchanged"},
     "select-layout": {"profiles": ["fixed-card-a4@2"], "inputs": ["operation_id", "comparison_id", "trial_id"], "outputs": ["candidate_id", "candidate_sha256", "comparison_id", "trial_id", "reference", "required_action"], "effect": "stage one passing trial against the original current edit base"},
     "validate": {"inputs": ["operation_id", "candidate_id"], "outputs": ["validation_id", "validation_policy", "candidate_sha256", "slot_assignments for cards", "pagination for passing tables", "passed", "diagnostics", "artifact_id"], "effect": "store evidence for the exact candidate under the current policy"},
@@ -141,6 +153,11 @@
     "TEXT_OVERFLOW": "Read sku, slot_id and field; submit an authorized corrected value to a new candidate.",
     "DESCRIPTION_OVERFLOW": "Read sku, slot_id and field; submit an authorized corrected value to a new candidate.",
     "TABLE_TEXT_OVERFLOW": "Read row_id, field, page, path and next_action. The path points to the init request data or the inspected candidate data. Use an approved fitting value or choose a layout that fits the original row ID.",
+    "TABLE_PREFLIGHT_BLOCKED": "Compare error.prediction with the expected records and page limit before starting any render. See error.diagnostics for each failed condition.",
+    "TABLE_PAGE_BUDGET_EXCEEDED": "Review the predicted page allocation against the approved page limit.",
+    "TABLE_RECORDS_MISMATCH": "Review missing_row_ids, unexpected_row_ids and first_difference in the ordered record comparison.",
+    "INVALID_PAGE_BUDGET": "Supply a positive integer max_pages.",
+    "INVALID_EXPECTED_ROWS": "Supply an array of 1–100 expected row IDs.",
     "VALIDATION_FAILED": "The candidate is still uncommitted. Review reported diagnostics.",
     "VALIDATION_STALE": "Review the candidate references or expected_validation_policy when supplied, then use a new operation ID to validate the exact candidate and placement.",
     "UNSUPPORTED_DOCUMENT": "Use the diagnostic path into init data and any missing or unknown field lists.",

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1",
+  "sheet_size_mm": [148, 210],
+  "label_size_mm": [25.4, 25.4],
+  "rows": 2,
+  "columns": 3,
+  "pitch_mm": [35, 40],
+  "margins_mm": [10, 10, 10, 10],
+  "artwork_insets_mm": [1, 1, 1, 1],
+  "printable_bbox_mm": [6, 6, 109, 190],
+  "offset_mm": [5, 0]
+}

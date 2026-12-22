@@ -22,10 +22,11 @@ def parser():
     cli.add_argument("--version", action="version", version=__version__)
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities")
-    for name in ("inspect", "baseline", "import"):
+    for name in ("inspect", "baseline", "import", "preflight"):
         command = commands.add_parser(name)
         command.add_argument("--ged", required=True)
         command.add_argument("--media-root", required=True)
+    commands.choices["preflight"].add_argument("--baseline", required=True)
 
     command = commands.add_parser("propose")
     command.add_argument("--revision", required=True)
@@ -66,6 +67,8 @@ def run(args):
         return migration.inspect(args.ged, args.media_root)
     if command == "baseline":
         return {"baseline": migration.baseline(args.ged, args.media_root)}
+    if command == "preflight":
+        return migration.preflight(args.ged, args.media_root, args.baseline)
     if command == "import" and any(overlap(args.store, path) for path in (args.ged, args.media_root)):
         raise ValueError("Store must be separate from source inputs")
     if command == "export" and overlap(args.store, args.output):

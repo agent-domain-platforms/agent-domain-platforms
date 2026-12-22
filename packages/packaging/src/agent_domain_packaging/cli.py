@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .approval import audit_sku_ean13, read_approval
 from .font_comparison import compare_font_sizes
+from .sheet_layout import check_sheet_layout
 from .state import Rejected, Store, digest
 
 
@@ -45,6 +46,8 @@ def parser():
     audit = commands.add_parser("audit-sku-ean13", help="Check two ApprovalSpecs for a shared EAN-13")
     audit.add_argument("--spec", type=Path, action="append", required=True,
                        help="Repeat for each of two distinct SKU ApprovalSpec v1 JSON files")
+    sheet = commands.add_parser("check-sheet-layout", help="Check clipping and overlap for a declared label sheet grid")
+    sheet.add_argument("--spec", type=Path, required=True, help="Read-only sheet layout JSON in millimetres")
     patch = commands.add_parser("patch", help="Change text, position, or font size in one named copy field")
     patch.add_argument("--base-revision", required=True)
     patch.add_argument("--field", required=True)
@@ -89,6 +92,10 @@ def dispatch(args):
         if args.state is not None:
             raise Rejected("INVALID_ARGUMENT", "Run audit-sku-ean13 with approval files only, without --state")
         return {"ok": True, "result": audit_sku_ean13(args.spec)}
+    if args.command == "check-sheet-layout":
+        if args.state is not None:
+            raise Rejected("INVALID_ARGUMENT", "Run check-sheet-layout with one sheet spec, without --state")
+        return {"ok": True, "result": check_sheet_layout(args.spec)}
     if args.state is None:
         raise Rejected("INVALID_ARGUMENT", "Pass --state DIRECTORY before the command")
     store = Store(args.state)

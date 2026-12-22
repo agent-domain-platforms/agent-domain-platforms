@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import __version__
 from .edl import import_edl
+from .preflight import preflight_srt
 from .recut import ReviewError
 from .timing import diagnose_timing
 from .workspace import MUTATIONS, Workspace
@@ -42,6 +43,10 @@ def _parser():
     timing.add_argument("--candidate", type=Path, required=True, help="Candidate SRT")
     timing.add_argument("--anchors", type=Path, required=True, help="JSON list of paired inclusive cue ranges")
     timing.add_argument("--tolerance-ms", type=int, default=40, help="Allowed residual in milliseconds (default 40)")
+
+    preflight = commands.add_parser("preflight-srt", help="Report overlapping cue intervals in one SRT")
+    preflight.add_argument("--srt", type=Path, required=True, help="UTF-8 SRT to inspect")
+    preflight.add_argument("--track", default="input", help="Track label for the report (default input)")
 
     propose = commands.add_parser("propose", help="Classify source cues against one or more cuts")
     propose.add_argument("--video-version", required=True)
@@ -133,7 +138,7 @@ def _run(args):
     state = parameters.pop("state")
     if action == "capabilities":
         return json.loads(files(__package__).joinpath("capabilities.json").read_text(encoding="utf-8"))
-    if action in {"import-edl", "diagnose-timing"} and state is not None:
+    if action in {"import-edl", "diagnose-timing", "preflight-srt"} and state is not None:
         raise ReviewError("INVALID_ARGUMENT", f"{action} does not use --state")
     if action == "import-edl":
         data = parameters.pop("edl").read_bytes()
@@ -143,6 +148,9 @@ def _run(args):
         for track in ("reference", "candidate"):
             parameters[track] = _read_srt(parameters[track], track)
         return diagnose_timing(**parameters)
+    if action == "preflight-srt":
+        track = parameters["track"]
+        return preflight_srt(_read_srt(parameters["srt"], track), track)
     if state is None:
         raise ReviewError("INVALID_ARGUMENT", "--state is required for this command")
 

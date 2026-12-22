@@ -823,6 +823,79 @@ class PackagingCLIWorkflows(unittest.TestCase):
         self.assertEqual(self.success("status"), old_status)
         self.assertEqual(Path(artifact["path"]).read_bytes(), old_pdf)
 
+    def test_sheet_layout_detects_printable_and_slot_clipping_and_preserves_inputs(self):
+        fixture = EXAMPLES / "sheet-layout.json"
+        label = EXAMPLES / "label.svg"
+        approval = EXAMPLES / "approval.json"
+        originals = {path: path.read_bytes() for path in (fixture, label, approval)}
+        args = ("check-sheet-layout", "--spec", fixture)
+        self.reject("INVALID_ARGUMENT", *args)
+        first = self.invoke(*args, with_state=False)
+        self.assertTrue(first["ok"], first)
+        verdict = first["result"]
+        self.assertEqual(verdict["contract"], "sheet-layout-v1")
+        self.assertEqual(verdict["sheet_spec_sha256"], hashlib.sha256(originals[fixture]).hexdigest())
+        self.assertFalse(verdict["commit_eligible"])
+        self.assertEqual(verdict["status"], "fail")
+        self.assertEqual(verdict["counts"], {
+            "labels": 6, "printable_clipped": 2, "slot_clipped": 6,
+            "artwork_outside_margins": 0, "slots_outside_margins": 0,
+            "overlapping_artworks": 0, "overlapping_slots": 0,
+        })
+        clipped = [p for p in verdict["placements"] if p["printable_clip_sides"]]
+        self.assertEqual([p["id"] for p in clipped], ["r1c3", "r2c3"])
+        self.assertEqual(clipped[0]["slot_bbox_mm"], [80, 10, 105.4, 35.4])
+        self.assertEqual(clipped[0]["artwork_bbox_mm"], [86, 11, 109.4, 34.4])
+        self.assertEqual(clipped[0]["printable_clip_sides"], ["right"])
+        self.assertEqual(clipped[0]["slot_clip_sides"], ["right"])
+        self.assertEqual(verdict["correction"], {"possible": True, "reason_codes": [],
+                         "delta_x_range_mm": [-6, -4], "delta_y_range_mm": [-1, 1], "nearest_delta_mm": [-4, 0]})
+        self.assertEqual(first, self.invoke(*args, with_state=False))
+
+        candidate = self.work / "adjusted-sheet.json"
+        spec = json.loads(originals[fixture])
+        for offset, status, expected_count in (([1, 0], "pass", 0), ([1.001, 0], "fail", 6)):
+            spec["offset_mm"] = offset
+            candidate.write_text(json.dumps(spec), encoding="utf-8")
+            corrected = self.invoke("check-sheet-layout", "--spec", candidate, with_state=False)["result"]
+            self.assertEqual(corrected["status"], status)
+            self.assertEqual(corrected["counts"]["slot_clipped"], expected_count)
+            self.assertNotEqual(corrected["sheet_check_id"], verdict["sheet_check_id"])
+        self.assertFalse(self.state.exists())
+        self.assertEqual({path: path.read_bytes() for path in originals}, originals)
+
+    def test_sheet_layout_reports_impossible_translation_and_rejects_malformed_specs(self):
+        original = json.loads((EXAMPLES / "sheet-layout.json").read_bytes())
+        path = self.work / "sheet.json"
+        args = ("check-sheet-layout", "--spec", path)
+        for overrides, reasons in (
+            ({"pitch_mm": [20, 40]}, ["LABELS_OVERLAP", "SLOTS_OVERLAP"]),
+            ({"printable_bbox_mm": [6, 6, 100, 190]}, ["GRID_EXCEEDS_SHEET_OR_SLOT_LIMITS"]),
+            ({"pitch_mm": [70, 40]}, ["GRID_EXCEEDS_SHEET_OR_SLOT_LIMITS", "SLOTS_EXCEED_MARGINS"]),
+        ):
+            with self.subTest(overrides=overrides):
+                path.write_text(json.dumps({**original, **overrides}), encoding="utf-8")
+                result = self.invoke(*args, with_state=False)["result"]
+                self.assertEqual(result["status"], "fail")
+                self.assertEqual(result["correction"]["reason_codes"], reasons)
+                self.assertIsNone(result["correction"]["nearest_delta_mm"])
+                self.assertFalse(result["correction"]["possible"])
+                if "LABELS_OVERLAP" in reasons:
+                    self.assertEqual(result["placements"][0]["artwork_overlap_with"], ["r1c2"])
+                    self.assertEqual(result["placements"][1]["artwork_overlap_with"], ["r1c1", "r1c3"])
+        for invalid in ({"rows": True}, {"columns": 257}, {"offset_mm": [0.0001, 0]},
+                        {"offset_mm": [float("inf"), 0]}, {"printable_bbox_mm": [6, 6, 149, 190]},
+                        {"artwork_insets_mm": [13, 0, 13, 0]}, {"rotation": 90}):
+            with self.subTest(invalid=invalid):
+                path.write_text(json.dumps({**original, **invalid}), encoding="utf-8")
+                error = self.invoke(*args, with_state=False)["error"]
+                self.assertEqual(error["code"], "UNSUPPORTED_INPUT")
+        path.write_text('{"schema_version":"1","schema_version":"1"}', encoding="utf-8")
+        error = self.invoke(*args, with_state=False)["error"]
+        self.assertIn("Duplicate sheet layout key", error["message"])
+        missing = self.invoke("check-sheet-layout", "--spec", self.work / "missing.json", with_state=False)
+        self.assertEqual(missing["error"]["code"], "SHEET_SPEC_READ_ERROR")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1254,6 +1254,59 @@ class CLIWorkflowTests(unittest.TestCase):
         self.cli("inspect-pdf", "--pdf", rotated, "--page", 1, "--region-mm", 0, 0, 40, 40, error="UNSUPPORTED_PDF")
         self.assertFalse(self.store.exists())
 
+    def test_linework_reports_gap_reverse_duplicate_and_unjoined_crossing(self):
+        path = self.pdf_fixture(b"10 10 120 90 re S "
+                                b"10 70 m 130 70 l S 130 70 m 10 70 l S "
+                                b"70 10 m 70 49 l S 70 50 m 70 100 l S")
+        before = path.read_bytes()
+        options = ("--pdf", path, "--page", 1, "--region-mm", 0, 0, 60, 44)
+        preflight = self.cli("inspect-pdf", *options)["result"]
+        self.assertEqual(preflight["findings"], [])
+        with_gap = ("inspect-linework", *options, "--near-mm", 0.5)
+        result = self.cli(*with_gap)["result"]
+        self.assertEqual(result, self.cli(*with_gap)["result"])
+        self.assertEqual(result["document_sha256"], hashlib.sha256(before).hexdigest())
+        self.assertEqual(path.read_bytes(), before)
+        self.assertFalse(self.store.exists())
+        self.assertEqual((result["coverage"], result["assessment"]), ("complete", "issues_found"))
+        self.assertEqual(len(result["segments"]), 8)
+        duplicate, crossing, lower, upper = result["findings"]
+        self.assertEqual(duplicate["code"], "DUPLICATE_SEGMENT")
+        self.assertEqual(duplicate["segment_ids"], ["open-1.1", "open-2.1"])
+        self.assertAlmostEqual(duplicate["length_mm"], 120 * 25.4 / 72)
+        self.assertEqual(crossing["code"], "INTERIOR_CROSSING")
+        for coordinate in crossing["point_mm"]:
+            self.assertAlmostEqual(coordinate, 70 * 25.4 / 72)
+        for finding, y in zip((lower, upper), (49, 50)):
+            self.assertEqual(finding["code"], "NEAR_MISS")
+            self.assertAlmostEqual(finding["point_mm"][1], y * 25.4 / 72)
+            self.assertAlmostEqual(finding["nearest_point_mm"][1], (99 - y) * 25.4 / 72)
+            self.assertAlmostEqual(finding["distance_mm"], 25.4 / 72)
+
+    def test_linework_accepts_exact_t_junctions_even_when_path_direction_reverses(self):
+        for seam in (b"10 45 m 130 45 l S", b"130 45 m 10 45 l S"):
+            with self.subTest(seam=seam):
+                path = self.pdf_fixture(b"10 10 120 90 re S " + seam)
+                result = self.cli("inspect-linework", "--pdf", path, "--page", 1,
+                                  "--region-mm", 0, 0, 60, 44, "--near-mm", 0.5)["result"]
+                self.assertEqual((result["assessment"], result["findings"]), ("clear", []))
+                self.assertAlmostEqual(result["segments"][-1]["length_mm"], 120 * 25.4 / 72)
+
+    def test_linework_reports_partial_overlap_and_keeps_unsupported_content_inconclusive(self):
+        path = self.pdf_fixture(b"10 20 m 80 20 l S 30 20 m 60 20 l S "
+                                b"10 30 m 10 30 l 10 60 l S "
+                                b"30 40 m 40 50 45 60 55 50 c S")
+        args = ("inspect-linework", "--pdf", path, "--page", 1, "--region-mm", 0, 0, 60, 44)
+        result = self.cli(*args, "--near-mm", 0)["result"]
+        self.assertEqual((result["coverage"], result["assessment"]), ("partial", "inconclusive"))
+        self.assertEqual([row["code"] for row in result["source_findings"]], ["CURVED_PATH"])
+        self.assertEqual([row["code"] for row in result["findings"]],
+                         ["ZERO_LENGTH_SEGMENT", "PARTIAL_OVERLAP"] + ["DANGLING_ENDPOINT"] * 4)
+        self.assertAlmostEqual(result["findings"][1]["length_mm"], 30 * 25.4 / 72)
+        self.cli(*args, "--near-mm", "nan", error="INVALID_REQUEST")
+        self.cli(*args, "--near-mm=-0.1", error="INVALID_REQUEST")
+        self.assertFalse(self.store.exists())
+
     def split_args(self, revision, *, piece="left", x=25, op="split"):
         return ("split-piece", "--base", revision, "--piece", piece, "--x", x,
                 "--left-id", "child-left", "--right-id", "child-right", "--seam-id", "split-seam", "--operation-id", op)

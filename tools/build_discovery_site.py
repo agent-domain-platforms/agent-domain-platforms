@@ -669,6 +669,7 @@ def write_home(entries, extras):
     body = f"""<h1>{NAME}</h1>
 <p class="intro">{escape(description)}</p>
 <p><a href="libraries.json">All 11 libraries, including independent releases (JSON)</a> · The workflow bundle covers the original eight.</p>
+<p><a href="insight-workflows.json">Source preview (JSON)</a> · Check sheet offsets, nested subtitle overlaps, RAW selections and eight other file workflows.</p>
 <p><a lang="ko" href="ko/">한국어 가이드 · 입력 파일과 실행 방법</a></p>
 <p>See the input, checked output and limitations for each task before installing. Each guide includes a reproducible example with synthetic data.</p>
 <p><a href="selection.json">Compare input requirements and reasons to stop (JSON)</a> before downloading the full catalog.</p>
@@ -957,6 +958,7 @@ def write_indexes(index, entries, integrations):
         "",
         "> Task guides for open-source experimental alpha command-line tools.",
         f"[All libraries, inputs, limits and installation commands]({BASE}libraries.json)",
+        f"[Source preview with eleven new file workflows and CLI arguments]({BASE}insight-workflows.json)",
         *(f"- [{item['library_id']}]({item['release_url']}) — {item['intent']} {item['limit']}"
           for item in index['independent_releases']),
         "",
@@ -1169,6 +1171,8 @@ def main():
     write("commands.json", json_text(commands) + "\n")
     write("workflows.json", json_text(workflow_routes.build(entries, commands)) + "\n")
     write("libraries.json", json_text(library_index(index)) + "\n")
+    preview = json.loads((ROOT / "docs/insight-workflows.json").read_bytes())
+    write("insight-workflows.json", json_text(preview) + "\n")
     write_home(entries, index["independent_releases"])
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
     write("ko/index.html", page(

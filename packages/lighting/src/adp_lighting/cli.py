@@ -52,6 +52,7 @@ def arguments(argv):
     propose.add_argument("--mapping", type=Path)
     command("validate", write=True, refs=("candidate",))
     command("compare-validations", refs=("before", "after"))
+    command("audit-patch-identity", refs=("before", "after"))
     slots = command("suggest-free-slots", refs=("universe", "start", "width"))
     occupancy = slots.add_mutually_exclusive_group(required=True)
     occupancy.add_argument("--patch")
@@ -151,6 +152,9 @@ def execute(args):
         case "compare-validations":
             with open_store(args.store) as store:
                 return {"ok": True, **workflow.compare_validations(store, args.before, args.after)}
+        case "audit-patch-identity":
+            with open_store(args.store) as store:
+                return {"ok": True, **workflow.audit_patch_identity(store, args.before, args.after)}
         case "status":
             with open_store(args.store) as store:
                 result = {"ok": True, "head": store.head()}

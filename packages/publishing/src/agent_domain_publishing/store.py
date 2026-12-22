@@ -98,16 +98,26 @@ class Store:
     replayed)``.  The response is an exact JSON round trip of the saved receipt.
     """
 
-    def __init__(self, path: str | Path, *, timeout: float = 60.0):
+    def __init__(self, path: str | Path, *, timeout: float = 60.0, read_only: bool = False):
         self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        if not read_only:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
         self._savepoint = 0
         self._closed = False
         try:
-            self._connection = sqlite3.connect(str(self.path), timeout=timeout,
+            target = self.path.resolve().as_uri() + "?mode=ro" if read_only else str(self.path)
+            self._connection = sqlite3.connect(target, timeout=timeout, uri=read_only,
                                                isolation_level=None)
             self._connection.row_factory = sqlite3.Row
             self._connection.execute(f"PRAGMA busy_timeout={max(0, int(timeout * 1000))}")
+            if read_only:
+                # Hold a consistent read snapshot for head and its referenced data.
+                self._sql("BEGIN")
+                version = self._sql("PRAGMA user_version").fetchone()[0]
+                if version != 1:
+                    raise StoreError("STORE_SCHEMA_VERSION", "Unsupported store schema",
+                                     {"version": version, "supported": 1})
+                return
             mode = self._connection.execute("PRAGMA journal_mode=DELETE").fetchone()[0]
             if mode.lower() != "delete":
                 raise StoreError("STORE_JOURNAL_MODE", "DELETE journal mode is required")

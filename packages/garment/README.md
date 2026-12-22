@@ -71,6 +71,7 @@ Every state command takes `--state <state.json>`. `capability`, `--help` and `ve
 | `commit` | `--candidate <id> --validation <id> --operation-id <id>` |
 | `export` | `[--revision <id>] --out <new-directory> --operation-id <id>` |
 | `diagnose-scale` | `--svg <pattern.svg> [--state <state.json> [--revision <id>]]` |
+| `check-projection` | `--state <state.json> --svg <pattern.svg> --area <area.json> [--revision <id>]` |
 | `grade` | `--base <committed-revision-id> --input <size-table.json> --operation-id <id>` |
 | `export-grade` | `--grade <grade-id> --out <new-directory> --operation-id <id>` |
 | `status` | `--operation-id <id>` |
@@ -127,6 +128,21 @@ Read `result.status` even when `ok` is `true`. The command expects the Sandy exp
 `indeterminate` carries a `reason` and leaves `measured_mm` null when the reference is missing or ambiguous, or the geometry uses unsupported units, aspect ratios, paths or transforms. The command reads the Sandy UTF-8 SVG subset with an explicit mm viewport, an axis-aligned metric path, and optional translations. It resolves SVG namespaces and XML character references when identifying the metric path. Malformed XML and DTDs produce `INVALID_SVG`. Reading the SVG requires no external resources. Physical projection, printer scaling, CSS rendering, and fit require separate checks.
 
 `reference.matches_export` is a byte-hash comparison with the selected committed SVG. An edited file may still pass the scale check. Command errors such as an unreadable file, invalid XML, or an invalid committed reference use the regular nonzero error envelope. The diagnostic never writes the SVG or state and accepts no operation ID. A repeated call reads the current bytes again.
+
+### Check whether an export fits a projection area at 1:1
+
+From the package source directory, use the project and export from the source variant of workflow 1. `check-projection` is available in the source checkout. The Alpha 10 archive above predates this command.
+
+```powershell
+'{"unit":"mm","width_mm":1600,"height_mm":800,"margin_mm":10,"origin_mm":[10,10]}' | Set-Content -Encoding utf8 ./projection-area.json
+node ./bin/adp-garment.mjs check-projection --state ./sandy-height-state.json --svg ./out-height-50/pattern.svg --area ./projection-area.json
+```
+
+Use the measured width and height of the rectangular projection area as inputs. The margin reserves space on each side. `origin_mm` places the SVG viewport top-left relative to the area's top-left. The check keeps the existing layout and orientation at 1:1. It uses HEAD unless `--revision` selects another committed revision, and requires the exact exported SVG bytes. The command leaves the project and SVG untouched and accepts no operation ID.
+
+Read `result.status` even when `ok` is `true`. A `pass` means the metric rectangle and cut and seam centerlines fit the stated placement. `features` reports bounds in `[left, top, right, bottom]` order and any overflow of the SVG viewport or usable area. At zero seam allowance, `seam_and_cut` is a shared contour. A cropped placement or a scaled export returns `mismatch`. An unsupported viewport or an edited SVG can return `indeterminate` and no bounds. Use `result.reason` and recheck the original export or a corrected area.
+
+This checks the marked geometry and reports the rectangle's position for alignment. Stroke visibility, fonts, other SVG annotations, Illustrator layers, tiled PDF output and optical calibration need separate checks.
 
 ## Workflow 2: inspect and export a three-size batch
 

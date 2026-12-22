@@ -11,7 +11,8 @@
     "review cues intersecting cut boundaries before committing a paired subtitle revision",
     "export and verify the subtitles and a source-to-output review table",
     "derive cut proposals from a video-only 25 fps Premiere CMX 3600 edit decision list",
-    "diagnose fixed delay, linear drift or one timing step from manually matched SRT cue ranges"
+    "diagnose fixed delay, linear drift or one timing step from manually matched SRT cue ranges",
+    "inspect all overlapping cue pairs in a single original SRT before retiming"
   ],
   "interface": {
     "command": "adp-subtitles",
@@ -49,6 +50,11 @@
     "diagnose-timing": {"state": false, "requires": ["--reference", "--candidate", "--anchors"], "optional": ["--tolerance-ms"],
       "returns": ["profile", "tolerance_ms", "classification", "observations", "model-specific values or hold reason"],
       "classifications": ["fixed_offset", "linear_drift", "single_step", "hold"]},
+    "preflight-srt": {"state": false, "read_only": true, "requires": ["--srt"], "optional": ["--track"],
+      "returns": ["profile", "track", "source_sha256", "cue_count", "overlaps"],
+      "overlap_fields": ["first_cue_number", "first_ms", "second_cue_number", "second_ms", "overlap_ms", "trim_candidate"],
+      "rule": "All positive within-track overlaps in file order by second cue, then first. Millisecond spans are half-open.",
+      "trim_candidate": "Null or {cue_number, end_ms} for a human-reviewed end trim of the earlier cue in an isolated staggered pair"},
     "propose": {"requires": ["--request-id", "--video-version", "--ko", "--en", "--cuts"], "optional": ["--base-revision"], "returns": ["candidate_id", "source_id", "rows", "pending"]},
     "resolve": {"requires": ["--request-id", "--candidate", "--decisions"], "returns": ["candidate_id", "predecessor", "rows", "pending"]},
     "review": {"state": true, "read_only": true, "requires_one_of": ["--candidate", "--revision"],

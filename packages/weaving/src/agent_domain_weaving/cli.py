@@ -32,6 +32,13 @@ def _parser():
     target.add_argument("--ref")
     target.add_argument("--draft")
 
+    preview = commands.add_parser("preview-direct-tie", help="analyze simultaneous treadles on a four-shaft direct tie-up")
+    preview.add_argument("--input", type=Path, required=True)
+    preview.add_argument("--expected-lifts", help="optional JSON array of active shaft lists in pick order")
+    preview.add_argument("--max-float", type=int, help="maximum float length in crossings")
+    preview.add_argument("--periodic-ends", action="store_true")
+    preview.add_argument("--periodic-picks", action="store_true")
+
     compare = commands.add_parser("compare-edits", help="check that a WIF export contains exactly the approved edits")
     compare.add_argument("--original", type=Path, required=True)
     compare.add_argument("--exported", type=Path, required=True)
@@ -160,6 +167,19 @@ def _execute(args):
         raise RequestError("COMMAND_REQUIRED", "Choose a command. Use --help to see options.")
     if args.command == "inspect" and args.input is not None:
         return success(preflight(str(args.input)))
+    if args.command == "preview-direct-tie":
+        expected = None
+        if args.expected_lifts is not None:
+            try:
+                expected = json.loads(args.expected_lifts)
+            except (ValueError, RecursionError):
+                raise RequestError("INVALID_EXPECTED_LIFTS", "Supply a JSON array of shaft lists.") from None
+            if not isinstance(expected, list):
+                raise RequestError("INVALID_EXPECTED_LIFTS", "Supply a JSON array of shaft lists.")
+        return success(wif.preview_direct_tie(
+            source_bytes(str(args.input)), periodic_ends=args.periodic_ends,
+            periodic_picks=args.periodic_picks, max_float=args.max_float, expected_lifts=expected,
+        ))
     if args.command == "compare-edits":
         edits = _parse_allowed_edits(args.allowed_edits)
         original = wif.load(source_bytes(str(args.original)))

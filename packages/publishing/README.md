@@ -62,6 +62,29 @@ This profile uses 11 whole, fixed-height rows per page, a repeated header and fo
 
 For `TABLE_TEXT_OVERFLOW`, read `row_id`, `field`, `page`, `path` and `next_action`. The JSON Pointer starts at `/data` in the init request or the inspected candidate. Find diagnostics under `error.diagnostics` for a refused init or under `diagnostics` for a failed validation. Use approved fitting text, then retry init with a new operation ID or edit and validate a new candidate. For an overflowing row ID, preserve the identifier and choose a layout that fits it.
 
+## Check a table's page budget before rendering
+
+In a build that lists `preflight-table` in `capabilities`, compare the proposed `catalog-table-a4@1` input against an independently supplied ordered list of expected IDs and a positive integer page limit. Save the following as `preflight.json`. For a CSV, use the table converter's `data` object in this request and take `expected_row_ids` from the approved record list.
+
+```json
+{
+  "max_pages": 1,
+  "expected_row_ids": ["007"],
+  "data": {
+    "schema_version": 1,
+    "rows": [{"id":"007","name":"Moss tray","price":"000790","spec":"250 ml"}]
+  }
+}
+```
+
+```sh
+adp-publishing preflight-table --request preflight.json
+```
+
+The JSON `prediction` reports the actual and expected record counts, predicted page count, and row IDs in order on each one-based page. The prediction assigns the first eleven records to page one and a twelfth to page two. On exit 1 with `TABLE_PREFLIGHT_BLOCKED`, inspect `error.prediction` and `error.diagnostics`. The page limit and record list can both fail. An equal record count still fails on a replaced or reordered ID. Reconcile the data with the approved records before proceeding.
+
+To check staged edits, run `adp-publishing --state catalog-state preflight-table --request preflight.json` with the same limit and expected IDs but replace `data` with the candidate's `base_candidate_id` or the head's `base_revision_id`. The response binds the prediction to its input SHA-256 and typed reference. Recheck after changing the data or advancing the head. Preflight does not render, open Typst, alter the workspace, or issue a receipt. Continue with the usual `init` or `validate` flow for text fit and checked PDF output. The command handles the fixed four-column table and does not inspect external PDFs or InDesign layouts.
+
 ## Move a catalog row and verify both pages
 
 With the Alpha 10 CLI, use `move-row` on a `catalog-table-a4@1` workspace. Supply the existing `row_id` to move and the existing `before_id` anchor. Use a committed `base_revision_id` or a `base_candidate_id` based on the current head.
@@ -124,6 +147,7 @@ Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request
 | `swap-slots` | `base_revision_id` or `base_candidate_id`, plus `slot_ids: ["card-A", "card-B"]` | New candidate ID, SHA-256, typed edit reference and exchanged placement |
 | `move-row` | Table edit base, `row_id` and existing `before_id` | New candidate and reference for explicit validation |
 | `plan-table-edits` | Catalog table `base_revision_id`, `before` and `after` data objects | Ordered `edit-row` fragments, changed-cell count and typed base reference |
+| `preflight-table` | `max_pages`, `expected_row_ids` and table `data` or a current edit base with `--state`. No operation ID needed. | Predicted record and page counts, ordered row IDs per page, and failed conditions |
 | `validate` | `candidate_id` | Validation ID and policy, candidate SHA-256, pass/fail, diagnostics, checked pagination for tables and artifact reference on pass |
 | `commit` | `candidate_id`, `validation_id` | Revision ID, revision number, typed edit reference and artifact ID |
 | `export` | `revision_id` | PDF path in `exports/`, artifact ID and SHA-256 |

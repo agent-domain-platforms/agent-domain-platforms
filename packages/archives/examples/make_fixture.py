@@ -65,6 +65,33 @@ def make_fixture(root):
     return source, rework, clean
 
 
+def make_ocr_fixture(root):
+    source = root / "ocr-source"
+    corrections = root / "ocr-corrections"
+    (source / "scans").mkdir(parents=True)
+    (source / "ocr").mkdir()
+    (corrections / "ocr").mkdir(parents=True)
+    pages, scans, ocr = [], [], []
+    for number in (1, 2):
+        page = f"p{number:02}"
+        image = png(25 + number)
+        (source / "scans" / f"{page}.png").write_bytes(image)
+        original = b"The resu1t is x2.\n" if number == 1 else b"Unchanged OCR.\n"
+        (source / "ocr" / f"{page}.txt").write_bytes(original)
+        image_hash = hashlib.sha256(image).hexdigest()
+        pages.append((page, "page"))
+        scans.append((f"s{number:02}", page, "page", f"{page}.png"))
+        ocr.append((page, image_hash, f"{page}.txt"))
+    table(source / "expected.csv", "page_id,kind", pages)
+    table(source / "intake.csv", "scan_id,page_id,kind,file", scans)
+    table(source / "ocr.csv", "page_id,image_sha256,file", ocr)
+    prior_hash = hashlib.sha256((source / "ocr" / "p01.txt").read_bytes()).hexdigest()
+    table(corrections / "corrections.csv", "page_id,image_sha256,prior_ocr_sha256,file",
+          [("p01", ocr[0][1], prior_hash, "edited-p01.txt")])
+    (corrections / "ocr" / "edited-p01.txt").write_text("The result is x².\n", encoding="utf-8")
+    return source, corrections
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
