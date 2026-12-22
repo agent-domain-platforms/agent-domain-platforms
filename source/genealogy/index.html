@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check missing and replaced GEDCOM media files after a migration</title>
+<meta name="description" content="Did a media migration replace bytes at a familiar path? A prior media baseline, received GEDCOM and the received media directory.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/genealogy/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Check missing and replaced GEDCOM media files after a migration</h1>
+<p class="intro">Did a media migration replace bytes at a familiar path?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>A prior media baseline, received GEDCOM and the received media directory.</p>
+<h3>Outside this check</h3>
+<p>Inferring identity from filenames alone or repairing a tree automatically.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/genealogy/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Python 3.12 in a clean environment for this package.
+In <code>adp-source/packages/genealogy</code>, run <code>python -m pip install .</code>.</p>
+<p>Run <code>adp-genealogy capabilities</code> in that environment. Stop if <code>commands</code> lacks <code>preflight</code>. The package version alone cannot identify the source workflow.</p><p>Run python examples/make_demo.py demo in a fresh copy. Save the UTF-8 JSON output of adp-genealogy baseline --ged demo/before/family.ged --media-root demo/before as demo/baseline.json. A baseline made from the received folder can silently accept wrong files. Use a trusted pre-move baseline. Stop on attachment_check=structure_mismatch even when paths match.</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;adp-genealogy&quot;,
+  &quot;preflight&quot;,
+  &quot;--ged&quot;,
+  &quot;demo/after/family.ged&quot;,
+  &quot;--media-root&quot;,
+  &quot;demo/after&quot;,
+  &quot;--baseline&quot;,
+  &quot;demo/baseline.json&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Compare the received GEDCOM and media tree with a trusted baseline. Inspect counts for files elsewhere, missing bytes and path mismatches. Exit 1 can mean findings.</p>
+<h3>Observed with synthetic data</h3>
+<p>The sample returns exit 1 with ok true and valid false. Two files have different bytes at the expected path. The content check finds two elsewhere and one missing. Review both axes.</p>
+<p>Read-only comparison. Matching bytes alone cannot establish the intended person or event.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

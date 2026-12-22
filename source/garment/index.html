@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a FreeSewing Sandy SVG against the usable projector area</title>
+<meta name="description" content="Will the full-size skirt pattern fit the measured projection area? A committed Sandy project using a single waistToHips distance, its exact SVG export and a measured projection area in mm.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/garment/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Check a FreeSewing Sandy SVG against the usable projector area</h1>
+<p class="intro">Will the full-size skirt pattern fit the measured projection area?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>A committed Sandy project using a single waistToHips distance, its exact SVG export and a measured projection area in mm.</p>
+<h3>Outside this check</h3>
+<p>Armstrong drafting, separate front and back hip depths or optical calibration.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/garment/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Node.js 24 in a clean environment for this package.
+In <code>adp-source/packages/garment</code>, run <code>pnpm install --frozen-lockfile</code>.</p>
+<p>Initialize project.json from examples/sandy.json and export that revision to plot. Use area.json with unit mm, width_mm 1600, height_mm 800, margin_mm 10 and origin_mm [10,10].</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;node&quot;,
+  &quot;./bin/adp-garment.mjs&quot;,
+  &quot;check-projection&quot;,
+  &quot;--state&quot;,
+  &quot;project.json&quot;,
+  &quot;--svg&quot;,
+  &quot;plot/pattern.svg&quot;,
+  &quot;--area&quot;,
+  &quot;area.json&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Distinguish pass, mismatch and indeterminate. Use the measured area and an unmodified SVG from the saved project.</p>
+<h3>Observed with synthetic data</h3>
+<p>The reference export returned result.status pass. Reducing width_mm to 350 returned mismatch with reason outside_projection_area. Treat indeterminate as unresolved.</p>
+<p>Sandy geometry only. Optical calibration and visibility of printed text require separate checks.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

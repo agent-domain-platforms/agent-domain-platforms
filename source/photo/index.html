@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match client JPEG selection lists to RAW files across cameras</title>
+<meta name="description" content="Which RAW files correspond to these client selection lists? A RAW root, a scope CSV and one or more client selection CSVs with portable ASCII names.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/photo/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Match client JPEG selection lists to RAW files across cameras</h1>
+<p class="intro">Which RAW files correspond to these client selection lists?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>A RAW root, a scope CSV and one or more client selection CSVs with portable ASCII names.</p>
+<h3>Outside this check</h3>
+<p>Visual matching or automatic file copying.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/photo/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Python 3.12 in a clean environment for this package.
+In <code>adp-source/packages/photo</code>, run <code>python -m pip install .</code>.</p>
+<p>Run <code>adp-photo capabilities</code> in that environment. Stop if <code>commands</code> lacks <code>match-filenames</code>. The package version alone cannot identify the source workflow.</p><p>In a fresh working copy, run python examples/make_fixture.py case --filenames-only. Provide each selection CSV separately and keep camera scopes distinct.</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;adp-photo&quot;,
+  &quot;match-filenames&quot;,
+  &quot;--root&quot;,
+  &quot;case&quot;,
+  &quot;--scopes&quot;,
+  &quot;scopes.csv&quot;,
+  &quot;--selections&quot;,
+  &quot;initial-names.csv&quot;,
+  &quot;--selections&quot;,
+  &quot;latest-names.csv&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Distinguish unique, missing, ambiguous, conflicting and invalid selections before making a mapping.</p>
+<h3>Observed with synthetic data</h3>
+<p>The sample has three matched rows across both lists. Inspect each list for ambiguous and missing names. A name omitted from a later list is not a withdrawal. Review ambiguous rows with match=null. Confirm the final selection and file identities separately before copying.</p>
+<p>Scoped directories and portable ASCII names. Filename matches do not compare image content or copy files.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

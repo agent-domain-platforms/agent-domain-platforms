@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count precut quilt squares and check stock before cutting</title>
+<meta name="description" content="Are there enough precut sheets for the required pieces? Piece dimensions, seam allowance convention, sheet sizes and available counts.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/quilting/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Count precut quilt squares and check stock before cutting</h1>
+<p class="intro">Are there enough precut sheets for the required pieces?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>Piece dimensions, seam allowance convention, sheet sizes and available counts.</p>
+<h3>Outside this check</h3>
+<p>Mixed-angle packing and reuse of offcuts.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/quilting/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Python 3.12 in a clean environment for this package.
+In <code>adp-source/packages/quilting</code>, run <code>python -m pip install .</code>.</p>
+<p>Use examples/cut-stock.json. Check whether piece dimensions already include seam allowances.</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;adp-quilting&quot;,
+  &quot;check-cut-stock&quot;,
+  &quot;examples/cut-stock.json&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Check capacity and shortage. One 18 by 21 inch sheet yields nine 5.5 inch squares. A tenth needs more stock.</p>
+<h3>Observed with synthetic data</h3>
+<p>The sample has capacity 9 and required_count 10. The shortfall is one piece. Review the sheet count separately.</p>
+<p>Uniform orientation per grid. No mixed nesting or scrap reuse.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

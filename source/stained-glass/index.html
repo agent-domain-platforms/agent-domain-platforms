@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find duplicate lines, crossings and gaps in a stained glass PDF pattern</title>
+<meta name="description" content="Does a region of a PDF pattern have duplicate lines, crossings or nearly connected ends? Straight painted paths in a supported PDF, with a page, region and endpoint proximity threshold in mm.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/stained-glass/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Find duplicate lines, crossings and gaps in a stained glass PDF pattern</h1>
+<p class="intro">Does a region of a PDF pattern have duplicate lines, crossings or nearly connected ends?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>Straight painted paths in a supported PDF, with a page, region and endpoint proximity threshold in mm.</p>
+<h3>Outside this check</h3>
+<p>Photo tracing, minimum spacing between closed pieces, mixed-stock nesting or cut planning.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/stained-glass/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Python 3.12 in a clean environment for this package.
+In <code>adp-source/packages/stained-glass</code>, run <code>python -m pip install .</code>.</p>
+<p>In a fresh working copy, run python examples/linework-pdf.py glass-linework.pdf. Inspect the 60 by 44 mm region on page 1 with a 0.5 mm threshold.</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;adp-stained-glass&quot;,
+  &quot;inspect-linework&quot;,
+  &quot;--pdf&quot;,
+  &quot;glass-linework.pdf&quot;,
+  &quot;--page&quot;,
+  &quot;1&quot;,
+  &quot;--region-mm&quot;,
+  &quot;0&quot;,
+  &quot;0&quot;,
+  &quot;60&quot;,
+  &quot;44&quot;,
+  &quot;--near-mm&quot;,
+  &quot;0.5&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Locate findings by segment ID and document coordinates. Review intentional openings before editing.</p>
+<h3>Observed with synthetic data</h3>
+<p>The sample has one DUPLICATE_SEGMENT, one INTERIOR_CROSSING and two NEAR_MISS findings. Check whether openings are intentional before changing the design.</p>
+<p>Selected straight PDF paths only. No tracing, automatic repairs or assessment of cut safety.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

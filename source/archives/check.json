@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "channel": "source-preview",
+  "source_only": true,
+  "domain": "archives",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/archives/",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/archives/check.json",
+  "title": "Review OCR text corrections while preserving scan image bytes",
+  "title_ko": "원본 스캔을 유지한 채 OCR 교정 후보 검증",
+  "task": "Can I correct OCR text while retaining the original page images?",
+  "tag": "preview-20261222.2",
+  "commit": "7999083c78cc662db9673ed8e69e9d50e109c8df",
+  "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip",
+  "archive_sha256": "9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe",
+  "operation": "propose-ocr",
+  "requires": "An imported revision, a page register and replacement text bound to scan and text digests.",
+  "not_for": "Automatic OCR or PDF text layer editing.",
+  "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/archives/README.md",
+  "runtime": "Python 3.12",
+  "source_directory": "adp-source/packages/archives",
+  "setup": "saved_revision",
+  "prepare": "Run python examples/run_ocr_demo.py for a complete synthetic example in a temporary store. For your own batch, use status to confirm the current head. Substitute it for BASE_REVISION and check both the image and prior OCR digests. The command below only proposes the edit. Stop on a stale revision or valid=false, even if validation exited successfully.",
+  "argv_template": [
+    "adp-archives",
+    "--store",
+    "case/state.sqlite",
+    "propose-ocr",
+    "--base",
+    "BASE_REVISION",
+    "--corrections",
+    "case/corrections",
+    "--operation-id",
+    "correct"
+  ],
+  "capability_check": {
+    "argv": [
+      "adp-archives",
+      "capabilities"
+    ],
+    "required_command": "propose-ocr",
+    "stop_if_missing": true
+  },
+  "inspect": "Bind corrections to the current image and text digests. Validate the candidate, approve it, export and verify the unchanged scans.",
+  "limits": "Requires an existing page register and explicit replacement text. No OCR engine.",
+  "synthetic_observation": "The full demo verifies two unchanged images and a correction for p01. Validation and explicit approval precede export. Check the delivered files independently."
+}

@@ -620,6 +620,19 @@
         "requires": "A RAW root, a scope CSV and one or more client selection CSVs with portable ASCII names.",
         "not_for": "Visual matching or automatic file copying."
       }
+    },
+    "guide_urls": {
+      "publishing": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/publishing/check.json",
+      "weaving": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/weaving/check.json",
+      "garment": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/garment/check.json",
+      "packaging": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/packaging/check.json",
+      "stained-glass": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/stained-glass/check.json",
+      "quilting": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/quilting/check.json",
+      "subtitles": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/subtitles/check.json",
+      "lighting": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/lighting/check.json",
+      "archives": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/archives/check.json",
+      "genealogy": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/genealogy/check.json",
+      "photo": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/photo/check.json"
     }
   }
 }

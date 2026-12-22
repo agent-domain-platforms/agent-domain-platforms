@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "channel": "source-preview",
+  "source_only": true,
+  "domain": "packaging",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/packaging/",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/packaging/check.json",
+  "title": "Measure label sheet clipping and the nearest printable offset",
+  "title_ko": "라벨 시트의 인쇄 영역 이탈과 보정 이동량 검사",
+  "task": "Can one offset correct clipping on a sheet of labels?",
+  "tag": "preview-20261222.2",
+  "commit": "7999083c78cc662db9673ed8e69e9d50e109c8df",
+  "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip",
+  "archive_sha256": "9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe",
+  "operation": "check-sheet-layout",
+  "requires": "Sheet geometry with rectangular slots, offsets and printable bounds.",
+  "not_for": "Printer calibration, QR validation or imposing a PDF.",
+  "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/packaging/README.md",
+  "runtime": "Python 3.12",
+  "source_directory": "adp-source/packages/packaging",
+  "setup": "included_file",
+  "prepare": "Use examples/sheet-layout.json and retain the specified coordinate system.",
+  "argv_template": [
+    "adp-packaging",
+    "check-sheet-layout",
+    "--spec",
+    "examples/sheet-layout.json"
+  ],
+  "inspect": "Report clipped slots, overlapping artwork and the closest feasible translation. The sample calls for a 4 mm shift to the left.",
+  "limits": "Axis-aligned grids only. Printer calibration, PDF imposition and barcode checks are separate.",
+  "synthetic_observation": "Two slots are clipped. result.correction.nearest_delta_mm is [-4, 0]. The check succeeded but the layout failed. Verify the shift on the printer separately."
+}
