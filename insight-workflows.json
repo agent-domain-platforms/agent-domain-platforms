@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "channel": "source-preview",
+  "tag": "preview-20261222.2",
+  "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/preview-20261222.2",
+  "guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/docs/insight-workflows.md",
+  "usage": "Use the source archive and a separate environment per domain. Read the linked package README for input preparation. Replace uppercase references with prior JSON outputs. Example paths are relative to the package directory. Pass argv directly without shell expansion.",
+  "workflows": [
+    {
+      "domain": "publishing",
+      "task": "Will an A4 table drop or reorder approved rows, or exceed its page budget?",
+      "operation": "preflight-table",
+      "cwd": "packages/publishing",
+      "argv": [
+        "adp-publishing",
+        "preflight-table",
+        "--request",
+        "preflight.json"
+      ],
+      "result": "Compare ordered row IDs and predicted pages before rendering. A 12th row starts page two. Exit 1 can carry TABLE_PREFLIGHT_BLOCKED.",
+      "limits": "catalog-table-a4@1 only. This check cannot verify a rendered PDF.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/publishing/README.md"
+    },
+    {
+      "domain": "weaving",
+      "task": "Which shafts rise when more than one treadle is pressed on a pick?",
+      "operation": "preview-direct-tie",
+      "cwd": "packages/weaving",
+      "argv": [
+        "adp-weaving",
+        "preview-direct-tie",
+        "--input",
+        "examples/direct-tie-preview.wif",
+        "--expected-lifts",
+        "[[1,2],[3],[3,4],[1,2]]",
+        "--max-float",
+        "3",
+        "--periodic-ends",
+        "--periodic-picks"
+      ],
+      "result": "Inspect the drawdown, compare expected lifts and check floats across repeated edges.",
+      "limits": "Four shafts, four direct-tied treadles and rising shed. Read-only preview.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/weaving/README.md"
+    },
+    {
+      "domain": "garment",
+      "task": "Will the full-size skirt pattern fit the measured projection area?",
+      "operation": "check-projection",
+      "cwd": "packages/garment",
+      "argv": [
+        "node",
+        "./bin/adp-garment.mjs",
+        "check-projection",
+        "--state",
+        "project.json",
+        "--svg",
+        "plot/pattern.svg",
+        "--area",
+        "area.json"
+      ],
+      "result": "Distinguish pass, mismatch and indeterminate. Use the measured area and an unmodified SVG from the saved project.",
+      "limits": "Sandy geometry only. Optical calibration and visibility of printed text require separate checks.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/garment/README.md"
+    },
+    {
+      "domain": "packaging",
+      "task": "Can one offset correct clipping on a sheet of labels?",
+      "operation": "check-sheet-layout",
+      "cwd": "packages/packaging",
+      "argv": [
+        "adp-packaging",
+        "check-sheet-layout",
+        "--spec",
+        "examples/sheet-layout.json"
+      ],
+      "result": "Report clipped slots, overlapping artwork and the closest feasible translation. The sample calls for a 4 mm shift to the left.",
+      "limits": "Axis-aligned grids only. Printer calibration, PDF imposition and barcode checks are separate.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/packaging/README.md"
+    },
+    {
+      "domain": "stained-glass",
+      "task": "Does a region of a PDF pattern have duplicate lines, crossings or nearly connected ends?",
+      "operation": "inspect-linework",
+      "cwd": "packages/stained-glass",
+      "argv": [
+        "adp-stained-glass",
+        "inspect-linework",
+        "--pdf",
+        "glass-linework.pdf",
+        "--page",
+        "1",
+        "--region-mm",
+        "0",
+        "0",
+        "60",
+        "44",
+        "--near-mm",
+        "0.5"
+      ],
+      "result": "Locate findings by segment ID and document coordinates. Review intentional openings before editing.",
+      "limits": "Selected straight PDF paths only. No tracing, automatic repairs or assessment of cut safety.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/stained-glass/README.md"
+    },
+    {
+      "domain": "quilting",
+      "task": "Are there enough precut sheets for the required pieces?",
+      "operation": "check-cut-stock",
+      "cwd": "packages/quilting",
+      "argv": [
+        "adp-quilting",
+        "check-cut-stock",
+        "examples/cut-stock.json"
+      ],
+      "result": "Check capacity and shortage. One 18 by 21 inch sheet yields nine 5.5 inch squares. A tenth needs more stock.",
+      "limits": "Uniform orientation per grid. No mixed nesting or scrap reuse.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/quilting/README.md"
+    },
+    {
+      "domain": "subtitles",
+      "task": "Which cues overlap, including cues nested inside a longer line?",
+      "operation": "preflight-srt",
+      "cwd": "packages/subtitles",
+      "argv": [
+        "adp-subtitles",
+        "preflight-srt",
+        "--srt",
+        "examples/overlap-preflight.srt",
+        "--track",
+        "en"
+      ],
+      "result": "Return original cue numbers and the intersections in milliseconds. Four pairs overlap in this sample. Only one has a trim suggestion.",
+      "limits": "One UTF-8 SRT track. Touching endpoints are allowed. Original text and timings stay unchanged.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/subtitles/README.md"
+    },
+    {
+      "domain": "lighting",
+      "task": "Did a revised patch silently swap fixture identities?",
+      "operation": "audit-patch-identity",
+      "cwd": "packages/lighting",
+      "argv": [
+        "adp-lighting",
+        "--store",
+        "rig.sqlite",
+        "audit-patch-identity",
+        "--before",
+        "BEFORE_VALIDATION",
+        "--after",
+        "AFTER_VALIDATION"
+      ],
+      "result": "Compare two validation receipts in the same store. Review changed associations and reciprocal swaps even when both patches validate.",
+      "limits": "Requires the same MVR design revision and CSV profile. No console connection.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/lighting/README.md"
+    },
+    {
+      "domain": "archives",
+      "task": "Can I correct OCR text while retaining the original page images?",
+      "operation": "propose-ocr",
+      "cwd": "packages/archives",
+      "argv": [
+        "adp-archives",
+        "--store",
+        "case/state.sqlite",
+        "propose-ocr",
+        "--base",
+        "BASE_REVISION",
+        "--corrections",
+        "case/corrections",
+        "--operation-id",
+        "correct"
+      ],
+      "result": "Bind corrections to the current image and text digests. Validate the candidate, approve it, export and verify the unchanged scans.",
+      "limits": "Requires an existing page register and explicit replacement text. No OCR engine.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/archives/README.md"
+    },
+    {
+      "domain": "genealogy",
+      "task": "Did a media migration replace bytes at a familiar path?",
+      "operation": "preflight",
+      "cwd": "packages/genealogy",
+      "argv": [
+        "adp-genealogy",
+        "preflight",
+        "--ged",
+        "demo/after/family.ged",
+        "--media-root",
+        "demo/after",
+        "--baseline",
+        "demo/baseline.json"
+      ],
+      "result": "Compare the received GEDCOM and media tree with a trusted baseline. Inspect counts for files elsewhere, missing bytes and path mismatches. Exit 1 can mean findings.",
+      "limits": "Read-only comparison. Matching bytes alone cannot establish the intended person or event.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/genealogy/README.md"
+    },
+    {
+      "domain": "photo",
+      "task": "Which RAW files correspond to these client selection lists?",
+      "operation": "match-filenames",
+      "cwd": "packages/photo",
+      "argv": [
+        "adp-photo",
+        "match-filenames",
+        "--root",
+        "case",
+        "--scopes",
+        "scopes.csv",
+        "--selections",
+        "initial-names.csv",
+        "--selections",
+        "latest-names.csv"
+      ],
+      "result": "Distinguish unique, missing, ambiguous, conflicting and invalid selections before making a mapping.",
+      "limits": "Scoped directories and portable ASCII names. Filename matches do not compare image content or copy files.",
+      "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/photo/README.md"
+    }
+  ]
+}

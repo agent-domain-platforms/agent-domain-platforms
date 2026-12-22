@@ -2,6 +2,7 @@
 
 > Task guides for open-source experimental alpha command-line tools.
 [All libraries, inputs, limits and installation commands](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json)
+[Source preview with eleven new file workflows and CLI arguments](https://agent-domain-platforms.github.io/agent-domain-platforms/insight-workflows.json)
 - [archive-scans](https://github.com/agent-domain-platforms/archive-scans/releases/tag/v0.1.0a1) — Reconcile a scan intake against an operator-trusted page register, approve explicit scan replacements, and identify OCR tied to obsolete image bytes. The page register must be trusted. This tool does not generate OCR or measure recognition accuracy.
 - [genealogy-media](https://github.com/agent-domain-platforms/genealogy-media/releases/tag/v0.1.0a1) — Restore GEDCOM 7 multimedia links after a move using a before-move association and digest baseline. Standalone GEDCOM 7 only. No direct GEDZIP migration or verified imports into third-party genealogy apps.
 - [photo-handoff](https://github.com/agent-domain-platforms/photo-handoff/releases/tag/v0.1.0a1) — Reconcile two customer photo selection revisions and copy known additions into a verified local handoff. Treats camera files as opaque bytes. No Lightroom catalog changes or automatic matching by visual resemblance.
