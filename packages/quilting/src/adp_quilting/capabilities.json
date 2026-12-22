@@ -100,6 +100,13 @@
         {"measurements": "-", "input": {"units": "eighth-inch", "target": {"basis": "trim", "width": 42, "height": 50}, "blocks": [{"id": "sample", "width": 42, "height": 49}]}}
       ],
       "output": ["units", "target_basis", "trim_target", "blocks[].id", "blocks[].measured", "blocks[].shortfall"],
+      "exact_option": {
+        "argv": ["adp-quilting", "check-trim", "--exact", "{measurements}"],
+        "example": "examples/trim-exact.json",
+        "additional_output": ["blocks[].excess", "blocks[].exact_match"],
+        "meaning": "Excess is nonnegative on each axis in eighth-inches. exact_match is true only when both ordered dimensions equal the seam-inclusive trim target.",
+        "limits": "Dimensional check only. Does not infer rotation or guarantee fit, fabric retention, or construction."
+      },
       "effect": "Compare measured width and height to the trim target in eighth-inches. Writes no state."
     },
     "init": {

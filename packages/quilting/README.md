@@ -79,6 +79,14 @@ Use integer eighth-inches throughout. Set `target.basis` to `finished` and provi
 
 The sample's 12-inch finished target and ¼-inch allowance give a 12½-inch trim target. A block measured at 10½ × 11 inches has shortfalls of 2 and 1½ inches. The report returns `measured` and `shortfall` per axis. A zero shortfall means the measurement equals or exceeds the target on that axis. Exit code 0 means the comparison ran. Ambiguous or invalid inputs return a JSON error with exit code 2. The check uses dimensions only. It leaves the input and stored revisions untouched.
 
+In a development checkout whose capabilities list `check-trim.exact_option`, request an exact dimensional check:
+
+```sh
+adp-quilting check-trim --exact examples/trim-exact.json
+```
+
+Each block adds `excess` by axis in eighth-inches and `exact_match`, which is true only when both measured axes equal the seam-inclusive target. For example, a 16 × 12 inch finished rectangle with a ¼-inch allowance on each edge needs a 16½ × 12½ inch cut. One tick over still gives zero shortfall, but `exact_match` is false. Use explicitly measured width and height in the intended orientation. An exact match checks dimensions for retaining the whole rectangle. It does not infer rotation, prescribe cutting, or guarantee sewing or fabric fit. The default response is unchanged. The published Alpha 10 wheel does not have this option.
+
 ## Resize one size, then export
 
 This shell example uses a new local SQLite file. Each receipt supplies a reference to the next command. A file argument of `-` reads UTF-8 JSON from stdin.

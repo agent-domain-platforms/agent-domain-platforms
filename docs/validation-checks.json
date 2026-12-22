@@ -56,6 +56,15 @@
       "example": "packages/quilting/examples/valid-original.json"
     },
     {
+      "domain": "quilting",
+      "task": "Check whether a measured panel exactly fits the seam-inclusive target",
+      "inputs": "Measured width and height, target dimensions and seam basis in eighths of an inch",
+      "guide": "packages/quilting/README.md#check-measured-block-dimensions",
+      "look_for": "check-trim --exact",
+      "decision": "Require exact_match on both axes for a dimensional match. Zero shortfall alone can hide excess. Leave unmeasured panels undecided.",
+      "example": "packages/quilting/examples/trim-exact.json"
+    },
+    {
       "domain": "subtitles",
       "task": "Trace an edited Korean or English subtitle back to its source",
       "inputs": "Two SRT files with separate numbering and a cut list",

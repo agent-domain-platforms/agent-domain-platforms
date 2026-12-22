@@ -3,8 +3,8 @@
 from .contract import fields, identifier, integer, reject
 
 
-def check_trim(document):
-    """Report per-axis dimensional shortfalls in integer eighth-inches."""
+def check_trim(document, *, exact=False):
+    """Report dimensional shortfalls and optional exact-fit details in eighth-inches."""
     fields(document, "units target blocks", "")
     if document["units"] != "eighth-inch":
         reject("/units", "Expected eighth-inch.")
@@ -49,5 +49,9 @@ def check_trim(document):
             integer(block[axis], f"{path}/{axis}")
         measured = {axis: block[axis] for axis in axes}
         shortfall = {axis: max(0, trim[axis] - measured[axis]) for axis in axes}
-        rows.append({"id": block["id"], "measured": measured, "shortfall": shortfall})
+        row = {"id": block["id"], "measured": measured, "shortfall": shortfall}
+        if exact:
+            row["excess"] = {axis: max(0, measured[axis] - trim[axis]) for axis in axes}
+            row["exact_match"] = measured == trim
+        rows.append(row)
     return {"units": document["units"], "target_basis": basis, "trim_target": trim, "blocks": rows}

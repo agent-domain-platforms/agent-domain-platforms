@@ -27,7 +27,9 @@ def parser():
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities", help="show the installed capability card")
     commands.add_parser("audit", help="recompute and compare the three tables").add_argument("pattern")
-    commands.add_parser("check-trim", help="compare measured block dimensions with a trim target").add_argument("measurements")
+    trim = commands.add_parser("check-trim", help="compare measured block dimensions with a trim target")
+    trim.add_argument("measurements")
+    trim.add_argument("--exact", action="store_true", help="also report excess and exact two-axis matches")
     commands.add_parser("check-cut-stock", help="count identical rectangular cuts from finite fabric sheets").add_argument("inventory")
     compare = commands.add_parser("compare-fabric-widths", help="compare two usable fabric widths without writing state")
     compare.add_argument("pattern")
@@ -79,7 +81,7 @@ def dispatch(args):
     if command == "audit":
         return audit(read_json(args.pattern))
     if command == "check-trim":
-        return check_trim(read_json(args.measurements))
+        return check_trim(read_json(args.measurements), exact=args.exact)
     if command == "check-cut-stock":
         return check_cut_stock(read_json(args.inventory))
     if command == "compare-fabric-widths":

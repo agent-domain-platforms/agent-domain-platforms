@@ -72,3 +72,53 @@ def test_cli_explains_how_to_correct_ambiguous_measurements(patch, path, message
     assert error["code"] == "invalid_input"
     assert error["path"] == path
     assert message in error["detail"]
+
+
+def test_exact_mode_keeps_default_fields_and_compares_both_axes(capsys):
+    fixture = FIXTURE.with_name("trim-exact.json")
+    original = fixture.read_bytes()
+    document = json.loads(original)
+    assert main(["check-trim", "--exact", str(fixture)]) == 0
+    exact = json.loads(capsys.readouterr().out)
+    assert exact["trim_target"] == {"width": 132, "height": 100}
+    observed = [
+        (tuple(block["shortfall"][axis] for axis in ("width", "height")),
+         tuple(block["excess"][axis] for axis in ("width", "height")),
+         block["exact_match"])
+        for block in exact["blocks"]
+    ]
+    assert observed == [
+        ((0, 0), (0, 0), True),
+        ((1, 1), (0, 0), False),
+        ((0, 0), (1, 1), False),
+        ((1, 0), (0, 1), False),
+    ]
+    default = check_trim(document)
+    assert default == {**exact, "blocks": [
+        {key: value for key, value in block.items() if key not in ("excess", "exact_match")}
+        for block in exact["blocks"]
+    ]}
+    document["target"] = {"basis": "trim", "width": 132, "height": 100}
+    assert check_trim(document, exact=True) == {**exact, "target_basis": "trim"}
+    document["blocks"] = [{"id": "swapped", "width": 100, "height": 132}]
+    assert check_trim(document, exact=True)["blocks"][0]["exact_match"] is False
+    assert fixture.read_bytes() == original
+
+
+@pytest.mark.parametrize(("patch", "path"), [
+    ({"target": {"basis": "finished", "width": 128, "height": 96}}, "/target"),
+    ({"target": {"basis": "trim", "width": 132, "height": 100, "seam_allowance": 2}}, "/target"),
+    ({"blocks": [{"id": "partial", "width": 132}]}, "/blocks/0"),
+])
+def test_exact_mode_keeps_rejection_and_store_preservation(patch, path, tmp_path, capsys):
+    fixture = tmp_path / "invalid.json"
+    payload = json.dumps(json.loads(FIXTURE.read_bytes()) | patch).encode()
+    fixture.write_bytes(payload)
+    store = tmp_path / "unused.sqlite"
+    args = ["--store", str(store), "check-trim", str(fixture)]
+    assert main(args) == 2
+    default = capsys.readouterr().out
+    assert main([*args, "--exact"]) == 2
+    assert capsys.readouterr().out == default
+    assert json.loads(default)["error"]["path"] == path
+    assert fixture.read_bytes() == payload and not store.exists()

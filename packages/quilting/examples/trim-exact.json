@@ -1,0 +1,10 @@
+{
+  "units": "eighth-inch",
+  "target": {"basis": "finished", "width": 128, "height": 96, "seam_allowance": 2},
+  "blocks": [
+    {"id": "exact", "width": 132, "height": 100},
+    {"id": "one-tick-short", "width": 131, "height": 99},
+    {"id": "one-tick-over", "width": 133, "height": 101},
+    {"id": "mixed", "width": 131, "height": 101}
+  ]
+}

@@ -16,8 +16,11 @@ class ValidationChecks(unittest.TestCase):
         index = json.loads((ROOT / path).read_text(encoding="utf-8"))
         self.assertEqual(index["channel"], "repository-source")
         rows = index["checks"]
+        keys = [(row["domain"], row["look_for"]) for row in rows]
+        self.assertEqual(len(set(keys)), len(keys))
+        self.assertIn(("quilting", "check-trim --exact"), keys)
         self.assertCountEqual(
-            [row["domain"] for row in rows],
+            {row["domain"] for row in rows},
             ["publishing", "weaving", "garment", "packaging", "stained-glass",
              "quilting", "subtitles", "lighting"],
         )
