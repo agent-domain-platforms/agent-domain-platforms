@@ -410,7 +410,7 @@
           "intent": "Find how far I can move the vertical seam while staying within the area budget for each glass material.",
           "requires": "A current committed two-rectangle panel in mm, its full-height vertical seam ID, and at least one supplied material area cap in mm².",
           "stop_if": "Stop for a stale revision, curved seams, nonrectangular pieces, or a task that needs stock nesting or fabrication approval.",
-          "inspect": "Read result.nominal_range_mm and result.suggestion.x_mm. If a move is suggested, require result.valid=true from validate before committing.",
+          "inspect": "Read result.nominal_range_mm. If result.suggestion is null, stop before reading x_mm. Require result.valid=true from validate with the same caps before commit.",
           "example": "For a 100 × 60 mm panel with amber and blue limits of 4,200 and 6,000 mm², the closest suggestion to x = 80 mm was x = 70 mm."
         },
         {
@@ -434,6 +434,9 @@
           "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/material-limit/comparison.json",
           "sha256": "8abc1195e749afba34a55202385fcd4d65f34c93f1a37520feb570c10fe9b66e"
         }
+      },
+      "review_guides": {
+        "seam-range": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/#material-limits"
       }
     },
     {
@@ -511,6 +514,9 @@
           "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/fixed-center-panel/comparison.json",
           "sha256": "7eec3652d5684a62e4125e555b46748d2db899a4ad1278e8bb5716c89e3c83e9"
         }
+      },
+      "review_guides": {
+        "compare-fabric-widths": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/#usable-width"
       }
     },
     {

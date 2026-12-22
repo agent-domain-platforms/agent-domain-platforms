@@ -243,12 +243,12 @@
   "workflow_index": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-    "sha256": "0ee4a603a08c696e70f91aa656f445ff9578d01157a1fe08e50fa6e7fb695ebb"
+    "sha256": "8a0098eb56cba589d946bfbd1007fd344a7497a8151ef90b93d0451ed8853ded"
   },
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "19acca3d1af2abf1a992592ef8bd6d11387ae24475b963a3cb04b11c57928a8a"
+    "sha256": "9dbbf50aabdca6233f39cdb27d3369f991d3baf4d7c40b5847780caff62b4909"
   },
   "input_matcher": {
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/#match-the-files-you-have",
@@ -2771,7 +2771,7 @@
           "intent": "Find how far I can move the vertical seam while staying within the area budget for each glass material.",
           "requires": "A current committed two-rectangle panel in mm, its full-height vertical seam ID, and at least one supplied material area cap in mm².",
           "stop_if": "Stop for a stale revision, curved seams, nonrectangular pieces, or a task that needs stock nesting or fabrication approval.",
-          "inspect": "Read result.nominal_range_mm and result.suggestion.x_mm. If a move is suggested, require result.valid=true from validate before committing.",
+          "inspect": "Read result.nominal_range_mm. If result.suggestion is null, stop before reading x_mm. Require result.valid=true from validate with the same caps before commit.",
           "example": "For a 100 × 60 mm panel with amber and blue limits of 4,200 and 6,000 mm², the closest suggestion to x = 80 mm was x = 70 mm."
         },
         {

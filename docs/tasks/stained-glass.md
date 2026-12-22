@@ -15,6 +15,14 @@ Vector PDF page or area for inspection only, or a two-piece design for splitting
 
 The `two-rectilinear-pieces-mm-v1` profile accepts structured JSON in explicit millimetres. Two axis-aligned rectangles tile a rectangular panel along one full-height vertical seam, and material IDs are declared in the input. Supported edits are uniform scaling, moving the seam to an absolute x-coordinate, and assigning a piece to an existing material. Output includes projected design areas, explicit-mm SVG/DXF design drawings, and a separate SVG cut guide with a caller-specified shared-seam gap. Choose another route for converting a PDF or arbitrary SVG/DXF to a panel model, other panel shapes, curves, holes, new material registration, stock nesting, DXF cut guides, or fabrication checks.
 
+<a id="material-limits"></a>
+
+## Can the seam move within the material limits?
+
+Run `seam-range` on the current revision. If `result.nominal_range_mm` is null, no interval meets the area limits. Even with an interval, `result.suggestion` can be null when no tested position passes. Stop in either case. Otherwise, propose `result.suggestion.x_mm` and validate the candidate with the same material limits before committing.
+
+Check the sheet dimensions separately. A 70 × 60 mm rectangle and a 100 × 42 mm sheet each cover 4,200 mm². The piece still cannot fit on the sheet, even when rotated. The area check leaves edge clearance and stock layout to the caller.
+
 ## Compose and check the edit
 
 Use `inspect` to obtain the current revision and IDs, then `move-seam` to propose the change. Use `validate` with the task’s material area limits. If the seam candidate exceeds a limit and the task permits a material change, apply `reassign-material` to that candidate so the seam edit carries forward. Revalidate with the same limits, commit using the new candidate’s passing evidence, and call `area` and `export` by committed revision. Both exports use the same panel state and stable piece and seam references.

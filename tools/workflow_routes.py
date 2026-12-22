@@ -13,6 +13,8 @@ REVIEW_GUIDES = {
     "diagnose-scale": ("sandy-reference", "Interpret a mismatch or indeterminate scale"),
     "compare-font-sizes": ("label-proof", "Check the final copy and decoded barcode"),
     "audit-sku-ean13": ("label-proof", "Check the approved code against the rendered label"),
+    "seam-range": ("material-limits", "Check for a seam suggestion and verify sheet dimensions"),
+    "compare-fabric-widths": ("usable-width", "Check usable width and purchase rounding"),
 }
 
 # Additional entry points verified against the release guides. Keys include the

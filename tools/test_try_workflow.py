@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests of the common example runner. These use no network or package install."""
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -164,6 +165,43 @@ class InputMatches(unittest.TestCase):
         self.assertIsNone(result["selected"])
         return {c["domain"]: c["missing_extensions"] for c in result["candidates"]}
 
+    def test_workflows_keep_limits_and_do_not_replace_first_checks(self):
+        catalog = runner.platforms()
+        for extensions, domain, command, kind in [
+            ("svg", "garment", "diagnose-scale", "direct"),
+            ("json json", "packaging", "audit-sku-ean13", "direct"),
+            ("wif json wif", "weaving", "compare-edits", "direct"),
+            ("csv csv", "publishing", "plan-table-edits", "convert_and_prepare_revision"),
+            ("json", "quilting", "compare-fabric-widths", "direct"),
+        ]:
+            with self.subTest(extensions=extensions):
+                result = runner.match_inputs(extensions.split(), catalog)
+                match, = result["workflows"]
+                self.assertEqual((match["domain"], match["command"], match["kind"]),
+                                 (domain, command, kind))
+                self.assertEqual(match["version"], catalog[domain]["version"])
+                self.assertTrue(match["requires"] and match["stop_if"] and match["inspect"])
+                self.assertIn("/tasks/" + domain + "/", match["guide"])
+                self.assertIsNone(result["selected"])
+        self.assertEqual(self.match(".SVG"), {"packaging": ["json"]})
+        for tokens in (["wif"], ["wif", "wif"], ["svg", "svg"], ["srt", "srt", "json"]):
+            self.assertEqual(runner.match_inputs(tokens, catalog)["workflows"], [])
+
+    def test_inconsistent_workflow_pointer_or_label_stops_lookup(self):
+        catalog = json.loads((runner.ROOT / "site/catalog.json").read_bytes())
+        doc = json.loads((runner.ROOT / "site/workflows.json").read_bytes())
+        match, = doc["by_file_set"]["svg"]
+        for field, value in [("pointer", "/profiles/999/workflows/0"),
+                             ("pointer", "/profiles/0/workflows/0"),
+                             ("pointer", "../../file"), ("domain", "lighting"),
+                             ("workflow", "other"), ("kind", "automatic")]:
+            with self.subTest(field=field), mock.patch.dict(match, {field: value}):
+                raw = json.dumps(doc).encode()
+                catalog["workflow_index"]["sha256"] = hashlib.sha256(raw).hexdigest()
+                index = runner.platforms()
+                with mock.patch.object(Path, "read_bytes", return_value=raw), self.assertRaises(runner.ExampleError):
+                    runner.exact_workflows(["svg"], index, catalog)
+
     def test_counts_and_order_do_not_hide_missing_tracks_or_extra_files(self):
         self.assertEqual(self.match("JSON", ".SRT", "srt"), {"subtitles": []})
         self.assertEqual(self.match("srt", "json"), {"subtitles": ["srt"]})
@@ -202,7 +240,7 @@ class InputMatches(unittest.TestCase):
         with self.assertRaises(runner.ExampleError):
             runner.match_inputs(["wif"], catalog)
         original = Path.read_bytes
-        for target in ["selection.json", "first-check.json"]:
+        for target in ["selection.json", "first-check.json", "workflows.json"]:
             def read_changed(path):
                 return original(path) + (b" " if path.name == target else b"")
             with mock.patch.object(Path, "read_bytes", read_changed), self.assertRaises(runner.ExampleError):

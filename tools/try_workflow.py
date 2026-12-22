@@ -77,8 +77,46 @@ def input_extension(token):
     return token.removeprefix(".").lower()
 
 
+def exact_workflows(extensions, index, catalog):
+    """Resolve exact workflow entries locally, keeping setup conditions attached."""
+    raw = (ROOT / "site/workflows.json").read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == catalog["workflow_index"]["sha256"],
+            "The workflow index differs from the catalog.")
+    doc = json.loads(raw)
+    profiles = doc["profiles"]
+    require([p["domain"] for p in profiles] == [t["domain"] for t in catalog["tasks"]]
+            and Counter(p["domain"] for p in profiles) == Counter(index.keys()),
+            "The workflow profiles do not match this checkout.")
+    matches = []
+    key = "+".join(sorted(extensions))
+    for entry in doc["by_file_set"].get(key, []):
+        if entry["kind"] == "first_check":
+            continue  # Already covered by candidates, including partial matches.
+        pointer = re.fullmatch(r"/profiles/([0-9]+)/workflows/([0-9]+)", entry["pointer"])
+        require(pointer and entry["kind"] in ("direct", "convert_and_prepare_revision"),
+                "Invalid workflow entry.")
+        i, j = map(int, pointer.groups())
+        require(i < len(profiles) and j < len(profiles[i]["workflows"]),
+                "Unknown workflow pointer.")
+        profile = profiles[i]
+        domain = profile["domain"]
+        workflow = profile["workflows"][j]
+        name = " ".join(filter(None, [workflow["command"], workflow.get("option")]))
+        require(domain == entry["domain"] and name == entry["workflow"]
+                and profile["version"] == index[domain]["version"]
+                and profile["package"] == index[domain]["name"]
+                and profile["workflows"] == catalog["tasks"][i]["workflows"],
+                "The workflow entry does not match its release.")
+        matches.append({
+            "domain": domain, "version": profile["version"], "kind": entry["kind"],
+            "cli": profile["cli"], **workflow,
+            "guide": profile.get("review_guides", {}).get(name, profile["guide"]),
+        })
+    return matches
+
+
 def match_inputs(extensions, index):
-    """Compare suffix counts with bundled first checks. Do not open user files."""
+    """Compare suffix counts with local guides. Do not open user files."""
     site = ROOT / "site"
     raw = (site / "selection.json").read_bytes()
     catalog = json.loads((site / "catalog.json").read_bytes())
@@ -109,9 +147,11 @@ def match_inputs(extensions, index):
             "inputs": check["inputs"], "limit": check["limit"], "first_check": first["url"],
         })
     candidates.sort(key=lambda c: (len(c["missing_extensions"]), c["domain"]))
-    return {"scope": "Bundled first checks only. Compare each task and its limits. "
+    return {"scope": "Candidates are first checks. Workflows are additional exact file sets. "
+                     "Read requires and stop_if for arguments and conversion steps. "
                      "A suffix match alone cannot establish compatibility.",
-            "user_files_read": False, "selected": None, "candidates": candidates}
+            "user_files_read": False, "selected": None,
+            "workflows": exact_workflows(extensions, index, catalog), "candidates": candidates}
 
 
 def example_scope(item):
@@ -327,7 +367,7 @@ def main():
                         help="Exact domain, repository, package, CLI or Skill from site/commands.json")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--match-inputs", nargs="+", type=input_extension, metavar="EXT",
-                        help="List first checks by file extensions, e.g. srt srt json. Omit the domain.")
+                        help="Find first checks and workflows by file extensions, e.g. srt srt json. Omit the domain.")
     action.add_argument("--plan", action="store_true", help="Print the task, input limits and setup without installing")
     action.add_argument("--out", type=Path, help="Run the example and create this new directory")
     action.add_argument("--verify", type=Path, help="Recheck saved artifacts without installing or rerunning")
@@ -350,7 +390,7 @@ def main():
         if args.match_inputs:
             try:
                 matches = match_inputs(args.match_inputs, index)
-            except (KeyError, TypeError, RecursionError) as error:
+            except (KeyError, TypeError, AttributeError, RecursionError) as error:
                 raise ExampleError("Invalid local selection data. Check this checkout.") from error
             print(dump(matches))
             return 0

@@ -70,6 +70,8 @@ class WorkflowRoutes(unittest.TestCase):
             ("garment", "diagnose-scale", ("result.reason", "indeterminate", "both axes")),
             ("packaging", "compare-font-sizes", ("printable ASCII", "decoded EAN-13")),
             ("packaging", "audit-sku-ean13", ("scanning artwork", "result.entries[]")),
+            ("stained-glass", "seam-range", ("result.suggestion", "null", "x_mm", "validate")),
+            ("quilting", "compare-fabric-widths", ("scenarios[].feasible", "purchase_ticks")),
         ]:
             profile = next(p for p in profiles if p["domain"] == domain)
             case = next(c for c in profile["workflows"] if c["command"] == command)

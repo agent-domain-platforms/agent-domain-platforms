@@ -27,6 +27,14 @@ For the optional PDF reader, install the wheel with its PDF extra or run `python
 
 Use the [alpha 10 release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) for the wheel and matching source examples. Verify SHA256SUMS before installation. Keep a single writer per state file and reuse a request ID only for an identical operation.
 
+<a id="usable-width"></a>
+
+## How much fabric can I cut across?
+
+Give `compare-fabric-widths` two measured usable widths in eighths of an inch. Exclude unusable edges before converting. Keep the same cutting list, grain direction and seam allowances in both scenarios. With 8½-inch cuts, a 34-inch width fits four cuts across. At 33⅞ inches only three fit.
+
+Check `scenarios[].feasible` for each width even when the command exits successfully. For an infeasible width, report the finding and leave the purchase length unknown. For a feasible width, compare the strip count and the rounded `purchase_ticks` separately. Divide ticks by eight for inches. A change in usable width alone does not authorize resizing the center panel.
+
 ## Try the example
 
 Check the cutting list and fabric yardage for two quilt sizes, then resize only the small one. Use Python 3.11+ in a virtual environment with `agent-domain-quilting 0.1.0a3` installed. Start in `packages/quilting` in the checkout. The quilt pattern uses JSON, rectangular blocks, a fixed center panel, quarter-inch seams, and an explicit usable fabric width and cut direction.
