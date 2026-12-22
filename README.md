@@ -2,6 +2,16 @@
 
 Open-source libraries for quilt pattern audits, multilingual subtitle retiming, stage lighting patch reconciliation, WIF weaving edits, product-card PDFs, FreeSewing Sandy patterns, EAN-13 labels and stained-glass SVG/DXF. Agents can validate edits against a saved revision and recover from failed candidates.
 
+[Find all 11 libraries by input and task](site/libraries.json) · [Download the JSON index](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json)
+
+Three tools ship separately. Each entry in the index has its own version, input requirements, limitations, installation command and CLI contract.
+
+| Task | What the tool checks | Release |
+| --- | --- | --- |
+| [Archive scans](packages/archives/) | Missing or duplicate pages against a trusted register and OCR affected by rescans | [v0.1.0a1](https://github.com/agent-domain-platforms/archive-scans/releases/tag/v0.1.0a1) |
+| [Genealogy media](packages/genealogy/) | GEDCOM 7 media links against a trusted inventory made before moving files | [v0.1.0a1](https://github.com/agent-domain-platforms/genealogy-media/releases/tag/v0.1.0a1) |
+| [Photo handoff](packages/photo/) | Changes between two selection CSVs, ambiguous matches and accompanying XMP files | [v0.1.0a1](https://github.com/agent-domain-platforms/photo-handoff/releases/tag/v0.1.0a1) |
+
 [Find a workflow by task](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) · [Compare supported inputs and stop conditions](site/selection.json) · [Raw JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json)
 
 [Check an installer digest or find a missing Skill](docs/discovery.md#check-a-skill-from-a-directory) · [Check which commands ship together](site/commands.json) · [Compare an installed CLI with its release](docs/discovery.md#check-commands-before-chaining-edits)
@@ -196,7 +206,7 @@ flowchart LR
   Commit <--> Store
 ```
 
-The agent supplies the plan and decides the next operation. Each of the eight domains has its own JSON CLI and state store. No internal language model, hosted account, GUI or MCP server is required. The calling agent coordinates operations across domains.
+The agent supplies the plan and decides the next operation. Each domain has its own JSON CLI and state store. No internal language model, hosted account, GUI or MCP server is required. The calling agent coordinates operations across domains.
 
 ## Install and try
 

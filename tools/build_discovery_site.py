@@ -591,7 +591,46 @@ def workflow_link():
             "sha256": hashlib.sha256(OUTPUTS["workflows.json"]).hexdigest()}
 
 
-def write_home(entries):
+def library_index(index):
+    """Keep separately tagged wheels out of the older, pinned workflow bundle."""
+    records = []
+    for item in index["platforms"]:
+        hints = item["selection_hints"]
+        records.append({
+            **{key: item[key] for key in ("domain", "name", "cli", "version", "intent", "source",
+                                          "install_argv", "release_assets", "released_capability_url",
+                                          "capability_argv", "prerequisites")},
+            "repository": item["source_distribution"]["url"],
+            "inputs": " / ".join(hints["accepted_inputs"]),
+            "limit": " / ".join(hints["choose_other_route_when"]),
+            "guide": BASE + "tasks/" + item["domain"] + "/",
+            "tag": "v" + index["release"],
+        })
+    for item in index["independent_releases"]:
+        domain = item["domain"]
+        repo = "https://github.com/agent-domain-platforms/" + item["library_id"]
+        folder = "packages/" + domain
+        url = repo + "/releases/download/" + item["tag"] + "/"
+        cap = json.loads((ROOT / folder / "capabilities.json").read_bytes())
+        assets = item["release_assets"]
+        if (item["repository"] != repo or item["source"] != folder
+                or cap["domain"] != item["library_id"] or item["tag"] != "v" + item["version"]
+                or item["release_url"] != repo + "/releases/tag/" + item["tag"]
+                or item["manifest_url"] != url + "release-manifest.json"
+                or len(assets) != 2 or not assets[0]["filename"].endswith(".whl")
+                or not assets[1]["filename"].endswith(".tar.gz")
+                or any(a["url"] != url + a["filename"] or not re.fullmatch("[a-f0-9]{64}", a["sha256"])
+                       for a in assets)
+                or item["install_argv"] != ["python", "-m", "pip", "install",
+                                           assets[0]["url"] + "#sha256=" + assets[0]["sha256"]]):
+            raise ValueError("Invalid independent release for " + domain)
+        records.append({**item, "guide": repo + "/tree/" + item["tag"] + "#readme"})
+    if len({item["domain"] for item in records}) != len(records):
+        raise ValueError("A domain appears in two releases")
+    return {"schema_version": 1, "libraries": records}
+
+
+def write_home(entries, extras):
     selection = selection_guide.build(entries, OUTPUTS, BASE)
     selection["workflow_index"] = workflow_link()
     for profile, entry in zip(selection["profiles"], entries, strict=True):
@@ -606,7 +645,7 @@ def write_home(entries):
     description = (
         "Open-source command-line tools for WIF weaving drafts, FreeSewing Sandy skirt patterns, "
         "product-card PDFs, EAN-13 packaging labels, stained glass, quilt patterns, "
-        "multilingual SRT subtitles and stage lighting patches."
+        "multilingual SRT subtitles, stage lighting patches, archive scans, GEDCOM media and photo selections."
     )
     items = "\n".join(
         f'<li><h2><a href="tasks/{entry["domain"]}/">{escape(entry["title"])}</a></h2>'
@@ -618,8 +657,18 @@ def write_home(entries):
         f' · <a href="{escape(entry["source_distribution"]["url"])}">Source</a></p></li>'
         for entry in entries
     )
+    items += "\n" + "\n".join(
+        f'<li><h2><a href="{escape(item["repository"])}/tree/{escape(item["tag"])}#readme">'
+        f'{escape(item["library_id"].replace("-", " ").capitalize())}</a></h2>'
+        f'<p>{escape(item["intent"])}</p><p>{escape(item["inputs"])}</p>'
+        f'<p>{escape(item["example"])}</p><p>{escape(item["limit"])}</p>'
+        f'<p><a href="{escape(item["release_url"])}">Download {escape(item["tag"])}</a>'
+        f' · <a href="{escape(item["released_capability_url"])}">CLI contract</a></p></li>'
+        for item in extras
+    )
     body = f"""<h1>{NAME}</h1>
 <p class="intro">{escape(description)}</p>
+<p><a href="libraries.json">All 11 libraries, including independent releases (JSON)</a> · The workflow bundle covers the original eight.</p>
 <p><a lang="ko" href="ko/">한국어 가이드 · 입력 파일과 실행 방법</a></p>
 <p>See the input, checked output and limitations for each task before installing. Each guide includes a reproducible example with synthetic data.</p>
 <p><a href="selection.json">Compare input requirements and reasons to stop (JSON)</a> before downloading the full catalog.</p>
@@ -846,6 +895,8 @@ def write_indexes(index, entries, integrations):
         "name": index["name"],
         "status": index["status"],
         "source_capability_index_url": INDEX,
+        "all_libraries_url": BASE + "libraries.json",
+        "independent_releases": index["independent_releases"],
         "command_check": {
             "url": BASE + "commands.json",
             "repository_copy": RAW_SITE + "commands.json",
@@ -905,6 +956,9 @@ def write_indexes(index, entries, integrations):
         f"# {NAME}",
         "",
         "> Task guides for open-source experimental alpha command-line tools.",
+        f"[All libraries, inputs, limits and installation commands]({BASE}libraries.json)",
+        *(f"- [{item['library_id']}]({item['release_url']}) — {item['intent']} {item['limit']}"
+          for item in index['independent_releases']),
         "",
         f"[Compare eight input profiles and stop conditions]({BASE}selection.json) · "
         f"[GitHub copy]({RAW_SITE}selection.json). See each task guide for other profiles.",
@@ -1114,7 +1168,8 @@ def main():
     commands["bundled_examples"] = bundled_examples(entries, commands, reviews)
     write("commands.json", json_text(commands) + "\n")
     write("workflows.json", json_text(workflow_routes.build(entries, commands)) + "\n")
-    write_home(entries)
+    write("libraries.json", json_text(library_index(index)) + "\n")
+    write_home(entries, index["independent_releases"])
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
     write("ko/index.html", page(
         f"{ko_title} | {NAME}",

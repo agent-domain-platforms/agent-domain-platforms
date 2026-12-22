@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "libraries": [
+    {
+      "domain": "publishing",
+      "name": "agent-domain-publishing",
+      "cli": "adp-publishing",
+      "version": "0.1.0a6",
+      "intent": "Generate an A4 PDF catalog with Typst. Reflow four-column product tables, track rows across pages and check approved copy, images and layout alternatives on two product cards.",
+      "source": "packages/publishing",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl"
+      ],
+      "release_assets": [
+        {
+          "filename": "agent_domain_publishing-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl",
+          "sha256": "e3510e7b6855a6f654daa840198f0db3f0b84edc6b650d73f5f73506079a0246",
+          "size_bytes": 62785
+        },
+        {
+          "filename": "agent_domain_publishing-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6.tar.gz",
+          "sha256": "7f27b784d97b9f5fb86d8be9bfacf4ac4badd564df49928ec6b4bf76d333dc6a",
+          "size_bytes": 88717
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/capability.json",
+      "capability_argv": [
+        "adp-publishing",
+        "capabilities"
+      ],
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "external-executable",
+          "name": "typst",
+          "version": "0.15.1"
+        },
+        {
+          "kind": "font-directory",
+          "environment_variable": "ADP_FONT_DIR",
+          "font": "Noto Sans KR",
+          "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+          "instructions": "packages/publishing/README.md#install-locally"
+        }
+      ],
+      "repository": "https://github.com/agent-domain-platforms/publishing-pdf",
+      "inputs": "Fixed card workflow with version 1 product JSON and SKU-A followed by SKU-B / Registered single-frame 700 × 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs / Structured product rows in the fixed four-column A4 profile or approved card alternatives",
+      "limit": "An existing PDF, InDesign file, or arbitrary layout is the editable source / Arbitrary flowing text, custom templates or extra cards in the fixed two-card layout / A replacement image has the wrong format or lacks approval for its SKU / The deliverable requires print certification",
+      "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/",
+      "tag": "v0.1.0-alpha.10"
+    },
+    {
+      "domain": "weaving",
+      "name": "agent-domain-weaving",
+      "cli": "adp-weaving",
+      "version": "0.1.0a6",
+      "intent": "Edit four- and eight-shaft WIF weaving drafts while preserving metadata and colors. Check the drawdown, compare repeating floats and search for treadling changes with a Python CLI.",
+      "source": "packages/weaving",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl"
+      ],
+      "release_assets": [
+        {
+          "filename": "agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
+          "sha256": "d31c8fbbf80ce94af4b12287fa6592e99397c3534084b124538d693be2cbd98f",
+          "size_bytes": 36483
+        },
+        {
+          "filename": "agent_domain_weaving-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6.tar.gz",
+          "sha256": "ed63e714737efd0b38e463f1ca76d5dda640faba989ff8676d8b1d9146a33067",
+          "size_bytes": 55783
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/weaving/src/agent_domain_weaving/capability.json",
+      "capability_argv": [
+        "adp-weaving",
+        "capabilities"
+      ],
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.10"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Local export filesystem supporting hard links; output directory must exist"
+        }
+      ],
+      "repository": "https://github.com/agent-domain-platforms/weaving-wif",
+      "inputs": "WIF 1.1 in ASCII or UTF-8 with an optional BOM, up to 1 MiB / Four- or eight-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255 / Each axis has a valid default color or a complete explicit per-thread color list; supplied defaults remain validated. / Up to three selected picks and four allowed treadles per pick for bounded search",
+      "limit": "Liftplan, dual encoding, or translations / Shaft counts other than four or eight, sparse assignments or multiple assignments per end or pick / Inconsistent section declarations, missing or ambiguous shed direction, duplicate structural entries, unsupported encodings or color ranges / Tasks requiring new draft generation, structural conversion, or physical loom control",
+      "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/",
+      "tag": "v0.1.0-alpha.10"
+    },
+    {
+      "domain": "garment",
+      "name": "agent-domain-garment",
+      "cli": "adp-garment",
+      "version": "0.1.0-alpha.5",
+      "intent": "Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
+      "source": "packages/garment",
+      "install_argv": [
+        "npm",
+        "install",
+        "--no-audit",
+        "--no-fund",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz"
+      ],
+      "release_assets": [
+        {
+          "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
+          "sha256": "e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6",
+          "size_bytes": 59906
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json",
+      "capability_argv": [
+        "npm",
+        "exec",
+        "--offline",
+        "--",
+        "adp-garment",
+        "capability"
+      ],
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "node>=22"
+        },
+        {
+          "kind": "package-manager",
+          "name": "npm",
+          "purpose": "Public tgz consumer installation in its own project",
+          "tested_node": "24.22.3"
+        }
+      ],
+      "repository": "https://github.com/agent-domain-platforms/garment-patterns",
+      "inputs": "Complete sandy-straight-v1 JSON settings in millimeters with natural waist, straight waistband and one half-circle skirt panel without gathering / Intact schema-1 JSON project state produced by agent-domain-garment, including saved revisions, candidates, artifacts, validations and receipts / Supported waistband settings or a complete table of three Sandy sizes in millimetres",
+      "limit": "Non-mm units, missing or extra settings/measurement fields, or nonfinite numeric values. / Measurements outside inclusive mm ranges: waist 400-1600, hips 400-2000, waistToFloor 900-1200, waistToHips 100-400. / Seam allowance other than 0 or 10 mm, overlap ratio other than 0 or 0.03, or a profile other than sandy-straight-v1. / Automatic size inference, unrestricted grading rules or arbitrary waistband heights / Raw CAD, PDF, SVG or .val import/conversion; arbitrary garment fitting, cloth simulation or physical fit guarantees. / A manifest supplied as resumable state, damaged state, stale evidence, or mismatched revision/candidate references.",
+      "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/",
+      "tag": "v0.1.0-alpha.10"
+    },
+    {
+      "domain": "packaging",
+      "name": "agent-domain-packaging",
+      "cli": "adp-packaging",
+      "version": "0.1.0a5",
+      "intent": "Edit an approved SVG label and verify the rendered PDF. Decode EAN-13, measure barcode quiet zones and check the copy and barcode for two separate SKU variants.",
+      "source": "packages/packaging",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl"
+      ],
+      "release_assets": [
+        {
+          "filename": "agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "sha256": "46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a",
+          "size_bytes": 58674
+        },
+        {
+          "filename": "agent_domain_packaging-0.1.0a5.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz",
+          "sha256": "a378327782141c7840f27eae4e9eb0246e7694acfd03ab970cd2329614d0ea22",
+          "size_bytes": 84332
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json",
+      "capability_argv": [
+        "adp-packaging",
+        "describe"
+      ],
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.12,<3.14"
+        }
+      ],
+      "repository": "https://github.com/agent-domain-platforms/packaging-labels",
+      "inputs": "Single-label SVG in millimetres with an axis-aligned rounded rectangular dieline, editable Helvetica text and one EAN-13 region / External ApprovalSpec v1 JSON with approved wording, geometry and expected barcode / A horizontal EAN-13 with explicit quiet-zone checks or two separately approved SKU records",
+      "limit": "Missing external approval specification or expected barcode / PDF-only artwork, outlined or raster text, or SVG with external resources, clipping, hidden or transparent content, or stylesheets / Freeform barcode editing, multiple panels or batches beyond the two-SKU profile / Spot-colour or ICC workflows, physical barcode grading, or production approval",
+      "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/",
+      "tag": "v0.1.0-alpha.10"
+    },
+    {
+      "domain": "stained-glass",
+      "name": "agent-domain-stained-glass",
+      "cli": "adp-stained-glass",
+      "version": "0.1.0a6",
+      "intent": "Check a stained glass panel in millimetres, split rectangular pieces and verify SVG and DXF exports. Inspect straight paths, open ends and scale in vector PDF patterns.",
+      "source": "packages/stained-glass",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl"
+      ],
+      "release_assets": [
+        {
+          "filename": "agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6-py3-none-any.whl",
+          "sha256": "08156f6e22e15cdaaad32702cf4966f021c595860ce6b76b3b84f0b2315af5d9",
+          "size_bytes": 59741
+        },
+        {
+          "filename": "agent_domain_stained_glass-0.1.0a6.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_stained_glass-0.1.0a6.tar.gz",
+          "sha256": "686deb741d36eb779bb7701b58697a74e72c355bb871369be7b6e39215300cd3",
+          "size_bytes": 93860
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/stained-glass/capability.json",
+      "capability_argv": [
+        "adp-stained-glass",
+        "capabilities"
+      ],
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        }
+      ],
+      "repository": "https://github.com/agent-domain-platforms/stained-glass-design",
+      "inputs": "Structured JSON with explicit mm units, two tiling rectangular pieces, one full-height vertical shared seam, and declared material IDs / Vector PDF page or area for inspection only, or a two-piece design for splitting",
+      "limit": "PDF-to-model conversion, unrestricted multi-piece editing or arbitrary SVG and DXF import / Implicit units, curved panel pieces, holes, voids or shapes outside the specified rectangular profiles / New material registration, stock nesting, process-specific gap recommendations, or DXF cut guides / Physical fabrication or safety verification",
+      "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/",
+      "tag": "v0.1.0-alpha.10"
+    },
+    {
+      "domain": "quilting",
+      "name": "agent-domain-quilting",
+      "cli": "adp-quilting",
+      "version": "0.1.0a3",
+      "intent": "Audit a quilt pattern by size. Check a cutting list, block counts and fabric yardage, resize one grid without changing the other size and review rows from a text PDF.",
+      "source": "packages/quilting",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl"
+      ],
+      "release_assets": [
+        {
+          "filename": "agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3-py3-none-any.whl",
+          "sha256": "b0477487b12e3c4b5d597b4070a2171da2e006289040347f402f21482c3dd5d8",
+          "size_bytes": 30679
+        },
+        {
+          "filename": "agent_domain_quilting-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_quilting-0.1.0a3.tar.gz",
+          "sha256": "8640311eb6c57652b297100d37230d31c5f129bd2f6d2be17e1f642b57410a12",
+          "size_bytes": 44498
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/quilting/src/adp_quilting/capabilities.json",
+      "capability_argv": [
+        "adp-quilting",
+        "capabilities"
+      ],
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Writable local directory and a single writer per state file"
+        },
+        {
+          "kind": "optional-dependency",
+          "requirement": "Install the pdf extra for text PDF inspection."
+        }
+      ],
+      "repository": "https://github.com/agent-domain-platforms/quilting-patterns",
+      "inputs": "Structured rectangular quilt tables with two sizes, a fixed center panel and quarter-inch seams / Strip cuts with explicit fabric width and direction / Selected size and grid dimensions or supported text-based PDF cutting tables",
+      "limit": "Scanned images, OCR or automatic approval of uncertain quantities / Curves, motif matching or a global fabric nesting solution are required",
+      "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/",
+      "tag": "v0.1.0-alpha.10"
+    },
+    {
+      "domain": "subtitles",
+      "name": "agent-domain-subtitles",
+      "cli": "adp-subtitles",
+      "version": "0.1.0a4",
+      "intent": "Retime Korean and English SRT subtitles after multiple video cuts. Review cues crossing deleted intervals, import single-source 25 fps CMX 3600 EDL files and diagnose timing drift.",
+      "source": "packages/subtitles",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl"
+      ],
+      "release_assets": [
+        {
+          "filename": "agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "sha256": "065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39",
+          "size_bytes": 29149
+        },
+        {
+          "filename": "agent_domain_subtitles-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4.tar.gz",
+          "sha256": "1023c4dd731e1d2df4bbe4a4205198b519209cf9ba4fe73537696f38daadcd89",
+          "size_bytes": 40588
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "capability_argv": [
+        "adp-subtitles",
+        "capabilities"
+      ],
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Writable local directory and a single writer per state file"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "ZIP export requires an existing local output directory with hard link support."
+        }
+      ],
+      "repository": "https://github.com/agent-domain-platforms/subtitles-recut",
+      "inputs": "Two UTF-8 SRT tracks with independent cue numbers and line breaks / One or more ordered, non-overlapping deletion intervals in original milliseconds / Video-only non-drop 25 fps cuts from one source or explicit SRT cue correspondences",
+      "limit": "You need translation, audio alignment, insertions, speed changes or other subtitle formats / Reordered clips, variable speed, ambiguous timecode or automatic correction from timing diagnostics",
+      "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/",
+      "tag": "v0.1.0-alpha.10"
+    },
+    {
+      "domain": "lighting",
+      "name": "agent-domain-lighting",
+      "cli": "adp-lighting",
+      "version": "0.1.0a3",
+      "intent": "Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
+      "source": "packages/lighting",
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl"
+      ],
+      "release_assets": [
+        {
+          "filename": "agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "sha256": "b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e",
+          "size_bytes": 32819
+        },
+        {
+          "filename": "agent_domain_lighting-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3.tar.gz",
+          "sha256": "58cc2c56d0e3bb3ffaf9d8d9283d0a022ebcfa3c0c4dba0699f879ce984e5368",
+          "size_bytes": 47588
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/lighting/src/adp_lighting/capabilities.json",
+      "capability_argv": [
+        "adp-lighting",
+        "capabilities"
+      ],
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Writable local directory and a single writer per state file"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Writing an artifact requires an existing local output directory with hard link support."
+        }
+      ],
+      "repository": "https://github.com/agent-domain-platforms/lighting-patch",
+      "inputs": "MVR 1.6 scene fixtures in the supported single-break profile / UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping / Supported Patch2PDF CSV and explicit mapping with compatible MVR fixture types and modes",
+      "limit": "Physical transform merging, multi-break or multi-patch fixtures, unsupported modes or live console control",
+      "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/",
+      "tag": "v0.1.0-alpha.10"
+    },
+    {
+      "schema_version": 1,
+      "domain": "archives",
+      "library_id": "archive-scans",
+      "name": "agent-domain-archives",
+      "cli": "adp-archives",
+      "version": "0.1.0a1",
+      "license": "Apache-2.0",
+      "status": "alpha",
+      "source": "packages/archives",
+      "repository": "https://github.com/agent-domain-platforms/archive-scans",
+      "tag": "v0.1.0a1",
+      "source_commit": "f475ab3910651c93589a862b242e391759de8814",
+      "canonical_source": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/e0c9f3064580a10444c67069c8b7a80771e0f9d8/packages/archives",
+      "capability": "packages/archives/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/archive-scans/f475ab3910651c93589a862b242e391759de8814/capabilities.json",
+      "capability_argv": [
+        "adp-archives",
+        "capabilities"
+      ],
+      "intent": "Reconcile a scan intake against an operator-trusted page register, approve explicit scan replacements, and identify OCR tied to obsolete image bytes.",
+      "inputs": "Page register CSV, scan inventory, local images and OCR provenance.",
+      "example": "The 40-page fixture catches a missing page 12, a duplicate page 13 and a misplaced foldout. Only page 22 needs OCR after repair.",
+      "limit": "The page register must be trusted. This tool does not generate OCR or measure recognition accuracy.",
+      "release_url": "https://github.com/agent-domain-platforms/archive-scans/releases/tag/v0.1.0a1",
+      "manifest_url": "https://github.com/agent-domain-platforms/archive-scans/releases/download/v0.1.0a1/release-manifest.json",
+      "checksums_url": "https://github.com/agent-domain-platforms/archive-scans/releases/download/v0.1.0a1/SHA256SUMS",
+      "release_assets": [
+        {
+          "filename": "agent_domain_archives-0.1.0a1-py3-none-any.whl",
+          "sha256": "cadcf199977344924ca2563dfadcdd6b7eda3d40a346a585b0d0f04645e64232",
+          "size_bytes": 19956,
+          "url": "https://github.com/agent-domain-platforms/archive-scans/releases/download/v0.1.0a1/agent_domain_archives-0.1.0a1-py3-none-any.whl"
+        },
+        {
+          "filename": "agent_domain_archives-0.1.0a1.tar.gz",
+          "sha256": "da09b8ade3c4478bba8a71858f6e19e195592267f457046caaf6876b41ca7983",
+          "size_bytes": 24667,
+          "url": "https://github.com/agent-domain-platforms/archive-scans/releases/download/v0.1.0a1/agent_domain_archives-0.1.0a1.tar.gz"
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/archive-scans/releases/download/v0.1.0a1/agent_domain_archives-0.1.0a1-py3-none-any.whl#sha256=cadcf199977344924ca2563dfadcdd6b7eda3d40a346a585b0d0f04645e64232"
+      ],
+      "guide": "https://github.com/agent-domain-platforms/archive-scans/tree/v0.1.0a1#readme"
+    },
+    {
+      "schema_version": 1,
+      "domain": "genealogy",
+      "library_id": "genealogy-media",
+      "name": "agent-domain-genealogy",
+      "cli": "adp-genealogy",
+      "version": "0.1.0a1",
+      "license": "Apache-2.0",
+      "status": "alpha",
+      "source": "packages/genealogy",
+      "repository": "https://github.com/agent-domain-platforms/genealogy-media",
+      "tag": "v0.1.0a1",
+      "source_commit": "f27be545baa2ca851a7d4d9115560a4d5831b940",
+      "canonical_source": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/e0c9f3064580a10444c67069c8b7a80771e0f9d8/packages/genealogy",
+      "capability": "packages/genealogy/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/genealogy-media/f27be545baa2ca851a7d4d9115560a4d5831b940/capabilities.json",
+      "capability_argv": [
+        "adp-genealogy",
+        "capabilities"
+      ],
+      "intent": "Restore GEDCOM 7 multimedia links after a move using a before-move association and digest baseline.",
+      "inputs": "GEDCOM 7 text, local media and a trusted association inventory captured before moving.",
+      "example": "Two photos with the same filename were interchanged. Both associations were restored, one existing link preserved and one missing original reported.",
+      "limit": "Standalone GEDCOM 7 only. No direct GEDZIP migration or verified imports into third-party genealogy apps.",
+      "release_url": "https://github.com/agent-domain-platforms/genealogy-media/releases/tag/v0.1.0a1",
+      "manifest_url": "https://github.com/agent-domain-platforms/genealogy-media/releases/download/v0.1.0a1/release-manifest.json",
+      "checksums_url": "https://github.com/agent-domain-platforms/genealogy-media/releases/download/v0.1.0a1/SHA256SUMS",
+      "release_assets": [
+        {
+          "filename": "agent_domain_genealogy-0.1.0a1-py3-none-any.whl",
+          "sha256": "5a006a6664cd1f8810db52f639e037ab05183e39f2b866aed94b2622893b6c54",
+          "size_bytes": 22497,
+          "url": "https://github.com/agent-domain-platforms/genealogy-media/releases/download/v0.1.0a1/agent_domain_genealogy-0.1.0a1-py3-none-any.whl"
+        },
+        {
+          "filename": "agent_domain_genealogy-0.1.0a1.tar.gz",
+          "sha256": "a228f2411cb67e1d7b89383675439139eea21f2223df59905dfe9d5f164d87b1",
+          "size_bytes": 26477,
+          "url": "https://github.com/agent-domain-platforms/genealogy-media/releases/download/v0.1.0a1/agent_domain_genealogy-0.1.0a1.tar.gz"
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/genealogy-media/releases/download/v0.1.0a1/agent_domain_genealogy-0.1.0a1-py3-none-any.whl#sha256=5a006a6664cd1f8810db52f639e037ab05183e39f2b866aed94b2622893b6c54"
+      ],
+      "guide": "https://github.com/agent-domain-platforms/genealogy-media/tree/v0.1.0a1#readme"
+    },
+    {
+      "schema_version": 1,
+      "domain": "photo",
+      "library_id": "photo-handoff",
+      "name": "agent-domain-photo",
+      "cli": "adp-photo",
+      "version": "0.1.0a1",
+      "license": "Apache-2.0",
+      "status": "alpha",
+      "source": "packages/photo",
+      "repository": "https://github.com/agent-domain-platforms/photo-handoff",
+      "tag": "v0.1.0a1",
+      "source_commit": "b7b6117f70beee411a1e6e73bff29f944bd8a0c6",
+      "canonical_source": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/e0c9f3064580a10444c67069c8b7a80771e0f9d8/packages/photo",
+      "capability": "packages/photo/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/photo-handoff/b7b6117f70beee411a1e6e73bff29f944bd8a0c6/capabilities.json",
+      "capability_argv": [
+        "adp-photo",
+        "capabilities"
+      ],
+      "intent": "Reconcile two customer photo selection revisions and copy known additions into a verified local handoff.",
+      "inputs": "Two selection CSVs, a JPEG to RAW map, sidecar inventory and the local source folder.",
+      "example": "Two cameras reused numbers. Two additions and their XMP files were delivered once. One ambiguous row was withheld.",
+      "limit": "Treats camera files as opaque bytes. No Lightroom catalog changes or automatic matching by visual resemblance.",
+      "release_url": "https://github.com/agent-domain-platforms/photo-handoff/releases/tag/v0.1.0a1",
+      "manifest_url": "https://github.com/agent-domain-platforms/photo-handoff/releases/download/v0.1.0a1/release-manifest.json",
+      "checksums_url": "https://github.com/agent-domain-platforms/photo-handoff/releases/download/v0.1.0a1/SHA256SUMS",
+      "release_assets": [
+        {
+          "filename": "agent_domain_photo-0.1.0a1-py3-none-any.whl",
+          "sha256": "6d16e798d100ee4656b5aecbdac243f0ead1676258b9e72c138902e62c96be33",
+          "size_bytes": 19363,
+          "url": "https://github.com/agent-domain-platforms/photo-handoff/releases/download/v0.1.0a1/agent_domain_photo-0.1.0a1-py3-none-any.whl"
+        },
+        {
+          "filename": "agent_domain_photo-0.1.0a1.tar.gz",
+          "sha256": "7d6936b45b762ef74ed46be34c1fcf52863492560d350d297b1d5817c36d71e4",
+          "size_bytes": 23568,
+          "url": "https://github.com/agent-domain-platforms/photo-handoff/releases/download/v0.1.0a1/agent_domain_photo-0.1.0a1.tar.gz"
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/photo-handoff/releases/download/v0.1.0a1/agent_domain_photo-0.1.0a1-py3-none-any.whl#sha256=6d16e798d100ee4656b5aecbdac243f0ead1676258b9e72c138902e62c96be33"
+      ],
+      "guide": "https://github.com/agent-domain-platforms/photo-handoff/tree/v0.1.0a1#readme"
+    }
+  ]
+}

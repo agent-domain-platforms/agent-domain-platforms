@@ -1,8 +1,7 @@
 # Initial release scope
 
-The public catalog lists eight independent, composable domain platforms for external agents.
-Three additional packages are under development in `packages/archives`, `packages/genealogy` and `packages/photo`.
-Use their package-local guides and tests until a verified release adds them to the public catalog.
+The public index covers eleven independent domain platforms. Eight use the pinned workflow bundle.
+The archives, genealogy and photo packages have their own release tags and assets. Preserve those distinctions in discovery metadata.
 The first release supports explicit, limited profiles; it is not a claim of general production readiness.
 
 - Work only in the package assigned to you. The coordinator owns repository-level files and Git operations.
