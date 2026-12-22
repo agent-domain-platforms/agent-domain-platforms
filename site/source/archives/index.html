@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review OCR text corrections while preserving scan image bytes</title>
+<meta name="description" content="Can I correct OCR text while retaining the original page images? An imported revision, a page register and replacement text bound to scan and text digests.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/archives/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Review OCR text corrections while preserving scan image bytes</h1>
+<p class="intro">Can I correct OCR text while retaining the original page images?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>An imported revision, a page register and replacement text bound to scan and text digests.</p>
+<h3>Outside this check</h3>
+<p>Automatic OCR or PDF text layer editing.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/archives/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Python 3.12 in a clean environment for this package.
+In <code>adp-source/packages/archives</code>, run <code>python -m pip install .</code>.</p>
+<p>Run <code>adp-archives capabilities</code> in that environment. Stop if <code>commands</code> lacks <code>propose-ocr</code>. The package version alone cannot identify the source workflow.</p><p>Run python examples/run_ocr_demo.py for a complete synthetic example in a temporary store. For your own batch, use status to confirm the current head. Substitute it for BASE_REVISION and check both the image and prior OCR digests. The command below only proposes the edit. Stop on a stale revision or valid=false, even if validation exited successfully.</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;adp-archives&quot;,
+  &quot;--store&quot;,
+  &quot;case/state.sqlite&quot;,
+  &quot;propose-ocr&quot;,
+  &quot;--base&quot;,
+  &quot;BASE_REVISION&quot;,
+  &quot;--corrections&quot;,
+  &quot;case/corrections&quot;,
+  &quot;--operation-id&quot;,
+  &quot;correct&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Bind corrections to the current image and text digests. Validate the candidate, approve it, export and verify the unchanged scans.</p>
+<h3>Observed with synthetic data</h3>
+<p>The full demo verifies two unchanged images and a correction for p01. Validation and explicit approval precede export. Check the delivered files independently.</p>
+<p>Requires an existing page register and explicit replacement text. No OCR engine.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

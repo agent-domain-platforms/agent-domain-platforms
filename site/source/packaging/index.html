@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure label sheet clipping and the nearest printable offset</title>
+<meta name="description" content="Can one offset correct clipping on a sheet of labels? Sheet geometry with rectangular slots, offsets and printable bounds.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/packaging/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Measure label sheet clipping and the nearest printable offset</h1>
+<p class="intro">Can one offset correct clipping on a sheet of labels?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>Sheet geometry with rectangular slots, offsets and printable bounds.</p>
+<h3>Outside this check</h3>
+<p>Printer calibration, QR validation or imposing a PDF.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/packaging/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Python 3.12 in a clean environment for this package.
+In <code>adp-source/packages/packaging</code>, run <code>python -m pip install .</code>.</p>
+<p>Use examples/sheet-layout.json and retain the specified coordinate system.</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;adp-packaging&quot;,
+  &quot;check-sheet-layout&quot;,
+  &quot;--spec&quot;,
+  &quot;examples/sheet-layout.json&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Report clipped slots, overlapping artwork and the closest feasible translation. The sample calls for a 4 mm shift to the left.</p>
+<h3>Observed with synthetic data</h3>
+<p>Two slots are clipped. result.correction.nearest_delta_mm is [-4, 0]. The check succeeded but the layout failed. Verify the shift on the printer separately.</p>
+<p>Axis-aligned grids only. Printer calibration, PDF imposition and barcode checks are separate.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

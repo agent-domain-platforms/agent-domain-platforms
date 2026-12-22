@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "channel": "source-preview",
+  "source_only": true,
+  "domain": "genealogy",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/genealogy/",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/genealogy/check.json",
+  "title": "Check missing and replaced GEDCOM media files after a migration",
+  "title_ko": "GEDCOM 이전 후 미디어 누락·교체·경로 변경 검사",
+  "task": "Did a media migration replace bytes at a familiar path?",
+  "tag": "preview-20261222.2",
+  "commit": "7999083c78cc662db9673ed8e69e9d50e109c8df",
+  "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip",
+  "archive_sha256": "9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe",
+  "operation": "preflight",
+  "requires": "A prior media baseline, received GEDCOM and the received media directory.",
+  "not_for": "Inferring identity from filenames alone or repairing a tree automatically.",
+  "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/genealogy/README.md",
+  "runtime": "Python 3.12",
+  "source_directory": "adp-source/packages/genealogy",
+  "setup": "trusted_baseline",
+  "prepare": "Run python examples/make_demo.py demo in a fresh copy. Save the UTF-8 JSON output of adp-genealogy baseline --ged demo/before/family.ged --media-root demo/before as demo/baseline.json. A baseline made from the received folder can silently accept wrong files. Use a trusted pre-move baseline. Stop on attachment_check=structure_mismatch even when paths match.",
+  "argv_template": [
+    "adp-genealogy",
+    "preflight",
+    "--ged",
+    "demo/after/family.ged",
+    "--media-root",
+    "demo/after",
+    "--baseline",
+    "demo/baseline.json"
+  ],
+  "capability_check": {
+    "argv": [
+      "adp-genealogy",
+      "capabilities"
+    ],
+    "required_command": "preflight",
+    "stop_if_missing": true
+  },
+  "inspect": "Compare the received GEDCOM and media tree with a trusted baseline. Inspect counts for files elsewhere, missing bytes and path mismatches. Exit 1 can mean findings.",
+  "limits": "Read-only comparison. Matching bytes alone cannot establish the intended person or event.",
+  "synthetic_observation": "The sample returns exit 1 with ok true and valid false. Two files have different bytes at the expected path. The content check finds two elsewhere and one missing. Review both axes."
+}

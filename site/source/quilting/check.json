@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "channel": "source-preview",
+  "source_only": true,
+  "domain": "quilting",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/quilting/",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/quilting/check.json",
+  "title": "Count precut quilt squares and check stock before cutting",
+  "title_ko": "퀼트 조각 크기와 원단 장수로 재단 부족분 계산",
+  "task": "Are there enough precut sheets for the required pieces?",
+  "tag": "preview-20261222.2",
+  "commit": "7999083c78cc662db9673ed8e69e9d50e109c8df",
+  "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip",
+  "archive_sha256": "9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe",
+  "operation": "check-cut-stock",
+  "requires": "Piece dimensions, seam allowance convention, sheet sizes and available counts.",
+  "not_for": "Mixed-angle packing and reuse of offcuts.",
+  "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/quilting/README.md",
+  "runtime": "Python 3.12",
+  "source_directory": "adp-source/packages/quilting",
+  "setup": "included_file",
+  "prepare": "Use examples/cut-stock.json. Check whether piece dimensions already include seam allowances.",
+  "argv_template": [
+    "adp-quilting",
+    "check-cut-stock",
+    "examples/cut-stock.json"
+  ],
+  "inspect": "Check capacity and shortage. One 18 by 21 inch sheet yields nine 5.5 inch squares. A tenth needs more stock.",
+  "limits": "Uniform orientation per grid. No mixed nesting or scrap reuse.",
+  "synthetic_observation": "The sample has capacity 9 and required_count 10. The shortfall is one piece. Review the sheet count separately."
+}

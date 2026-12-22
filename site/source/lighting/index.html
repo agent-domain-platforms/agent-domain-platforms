@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detect fixture swaps between two MVR and CSV patch validations</title>
+<meta name="description" content="Did a revised patch silently swap fixture identities? Two valid patch checks sharing a store, MVR design revision and CSV profile.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/lighting/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Detect fixture swaps between two MVR and CSV patch validations</h1>
+<p class="intro">Did a revised patch silently swap fixture identities?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>Two valid patch checks sharing a store, MVR design revision and CSV profile.</p>
+<h3>Outside this check</h3>
+<p>Live console access or native Lightwright synchronisation.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/lighting/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Python 3.12 in a clean environment for this package.
+In <code>adp-source/packages/lighting</code>, run <code>python -m pip install .</code>.</p>
+<p>Import examples/design.mvr into rig.sqlite once. Import field-ok.csv and field-identity-swapped.csv from examples separately. Propose both against that design, using examples/mapping.json for the first. Validate each and replace BEFORE_VALIDATION and AFTER_VALIDATION with their validation IDs.</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;adp-lighting&quot;,
+  &quot;--store&quot;,
+  &quot;rig.sqlite&quot;,
+  &quot;audit-patch-identity&quot;,
+  &quot;--before&quot;,
+  &quot;BEFORE_VALIDATION&quot;,
+  &quot;--after&quot;,
+  &quot;AFTER_VALIDATION&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Compare two validation receipts in the same store. Review changed associations and reciprocal swaps even when both patches validate.</p>
+<h3>Observed with synthetic data</h3>
+<p>Both validations passed. The audit still lists front-01 and front-02 in reciprocal_swaps. Review the physical fixture assignments before accepting a change.</p>
+<p>Requires the same MVR design revision and CSV profile. No console connection.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

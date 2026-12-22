@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check row order and page count in a Typst A4 catalog table</title>
+<meta name="description" content="Will an A4 table drop or reorder approved rows, or exceed its page budget? A catalog-table-a4@1 JSON table or converted four-column CSV, ordered expected row IDs and a positive logical page limit.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/publishing/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Check row order and page count in a Typst A4 catalog table</h1>
+<p class="intro">Will an A4 table drop or reorder approved rows, or exceed its page budget?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>A catalog-table-a4@1 JSON table or converted four-column CSV, ordered expected row IDs and a positive logical page limit.</p>
+<h3>Outside this check</h3>
+<p>EPUB or DOCX import, editing existing PDFs or imposing signatures on press sheets.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/publishing/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Python 3.12 in a clean environment for this package.
+In <code>adp-source/packages/publishing</code>, run <code>python -m pip install .</code>.</p>
+<p>Create preflight.json with max_pages, expected_row_ids and data. For the test use data.schema_version 1 and 12 rows. Set id to 000 through 011 as strings, name to Tray, price to the string 000790 and spec to 250 ml. Keep the same order in expected_row_ids.</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;adp-publishing&quot;,
+  &quot;preflight-table&quot;,
+  &quot;--request&quot;,
+  &quot;preflight.json&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Compare ordered row IDs and predicted pages before rendering. A 12th row starts page two. Exit 1 can carry TABLE_PREFLIGHT_BLOCKED.</p>
+<h3>Observed with synthetic data</h3>
+<p>With max_pages 1, error.code is TABLE_PREFLIGHT_BLOCKED. With 2, prediction.page_count is 2 and the last page contains row 011. This is a prediction before rendering.</p>
+<p>catalog-table-a4@1 only. This check cannot verify a rendered PDF.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

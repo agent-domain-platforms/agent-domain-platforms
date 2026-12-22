@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "channel": "source-preview",
+  "source_only": true,
+  "domain": "photo",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/photo/",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/photo/check.json",
+  "title": "Match client JPEG selection lists to RAW files across cameras",
+  "title_ko": "여러 카메라의 RAW 파일과 고객이 고른 JPEG 목록 대조",
+  "task": "Which RAW files correspond to these client selection lists?",
+  "tag": "preview-20261222.2",
+  "commit": "7999083c78cc662db9673ed8e69e9d50e109c8df",
+  "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip",
+  "archive_sha256": "9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe",
+  "operation": "match-filenames",
+  "requires": "A RAW root, a scope CSV and one or more client selection CSVs with portable ASCII names.",
+  "not_for": "Visual matching or automatic file copying.",
+  "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/photo/README.md",
+  "runtime": "Python 3.12",
+  "source_directory": "adp-source/packages/photo",
+  "setup": "generate_fixture",
+  "prepare": "In a fresh working copy, run python examples/make_fixture.py case --filenames-only. Provide each selection CSV separately and keep camera scopes distinct.",
+  "argv_template": [
+    "adp-photo",
+    "match-filenames",
+    "--root",
+    "case",
+    "--scopes",
+    "scopes.csv",
+    "--selections",
+    "initial-names.csv",
+    "--selections",
+    "latest-names.csv"
+  ],
+  "capability_check": {
+    "argv": [
+      "adp-photo",
+      "capabilities"
+    ],
+    "required_command": "match-filenames",
+    "stop_if_missing": true
+  },
+  "inspect": "Distinguish unique, missing, ambiguous, conflicting and invalid selections before making a mapping.",
+  "limits": "Scoped directories and portable ASCII names. Filename matches do not compare image content or copy files.",
+  "synthetic_observation": "The sample has three matched rows across both lists. Inspect each list for ambiguous and missing names. A name omitted from a later list is not a withdrawal. Review ambiguous rows with match=null. Confirm the final selection and file identities separately before copying."
+}

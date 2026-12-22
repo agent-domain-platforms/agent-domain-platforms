@@ -19,6 +19,7 @@ import check_commands
 import check_skill
 import first_checks
 import observed_checks
+import preview_guides
 import selection_guide
 import workflow_examples
 import workflow_report
@@ -580,6 +581,9 @@ def write_task(platform, skill_ref, routes, scope):
         'Use a synthetic example and omit private data. Agents need user permission before posting.</p>'
     )
     content = f"<article>\n<h1>{escape(title)}</h1>\n{body}\n{source_section}\n{integration_section}\n{skill_html}\n{report_html}\n</article>"
+    content += (f'<aside><h2>Separate source preview</h2><p><a href="../../source/{domain}/">'
+                f'{escape(preview_guides.CASES[domain][0])}</a>. This requires a separate source '
+                'installation.</p></aside>')
     write(f"tasks/{domain}/index.html", page(f"{listing} | {title}", summary, url, content, "../../", app))
     return {**entry, "worked_example": example,
             "first_check": intake, "additional_checks": notes, "workflows": routes,
@@ -668,7 +672,7 @@ def source_preview(release, workflows, records):
     }
 
 
-def write_home(entries, extras):
+def write_home(entries, extras, guides):
     selection = selection_guide.build(entries, OUTPUTS, BASE)
     selection["workflow_index"] = workflow_link()
     for profile, entry in zip(selection["profiles"], entries, strict=True):
@@ -707,7 +711,7 @@ def write_home(entries, extras):
     body = f"""<h1>{NAME}</h1>
 <p class="intro">{escape(description)}</p>
 <p><a href="libraries.json">All 11 libraries, including independent releases (JSON)</a> · The workflow bundle covers the original eight.</p>
-<p><a href="insight-workflows.json">Source preview (JSON)</a> · Check sheet offsets, nested subtitle overlaps, RAW selections and eight other file workflows.</p>
+<p><a href="#source-checks">Choose a source check by input</a> · <a href="insight-workflows.json">Source preview (JSON)</a></p>
 <p><a lang="ko" href="ko/">한국어 가이드 · 입력 파일과 실행 방법</a></p>
 <p>See the input, checked output and limitations for each task before installing. Each guide includes a reproducible example with synthetic data.</p>
 <p><a href="selection.json">Compare input requirements and reasons to stop (JSON)</a> before downloading the full catalog.</p>
@@ -716,7 +720,11 @@ def write_home(entries, extras):
 <p><a href="feed.json">Subscribe to the workflow feed (JSON)</a> for package versions, input checks and example results.</p>
 <ul class="tasks">
 {items}
-</ul>"""
+</ul>
+<h2 id="source-checks">Source checks by input</h2>
+<p>These commands require the separate source preview. Each page lists prerequisites,
+sample observations and limits.</p>
+{preview_guides.links(guides)}"""
     write("index.html", page(NAME, description, BASE, body, "./"))
 
 
@@ -918,7 +926,7 @@ def command_index(index):
     return result
 
 
-def write_indexes(index, entries, integrations, preview_link):
+def write_indexes(index, entries, integrations, preview_link, guides):
     history = json.loads((ROOT / "docs/installer-history.json").read_bytes())
     check_skill.validate_history(history, entries)
     # Only previously generated task data can be included. Hashing the catalog
@@ -998,6 +1006,11 @@ def write_indexes(index, entries, integrations, preview_link):
         "> Task guides for open-source experimental alpha command-line tools.",
         f"[All libraries, inputs, limits and installation commands]({BASE}libraries.json)",
         f"[Source preview with eleven new file workflows and CLI arguments]({BASE}insight-workflows.json)",
+        "",
+        "## Source-only checks with preparation steps and expected results",
+        *(f"- [{item['title']}]({item['url']}) · [JSON]({item['json_url']})" for item in guides),
+        "",
+        "## Independent package releases",
         *(f"- [{item['library_id']}]({item['release_url']}) — {item['intent']} {item['limit']}"
           for item in index['independent_releases']),
         "",
@@ -1087,7 +1100,7 @@ def write_indexes(index, entries, integrations, preview_link):
     write("llms.txt", "\n".join(lines) + "\n")
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in [BASE, f"{BASE}ko/", f"{BASE}discovery/", f"{BASE}integrations/", *(entry["url"] for entry in entries),
-                *(entry["url"] for entry in integrations),
+                *(entry["url"] for entry in integrations), *(item["url"] for item in guides),
                 *(case["url"] for item in entries for case in item["additional_checks"])]:
         ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = url
     ElementTree.indent(sitemap)
@@ -1213,11 +1226,24 @@ def main():
     preview = json.loads((ROOT / "docs/insight-workflows.json").read_bytes())
     release = json.loads((ROOT / "docs/source-preview.json").read_bytes())
     preview_link = source_preview(release, preview, libraries["libraries"])
+    guides = preview_guides.guides(preview_link, preview, BASE)
+    preview_link["guide_urls"] = {item["domain"]: item["json_url"] for item in guides}
+    for item in guides:
+        path = f"source/{item['domain']}/"
+        write(path + "check.json", json_text(item) + "\n")
+        write(path + "index.html", page(
+            item["title"], item["task"] + " " + item["requires"], item["url"],
+            preview_guides.render(item), "../../",
+        ))
     libraries["source_preview"] = preview_link
     write("libraries.json", json_text(libraries) + "\n")
     write("insight-workflows.json", json_text(preview) + "\n")
-    write_home(entries, index["independent_releases"])
+    write_home(entries, index["independent_releases"], guides)
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
+    ko_body = ('<section><h2>입력 자료로 고르는 소스 프리뷰</h2>'
+               '<p>아래 11개 명령은 별도 소스 설치가 필요합니다. 영문 안내에서 입력 조건과 '
+               '실행 예를 확인할 수 있습니다. <a href="../libraries.json">전체 목록과 배포판 구분 (JSON)</a></p>'
+               + preview_guides.links(guides, korean=True) + '</section>' + ko_body)
     write("ko/index.html", page(
         f"{ko_title} | {NAME}",
         "한영 SRT 삭제 구간, 직조 WIF, 퀼트 재단표, 조명 패치, 출판과 의복, 라벨, 유리 도안의 실제 검증 예제와 사용 조건.",
@@ -1230,7 +1256,7 @@ def main():
         f"{BASE}discovery/", f"<article><h1>{escape(title)}</h1>{body}</article>", "../",
     ))
     integrations = write_integrations(entries)
-    write_indexes(index, entries, integrations, preview_link)
+    write_indexes(index, entries, integrations, preview_link, guides)
     write("site.css", STYLE + workflow_examples.STYLE + first_checks.STYLE + observed_checks.STYLE)
     if args.check:
         actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find nested and overlapping SRT subtitle cues without editing timings</title>
+<meta name="description" content="Which cues overlap, including cues nested inside a longer line? One UTF-8 SRT file and a track identifier.">
+<link rel="canonical" href="https://agent-domain-platforms.github.io/agent-domain-platforms/source/subtitles/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell"><nav aria-label="Main navigation">
+  <a href="../../">Agent Domain Platforms</a>
+  <a href="../../catalog.json">JSON catalog</a>
+  <a href="../../discovery/">Find and install</a>
+  <a href="../../integrations/">Integration examples</a>
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms">GitHub</a>
+</nav></header>
+<main class="shell" id="main">
+<article>
+<h1>Find nested and overlapping SRT subtitle cues without editing timings</h1>
+<p class="intro">Which cues overlap, including cues nested inside a longer line?</p>
+<p><strong>Source preview only</strong> · preview-20261222.2 ·
+<a href="check.json">Read requirements and command arguments as JSON</a></p>
+<h2>Check your input</h2>
+<p>One UTF-8 SRT file and a track identifier.</p>
+<h3>Outside this check</h3>
+<p>ASS conversion, timing against audio or automatic edits.</p>
+<h2>Prepare a separate environment</h2>
+<p>The previous installers lack this command. Check the
+<a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/subtitles/README.md">pinned package instructions</a> for dependencies.
+Verify the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip">source ZIP</a> against this SHA-256 before extracting it.</p>
+<pre><code>9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe</code></pre>
+<p>Use Python 3.12 in a clean environment for this package.
+In <code>adp-source/packages/subtitles</code>, run <code>python -m pip install .</code>.</p>
+<p>Use the UTF-8 example and pass the track identifier separately. Adjacent endpoints may touch.</p>
+<h2>Argument template</h2>
+<p>Supply your own paths and stored IDs before passing these arguments directly to the process.</p>
+<pre><code>[
+  &quot;adp-subtitles&quot;,
+  &quot;preflight-srt&quot;,
+  &quot;--srt&quot;,
+  &quot;examples/overlap-preflight.srt&quot;,
+  &quot;--track&quot;,
+  &quot;en&quot;
+]</code></pre>
+<h2>How to interpret the result</h2>
+<p>Return original cue numbers and the intersections in milliseconds. Four pairs overlap in this sample. Only one has a trim suggestion.</p>
+<h3>Observed with synthetic data</h3>
+<p>The six cues contain four overlapping pairs. Only one pair has a trim_candidate. The report leaves the SRT unchanged.</p>
+<p>One UTF-8 SRT track. Touching endpoints are allowed. Original text and timings stay unchanged.</p>
+<p><a href="../../#source-checks">Compare all source checks</a> ·
+<a href="../../libraries.json">Find the earlier package releases</a></p>
+</article>
+</main>
+<footer class="shell">
+  <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>
+  <a href="../../llms.txt">Plain-text index</a>
+  <a href="../../sitemap.xml">Sitemap</a>
+</footer>
+</body>
+</html>

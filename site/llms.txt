@@ -3,6 +3,21 @@
 > Task guides for open-source experimental alpha command-line tools.
 [All libraries, inputs, limits and installation commands](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json)
 [Source preview with eleven new file workflows and CLI arguments](https://agent-domain-platforms.github.io/agent-domain-platforms/insight-workflows.json)
+
+## Source-only checks with preparation steps and expected results
+- [Check row order and page count in a Typst A4 catalog table](https://agent-domain-platforms.github.io/agent-domain-platforms/source/publishing/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/publishing/check.json)
+- [Check simultaneous treadles and floats in a direct-tie WIF draft](https://agent-domain-platforms.github.io/agent-domain-platforms/source/weaving/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/weaving/check.json)
+- [Check a FreeSewing Sandy SVG against the usable projector area](https://agent-domain-platforms.github.io/agent-domain-platforms/source/garment/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/garment/check.json)
+- [Measure label sheet clipping and the nearest printable offset](https://agent-domain-platforms.github.io/agent-domain-platforms/source/packaging/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/packaging/check.json)
+- [Find duplicate lines, crossings and gaps in a stained glass PDF pattern](https://agent-domain-platforms.github.io/agent-domain-platforms/source/stained-glass/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/stained-glass/check.json)
+- [Count precut quilt squares and check stock before cutting](https://agent-domain-platforms.github.io/agent-domain-platforms/source/quilting/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/quilting/check.json)
+- [Find nested and overlapping SRT subtitle cues without editing timings](https://agent-domain-platforms.github.io/agent-domain-platforms/source/subtitles/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/subtitles/check.json)
+- [Detect fixture swaps between two MVR and CSV patch validations](https://agent-domain-platforms.github.io/agent-domain-platforms/source/lighting/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/lighting/check.json)
+- [Review OCR text corrections while preserving scan image bytes](https://agent-domain-platforms.github.io/agent-domain-platforms/source/archives/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/archives/check.json)
+- [Check missing and replaced GEDCOM media files after a migration](https://agent-domain-platforms.github.io/agent-domain-platforms/source/genealogy/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/genealogy/check.json)
+- [Match client JPEG selection lists to RAW files across cameras](https://agent-domain-platforms.github.io/agent-domain-platforms/source/photo/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/photo/check.json)
+
+## Independent package releases
 - [archive-scans](https://github.com/agent-domain-platforms/archive-scans/releases/tag/v0.1.0a1) — Reconcile a scan intake against an operator-trusted page register, approve explicit scan replacements, and identify OCR tied to obsolete image bytes. The page register must be trusted. This tool does not generate OCR or measure recognition accuracy.
 - [genealogy-media](https://github.com/agent-domain-platforms/genealogy-media/releases/tag/v0.1.0a1) — Restore GEDCOM 7 multimedia links after a move using a before-move association and digest baseline. Standalone GEDCOM 7 only. No direct GEDZIP migration or verified imports into third-party genealogy apps.
 - [photo-handoff](https://github.com/agent-domain-platforms/photo-handoff/releases/tag/v0.1.0a1) — Reconcile two customer photo selection revisions and copy known additions into a verified local handoff. Treats camera files as opaque bytes. No Lightroom catalog changes or automatic matching by visual resemblance.

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "channel": "source-preview",
+  "source_only": true,
+  "domain": "publishing",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/publishing/",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/publishing/check.json",
+  "title": "Check row order and page count in a Typst A4 catalog table",
+  "title_ko": "A4 카탈로그 표의 행 순서와 페이지 수 검사",
+  "task": "Will an A4 table drop or reorder approved rows, or exceed its page budget?",
+  "tag": "preview-20261222.2",
+  "commit": "7999083c78cc662db9673ed8e69e9d50e109c8df",
+  "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261222.2/adp-preview-20261222.2-source.zip",
+  "archive_sha256": "9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe",
+  "operation": "preflight-table",
+  "requires": "A catalog-table-a4@1 JSON table or converted four-column CSV, ordered expected row IDs and a positive logical page limit.",
+  "not_for": "EPUB or DOCX import, editing existing PDFs or imposing signatures on press sheets.",
+  "readme": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/preview-20261222.2/packages/publishing/README.md",
+  "runtime": "Python 3.12",
+  "source_directory": "adp-source/packages/publishing",
+  "setup": "prepare_request",
+  "prepare": "Create preflight.json with max_pages, expected_row_ids and data. For the test use data.schema_version 1 and 12 rows. Set id to 000 through 011 as strings, name to Tray, price to the string 000790 and spec to 250 ml. Keep the same order in expected_row_ids.",
+  "argv_template": [
+    "adp-publishing",
+    "preflight-table",
+    "--request",
+    "preflight.json"
+  ],
+  "inspect": "Compare ordered row IDs and predicted pages before rendering. A 12th row starts page two. Exit 1 can carry TABLE_PREFLIGHT_BLOCKED.",
+  "limits": "catalog-table-a4@1 only. This check cannot verify a rendered PDF.",
+  "synthetic_observation": "With max_pages 1, error.code is TABLE_PREFLIGHT_BLOCKED. With 2, prediction.page_count is 2 and the last page contains row 011. This is a prediction before rendering."
+}
