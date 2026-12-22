@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "source_only": true,
+  "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/preview-20261223.1",
+  "commit": "253a0cd83d523d3c29883bf37ed77fd6234fb797",
+  "tag": "preview-20261223.1",
+  "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261223.1/adp-preview-20261223.1-source.zip",
+  "archive_sha256": "e77c33015d54d5fde73a1c0e4c0d2db4ebba30a98cc958016a26333026216814",
+  "index_path": "docs/validation-checks.json",
+  "index_sha256": "4a2cb6ccac7a97691a09c3c0350a82bbebdd74c028b61e2ad3b81ec2c2975eae",
+  "source_directory": "adp-source",
+  "usage": "Verify the ZIP and extract it into a fresh directory. Resolve guide and example paths from adp-source. Follow each package guide for dependencies and preparation. Check installed capabilities separately before using a packaged release.",
+  "checks": [
+    {
+      "domain": "publishing",
+      "task": "Match a proposed CSV price change to an approved batch",
+      "inputs": "Two CSV snapshots, current revision, approved row IDs and price strings",
+      "guide": "packages/publishing/README.md#check-a-price-plan-against-an-approved-batch",
+      "look_for": "plan-table-edits",
+      "decision": "Stage only the exact ordered edits approved for this revision. Preserve leading zeros. A successful plan by itself grants no approval.",
+      "example": "packages/publishing/examples/check-approved-prices.py",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/publishing/README.md#check-a-price-plan-against-an-approved-batch",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/publishing/examples/check-approved-prices.py"
+    },
+    {
+      "domain": "weaving",
+      "task": "Check a native WIF export against an edit list",
+      "inputs": "Original WIF, retained import digest, approved assignments and export receipt",
+      "guide": "packages/weaving/README.md#compare-an-export-with-approved-edits",
+      "look_for": "compare-edits",
+      "decision": "Verify the original and exported SHA-256 values as well as the match result. Check floats separately.",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/weaving/README.md#compare-an-export-with-approved-edits"
+    },
+    {
+      "domain": "garment",
+      "task": "Diagnose scale on a Sandy pattern with mixed SVG units",
+      "inputs": "Sandy export and the corresponding saved state",
+      "guide": "packages/garment/README.md#reproduce-a-mixed-unit-viewport",
+      "look_for": "diagnose-scale",
+      "decision": "An indeterminate measurement with missing_mm_viewport requires review. Supply a viewport in mm before evaluating scale.",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/garment/README.md#reproduce-a-mixed-unit-viewport"
+    },
+    {
+      "domain": "packaging",
+      "task": "Detect a missing glyph even when the font clears the minimum size",
+      "inputs": "Approved label copy and its revision-bound PDF",
+      "guide": "packages/packaging/README.md#verify-complete-copy-and-size-separately",
+      "look_for": "validate",
+      "decision": "Check the exact extracted text and size separately. Inspect the decoded barcode value and position before confirmation.",
+      "example": "packages/packaging/examples/consumer/check_missing_glyph.py",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/packaging/README.md#verify-complete-copy-and-size-separately",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/packaging/examples/consumer/check_missing_glyph.py"
+    },
+    {
+      "domain": "stained-glass",
+      "task": "Compare a seam shift with changing the glass allocation",
+      "inputs": "Two-rectangle panel and area limits by material",
+      "guide": "packages/stained-glass/README.md#compare-options-before-approving-a-move",
+      "look_for": "nominal_range_mm",
+      "decision": "Require a tested suggestion before reading the proposed position. Validate each draft under the original limits.",
+      "example": "packages/stained-glass/examples/compare-seam-options.py",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/stained-glass/README.md#compare-options-before-approving-a-move",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/stained-glass/examples/compare-seam-options.py"
+    },
+    {
+      "domain": "quilting",
+      "task": "Estimate how much fabric to buy near a strip-width boundary",
+      "inputs": "Cut list with allowances and measured usable widths in eighths of an inch",
+      "guide": "packages/quilting/README.md#use-measured-width-for-the-same-cutting-list",
+      "look_for": "compare-fabric-widths",
+      "decision": "Use cut dimensions and usable fabric width. Distinguish length consumed from length rounded to the purchase increment.",
+      "example": "packages/quilting/examples/valid-original.json",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/quilting/README.md#use-measured-width-for-the-same-cutting-list",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/quilting/examples/valid-original.json"
+    },
+    {
+      "domain": "quilting",
+      "task": "Check whether a measured panel exactly fits the seam-inclusive target",
+      "inputs": "Measured width and height, target dimensions and seam basis in eighths of an inch",
+      "guide": "packages/quilting/README.md#check-measured-block-dimensions",
+      "look_for": "check-trim --exact",
+      "decision": "Require exact_match on both axes for a dimensional match. Zero shortfall alone can hide excess. Leave unmeasured panels undecided.",
+      "example": "packages/quilting/examples/trim-exact.json",
+      "source_example": {
+        "capability_argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "tools/source_cli.py",
+          "quilting",
+          "capabilities"
+        ],
+        "requires_pointer": "/commands/check-trim/exact_option",
+        "argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "tools/source_cli.py",
+          "quilting",
+          "check-trim",
+          "--exact",
+          "packages/quilting/examples/trim-exact.json"
+        ],
+        "inspect_each_block": [
+          "shortfall",
+          "excess",
+          "exact_match"
+        ],
+        "expected_exact_match": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "limit": "Use the intended orientation. No automatic rotation or cutting approval."
+      },
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/quilting/README.md#check-measured-block-dimensions",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/quilting/examples/trim-exact.json"
+    },
+    {
+      "domain": "subtitles",
+      "task": "Trace an edited Korean or English subtitle back to its source",
+      "inputs": "Two SRT files with separate numbering and a cut list",
+      "guide": "packages/subtitles/README.md#trace-original-cue-numbers-through-an-export",
+      "look_for": "cue_id",
+      "decision": "Identify a cue by track and source number. After review, use output order within the same track and exclude dropped cues.",
+      "example": "packages/subtitles/examples/source-numbers/cuts.json",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/subtitles/README.md#trace-original-cue-numbers-through-an-export",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/subtitles/examples/source-numbers/cuts.json"
+    },
+    {
+      "domain": "lighting",
+      "task": "Identify which DMX addresses overlap only after footprint expansion",
+      "inputs": "Complete fixture matches, default patch CSV and an MVR validation with GDTF checks",
+      "guide": "packages/lighting/README.md#explain-declared-and-gdtf-overlap-ranges",
+      "look_for": "explain-overlaps",
+      "decision": "Read declared and added slot ranges separately. Retain unverified modes for review. This command requires the updated source.",
+      "example": "packages/lighting/examples/make_overlap_explanation_fixture.py",
+      "source_example": {
+        "prepare_argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "packages/lighting/examples/make_overlap_explanation_fixture.py",
+          "overlap-input"
+        ],
+        "steps": [
+          {
+            "id": "design",
+            "argv": [
+              "python",
+              "-I",
+              "-S",
+              "-B",
+              "tools/source_cli.py",
+              "lighting",
+              "--store",
+              "rig.sqlite",
+              "import-mvr",
+              "--with-gdtf",
+              "--file",
+              "overlap-input/design.mvr",
+              "--operation-id",
+              "design"
+            ]
+          },
+          {
+            "id": "patch",
+            "argv": [
+              "python",
+              "-I",
+              "-S",
+              "-B",
+              "tools/source_cli.py",
+              "lighting",
+              "--store",
+              "rig.sqlite",
+              "import-patch",
+              "--file",
+              "overlap-input/field.csv",
+              "--operation-id",
+              "patch"
+            ]
+          },
+          {
+            "id": "plan",
+            "argv": [
+              "python",
+              "-I",
+              "-S",
+              "-B",
+              "tools/source_cli.py",
+              "lighting",
+              "--store",
+              "rig.sqlite",
+              "propose",
+              "--design",
+              "{design.revision}",
+              "--patch",
+              "{patch.revision}",
+              "--operation-id",
+              "plan"
+            ]
+          },
+          {
+            "id": "check",
+            "argv": [
+              "python",
+              "-I",
+              "-S",
+              "-B",
+              "tools/source_cli.py",
+              "lighting",
+              "--store",
+              "rig.sqlite",
+              "validate",
+              "--candidate",
+              "{plan.candidate}",
+              "--operation-id",
+              "check"
+            ]
+          },
+          {
+            "id": "explain",
+            "argv": [
+              "python",
+              "-I",
+              "-S",
+              "-B",
+              "tools/source_cli.py",
+              "lighting",
+              "--store",
+              "rig.sqlite",
+              "explain-overlaps",
+              "--validation",
+              "{check.validation}"
+            ]
+          }
+        ],
+        "bindings": "Start with unused overlap-input and rig.sqlite paths. Replace each {step.field} argument with the named output from that step. Stop on an error or missing field. The sample has all UUIDs. Resolve incomplete fixture matches before explanation.",
+        "expected": {
+          "valid": false,
+          "declared_slots": [
+            3,
+            4
+          ],
+          "gdtf_added_slots": [
+            5,
+            8
+          ],
+          "unverified_reason": "unknown_gdtf_mode"
+        },
+        "limit": "The example intentionally fails validation. Never commit this patch."
+      },
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/lighting/README.md#explain-declared-and-gdtf-overlap-ranges",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/lighting/examples/make_overlap_explanation_fixture.py"
+    }
+  ]
+}
