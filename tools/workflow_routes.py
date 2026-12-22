@@ -3,12 +3,57 @@
 from html import escape
 import re
 
+from selection_guide import file_extensions
+
 
 FIELDS = ("intent", "requires", "stop_if", "inspect", "example")
 REVIEW_GUIDES = {
     "plan-table-edits": ("price-only", "Check a price-only approval list"),
     "compare-edits": ("approved-file-pair", "Check the original and export hashes"),
+    "diagnose-scale": ("sandy-reference", "Interpret a mismatch or indeterminate scale"),
+    "compare-font-sizes": ("label-proof", "Check the final copy and decoded barcode"),
+    "audit-sku-ean13": ("label-proof", "Check the approved code against the rendered label"),
 }
+
+# Additional entry points verified against the release guides. Keys include the
+# complete command label so a new option cannot inherit another task's inputs.
+FILE_TASKS = {
+    ("publishing", "plan-table-edits"): ("convert_and_prepare_revision", ("csv", "csv")),
+    ("weaving", "compare-edits"): ("direct", ("wif", "wif", "json")),
+    ("garment", "diagnose-scale"): ("direct", ("svg",)),
+    ("packaging", "audit-sku-ean13"): ("direct", ("json", "json")),
+    ("quilting", "compare-fabric-widths"): ("direct", ("json",)),
+}
+
+
+def file_index(entries):
+    """Point to exact input sets in this document without choosing a workflow."""
+    result = {}
+    remaining = FILE_TASKS.copy()
+    for i, task in enumerate(entries):
+        domain = task["domain"]
+        required, optional = file_extensions(task["first_check"])
+        # Generate unique exact sets for a check with optional inputs.
+        variants = {tuple(required)}
+        for suffix in optional:
+            variants |= {tuple(sorted((*files, suffix))) for files in variants}
+        for files in sorted(variants):
+            result.setdefault("+".join(files), []).append({
+                "domain": domain, "kind": "first_check", "pointer": f"/profiles/{i}/first_check",
+            })
+        for j, workflow in enumerate(task["workflows"]):
+            name = label(workflow)
+            route = remaining.pop((domain, name), None)
+            if route is None:
+                continue
+            kind, extensions = route
+            result.setdefault("+".join(sorted(extensions)), []).append({
+                "domain": domain, "kind": kind, "workflow": name,
+                "pointer": f"/profiles/{i}/workflows/{j}",
+            })
+    if remaining:
+        raise ValueError(f"Missing workflow for file lookup: {sorted(remaining)}")
+    return dict(sorted(result.items()))
 
 
 def validate(source, commands, platforms):
@@ -97,6 +142,12 @@ def build(entries, commands):
                  "Inspect your own result before committing or exporting. "
                  "Each integration has its own limits. In sample_readback mode the script "
                  "reads saved files. Check new outputs separately with fresh_export_check.",
+        "file_lookup": "Sort lowercase extensions without dots and join with +. Keep duplicates. "
+                       "Resolve each pointer in this document. first_check points to a sample URL. "
+                       "direct accepts those files plus the listed arguments. convert_and_prepare_revision "
+                       "requires conversion and local state. Read requires and stop_if before use. "
+                       "Coverage is partial. Never infer compatibility from suffixes alone.",
+        "by_file_set": file_index(entries),
         "profiles": profiles,
     }
 

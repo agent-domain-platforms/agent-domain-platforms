@@ -29,6 +29,19 @@ def check_value(document, pointer, expected):
         raise ValueError(f"Value or type changed at {pointer}")
 
 
+def file_extensions(setup):
+    """Keep repeated extensions. An SRT pair is different from a single track."""
+    required, optional = [], []
+    for item in setup["sample_inputs"]["files"]:
+        suffix = Path(item["target"]).suffix.lower().lstrip(".")
+        if not re.fullmatch("[a-z0-9]+", suffix) or type(item["required"]) is not bool:
+            raise ValueError(f"Invalid first-check file for {setup['domain']}")
+        (required if item["required"] else optional).append(suffix)
+    if not required:
+        raise ValueError(f"No required first-check files for {setup['domain']}")
+    return sorted(required), sorted(optional)
+
+
 def build(entries, outputs, base):
     """Use only files produced by this build. Do not resolve remote links."""
     domains = [task["domain"] for task in entries]
@@ -71,19 +84,11 @@ def build(entries, outputs, base):
                 or setup["version_check"]["expected"] != task["version"]
                 or setup["json_url"] != base + first):
             raise ValueError(f"First check mismatch for {domain}")
-        files = setup["sample_inputs"]["files"]
-        required, optional = [], []
-        for item in files:
-            suffix = Path(item["target"]).suffix.lower().lstrip(".")
-            if not re.fullmatch("[a-z0-9]+", suffix) or type(item["required"]) is not bool:
-                raise ValueError(f"Invalid first-check file for {domain}")
-            (required if item["required"] else optional).append(suffix)
-        if not required:
-            raise ValueError(f"No required first-check files for {domain}")
+        required, optional = file_extensions(setup)
         first_check = {"url": base + first, "sha256": sha256(outputs[first]).hexdigest(),
-                       "required_extensions": sorted(required)}
+                       "required_extensions": required}
         if optional:
-            first_check["optional_extensions"] = sorted(optional)
+            first_check["optional_extensions"] = optional
         profiles.append({
             "domain": domain, "package": task["name"], "version": task["version"],
             **{k: row[k] for k in TEXT[:3]},

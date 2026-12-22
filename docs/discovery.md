@@ -42,6 +42,33 @@ The command checks the local index and matching guide digests. It never opens us
 
 For a remote lookup, read each profile's `first_check.required_extensions` and optional `first_check.optional_extensions` in the [selection index](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json). Compare counts and follow `first_check.url` for the actual input contract. A match alone does not validate file contents.
 
+### Look up an exact file set
+
+Use the [live workflow index](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) for specific tasks beyond the introductory examples. The pinned source ZIP predates this index field. To look up the files you already have, save the live index locally as `workflows.json` and run this Python snippet. Only the index is read.
+
+```python
+import json
+from pathlib import Path
+
+index = json.loads(Path("workflows.json").read_bytes())
+extensions = ["wif", "json", "wif"]
+key = "+".join(sorted(ext.lower().removeprefix(".") for ext in extensions))
+for match in index["by_file_set"].get(key, []):
+    target = index
+    for part in match["pointer"].split("/")[1:]:
+        target = target[int(part)] if isinstance(target, list) else target[part]
+    print(match["domain"], match["kind"], target)
+```
+
+Each pointer resolves within the same document. A `first_check` points to an introductory guide URL. A `direct` workflow accepts files and may require other arguments. A `convert_and_prepare_revision` workflow requires additional setup. Check the version, `requires`, `stop_if` and `inspect` fields. A key may have several matches. Missing keys do not rule out workflows that start with existing project state.
+
+| Key | Candidate | What to verify |
+| --- | --- | --- |
+| `svg` | Sandy scale diagnostic | The SVG must have a usable metric reference. This does not import a pattern for editing. |
+| `json+json` | Two-SKU EAN-13 audit | Both files must be complete approvals. This compares declared codes without reading barcode pixels. |
+| `json+wif+wif` | WIF export comparison | Supply the original, the export and the approved edits. Check both file hashes against trusted records. |
+| `csv+csv` | Catalog changes | Convert both snapshots and supply a matching catalog revision before planning the changes. |
+
 ## Check commands before chaining edits
 
 Use the [release command index](https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json) to check every step before opening a project. A development build can report the released version while exposing a different command set. With a trusted checkout and Python 3.11 or later, check a proposed lighting workflow offline.

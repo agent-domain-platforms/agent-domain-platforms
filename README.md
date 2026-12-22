@@ -22,6 +22,10 @@ This is an experimental alpha. The **platform architecture is broader than the f
 
 ## Find a task by file extension
 
+For an exact set of source files, look up `by_file_set` in the [live workflow index](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json). Sort the lowercase extensions and keep duplicates. For example, `json+wif+wif` finds the WIF export comparison with approved edits. [Read the input conditions](docs/discovery.md#look-up-an-exact-file-set) before choosing.
+
+### Find an introductory example offline
+
 Extract the [source ZIP with the input matcher](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip) and run this from its root with Python 3.12. For two subtitle tracks and a cut list, pass one extension per file. The command reads local indexes without opening your files or installing a package.
 
 ```sh

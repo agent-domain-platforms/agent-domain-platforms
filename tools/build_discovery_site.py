@@ -915,6 +915,9 @@ def write_indexes(index, entries, integrations):
         "",
         f"[Choose a workflow by task, input and stop conditions]({BASE}workflows.json) · "
         f"[GitHub copy]({RAW_SITE}workflows.json)",
+        f"[Exact file sets]({BASE}discovery/#look-up-an-exact-file-set) · Look up by_file_set in the live "
+        "workflows.json. Sort extensions, retain repeats and join with +. Resolve each pointer locally. "
+        "Check setup requirements before choosing.",
         f"[Workflow feed with package versions and synthetic results]({BASE}feed.json)",
         f"[Commands by release and capability response fingerprints]({BASE}commands.json) · "
         f"[Offline comparison]({github_file('docs/discovery.md')}#check-commands-before-chaining-edits)",

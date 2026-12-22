@@ -15,6 +15,14 @@ A horizontal EAN-13 with explicit quiet-zone checks or two separately approved S
 
 The `basic-label-v1` profile accepts one SVG in explicit millimetres with a one-to-one viewBox, an axis-aligned rounded rectangular dieline, simple editable Helvetica text, and one declared EAN-13 region. A separate ApprovalSpec v1 JSON supplies approved text, safe-area rules, and the expected barcode. Put an authorized font-size floor in the copy field’s `min_font_size_mm` to check it in both source and PDF. Output is a one-page PDF plus JSON references and verdicts. Choose another route for PDF-only artwork, outlined or rasterized text, hidden or transparent content, clipping, external resources, SVG stylesheets, freeform edits to the dieline or barcode, multi-panel work, spot colors, or physical barcode grading.
 
+<a id="label-proof"></a>
+
+## Does the final PDF match the approval?
+
+Use at most 1024 printable ASCII characters per text field. Check the actual copy as well as font size. A size verdict alone cannot establish that every expected glyph is present. Review the selected proof from `compare-font-sizes`, apply the change, export the candidate and run `validate` on that candidate and its PDF.
+
+The two JSON files in `audit-sku-ean13` describe the declared codes. To check printed content, inspect `result.pdf.observations.barcode_decoding.decoded` from validation. Require one valid EAN-13 and compare its text with the trusted approval for this SKU. A readable code can belong to another SKU. Stop on an ambiguous, unreadable or mismatched result. Use a separate preflight tool for standalone PDFs.
+
 ## Compose and check the edit
 
 Use `init` and `inspect` to identify the declared field and current revision. Use `patch` to update copy, then `export` and `validate` that exact candidate and PDF. If text violates the safe area, try a permitted size adjustment and obtain new evidence. Inspect `result.status` and commit only with a `pass` for the current pair. A rejected candidate leaves the confirmed revision available.

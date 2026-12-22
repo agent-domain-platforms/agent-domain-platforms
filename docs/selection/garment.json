@@ -1,7 +1,7 @@
 {
   "domain": "garment",
   "use_when": "Use millimetre settings JSON for a Sandy half-circle skirt with a straight waistband and export SVG and geometry JSON after validation.",
-  "choose_another_when": "Use another tool to import PDF, SVG or CAD patterns, draft a different skirt profile, or assess physical fit.",
+  "choose_another_when": "Use another tool to import PDF, SVG or CAD patterns for editing, draft other profiles or assess fit. Sandy SVG scale checks are read-only.",
   "check_before_accepting": "Compare the unfolded skirt stitching arc with the waistband attachment and require passing validation tied to the current candidate and artifact.",
   "example": "waist-seam",
   "observed": "The synthetic waist-seam example returned VALIDATION_MISMATCH when a prior revision's validation was supplied for the new candidate.",

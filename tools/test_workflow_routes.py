@@ -20,11 +20,56 @@ class WorkflowRoutes(unittest.TestCase):
         cls.commands = json.loads((SITE / "commands.json").read_bytes())
         cls.source = json.loads((ROOT / "docs/workflow-routes.json").read_bytes())
 
+    def test_exact_file_sets_reach_current_profiles(self):
+        doc = json.loads((SITE / "workflows.json").read_bytes())
+        index = doc["by_file_set"]
+        first_checks = set()
+        for key, matches in index.items():
+            self.assertEqual(key.split("+"), sorted(key.split("+")))
+            for match in matches:
+                _, group, n, field, *rest = match["pointer"].split("/")
+                profile = doc[group][int(n)]
+                self.assertEqual(match["domain"], profile["domain"])
+                if match["kind"] == "first_check":
+                    self.assertEqual((field, rest), ("first_check", []))
+                    self.assertTrue(profile[field].endswith("/" + profile["domain"] + "/first-check.json"))
+                    first_checks.add(match["domain"])
+                else:
+                    self.assertEqual(field, "workflows")
+                    row = profile[field][int(rest[0])]
+                    self.assertEqual(routes.label(row), match["workflow"])
+                    self.assertTrue(row["requires"] and row["stop_if"])
+        self.assertEqual(first_checks, {task["domain"] for task in self.catalog["tasks"]})
+        self.assertEqual(len(index["json"]), 4)
+        self.assertEqual(index["json+pdf"][0]["domain"], "quilting")
+        self.assertEqual(index["json+srt+srt"][0]["domain"], "subtitles")
+        self.assertNotIn("json+srt", index)
+        self.assertNotIn("wif+wif", index)
+
+    def test_exact_lookup_separates_conversion_from_direct_commands(self):
+        index = routes.file_index(self.catalog["tasks"])
+        cases = {"csv+csv": ("publishing", "plan-table-edits", "convert_and_prepare_revision"),
+                 "svg": ("garment", "diagnose-scale", "direct"),
+                 "json+json": ("packaging", "audit-sku-ean13", "direct"),
+                 "json+wif+wif": ("weaving", "compare-edits", "direct")}
+        for key, expected in cases.items():
+            with self.subTest(key=key):
+                match, = index[key]
+                self.assertEqual((match["domain"], match["workflow"], match["kind"]), expected)
+        tasks = copy.deepcopy(self.catalog["tasks"])
+        garment = next(t for t in tasks if t["domain"] == "garment")
+        next(w for w in garment["workflows"] if w["command"] == "diagnose-scale")["option"] = "--another"
+        with self.assertRaisesRegex(ValueError, "Missing workflow"):
+            routes.file_index(tasks)
+
     def test_caller_checks_have_direct_links(self):
         profiles = json.loads((SITE / "workflows.json").read_bytes())["profiles"]
         for domain, command, terms in [
             ("publishing", "plan-table-edits", ("edits[i].changes", "price strings", "approvals")),
             ("weaving", "compare-edits", ("result.matches", "result.original_sha256", "result.exported_sha256")),
+            ("garment", "diagnose-scale", ("result.reason", "indeterminate", "both axes")),
+            ("packaging", "compare-font-sizes", ("printable ASCII", "decoded EAN-13")),
+            ("packaging", "audit-sku-ean13", ("scanning artwork", "result.entries[]")),
         ]:
             profile = next(p for p in profiles if p["domain"] == domain)
             case = next(c for c in profile["workflows"] if c["command"] == command)

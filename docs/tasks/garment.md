@@ -4,7 +4,7 @@ Use `adp-garment` to resize a half-circle skirt with a straight waistband from b
 
 ## Workflows in 0.1.0-alpha.5
 
-- Check the physical scale of a Sandy SVG against its reference rectangle.
+- Measure the reference rectangle in a Sandy SVG in document millimetres.
 - **Experimental** - Change waist and waist-to-floor measurements together in a single candidate.
 - Change a Sandy waistband to 40 or 50 mm while preserving waist and total length.
 - **Experimental** — Check three explicit sizes together before exporting a pattern set.
@@ -14,6 +14,14 @@ Supported waistband settings or a complete table of three Sandy sizes in millime
 ## Inputs and limits
 
 The `sandy-straight-v1` profile accepts complete settings in millimetres and intact schema-1 project state from the CLI. It uses one half-circle skirt panel, a natural waist, and a straight waistband without gathering. Supported edits are waist from 400–1600 mm, `waistToFloor` from 900–1200 mm, and seam allowance of 0 or 10 mm. The settings also require hips, waist-to-hips, and an allowed waistband overlap ratio. Output includes `pattern.svg`, `pattern.json`, and a manifest with the committed revision and file hashes. Choose another route for existing PDF, SVG or CAD pattern import, other garment profiles, automatic grading from one size, or physical fit and print-scale certification.
+
+<a id="sandy-reference"></a>
+
+## Why does a 100 × 50 mm reference measure 50 × 25 mm?
+
+Run `adp-garment diagnose-scale --svg pattern.svg` on the Sandy export. Read `result.status` even when `ok` is true. In two controlled examples, doubling both viewBox spans or halving the reference path coordinates produced the same `mismatch`. Compare the viewport, viewBox and reference path with a trusted original before attributing the change.
+
+Both viewport dimensions must use mm. A scaling transform on a parent group can yield `indeterminate` with a null `result.measured_mm`. Read `result.reason` and stop. A `pass` establishes the reference size in the document. Check the printer or projector separately. To compare file bytes with a committed export, supply `--state` and `--revision` and read `result.reference.matches_export`.
 
 ## Compose and check the edit
 

@@ -10,7 +10,9 @@ Python 3.12에서 [검증한 소스 ZIP](https://github.com/agent-domain-platfor
 python -I -S -B tools/try_workflow.py --match-inputs srt srt json
 ```
 
-SRT 파일 두 개와 편집 구간 JSON을 주면 한영 자막 예제가 나옵니다. `srt json`만 적으면 `missing_extensions`에 두 번째 `srt`가 표시됩니다. 실제 파일을 읽거나 도구를 자동으로 선택하지 않습니다. 여덟 입문 예제에 없는 작업은 [전체 작업 목록](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json)에서 확인하세요.
+SRT 파일 두 개와 편집 구간 JSON을 주면 한영 자막 예제가 나옵니다. `srt json`만 적으면 `missing_extensions`에 두 번째 `srt`가 표시됩니다. 실제 파일을 읽거나 도구를 자동으로 선택하지 않습니다.
+
+여덟 입문 예제 외의 작업도 찾으려면 [최신 작업 목록](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json)의 `by_file_set`에서 확장자를 소문자로 정렬해 `+`로 연결한 값을 찾으세요. ZIP에 든 목록에는 이 항목이 없습니다. `svg`는 Sandy 도안의 기준 사각형 검사, `json+json`은 두 품목의 승인 명세에 적힌 바코드 중복 검사를 안내합니다. `csv+csv`로 가격 변경을 확인하려면 두 표를 변환하고 기준 리비전을 먼저 준비해야 합니다. [조회 예제와 입력 조건](https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/#look-up-an-exact-file-set)에서 후보별 제한을 확인하세요.
 
 다음 두 명령은 한영 자막 예제를 실행하고 저장된 파일을 실행 기록과 대조합니다. 결과 폴더에는 새 이름을 쓰세요.
 
