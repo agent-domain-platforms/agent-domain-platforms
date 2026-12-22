@@ -24,19 +24,19 @@ This is an experimental alpha. The **platform architecture is broader than the f
 
 For an exact set of source files, look up `by_file_set` in the [live workflow index](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json). Sort the lowercase extensions and keep duplicates. For example, `json+wif+wif` finds the WIF export comparison with approved edits. [Read the input conditions](docs/discovery.md#look-up-an-exact-file-set) before choosing.
 
-### Find an introductory example offline
+### Find workflows offline by file extension
 
-Extract the [source ZIP with the input matcher](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip) and run this from its root with Python 3.12. For two subtitle tracks and a cut list, pass one extension per file. The command reads local indexes without opening your files or installing a package.
+Extract the [source ZIP with the input matcher](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip) and run this from its root with Python 3.12. For two subtitle tracks and a cut list, pass one extension per file. The command reads local indexes without opening your files or installing a package.
 
 ```sh
 python -I -S -B tools/try_workflow.py --match-inputs srt srt json
 ```
 
-Check the task, input requirements and limitations before choosing. [How partial and ambiguous matches work](docs/discovery.md#match-the-files-you-have)
+Read `candidates` for introductory checks and missing files. Read `workflows` for additional tasks that match the exact file set. For example, `--match-inputs wif json wif` finds a comparison of the original and edited weaving drafts against an approval list. [Check the input requirements and limits before choosing](docs/discovery.md#match-the-files-you-have).
 
 ## Try a task before adopting the CLI
 
-**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip). From its root, apply a [video cut list to Korean and English SRT subtitles](examples/decisions/subtitles/README.md) offline.
+**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip). From its root, apply a [video cut list to Korean and English SRT subtitles](examples/decisions/subtitles/README.md) offline.
 
 ```sh
 python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
@@ -55,7 +55,7 @@ See [what survives a failed edit](examples/decisions/README.md), including a rej
 
 See [eight examples and their checked outputs](examples/verified/README.md). You can inspect the [two subtitle tracks and review report](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/subtitles/sample) or [compare two checked label PDFs](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/packaging/sample) without installing software.
 
-From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
+From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
 
 ~~~sh
 python tools/try_workflow.py subtitles --plan

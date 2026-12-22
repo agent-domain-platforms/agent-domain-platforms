@@ -877,7 +877,7 @@ def write_indexes(index, entries, integrations):
             "tested_python": "3.12",
             "example_argv": ["python", "-I", "-S", "-B", "tools/try_workflow.py",
                              "--match-inputs", "srt", "srt", "json"],
-            "scope": "Compare extensions with bundled first checks. No user files or automatic selection.",
+            "scope": "Compare extensions with introductory checks (candidates) and exact file sets (workflows). No user files or automatic selection.",
             "other_workflows": BASE + "workflows.json",
         },
         "data_copies": copies,
@@ -911,7 +911,7 @@ def write_indexes(index, entries, integrations):
         f"[Match sample inputs by extension]({BASE}discovery/#match-the-files-you-have) "
         "using first_check.required_extensions and optional_extensions. Count repeated files.",
         f"[Offline matcher source ZIP]({workflow_examples.ARCHIVE}) · Extract and run from the repository root "
-        "with Python 3.12. See input_matcher.example_argv in catalog.json.",
+        "with Python 3.12. See input_matcher.example_argv in catalog.json. Check both candidates and workflows.",
         "",
         f"[Choose a workflow by task, input and stop conditions]({BASE}workflows.json) · "
         f"[GitHub copy]({RAW_SITE}workflows.json)",

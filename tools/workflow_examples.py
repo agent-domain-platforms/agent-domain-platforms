@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 # Use the same verified snapshot for file matching and the worked examples.
-SOURCE = "a0a6fc25de108dbcb8ffc348d75b2113bd317eba"
+SOURCE = "75f9f4181819ce3458e4986d39e1b14d608e95ab"
 OWNER = "agent-domain-platforms/agent-domain-platforms"
 REPO = "https://github.com/" + OWNER
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{SOURCE}"

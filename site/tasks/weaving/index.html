@@ -17,7 +17,7 @@
   "softwareVersion": "0.1.0a6",
   "applicationCategory": "DeveloperApplication",
   "downloadUrl": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl",
-  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/README.md",
+  "softwareHelp": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/weaving/README.md",
   "license": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE",
   "isAccessibleForFree": true,
   "offers": {
@@ -68,10 +68,10 @@ Stop if the field is missing or different.</p>
 <div><dt>Before</dt><dd>Treadle 1 at pick 2 leaves an unbounded warp float</dd></div>
 <div><dt>After</dt><dd>Treadle 4 passes the three-crossing limit on both faces</dd></div>
 </dl>
-<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/sample/float-check.json">float-check.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/sample/edited.wif">edited.wif</a> <a href="result.json">Checked result (JSON)</a></p>
+<p class="filelinks"><a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/weaving/sample/float-check.json">float-check.json</a> <a href="https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/weaving/sample/edited.wif">edited.wif</a> <a href="result.json">Checked result (JSON)</a></p>
 <details class="local-example">
 <summary>Run offline with Python 3.12</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">tested source ZIP</a>. From its root, use a fresh output folder.
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip">tested source ZIP</a>. From its root, use a fresh output folder.
 These commands run the bundled example directly from local source and recheck the outputs.</p>
 <pre><code>python -I -S -B tools/try_workflow.py weaving --checkout --out local-weaving
 python -I -S -B tools/try_workflow.py weaving --verify local-weaving</code></pre>
@@ -79,8 +79,8 @@ python -I -S -B tools/try_workflow.py weaving --verify local-weaving</code></pre
 The receipt identifies the source as <code>local-checkout</code>.</p>
 </details>
 <details class="archive-example"><summary>Run with the published package</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
-Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/README.md">example guide</a> and review the plan before running.</p>
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip">tested project ZIP</a>. Start in its root directory with Python 3.12.
+Read the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/weaving/README.md">example guide</a> and review the plan before running.</p>
 <pre><code>python tools/try_workflow.py weaving --plan
 python tools/try_workflow.py weaving --out trial-weaving
 python tools/try_workflow.py weaving --verify trial-weaving</code></pre>
@@ -104,7 +104,7 @@ Leave out source files and private details. Agents need user permission to post.
 <a href="first-check.json">First check (JSON)</a></p>
 <p><a href="#release">Download and verification instructions</a></p>
 <details class="source"><summary>Use the source ZIP without installing</summary>
-<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">tested ZIP</a>. In <code>packages/weaving</code>,
+<p>Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip">tested ZIP</a>. In <code>packages/weaving</code>,
 use Python 3.12 and run the following check.</p>
 <pre><code>python -I -S -B ../../tools/source_cli.py weaving --version</code></pre>
 <p>Confirm <code>/result/version</code> is <code>0.1.0a6</code>.

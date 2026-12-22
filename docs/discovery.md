@@ -29,22 +29,29 @@ If a task page is unavailable, open the [GitHub catalog](https://raw.githubuserc
 
 ## Match the files you have
 
-Use the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip) with Python 3.12. Extract it and run the commands from its root. The matcher is a repository tool, so installing a domain package alone does not provide it. Supply one extension per file in any order. Leave out file names, paths and contents.
+Use the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip) with Python 3.12. Extract it and run the commands from its root. The matcher is a repository tool, so installing a domain package alone does not provide it. Supply one extension per file in any order. Leave out file names, paths and contents.
 
 ```sh
 python -I -S -B tools/try_workflow.py --match-inputs srt srt json
 python -I -S -B tools/try_workflow.py --match-inputs mvr csv
+python -I -S -B tools/try_workflow.py --match-inputs wif json wif
+python -I -S -B tools/try_workflow.py --match-inputs csv csv
 ```
 
 The first command finds the bilingual subtitle example. Confirm that the two UTF-8 SRT tracks use the original video clock and the JSON describes cuts on that clock. The second returns `json` in `missing_extensions` because the sample CSV has a row without a fixture UUID and needs an explicit map. Other lighting inputs may already have matching UUIDs.
 
-The command checks the local index and matching guide digests. It never opens user files, installs a package or chooses a tool. With only `json`, several examples match. Read the returned tasks and limits. An empty candidate list means none of the eight introductory examples accommodates all supplied suffixes, including repeated files. The [full workflow index](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) covers additional operations.
+Read both lists even when one is empty.
+
+- `candidates` covers eight introductory checks and reports missing extensions. With only `json`, several examples match.
+- `workflows` covers additional tasks that match the exact extension counts. Two WIFs and a JSON approval list lead to `compare-edits`. Two CSVs lead to `plan-table-edits` with `kind=convert_and_prepare_revision`. Convert both tables and prepare a base revision before planning the edits.
+
+Review `requires`, `stop_if` and `inspect` before choosing a workflow. The matcher checks local index and guide digests. It leaves `selected` null and never opens user files or installs a package.
 
 For a remote lookup, read each profile's `first_check.required_extensions` and optional `first_check.optional_extensions` in the [selection index](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json). Compare counts and follow `first_check.url` for the actual input contract. A match alone does not validate file contents.
 
 ### Look up an exact file set
 
-Use the [live workflow index](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) for specific tasks beyond the introductory examples. The pinned source ZIP predates this index field. To look up the files you already have, save the live index locally as `workflows.json` and run this Python snippet. Only the index is read.
+To inspect the underlying pointers, use `site/workflows.json` from the source ZIP or download the [live workflow index](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json). Save your chosen copy as `workflows.json` in the working directory and run this Python snippet. Only the index is read.
 
 ```python
 import json
@@ -90,7 +97,7 @@ Exit code 0 means `reference` or `match`. Code 1 indicates a missing command or 
 
 ## Try a task before adopting the CLI
 
-**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip). From its root, try a subtitle recut offline.
+**Python 3.12, no package install.** Extract the [checked source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip). From its root, try a subtitle recut offline.
 
 ```sh
 python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
@@ -103,7 +110,7 @@ This checks four cuts in two tracks, holds six cues for review and exports the r
 
 See [eight examples and their checked outputs](../examples/verified/README.md). You can inspect the [two subtitle tracks and review report](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/subtitles/sample) or [compare two checked label PDFs](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/packaging/sample) without installing software.
 
-From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
+From the root of the [tested source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip), use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.
 
 ~~~sh
 python tools/try_workflow.py subtitles --plan

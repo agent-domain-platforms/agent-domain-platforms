@@ -4,7 +4,7 @@
 
 [Compare eight input profiles and stop conditions](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json) · [GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json). See each task guide for other profiles.
 [Match sample inputs by extension](https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/#match-the-files-you-have) using first_check.required_extensions and optional_extensions. Count repeated files.
-[Offline matcher source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip) · Extract and run from the repository root with Python 3.12. See input_matcher.example_argv in catalog.json.
+[Offline matcher source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip) · Extract and run from the repository root with Python 3.12. See input_matcher.example_argv in catalog.json. Check both candidates and workflows.
 
 [Choose a workflow by task, input and stop conditions](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) · [GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json)
 [Exact file sets](https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/#look-up-an-exact-file-set) · Look up by_file_set in the live workflows.json. Sort extensions, retain repeats and join with +. Resolve each pointer locally. Check setup requirements before choosing.
@@ -92,7 +92,7 @@ Each replay identifies its own input, package version and limitations. Check the
 - [Retime two SRT files from one cut list and review boundary cues](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/) · [Replay with 0.1.0a4](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/cut-list/replay.json)
 - [Find a DMX overlap with an MVR file, patch CSV and GDTF footprint](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/) · [Replay with 0.1.0a3](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/gdtf-footprint/replay.json)
 
-[Get the matching source and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip)
+[Get the matching source and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip)
 
 The weaving, quilting (JSON), subtitle and lighting examples run offline after extraction with Python 3.12.
 Use worked_example.local_source in the catalog. Review the selected task and choose a fresh output directory.

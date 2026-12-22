@@ -52,8 +52,8 @@
           "sha256": "8073920a1a164944f0b6efb4236454ae0d57e9b172548c09e21ce8601d97b652"
         },
         "example_input": "synthetic",
-        "example_source": "a0a6fc25de108dbcb8ffc348d75b2113bd317eba",
-        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/publishing/README.md",
+        "example_source": "75f9f4181819ce3458e4986d39e1b14d608e95ab",
+        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/publishing/README.md",
         "result": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/result.json",
           "sha256": "67d667921e93faa92311036074248f35eddf728306f30eaaf9ac73b3ab5fb8d2"
@@ -104,11 +104,11 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
-          "sha256": "12fda09e9296e9a57ca4e94d4ed5d29aea156b24b00c89dc5e549f5d5bdaa685"
+          "sha256": "20986b11697c8e4b9c857752e63d014fe6c39684cf4599a7b8b106095996c8c6"
         },
         "example_input": "synthetic",
-        "example_source": "a0a6fc25de108dbcb8ffc348d75b2113bd317eba",
-        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/weaving/README.md",
+        "example_source": "75f9f4181819ce3458e4986d39e1b14d608e95ab",
+        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/weaving/README.md",
         "result": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/result.json",
           "sha256": "d6c868e4f602cc8817e68a25083ab96ff871882dfff07f20e04c0d5f4aa08231"
@@ -166,8 +166,8 @@
           "sha256": "f65a5de338207ebdf7d5862b286ab56557c5c52baef8775e9d151d202bf53299"
         },
         "example_input": "synthetic",
-        "example_source": "a0a6fc25de108dbcb8ffc348d75b2113bd317eba",
-        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/garment/README.md",
+        "example_source": "75f9f4181819ce3458e4986d39e1b14d608e95ab",
+        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/garment/README.md",
         "result": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/result.json",
           "sha256": "bd2503e3e023ddc2364657253acdeaaca70ad8d4c83a20551cc9e6149e55ea2d"
@@ -221,8 +221,8 @@
           "sha256": "4e5fd74c8490628ac6186b9182ce3021fff0aa05caf6c0fb40cd68e0eff15247"
         },
         "example_input": "synthetic",
-        "example_source": "a0a6fc25de108dbcb8ffc348d75b2113bd317eba",
-        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/packaging/README.md",
+        "example_source": "75f9f4181819ce3458e4986d39e1b14d608e95ab",
+        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/packaging/README.md",
         "result": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/result.json",
           "sha256": "6d421d4383ff022cad774ae9867a5ea904137c15d5134b346acadc1b462a2991"
@@ -276,8 +276,8 @@
           "sha256": "be314b20cd34f8abc994df44ef16ee84b9839f586b021646cea02ec60eaed68e"
         },
         "example_input": "synthetic",
-        "example_source": "a0a6fc25de108dbcb8ffc348d75b2113bd317eba",
-        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/stained-glass/README.md",
+        "example_source": "75f9f4181819ce3458e4986d39e1b14d608e95ab",
+        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/stained-glass/README.md",
         "result": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/stained-glass/result.json",
           "sha256": "1e13c5484df4dfe9ee20745f87d5ff6022dcbea6bac1cb9e7aa1ccbc63f85e8a"
@@ -328,11 +328,11 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
-          "sha256": "b47bb5ee2e3bc1cfb547cbbaedc189507b9bdf43b2d025e2262ef068004b0911"
+          "sha256": "a08defff7ccacf7088990d726a28984e83369cea565618842997625bea8eebfd"
         },
         "example_input": "synthetic",
-        "example_source": "a0a6fc25de108dbcb8ffc348d75b2113bd317eba",
-        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/quilting/README.md",
+        "example_source": "75f9f4181819ce3458e4986d39e1b14d608e95ab",
+        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/quilting/README.md",
         "result": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/result.json",
           "sha256": "daf2c19c1b6d93c82630197d9a446659dc39375ec9e543544dc01a66be2f331e"
@@ -383,11 +383,11 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
-          "sha256": "2d2ab2f7953b264eb6f1a0c40103d907eff341b5b482562d52ea538630312685"
+          "sha256": "7d59d99760b02c7629b380557f129fb17b0d7c9d2c2d266bb206e1b649bf8146"
         },
         "example_input": "synthetic",
-        "example_source": "a0a6fc25de108dbcb8ffc348d75b2113bd317eba",
-        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/subtitles/README.md",
+        "example_source": "75f9f4181819ce3458e4986d39e1b14d608e95ab",
+        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/subtitles/README.md",
         "result": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/result.json",
           "sha256": "82c36593d6b55c62d818b709fea64c2ebe8ed130ff7de9938293d3e1b1595dc0"
@@ -438,11 +438,11 @@
         },
         "first_check": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
-          "sha256": "f1df4964a96134478aabe12fea0e20ba68ceac6a42cac784f12f26609db3919a"
+          "sha256": "5aa2073aa03762c18b880e58f5e93b91dd34f27127e0854742bb1d405a9163d0"
         },
         "example_input": "synthetic",
-        "example_source": "a0a6fc25de108dbcb8ffc348d75b2113bd317eba",
-        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a0a6fc25de108dbcb8ffc348d75b2113bd317eba/examples/verified/lighting/README.md",
+        "example_source": "75f9f4181819ce3458e4986d39e1b14d608e95ab",
+        "example_guide": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/75f9f4181819ce3458e4986d39e1b14d608e95ab/examples/verified/lighting/README.md",
         "result": {
           "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/result.json",
           "sha256": "fadc42bf5bf3f9e3a47a83f0cfd1bb6fb854b6fbe3d7b9236bcd7c06013e467c"

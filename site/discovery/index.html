@@ -78,15 +78,22 @@
 </tbody>
 </table>
 <h2 id="match-the-files-you-have">Match the files you have</h2>
-<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">checked source ZIP</a> with Python 3.12. Extract it and run the commands from its root. The matcher is a repository tool, so installing a domain package alone does not provide it. Supply one extension per file in any order. Leave out file names, paths and contents.</p>
+<p>Use the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip">checked source ZIP</a> with Python 3.12. Extract it and run the commands from its root. The matcher is a repository tool, so installing a domain package alone does not provide it. Supply one extension per file in any order. Leave out file names, paths and contents.</p>
 <pre><code class="language-sh">python -I -S -B tools/try_workflow.py --match-inputs srt srt json
 python -I -S -B tools/try_workflow.py --match-inputs mvr csv
+python -I -S -B tools/try_workflow.py --match-inputs wif json wif
+python -I -S -B tools/try_workflow.py --match-inputs csv csv
 </code></pre>
 <p>The first command finds the bilingual subtitle example. Confirm that the two UTF-8 SRT tracks use the original video clock and the JSON describes cuts on that clock. The second returns <code>json</code> in <code>missing_extensions</code> because the sample CSV has a row without a fixture UUID and needs an explicit map. Other lighting inputs may already have matching UUIDs.</p>
-<p>The command checks the local index and matching guide digests. It never opens user files, installs a package or chooses a tool. With only <code>json</code>, several examples match. Read the returned tasks and limits. An empty candidate list means none of the eight introductory examples accommodates all supplied suffixes, including repeated files. The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">full workflow index</a> covers additional operations.</p>
+<p>Read both lists even when one is empty.</p>
+<ul>
+<li><code>candidates</code> covers eight introductory checks and reports missing extensions. With only <code>json</code>, several examples match.</li>
+<li><code>workflows</code> covers additional tasks that match the exact extension counts. Two WIFs and a JSON approval list lead to <code>compare-edits</code>. Two CSVs lead to <code>plan-table-edits</code> with <code>kind=convert_and_prepare_revision</code>. Convert both tables and prepare a base revision before planning the edits.</li>
+</ul>
+<p>Review <code>requires</code>, <code>stop_if</code> and <code>inspect</code> before choosing a workflow. The matcher checks local index and guide digests. It leaves <code>selected</code> null and never opens user files or installs a package.</p>
 <p>For a remote lookup, read each profile's <code>first_check.required_extensions</code> and optional <code>first_check.optional_extensions</code> in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json">selection index</a>. Compare counts and follow <code>first_check.url</code> for the actual input contract. A match alone does not validate file contents.</p>
 <h3 id="look-up-an-exact-file-set">Look up an exact file set</h3>
-<p>Use the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">live workflow index</a> for specific tasks beyond the introductory examples. The pinned source ZIP predates this index field. To look up the files you already have, save the live index locally as <code>workflows.json</code> and run this Python snippet. Only the index is read.</p>
+<p>To inspect the underlying pointers, use <code>site/workflows.json</code> from the source ZIP or download the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">live workflow index</a>. Save your chosen copy as <code>workflows.json</code> in the working directory and run this Python snippet. Only the index is read.</p>
 <pre><code class="language-python">import json
 from pathlib import Path
 
@@ -142,14 +149,14 @@ python -I -S -B tools/check_commands.py lighting --response lighting.json --requ
 <p>Use <code>--response -</code> for standard input. The checker reads up to 1 MiB of JSON, runs no package code and sends no data. It removes the documented CLI wrapper, sorts object keys and hashes compact UTF-8 JSON with SHA-256. Array order matters. Require <code>match</code> when checking an installation. A match covers the declared interface only. Verify the package source separately and validate the actual input and revision before committing an edit.</p>
 <p>Exit code 0 means <code>reference</code> or <code>match</code>. Code 1 indicates a missing command or a different package, version or capability description. Code 2 indicates an invalid request, an unreadable reference or an invalid response.</p>
 <h2 id="try-a-task-before-adopting-the-cli">Try a task before adopting the CLI</h2>
-<p><strong>Python 3.12, no package install.</strong> Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">checked source ZIP</a>. From its root, try a subtitle recut offline.</p>
+<p><strong>Python 3.12, no package install.</strong> Extract the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip">checked source ZIP</a>. From its root, try a subtitle recut offline.</p>
 <pre><code class="language-sh">python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
 python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
 </code></pre>
 <p>This checks four cuts in two tracks, holds six cues for review and exports the reviewed pair using bundled synthetic decisions. To try <code>weaving</code>, <code>quilting</code> (JSON) or <code>lighting</code>, change the domain in both commands and choose a new folder. The local run uses the extracted sources. The published package route below checks the release archive.</p>
 <h3 id="see-the-outputs-or-check-a-published-package">See the outputs or check a published package</h3>
 <p>See <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/verified/README.md">eight examples and their checked outputs</a>. You can inspect the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/subtitles/sample">two subtitle tracks and review report</a> or <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/tree/4061d6a2c5f5a95fb7124790f8cfa1c828cfd52b/examples/verified/packaging/sample">compare two checked label PDFs</a> without installing software.</p>
-<p>From the root of the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip">tested source ZIP</a>, use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.</p>
+<p>From the root of the <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/archive/75f9f4181819ce3458e4986d39e1b14d608e95ab.zip">tested source ZIP</a>, use Python 3.12. The first and last commands run offline. The middle command fetches the published package, verifies its SHA-256, installs dependencies temporarily and creates local results.</p>
 <pre><code class="language-sh">python tools/try_workflow.py subtitles --plan
 python tools/try_workflow.py subtitles --out trial-subtitles
 python tools/try_workflow.py subtitles --verify trial-subtitles
