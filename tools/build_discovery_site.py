@@ -630,6 +630,44 @@ def library_index(index):
     return {"schema_version": 1, "libraries": records}
 
 
+def source_preview(release, workflows, records):
+    """Keep the opt-in source channel separate from every pinned installer."""
+    tag = release["tag"]
+    asset = release["asset"]
+    if (not re.fullmatch(r"preview-[0-9]{8}\.[0-9]+", tag)
+            or asset != f"adp-{tag}-source.zip"
+            or not re.fullmatch("[a-f0-9]{40}", release["commit"])
+            or not re.fullmatch("[a-f0-9]{64}", release["sha256"])
+            or workflows["tag"] != tag or workflows["channel"] != "source-preview"
+            or workflows["source"] != f"{REPO}/releases/tag/{tag}"):
+        raise ValueError("Inconsistent source preview release")
+    domains = {item["domain"] for item in records}
+    profiles = release["profiles"]
+    routes = workflows["workflows"]
+    if (set(profiles) != domains or len(routes) != len(domains)
+            or {route["domain"] for route in routes} != domains):
+        raise ValueError("Expected one source preview workflow per library")
+    for route in routes:
+        domain = route["domain"]
+        profile = profiles[domain]
+        if (profile["operation"] != route["operation"] or route["operation"] not in route["argv"]
+                or route["cwd"] != f"packages/{domain}"
+                or route["readme"] != f"{REPO}/blob/{tag}/packages/{domain}/README.md"
+                or not profile["requires"].strip() or not profile["not_for"].strip()):
+            raise ValueError(f"Invalid preview command or selection criteria for {domain}")
+    return {
+        "tag": tag,
+        "commit": release["commit"],
+        "source_only": True,
+        "usage": "Install the verified source for the selected domain in a separate environment. "
+                 "The listed package installers predate these commands. Read input requirements before use.",
+        "url": BASE + "insight-workflows.json",
+        "archive_url": f"{REPO}/releases/download/{tag}/{asset}",
+        "archive_sha256": release["sha256"],
+        "profiles": profiles,
+    }
+
+
 def write_home(entries, extras):
     selection = selection_guide.build(entries, OUTPUTS, BASE)
     selection["workflow_index"] = workflow_link()
@@ -880,7 +918,7 @@ def command_index(index):
     return result
 
 
-def write_indexes(index, entries, integrations):
+def write_indexes(index, entries, integrations, preview_link):
     history = json.loads((ROOT / "docs/installer-history.json").read_bytes())
     check_skill.validate_history(history, entries)
     # Only previously generated task data can be included. Hashing the catalog
@@ -897,6 +935,7 @@ def write_indexes(index, entries, integrations):
         "status": index["status"],
         "source_capability_index_url": INDEX,
         "all_libraries_url": BASE + "libraries.json",
+        "source_preview": preview_link,
         "independent_releases": index["independent_releases"],
         "command_check": {
             "url": BASE + "commands.json",
@@ -1170,8 +1209,12 @@ def main():
     commands["bundled_examples"] = bundled_examples(entries, commands, reviews)
     write("commands.json", json_text(commands) + "\n")
     write("workflows.json", json_text(workflow_routes.build(entries, commands)) + "\n")
-    write("libraries.json", json_text(library_index(index)) + "\n")
+    libraries = library_index(index)
     preview = json.loads((ROOT / "docs/insight-workflows.json").read_bytes())
+    release = json.loads((ROOT / "docs/source-preview.json").read_bytes())
+    preview_link = source_preview(release, preview, libraries["libraries"])
+    libraries["source_preview"] = preview_link
+    write("libraries.json", json_text(libraries) + "\n")
     write("insight-workflows.json", json_text(preview) + "\n")
     write_home(entries, index["independent_releases"])
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
@@ -1187,7 +1230,7 @@ def main():
         f"{BASE}discovery/", f"<article><h1>{escape(title)}</h1>{body}</article>", "../",
     ))
     integrations = write_integrations(entries)
-    write_indexes(index, entries, integrations)
+    write_indexes(index, entries, integrations, preview_link)
     write("site.css", STYLE + workflow_examples.STYLE + first_checks.STYLE + observed_checks.STYLE)
     if args.check:
         actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}

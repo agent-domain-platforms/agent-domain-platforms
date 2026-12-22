@@ -1,0 +1,63 @@
+{
+  "tag": "preview-20261222.2",
+  "commit": "7999083c78cc662db9673ed8e69e9d50e109c8df",
+  "asset": "adp-preview-20261222.2-source.zip",
+  "sha256": "9284d55acc0ce8da9727df066d127f4ca1eb99e914866b5717901db0928c3afe",
+  "profiles": {
+    "publishing": {
+      "operation": "preflight-table",
+      "requires": "A catalog-table-a4@1 JSON table or converted four-column CSV, ordered expected row IDs and a positive logical page limit.",
+      "not_for": "EPUB or DOCX import, editing existing PDFs or imposing signatures on press sheets."
+    },
+    "weaving": {
+      "operation": "preview-direct-tie",
+      "requires": "A dense rising-shed direct-tie WIF with four shafts and four treadles.",
+      "not_for": "General tie-ups, sinking shed or editing the resulting drawdown."
+    },
+    "garment": {
+      "operation": "check-projection",
+      "requires": "A committed Sandy project using a single waistToHips distance, its exact SVG export and a measured projection area in mm.",
+      "not_for": "Armstrong drafting, separate front and back hip depths or optical calibration."
+    },
+    "packaging": {
+      "operation": "check-sheet-layout",
+      "requires": "Sheet geometry with rectangular slots, offsets and printable bounds.",
+      "not_for": "Printer calibration, QR validation or imposing a PDF."
+    },
+    "stained-glass": {
+      "operation": "inspect-linework",
+      "requires": "Straight painted paths in a supported PDF, with a page, region and endpoint proximity threshold in mm.",
+      "not_for": "Photo tracing, minimum spacing between closed pieces, mixed-stock nesting or cut planning."
+    },
+    "quilting": {
+      "operation": "check-cut-stock",
+      "requires": "Piece dimensions, seam allowance convention, sheet sizes and available counts.",
+      "not_for": "Mixed-angle packing and reuse of offcuts."
+    },
+    "subtitles": {
+      "operation": "preflight-srt",
+      "requires": "One UTF-8 SRT file and a track identifier.",
+      "not_for": "ASS conversion, timing against audio or automatic edits."
+    },
+    "lighting": {
+      "operation": "audit-patch-identity",
+      "requires": "Two valid patch checks sharing a store, MVR design revision and CSV profile.",
+      "not_for": "Live console access or native Lightwright synchronisation."
+    },
+    "archives": {
+      "operation": "propose-ocr",
+      "requires": "An imported revision, a page register and replacement text bound to scan and text digests.",
+      "not_for": "Automatic OCR or PDF text layer editing."
+    },
+    "genealogy": {
+      "operation": "preflight",
+      "requires": "A prior media baseline, received GEDCOM and the received media directory.",
+      "not_for": "Inferring identity from filenames alone or repairing a tree automatically."
+    },
+    "photo": {
+      "operation": "match-filenames",
+      "requires": "A RAW root, a scope CSV and one or more client selection CSVs with portable ASCII names.",
+      "not_for": "Visual matching or automatic file copying."
+    }
+  }
+}
