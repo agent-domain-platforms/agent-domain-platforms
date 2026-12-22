@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "domain": "photo-handoff",
+  "proposal": "photo-select-handoff",
+  "package": "agent-domain-photo",
+  "version": "0.1.0a1",
+  "status": "alpha",
+  "entrypoint": "adp-photo",
+  "license": "Apache-2.0",
+  "intent": "Reconcile two customer photo selection revisions and copy known additions into a verified local handoff.",
+  "runtime": {
+    "python": ">=3.12",
+    "requires_account": false,
+    "needs_network_after_install": false
+  },
+  "profile": {
+    "id": "selection-csv-raw-handoff-v1",
+    "csv": {
+      "before": [
+        "session_id",
+        "selection_id"
+      ],
+      "after": [
+        "session_id",
+        "selection_id"
+      ],
+      "mapping": [
+        "session_id",
+        "selection_id",
+        "asset_id",
+        "jpeg",
+        "raw"
+      ],
+      "xmp": [
+        "session_id",
+        "asset_id",
+        "xmp"
+      ]
+    },
+    "identity": "Explicit mapping from session and selection ID to an asset ID shared by both lists. Ambiguous matches are held.",
+    "output": "New revision-named folder with manifest.json and copied RAW and XMP files for confirmed additions.",
+    "unsupported": [
+      "gallery or photo editor integration",
+      "inference from filenames, timestamps, or image similarity",
+      "image or sidecar parsing",
+      "RAW conversion",
+      "in-place editing",
+      "merging preexisting handoff directories"
+    ]
+  },
+  "global_flags": {
+    "--workspace": "Dedicated state and handoff directory, required except for capabilities and --version."
+  },
+  "commands": {
+    "capabilities": {
+      "output": [
+        "profile",
+        "commands"
+      ]
+    },
+    "import": {
+      "flags": [
+        "--root",
+        "--before",
+        "--after",
+        "--mapping",
+        "--xmp",
+        "--operation-id"
+      ],
+      "output": [
+        "source",
+        "head",
+        "table_sha256"
+      ]
+    },
+    "propose": {
+      "flags": [
+        "--source",
+        "--operation-id"
+      ],
+      "output": [
+        "candidate",
+        "source",
+        "base",
+        "delta"
+      ]
+    },
+    "validate": {
+      "flags": [
+        "--candidate",
+        "--operation-id"
+      ],
+      "output": [
+        "validation",
+        "candidate",
+        "ready",
+        "requires_unresolved_acknowledgment",
+        "counts"
+      ]
+    },
+    "commit": {
+      "flags": [
+        "--candidate",
+        "--validation",
+        "--operation-id",
+        "--accept-unresolved (optional)"
+      ],
+      "output": [
+        "revision",
+        "candidate",
+        "validation"
+      ]
+    },
+    "export": {
+      "flags": [
+        "--revision",
+        "--operation-id"
+      ],
+      "output": [
+        "revision",
+        "folder",
+        "manifest_sha256",
+        "verified_files"
+      ]
+    },
+    "verify": {
+      "flags": [
+        "--revision",
+        "--folder (optional)"
+      ],
+      "output": [
+        "revision",
+        "folder",
+        "manifest_sha256",
+        "verified_files"
+      ]
+    },
+    "status": {
+      "flags": [
+        "--operation-id (optional)"
+      ],
+      "output": [
+        "source",
+        "head",
+        "operation_id",
+        "receipt"
+      ]
+    }
+  }
+}

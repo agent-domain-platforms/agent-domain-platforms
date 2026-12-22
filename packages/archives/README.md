@@ -1,0 +1,117 @@
+# Agent Domain Archives
+
+Audit a batch of archival scans against a trusted page register, fix explicit
+page assignments and carry forward the evidence that connects each OCR
+transcript to its source image.
+
+## Install
+
+From this package directory, with Python 3.12 or newer:
+
+```powershell
+python -m pip install .
+adp-archives capabilities
+python examples/run_demo.py
+```
+
+The CLI works offline after installation. Every command result is JSON except
+help and version. Successful commands exit 0. Request errors exit 2 and include
+an `error` field. A completed validation can return `valid: false` with findings
+and exit 0. `commit` checks the validation and refuses invalid candidates.
+
+## Batch profile
+
+Use strict comma-delimited CSV with the exact headers below, UTF-8 or UTF-8
+with BOM. Identifiers and filename stems use lowercase ASCII letters, digits,
+hyphens and underscores, begin with a letter or digit, and contain at most 64
+characters. Windows device names are excluded.
+
+| Input | Header | Meaning |
+| --- | --- | --- |
+| `expected.csv` | `page_id,kind` | Operator-trusted physical page register. Row order is page order. |
+| `intake.csv` | `scan_id,page_id,kind,file` | One unique scan ID and file per acquisition. Each page ID and kind is an intake claim. |
+| `scans/` | | Flat image folder whose files match the intake exactly. |
+| `ocr.csv` | `page_id,image_sha256,file` | Optional record of the exact image bytes used to generate each OCR file. One record per page. |
+| `ocr/` | | Flat folder of UTF-8 `.txt` records matching the OCR CSV. |
+
+Kinds are `page`, `blank` and `foldout`. A blank page still has a scan. Supported
+image filename extensions are `.png`, `.tif`, `.tiff`, `.jpg` and `.jpeg`. The
+program treats scan contents as opaque bytes and uses SHA-256 for identity.
+The profile supports at most 10,000 rows per CSV, 64 MiB per file and 512 MiB of
+image and OCR bytes per snapshot. Use one store per batch and a separate output
+directory with an existing parent. Use operator-controlled local paths and keep
+input directories stable while programs read them. Path traversal, symlinks,
+and Windows reparse points are rejected.
+
+## Compose a repair
+
+Run `python examples/make_fixture.py case` to create a new local example case.
+Pass the JSON `revision`, `candidate` and `validation` values into later commands.
+Use a new operation ID for each distinct action.
+
+```text
+adp-archives --store case/state.sqlite import-batch --input case/source --operation-id intake
+adp-archives --store case/state.sqlite audit
+adp-archives --store case/state.sqlite propose --base <revision> --rework case/rework --remove s13-extra --remove s22 --remove s30 --operation-id repair
+adp-archives --store case/state.sqlite validate --candidate <candidate> --operation-id review
+adp-archives --store case/state.sqlite commit --candidate <candidate> --validation <validation> --operation-id approval
+adp-archives --store case/state.sqlite export --revision <committed-revision> --output case/delivery --operation-id delivery
+adp-archives --store case/state.sqlite verify-export --revision <committed-revision> --output case/delivery
+```
+
+The 40 acquisitions include a missing page 12, a repeated page 13, an
+intentional blank at page 5 and a foldout recorded as a regular page at page 30.
+Repair adds page 12, drops the extra acquisition, replaces page 22 and corrects
+the foldout claim using the same image bytes. Page 22 is the only OCR record
+whose bound image bytes differ after repair. Its previous OCR appears in the
+export with its original source hash and `stale` status in `review.json`.
+Send only ordered page IDs from `ocr_rework_page_ids` to an OCR workflow.
+
+A rework directory uses the intake header and a corresponding `scans/`
+folder. Use `--remove` for exact scan IDs and use fresh scan IDs for additions.
+For a removal-only proposal, use a header-only intake CSV with no images.
+The original batch and rework source are read-only. The committed copy is
+ordered by the register. The manifest identifies the approved revision and
+hashes the files. Verification rereads CSVs and media and checks their page
+order, file bindings and content against the stored revision.
+
+## Compose a handoff audit
+
+Use the exported bundle as a new intake for a receiving team or downstream
+agent. Its independent store can audit the OCR bindings without the sender's
+database. Verify against the sender's revision before transfer when available.
+
+```text
+adp-archives --store case/receiver.sqlite import-batch --input case/delivery --operation-id received
+adp-archives --store case/receiver.sqlite audit
+```
+
+If the trusted register is unavailable, omit `expected.csv`. The report
+includes repeated intake claims and requests the evidence needed to establish
+missing pages, assignment and physical order. Such a snapshot cannot be
+committed. Start a new store with the trusted register when it is available.
+
+## Resume a workflow
+
+Use `status` to find the current head and `status --operation-id <id>` to
+retrieve a successful command receipt. An exact successful retry returns the
+same references. Reuse of a successful ID with different payload or file content is
+rejected. Validation findings and rejected commits leave the head intact.
+After head movement, validate and approve a new candidate against the current
+head. Inputs are captured by byte identity. A retry of an import or proposal
+requires the same source and bytes, or you can read its stored receipt.
+Export stages the copy, verifies it and publishes the directory by rename.
+Retry recovers an identical completed copy and checks its contents. An existing
+different or damaged directory returns an error and keeps its files.
+
+## Scope and checks
+
+The profile relies on operator-provided page identity, kind and OCR lineage.
+It cannot infer identity, physical blanks or foldouts visually. OCR generation
+and quality assessment, actual scanner integrations, IIIF, OCR-D, multipage
+image interpretation and changing a register in place are outside this profile.
+
+```powershell
+$env:PYTHONPATH = 'src'
+python -B -m unittest discover -s tests -v
+```

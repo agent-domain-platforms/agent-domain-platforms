@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "domain": "archive-scans",
+  "proposal_id": "archival-scan-rework",
+  "package": "agent-domain-archives",
+  "version": "0.1.0a1",
+  "license": "Apache-2.0",
+  "status": "alpha",
+  "entrypoint": "adp-archives",
+  "intent": "Reconcile a scan intake against an operator-trusted page register, approve explicit scan replacements, and identify OCR tied to obsolete image bytes.",
+  "runtime": {"python": ">=3.12", "requires_account": false, "needs_network_after_install": false},
+  "global_flags": {"--store": "Local SQLite file outside source and output directories. Required before each command except capabilities."},
+  "profile": {
+    "id": "archive-scan-csv-v1",
+    "expected": {"file": "expected.csv", "columns": ["page_id", "kind"], "optional": true, "order": "physical order is CSV row order"},
+    "intake": {"file": "intake.csv", "columns": ["scan_id", "page_id", "kind", "file"], "media_directory": "scans"},
+    "ocr": {"file": "ocr.csv", "columns": ["page_id", "image_sha256", "file"], "media_directory": "ocr", "optional": true},
+    "kinds": ["page", "blank", "foldout"],
+    "image_extensions": ["png", "tif", "tiff", "jpg", "jpeg"],
+    "unsupported": ["OCR generation or accuracy", "image decoding and semantic matching", "multi-image physical pages", "IIIF and OCR-D exchange", "untrusted concurrent changes to local paths"]
+  },
+  "commands": {
+    "capabilities": {"output": ["profile", "commands"]},
+    "import-batch": {"flags": ["--input", "--operation-id"], "output": ["object", "revision", "report"]},
+    "audit": {"flags": ["--revision (optional)"], "output": ["object", "revision", "report"]},
+    "propose": {"flags": ["--base", "--rework", "--remove (repeatable)", "--operation-id"], "output": ["object", "candidate", "base_revision"]},
+    "validate": {"flags": ["--candidate", "--operation-id"], "output": ["candidate", "base_revision", "validation", "valid", "report"]},
+    "commit": {"flags": ["--candidate", "--validation", "--operation-id"], "output": ["object", "revision", "report"]},
+    "export": {"flags": ["--revision", "--output", "--operation-id"], "output": ["revision", "artifact", "verified", "ocr_rework_page_ids"]},
+    "verify-export": {"flags": ["--revision", "--output"], "output": ["revision", "artifact", "verified", "ocr_rework_page_ids"]},
+    "status": {"flags": ["--operation-id (optional)"], "output": ["head", "receipt (when requested)"]}
+  }
+}

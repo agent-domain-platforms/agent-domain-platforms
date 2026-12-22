@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "domain": "genealogy-media",
+  "proposal": "gedcom-media-migration",
+  "package": "agent-domain-genealogy",
+  "version": "0.1.0a1",
+  "license": "Apache-2.0",
+  "status": "alpha",
+  "entrypoint": "adp-genealogy",
+  "intent": "Restore GEDCOM 7 multimedia links after a move using a before-move association and digest baseline.",
+  "runtime": {
+    "python": ">=3.12",
+    "requires_account": false,
+    "needs_network_after_install": false
+  },
+  "profile": {
+    "id": "gedcom7-local-media-v1",
+    "inputs": [
+      "Standalone UTF-8 GEDCOM 7.0 text",
+      "Local media root representing the GEDCOM path base",
+      "Trusted before-move JSON baseline using stable record IDs and unchanged non-media structure"
+    ],
+    "scope": [
+      "Shared OBJE links and local FILE/TRAN slots",
+      "Byte-preserving edits outside approved path payloads",
+      "Relative portable media bundle and detached digest/attachment reread"
+    ],
+    "unsupported": [
+      "Direct GEDZIP import/export",
+      "GEDCOM 5.x",
+      "General syntax/schema validation",
+      "Changed record IDs or non-media structure",
+      "Remote media retrieval",
+      "Absolute or path-escaping local file access",
+      "Genealogy program reimport and media rendering"
+    ]
+  },
+  "commands": {
+    "capabilities": {
+      "output": [
+        "profile",
+        "commands",
+        "workflows"
+      ]
+    },
+    "inspect": {
+      "flags": [
+        "--ged",
+        "--media-root"
+      ],
+      "output": [
+        "files",
+        "counts",
+        "void_links",
+        "dangling_links",
+        "excluded_entries"
+      ]
+    },
+    "baseline": {
+      "flags": [
+        "--ged",
+        "--media-root"
+      ],
+      "output": [
+        "baseline"
+      ]
+    },
+    "import": {
+      "flags": [
+        "--ged",
+        "--media-root",
+        "--store",
+        "--operation-id"
+      ],
+      "output": [
+        "object",
+        "revision",
+        "files"
+      ]
+    },
+    "propose": {
+      "flags": [
+        "--revision",
+        "--baseline",
+        "--select (repeatable, optional)",
+        "--store",
+        "--operation-id"
+      ],
+      "output": [
+        "candidate",
+        "base_revision",
+        "plan",
+        "counts"
+      ]
+    },
+    "validate": {
+      "flags": [
+        "--candidate",
+        "--store",
+        "--operation-id"
+      ],
+      "output": [
+        "validation",
+        "valid",
+        "errors"
+      ]
+    },
+    "commit": {
+      "flags": [
+        "--candidate",
+        "--validation",
+        "--approve",
+        "--store",
+        "--operation-id"
+      ],
+      "output": [
+        "revision",
+        "candidate",
+        "validation"
+      ]
+    },
+    "export": {
+      "flags": [
+        "--revision",
+        "--output",
+        "--store",
+        "--operation-id"
+      ],
+      "output": [
+        "artifact",
+        "output",
+        "media",
+        "verified"
+      ]
+    },
+    "verify": {
+      "flags": [
+        "--artifact",
+        "--folder (optional)",
+        "--store"
+      ],
+      "output": [
+        "valid",
+        "references",
+        "errors"
+      ]
+    },
+    "status": {
+      "flags": [
+        "--ref or --operation-id",
+        "--store"
+      ],
+      "output": [
+        "kind and stored evidence or operation status and result"
+      ]
+    }
+  },
+  "workflows": [
+    [
+      "baseline",
+      "import",
+      "propose",
+      "validate",
+      "commit",
+      "export",
+      "verify"
+    ],
+    [
+      "inspect",
+      "status",
+      "verify"
+    ]
+  ]
+}

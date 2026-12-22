@@ -1,0 +1,112 @@
+# GEDCOM media migration
+
+`agent-domain-genealogy` is an offline tool for moving local media referenced
+by a GEDCOM 7 family tree. Capture the original person, event and file associations
+before a move. Compare them with the moved tree, approve a specific repair plan,
+and reread the exported GEDCOM and its files from disk.
+
+## Install
+
+From this package directory, use Python 3.12 or newer.
+
+```sh
+python -m pip install .
+adp-genealogy capabilities
+```
+
+## Restore known links after a move
+
+Run this from the package directory. The example generator creates a new directory
+with fictional people, generated PNGs, two same-name photos that were interchanged,
+one shared photo, one healthy link and one missing original.
+
+```sh
+python examples/make_demo.py demo
+adp-genealogy baseline --ged demo/before/family.ged --media-root demo/before > demo/baseline.json
+adp-genealogy import --ged demo/after/family.ged --media-root demo/after --store demo/state.sqlite --operation-id import-1
+adp-genealogy propose --revision "$SOURCE_REVISION" --baseline demo/baseline.json --store demo/state.sqlite --operation-id propose-1
+adp-genealogy validate --candidate "$CANDIDATE" --store demo/state.sqlite --operation-id validate-1
+adp-genealogy commit --candidate "$CANDIDATE" --validation "$VALIDATION" --approve "$CANDIDATE" --store demo/state.sqlite --operation-id commit-1
+adp-genealogy export --revision "$COMMITTED_REVISION" --output demo/result --store demo/state.sqlite --operation-id export-1
+adp-genealogy verify --artifact "$ARTIFACT" --store demo/state.sqlite
+```
+
+Pass the JSON `revision` from import as `SOURCE_REVISION`, `candidate` as
+`CANDIDATE`, `validation` as `VALIDATION`, the `revision` from commit as
+`COMMITTED_REVISION`, and `artifact` as `ARTIFACT`. The shell above writes the
+baseline as UTF-8. On Windows use PowerShell 7 or another shell with UTF-8
+redirection. With real data, set each media root to the local base against which
+your tree's relative paths resolve. It may be on a different drive from the GEDCOM.
+
+Review the candidate's `plan` and validation before passing the candidate ID
+to `--approve`. To narrow the repair plan, repeat `--select SLOT` for each
+permitted slot at proposal time. For example, the first file of record
+`@A@` uses `@A@/FILE[1]`. An omitted repair remains unresolved. A missing
+file with a safe relative path can remain unresolved in a valid bundle.
+Validation rejects a plan if it would cause a still-unresolved path to pick up
+another copied file or would leave an unsafe local path in the output.
+
+The example restores the two swapped associations, preserves the healthy
+association, and reports the missing original. The result directory contains
+`tree.ged` and the proven media at their corresponding relative paths.
+It retains the BOM, line endings and the bytes outside the approved path payloads.
+
+## Inspect and check a separately delivered copy
+
+```sh
+adp-genealogy inspect --ged delivery/tree.ged --media-root delivery
+adp-genealogy status --store demo/state.sqlite --ref "$ARTIFACT"
+adp-genealogy verify --artifact "$ARTIFACT" --folder delivery --store demo/state.sqlite
+```
+
+`inspect` reports observed paths, digests and attachment contexts without a
+baseline or state database. `verify` uses the recorded artifact expectations
+and can run after the original inputs have been disconnected. It checks the
+exported GEDCOM, expected media contents, and attachment references parsed from
+the delivered copy. Swapping two media files or references can fail verification
+even if the number of files stays the same.
+
+## Resume an interrupted operation
+
+Commands return one JSON object with `schema_version` and `ok`. Exit code 1
+means a completed validation or verification with findings. Exit code 2
+indicates a rejected request or execution error. Operation status is available
+with `status --operation-id ID --store FILE`. A pending operation uses the
+same ID and same request when retried, and a completed operation returns its
+stored result. Use `verify` to check the current files after a completed export.
+
+Inventory or GEDCOM changes invalidate a working source revision. Import again
+with a fresh operation ID, then create and validate a new candidate. Candidate
+validation and approval bind to the exact revisions. Export stages and rereads
+the bundle before moving it to the requested output location. A retry can
+adopt an existing bundle that matches all committed expectations. A different
+existing destination is rejected without replacing its contents.
+A forced termination before the move can leave an unused staging directory.
+
+## Scope and limits
+
+- Standalone UTF-8 GEDCOM 7.0 text. The migration profile covers standard
+  `OBJE` links, their `FILE` entries, and `FILE.TRAN` variants.
+  References retain their containing record type, tag path and line position.
+  Extension-defined media, GEDCOM 5.x, direct GEDZIP processing and full
+  GEDCOM schema validation are outside the profile.
+- A trusted baseline records the exact attachment structure and media digests
+  from before the move. Changes to non-media records or IDs require a new
+  workflow. A digest match to the original path takes precedence among
+  byte-identical candidates. Otherwise a unique digest match is needed.
+  The tool never infers identity from file names or image content.
+- Local input paths must map to portable relative filenames. Absolute paths,
+  traversal, symlinks and filesystem reparse points are excluded from
+  local reads. Remote HTTP, HTTPS and FTP references are preserved and
+  reported without retrieval. An unsupported local payload can be replaced
+  only when the baseline supports a safe local repair.
+- Use a local workspace you control while the tool runs. Keep the baseline
+  and SQLite database private. They include paths, record identifiers and
+  file digests. GEDCOM and media compatibility with particular genealogy
+  programs, rendering, and privacy redaction require separate evaluation.
+
+Run the test suite from the package directory after installation.
+
+```sh
+python -m unittest discover -s tests -v
+```
