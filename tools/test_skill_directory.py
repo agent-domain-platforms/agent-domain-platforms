@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import unittest
 
+import build_organization_site as organization
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,6 +45,42 @@ class SkillDirectory(unittest.TestCase):
                            + r"/blob/[0-9a-f]{40}/skills/\1/SKILL\.md\) `"
                            + re.escape(release["version"]) + r"`")
                 self.assertEqual(sum(bool(re.search(pattern, line)) for line in rows), 1)
+
+    def test_organization_discovery_matches_both_release_channels(self):
+        files = organization.build_files()
+        catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
+        extra = organization.independent_guides(catalog["independent_releases"])
+        tasks = catalog["tasks"]
+        index = json.loads(files[organization.DISCOVERY + "/index.json"])["skills"]
+        names = {s["name"]: s for s in index}
+        self.assertEqual(len(index), len(tasks) + len(extra))
+        self.assertEqual(len(index), len(names))
+        profile = organization.profile({t["domain"]: t for t in tasks}, extra)
+        for item in tasks + extra:
+            name = item["optional_agent_skill"]["name"]
+            path = organization.DISCOVERY + "/" + name + "/SKILL.md"
+            with self.subTest(skill=name):
+                skill = names[name]
+                self.assertEqual(skill["url"], organization.ROOT + path)
+                self.assertEqual(skill["digest"], "sha256:" + hashlib.sha256(files[path]).hexdigest())
+                self.assertIn(path.encode(), files["index.html"])
+                if item in extra:
+                    for body in (profile, files["llms.txt"]):
+                        self.assertIn(item["release_url"].encode(), body)
+                        self.assertIn(skill["url"].encode(), body)
+                    self.assertIn(item["wheel"]["sha256"].encode(), files[path])
+                    self.assertIn(item["released_capability_url"].encode(), files[path])
+
+    def test_independent_guide_disallows_missing_domains_and_wrong_wheels(self):
+        releases = json.loads((ROOT / "site/catalog.json").read_bytes())["independent_releases"]
+        for broken in (releases[:-1], releases + releases[:1]):
+            with self.assertRaises(ValueError):
+                organization.independent_guides(broken)
+        guides = organization.independent_guides(releases)
+        for key, value in (("guide_digest", "a" * 64), ("wheel", guides[1]["wheel"]),
+                           ("released_capability_url", guides[1]["released_capability_url"])):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                organization.skill_files([{**guides[0], key: value}])
 
     def test_entry_links_resolve_in_a_checkout(self):
         for file in ("skills/README.md", "docs/verification-alpha4.md",

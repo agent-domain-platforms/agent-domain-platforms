@@ -30,6 +30,39 @@ DOMAINS = (
 )
 
 
+# Separate repositories publish these guides against their own tagged wheels.
+# Keep their pins independent of the Alpha 10 task profiles.
+INDEPENDENT = {
+    "archives": ("archive-scans", "Archival scans", "check-scan-sequence",
+                 "12ada1bb5ac94cebbfd151c3840346f9b11c968fb2ce64efc105c7fb1e998324"),
+    "genealogy": ("genealogy-media", "GEDCOM media", "reconcile-gedcom-media",
+                  "753f7976cf757dae29ae83cd5387396ea80cb7579117a1504a75207cc1f85348"),
+    "photo": ("photo-handoff", "Photo handoff", "verify-photo-handoff",
+              "1fc6027fe4c66abbb6e711a9ee4e8f4fcedd77b0452039993e9d58b21d6fe34a"),
+}
+
+
+def independent_guides(releases):
+    """Cross-check the reviewed independent guides without a network or Git checkout."""
+    by_domain = {row["domain"]: row for row in releases}
+    if len(releases) != len(by_domain) or set(by_domain) != set(INDEPENDENT):
+        raise ValueError("Review independent library coverage")
+    guides = []
+    for domain, (repo, title, name, digest) in INDEPENDENT.items():
+        item = by_domain[domain]
+        wheels = [a for a in item["release_assets"] if a["filename"].endswith(".whl")]
+        url = SOURCE + repo
+        if (item["repository"] != url or item["library_id"] != repo or len(wheels) != 1
+                or item["tag"] != "v" + item["version"]
+                or item["release_url"] != f"{url}/releases/tag/{item['tag']}"
+                or item["capability_argv"] != [item["cli"], "capabilities"]):
+            raise ValueError(f"Review independent source and release for {domain}")
+        guides.append({**item, "title": title, "guide_digest": digest, "wheel": wheels[0],
+                       "optional_agent_skill": {"name": name},
+                       "skill_url": f"{ROOT}{DISCOVERY}/{name}/SKILL.md"})
+    return guides
+
+
 def skill_files(tasks):
     """Produce the single-file profile of the Agent Skills Discovery draft."""
     files, skills = {}, []
@@ -46,6 +79,13 @@ def skill_files(tasks):
                           content.decode("utf-8"))
         if not header or header[1] != name or not 1 <= len(header[2].strip()) <= 1024:
             raise ValueError(f"Unexpected skill header for {name}")
+        if "guide_digest" in item:
+            wheel = item["wheel"]
+            bindings = (wheel["url"], wheel["sha256"], item["checksums_url"],
+                        item["released_capability_url"], " ".join(item["capability_argv"]))
+            if (hashlib.sha256(content).hexdigest() != item["guide_digest"]
+                    or not all(value.encode() in content for value in bindings)):
+                raise ValueError(f"Independent guide or installer changed for {name}")
         target = f"{DISCOVERY}/{name}/SKILL.md"
         if target in files:
             raise ValueError(f"Duplicate skill {name}")
@@ -75,7 +115,7 @@ def package_source(item, domain, repo):
     return expected
 
 
-def profile(tasks):
+def profile(tasks, independent):
     """Render the GitHub organization profile from the same catalog as the site."""
     tags = {item["first_check"]["release_tag"] for item in tasks.values()}
     if len(tags) != 1:
@@ -88,11 +128,11 @@ def profile(tasks):
     output = [
         "# Agent Domain Platforms",
         "",
-        "Eight open-source libraries for editing and checking files. Start with a result, "
+        "Eleven open-source libraries for editing and checking files. Start with a result, "
         "compare your input with the supported profile, then choose the CLI or its optional agent guide.",
         "",
         f"[Task guides]({PORTAL}) · [한국어 실행 가이드]({PORTAL}ko/) · "
-        f"[Task catalog]({PORTAL}catalog.json) · [Eight agent skills]({ROOT}{DISCOVERY}/index.json)",
+        f"[Task catalog]({PORTAL}catalog.json) · [Eleven agent skills]({ROOT}{DISCOVERY}/index.json)",
         "",
         "## What can I check?",
         "",
@@ -116,6 +156,9 @@ def profile(tasks):
         samples = f"{SOURCE}{ORG}/tree/{revision}/examples/verified/{domain}/sample"
         output.append(f"| [{title}]({url}) | [{card['question']}]({item['url']}#example) "
                       f"| {card['before']}. {card['after']}. [Files]({samples}) |")
+    for item in independent:
+        output.append(f"| [{item['title']}]({item['repository']}) | [{item['intent']}]({item['skill_url']}) "
+                      f"| {item['example']} [Release {item['version']}]({item['release_url']}) |")
     receipt = tasks["subtitles"]["worked_example"]["local_source"]
     available = {d for d, v in tasks.items() if v["worked_example"]["local_source"]}
     if available != {"weaving", "quilting", "subtitles", "lighting"}:
@@ -147,20 +190,26 @@ def profile(tasks):
 
 
 def build_files():
-    tasks = json.loads((OUTPUT.parent / "site/catalog.json").read_text(encoding="utf-8"))["tasks"]
+    catalog = json.loads((OUTPUT.parent / "site/catalog.json").read_bytes())
+    tasks = catalog["tasks"]
+    independent = independent_guides(catalog["independent_releases"])
     domains = {t["domain"]: t for t in tasks}
     if len(tasks) != len(DOMAINS) or set(domains) != {row[0] for row in DOMAINS}:
         raise ValueError("The task portal and organization domain list must agree")
-    guides = skill_files(tasks)
+    guides = skill_files(tasks + independent)
     index_url = f"{ROOT}{DISCOVERY}/index.json"
     lines = [
         "# Agent Domain Platforms", "",
-        "> Eight experimental command-line libraries for local file workflows.", "",
+        "> Eleven experimental command-line libraries for local file workflows.", "",
         f"- [Agent Skills Discovery index]({index_url})",
-        f"- [Compare input profiles, limits and checked examples]({PORTAL}selection.json)",
+        f"- [All eleven packages and their release assets]({PORTAL}libraries.json)",
+        f"- [Compare the eight bundle profiles, limits and checked examples]({PORTAL}selection.json)",
         f"- [CLI versions, supported inputs, commands and checked examples]({PORTAL}catalog.json)",
         f"- [Task guides and existing-tool examples]({PORTAL}llms.txt)", "",
-        "## Check your inputs", "",
+        "## Independent releases", "",
+        *(f"- [{row['title']}]({row['skill_url']}) · [{row['name']} {row['version']}]({row['release_url']}) "
+          f"· `{json.dumps(row['capability_argv'])}` · {row['intent']} {row['limit']}" for row in independent),
+        "", "## Check your inputs for the eight bundled libraries", "",
         *first_checks.index_lines(tasks), "",
     ]
     entries = "\n".join(
@@ -172,13 +221,23 @@ def build_files():
     </li>"""
         for domain, repo, title, description in DOMAINS
     )
+    entries += "".join(
+        f"""
+    <li>
+      <h2>{escape(row['title'])}</h2>
+      <p>{escape(row['intent'])} {escape(row['limit'])}</p>
+      <p>{escape(row['example'])}</p>
+      <p><a href="{row['release_url']}">Release {escape(row['version'])}</a> · <a href="{row['repository']}">Source</a> · <a href="{row['skill_url']}">Skill guide</a></p>
+    </li>"""
+        for row in independent
+    )
     html = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agent Domain Platforms | Organization</title>
-  <meta name="description" content="Source code and task guides for eight open-source domain libraries.">
+  <meta name="description" content="Source code and task guides for eleven open-source domain libraries.">
   <link rel="canonical" href="{ROOT}">
   <link rel="alternate" type="application/json" href="{index_url}" title="Agent Skills Discovery">
   <style>
@@ -196,9 +255,9 @@ def build_files():
 <body>
 <main>
   <h1>Agent Domain Platforms</h1>
-  <p>Eight open-source libraries for agents that edit, validate, and export files in specific domains.</p>
+  <p>Eleven open-source libraries for agents that edit, validate, and export files in specific domains.</p>
   <p>Each experimental alpha has a checked example with synthetic inputs. See the result, check the input limits and review the commands before installing.</p>
-  <p><a href="{index_url}">Skill index (JSON)</a> · <a href="{PORTAL}selection.json">Compare profiles (JSON)</a> · <a href="{PORTAL}catalog.json">Task catalog (JSON)</a> · <a href="/llms.txt">Agent reading list</a></p>
+  <p><a href="{index_url}">Skill index (JSON)</a> · <a href="{PORTAL}libraries.json">All 11 packages (JSON)</a> · <a href="{PORTAL}selection.json">Compare 8 bundle profiles (JSON)</a> · <a href="{PORTAL}catalog.json">Task catalog (JSON)</a> · <a href="/llms.txt">Agent reading list</a></p>
   <ul>
 {entries}
   </ul>
@@ -230,8 +289,9 @@ def main():
     parser.add_argument("--profile", action="store_true", help="Print the GitHub organization README as UTF-8.")
     args = parser.parse_args()
     expected = build_files()
-    tasks = json.loads((OUTPUT.parent / "site/catalog.json").read_text(encoding="utf-8"))["tasks"]
-    rendered = profile({item["domain"]: item for item in tasks})
+    catalog = json.loads((OUTPUT.parent / "site/catalog.json").read_bytes())
+    rendered = profile({item["domain"]: item for item in catalog["tasks"]},
+                       independent_guides(catalog["independent_releases"]))
     if args.profile:
         sys.stdout.buffer.write(rendered)
         return

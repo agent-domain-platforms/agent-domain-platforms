@@ -1,13 +1,20 @@
 # Agent Domain Platforms
 
-> Eight experimental command-line libraries for local file workflows.
+> Eleven experimental command-line libraries for local file workflows.
 
 - [Agent Skills Discovery index](https://agent-domain-platforms.github.io/.well-known/agent-skills/index.json)
-- [Compare input profiles, limits and checked examples](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json)
+- [All eleven packages and their release assets](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json)
+- [Compare the eight bundle profiles, limits and checked examples](https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json)
 - [CLI versions, supported inputs, commands and checked examples](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json)
 - [Task guides and existing-tool examples](https://agent-domain-platforms.github.io/agent-domain-platforms/llms.txt)
 
-## Check your inputs
+## Independent releases
+
+- [Archival scans](https://agent-domain-platforms.github.io/.well-known/agent-skills/check-scan-sequence/SKILL.md) · [agent-domain-archives 0.1.0a1](https://github.com/agent-domain-platforms/archive-scans/releases/tag/v0.1.0a1) · `["adp-archives", "capabilities"]` · Reconcile a scan intake against an operator-trusted page register, approve explicit scan replacements, and identify OCR tied to obsolete image bytes. The page register must be trusted. This tool does not generate OCR or measure recognition accuracy.
+- [GEDCOM media](https://agent-domain-platforms.github.io/.well-known/agent-skills/reconcile-gedcom-media/SKILL.md) · [agent-domain-genealogy 0.1.0a1](https://github.com/agent-domain-platforms/genealogy-media/releases/tag/v0.1.0a1) · `["adp-genealogy", "capabilities"]` · Restore GEDCOM 7 multimedia links after a move using a before-move association and digest baseline. Standalone GEDCOM 7 only. No direct GEDZIP migration or verified imports into third-party genealogy apps.
+- [Photo handoff](https://agent-domain-platforms.github.io/.well-known/agent-skills/verify-photo-handoff/SKILL.md) · [agent-domain-photo 0.1.0a1](https://github.com/agent-domain-platforms/photo-handoff/releases/tag/v0.1.0a1) · `["adp-photo", "capabilities"]` · Reconcile two customer photo selection revisions and copy known additions into a verified local handoff. Treats camera files as opaque bytes. No Lightroom catalog changes or automatic matching by visual resemblance.
+
+## Check your inputs for the eight bundled libraries
 
 Open a task to review supported inputs, working directory and side effects. The package link gives installation instructions. Before using your files, check the installed CLI with the listed argument array. Stop if the JSON pointer is missing or its value differs from the package version.
 

@@ -56,6 +56,27 @@
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/mvr-dmx-patch/SKILL.md",
       "digest": "sha256:21fc458363660cabc7df8b6392bd41b19d4490c22ed4fc27f985dd0646141895"
+    },
+    {
+      "name": "check-scan-sequence",
+      "description": "Check an archival scan batch against a trusted page list for missing, duplicate, mislabeled, or out-of-order pages. Use when asked to verify a scan sequence, approve identified rescans, or list existing OCR affected by image replacement.",
+      "type": "skill-md",
+      "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/check-scan-sequence/SKILL.md",
+      "digest": "sha256:12ada1bb5ac94cebbfd151c3840346f9b11c968fb2ce64efc105c7fb1e998324"
+    },
+    {
+      "name": "reconcile-gedcom-media",
+      "description": "Check missing photos or swapped same-filename media after moving a GEDCOM 7 family tree. Compare person and event links, relative paths, and file digests against a trusted before-move baseline, then verify an approved repair in a new copy.",
+      "type": "skill-md",
+      "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/reconcile-gedcom-media/SKILL.md",
+      "digest": "sha256:753f7976cf757dae29ae83cd5387396ea80cb7579117a1504a75207cc1f85348"
+    },
+    {
+      "name": "verify-photo-handoff",
+      "description": "Reconcile two customer photo selections against a JPEG-to-RAW map and verify a RAW and XMP handoff. Use when camera file numbers repeat, a client adds or withdraws selections, or a local delivery must be checked or safely retried.",
+      "type": "skill-md",
+      "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/verify-photo-handoff/SKILL.md",
+      "digest": "sha256:1fc6027fe4c66abbb6e711a9ee4e8f4fcedd77b0452039993e9d58b21d6fe34a"
     }
   ]
 }

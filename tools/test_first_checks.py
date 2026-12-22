@@ -143,6 +143,14 @@ class FirstChecks(unittest.TestCase):
                 page = (ROOT / "site/tasks" / domain / "index.html").read_text(encoding="utf-8")
                 self.assertIn(ref["sha256"], page)
                 self.assertIn(ref["source"], page)
+        for item in organization.independent_guides(catalog["independent_releases"]):
+            name = item["optional_agent_skill"]["name"]
+            with self.subTest(domain=item["domain"]):
+                source = (ROOT / "skills" / name / "SKILL.md").read_bytes().replace(b"\r\n", b"\n")
+                self.assertEqual(check_skill.compare(io.BytesIO(source), item["guide_digest"]), "match")
+                self.assertEqual(served.pop(name), "sha256:" + item["guide_digest"])
+                self.assertIn(item["wheel"]["sha256"].encode(), source)
+                self.assertIn(item["released_capability_url"].encode(), source)
         self.assertFalse(served)
 
     def test_skill_checker_reports_only_reference_data(self):
