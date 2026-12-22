@@ -54,3 +54,21 @@ def test_documented_stdin_examples_are_executable(monkeypatch, capsys):
         result = json.loads(capsys.readouterr().out)
         assert result["trim_target"] == {"width": 42, "height": 50}
         assert result["blocks"][0]["shortfall"] == {"width": 0, "height": 1}
+
+
+@pytest.mark.parametrize(("patch", "path", "message"), [
+    ({"target": {"basis": "finished", "width": 96, "height": 96}},
+     "/target", "explicit per-edge seam_allowance"),
+    ({"target": {"basis": "trim", "width": 100, "height": 100, "seam_allowance": 0}},
+     "/target", "Omit seam_allowance"),
+    ({"blocks": [{"id": "a", "width": 100}]},
+     "/blocks/0", "both width and height"),
+])
+def test_cli_explains_how_to_correct_ambiguous_measurements(patch, path, message, monkeypatch, capsys):
+    sample = json.loads(FIXTURE.read_bytes())
+    monkeypatch.setattr("sys.stdin", StringIO(json.dumps(sample | patch)))
+    assert main(["check-trim", "-"]) == 2
+    error = json.loads(capsys.readouterr().out)["error"]
+    assert error["code"] == "invalid_input"
+    assert error["path"] == path
+    assert message in error["detail"]

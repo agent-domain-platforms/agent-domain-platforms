@@ -4,6 +4,8 @@ Open-source libraries for quilt pattern audits, multilingual subtitle retiming, 
 
 [Find all 11 libraries by input and task](site/libraries.json) · [Download the JSON index](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json)
 
+[Source preview with eleven input and recovery improvements](docs/validation-preview.md). The tagged installers below retain their published behavior.
+
 Three tools ship separately. Each entry in the index has its own version, input requirements, limitations, installation command and CLI contract.
 
 | Task | What the tool checks | Release |

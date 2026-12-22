@@ -269,7 +269,7 @@ class Engine:
             shape(request, ("operation_id", "profile", "data"))
             data = request["data"]
         check_table(data)
-        pdf, diagnostics, metrics = self.check_table_layout(data)
+        pdf, diagnostics, metrics = self.check_table_layout(data, initializing=True)
         if diagnostics or pdf is None:
             raise DomainError("INITIAL_VALIDATION_FAILED", "Initial table did not validate.", diagnostics=diagnostics)
         registry = {"hashes": {}, "approved": {}}
@@ -511,9 +511,20 @@ class Engine:
         with tempfile.TemporaryDirectory(prefix="render-", dir=self.workspace) as directory:
             return render(data, available, Path(directory) / "job", slot_assignments=mapping)
 
-    def check_table_layout(self, data):
+    def check_table_layout(self, data, *, initializing=False):
         with tempfile.TemporaryDirectory(prefix="render-", dir=self.workspace) as directory:
-            return render_table(data, Path(directory) / "job")
+            pdf, diagnostics, metrics = render_table(data, Path(directory) / "job")
+        overflow_action = ("use_an_approved_fitting_value_and_retry_init_with_new_operation_id" if initializing
+                           else "use_an_approved_fitting_value_and_validate_new_candidate")
+        row_indices = {row["id"]: index for index, row in enumerate(data["rows"])}
+        for diagnostic in diagnostics:
+            if diagnostic["code"] == "TABLE_TEXT_OVERFLOW":
+                index = row_indices[diagnostic["row_id"]]
+                field = diagnostic["field"]
+                diagnostic["path"] = f"/data/rows/{index}/{field}"
+                diagnostic["next_action"] = ("choose_a_layout_that_fits_the_original_row_id" if field == "id"
+                                             else overflow_action)
+        return pdf, diagnostics, metrics
 
     def validate(self, request):
         shape(request, ("operation_id", "candidate_id"))

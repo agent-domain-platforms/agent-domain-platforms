@@ -60,6 +60,41 @@ def validate(cli, candidate, operation_id):
     return cli("validate", "--candidate", candidate, "--operation-id", operation_id)["validation"]
 
 
+def test_import_patch_explains_exact_profile_mismatch_without_applying_it(cli, tmp_path):
+    design = cli("import-mvr", "--file", EXAMPLES / "design.mvr", "--operation-id", "design")["revision"]
+    field = EXAMPLES / "field-ok.csv"
+    patch = cli("import-patch", "--file", field, "--operation-id", "field")["revision"]
+    candidate = propose(cli, design, patch, "propose", "--mapping", EXAMPLES / "mapping.json")
+    validation = cli("validate", "--candidate", candidate, "--operation-id", "validate")["validation"]
+    rev = cli("commit", "--candidate", candidate, "--validation", validation, "--operation-id", "commit")["revision"]
+    artifact = cli("export-csv", "--revision", rev, "--operation-id", "export")["artifact"]
+    handoff = tmp_path / "handoff.csv"
+    cli("write-artifact", "--artifact", artifact, "--output", handoff)
+    original = handoff.read_bytes()
+
+    native = EXAMPLES / "patch2pdf-ok.csv"
+    wrong = ("import-patch", "--file", native, "--operation-id", "wrong")
+    rejected = cli(*wrong, code=2)
+    assert not rejected["ok"] and not rejected["replayed"]
+    assert "--profile ma3-patch2pdf-v1" in rejected["error"]
+    assert "FID-to-UUID" in rejected["error"] and "--with-gdtf" in rejected["error"]
+    assert cli(*wrong, code=2) == {**rejected, "replayed": True}
+    reverse = cli("import-patch", "--file", field, "--profile", "ma3-patch2pdf-v1",
+                  "--operation-id", "reverse", code=2)
+    assert "--profile field-v1" in reverse["error"]
+
+    unsupported = tmp_path / "unsupported.csv"
+    unsupported.write_bytes(native.read_bytes().replace(b"isMultipatch", b"multipatch", 1))
+    other = cli("import-patch", "--file", unsupported, "--operation-id", "unknown", code=2)
+    assert other["error"].startswith("CSV header must be ")
+    assert "--profile" not in other["error"]
+    accepted = cli("import-patch", "--file", native, "--profile", "ma3-patch2pdf-v1",
+                   "--operation-id", "corrected")
+    assert accepted["revision"] != patch
+    assert cli("status")["head"] == rev and handoff.read_bytes() == original
+    assert cli("verify-csv", "--revision", rev, "--file", handoff)["rows"] == 3
+
+
 def test_suggest_free_slots_is_read_only_and_preserves_handoff(cli, tmp_path):
     path = tmp_path / "store.sqlite"
     with open_store(path, create=True) as store:

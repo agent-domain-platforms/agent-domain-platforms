@@ -75,6 +75,14 @@ ordered by the register. The manifest identifies the approved revision and
 hashes the files. Verification rereads CSVs and media and checks their page
 order, file bindings and content against the stored revision.
 
+Run `adp-archives --store case/state.sqlite audit --check-image-reuse` to
+review identical image bytes assigned to different page IDs. Each group names
+the claimed pages, scans and files. The check suppresses a group only when
+every scan and the trusted register agree that its page is blank. Matches are
+leads for manual review because distinct pages can legitimately share an image.
+The query is read-only and leaves approval and export evidence unchanged. It
+does not detect images that differ after re-encoding or rescanning.
+
 ## Compose a handoff audit
 
 Use the exported bundle as a new intake for a receiving team or downstream

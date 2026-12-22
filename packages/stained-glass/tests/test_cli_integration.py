@@ -847,6 +847,32 @@ class CLIWorkflowTests(unittest.TestCase):
         self.assertEqual(self.cli("status", "--operation-id", "original")["result"]["receipt"], original_output)
         self.assertEqual(path.read_bytes(), original_bytes)
 
+    def test_move_and_range_keep_outer_edge_distinct_from_nearby_seam(self):
+        original = self.expected(seam=5e-9)
+        source = self.directory / "narrow-model.json"
+        source.write_text(json.dumps(original), encoding="utf-8")
+        base = self.cli("init", "--model", source, "--operation-id", "init")["result"]["revision"]
+        database = self.store / "state.sqlite3"
+        initial_bytes = database.read_bytes()
+        caps = {"amber": 3000, "blue": 3000}
+        report = self.seam_range(base, caps, 50)
+        self.assertEqual(report["suggestion"], {
+            "x_mm": 50, "material_areas_mm2": caps,
+        })
+        self.assertEqual(database.read_bytes(), initial_bytes)
+
+        candidate = self.move(base, 50, operation_id="move-inward")
+        self.assert_model(candidate, self.expected(seam=50))
+        self.assertEqual(self.move(base, 50, operation_id="move-inward"), candidate)
+        validation = self.validate(candidate, caps)
+        self.assertTrue(validation["valid"])
+        self.assertEqual(validation["metrics"]["material_areas_mm2"], caps)
+
+        self.cli("move-seam", "--base", base, "--seam", "seam-1", "--x", 0,
+                 "--operation-id", "move-outside", error="EDIT_REJECTED")
+        self.assertEqual(self.head(), base)
+        self.assert_model(base, original)
+
     def test_seam_range_handles_exact_fractional_bounds_and_non_actionable_ranges(self):
         base = self.initialize()
         singleton = self.seam_range(base, {"amber": 4200, "blue": 1800})

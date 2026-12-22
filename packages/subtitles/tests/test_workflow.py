@@ -346,6 +346,28 @@ def test_reject_invalid_srt_without_initializing_source(cli, tmp_path):
 
 
 @pytest.mark.parametrize("language", ["ko", "en"])
+def test_wrong_srt_encoding_identifies_track_and_preserves_existing_revision(cli, tmp_path, language):
+    revision = _decide_and_commit(cli)
+    state = tmp_path / "review.db"
+    before = state.read_bytes()
+    original = (EXAMPLES / f"{language}.srt").read_bytes()
+    track = tmp_path / "input.srt"
+    invalid = original.decode("utf-8").encode("utf-16")
+    track.write_bytes(invalid)
+    inputs = {language: track}
+    details = propose(cli, "retry-encoding", "--base-revision", revision,
+                      error="INVALID_INPUT", **inputs)
+    assert details == {"track": language, "byte_offset": 0}
+    assert track.read_bytes() == invalid and state.read_bytes() == before
+    assert cli("status")["current_revision"] == revision
+
+    track.write_bytes(b"\xef\xbb\xbf" + original)
+    corrected = propose(cli, "retry-encoding", "--base-revision", revision, **inputs)
+    assert corrected == propose(cli, "retry-encoding", "--base-revision", revision, **inputs)
+    assert cli("status")["current_revision"] == revision
+
+
+@pytest.mark.parametrize("language", ["ko", "en"])
 @pytest.mark.parametrize("newline", ["\n", "\r\n"], ids=["LF", "CRLF"])
 def test_missing_blank_line_rejects_without_changing_previous_revision(cli, tmp_path, language, newline):
     cuts = tmp_path / "cuts.json"

@@ -22,7 +22,11 @@
   "commands": {
     "capabilities": {"output": ["profile", "commands"]},
     "import-batch": {"flags": ["--input", "--operation-id"], "output": ["object", "revision", "report"]},
-    "audit": {"flags": ["--revision (optional)"], "output": ["object", "revision", "report"]},
+    "audit": {
+      "flags": ["--revision (optional)", "--check-image-reuse (optional)"],
+      "output": ["object", "revision", "report", "image_reuse_review (with --check-image-reuse)"],
+      "image_reuse_review": "Advisory exact-byte matches across distinct page IDs, omitting groups where every scan agrees with the trusted register that the page is blank."
+    },
     "propose": {"flags": ["--base", "--rework", "--remove (repeatable)", "--operation-id"], "output": ["object", "candidate", "base_revision"]},
     "validate": {"flags": ["--candidate", "--operation-id"], "output": ["candidate", "base_revision", "validation", "valid", "report"]},
     "commit": {"flags": ["--candidate", "--validation", "--operation-id"], "output": ["object", "revision", "report"]},

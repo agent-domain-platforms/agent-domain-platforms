@@ -214,8 +214,14 @@ def _integer(value: str, section: str, key: str, low: int = 1, high: int = 400) 
 
 def _dense_assignments(fields, section: str, count: int, upper: int, single: bool) -> tuple:
     values = fields.get(section, {})
-    if set(values) != {str(index) for index in range(1, count + 1)}:
-        raise Rejected('UNSUPPORTED_SPARSE_OR_EXTRA', kind='unsupported', section=section)
+    expected = {str(index) for index in range(1, count + 1)}
+    if values.keys() != expected:
+        raise Rejected(
+            'UNSUPPORTED_SPARSE_OR_EXTRA', kind='unsupported', section=section,
+            expected_index_count=count,
+            missing_indices=sorted(int(index) for index in expected - values.keys()),
+            unexpected_key_count=len(values.keys() - expected),
+        )
     assignments = []
     for index in range(1, count + 1):
         parts = values[str(index)].split(',')

@@ -28,7 +28,9 @@ Use a distinct session ID for each camera or other namespace in which
 selection IDs can repeat. Assign the same asset ID and JPEG/RAW paths to old
 and new aliases of the same image within that session. Source paths use
 forward slashes and are relative to the source root. The profile supports
-portable ASCII identifiers and path components. The allowed JPEG suffixes
+portable ASCII identifiers and path components. Sessions with additions in
+the same handoff need IDs that differ beyond capitalization, because each
+gets its own folder. The allowed JPEG suffixes
 are `.jpg` and `.jpeg`. RAW suffixes are `.arw`, `.cr2`, `.cr3`, `.dng`,
 `.nef`, `.raf` and `.rw2`. A mapped file that is missing is reported for
 review. The tool treats file payloads as opaque bytes and does not validate

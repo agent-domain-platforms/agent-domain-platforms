@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -44,6 +44,26 @@ test('one Sandy candidate applies both measurements, with atomic rejection and r
   const domain = ({ operations, ...data }) => data;
 
   try {
+    const stock = read(fixture);
+    const { waistToHips, ...withoutHipDepth } = stock.measurements;
+    const frontAndBack = { waistToHipsFront: 190, waistToHipsBack: 230 };
+    const required = ['waist', 'hips', 'waistToFloor', 'waistToHips'];
+    const initDetails = (name, measurements) => {
+      const input = write(`${name}.json`, { ...stock, measurements });
+      const rejected = call('init', { input, 'operation-id': name }, 'INVALID_INPUT');
+      assert.equal(existsSync(state), false, 'Invalid measurement input must not create state');
+      return rejected.error.details;
+    };
+    assert.deepEqual(initDetails('front-back-without-scalar', { ...withoutHipDepth, ...frontAndBack }), {
+      field: 'measurements', required, missing_required_fields: ['waistToHips'],
+      unexpected_fields: ['waistToHipsBack', 'waistToHipsFront'],
+    });
+    assert.deepEqual(initDetails('front-back-as-object', {
+      ...withoutHipDepth, waistToHips: { front: 190, back: 230 },
+    }), { field: 'waistToHips', min: 100, max: 400, expected_type: 'number', received_type: 'object' });
+    assert.deepEqual(initDetails('measurements-array', [waistToHips]), {
+      field: 'measurements', required, expected_type: 'object', received_type: 'array',
+    });
     const head = ok('init', { input: fixture, 'operation-id': 'init' });
     const original = join(work, 'original');
     const originalArgs = { revision: head.revision_id, out: original, 'operation-id': 'export-original' };
@@ -61,7 +81,7 @@ test('one Sandy candidate applies both measurements, with atomic rejection and r
     const good = request(input, 'pair');
     const bad = request(badInput, 'pair-invalid');
     const rejected = call('edit-measurements', bad, 'INVALID_INPUT');
-    assert.equal(rejected.error.details.field, 'waistToFloor');
+    assert.deepEqual(rejected.error.details, { field: 'waistToFloor', min: 900, max: 1200 });
     const rejectedState = read(state);
     assert.deepEqual(domain(rejectedState), domain(first), 'Invalid pair must never leave a partial edit');
     assert.equal(Object.keys(rejectedState.operations).length, Object.keys(first.operations).length + 1);
@@ -90,13 +110,22 @@ test('one Sandy candidate applies both measurements, with atomic rejection and r
     call('edit-measurements', request(badInput, 'pair'), 'OPERATION_ID_CONFLICT');
     assert.equal(sha256(state), acceptedHash);
 
-    for (const [label, body] of [
-      ['missing', { measurements: { waist: 800 } }],
-      ['text', pair(800, '1160')],
-      ['extra', { measurements: { ...pair(800, 1160).measurements, hips: 990 } }],
+    const editRequired = { field: 'measurement edit measurements', required: ['waist', 'waistToFloor'] };
+    for (const [label, body, details] of [
+      ['missing', { measurements: { waist: 800 } },
+        { ...editRequired, missing_required_fields: ['waistToFloor'], unexpected_fields: [] }],
+      ['text', pair(800, '1160'),
+        { field: 'waistToFloor', min: 900, max: 1200, expected_type: 'number', received_type: 'string' }],
+      ['extra', { measurements: { ...pair(800, 1160).measurements, ...frontAndBack } },
+        { ...editRequired, missing_required_fields: [], unexpected_fields: ['waistToHipsBack', 'waistToHipsFront'] }],
     ]) {
-      call('edit-measurements', request(write(`${label}.json`, body), label), 'INVALID_INPUT');
+      const args = request(write(`${label}.json`, body), label);
+      const diagnostic = call('edit-measurements', args, 'INVALID_INPUT');
+      assert.deepEqual(diagnostic.error.details, details);
       assert.deepEqual(domain(read(state)), domain(accepted));
+      const receiptHash = sha256(state);
+      assert.deepEqual(call('edit-measurements', args, 'INVALID_INPUT'), diagnostic);
+      assert.equal(sha256(state), receiptHash, 'Replay must preserve the failure receipt bytes');
     }
     const boundary = ok('edit-measurements', request(write('boundary.json', pair(400, 1200)), 'boundary'));
     assert.deepEqual(boundary.settings.measurements, { ...head.settings.measurements, waist: 400, waistToFloor: 1200 });

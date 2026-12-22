@@ -12,8 +12,14 @@ PARITY = ("LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG",
 
 
 def modules(payload):
-    if not isinstance(payload, str) or not re.fullmatch(r"[0-9]{13}", payload):
-        raise ValueError("Only a 13-digit EAN-13 payload is supported")
+    requirement = "Only a 13-digit EAN-13 payload is supported."
+    if not isinstance(payload, str):
+        raise ValueError(f"{requirement} Set barcode.expected to a quoted JSON string to preserve leading zeroes.")
+    if re.fullmatch(r"[0-9]{12}", payload):
+        raise ValueError(f"{requirement} barcode.expected has 12 digits. Confirm the symbology and exact value "
+                         "in the work order before retrying. The checker does not pad the value.")
+    if not re.fullmatch(r"[0-9]{13}", payload):
+        raise ValueError(f"{requirement} barcode.expected must contain 13 ASCII digits.")
     checksum = (-sum(int(char) * (1 if i % 2 == 0 else 3)
                      for i, char in enumerate(payload[:12]))) % 10
     if checksum != int(payload[-1]):

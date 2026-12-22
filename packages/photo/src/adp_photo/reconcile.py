@@ -133,6 +133,18 @@ def capture(root, inputs):
             {**record, "side": side, "reason": "missing_mapped_input"}
             for record in records.values() if record["missing_files"]
         )
+    additions = [after[key] for key in sorted(added) if not after[key]["missing_files"]]
+    output_sessions = {}
+    for item in additions:
+        session = item["session_id"]
+        previous = output_sessions.setdefault(session.casefold(), session)
+        if previous != session:
+            raise PhotoError(
+                "conflicting_evidence",
+                f"Handoff session folders collide on case-insensitive filesystems: "
+                f"{previous!r} and {session!r}. Use distinct session IDs across the CSVs.",
+            )
+
     return {
         "inputs": inputs, "table_sha256": table_hashes, "media_sha256": media,
         "delta": {
@@ -140,7 +152,7 @@ def capture(root, inputs):
                 {**after[key], "previous_selection_id": before[key]["selection_id"]}
                 for key in sorted(kept)
             ],
-            "added": [after[key] for key in sorted(added) if not after[key]["missing_files"]],
+            "added": additions,
             "withdrawn": [before[key] for key in sorted(withdrawn) if not before[key]["missing_files"]],
             "unresolved": unresolved,
         },

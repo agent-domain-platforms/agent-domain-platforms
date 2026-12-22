@@ -106,6 +106,31 @@ def read_rework(root):
     return intake, csv_hash, snapshot.blobs
 
 
+def image_reuse_review(batch):
+    """Find exact image copies associated with distinct claimed page IDs."""
+    expected = {row["page_id"]: row["kind"] for row in batch["expected"] or []}
+    by_image = defaultdict(list)
+    for scan in batch["intake"]:
+        by_image[scan["sha256"]].append(scan)
+
+    findings = []
+    for sha256, scans in sorted(by_image.items()):
+        pages = {scan["page_id"] for scan in scans}
+        if len(pages) < 2:
+            continue
+        if all(scan["kind"] == expected.get(scan["page_id"]) == "blank" for scan in scans):
+            continue
+        findings.append({
+            "image_sha256": sha256,
+            "page_ids": sorted(pages),
+            "scans": [
+                {"scan_id": scan["scan_id"], "page_id": scan["page_id"], "file": scan["file"]}
+                for scan in sorted(scans, key=lambda row: (row["page_id"], row["scan_id"]))
+            ],
+        })
+    return findings
+
+
 def reconcile(batch):
     expected = batch["expected"]
     by_page = defaultdict(list)

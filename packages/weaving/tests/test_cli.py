@@ -136,6 +136,41 @@ class WeavingCliTests(unittest.TestCase):
             self.assertNotIn("input_sha256", response["error"]["details"])
         self.assertEqual(self.source_path.read_bytes(), b"")
 
+    def test_dense_assignment_diagnostic_preserves_source_and_failed_receipt(self):
+        original = self.import_source()
+        code = "UNSUPPORTED_SPARSE_OR_EXTRA"
+        source = self.source.replace(b"\r\n", b"\n")
+        cases = (
+            (b"[THREADING]\n1=1\n2=2\n3=3\n", b"[THREADING]\n2=2\n", "THREADING", [1, 3], 0),
+            (b"[TIEUP]\n1=1,4\n", b"[TIEUP]\n9=2\n1=1,4\n", "TIEUP", [], 1),
+            (b"[TREADLING]\n1=1\n2=2\n", b"[TREADLING]\n1=1\n5=2\n", "TREADLING", [2], 1),
+        )
+        for before, after, section, missing, extra in cases:
+            with self.subTest(section=section):
+                self.assertIn(before, source)
+                malformed = source.replace(before, after, 1)
+                sample = self.sandbox / f"{section}.wif"
+                sample.write_bytes(malformed)
+                details = {"kind": "unsupported", "section": section, "expected_index_count": 4,
+                           "missing_indices": missing, "unexpected_key_count": extra}
+                diagnostic = self.cli("inspect", "--input", sample, error=code, with_state=False)
+                self.assertEqual(diagnostic["error"]["details"], {
+                    **details, "input_sha256": hashlib.sha256(malformed).hexdigest(),
+                })
+                if section == "TREADLING":
+                    failed = self.operation("import", "bad-picks", "--input", sample, error=code)
+                    self.assertEqual(failed["error"]["details"], details)
+                    self.assertEqual(
+                        self.operation("import", "bad-picks", "--input", sample, error=code),
+                        {**failed, "replayed": True},
+                    )
+                    status = self.cli("status", "--operation-id", "bad-picks")["result"]
+                    self.assertEqual(status["receipt"], failed)
+                self.assertEqual(sample.read_bytes(), malformed)
+        head = self.cli("inspect", "--draft", original["draft_id"])["result"]
+        self.assertEqual(head["ref"], original["ref"])
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
     def test_color_range_allows_boundary_spacing_but_rejects_split_digits(self):
         original = self.cli("inspect", "--input", self.source_path)["result"]["domain"]
         good = self.source.replace(b"Range=0,255", b"Range=0\t, \t255\t; range comment")

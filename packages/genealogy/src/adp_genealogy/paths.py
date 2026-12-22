@@ -66,8 +66,12 @@ def file_path(value):
     if not any(char in value for char in "?#\\") and not BAD_ESCAPE.search(value):
         try:
             parts = [unquote(part, errors="strict") for part in value.split("/")]
-            if portable(parts):
-                return "local", "/".join(parts)
+            # A single dot denotes the current directory in a relative URL.
+            # A terminal dot names a directory, and parent segments stay invalid.
+            if parts[-1] != ".":
+                relative = [part for part in parts if part != "."]
+                if portable(relative):
+                    return "local", "/".join(relative)
         except UnicodeDecodeError:
             pass
     return "unsafe_or_unsupported_local", None

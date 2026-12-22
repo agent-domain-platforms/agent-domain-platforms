@@ -775,6 +775,54 @@ class PackagingCLIWorkflows(unittest.TestCase):
                 self.reject("UNSUPPORTED_INPUT", "init", "--svg", EXAMPLES / "label.svg",
                             "--spec", path, "--operation-id", self.operation_id(name))
 
+    def test_approval_barcode_values_are_never_coerced_or_padded(self):
+        fixture = EXAMPLES / "consumer"
+        source = ET.parse(fixture / "input-label.svg")
+        nodes = {node.get("id"): node for node in source.iter()}
+        approved = "0042100005264"
+        barcode_path = runpy.run_path(str(fixture / "regenerate_input.py"))["barcode_path"]
+        nodes["barcode_bars"].set("d", barcode_path(approved))
+        nodes["barcode_hri"].text = approved
+        artwork = self.work / "leading-zero.svg"
+        source.write(artwork, encoding="utf-8")
+        spec = json.loads((fixture / "approval.json").read_text(encoding="utf-8"))
+        self.spec_path = self.work / "approval.json"
+        spec["barcode"]["expected"] = approved
+        self.spec_path.write_text(json.dumps(spec), encoding="utf-8")
+        imported = self.init(artwork)
+        revision = self.patch(imported, "product", "--text", spec["copy"][0]["expected"], "--font-size-mm", 4.4)
+        artifact, verdict = self.export_validate(revision)
+        self.assertEqual(verdict["status"], "pass", verdict["issues"])
+        decoded = verdict["pdf"]["observations"]["barcode_decoding"]["decoded"]
+        self.assertEqual([(item["text"], item["valid"]) for item in decoded], [(approved, True)])
+        self.commit(revision, verdict["validation"])
+        confirmed_state = self.state
+        old_status = self.success("status")
+        old_pdf = Path(artifact["path"]).read_bytes()
+
+        variants = (
+            ("numeric", int(approved), "quoted JSON string"),
+            ("short", approved[1:], "has 12 digits"),
+            ("text", "invalid", "13 ASCII digits"),
+        )
+        for name, value, message in variants:
+            with self.subTest(name=name):
+                self.state = self.work / name
+                invalid_path = self.work / f"{name}.json"
+                spec["barcode"]["expected"] = value
+                invalid_path.write_text(json.dumps(spec), encoding="utf-8")
+                request = ("init", "--svg", artwork, "--spec", invalid_path, "--operation-id", "bad-barcode")
+                rejected = self.reject("UNSUPPORTED_INPUT", *request)
+                self.assertIn(message, rejected["message"])
+                self.assertEqual(rejected, self.reject("UNSUPPORTED_INPUT", *request))
+                receipt = self.success("status", "--operation-id", "bad-barcode")
+                self.assertEqual(receipt["status"], "failed")
+                self.assertEqual(receipt["error"], rejected)
+
+        self.state = confirmed_state
+        self.assertEqual(self.success("status"), old_status)
+        self.assertEqual(Path(artifact["path"]).read_bytes(), old_pdf)
+
 
 if __name__ == "__main__":
     unittest.main()

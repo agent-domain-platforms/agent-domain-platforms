@@ -99,6 +99,15 @@ def _read_json(path):
     return json.loads(path.read_bytes().decode("utf-8-sig"), object_pairs_hook=_unique_object)
 
 
+def _read_srt(path, track):
+    data = path.read_bytes()
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise ReviewError("INVALID_INPUT", "Save the subtitle track as UTF-8 and retry",
+                          track=track, byte_offset=error.start) from error
+
+
 def _write_bundle(path, data):
     # Publish atomically with a same-directory hard link and no replacement.
     stream = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
@@ -132,7 +141,7 @@ def _run(args):
     if action == "diagnose-timing":
         parameters["anchors"] = _read_json(parameters["anchors"])
         for track in ("reference", "candidate"):
-            parameters[track] = parameters[track].read_bytes().decode("utf-8")
+            parameters[track] = _read_srt(parameters[track], track)
         return diagnose_timing(**parameters)
     if state is None:
         raise ReviewError("INVALID_ARGUMENT", "--state is required for this command")
@@ -141,7 +150,7 @@ def _run(args):
     out = parameters.pop("out", None)
     if action == "propose":
         parameters["tracks"] = {
-            language: parameters.pop(language).read_bytes().decode("utf-8")
+            language: _read_srt(parameters.pop(language), language)
             for language in ("ko", "en")
         }
         parameters["cuts"] = _read_json(parameters["cuts"])

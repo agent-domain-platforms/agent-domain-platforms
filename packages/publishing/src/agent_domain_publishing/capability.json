@@ -140,6 +140,7 @@
     "INVALID_SLOT_PAIR": "Use each of card-A and card-B exactly once.",
     "TEXT_OVERFLOW": "Read sku, slot_id and field; submit an authorized corrected value to a new candidate.",
     "DESCRIPTION_OVERFLOW": "Read sku, slot_id and field; submit an authorized corrected value to a new candidate.",
+    "TABLE_TEXT_OVERFLOW": "Read row_id, field, page, path and next_action. The path points to the init request data or the inspected candidate data. Use an approved fitting value or choose a layout that fits the original row ID.",
     "VALIDATION_FAILED": "The candidate is still uncommitted. Review reported diagnostics.",
     "VALIDATION_STALE": "Review the candidate references or expected_validation_policy when supplied, then use a new operation ID to validate the exact candidate and placement.",
     "UNSUPPORTED_DOCUMENT": "Use the diagnostic path into init data and any missing or unknown field lists.",

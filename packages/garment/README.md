@@ -48,6 +48,10 @@ pnpm pack
 | `waistband_overlap_ratio` | 0 or 0.03 |
 | `waistband_finished_height_mm` | optional finite number, 40 or 50 |
 
+`waistToHips` is a single vertical distance required at initialization. This profile has no separate front and back hip landmarks, and neither measurement edit command changes `waistToHips`. Use a different drafting workflow when the front and back reference lines must differ.
+
+For `INVALID_INPUT`, start with `error.details.field`. When present, `missing_required_fields` and `unexpected_fields` identify key mismatches. `expected_type` and `received_type` identify type errors, including an object or a numeric string supplied in place of a number. A numeric range error lists `min` and `max` in mm.
+
 Omitting the height preserves legacy automatic behavior: 40 mm at or below `waistToFloor=1125`, and 50 mm above it. No default key is inserted into old settings, so omission preserves their existing hashes and references. Explicit height overrides that choice. `edit --field waistband_finished_height_mm --value auto` removes the optional key; the string `auto` is an edit command value, not a valid value in settings JSON.
 
 The profile uses a straight waistband at natural waist, no gathering, a half-circle ratio and one panel. Nominal finished length stays at `waistToFloor / 2`; skirt radial length is nominal length minus finished band height. At `waistToFloor=1030`, choosing 50 mm gives 515 mm nominal length and 465 mm radial length. Seam and cut outlines, waistband fold/notch references and SVG geometry must be regenerated and validated together. Geometry checks do not establish physical fit or sewing tolerances.

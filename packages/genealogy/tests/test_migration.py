@@ -151,6 +151,36 @@ class MigrationTests(unittest.TestCase):
         self.assertIn("unresolved_path_would_resolve_in_bundle", [e["reason"] for e in result["errors"]])
         self.commit(candidate, result["validation"], code=2)
 
+    def test_dot_segments_resolve_without_rewriting_healthy_payloads(self):
+        for tree in (self.before, self.after):
+            ged = tree / "family.ged"
+            raw = ged.read_bytes()
+            raw = raw.replace(b"media/healthy.png", b"./media/%2e/healthy.png")
+            raw = raw.replace(b"media/missing.png", b"./media/missing.png")
+            ged.write_bytes(raw)
+
+        observed = self.call("inspect", "--ged", self.after / "family.ged", "--media-root", self.after)
+        rows = {row["id"]: row for row in observed["files"]}
+        self.assertEqual(rows["@C@/FILE[1]"]["path"], "media/healthy.png")
+        self.assertEqual(rows["@C@/FILE[1]"]["status"], "present")
+        self.assertEqual(rows["@D@/FILE[1]"]["status"], "missing_or_excluded")
+        evidence = self.call("baseline", "--ged", self.before / "family.ged", "--media-root", self.before)
+        self.evidence.write_text(json.dumps(evidence), encoding="utf-8")
+        before_inputs, after_inputs = inventory(self.before), inventory(self.after)
+        revision, exported, folder = self.complete()
+        self.assertIn(b"1 FILE ./media/%2e/healthy.png", (folder / "tree.ged").read_bytes())
+        report = self.state("verify", "--artifact", exported["artifact"])
+        self.assertTrue(report["valid"])
+        refs = {ref["id"]: ref for ref in report["references"]}
+        self.assertEqual(refs["@C@/FILE[1]"]["resolution"], "preserved")
+        self.assertEqual(refs["@D@/FILE[1]"]["resolution"], "baseline_file_missing")
+        self.assertFalse((folder / "media/missing.png").exists())
+        self.assertEqual(self.state(
+            "export", "--revision", revision, "--output", folder, operation="export"
+        ), exported)
+        self.assertEqual(inventory(self.before), before_inputs)
+        self.assertEqual(inventory(self.after), after_inputs)
+
     def test_wrong_validation_and_changed_record_id_are_rejected(self):
         revision = self.load()
         selected = self.propose(revision, "--select", "@A@/FILE[1]")["candidate"]
@@ -236,7 +266,8 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(tree.void_links[0]["record"], "@I2@")
         self.assertEqual(file_path("images/%ED%95%9C.png"), ("local", "images/한.png"))
         self.assertEqual(file_path("https://site.test/image?x=y"), ("remote", None))
-        for value in ("../x", "foo/%2e%2e/x", "%2Fa", "x/%5cfoo", "C:/x", "x/AUX.png", "//host/x",
+        for value in ("../x", "foo/%2e%2e/x", "./media/.%2E/x", "media/item/.", "media/item/%2E", "./",
+                      "./C:/x", "./media//x", "%2Fa", "x/%5cfoo", "C:/x", "x/AUX.png", "//host/x",
                       "x/image.png?query", "x/a%ZZ.jpg", "x/%00", "x/%FF", "file:///etc/passwd"):
             with self.subTest(value=value):
                 self.assertEqual(file_path(value), ("unsafe_or_unsupported_local", None))

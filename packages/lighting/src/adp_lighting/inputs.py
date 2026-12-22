@@ -74,7 +74,13 @@ def parse_patch(data: bytes) -> list[dict]:
     rows = []
     try:
         reader = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
-        if tuple(next(reader, ())) != PATCH_FIELDS:
+        header = tuple(next(reader, ()))
+        if header == MA3_FIELDS:
+            raise InputError(
+                f"CSV header matches grandMA3 Patch2PDF. Import with --profile {MA3_PROFILE}; "
+                "reconciliation requires an explicit FID-to-UUID mapping and MVR imported with --with-gdtf"
+            )
+        if header != PATCH_FIELDS:
             raise InputError(f"CSV header must be {','.join(PATCH_FIELDS)}")
         for index, row in enumerate(reader, start=2):
             label = f"CSV record {index}"
@@ -108,7 +114,10 @@ def parse_ma3_patch(data: bytes) -> dict:
     rows = []
     try:
         reader = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
-        if tuple(next(reader, ())) != MA3_FIELDS:
+        header = tuple(next(reader, ()))
+        if header == PATCH_FIELDS:
+            raise InputError(f"CSV header matches the default field CSV. Import with --profile {FIELD_PROFILE}")
+        if header != MA3_FIELDS:
             raise InputError("Expected the grandMA3 Patch2PDF CSV header")
         while True:
             first_line = reader.line_num + 1

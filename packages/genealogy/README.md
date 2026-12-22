@@ -97,7 +97,11 @@ A forced termination before the move can leave an unused staging directory.
   The tool never infers identity from file names or image content.
 - Local input paths must map to portable relative filenames. Absolute paths,
   traversal, symlinks and filesystem reparse points are excluded from
-  local reads. Remote HTTP, HTTPS and FTP references are preserved and
+  local reads. A current-directory segment, as in `./media/photo.png`,
+  resolves against the same local base. Healthy references retain their
+  original GEDCOM spelling. If an earlier baseline omitted the digest for
+  such a path, regenerate it from the trusted original tree and media.
+  Remote HTTP, HTTPS and FTP references are preserved and
   reported without retrieval. An unsupported local payload can be replaced
   only when the baseline supports a safe local repair.
 - Use a local workspace you control while the tool runs. Keep the baseline

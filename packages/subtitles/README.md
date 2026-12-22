@@ -240,6 +240,9 @@ workspace and yield the same result for the same inputs.
   lines. Output preserves cue text and line breaks with UTF-8 and LF and may
   contain an empty track if no cues survive. Cue number and segmentation are
   independent across languages.
+- If an SRT cannot be decoded as UTF-8, `propose` and `diagnose-timing` return
+  `INVALID_INPUT` with the input role in `error.details.track` and a zero-based
+  `byte_offset` for the decoding error. Save that track as UTF-8 and retry.
 - Separate each cue with a blank line. New input containing a cue number,
   a complete SRT time line and following text inside a cue payload returns
   `INVALID_SRT` with the language, block and line within that block. Check the

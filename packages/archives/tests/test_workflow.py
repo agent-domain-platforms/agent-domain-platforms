@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -10,7 +11,7 @@ from pathlib import Path
 from adp_archives.cli import main
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples"))
-from make_fixture import make_fixture, png
+from make_fixture import make_fixture, png, table
 
 
 class WorkflowTest(unittest.TestCase):
@@ -134,6 +135,73 @@ class WorkflowTest(unittest.TestCase):
                  "--remove", "s13-extra", "--remove", "s22", "--remove", "s30",
                  "--operation-id", "repair", success=False)
         self.assertEqual(self.cli("status", "--operation-id", "repair")["receipt"]["candidate"], candidate)
+
+    def test_image_reuse_audit_is_read_only_and_follows_repair(self):
+        source = self.root / "reuse-source"
+        (source / "scans").mkdir(parents=True)
+        pages = [("p01", "page"), ("p02", "page"), ("p03", "blank"), ("p04", "blank"),
+                 ("p05", "page")]
+        rows = [(f"s{page[1:]}", page, kind, f"{page}.png") for page, kind in pages]
+        for (_, _, _, filename), shade in zip(rows, [20, 20, 255, 255, 5], strict=True):
+            (source / "scans" / filename).write_bytes(png(shade))
+        table(source / "expected.csv", "page_id,kind", pages)
+        table(source / "intake.csv", "scan_id,page_id,kind,file", rows)
+        imported = self.cli("import-batch", "--input", source, "--operation-id", "intake")
+        original = self.cli("audit")
+        self.assertTrue(original["report"]["valid_for_commit"])
+        self.assertNotIn("image_reuse_review", original)
+        self.assertEqual(original["report"]["duplicate_claims"], [])
+        review = self.cli("audit", "--check-image-reuse")
+        findings = review.pop("image_reuse_review")
+        self.assertEqual(review, original)
+        self.assertEqual(findings, [{
+            "image_sha256": hashlib.sha256(png(20)).hexdigest(),
+            "page_ids": ["p01", "p02"],
+            "scans": [{"scan_id": "s01", "page_id": "p01", "file": "p01.png"},
+                      {"scan_id": "s02", "page_id": "p02", "file": "p02.png"}],
+        }])
+        self.assertEqual(self.cli("audit", "--check-image-reuse")["image_reuse_review"], findings)
+        self.assertEqual(self.cli("status", "--operation-id", "intake")["head"], imported["revision"])
+
+        bad = self.cli("propose", "--base", imported["revision"], "--rework", self.empty,
+                       "--remove", "s02", "--operation-id", "drop-only")["candidate"]
+        invalid = self.validate(bad, "missing-image")
+        self.commit(bad, invalid, "refused", success=False)
+        self.assertEqual(self.cli("audit", "--check-image-reuse")["image_reuse_review"], findings)
+
+        replacement = self.root / "replacement"
+        (replacement / "scans").mkdir(parents=True)
+        table(replacement / "intake.csv", "scan_id,page_id,kind,file",
+              [("new02", "p02", "page", "new02.png")])
+        (replacement / "scans" / "new02.png").write_bytes(png(22))
+        proposal = ["propose", "--base", imported["revision"], "--rework", replacement,
+                    "--remove", "s02", "--operation-id", "repair"]
+        candidate = self.cli(*proposal)["candidate"]
+        evidence = self.validate(candidate)
+        self.assertEqual(self.cli(*proposal)["candidate"], candidate)
+        approved = self.commit(candidate, evidence)
+        self.assertTrue(self.commit(candidate, evidence)["replayed"])
+        self.assertEqual(self.cli("audit", "--check-image-reuse")["image_reuse_review"], [])
+        self.assertEqual(self.cli("audit", "--revision", imported["revision"],
+                                  "--check-image-reuse")["image_reuse_review"], findings)
+        self.assertEqual((source / "scans" / "p02.png").read_bytes(), png(20))
+        self.assertEqual(self.cli("status")["head"], approved["revision"])
+
+    def test_image_reuse_distinguishes_claims_and_requires_blank_authority(self):
+        self.load()
+        self.assertEqual(self.cli("audit", "--check-image-reuse")["image_reuse_review"], [])
+        for name in ("s01.png", "s02.png"):
+            (self.source / "scans" / name).write_bytes(png(255))
+        intake = self.source / "intake.csv"
+        data = intake.read_bytes().replace(b"p01,page,", b"p01,blank,").replace(b"p02,page,", b"p02,blank,")
+        intake.write_bytes(data)
+        (self.source / "expected.csv").unlink()
+        new_store = self.root / "no-register.sqlite"
+        self.cli("import-batch", "--input", self.source, "--operation-id", "intake", store=new_store)
+        review = self.cli("audit", "--check-image-reuse", store=new_store)
+        self.assertFalse(review["report"]["trusted_expected"])
+        self.assertFalse(review["report"]["valid_for_commit"])
+        self.assertEqual([group["page_ids"] for group in review["image_reuse_review"]], [["p01", "p02", "p05"]])
 
     def test_paths_and_existing_destination(self):
         self.cli("import-batch", "--input", self.source, "--operation-id", "bad-path",

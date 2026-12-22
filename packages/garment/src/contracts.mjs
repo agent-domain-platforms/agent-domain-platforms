@@ -34,13 +34,23 @@ export const jsonText = (value) => JSON.stringify(value, null, 2) + '\n';
 const limits = { waist: [400, 1600], hips: [400, 2000], waistToFloor: [900, 1200], waistToHips: [100, 400] };
 const editableMeasurements = ['waist', 'waistToFloor'];
 
+function inputType(value) {
+  if (value === null) return 'null';
+  if (Array.isArray(value)) return 'array';
+  return typeof value;
+}
+
 function requireKeys(object, keys, field, optional = []) {
+  const details = { field, required: keys, ...(optional.length ? { optional } : {}) };
+  const receivedType = inputType(object);
+  requireThat(receivedType === 'object', 'INVALID_INPUT', `Expected supported fields for ${field}.`,
+    { ...details, expected_type: 'object', received_type: receivedType });
+  const missing = keys.filter(key => !Object.hasOwn(object, key));
+  const unexpected = Object.keys(object).filter(key => !keys.includes(key) && !optional.includes(key)).sort();
   requireThat(
-    object && typeof object === 'object' && !Array.isArray(object) &&
-      Object.keys(object).every(key => keys.includes(key) || optional.includes(key)) &&
-      keys.every(key => Object.hasOwn(object, key)),
+    missing.length === 0 && unexpected.length === 0,
     'INVALID_INPUT', `Expected supported fields for ${field}.`,
-    { field, required: keys, ...(optional.length ? { optional } : {}) },
+    { ...details, missing_required_fields: missing, unexpected_fields: unexpected },
   );
 }
 
@@ -54,8 +64,10 @@ export function checkSettings(settings) {
   requireKeys(settings.measurements, Object.keys(limits), 'measurements');
   for (const [field, [min, max]] of Object.entries(limits)) {
     const number = settings.measurements[field];
-    requireThat(Number.isFinite(number) && number >= min && number <= max,
-      'INVALID_INPUT', 'Measurement is outside the supported range in mm.', { field, min, max });
+    requireThat(Number.isFinite(number), 'INVALID_INPUT', 'Expected a finite numeric measurement in mm.',
+      { field, min, max, expected_type: 'number', received_type: inputType(number) });
+    requireThat(number >= min && number <= max, 'INVALID_INPUT',
+      'Measurement is outside the supported range in mm.', { field, min, max });
   }
   requireThat([0, 10].includes(settings.seam_allowance_mm), 'UNSUPPORTED_PROFILE', 'Supported seam allowances are 0 and 10 mm.');
   requireThat([0, 0.03].includes(settings.waistband_overlap_ratio), 'UNSUPPORTED_PROFILE', 'Supported overlap ratios are 0 and 0.03.');

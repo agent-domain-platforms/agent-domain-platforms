@@ -228,6 +228,38 @@ class PhotoWorkflowTests(unittest.TestCase):
         with closing(sqlite3.connect(self.workspace / "photo.sqlite3", autocommit=True)) as db:
             self.assertEqual(db.execute("SELECT count(*) FROM receipts WHERE id='export'").fetchone(), (1,))
 
+    def test_case_only_session_conflict_is_blocked_before_commit(self):
+        head = self.committed()
+        prior = self.call("export", "export-original", revision=head)
+        original_status = self.call("status")
+        for name in ("before.csv", "after.csv", "mapping.csv", "xmp.csv"):
+            table = self.originals / name
+            table.write_bytes(table.read_bytes().replace(b"cam-b,", b"CAM-A,"))
+
+        with self.assertRaises(PhotoError) as failure:
+            self.call("import_inputs", "import-next", **self.inputs)
+        self.assertEqual(failure.exception.code, "conflicting_evidence")
+        self.assertIn("'CAM-A' and 'cam-a'", str(failure.exception))
+        self.assertEqual(self.call("status"), original_status)
+        self.assertIsNone(self.call("status", operation_id="import-next")["receipt"])
+        self.assertEqual(self.call("verify", revision=head), prior)
+        self.assertEqual([path.name for path in Path(prior["folder"]).parent.iterdir()], [head])
+
+        # The same two session IDs are safe when only one produces files.
+        after = self.originals / "after.csv"
+        after.write_bytes(after.read_bytes().replace(b"CAM-A,IMG_0002", b"CAM-A,IMG_0001"))
+        imported = self.call("import_inputs", "import-next", **self.inputs)
+        self.assertEqual(self.call("import_inputs", "import-next", **self.inputs), imported)
+        proposal = self.call("propose", "propose-next", source=imported["source"])
+        self.assertEqual([item["asset_id"] for item in proposal["delta"]["added"]], ["new-a"])
+        validated = self.call("validate", "validate-next", candidate=proposal["candidate"])
+        revision = self.call("commit", "commit-next", candidate=proposal["candidate"],
+                             validation=validated["validation"], accept_unresolved=True)["revision"]
+        handoff = self.call("export", "export-next", revision=revision)
+        self.assertEqual(handoff["verified_files"], 2)
+        self.assertEqual(self.call("export", "export-next", revision=revision), handoff)
+        self.assertEqual(self.call("verify", revision=head), prior)
+
 
 if __name__ == "__main__":
     unittest.main()

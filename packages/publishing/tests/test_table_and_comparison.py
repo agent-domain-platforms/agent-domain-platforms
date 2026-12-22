@@ -296,6 +296,29 @@ class TableAndComparisonWorkflows(unittest.TestCase):
         ])
         self.assertEqual(staged_inventory(state), previous)
 
+    def test_table_initial_overflow_points_to_source_cells(self):
+        state = self.work / "table-initial-overflow"
+        original = synthetic_table()
+        original["rows"].append({"id": "ROW-12", "name": "Sample on page two", "price": "000925", "spec": "75 mm"})
+        too_tall = copy.deepcopy(original)
+        too_tall["rows"][0]["id"] = "W" * 16
+        too_tall["rows"][11]["name"] = "\n".join(["Sample"] * 12)
+        request = {"operation_id": "table-init-overflow", "profile": TABLE_PROFILE, "data": too_tall}
+        failed = self.cli(state, "init", request, expected_error="INITIAL_VALIDATION_FAILED")
+        overflows = [item for item in failed["error"]["diagnostics"] if item["code"] == "TABLE_TEXT_OVERFLOW"]
+        self.assertTrue(overflows, failed)
+        self.assertEqual({(item["row_id"], item["field"], item["page"], item["path"], item["next_action"])
+                          for item in overflows},
+                         {("W" * 16, "id", 1, "/data/rows/0/id", "choose_a_layout_that_fits_the_original_row_id"),
+                          ("ROW-12", "name", 2, "/data/rows/11/name",
+                           "use_an_approved_fitting_value_and_retry_init_with_new_operation_id")})
+        self.assertEqual(self.cli(state, "init", request, expected_error="INITIAL_VALIDATION_FAILED"), failed)
+        self.cli(state, "inspect", expected_error="NOT_INITIALIZED")
+        self.assertEqual(staged_inventory(state), ([], []))
+        self.cli(state, "init", {**request, "data": original}, expected_error="OPERATION_ID_CONFLICT")
+        accepted = self.cli(state, "init", {**request, "operation_id": "table-init-corrected", "data": original})
+        self.assertEqual(accepted["pagination"], independent_pagination(original))
+
     def test_table_insert_moves_row_then_overflow_repair_commits_exact_multipage_pdf(self):
         state = self.work / "catalog-table"
         original = synthetic_table()
@@ -331,11 +354,19 @@ class TableAndComparisonWorkflows(unittest.TestCase):
         invalid = self.cli(state, "edit-row", {"operation_id": "table-too-wide",
                                                "base_candidate_id": candidate["candidate_id"],
                                                "row_id": "ROW-00", "changes": {"name": "W" * 100}})
-        failed = self.validate(state, "table-validate-too-wide", invalid)
+        validation_request = {"operation_id": "table-validate-too-wide", "candidate_id": invalid["candidate_id"]}
+        failed = self.cli(state, "validate", validation_request)
         self.assertIs(failed["passed"], False, failed)
         self.assertNotIn("pagination", failed, "failed geometry must not masquerade as verified pagination")
-        self.assertTrue(any(item.get("code") == "TABLE_TEXT_OVERFLOW" and item.get("row_id") == "ROW-00"
-                            and item.get("field") == "name" for item in failed["diagnostics"]), failed)
+        overflows = [item for item in failed["diagnostics"] if item["code"] == "TABLE_TEXT_OVERFLOW"]
+        self.assertTrue(overflows, failed)
+        for item in overflows:
+            self.assertEqual((item["row_id"], item["field"], item["page"], item["path"], item["next_action"]),
+                             ("ROW-00", "name", 1, "/data/rows/0/name",
+                              "use_an_approved_fitting_value_and_validate_new_candidate"))
+        overflow_view = self.cli(state, "inspect", {"candidate_id": invalid["candidate_id"]})
+        self.assertEqual(overflow_view["data"]["rows"][0]["name"], "W" * 100)
+        self.assertEqual(self.cli(state, "validate", validation_request), failed)
         self.cli(state, "commit", {"operation_id": "table-commit-failed", "candidate_id": invalid["candidate_id"],
                                    "validation_id": failed["validation_id"]}, expected_error="VALIDATION_FAILED")
         self.assertEqual(self.head(state), initial)

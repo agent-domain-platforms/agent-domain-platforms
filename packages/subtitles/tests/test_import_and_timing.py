@@ -127,6 +127,21 @@ def test_timing_diagnosis_reads_different_segmentation_without_mutation(command,
     assert [path.read_bytes() for path in paths] == originals
 
 
+@pytest.mark.parametrize("track", ["reference", "candidate"])
+def test_timing_diagnosis_identifies_srt_with_wrong_encoding(command, tmp_path, track):
+    paths = {name: EXAMPLES / f"timing-{name}.srt" for name in ("reference", "candidate")}
+    invalid = tmp_path / "wrong-encoding.srt"
+    invalid.write_bytes(paths[track].read_text(encoding="utf-8").encode("utf-16"))
+    paths[track] = invalid
+    args = ("diagnose-timing", "--reference", paths["reference"], "--candidate", paths["candidate"],
+            "--anchors", EXAMPLES / "timing-anchors.json")
+    original = invalid.read_bytes()
+    error = command(*args, error="INVALID_INPUT")
+    assert error["details"] == {"track": track, "byte_offset": 0}
+    assert "UTF-8" in error["message"]
+    assert invalid.read_bytes() == original
+
+
 def _track(offsets):
     def stamp(ms):
         return f"00:00:{ms // 1000:02},{ms % 1000:03}"

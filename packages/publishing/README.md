@@ -60,6 +60,8 @@ Send `insert-row` with a complete `row` and optional `before_id`, or `edit-row` 
 
 This profile uses 11 whole, fixed-height rows per page, a repeated header and four fixed columns. It accepts 1–100 rows and preserves literal source values and order, including leading zeros in prices. Validation rejects overlong cells and text the PDF reader cannot match reliably. It cannot import existing PDF or Typst layouts, resize cells, accept images or convert card workspaces.
 
+For `TABLE_TEXT_OVERFLOW`, read `row_id`, `field`, `page`, `path` and `next_action`. The JSON Pointer starts at `/data` in the init request or the inspected candidate. Find diagnostics under `error.diagnostics` for a refused init or under `diagnostics` for a failed validation. Use approved fitting text, then retry init with a new operation ID or edit and validate a new candidate. For an overflowing row ID, preserve the identifier and choose a layout that fits it.
+
 ## Move a catalog row and verify both pages
 
 With the Alpha 10 CLI, use `move-row` on a `catalog-table-a4@1` workspace. Supply the existing `row_id` to move and the existing `before_id` anchor. Use a committed `base_revision_id` or a `base_candidate_id` based on the current head.

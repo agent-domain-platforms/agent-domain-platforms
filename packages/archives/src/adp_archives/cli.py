@@ -7,7 +7,7 @@ import sqlite3
 from importlib.resources import files
 
 from . import __version__
-from .batch import read_batch, reconcile
+from .batch import image_reuse_review, read_batch, reconcile
 from .bundle import export_bundle, verify_bundle
 from .paths import ArchiveError, safe_path, separate, token
 from .store import open_store
@@ -26,7 +26,10 @@ def parser():
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities")
     commands.add_parser("import-batch").add_argument("--input", required=True)
-    commands.add_parser("audit").add_argument("--revision")
+    audit = commands.add_parser("audit")
+    audit.add_argument("--revision")
+    audit.add_argument("--check-image-reuse", action="store_true",
+                       help="Report identical image bytes assigned to different page IDs")
     proposal = commands.add_parser("propose")
     proposal.add_argument("--base", required=True)
     proposal.add_argument("--rework", required=True)
@@ -71,7 +74,11 @@ def run(args):
         if command == "audit":
             ref = args.revision or store.head()
             revision = store.get(ref, "revision")
-            return {"revision": ref, "object": revision["object"], "report": reconcile(revision["state"])}
+            state = revision["state"]
+            result = {"revision": ref, "object": revision["object"], "report": reconcile(state)}
+            if args.check_image_reuse:
+                result["image_reuse_review"] = image_reuse_review(state)
+            return result
         if command == "propose":
             source = safe_path(args.rework)
             separate(store_path, source)

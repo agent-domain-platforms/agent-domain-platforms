@@ -198,8 +198,10 @@ def move_shared_vertical_seam(model,seam_id,new_x):
     min_x=min(b[0] for b in bounds); max_x=max(b[2] for b in bounds)
     if not min_x+LINE_TOL<new_x<max_x-LINE_TOL: raise ValueError("new seam must stay inside the outer bounds")
     new=deepcopy(model)
+    # The accepted profile shares these vertices exactly. A nearby outer
+    # edge is still part of the panel boundary.
     for piece in new["pieces"]:
-        piece["outer"]=[[float(new_x) if abs(x-old_x)<=LINE_TOL else x,y] for x,y in piece["outer"]]
+        piece["outer"]=[[float(new_x) if x==old_x else x,y] for x,y in piece["outer"]]
     new["shared_seams"][0]["points_mm"]=[[float(new_x),y] for _,y in pts]
     new.pop("analytical_area_coordinate_units_squared",None)
     _require_valid(new)
