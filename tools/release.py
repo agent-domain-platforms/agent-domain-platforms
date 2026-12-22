@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = (
     "publishing", "weaving", "garment", "packaging", "stained-glass",
     "quilting", "subtitles", "lighting",
+    "archives", "genealogy", "photo",
 )
 
 
