@@ -4,7 +4,7 @@ from .free_slots import free_range
 from .gdtf import attach_footprints
 from .identity_audit import audit_bindings
 from .inputs import FIELD_PROFILE, MA3_PROFILE, parse_ma3_patch, parse_mapping, parse_mvr, parse_patch
-from .patch_comparison import patch_delta
+from .patch_comparison import explain_overlaps, patch_delta
 from .reconcile import compare, handoff_rows, render_csv, verify_csv
 from .store import StateError, Store, digest, encode
 
@@ -79,6 +79,15 @@ def compare_validations(store: Store, before: str, after: str) -> dict:
         "before": {"candidate": old["candidate"], "validation": before, "valid": old["report"]["valid"]},
         "after": {"candidate": new["candidate"], "validation": after, "valid": new["report"]["valid"]},
         **patch_delta(old["report"], new["report"]),
+    }
+
+
+def explain_validation_overlaps(store: Store, ref: str) -> dict:
+    evidence = checked_validation(store, ref)
+    return {
+        "validation": ref, "design": evidence["inputs"]["design"],
+        "patch": evidence["inputs"]["patch"], "valid": evidence["report"]["valid"],
+        **explain_overlaps(evidence["report"]),
     }
 
 

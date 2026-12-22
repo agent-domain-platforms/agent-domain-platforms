@@ -9,6 +9,12 @@
     "id": "basic-label-v1",
     "approval_spec_schema_version": "1",
     "unknown_approval_spec_keys": "rejected",
+    "editable_copy": {
+      "encoding": "Printable ASCII U+0020 through U+007E",
+      "max_characters": 1024,
+      "scope": "SVG text, replacement text and ApprovalSpec.copy[].expected",
+      "validation": "Check result.status, result.issues and result.pdf.observations.text[].text. font_size_check measures detected glyphs independently of copy completeness."
+    },
     "font_size_floor": {
       "field": "ApprovalSpec.copy[].min_font_size_mm",
       "optional": true,
@@ -97,6 +103,7 @@
   ],
   "recovery": {
     "TEXT_UNSAFE": "Use the issue's element, observed bbox and safe rectangle. Choose a permitted size or position change, export the new candidate and validate its own artifact.",
+    "COPY_MISMATCH": "Compare issue.expected and issue.observed for the field. Restore approved copy, export again and validate the current revision. Passing glyph size and barcode checks do not authorize confirmation.",
     "FONT_TOO_SMALL": "Use the approved minimum and effective measured size. Apply a permitted correction, export the new revision, and validate it.",
     "FONT_SIZE_UNVERIFIABLE": "Use a supported source and output structure so actual PDF text size can be verified before committing.",
     "BARCODE_QUIET_ZONE_INTRUSION": "Read expected.side, required_mm and the recorded bounding box. Remove or relocate artwork from the required strip, then output and validate a new job or revision.",

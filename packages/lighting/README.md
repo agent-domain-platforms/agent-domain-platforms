@@ -125,6 +125,32 @@ which binding is correct. It reads the supported CSV identifiers and MVR
 fixture UUIDs. Native Lightwright IDs and values that change while all
 visible bindings stay fixed are outside this audit.
 
+### Explain declared and GDTF overlap ranges
+
+Check for `explain-overlaps` in `adp-lighting capabilities`. The original
+Alpha 10 wheel predates this command. In a checkout that includes it, generate
+a synthetic example with `python examples/make_overlap_explanation_fixture.py overlap-input`.
+Import `overlap-input/design.mvr` with `--with-gdtf` and import
+`overlap-input/field.csv` using the default profile. Propose and validate the
+pair using the sequence below, then pass the returned validation reference.
+
+```sh
+adp-lighting --store rig.sqlite explain-overlaps --validation VALIDATION
+```
+
+The command reports inclusive `declared_slots` 3–4 and `gdtf_added_slots` 5–8
+for the recorded universe 1 conflict. A separate universe 2 fixture appears
+in `unverified_footprints` with `reason: "unknown_gdtf_mode"`. The command can
+return `ok: true` with `valid: false`. Only `valid: true` permits proceeding
+to the usual commit checks.
+
+This read-only report explains the validation's bounded conflict witness
+pairs. It requires complete fixture matches for the default CSV profile.
+If either witness width is unverified, the declared range can still be
+reported but `gdtf_added_slots` is null. An empty conflict list cannot clear
+unverified footprints. The check uses embedded single-break GDTF evidence
+and does not measure actual equipment.
+
 ### Compare two patch validations
 
 With the installed CLI, import the design once with `--with-gdtf`. Import

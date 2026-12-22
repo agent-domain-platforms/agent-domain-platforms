@@ -109,6 +109,34 @@ the emitted review rows correspond to those numbers in order. For ZIP integrity,
 specified revision. The destination directory must exist on a local filesystem
 that supports hard links. An existing file with different bytes is preserved.
 
+### Trace original cue numbers through an export
+
+Run the walkthrough above with a fresh `source-numbers.db`, a new ZIP path,
+and the files in `examples/source-numbers/`. With the same `field` shell
+function, start this example as follows.
+
+```sh
+fixture=examples/source-numbers
+adp-subtitles --state source-numbers.db propose --request-id plan-1 --video-version demo-v1 \
+  --ko "$fixture/ko.srt" --en "$fixture/en.srt" --cuts "$fixture/cuts.json" > numbers-plan.json
+candidate=$(field candidate_id < numbers-plan.json)
+adp-subtitles --state source-numbers.db review --candidate "$candidate"
+```
+
+The input cue numbers are 42, 7, 90 in Korean and 42, 105, 9 in English.
+The review returns `ko:7` and `en:105` as pending. The unchanged cues
+`ko:42` and `en:42` still appear as distinct rows. Use the original
+`cue_id` as the decision key. Cue 7 will become output cue 2 if kept.
+
+Resolve with `examples/source-numbers/decisions.json`, then validate,
+commit, export and verify as above. In the ZIP's `review.json`, use
+`language` and `source.number` to find an original cue. To find its
+output number, filter to that language and number rows with a non-null
+`output_time_ms` in their existing order, starting at 1. In this example,
+`ko:7` becomes Korean output cue 2 at 800–1000 ms. The dropped `en:105`
+has no output number, and `en:9` becomes English output cue 2. The input
+SRTs retain their original numbers, text and timestamps.
+
 ### Review boundary cues by cut
 
 Use the installed CLI with the `candidate` or `revision` variable from the

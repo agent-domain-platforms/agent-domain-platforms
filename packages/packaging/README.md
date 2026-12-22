@@ -36,6 +36,8 @@ For installation on a disconnected machine, bring the wheel and compatible depen
 
 The first profile accepts one local SVG in explicit millimetres with a one-to-one viewBox, one declared axis-aligned rounded rectangular cut path, simple editable Helvetica copy, and one declared EAN-13 region. The separate [approval specification](examples/approval.json) identifies the cut, required wording, safe inset, and expected barcode. ApprovalSpec schema version `"1"` is required. Unknown keys are rejected, including in cut, copy, and barcode objects. Coordinates are top-left millimetres. Only PDFs generated from supported SVG inputs by this package can bind to this job's validation. Ordinary SVG stylesheets, hidden or transparent content, external resources, imported PDF editing, outlined or rasterized copy, multiple panels, SKU batches, spot colors, ICC, and production or legal approval are outside this profile. A renderer failure, unsupported visibility, or unreadable barcode cannot authorize confirmation. Barcode data is read from rendered pixels. The check does not measure print grade or GS1 allocation.
 
+SVG text, replacement text, and each approved copy field allow up to 1024 printable ASCII characters (U+0020 through U+007E). Use another text profile for accented or non-Latin characters. Keep the approved wording exact when choosing a font size.
+
 In alpha.3 a copy field can declare an optional `min_font_size_mm` in ApprovalSpec v1. Supply a finite positive number authorized by the work order. `validate` checks the effective size of the source field and the glyphs in the exported PDF separately, including supported scaling. An undersized field reports `FONT_TOO_SMALL`. An unmeasurable PDF size reports `FONT_SIZE_UNVERIFIABLE` and cannot authorize confirmation. A field with no minimum keeps its existing checks. A minimum written only in task prose still needs an independent task-level check. The alpha.2 archive predates this optional key and rejects it.
 
 Set `barcode.expected` to the exact approved 13-digit EAN-13 as a quoted JSON string, including any leading zeroes. If a spreadsheet or work order supplies only 12 digits, confirm the symbology and the full approved value before retrying. UPC-A input, numeric JSON values, and automatic padding are outside this profile. A readable barcode must still match the approval. In `validate`, check `result.status`, `result.issues`, and `result.pdf.observations.barcode_decoding.decoded` before committing.
@@ -96,6 +98,18 @@ Read `result.candidates` in request order. At 5 mm the line exceeds the safe are
 The command keeps the current candidate and confirmed revision in place. Its `comparison.json` and PDF proofs are stored in a directory separate from the job and carry `commit_eligible: false`. To apply a size, inspect the active revision, use `patch`, then `export` and `validate` through the job. Commit only if the job's validation passes and confirmation is requested. The command checks the supplied sizes for this profile and measures digital PDF output. It does not search unrequested sizes or certify physical print.
 
 After a lost response, repeat the same request with the same completed output directory. Replay checks the SHA-256 of the complete saved request and result and the bytes of every retained PDF, then returns the saved result without rendering again. An unreadable or changed receipt, including one from an earlier development build without a checksum, returns `INVALID_COMPARISON_RECEIPT`. Different requests and damaged PDFs still return `COMPARISON_OUTPUT_CONFLICT` and `COMPARISON_PROOF_MISMATCH` respectively. To recover from a rejected or incomplete output, keep it for inspection and run the comparison in a fresh output directory. The checksum covers accidental changes. Anyone who can rewrite the receipt can also replace its checksum.
+
+## Verify complete copy and size separately
+
+Check `result.status` before confirming a label. In `result.pdf.observations.text[]`, find the field by `id` and compare its `text` and `font_size_check`. The font floor measures detected glyphs. An omitted glyph can leave the remaining glyphs above the minimum while `COPY_MISMATCH` fails the validation. Review `result.issues[].origin`, `element_id`, `expected` and `observed`. Use a fresh export and passing validation after restoring the approved wording.
+
+From the package directory with the active Python environment, run the [synthetic check](examples/consumer/check_missing_glyph.py) in a fresh output directory:
+
+```sh
+python -B examples/consumer/check_missing_glyph.py --out label-glyph-trial
+```
+
+Both PDFs use 4.4 mm Helvetica against a 4.25 mm minimum. Dropping the `F` from `REFILL` leaves 22 measured glyphs instead of 23, and the font-size check still passes. The approval still requires `REFILL`, so the PDF copy check fails. The EAN-13 and its detected position stay the same. The failed candidate cannot replace the confirmed PDF. The example also runs a controlled PDF-only comparison against the complete SVG using the internal inspector. The public `validate` command requires a PDF artifact bound to its own revision. The example runs with the Alpha 10 wheel or the source checkout. The added capability guidance is part of the source checkout.
 
 ## Audit two approvals
 

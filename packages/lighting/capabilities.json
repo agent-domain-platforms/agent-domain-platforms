@@ -40,6 +40,12 @@
       "effect": "Read-only audit of two valid stored validations for the same design revision and patch profile. Reports reused field IDs whose fixture UUID changed and reciprocal swaps. Row order and address-only moves do not count as identity changes.",
       "interpretation": "An ok response means the audit ran. It does not approve a handoff. Check reassigned and reciprocal_swaps, then review added and removed field IDs. Incompatible design, patch profile or invalid validation returns a JSON error."
     },
+    "explain-overlaps": {
+      "flags": ["--validation"],
+      "output": ["validation", "design", "patch", "valid", "conflicts", "unverified_footprints"],
+      "effect": "Read-only breakdown of recorded conflict pairs in one fully matched default field CSV validation of a GDTF-checked design, including invalid reports.",
+      "interpretation": "Check valid separately from ok. Each conflict reports inclusive declared_slots and gdtf_added_slots or null. Attribute extra slots to GDTF only when both_footprints_verified is true. Inspect unverified_footprints even when conflicts is empty."
+    },
     "compare-validations": {
       "flags": ["--before", "--after"],
       "output": ["design", "before", "after", "footprint_mismatches", "address_conflicts"],

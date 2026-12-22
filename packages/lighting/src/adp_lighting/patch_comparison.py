@@ -7,6 +7,48 @@ from .store import StateError
 COMPARABLE_ERRORS = {"address_conflict", "gdtf_footprint_mismatch"}
 
 
+def explain_overlaps(report: dict) -> dict:
+    if "patch_source" in report:
+        raise StateError("Overlap explanation requires the default field CSV profile")
+    if report["unpaired_design"] or report["unpaired_patch"]:
+        raise StateError("Overlap explanation requires a complete fixture match")
+    matches = {match["patch"]["record"]: match for match in report["matches"]}
+    if any("gdtf" not in match["design"] for match in matches.values()):
+        raise StateError("Overlap explanation requires a GDTF-checked design")
+
+    unverified = [
+        {"patch_record": record, "universe": match["patch"]["universe"],
+         "fixture_uuid": match["design"]["uuid"], "mode": match["design"]["gdtf_mode"],
+         "reason": match["design"]["gdtf"]["error"]}
+        for record, match in sorted(matches.items())
+        if "footprint_check" not in match
+    ]
+    conflicts = []
+    for issue in report["issues"]:
+        if issue["code"] != "address_conflict":
+            continue
+        records = issue["patch_records"]
+        pair = [matches[record] for record in records]
+        first, last = issue["overlap"]
+        declared_end = min(
+            last, *(match["patch"]["address"] + match["patch"]["footprint"] - 1 for match in pair)
+        )
+        verified = all("footprint_check" in match for match in pair)
+        added_first = max(first, declared_end + 1)
+        conflicts.append({
+            "universe": issue["universe"], "patch_records": records, "overlap": [first, last],
+            "declared_slots": [first, declared_end] if first <= declared_end else None,
+            "gdtf_added_slots": [added_first, last] if verified and added_first <= last else None,
+            "both_footprints_verified": verified,
+            "widths": [
+                {"patch_record": match["patch"]["record"], "declared": match["patch"]["footprint"],
+                 "gdtf": match.get("footprint_check", {}).get("gdtf_footprint")}
+                for match in pair
+            ],
+        })
+    return {"conflicts": conflicts, "unverified_footprints": unverified}
+
+
 def patch_findings(report: dict) -> tuple[dict, dict]:
     if "patch_source" in report:
         raise StateError("Comparison requires the default field CSV profile")

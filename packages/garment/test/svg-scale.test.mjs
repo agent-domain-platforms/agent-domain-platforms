@@ -53,12 +53,14 @@ test('Sandy SVG scale diagnosis measures exported and altered files without chan
       return file;
     };
     const half = altered('half-scale', source.replace(viewBox, `${x} ${y} ${2 * width} ${2 * height}`));
+    assert.match(source, /\bheight="741\.22mm"/, 'The synthetic export must have the documented viewport height');
+    const mixedUnit = altered('mixed-unit', source.replace('height="741.22mm"', 'height="74.122cm"'));
     const missing = altered('missing', source.replace(tagged, ''));
     const duplicate = altered('ambiguous', source.replace(tagged, tagged + tagged.replace(/\bid="[^"]+"/, 'id="second-metric-box"')));
     const aspect = altered('aspect-ratio', source.replace(viewBox, `${x} ${y} ${2 * width} ${height}`));
     const transform = altered('transform', source.replace(tagged, tagged.replace('<path', '<path transform="scale(2)"')));
     const malformed = altered('malformed', source.replace(/<\/svg>\s*$/, '</g>'));
-    const files = { original, half, missing, duplicate, aspect, transform, malformed };
+    const files = { original, half, mixedUnit, missing, duplicate, aspect, transform, malformed };
     const inputHashes = Object.fromEntries(Object.entries(files).map(([name, file]) => [name, sha(file)]));
 
     const measure = (label, svg, flags, status, size, ratios, reason = null) => {
@@ -81,6 +83,11 @@ test('Sandy SVG scale diagnosis measures exported and altered files without chan
     const reduced = measure('half', half, reference, 'mismatch', [50, 25], [2, 2]);
     assert.deepEqual(reduced.viewport_mm, normal.viewport_mm);
     assert.deepEqual(reduced.reference, { ...normal.reference, matches_export: false });
+    const mixed = measure('mixedUnit', mixedUnit, reference, 'indeterminate', null, null, 'missing_mm_viewport');
+    assert.equal(mixed.viewport_mm, null);
+    assert.equal(mixed.view_box, null);
+    assert.equal(mixed.metric_box_user_units, null);
+    assert.deepEqual(mixed.reference, { ...normal.reference, matches_export: false });
     assert.equal(measure('missing', missing, {}, 'indeterminate', null, [1, 1], 'metric_box_missing').reference, null);
     measure('duplicate', duplicate, {}, 'indeterminate', null, [1, 1], 'metric_box_ambiguous');
     measure('aspect', aspect, {}, 'indeterminate', null, null, 'unsupported_aspect_ratio');

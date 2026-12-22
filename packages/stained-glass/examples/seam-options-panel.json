@@ -1,0 +1,11 @@
+{
+  "units": "mm",
+  "panel_size": [120, 50],
+  "pieces": [
+    {"id": "left", "material_id": "amber", "outer": [[0, 0], [61, 0], [61, 50], [0, 50]]},
+    {"id": "right", "material_id": "blue", "outer": [[61, 0], [120, 0], [120, 50], [61, 50]]}
+  ],
+  "shared_seams": [
+    {"id": "seam-1", "left_piece": "left", "right_piece": "right", "points_mm": [[61, 0], [61, 50]]}
+  ]
+}

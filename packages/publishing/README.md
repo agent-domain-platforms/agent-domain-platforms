@@ -124,6 +124,29 @@ For the first `edit-row` request, combine its proposed edit with a new operation
 
 Duplicate IDs, added or removed IDs, and reordered IDs produce distinct error codes. Correct the snapshot and use a new operation ID. Exact retries return the stored plan. If the head has advanced, inspect it and plan again from the current data before staging an edit.
 
+### Check a price plan against an approved batch
+
+Use the source or source-distribution example [`check-approved-prices.py`](examples/check-approved-prices.py) with a saved `plan-table-edits` response and a fresh bare `inspect` response from the same workspace. It works with the existing Alpha 10 CLI. The example runs separately from the installed CLI.
+
+Keep an independent `approved-prices.json` with the approved head revision and the complete batch in table order. For example, using the revision in the two-snapshot example above:
+
+```json
+{
+  "base_revision_id": "<head_revision_id>",
+  "prices": [{"row_id": "007", "price": "000790"}]
+}
+```
+
+```sh
+adp-publishing --state catalog-state plan-table-edits --request plan.json > price-plan.json
+adp-publishing --state catalog-state inspect > head.json
+python examples/check-approved-prices.py --plan price-plan.json --approval approved-prices.json --head head.json
+```
+
+Exit 0 and `decision: "ready_to_stage"` make the returned `edits` and typed `reference` eligible for the usual `edit-row` calls. IDs and prices must match as literal strings. A different price such as `"790"` fails approval even when its numeric value equals `"000790"`. A mixed, empty, reordered or partly approved batch exits 1 and returns `decision: "stop"` with a reason and no edit fragments. The example reads files and never stages or commits. Check the current revision before staging, then validate the exact candidate before committing.
+
+Use trusted CLI responses and an independently approved list. This comparison does not establish who approved a price or recover digits already lost during spreadsheet export.
+
 ## Compare approved card alternatives
 
 From the same source distribution or tagged package directory, run the second example with the installed Alpha 10 CLI on PATH. It probes two descriptions and two placements with a budget of three rendering attempts. The preferred text overflows in both placements, the fallback passes in the original placement, and the last combination remains unexecuted. The example selects the passing option, validates that exact candidate and exports the committed PDF.

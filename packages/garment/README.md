@@ -129,6 +129,22 @@ Read `result.status` even when `ok` is `true`. The command expects the Sandy exp
 
 `reference.matches_export` is a byte-hash comparison with the selected committed SVG. An edited file may still pass the scale check. Command errors such as an unreadable file, invalid XML, or an invalid committed reference use the regular nonzero error envelope. The diagnostic never writes the SVG or state and accepts no operation ID. A repeated call reads the current bytes again.
 
+#### Reproduce a mixed-unit viewport
+
+In the package source directory, use PowerShell 7 and unused output paths. The stock synthetic export has a width of `1538.02mm` and a height of `741.22mm`.
+
+```powershell
+node ./bin/adp-garment.mjs init --state ./scale-mm-state.json --input ./examples/sandy.json --operation-id scale-mm-init
+node ./bin/adp-garment.mjs export --state ./scale-mm-state.json --out ./scale-mm-export --operation-id scale-mm-export
+$svg = Get-Content -Raw -Encoding utf8 ./scale-mm-export/pattern.svg
+$mixed = $svg.Replace('height="741.22mm"', 'height="74.122cm"')
+if ($mixed -ceq $svg -or (Test-Path ./scale-mixed.svg)) { throw 'Expected the stock height and an unused copy path.' }
+Set-Content -Encoding utf8NoBOM -NoNewline ./scale-mixed.svg -Value $mixed
+node ./bin/adp-garment.mjs diagnose-scale --svg ./scale-mixed.svg --state ./scale-mm-state.json
+```
+
+Both the Alpha 10 installed CLI and the source CLI return `ok: true` with `result.status: "indeterminate"`, `result.reason: "missing_mm_viewport"`, `result.measured_mm: null` and `result.reference.matches_export: false` for this copy. `74.122cm` expresses the same length as `741.22mm`, but the diagnostic requires explicit `mm` for both root dimensions and performs no unit conversion. Start with the original Sandy export. A doubled `viewBox` with the original mm viewport yields `mismatch`, and an unsupported transform on the marker or an ancestor yields `indeterminate` with `unsupported_transform_or_style`.
+
 ### Check whether an export fits a projection area at 1:1
 
 From the package source directory, use the project and export from the source variant of workflow 1. `check-projection` is available in the source checkout. The Alpha 10 archive above predates this command.

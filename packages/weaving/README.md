@@ -120,7 +120,9 @@ $demo = Join-Path $PWD ('runtime-state/demo-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $demo | Out-Null
 function Invoke-Weave {
     $response = & $adp --state "$demo/state" @args | ConvertFrom-Json
-    if (-not $response.ok) { throw ($response.error | ConvertTo-Json -Compress) }
+    if ($LASTEXITCODE -ne 0 -or $response.ok -ne $true) {
+        throw ($response.error | ConvertTo-Json -Compress)
+    }
     $response.result
 }
 $source = 'examples/repeat-boundary.wif'
@@ -159,12 +161,22 @@ Invoke-Weave export --operation-id export-audit --artifact $repeat.artifact_id -
 
 ### Search for a treadling alternative
 
-Run the common setup above first. This example starts a separate workspace and uses the same input file. Treadle 1 at pick 2 leaves warp end 4 unbounded. Treadle 4 passes at three crossings.
+Run the common setup above first. This example starts a separate workspace and uses the same input file. Treadle 1 at pick 2 leaves warp end 4 unbounded. Treadle 4 passes at three crossings. The next section audits the export against a separately recorded synthetic approval.
 
 ```powershell
 $demo = Join-Path $PWD ('runtime-state/search-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $demo | Out-Null
-$originSearch = Invoke-Weave import --operation-id import-search --input examples/repeat-boundary.wif
+$version = Invoke-Weave --version
+if ($version.name -cne 'agent-domain-weaving' -or $version.version -cne '0.1.0a6') {
+    throw 'Use the verified Alpha 10 wheel or the matching source build'
+}
+$trustedOriginalSha = 'b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e'
+$approvedEdits = '[{"section":"THREADING","index":3,"value":1},{"section":"TREADLING","index":2,"value":4}]'
+$sourceInfo = Invoke-Weave inspect --input $source
+if ($sourceInfo.profile -cne 'preserving-4shaft-v0.1' -or $sourceInfo.sha256 -cne $trustedOriginalSha) {
+    throw 'Stop. The source differs from the approved four-shaft fixture'
+}
+$originSearch = Invoke-Weave import --operation-id import-search --input $source --sha256 $trustedOriginalSha
 $base = Invoke-Weave rethread --operation-id thread-search --ref $originSearch.ref --end 3 --shaft 1
 $plan = Invoke-Weave search --operation-id search-pick --ref $base.ref --choices '{"2":[1,4]}' --max-float 3 --periodic-ends --periodic-picks
 if ($plan.passing.Count -eq 0) { throw 'No passing treadling choice' }
@@ -175,7 +187,7 @@ $checked = Invoke-Weave verify --operation-id verify-choice --ref $chosen.ref --
 if (-not $checked.data.passed) { throw 'Selected candidate failed verification' }
 $saved = Invoke-Weave commit --operation-id commit-choice --ref $chosen.ref --evidence $checked.artifact_id
 $selectedWif = "$demo/selected.wif"
-Invoke-Weave export --operation-id export-choice --ref $saved.ref --out $selectedWif
+$exportReceipt = Invoke-Weave export --operation-id export-choice --ref $saved.ref --out $selectedWif
 ```
 
 To try crossing protection, run the following command after creating `$base` in this workflow and before committing. Both allowed treadles would change the protected crossings, so `passing` is empty and `rejected` lists the affected coordinates. Using `[[2,4]]` lets treadle 4 pass. Apply and verify its edits on the same `input_ref`.
@@ -205,18 +217,32 @@ Invoke-Weave export --operation-id export-eight --ref $saved.ref --out "$demo/ed
 
 ### Compare an export with approved edits
 
-Use the original four-shaft WIF and the export saved as `$selectedWif` in [Search for a treadling alternative](#search-for-a-treadling-alternative).
+Continue in the same PowerShell session after [Search for a treadling alternative](#search-for-a-treadling-alternative). The synthetic approval records the exact original SHA-256 and the two required final assignments before editing. The native export supplies `$exportReceipt.sha256`. For your own draft, retain the original digest and approval together before editing and keep the export receipt. If you only have the export operation ID, call `status --operation-id ID` in that workspace. When `result.state` is `succeeded`, recover the digest from `result.receipt.result.sha256`. If the original approval or successful export record is missing, leave approval pending.
 
 ```powershell
-$allowed = '[{"section":"THREADING","index":3,"value":1},{"section":"TREADLING","index":2,"value":4}]'
-& $adp compare-edits --original examples/repeat-boundary.wif --exported $selectedWif --allowed-edits $allowed
+if ($trustedOriginalSha -cnotmatch '^[0-9a-f]{64}$' -or
+    $exportReceipt.sha256 -cnotmatch '^[0-9a-f]{64}$' -or
+    [string]::IsNullOrWhiteSpace($approvedEdits)) {
+    throw 'Approval pending. Obtain the original digest, approved edits and native export digest'
+}
+$comparison = Invoke-Weave compare-edits --original $source --exported $selectedWif --allowed-edits $approvedEdits
+if ($comparison.original_sha256 -cne $trustedOriginalSha) {
+    throw 'Approval pending. The original does not match the approved digest'
+}
+if ($comparison.matches -ne $true) {
+    throw ('Approval pending. First byte mismatch ' + ($comparison.first_mismatch | ConvertTo-Json -Compress))
+}
+if ($comparison.exported_sha256 -cne $exportReceipt.sha256) {
+    throw 'Approval pending. The file does not match the recorded export digest'
+}
+$comparison | Select-Object matches, original_sha256, exported_sha256
 ```
 
 List each required final assignment once. In `THREADING`, the one-based `index` is the warp end and `value` is its shaft. In `TREADLING`, they are the pick and treadle. `[]` requires byte identity. An assignment that already has the approved value retains its original numeric spelling.
 
-A completed comparison returns `ok: true`. Accept the file only if `result.matches` is also true. A mismatch reports `first_mismatch` using a zero-based byte offset and a one-based line and byte column in the expected export. `expected_byte` and `exported_byte` are integers or `null` at EOF. Invalid originals or rules and file I/O errors return `ok: false`.
+The example returns `matches: true`. The original digest starts with `b7796096` and the export digest with `7a7b828d`. A completed CLI comparison returns `ok: true` even on a mismatch. `first_mismatch` uses a zero-based byte offset and a one-based line and byte column in the expected export. Invalid originals or rules and file I/O errors return `ok: false`.
 
-Compare `result.original_sha256` with the original revision's import digest and `result.exported_sha256` with the export receipt when connecting the check to a workspace. The command does not access that workspace or write either input. Repeating it with the same file bytes and rules gives the same result. Both files are limited to 1 MiB. The comparison checks preservation of all other bytes and the approved final assignments. Use `verify` separately to check floats.
+`compare-edits` reads both files without opening the workspace or changing either input. Both files are limited to 1 MiB. Use `verify` separately to check floats. If a third-party editor has re-saved the WIF, retain that file for separate review. A matching drawdown after re-save can coexist with changed comments, production metadata or line endings. Use the retained native export for the byte-preservation check.
 
 ### Preview a four-shaft direct tie-up
 

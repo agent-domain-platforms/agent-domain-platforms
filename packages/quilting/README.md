@@ -36,6 +36,23 @@ The calculation derives cuts from the specified size's grid and fabric. Each pie
 
 A scenario that would emit an integer above 9,007,199,254,740,991 is reported as infeasible with `derived_integer_out_of_range`. Its `paths` identify the affected fields relative to that scenario. The other width is still evaluated.
 
+### Use measured width for the same cutting list
+
+From the package directory, use the published Alpha 10 CLI to compare the same 12 block cuts at two hypothetical usable widths:
+
+```sh
+adp-quilting compare-fabric-widths examples/valid-original.json small blocks 408 407
+```
+
+Enter the measured usable width after excluding selvage and any unusable edges. A nominal 51-inch width can have only 50⅞ inches available for cutting. The original pattern calls for 8 × 6 inch finished blocks. A ¼-inch seam on each edge gives 8½ × 6½ inch cuts. Six cuts fit across 51 inches, and five fit across 50⅞ inches.
+
+| Usable width | Cuts per strip | Strips | `consumed_ticks` | `purchase_ticks` after rounding up |
+| --- | ---: | ---: | ---: | ---: |
+| 51 in (408 ticks) | 6 | 2 | 104 (13 in) | 108 (13½ in) |
+| 50⅞ in (407 ticks) | 5 | 3 | 156 (19½ in) | 180 (22½ in) |
+
+One tick is ⅛ inch. Both scenarios have `feasible: true`. Each purchase rounds up to the smallest multiple of 4½ inches that covers the consumed length. Confirm `feasible` before reading the lengths and counts. The comparison leaves the pattern, center panel and other size unchanged.
+
 ## Check cuts against fabric on hand
 
 In a development checkout that declares `check-cut-stock` in `adp-quilting capabilities`, run this from the package directory:

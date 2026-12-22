@@ -4,6 +4,8 @@ Open-source libraries for quilt pattern audits, multilingual subtitle retiming, 
 
 [Find all 11 libraries by input and task](site/libraries.json) · [Download the JSON index](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json)
 
+Choose a [validation check by input and decision](docs/validation-checks.json) for eight source workflows. Each entry links to the package instructions and tells an agent when to stop for review. For DMX slot explanations, check that the CLI lists `explain-overlaps`.
+
 [Try eleven source workflows](docs/insight-workflows.md) · [Find the command for your input (JSON)](docs/insight-workflows.json) · [Earlier validation changes](docs/validation-preview.md). The tagged installers below retain their published behavior.
 
 Three tools ship separately. Each entry in the index has its own version, input requirements, limitations, installation command and CLI contract.

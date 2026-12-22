@@ -154,7 +154,7 @@
         "fields": ["x_mm", "material_areas_mm2"],
         "semantics": "A probed binary64 position inside the nominal range that passes the existing geometry and material checks. Null means no probe passed."
       },
-      "next_action": "Pass suggestion.x_mm, base_revision and seam to move-seam. Validate the resulting candidate with the same caps before commit. To retain the target position instead, compare reassign-material on its candidate if the user permits a change of material."
+      "next_action": "If nominal_range_mm is null, the nominal caps are infeasible. If the range exists but suggestion is null, no tested position is available. Read suggestion.x_mm only when suggestion exists. Draft the move using base_revision and seam, then validate it with the same caps. Keep the committed revision until approval. To retain the target position, compare reassign-material on its candidate if the user permits a change of material."
     },
     "split-piece": {
       "status": "experimental",
@@ -325,6 +325,8 @@
   },
   "examples": [
     "examples/two-rectangles.json",
+    "examples/compare-seam-options.py",
+    "examples/seam-options-panel.json",
     "examples/material-recovery-task.md",
     "examples/cut-guide.py",
     "examples/pdf-preflight.py",

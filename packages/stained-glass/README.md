@@ -192,6 +192,22 @@ revision = call(store, "commit", "--candidate", candidate, "--validation", passe
 
 These are projected design areas for one vertical seam. The query does not assess whether pieces fit on a stock sheet or can be fabricated.
 
+### Compare options before approving a move
+
+Run the [comparison example](examples/compare-seam-options.py) with a fresh store and a Python environment whose installed CLI lists `seam-range`. The synthetic panel is 120 × 50 mm with an original seam at x=61 mm. Compare a requested x=76 mm against amber and blue caps of 3,100 and 2,980 mm², respectively.
+
+```sh
+python examples/compare-seam-options.py glass-options-example
+```
+
+| Candidate | Amber / blue area (mm²) | Deficit (mm²) | Validation |
+| --- | ---: | --- | --- |
+| Keep x=76 mm and retain both materials | 3,800 / 2,200 | Amber 700 | Fails |
+| Keep x=76 mm and reassign the left piece to blue | 0 / 6,000 | Blue 3,020 | Fails |
+| Keep both materials and move to x=62 mm | 3,100 / 2,900 | None | Passes |
+
+The suggested x=62 mm is inside the inclusive nominal interval [60.4, 62] mm. The example also stops on two separate responses. A null `nominal_range_mm` means the caps have no feasible nominal position. A nonempty interval with a null `suggestion` means the probes found no tested position. Read `suggestion.x_mm` only when the suggestion exists. The example validates each draft against the same original caps and leaves the original revision current. Commit a passing draft only after approval.
+
 ## Export a shared-seam cut guide
 
 Use version `0.1.0a4` or an installation whose `capabilities` lists `export-cut-guide`. Earlier `0.1.0a3` archives predate the command. Start with a current committed two-rectangle revision and provide a finite decimal total gap `G` in mm. The guide deducts `G/2` from each facing edge. With panel width `W` and seam at `s`, the valid range is `0 ≤ G < 2 × min(s, W−s)`. The gap is required. Explicit zero produces a separate guide and its two outlines coincide along the original seam. An input whose requested offset or remaining width vanishes at binary64 coordinate precision returns `CUT_GUIDE_PRECISION`. Use `INVALID_CUT_GAP` details to identify a geometric range error.

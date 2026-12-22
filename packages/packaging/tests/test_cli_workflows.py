@@ -759,6 +759,20 @@ class PackagingCLIWorkflows(unittest.TestCase):
         self.reject("UNSUPPORTED_INPUT", "init", "--svg", hidden, "--spec", self.spec_path,
                     "--operation-id", self.operation_id("hidden-init"))
 
+    def test_missing_pdf_glyph_cannot_pass_on_size_and_barcode_alone(self):
+        example = EXAMPLES / "consumer" / "check_missing_glyph.py"
+        out = self.work / "glyph-proof"
+        process = subprocess.run([sys.executable, "-B", str(example), "--out", str(out)], cwd=PACKAGE,
+                                 env=self.env, capture_output=True, encoding="utf-8", timeout=120)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        result = json.loads(process.stdout)
+        good, bad = result["complete"], result["pdf_only_omission"]
+        self.assertEqual((good["status"], bad["status"]), ("pass", "fail"))
+        self.assertEqual((good["text"], bad["text"]), ("BOTANICAL HAND SOAP REFILL", "BOTANICAL HAND SOAP REILL"))
+        self.assertEqual(result["candidate_commit_rejected"], "VALIDATION_FAILED")
+        self.assertTrue(result["confirmed_artifact_preserved"])
+        self.assertEqual({item["origin"] for item in bad["issues"] if item["code"] == "COPY_MISMATCH"}, {"pdf"})
+
     def test_unknown_spec_version_and_keys_are_rejected(self):
         variants = (
             ("schema-version", lambda spec: spec.update(schema_version="2")),

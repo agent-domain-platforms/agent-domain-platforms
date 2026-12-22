@@ -260,6 +260,67 @@ def test_patch_identity_audit_distinguishes_reuse_swaps_and_address_moves(cli, t
     assert db.read_bytes() == original_store and handoff.read_bytes() == original_csv
 
 
+def test_explain_overlaps_separates_declared_added_and_unverified_widths(cli, tmp_path):
+    inputs = tmp_path / "mixed"
+    subprocess.run([sys.executable, str(EXAMPLES / "make_overlap_explanation_fixture.py"), str(inputs)],
+                   check=True)
+    database = tmp_path / "store.sqlite"
+    with open_store(database, create=True) as store:
+        def import_file(kind, path, **options):
+            return workflow.import_source(store, kind, path.read_bytes(), **options)["revision"]
+
+        def validate_pair(design, patch, mapping=b"{}"):
+            candidate = workflow.propose(store, design, patch, store.head(), mapping)["candidate"]
+            return workflow.validate(store, candidate)
+
+        clean_design = import_file("design", EXAMPLES / "design-with-gdtf.mvr", with_gdtf=True)
+        good_patch = import_file("patch", EXAMPLES / "field-ok.csv")
+        good = validate_pair(clean_design, good_patch, (EXAMPLES / "mapping.json").read_bytes())
+        head = workflow.commit(store, good["candidate"], good["validation"])["revision"]
+        mixed_design = import_file("design", inputs / "design.mvr", with_gdtf=True)
+        patch = import_file("patch", inputs / "field.csv")
+        mixed = validate_pair(mixed_design, patch)
+        plain = validate_pair(import_file("design", inputs / "design.mvr"), patch)
+        # Put the unresolved fixture on the witness pair instead of a separate universe.
+        changed = (inputs / "field.csv").read_bytes().replace(b"Profile,2,1,16", b"Profile,1,7,16")
+        uncertain_patch = workflow.import_source(store, "patch", changed)["revision"]
+        uncertain = validate_pair(mixed_design, uncertain_patch)
+
+    artifact = cli("export-csv", "--revision", head, "--operation-id", "prior")["artifact"]
+    handoff = tmp_path / "handoff.csv"
+    cli("write-artifact", "--artifact", artifact, "--output", handoff)
+    saved = handoff.read_bytes()
+
+    def explain(item, *, code=0):
+        return cli("explain-overlaps", "--validation", item["validation"], code=code)
+
+    before = database.read_bytes()
+    answer = explain(mixed)
+    assert answer == explain(mixed)
+    assert answer["ok"] and not answer["valid"]
+    assert answer["validation"] == mixed["validation"] and answer["design"] == mixed_design and answer["patch"] == patch
+    assert answer["conflicts"] == [{
+        "universe": 1, "patch_records": [2, 3], "overlap": [3, 8],
+        "declared_slots": [3, 4], "gdtf_added_slots": [5, 8], "both_footprints_verified": True,
+        "widths": [{"patch_record": 2, "declared": 4, "gdtf": 8}, {"patch_record": 3, "declared": 8, "gdtf": 8}],
+    }]
+    unknown, = answer["unverified_footprints"]
+    assert (unknown["patch_record"], unknown["universe"], unknown["reason"]) == (4, 2, "unknown_gdtf_mode")
+    extra = next(item for item in explain(uncertain)["conflicts"] if 4 in item["patch_records"])
+    assert extra["declared_slots"] == [7, 10]
+    assert extra["gdtf_added_slots"] is None and not extra["both_footprints_verified"]
+    assert explain(good)["valid"] and not explain(good)["conflicts"]
+    assert "GDTF-checked" in explain(plain, code=2)["error"]
+    assert database.read_bytes() == before
+    blocked = ("commit", "--candidate", mixed["candidate"], "--validation", mixed["validation"],
+               "--operation-id", "blocked-overlap-explanation")
+    failure = cli(*blocked, code=2)
+    assert cli(*blocked, code=2) == {**failure, "replayed": True}
+    assert cli("status")["head"] == head
+    assert cli("verify-csv", "--revision", head, "--file", handoff)["rows"] == 3
+    assert handoff.read_bytes() == saved
+
+
 def test_compare_rejects_corrupt_validation_without_writing(cli, tmp_path):
     path = tmp_path / "store.sqlite"
     with open_store(path, create=True) as store:

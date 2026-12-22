@@ -48,6 +48,18 @@ def test_real_width_example_in_reverse_order():
     assert [(row["width_ticks"], row["purchase_ticks"]) for row in scenarios] == [(271, 396), (272, 288)]
 
 
+def test_original_cut_list_crosses_six_block_boundary():
+    pattern = json.loads(FIXTURE.with_name("valid-original.json").read_bytes())
+    report = compare_fabric_widths(pattern, "small", "blocks", 408, 407)
+    assert report["units"] == "eighth-inch" and report["purchase_increment_ticks"] == 36
+    across_six, across_five = report["scenarios"]
+    assert all(row["feasible"] for row in report["scenarios"])
+    assert across_six["strip_plan"][0]["pieces_per_strip"] == 6
+    assert across_five["strip_plan"][0]["pieces_per_strip"] == 5
+    assert [(row["strips"], row["consumed_ticks"], row["purchase_ticks"])
+            for row in report["scenarios"]] == [(2, 104, 108), (3, 156, 180)]
+
+
 @pytest.mark.parametrize("increment", [MAX_JSON_INTEGER - 1, MAX_JSON_INTEGER])
 def test_safe_purchase_lengths_at_limit(increment):
     pattern = json.loads(FIXTURE.read_bytes())

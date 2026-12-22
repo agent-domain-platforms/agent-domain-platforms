@@ -126,6 +126,65 @@ def test_bilingual_review_and_export(cli, tmp_path):
     cli("verify", "--artifact", export["artifact_id"], "--bundle", out, error="ARTIFACT_MISMATCH")
 
 
+def test_sparse_source_numbers_are_distinct_from_output_ordinals(cli, tmp_path):
+    fixture = EXAMPLES / "source-numbers"
+    sources = {lang: parse_srt((fixture / f"{lang}.srt").read_text(encoding="utf-8"), lang)
+               for lang in ("ko", "en")}
+    inputs = {fixture / name: (fixture / name).read_bytes()
+              for name in ("ko.srt", "en.srt", "cuts.json", "decisions.json")}
+    files = {"ko": fixture / "ko.srt", "en": fixture / "en.srt", "cuts": fixture / "cuts.json"}
+    plan = propose(cli, **files)
+    candidate = plan["candidate_id"]
+    view = cli("review", "--candidate", candidate)
+    assert view["pending"] == ["ko:7", "en:105"]
+    assert [(r["cue_id"], r["source"]["number"], r["classification"]) for r in view["rows"]] == [
+        ("ko:42", 42, "kept"), ("ko:7", 7, "boundary"), ("ko:90", 90, "moved"),
+        ("en:42", 42, "kept"), ("en:105", 105, "boundary"), ("en:9", 9, "moved"),
+    ]
+
+    choices = fixture / "decisions.json"
+    resolved = resolve(cli, candidate, decisions=choices)
+    checked = validate(cli, resolved["candidate_id"])
+    assert checked["valid"] is True
+    committed = commit(cli, resolved["candidate_id"], checked["validation_id"])
+    assert commit(cli, resolved["candidate_id"], checked["validation_id"]) == committed
+    revision = committed["revision_id"]
+    bundle = tmp_path / "numbers.zip"
+    artifact = cli("export", "--request-id", "export", "--revision", revision, "--out", bundle)
+    zip_bytes = bundle.read_bytes()
+    with zipfile.ZipFile(bundle) as archive:
+        report = json.loads(archive.read("review.json"))
+        assert report["rows"] == resolved["rows"]
+        assert next(r for r in report["rows"] if r["cue_id"] == "en:105")["output_time_ms"] is None
+        for lang, expected in {"ko": [(42, 100, 600), (7, 800, 1000), (90, 1000, 1500)],
+                               "en": [(42, 300, 700), (9, 1400, 1900)]}.items():
+            rows = [r for r in report["rows"] if r["language"] == lang and r["output_time_ms"] is not None]
+            assert [(r["source"]["number"], *r["output_time_ms"]) for r in rows] == expected
+            original = {cue["number"]: cue["lines"] for cue in sources[lang]}
+            assert parse_srt(archive.read(f"{lang}.srt").decode("utf-8"), lang) == [
+                {"number": ordinal, "start_ms": start, "end_ms": end, "lines": original[number]}
+                for ordinal, (number, start, end) in enumerate(expected, 1)
+            ]
+
+    next_plan = propose(cli, "next-plan", "--base-revision", revision, **files)
+    next_candidate = next_plan["candidate_id"]
+    pending = validate(cli, next_candidate, "next-pending")
+    assert pending["valid"] is False
+    wrong = tmp_path / "wrong-decisions.json"
+    wrong.write_text('{"ko:2":"keep","en:105":"drop"}', encoding="utf-8")
+    state = tmp_path / "review.db"
+    state_bytes = state.read_bytes()
+    resolve(cli, next_candidate, "retry-decisions", decisions=wrong, error="INVALID_DECISIONS")
+    commit(cli, next_candidate, pending["validation_id"], "blocked", error="UNRESOLVED_BOUNDARIES")
+    assert state.read_bytes() == state_bytes
+    assert cli("status")["current_revision"] == revision
+    assert cli("review", "--candidate", next_candidate)["pending"] == view["pending"]
+    assert resolve(cli, next_candidate, "retry-decisions", decisions=choices)["pending"] == []
+    assert bundle.read_bytes() == zip_bytes
+    assert cli("verify", "--artifact", artifact["artifact_id"], "--bundle", bundle)["verified"]
+    assert {path: path.read_bytes() for path in inputs} == inputs
+
+
 def test_request_replay_and_replan_use_original_clock(cli, tmp_path):
     revision = _decide_and_commit(cli)
     original = cli("status", "--request", "plan")["result"]

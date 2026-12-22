@@ -52,6 +52,7 @@ def arguments(argv):
     propose.add_argument("--mapping", type=Path)
     command("validate", write=True, refs=("candidate",))
     command("compare-validations", refs=("before", "after"))
+    command("explain-overlaps", refs=("validation",))
     command("audit-patch-identity", refs=("before", "after"))
     slots = command("suggest-free-slots", refs=("universe", "start", "width"))
     occupancy = slots.add_mutually_exclusive_group(required=True)
@@ -152,6 +153,9 @@ def execute(args):
         case "compare-validations":
             with open_store(args.store) as store:
                 return {"ok": True, **workflow.compare_validations(store, args.before, args.after)}
+        case "explain-overlaps":
+            with open_store(args.store) as store:
+                return {"ok": True, **workflow.explain_validation_overlaps(store, args.validation)}
         case "audit-patch-identity":
             with open_store(args.store) as store:
                 return {"ok": True, **workflow.audit_patch_identity(store, args.before, args.after)}
