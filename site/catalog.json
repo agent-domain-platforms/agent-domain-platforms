@@ -83,6 +83,12 @@
       "photo": "https://agent-domain-platforms.github.io/agent-domain-platforms/source/photo/check.json"
     }
   },
+  "validation_checks": {
+    "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/validation-checks.json",
+    "sha256": "401224092f32a78b244f79a96db2c61192c2ddcdc6dd0fb65bb5b8e95f17d947",
+    "source_only": true,
+    "tag": "preview-20261223.1"
+  },
   "independent_releases": [
     {
       "schema_version": 1,

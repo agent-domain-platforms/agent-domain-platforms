@@ -21,6 +21,7 @@ import first_checks
 import observed_checks
 import preview_guides
 import selection_guide
+import validation_index
 import workflow_examples
 import workflow_report
 import workflow_routes
@@ -456,7 +457,7 @@ def result_link(item, label):
     return f'<a href="{escape(item["evidence_url"])}">{label}</a> · {description}'
 
 
-def write_task(platform, skill_ref, routes, scope):
+def write_task(platform, skill_ref, routes, scope, validations):
     domain = platform["domain"]
     title, body = task_guide(domain)
     url = f"{BASE}tasks/{domain}/"
@@ -584,6 +585,7 @@ def write_task(platform, skill_ref, routes, scope):
     content += (f'<aside><h2>Separate source preview</h2><p><a href="../../source/{domain}/">'
                 f'{escape(preview_guides.CASES[domain][0])}</a>. This requires a separate source '
                 'installation.</p></aside>')
+    content += validation_index.links(domain, validations)
     write(f"tasks/{domain}/index.html", page(f"{listing} | {title}", summary, url, content, "../../", app))
     return {**entry, "worked_example": example,
             "first_check": intake, "additional_checks": notes, "workflows": routes,
@@ -722,6 +724,9 @@ def write_home(entries, extras, guides):
 {items}
 </ul>
 <h2 id="source-checks">Source checks by input</h2>
+<p><a href="validation-checks.json">Nine validation checks across eight domains (JSON)</a>
+include exact fabric measurements and DMX overlap explanations in
+<a href="{REPO}/releases/tag/{validation_index.TAG}">{validation_index.TAG}</a>.</p>
 <p>These commands require the separate source preview. Each page lists prerequisites,
 sample observations and limits.</p>
 {preview_guides.links(guides)}"""
@@ -926,7 +931,7 @@ def command_index(index):
     return result
 
 
-def write_indexes(index, entries, integrations, preview_link, guides):
+def write_indexes(index, entries, integrations, preview_link, guides, validation_link):
     history = json.loads((ROOT / "docs/installer-history.json").read_bytes())
     check_skill.validate_history(history, entries)
     # Only previously generated task data can be included. Hashing the catalog
@@ -944,6 +949,7 @@ def write_indexes(index, entries, integrations, preview_link, guides):
         "source_capability_index_url": INDEX,
         "all_libraries_url": BASE + "libraries.json",
         "source_preview": preview_link,
+        "validation_checks": validation_link,
         "independent_releases": index["independent_releases"],
         "command_check": {
             "url": BASE + "commands.json",
@@ -1005,6 +1011,7 @@ def write_indexes(index, entries, integrations, preview_link, guides):
         "",
         "> Task guides for open-source experimental alpha command-line tools.",
         f"[All libraries, inputs, limits and installation commands]({BASE}libraries.json)",
+        f"[Exact fabric fit, DMX overlap ranges and seven other source checks]({BASE}validation-checks.json)",
         f"[Source preview with eleven new file workflows and CLI arguments]({BASE}insight-workflows.json)",
         "",
         "## Source-only checks with preparation steps and expected results",
@@ -1212,11 +1219,19 @@ def main():
     scopes = check_commands.document((ROOT / "docs/integration-scopes.json").read_bytes())
     if set(scopes) != set(rows):
         raise ValueError("Review integration coverage for each published domain")
+    validations = validation_index.build((ROOT / "docs/validation-checks.json").read_bytes(), REPO)
+    write(validation_index.FILENAME, json_text(validations) + "\n")
+    validation_link = {
+        "url": BASE + validation_index.FILENAME,
+        "sha256": hashlib.sha256(OUTPUTS[validation_index.FILENAME]).hexdigest(),
+        "source_only": True,
+        "tag": validations["tag"],
+    }
     entries = []
     for platform in index["platforms"]:
         domain = platform["domain"]
         skill_ref = args.skill_ref if args.skill_ref is not None else SKILL_REFS.get(domain, SKILL_REF)
-        entries.append(write_task(platform, skill_ref, rows[domain]["workflows"], scopes[domain]))
+        entries.append(write_task(platform, skill_ref, rows[domain]["workflows"], scopes[domain], validations))
     commands["identifiers"] = check_skill.identifier_index(entries)
     reviews = check_commands.document((ROOT / "docs/example-commands.json").read_bytes())
     commands["bundled_examples"] = bundled_examples(entries, commands, reviews)
@@ -1236,11 +1251,14 @@ def main():
             preview_guides.render(item), "../../",
         ))
     libraries["source_preview"] = preview_link
+    libraries["validation_checks"] = validation_link
     write("libraries.json", json_text(libraries) + "\n")
     write("insight-workflows.json", json_text(preview) + "\n")
     write_home(entries, index["independent_releases"], guides)
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
     ko_body = ('<section><h2>입력 자료로 고르는 소스 프리뷰</h2>'
+               '<p><a href="../validation-checks.json">8개 분야 검증 항목 9개와 소스 ZIP 정보(JSON)</a>에서 '
+               '원단 실측 일치와 조명 주소 충돌 검증에 필요한 입력과 판정 기준을 확인할 수 있습니다.</p>'
                '<p>아래 11개 명령은 별도 소스 설치가 필요합니다. 영문 안내에서 입력 조건과 '
                '실행 예를 확인할 수 있습니다. <a href="../libraries.json">전체 목록과 배포판 구분 (JSON)</a></p>'
                + preview_guides.links(guides, korean=True) + '</section>' + ko_body)
@@ -1256,7 +1274,7 @@ def main():
         f"{BASE}discovery/", f"<article><h1>{escape(title)}</h1>{body}</article>", "../",
     ))
     integrations = write_integrations(entries)
-    write_indexes(index, entries, integrations, preview_link, guides)
+    write_indexes(index, entries, integrations, preview_link, guides, validation_link)
     write("site.css", STYLE + workflow_examples.STYLE + first_checks.STYLE + observed_checks.STYLE)
     if args.check:
         actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}
