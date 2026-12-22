@@ -1,6 +1,20 @@
 # Choose an Agent Skill by input
 
-Use the task guide to check the input type before installing anything. Each Skill describes a separate CLI. The versions here are package versions for [Alpha 10](../docs/verification-alpha10.md).
+Choose the input you have before installing a tool. Each Skill describes one CLI and identifies the release it supports.
+
+## Independent releases
+
+These three guides use the individual repositories’ `v0.1.0a1` wheels. Check the wheel digest and installed commands in each guide. The [source preview](../site/insight-workflows.json) has additional commands that require a separate installation.
+
+| Skill | Use it when | Check before proceeding |
+| --- | --- | --- |
+| [check-scan-sequence](https://github.com/agent-domain-platforms/archive-scans/blob/cc7bec12684ff43ecb581c328bfb1b5680d06430/skills/check-scan-sequence/SKILL.md) `0.1.0a1` | A 40-page scan batch can still have one missing page and one duplicate. | Compare the page register and intake list. Use image digests to identify OCR affected by rescans. |
+| [reconcile-gedcom-media](https://github.com/agent-domain-platforms/genealogy-media/blob/d1c888fb69d8e591b038795fff05a99e431a652c/skills/reconcile-gedcom-media/SKILL.md) `0.1.0a1` | Photos with the same filename may have changed places after a GEDCOM 7 migration. | Obtain a trusted baseline from before the move. Verify person and event links on the exported copy. |
+| [verify-photo-handoff](https://github.com/agent-domain-platforms/photo-handoff/blob/1d981a7c2109bf267df0bf4ec7f2dff1ba9c999c/skills/verify-photo-handoff/SKILL.md) `0.1.0a1` | A client revises a selection and different cameras reused the same file numbers. | Use both selections and a JPEG-to-RAW map. Hold ambiguous rows and verify the RAW and XMP delivery. |
+
+## Alpha 10
+
+The eight guides below use the package versions in the [Alpha 10 bundle](../docs/verification-alpha10.md).
 
 | Skill and package version | Inputs and limits | Workflow | Experimental workflow |
 | --- | --- | --- | --- |

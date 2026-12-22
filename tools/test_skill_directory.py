@@ -13,7 +13,8 @@ class SkillDirectory(unittest.TestCase):
     def test_each_selection_has_one_matching_skill_and_task(self):
         index = (ROOT / "skills/README.md").read_text(encoding="utf-8")
         profiles = json.loads((ROOT / "site/selection.json").read_bytes())["profiles"]
-        rows = [line for line in index.splitlines() if "/SKILL.md)" in line]
+        _, bundle = index.split("## Alpha 10\n")
+        rows = [line for line in bundle.splitlines() if "/SKILL.md)" in line]
         self.assertEqual(len(rows), len(profiles))
         for profile in profiles:
             name = profile["skill_name"]
@@ -28,6 +29,20 @@ class SkillDirectory(unittest.TestCase):
                 guide = (ROOT / "skills" / name / "SKILL.md").read_bytes()
                 self.assertEqual(hashlib.sha256(guide.replace(b"\r\n", b"\n")).hexdigest(),
                                  profile["skill_sha256"])
+
+    def test_independent_skill_links_match_their_release_repositories(self):
+        index = (ROOT / "skills/README.md").read_text(encoding="utf-8")
+        independent, _ = index.split("## Alpha 10\n")
+        rows = [line for line in independent.splitlines() if "/SKILL.md)" in line]
+        releases = json.loads((ROOT / "site/catalog.json").read_bytes())["independent_releases"]
+        self.assertEqual(len(rows), len(releases))
+        for release in releases:
+            repo = release["repository"]
+            with self.subTest(repo=repo):
+                pattern = (r"\[([a-z0-9-]+)\]\(" + re.escape(repo)
+                           + r"/blob/[0-9a-f]{40}/skills/\1/SKILL\.md\) `"
+                           + re.escape(release["version"]) + r"`")
+                self.assertEqual(sum(bool(re.search(pattern, line)) for line in rows), 1)
 
     def test_entry_links_resolve_in_a_checkout(self):
         for file in ("skills/README.md", "docs/verification-alpha4.md",
