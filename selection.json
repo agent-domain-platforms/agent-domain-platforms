@@ -67,7 +67,7 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/first-check.json",
-"sha256":"12fda09e9296e9a57ca4e94d4ed5d29aea156b24b00c89dc5e549f5d5bdaa685",
+"sha256":"20986b11697c8e4b9c857752e63d014fe6c39684cf4599a7b8b106095996c8c6",
 "required_extensions":[
 "wif"
 ]
@@ -260,7 +260,7 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/quilting/first-check.json",
-"sha256":"b47bb5ee2e3bc1cfb547cbbaedc189507b9bdf43b2d025e2262ef068004b0911",
+"sha256":"a08defff7ccacf7088990d726a28984e83369cea565618842997625bea8eebfd",
 "required_extensions":[
 "json"
 ],
@@ -311,7 +311,7 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/first-check.json",
-"sha256":"2d2ab2f7953b264eb6f1a0c40103d907eff341b5b482562d52ea538630312685",
+"sha256":"7d59d99760b02c7629b380557f129fb17b0d7c9d2c2d266bb206e1b649bf8146",
 "required_extensions":[
 "json",
 "srt",
@@ -361,7 +361,7 @@
 },
 "first_check":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/first-check.json",
-"sha256":"f1df4964a96134478aabe12fea0e20ba68ceac6a42cac784f12f26609db3919a",
+"sha256":"5aa2073aa03762c18b880e58f5e93b91dd34f27127e0854742bb1d405a9163d0",
 "required_extensions":[
 "csv",
 "json",
@@ -399,6 +399,6 @@
 "workflow_index":{
 "url":"https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
 "repository_copy":"https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-"sha256":"0ee4a603a08c696e70f91aa656f445ff9578d01157a1fe08e50fa6e7fb695ebb"
+"sha256":"8a0098eb56cba589d946bfbd1007fd344a7497a8151ef90b93d0451ed8853ded"
 }
 }
