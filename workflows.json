@@ -2,6 +2,106 @@
   "schema_version": "1",
   "release": "0.1.0-alpha.10",
   "scope": "Match the inputs and exclusions before choosing a CLI. Command and option names are identifiers only. Get arguments and prerequisites from setup_url. Check the installed version. Synthetic observations describe one run. Inspect your own result before committing or exporting. Each integration has its own limits. In sample_readback mode the script reads saved files. Check new outputs separately with fresh_export_check.",
+  "file_lookup": "Sort lowercase extensions without dots and join with +. Keep duplicates. Resolve each pointer in this document. first_check points to a sample URL. direct accepts those files plus the listed arguments. convert_and_prepare_revision requires conversion and local state. Read requires and stop_if before use. Coverage is partial. Never infer compatibility from suffixes alone.",
+  "by_file_set": {
+    "csv+csv": [
+      {
+        "domain": "publishing",
+        "kind": "convert_and_prepare_revision",
+        "workflow": "plan-table-edits",
+        "pointer": "/profiles/0/workflows/0"
+      }
+    ],
+    "csv+json+mvr": [
+      {
+        "domain": "lighting",
+        "kind": "first_check",
+        "pointer": "/profiles/7/first_check"
+      }
+    ],
+    "json": [
+      {
+        "domain": "publishing",
+        "kind": "first_check",
+        "pointer": "/profiles/0/first_check"
+      },
+      {
+        "domain": "garment",
+        "kind": "first_check",
+        "pointer": "/profiles/2/first_check"
+      },
+      {
+        "domain": "quilting",
+        "kind": "first_check",
+        "pointer": "/profiles/5/first_check"
+      },
+      {
+        "domain": "quilting",
+        "kind": "direct",
+        "workflow": "compare-fabric-widths",
+        "pointer": "/profiles/5/workflows/1"
+      }
+    ],
+    "json+json": [
+      {
+        "domain": "packaging",
+        "kind": "direct",
+        "workflow": "audit-sku-ean13",
+        "pointer": "/profiles/3/workflows/1"
+      }
+    ],
+    "json+pdf": [
+      {
+        "domain": "quilting",
+        "kind": "first_check",
+        "pointer": "/profiles/5/first_check"
+      }
+    ],
+    "json+srt+srt": [
+      {
+        "domain": "subtitles",
+        "kind": "first_check",
+        "pointer": "/profiles/6/first_check"
+      }
+    ],
+    "json+svg": [
+      {
+        "domain": "packaging",
+        "kind": "first_check",
+        "pointer": "/profiles/3/first_check"
+      }
+    ],
+    "json+wif+wif": [
+      {
+        "domain": "weaving",
+        "kind": "direct",
+        "workflow": "compare-edits",
+        "pointer": "/profiles/1/workflows/0"
+      }
+    ],
+    "pdf": [
+      {
+        "domain": "stained-glass",
+        "kind": "first_check",
+        "pointer": "/profiles/4/first_check"
+      }
+    ],
+    "svg": [
+      {
+        "domain": "garment",
+        "kind": "direct",
+        "workflow": "diagnose-scale",
+        "pointer": "/profiles/2/workflows/0"
+      }
+    ],
+    "wif": [
+      {
+        "domain": "weaving",
+        "kind": "first_check",
+        "pointer": "/profiles/1/first_check"
+      }
+    ]
+  },
   "profiles": [
     {
       "domain": "publishing",
@@ -176,8 +276,8 @@
           "experimental": false,
           "intent": "Check why my Sandy skirt SVG calibration box shrank even though the page size stayed the same.",
           "requires": "A UTF-8 Sandy SVG export with a viewport in millimetres, a proportional viewBox and the metric reference path.",
-          "stop_if": "Stop if the SVG uses px units or a scaled reference path, or if the task needs physical print or projector calibration.",
-          "inspect": "Read result.status even if ok is true. Accept scale only on pass and compare result.measured_mm with result.expected_mm.",
+          "stop_if": "Require mm on both axes. Stop for non-translation transforms or inline styles on the reference or its ancestors. Check print and projection separately.",
+          "inspect": "Read result.status even if ok is true. Compare result.measured_mm with result.expected_mm. On indeterminate, read result.reason and stop.",
           "example": "Doubling both viewBox spans in a synthetic Sandy SVG kept the page size fixed and produced a 50 by 25 mm box with mismatch status."
         },
         {
@@ -201,6 +301,9 @@
           "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/scale/comparison.json",
           "sha256": "e6af47bed905e80d63763934b2e9715059c5a5cd298ac7caf4a6b1a6b76b4c44"
         }
+      },
+      "review_guides": {
+        "diagnose-scale": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#sandy-reference"
       }
     },
     {
@@ -239,8 +342,8 @@
           "experimental": false,
           "intent": "Find which proposed font sizes fit the approved product name at its current anchor.",
           "requires": "Use a stored SVG label revision, ApprovalSpec v1, one editable Helvetica field, 1 to 8 distinct finite positive sizes in mm, and a separate proof folder.",
-          "stop_if": "Stop for PDF-only artwork, outlined text, unsupported cut shapes, automatic layout changes, or physical print approval.",
-          "inspect": "Read result.candidates[].status and issues. Open a passing proof, then patch, export, and validate before committing.",
+          "stop_if": "Limit each text field to 1024 printable ASCII characters. Stop for PDF-only artwork, outlined text, unsupported cut shapes or automatic layout changes.",
+          "inspect": "Check result.candidates[].status and issues. Verify the copy, patch, export and validate the final PDF. Check the decoded EAN-13 against the approval.",
           "example": "On the sample label, 5 mm crossed the safe edge and 4 mm was too small. Only 4.25 mm passed. Its PDF decoded to EAN-13 2345678901234."
         },
         {
@@ -264,6 +367,10 @@
           "evidence_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/label-fit/comparison.json",
           "sha256": "27663da5c52f74f4086c45d89e47fe32a0cf87e0cc58bb8a1c13e759c545e5d9"
         }
+      },
+      "review_guides": {
+        "compare-font-sizes": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#label-proof",
+        "audit-sku-ean13": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#label-proof"
       }
     },
     {

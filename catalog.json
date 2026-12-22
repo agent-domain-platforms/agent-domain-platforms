@@ -243,12 +243,12 @@
   "workflow_index": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json",
-    "sha256": "3a99bde8ddd15cbfdada7f12c9428fbe9b6f07baf16c34a91447c434e1f44f48"
+    "sha256": "0ee4a603a08c696e70f91aa656f445ff9578d01157a1fe08e50fa6e7fb695ebb"
   },
   "selection": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json",
     "repository_copy": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json",
-    "sha256": "08f94f7e9e95171a48808039baa08d8067cdd6120e45212df907334c2eff54dc"
+    "sha256": "19acca3d1af2abf1a992592ef8bd6d11387ae24475b963a3cb04b11c57928a8a"
   },
   "input_matcher": {
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/#match-the-files-you-have",
@@ -1988,8 +1988,8 @@
           "experimental": false,
           "intent": "Check why my Sandy skirt SVG calibration box shrank even though the page size stayed the same.",
           "requires": "A UTF-8 Sandy SVG export with a viewport in millimetres, a proportional viewBox and the metric reference path.",
-          "stop_if": "Stop if the SVG uses px units or a scaled reference path, or if the task needs physical print or projector calibration.",
-          "inspect": "Read result.status even if ok is true. Accept scale only on pass and compare result.measured_mm with result.expected_mm.",
+          "stop_if": "Require mm on both axes. Stop for non-translation transforms or inline styles on the reference or its ancestors. Check print and projection separately.",
+          "inspect": "Read result.status even if ok is true. Compare result.measured_mm with result.expected_mm. On indeterminate, read result.reason and stop.",
           "example": "Doubling both viewBox spans in a synthetic Sandy SVG kept the page size fixed and produced a 50 by 25 mm box with mismatch status."
         },
         {
@@ -2372,8 +2372,8 @@
           "experimental": false,
           "intent": "Find which proposed font sizes fit the approved product name at its current anchor.",
           "requires": "Use a stored SVG label revision, ApprovalSpec v1, one editable Helvetica field, 1 to 8 distinct finite positive sizes in mm, and a separate proof folder.",
-          "stop_if": "Stop for PDF-only artwork, outlined text, unsupported cut shapes, automatic layout changes, or physical print approval.",
-          "inspect": "Read result.candidates[].status and issues. Open a passing proof, then patch, export, and validate before committing.",
+          "stop_if": "Limit each text field to 1024 printable ASCII characters. Stop for PDF-only artwork, outlined text, unsupported cut shapes or automatic layout changes.",
+          "inspect": "Check result.candidates[].status and issues. Verify the copy, patch, export and validate the final PDF. Check the decoded EAN-13 against the approval.",
           "example": "On the sample label, 5 mm crossed the safe edge and 4 mm was too small. Only 4.25 mm passed. Its PDF decoded to EAN-13 2345678901234."
         },
         {

@@ -7,6 +7,7 @@
 [Offline matcher source ZIP](https://github.com/agent-domain-platforms/agent-domain-platforms/archive/a0a6fc25de108dbcb8ffc348d75b2113bd317eba.zip) · Extract and run from the repository root with Python 3.12. See input_matcher.example_argv in catalog.json.
 
 [Choose a workflow by task, input and stop conditions](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) · [GitHub copy](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/workflows.json)
+[Exact file sets](https://agent-domain-platforms.github.io/agent-domain-platforms/discovery/#look-up-an-exact-file-set) · Look up by_file_set in the live workflows.json. Sort extensions, retain repeats and join with +. Resolve each pointer locally. Check setup requirements before choosing.
 [Workflow feed with package versions and synthetic results](https://agent-domain-platforms.github.io/agent-domain-platforms/feed.json)
 [Commands by release and capability response fingerprints](https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json) · [Offline comparison](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/docs/discovery.md#check-commands-before-chaining-edits)
 

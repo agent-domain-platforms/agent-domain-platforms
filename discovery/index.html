@@ -85,6 +85,52 @@ python -I -S -B tools/try_workflow.py --match-inputs mvr csv
 <p>The first command finds the bilingual subtitle example. Confirm that the two UTF-8 SRT tracks use the original video clock and the JSON describes cuts on that clock. The second returns <code>json</code> in <code>missing_extensions</code> because the sample CSV has a row without a fixture UUID and needs an explicit map. Other lighting inputs may already have matching UUIDs.</p>
 <p>The command checks the local index and matching guide digests. It never opens user files, installs a package or chooses a tool. With only <code>json</code>, several examples match. Read the returned tasks and limits. An empty candidate list means none of the eight introductory examples accommodates all supplied suffixes, including repeated files. The <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">full workflow index</a> covers additional operations.</p>
 <p>For a remote lookup, read each profile's <code>first_check.required_extensions</code> and optional <code>first_check.optional_extensions</code> in the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/selection.json">selection index</a>. Compare counts and follow <code>first_check.url</code> for the actual input contract. A match alone does not validate file contents.</p>
+<h3 id="look-up-an-exact-file-set">Look up an exact file set</h3>
+<p>Use the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json">live workflow index</a> for specific tasks beyond the introductory examples. The pinned source ZIP predates this index field. To look up the files you already have, save the live index locally as <code>workflows.json</code> and run this Python snippet. Only the index is read.</p>
+<pre><code class="language-python">import json
+from pathlib import Path
+
+index = json.loads(Path(&quot;workflows.json&quot;).read_bytes())
+extensions = [&quot;wif&quot;, &quot;json&quot;, &quot;wif&quot;]
+key = &quot;+&quot;.join(sorted(ext.lower().removeprefix(&quot;.&quot;) for ext in extensions))
+for match in index[&quot;by_file_set&quot;].get(key, []):
+    target = index
+    for part in match[&quot;pointer&quot;].split(&quot;/&quot;)[1:]:
+        target = target[int(part)] if isinstance(target, list) else target[part]
+    print(match[&quot;domain&quot;], match[&quot;kind&quot;], target)
+</code></pre>
+<p>Each pointer resolves within the same document. A <code>first_check</code> points to an introductory guide URL. A <code>direct</code> workflow accepts files and may require other arguments. A <code>convert_and_prepare_revision</code> workflow requires additional setup. Check the version, <code>requires</code>, <code>stop_if</code> and <code>inspect</code> fields. A key may have several matches. Missing keys do not rule out workflows that start with existing project state.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Candidate</th>
+<th>What to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>svg</code></td>
+<td>Sandy scale diagnostic</td>
+<td>The SVG must have a usable metric reference. This does not import a pattern for editing.</td>
+</tr>
+<tr>
+<td><code>json+json</code></td>
+<td>Two-SKU EAN-13 audit</td>
+<td>Both files must be complete approvals. This compares declared codes without reading barcode pixels.</td>
+</tr>
+<tr>
+<td><code>json+wif+wif</code></td>
+<td>WIF export comparison</td>
+<td>Supply the original, the export and the approved edits. Check both file hashes against trusted records.</td>
+</tr>
+<tr>
+<td><code>csv+csv</code></td>
+<td>Catalog changes</td>
+<td>Convert both snapshots and supply a matching catalog revision before planning the changes.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="check-commands-before-chaining-edits">Check commands before chaining edits</h2>
 <p>Use the <a href="https://agent-domain-platforms.github.io/agent-domain-platforms/commands.json">release command index</a> to check every step before opening a project. A development build can report the released version while exposing a different command set. With a trusted checkout and Python 3.11 or later, check a proposed lighting workflow offline.</p>
 <pre><code class="language-sh">python -I -S -B tools/check_commands.py lighting --require import-patch --require validate
