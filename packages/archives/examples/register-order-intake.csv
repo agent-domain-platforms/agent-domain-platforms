@@ -1,0 +1,4 @@
+scan_id,page_id,kind,file
+s1,p1,page,p1.png
+s10,p10,foldout,p10.png
+s2,p2,blank,p2.png

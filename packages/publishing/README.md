@@ -85,6 +85,18 @@ The JSON `prediction` reports the actual and expected record counts, predicted p
 
 To check staged edits, run `adp-publishing --state catalog-state preflight-table --request preflight.json` with the same limit and expected IDs but replace `data` with the candidate's `base_candidate_id` or the head's `base_revision_id`. The response binds the prediction to its input SHA-256 and typed reference. Recheck after changing the data or advancing the head. Preflight does not render, open Typst, alter the workspace, or issue a receipt. Continue with the usual `init` or `validate` flow for text fit and checked PDF output. The command handles the fixed four-column table and does not inspect external PDFs or InDesign layouts.
 
+### Check predicted pages for mixed groups
+
+Copy [`check-page-groups.py`](examples/check-page-groups.py) and [`page-groups.json`](examples/page-groups.json) to one directory. This source example uses only Python's standard library.
+
+```sh
+python -I -S -B check-page-groups.py page-groups.json
+```
+
+The sample exits 1 with `error.code: "MIXED_PAGE_GROUPS"`. Page 1 starts in Tools, so using its first row as the page title would mislabel row `011`. For your own data, supply the saved successful `preflight` response, an independent ordered `expected_row_ids` list, `group_titles` keyed by group ID, and `assignments` linking each `row_id` to one `group_id`. Use the original approved IDs, including leading zeros. The assignment list can be in any order.
+
+Proceed only on exit 0 with `decision: "uniform_page_candidates"`. On exit 1, review the JSON error, correct the authoritative inputs or regenerate the preflight response, and rerun. The check reads the input once, writes no files, and never attaches headers or renders a PDF. It checks consistency against trusted inputs. It does not authenticate a saved preflight response.
+
 ## Move a catalog row and verify both pages
 
 With the Alpha 10 CLI, use `move-row` on a `catalog-table-a4@1` workspace. Supply the existing `row_id` to move and the existing `before_id` anchor. Use a committed `base_revision_id` or a `base_candidate_id` based on the current head.

@@ -43,6 +43,32 @@ directory with an existing parent. Use operator-controlled local paths and keep
 input directories stable while programs read them. Path traversal, symlinks,
 and Windows reparse points are rejected.
 
+## Check register row order
+
+Run the standalone source example from `examples/` or copy these three files
+to an empty directory. It uses the standard library and the existing CSV
+headers, accepts UTF-8 with or without a BOM, and requires a nonempty register.
+
+```sh
+python -I -S -B check-register-order.py register-order-expected.csv register-order-intake.csv
+```
+
+The JSON lists missing pages, repeated page claims, unregistered pages, kind
+mismatches and repeated file references separately. `file_conflicts` lists
+intake filenames whose exact strings appear more than once, even when scan
+IDs and page IDs differ. `order` compares the relative row order of registered
+pages with exactly one intake claim. The sample reports `order.differs: true`
+for register order p1, p2, p10 and intake order p1, p10, p2. Treat the difference
+as a review signal. CSV row order can only indicate capture order when the
+intake explicitly records that order.
+
+Exit 0 means comparison finished, even when `review_required` is true. Exit 2
+returns JSON with `ok: false` and an error. Inspect the inputs before retrying
+with corrected copies. The example leaves both CSVs intact and can be run
+again with the same inputs. It checks CSV data only and opens no image or OCR
+files. This example runs from source. The installed CLI and earlier preview
+archives have their own command sets.
+
 ## Compose a repair
 
 Run `python examples/make_fixture.py case` to create a new local example case.
