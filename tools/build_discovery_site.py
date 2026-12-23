@@ -726,14 +726,11 @@ def write_home(entries, extras, guides):
 <ul class="tasks">
 {items}
 </ul>
-<h2>Two-file examples from the repository</h2>
-<p>These examples are separate from the preview ZIPs. Find both files, SHA-256 digests,
-arguments and expected results in <a href="libraries.json">libraries.json</a>
+<h2>Run a check from the repository</h2>
+<p>These examples are separate from the preview ZIPs. Find the files, SHA-256 digests,
+arguments, expected exit codes and JSON results in <a href="libraries.json">libraries.json</a>
 under <code>repository_examples</code>.</p>
-<ul>
-<li><a href="{REPOSITORY_EXAMPLES['quilting']['guide_url']}">Calculate finished quilt borders</a> with Python alone.</li>
-<li><a href="{REPOSITORY_EXAMPLES['genealogy']['guide_url']}">Inventory two synthetic GEDCOM trees before merging</a> with the installed genealogy CLI.</li>
-</ul>
+{repository_examples.links(REPOSITORY_EXAMPLES)}
 <h2 id="source-checks">Source checks by input</h2>
 <p><a href="validation-checks.json">Nine validation checks across eight domains (JSON)</a>
 list prerequisites, command arguments and result checks for
@@ -1026,10 +1023,12 @@ def write_indexes(index, entries, integrations, preview_link, guides, validation
         f"[Nine source checks with requirements and command arguments, from fabric fit to DMX conflicts]({BASE}validation-checks.json)",
         f"[Source preview with eleven new file workflows and CLI arguments]({BASE}insight-workflows.json)",
         "",
-        "## Two-file examples from the repository",
+        "## Run a check from the repository",
         f"Separate from preview ZIPs. Use repository_examples in [libraries.json]({BASE}libraries.json) "
-        "for pinned files, SHA-256, arguments and expected results.",
-        *(f"- [{row['task']}]({row['guide_url']}) · {row['requires']}" for row in REPOSITORY_EXAMPLES.values()),
+        "for pinned files, SHA-256, arguments, expected exit codes and JSON results.",
+        *(f"- [{row['task']}]({row['guide_url']}) · {row['requires']} "
+          f"Sample exit {row['expected_exit']}. {row['sample_result']}"
+          for row in REPOSITORY_EXAMPLES.values()),
         "",
         "## Source-only checks with preparation steps and expected results",
         *(f"- [{item['title']}]({item['url']}) · [JSON]({item['json_url']})" for item in guides),
@@ -1276,14 +1275,12 @@ def main():
     write("insight-workflows.json", json_text(preview) + "\n")
     write_home(entries, index["independent_releases"], guides)
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
-    ko_body = ('<section><h2>저장소에서 파일 두 개로 실행하는 예제</h2>'
+    ko_body = ('<section><h2>저장소에서 골라 실행하는 예제</h2>'
                '<p>프리뷰 ZIP과 별도로 제공합니다. <a href="../libraries.json">전체 목록</a>의 '
-               '<code>repository_examples</code>에서 파일 주소, SHA-256, 실행 인자와 예상 결과를 확인하세요.</p>'
-               f'<ul><li><a href="{REPOSITORY_EXAMPLES["quilting"]["guide_url"]}">퀼트 테두리 완성 폭 계산</a>은 '
-               'Python만으로 실행할 수 있습니다.</li>'
-               f'<li><a href="{REPOSITORY_EXAMPLES["genealogy"]["guide_url"]}">병합 전 두 가계도의 미디어 목록 확인</a>은 '
-               '설치한 가족사 CLI와 합성 자료를 사용합니다.</li></ul></section>'
-               '<section><h2>입력 자료로 고르는 소스 프리뷰</h2>'
+               '<code>repository_examples</code>에서 파일 주소, SHA-256, 실행 인자, 예상 종료 코드와 '
+               'JSON 결과를 확인하세요.</p>'
+               + repository_examples.links(REPOSITORY_EXAMPLES, korean=True)
+               + '</section><section><h2>입력 자료로 고르는 소스 프리뷰</h2>'
                '<p><a href="../validation-checks.json">8개 분야 검증 항목 9개와 소스 ZIP 정보(JSON)</a>에서 '
                '각 검증에 필요한 파일과 실행 환경, 명령 인수와 판정 기준을 확인할 수 있습니다.</p>'
                '<p>아래 11개 명령은 별도 소스 설치가 필요합니다. 영문 안내에서 입력 조건과 '

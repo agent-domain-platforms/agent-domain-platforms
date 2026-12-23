@@ -90,7 +90,102 @@
     "tag": "preview-20261223.1"
   },
   "repository_examples": {
+    "publishing": {
+      "task": "Check a catalog for mixed category headers before rendering",
+      "requires": "Python 3.11+. The sample includes a saved preflight-table response, an independent row order and a category map.",
+      "argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "check-page-groups.py",
+        "page-groups.json"
+      ],
+      "expected_exit": 1,
+      "expected_by_pointer": {
+        "/ok": false,
+        "/decision": "stop",
+        "/error/code": "MIXED_PAGE_GROUPS",
+        "/pages/0/mislabeled_row_ids": [
+          "011"
+        ]
+      },
+      "sample_result": "The first page mixes groups. A first-row header would mislabel row 011.",
+      "decision": "Exit 1 stops the workflow. Inspect the error code before changing any input. For a new catalog use a trusted preflight and independently approved assignments.",
+      "limit": "Fixed 11-row catalog pages only. No automatic header placement or PDF inspection.",
+      "source_only": true,
+      "commit": "3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9/packages/publishing/README.md#check-predicted-pages-for-mixed-groups",
+      "files": [
+        {
+          "name": "check-page-groups.py",
+          "sha256": "f2c090ad00c27f5a52083aa24f153f60383efd80096e44714ca47125c35042ff",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9/packages/publishing/examples/check-page-groups.py"
+        },
+        {
+          "name": "page-groups.json",
+          "sha256": "8852465ae9be6578f8b048535c7672e1d33b372d17026d6e896b85c115a8bd15",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9/packages/publishing/examples/page-groups.json"
+        }
+      ],
+      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
+    },
+    "archives": {
+      "task": "Compare a scan intake CSV with the page register in its original order",
+      "requires": "Python 3.12+ and two UTF-8 CSV files with register and intake headers.",
+      "argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "check-register-order.py",
+        "register-order-expected.csv",
+        "register-order-intake.csv"
+      ],
+      "expected_exit": 0,
+      "expected_by_pointer": {
+        "/ok": true,
+        "/review_required": true,
+        "/order/differs": true,
+        "/order/expected_page_ids": [
+          "p1",
+          "p2",
+          "p10"
+        ],
+        "/order/intake_page_ids": [
+          "p1",
+          "p10",
+          "p2"
+        ]
+      },
+      "sample_result": "The comparison finishes but the intake lists p10 ahead of p2.",
+      "decision": "On exit 0 check review_required before proceeding. Compare missing IDs, duplicate claims, shared filenames, unknown pages and kind mismatches. Stop on invalid input or a nonzero exit.",
+      "limit": "CSV only. The row order does not establish capture order or verify images or OCR.",
+      "source_only": true,
+      "commit": "3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9/packages/archives/README.md#check-register-row-order",
+      "files": [
+        {
+          "name": "check-register-order.py",
+          "sha256": "7f2186cefd9c261c2ccc63fee9c14ea407f13cf749720d8f1f60fde553dfc340",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9/packages/archives/examples/check-register-order.py"
+        },
+        {
+          "name": "register-order-expected.csv",
+          "sha256": "26c6ecf7ae51ec0786427cc04808135dbf6c13813395669e037a617958a4956c",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9/packages/archives/examples/register-order-expected.csv"
+        },
+        {
+          "name": "register-order-intake.csv",
+          "sha256": "3f633e534c962162618de351d238c41dff30a54d536d3a3d93a09eca86c433ea",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9/packages/archives/examples/register-order-intake.csv"
+        }
+      ],
+      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
+    },
     "quilting": {
+      "expected_exit": 0,
+      "sample_result": "The finished borders measure 8 inches on each side and 8½ inches at top and bottom.",
       "task": "Calculate equal finished borders around a quilt top",
       "requires": "Python 3.11+ and finished dimensions in integer eighths of an inch.",
       "argv": [
@@ -125,9 +220,11 @@
           "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/quilting/examples/finished-border.json"
         }
       ],
-      "setup": "Use a fresh directory for each example. Save both files there under the listed names, verify both SHA-256 digests and use that directory as the working directory. Resolve bindings before passing argv without a shell. Check the exit code first."
+      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
     },
     "genealogy": {
+      "expected_exit": 0,
+      "sample_result": "Two synthetic trees keep separate inventories with the installed genealogy CLI.",
       "task": "Record separate GEDCOM 7 media inventories before a merge",
       "requires": "Python 3.12+, the installed adp-genealogy CLI (tested with 0.1.0a1) and an unused demo directory. Keep make_demo.py next to the example.",
       "argv": [
@@ -166,7 +263,7 @@
           "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/genealogy/examples/make_demo.py"
         }
       ],
-      "setup": "Use a fresh directory for each example. Save both files there under the listed names, verify both SHA-256 digests and use that directory as the working directory. Resolve bindings before passing argv without a shell. Check the exit code first."
+      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
     }
   },
   "independent_releases": [

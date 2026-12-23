@@ -14,11 +14,23 @@ class RepositoryExampleTests(unittest.TestCase):
     def test_manifest_is_separate_from_installed_commands(self):
         catalog = json.loads((site.SITE / "catalog.json").read_bytes())
         self.assertEqual(catalog["repository_examples"], self.examples)
-        self.assertEqual(set(self.examples), {"genealogy", "quilting"})
+        self.assertEqual(set(self.examples), {"archives", "genealogy", "publishing", "quilting"})
         self.assertEqual(self.examples, repository_examples.build(site.OWNER_REPO))
         self.assertEqual(self.examples["quilting"]["expected_by_pointer"]["/per_side/top"], 68)
         self.assertEqual(self.examples["genealogy"]["argv"][-2:], ["--cli", "{cli_path}"])
         self.assertIn("cli_path", self.examples["genealogy"]["bindings"])
+
+    def test_expected_exit_does_not_clear_review(self):
+        publishing = self.examples["publishing"]
+        self.assertEqual(publishing["expected_exit"], 1)
+        self.assertEqual(publishing["expected_by_pointer"]["/error/code"], "MIXED_PAGE_GROUPS")
+        self.assertEqual(publishing["expected_by_pointer"]["/pages/0/mislabeled_row_ids"], ["011"])
+        archives = self.examples["archives"]
+        self.assertEqual(archives["expected_exit"], 0)
+        self.assertIs(archives["expected_by_pointer"]["/review_required"], True)
+        self.assertIs(archives["expected_by_pointer"]["/order/differs"], True)
+        for domain in ("genealogy", "quilting"):
+            self.assertEqual(self.examples[domain]["expected_exit"], 0)
 
     def test_pins_and_local_filenames(self):
         for domain, row in self.examples.items():
@@ -26,10 +38,11 @@ class RepositoryExampleTests(unittest.TestCase):
                 self.assertTrue(row["source_only"])
                 self.assertRegex(row["commit"], r"^[0-9a-f]{40}$")
                 self.assertIn(f"/blob/{row['commit']}/packages/{domain}/README.md#", row["guide_url"])
-                self.assertEqual(len(row["files"]), 2)
+                self.assertEqual(len(row["files"]), 3 if domain == "archives" else 2)
+                self.assertEqual(len(row["files"]), len({item["name"] for item in row["files"]}))
                 for item in row["files"]:
                     self.assertRegex(item["sha256"], r"^[0-9a-f]{64}$")
-                    self.assertRegex(item["name"], r"^[a-z0-9_-]+[.](py|json)$")
+                    self.assertRegex(item["name"], r"^[a-z0-9_-]+[.](py|json|csv)$")
                     self.assertEqual(item["url"], (
                         f"https://raw.githubusercontent.com/{site.OWNER_REPO}/{row['commit']}/"
                         f"packages/{domain}/examples/{item['name']}"
@@ -39,8 +52,8 @@ class RepositoryExampleTests(unittest.TestCase):
     def test_task_links(self):
         for domain, row in self.examples.items():
             routes = ["index.html", "ko/index.html", "llms.txt", f"source/{domain}/index.html"]
-            if domain == "quilting":
-                routes.append("tasks/quilting/index.html")
+            if domain in ("publishing", "quilting"):
+                routes.append(f"tasks/{domain}/index.html")
             for path in routes:
                 with self.subTest(route=path, domain=domain):
                     text = (site.SITE / path).read_text(encoding="utf-8")
