@@ -30,11 +30,29 @@ function excess([left, top, right, bottom], [minX, minY, maxX, maxY]) {
 
 const clipped = distances => Object.values(distances).some(distance => distance > GEOMETRY_TOLERANCE_MM);
 
+function dimensions([left, top, right, bottom]) {
+  return { width: right - left, height: bottom - top };
+}
+
+function cutFit(features, usable) {
+  const usableSize = dimensions(usable);
+  const pieces = features.filter(({ role }) => role === 'cut' || role === 'seam_and_cut')
+    .map(({ part, role, document_bounds_mm }) => {
+      const size = dimensions(document_bounds_mm);
+      const excess = {
+        width: Math.max(0, size.width - usableSize.width),
+        height: Math.max(0, size.height - usableSize.height),
+      };
+      return { part, role, size_mm: size, excess_mm: excess, fits: !clipped(excess) };
+    });
+  return pieces.length ? { usable_size_mm: usableSize, all_pieces_fit: pieces.every(piece => piece.fits), pieces } : null;
+}
+
 export function checkProjection(bytes, area, reference, { report: scale, metricBounds }) {
   const usable = readArea(area);
   const report = {
     status: 'indeterminate', reason: null, area, usable_bounds_mm: usable,
-    reference, scale, features: null,
+    reference, scale, features: null, cut_fit: null,
   };
   if (scale.status === 'indeterminate') return { ...report, reason: scale.reason };
   if (scale.status !== 'pass' || scale.units_per_mm.some(ratio => Math.abs(ratio - 1) > GEOMETRY_TOLERANCE_MM))
@@ -67,5 +85,5 @@ export function checkProjection(bytes, area, reference, { report: scale, metricB
   });
   const reason = features.some(item => clipped(item.svg_viewport_overflow_mm)) ? 'outside_svg_viewport'
     : features.some(item => clipped(item.usable_area_overflow_mm)) ? 'outside_projection_area' : null;
-  return { ...report, status: reason ? 'mismatch' : 'pass', reason, features };
+  return { ...report, status: reason ? 'mismatch' : 'pass', reason, features, cut_fit: cutFit(features, usable) };
 }

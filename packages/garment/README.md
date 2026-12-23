@@ -158,7 +158,11 @@ Use the measured width and height of the rectangular projection area as inputs. 
 
 Read `result.status` even when `ok` is `true`. A `pass` means the metric rectangle and cut and seam centerlines fit the stated placement. `features` reports bounds in `[left, top, right, bottom]` order and any overflow of the SVG viewport or usable area. At zero seam allowance, `seam_and_cut` is a shared contour. A cropped placement or a scaled export returns `mismatch`. An unsupported viewport or an edited SVG can return `indeterminate` and no bounds. Use `result.reason` and recheck the original export or a corrected area.
 
-This checks the marked geometry and reports the rectangle's position for alignment. Stroke visibility, fonts, other SVG annotations, Illustrator layers, tiled PDF output and optical calibration need separate checks.
+The source checkout also reports `result.cut_fit`. Its `usable_size_mm` subtracts the margin on both ends of each axis. Each `pieces` row gives the part, contour role, `size_mm`, `excess_mm` and `fits` for the fixed export orientation. Sizes and excesses use named `width` and `height` values in millimetres. `fits` treats an excess of at most 0.00000001 mm as arithmetic noise. Translating the export via `origin_mm` leaves this diagnosis unchanged.
+
+When `result.reason` is `outside_projection_area` and `cut_fit.all_pieces_fit` is true, each cut piece fits individually by size and the stated placement still clips. If a piece has `fits: false`, its `excess_mm` identifies the dimension that exceeds the usable area. An unverified scale or SVG reference leaves `cut_fit` null. Previous source previews and archives retain their original response fields.
+
+This checks the marked geometry and reports the rectangle's position for alignment. Rotation, rearranging pieces to fit together, stroke visibility, fonts, other SVG annotations, Illustrator layers, tiled PDF output, optical calibration and physical fit need separate checks.
 
 ## Workflow 2: inspect and export a three-size batch
 

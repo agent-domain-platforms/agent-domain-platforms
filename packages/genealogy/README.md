@@ -147,6 +147,34 @@ adopt an existing bundle that matches all committed expectations. A different
 existing destination is rejected without replacing its contents.
 A forced termination before the move can leave an unused staging directory.
 
+## Diagnose accented filenames after a move
+
+```sh
+adp-genealogy inspect --ged received/family.ged --media-root received
+```
+
+Two filenames that display as `café.png` can use different code-point sequences
+(NFC and NFD). The media lookup compares the decoded `FILE` path with the spelling
+reported by the filesystem under `--media-root`. A successful `inspect` can still
+return `missing_or_excluded` and `sha256: null` for that slot. Check the JSON and
+the actual directory entry spelling before deciding that the photo was lost.
+The inventory uses normalization to flag collisions. If two equivalent names
+coexist in the media tree, it stops with a Unicode alias error before selecting
+either file. Filesystem behavior varies across volumes and operating systems.
+
+Use a trusted before-move baseline to identify the original bytes. When the
+original path is unavailable, a single in-scope file with the expected digest
+can be proposed as a repair. Multiple matches or missing digest evidence call
+for review. Visual filename equality gives no basis for an automatic rename
+or reference change. Keep the original GEDCOM and media intact and follow the
+validation and approval steps above before exporting an approved repair.
+
+If you have confirmed the target and are correcting the reference manually,
+change only the `FILE` spelling in a separate GEDCOM copy. Run `inspect` on
+that copy and check for `present` and the expected digest. When using the
+stateful workflow, import the copy under a fresh operation ID and compare
+it again with the same trusted baseline.
+
 ## Scope and limits
 
 - Standalone UTF-8 GEDCOM 7.0 text. The migration profile covers standard

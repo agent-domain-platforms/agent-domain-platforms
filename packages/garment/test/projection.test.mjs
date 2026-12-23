@@ -49,6 +49,9 @@ test('committed Sandy projection checks 1:1 contour and marker placement without
     const passArea = area('fits');
     const cropArea = area('crops-only-cut', { width_mm: 1550 });
     const shiftedArea = area('margin-left-top', { origin_mm: [0, 0] });
+    const exactWidth = area('piece-width-equal', { width_mm: 822.8 });
+    const shortWidth = area('piece-width-short', { width_mm: 822.79 });
+    const shortHeight = area('piece-height-short', { height_mm: 757.21 });
     const invalidArea = area('wrong-area-unit', { unit: 'cm' });
     const invalidMargin = area('no-usable-area', { margin_mm: 400 });
     const wrongUnit = write('wrong-svg-unit.svg', svg.replace('height="741.22mm"', 'height="74.122cm"'));
@@ -57,7 +60,8 @@ test('committed Sandy projection checks 1:1 contour and marker placement without
     assert.ok([wrongUnit, reduced, missingCut].every(file => sha(file) !== sha(original)));
 
     const inputs = [state, original, join(bundle, 'pattern.json'), join(bundle, 'manifest.json'),
-      passArea, cropArea, shiftedArea, invalidArea, invalidMargin, wrongUnit, reduced, missingCut];
+      passArea, cropArea, shiftedArea, exactWidth, shortWidth, shortHeight, invalidArea, invalidMargin,
+      wrongUnit, reduced, missingCut];
     const hashes = new Map(inputs.map(file => [file, sha(file)]));
     const fits = check(original, passArea);
     assert.equal(fits.status, 'pass');
@@ -67,6 +71,16 @@ test('committed Sandy projection checks 1:1 contour and marker placement without
       ['sandy.skirt', 'seam'], ['sandy.skirt', 'cut'], ['sandy.waistband', 'seam'],
       ['sandy.waistband', 'cut'], [null, 'metric_reference'],
     ]);
+    assert.deepEqual(fits.cut_fit.usable_size_mm, { width: 1580, height: 780 });
+    assert.equal(fits.cut_fit.all_pieces_fit, true);
+    const [skirt, band] = fits.cut_fit.pieces;
+    assert.equal(fits.cut_fit.pieces.length, 2);
+    assert.deepEqual([skirt.part, skirt.role, skirt.fits], ['sandy.skirt', 'cut', true]);
+    assert.deepEqual([band.part, band.role, band.fits], ['sandy.waistband', 'cut', true]);
+    near(skirt.size_mm.width, 727.22);
+    near(skirt.size_mm.height, 737.22);
+    near(band.size_mm.width, 802.8);
+    near(band.size_mm.height, 100);
     const marker = fits.features.at(-1);
     // The pinned sample marker is x=-50..50, y=430.67..480.67. Layout translates
     // the skirt by about (173.0601, 82.8554), then the field origin adds (10, 10).
@@ -83,25 +97,47 @@ test('committed Sandy projection checks 1:1 contour and marker placement without
     assert.equal(crop.reason, 'outside_projection_area');
     near(crop.features[3].usable_area_overflow_mm.right, 6.0155135);
     assert.equal(crop.features[2].usable_area_overflow_mm.right, 0);
+    assert.deepEqual(crop.cut_fit, { ...fits.cut_fit, usable_size_mm: { width: 1530, height: 780 } });
     const shifted = check(original, shiftedArea);
     assert.equal(shifted.status, 'mismatch');
     near(shifted.features[1].usable_area_overflow_mm.left, 7.99989993);
     near(shifted.features[1].usable_area_overflow_mm.top, 8.00458657);
+    assert.deepEqual(shifted.cut_fit, fits.cut_fit, 'Changing the origin changes placement only');
+
+    const equal = check(original, exactWidth);
+    assert.equal(equal.reason, 'outside_projection_area');
+    assert.equal(equal.cut_fit.usable_size_mm.width, 802.8);
+    assert.equal(equal.cut_fit.all_pieces_fit, true);
+    const narrow = check(original, shortWidth);
+    assert.equal(narrow.reason, equal.reason);
+    assert.equal(narrow.cut_fit.all_pieces_fit, false);
+    assert.deepEqual(narrow.cut_fit.pieces.map(piece => piece.fits), [true, false]);
+    near(narrow.cut_fit.pieces[1].excess_mm.width, 0.01);
+    assert.equal(narrow.cut_fit.pieces[1].excess_mm.height, 0);
+    const low = check(original, shortHeight);
+    assert.equal(low.reason, 'outside_projection_area');
+    assert.equal(low.cut_fit.all_pieces_fit, false);
+    assert.deepEqual(low.cut_fit.pieces.map(piece => piece.fits), [false, true]);
+    near(low.cut_fit.pieces[0].excess_mm.height, 0.01);
+    assert.equal(low.cut_fit.pieces[0].excess_mm.width, 0);
 
     const noMillimetres = check(wrongUnit, passArea);
     assert.equal(noMillimetres.status, 'indeterminate');
     assert.equal(noMillimetres.reason, 'missing_mm_viewport');
     assert.equal(noMillimetres.features, null);
+    assert.equal(noMillimetres.cut_fit, null);
     const half = check(reduced, passArea);
     assert.equal(half.status, 'mismatch');
     assert.equal(half.reason, 'source_scale_not_1_to_1');
     assert.deepEqual(half.scale.measured_mm, [50, 25]);
+    assert.equal(half.cut_fit, null);
     const changed = check(missingCut, passArea);
     assert.equal(changed.scale.status, 'pass', 'A valid scale marker does not detect the missing cut line');
     assert.equal(changed.status, 'indeterminate');
     assert.equal(changed.reason, 'svg_not_committed_export');
     assert.equal(changed.reference.matches_export, false);
     assert.equal(changed.features, null);
+    assert.equal(changed.cut_fit, null);
     check(original, invalidArea, {}, 'INVALID_INPUT');
     check(original, invalidMargin, {}, 'INVALID_INPUT');
     check(original, passArea, { revision: 'revision_unknown' }, 'REVISION_NOT_FOUND');
@@ -117,7 +153,14 @@ test('committed Sandy projection checks 1:1 contour and marker placement without
     const latest = check(join(noSaBundle, 'pattern.svg'), passArea);
     assert.equal(latest.status, 'pass');
     assert.deepEqual(latest.features.map(feature => feature.role), ['seam_and_cut', 'seam_and_cut', 'metric_reference']);
-    assert.equal(check(original, passArea).reason, 'svg_not_committed_export');
+    assert.equal(latest.cut_fit.all_pieces_fit, true);
+    assert.deepEqual(latest.cut_fit.pieces.map(({ part, role }) => [part, role]),
+      [['sandy.skirt', 'seam_and_cut'], ['sandy.waistband', 'seam_and_cut']]);
+    near(latest.cut_fit.pieces[0].size_mm.width, 716.92);
+    near(latest.cut_fit.pieces[1].size_mm.width, 782.8);
+    const stale = check(original, passArea);
+    assert.equal(stale.reason, 'svg_not_committed_export');
+    assert.equal(stale.cut_fit, null);
     const changedHeadHash = sha(state);
     assert.deepEqual(check(original, passArea, { revision: base.revision_id }), fits);
     assert.equal(sha(state), changedHeadHash, 'An explicit older committed check must not move HEAD');

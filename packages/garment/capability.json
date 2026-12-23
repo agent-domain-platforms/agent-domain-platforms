@@ -145,12 +145,22 @@
       },
       "placement": "A uniform margin on all sides leaves positive usable width and height. origin_mm is the SVG viewport top-left measured from the projection area's top-left, in millimetres. Keep export placement and orientation. Only translate by this origin.",
       "effect": "Read the committed export, check source scale and exact byte binding, then check cut and seam centerline bounds and the metric rectangle against the SVG viewport and the usable area. No resizing, repositioning of pieces, export, state write or operation receipt.",
-      "result_fields": ["status", "reason", "area", "usable_bounds_mm", "reference", "scale", "features"],
+      "result_fields": ["status", "reason", "area", "usable_bounds_mm", "reference", "scale", "features", "cut_fit"],
       "result_statuses": ["pass", "mismatch", "indeterminate"],
       "status_rule": "Read result.status even when ok is true. Only pass confirms fit for the stated document placement. Invalid area JSON, SVG XML or committed references return the nonzero error envelope.",
       "feature_fields": ["part", "role", "document_bounds_mm", "projection_bounds_mm", "svg_viewport_overflow_mm", "usable_area_overflow_mm"],
       "bounds_order": ["left", "top", "right", "bottom"],
-      "limits": "Exact committed Sandy export geometry only. Bounds cover line centers and the metric rectangle, with an arithmetic tolerance of 0.00000001 mm. No stroke visibility, layer selection, page tiling, optical calibration, or physical output guarantee."
+      "cut_fit": {
+        "availability": "Added in this source checkout. Earlier source previews and archives retain their original schema.",
+        "result_fields": ["usable_size_mm", "all_pieces_fit", "pieces"],
+        "piece_fields": ["part", "role", "size_mm", "excess_mm", "fits"],
+        "piece_roles": ["cut", "seam_and_cut"],
+        "dimension_fields": ["width", "height"],
+        "tolerance_mm": 0.00000001,
+        "rule": "Compare each cut contour's axis-aligned span to the usable rectangle after subtracting both margins per axis. Excess is nonnegative. Fits is true when neither excess exceeds tolerance. Use all_pieces_fit to distinguish a fixed placement overflow from an individual size excess. Translating the export leaves this diagnosis unchanged. The placement status and reason retain their meaning.",
+        "unavailable": "null when the scale, committed SVG or geometry cannot be verified and the command returns a result."
+      },
+      "limits": "Exact committed Sandy export geometry only. Bounds cover line centers and the metric rectangle, with an arithmetic tolerance of 0.00000001 mm. Individual size fit uses the export orientation. Rotation, simultaneous rearrangement, stroke visibility, layer selection, page tiling, optical calibration and physical output require separate checks."
     },
     "status": { "state_required": true, "required_arguments": ["--operation-id"], "effect": "read a stored operation receipt, including recorded failures" },
     "grade": { "state_required": true, "required_arguments": ["--base", "--input", "--operation-id"], "effect": "generate and validate exactly three supplied sizes against one intact committed base without moving HEAD", "result_fields": ["grade_id", "project_id", "base_revision", "input_sha256", "passed", "sizes", "adjacent_deltas_mm"], "partial_failure": "the command can succeed with result.passed=false; inspect per-size error/failures" },
