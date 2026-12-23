@@ -125,6 +125,18 @@ The export contains the committed pattern and per-size assembly, cut, strip and 
 
 The same operations are available in Python through `from adp_quilting import audit, QuiltStore, review_pdf, verify_export`. Call `QuiltStore(path).run("init", "operation-id", pattern=pattern)` and pass the named references to later commands.
 
+## Check equal finished borders around an existing top
+
+In a source checkout that contains this standalone example, run from the package directory with Python 3.11 or newer:
+
+```sh
+python -I -S -B examples/check-finished-border.py examples/finished-border.json
+```
+
+The example grows a 60 × 72 inch top to 76 × 89 inches. In the same fixed orientation, enter the finished width and height of both rectangles as integer eighth-inch ticks. The JSON reports `added` as 128 width ticks and 136 height ticks. The finished widths in `per_side` are 64 ticks (8 inches) on each side and 68 ticks (8½ inches) at the top and bottom.
+
+A smaller target, an odd increase in ticks, or missing or ambiguous measurements require review and exit with code 2. This source example needs no installed package or store. It checks only finished dimensions and leaves the input untouched. The quilt CLI's grid resize changes a structured grid. Use this example to keep an existing rectangular top in place. It gives no cut dimensions, seam allowances, fabric purchase quantities, or construction approval.
+
 ## Review cuts from a text PDF
 
 ```sh

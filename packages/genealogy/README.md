@@ -14,6 +14,33 @@ python -m pip install .
 adp-genealogy capabilities
 ```
 
+## Inventory separate trees before a merge
+
+For a request involving several GEDCOM files, capture one baseline per trusted
+original. Run `adp-genealogy baseline --ged FILE --media-root FOLDER` with that
+tree's own local media base and keep the JSON under a distinct source label.
+Record IDs and relative filenames are scoped to each source. Matching labels
+across files give no evidence of shared people or events.
+
+From this source checkout, run the synthetic example with the installed CLI.
+The example also uses the `baseline` command available in the published
+`v0.1.0a1` wheel. Pass `--cli` to select an executable outside your PATH.
+
+```sh
+python examples/capture_premerge_baselines.py premerge-inputs
+```
+
+The script creates two independent sample trees and media folders under a new
+directory. Its JSON keeps each baseline under its source label, with repeated
+local IDs and filenames, distinct media hashes, and different attachment
+contexts. Exit 0 means baseline capture succeeded for each source. Review
+missing hashes before considering any media verified. On a command failure,
+exit 1 reports incomplete capture, retains earlier results, and marks later
+inputs as unattempted. The supplied trees and media are read-only during capture.
+
+This workflow prepares independent media evidence. GEDCOM merging, duplicate
+person identification, and validation of a merged tree are outside its scope.
+
 ## Restore known links after a move
 
 Run this from the package directory. The example generator creates a new directory

@@ -1,0 +1,7 @@
+{
+  "units": "eighth-inch",
+  "basis": "finished",
+  "orientation": "fixed",
+  "top": {"width": 480, "height": 576},
+  "target": {"width": 608, "height": 712}
+}
