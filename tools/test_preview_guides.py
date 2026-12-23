@@ -42,6 +42,33 @@ class InputGuideTests(unittest.TestCase):
                 original = (site.SITE / "tasks" / domain / "index.html").read_text(encoding="utf-8")
                 self.assertIn(f'href="../../source/{domain}/"', original)
 
+    def test_related_checks_distinguish_the_required_build_and_outcome(self):
+        checks = {item["domain"]: item["related_check"] for item in self.guides if "related_check" in item}
+        self.assertEqual(set(checks), {"garment", "genealogy"})
+        garment, genealogy = checks["garment"], checks["genealogy"]
+        self.assertEqual(garment["channel"], "source-checkout")
+        self.assertNotEqual(garment["required_commit"], self.preview["commit"])
+        self.assertIn("/blob/" + garment["required_commit"] + "/", garment["guide_url"])
+        self.assertEqual(garment["sample_exit"], 0)
+        self.assertEqual(garment["sample_by_pointer"]["/result/status"], "mismatch")
+        self.assertIs(garment["sample_by_pointer"]["/result/cut_fit/all_pieces_fit"], True)
+        self.assertEqual(garment["argv"][-1], "area.json")
+        self.assertEqual([cmd[2] for cmd in garment["prepare_argv"]], ["init", "export"])
+        self.assertEqual(genealogy["channel"], "installed-release")
+        libraries = json.loads((site.SITE / "libraries.json").read_bytes())["libraries"]
+        released = next(row for row in libraries if row.get("library_id") == genealogy["library_id"])
+        self.assertEqual((released["tag"], released["cli"]), (genealogy["tag"], genealogy["argv"][0]))
+        self.assertEqual(genealogy["argv"][1], "inspect")
+        self.assertIn("missing_or_excluded", genealogy["decision"])
+        for domain, check in checks.items():
+            page = (site.SITE / "source" / domain / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="related-check"', page)
+            self.assertIn(check["guide_url"], page)
+            self.assertIn(escape(check["decision"]), page)
+            for index in ("index.html", "ko/index.html", "llms.txt"):
+                self.assertIn(site.BASE + "source/" + domain + "/#related-check",
+                              (site.SITE / index).read_text(encoding="utf-8"))
+
     def test_new_packages_check_operations_instead_of_trusting_equal_versions(self):
         subset = {g["domain"]: g for g in self.guides if "capability_check" in g}
         self.assertEqual(set(subset), {"archives", "genealogy", "photo"})

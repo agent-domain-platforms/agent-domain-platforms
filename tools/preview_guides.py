@@ -102,6 +102,93 @@ CASES = {
 }
 
 
+# A saved preview URL cannot supply these new diagnostics. Keep the required
+# build and expected outcome with each alternative to the preview command.
+GUIDE_COMMIT = "95f114aca3f6bc7a51cc708fdcfbe822031019d4"
+GUIDE_ROOT = f"https://github.com/agent-domain-platforms/agent-domain-platforms/blob/{GUIDE_COMMIT}/packages"
+
+
+def related_check(domain):
+    if domain == "garment":
+        return {
+            "title": "Does one pattern piece exceed the projector area, or is the layout clipped?",
+            "title_ko": "재단 조각 자체가 큰지, 현재 배치가 잘리는지 구별하기",
+            "guide_url": f"{GUIDE_ROOT}/garment/README.md#check-whether-an-export-fits-a-projection-area-at-11",
+            "channel": "source-checkout",
+            "required_commit": GUIDE_COMMIT,
+            "cwd": "packages/garment",
+            "requires": "Use a fresh checkout at the linked commit and Node.js 24. In packages/garment "
+                        "run pnpm install --frozen-lockfile. The earlier preview ZIP lacks cut_fit.",
+            "prepare_argv": [
+                ["node", "./bin/adp-garment.mjs", "init", "--state", "project.json",
+                 "--input", "examples/sandy.json", "--operation-id", "sample-init"],
+                ["node", "./bin/adp-garment.mjs", "export", "--state", "project.json",
+                 "--out", "plot", "--operation-id", "sample-export"],
+            ],
+            "sample_files": {
+                "area.json": {"unit": "mm", "width_mm": 900, "height_mm": 800,
+                              "margin_mm": 10, "origin_mm": [10, 10]},
+            },
+            "argv": ["node", "./bin/adp-garment.mjs", "check-projection", "--state", "project.json",
+                     "--svg", "plot/pattern.svg", "--area", "area.json"],
+            "sample_exit": 0,
+            "sample_by_pointer": {"/result/status": "mismatch", "/result/reason": "outside_projection_area",
+                                  "/result/cut_fit/all_pieces_fit": True},
+            "decision": "With this sample, both pieces fit individually but the layout clips. "
+                        "Only result.status=pass confirms the stated placement. When cut_fit is present, "
+                        "inspect each piece's excess_mm for a size problem. A missing or null cut_fit "
+                        "leaves individual fit unknown. Keep orientation fixed. No optical check.",
+        }
+    if domain == "genealogy":
+        return {
+            "title": "Why does a GEDCOM photo appear missing when the filename looks right?",
+            "title_ko": "파일명이 같아 보여도 GEDCOM 사진이 누락되는 이유 확인하기",
+            "guide_url": f"{GUIDE_ROOT}/genealogy/README.md#diagnose-accented-filenames-after-a-move",
+            "channel": "installed-release",
+            "library_id": "genealogy-media",
+            "tag": "v0.1.0a1",
+            "requires": "Use adp-genealogy from the genealogy-media v0.1.0a1 release and a received "
+                        "GEDCOM 7 tree with its own local media folder. Use the actual two paths.",
+            "argv": ["adp-genealogy", "inspect", "--ged", "received/family.ged", "--media-root", "received"],
+            "decision": "Even on exit 0 inspect every files entry. A missing_or_excluded status and null "
+                        "sha256 leave that reference unverified. Compare the stored filename with the "
+                        "actual directory entry, including Unicode spelling. Require a trusted original "
+                        "digest and one match before considering a repair. Preserve the originals.",
+        }
+    return None
+
+
+def related_links(items, korean=False):
+    title = "title_ko" if korean else "title"
+    return "<ul>" + "".join(
+        f'<li><a href="{escape(item["url"])}#related-check">{escape(check[title])}</a></li>'
+        for item in items if (check := item.get("related_check"))
+    ) + "</ul>"
+
+
+def render_related(item):
+    check = item.get("related_check")
+    if not check:
+        return ""
+    command = escape(json.dumps(check["argv"], ensure_ascii=False))
+    setup = ""
+    if "prepare_argv" in check:
+        steps = escape(json.dumps(check["prepare_argv"], indent=2))
+        area = escape(json.dumps(check["sample_files"]["area.json"]))
+        setup = (
+            '<p>In the fresh checkout, run these two argument lists in order. Stop if either fails.</p>'
+            f'<pre><code>{steps}</code></pre><p>Save the following as <code>area.json</code>.</p>'
+            f'<pre><code>{area}</code></pre>'
+        )
+    return (
+        f'<aside id="related-check"><h2>{escape(check["title"])}</h2>'
+        f'<p>{escape(check["requires"])}</p>'
+        f'<p><a href="{escape(check["guide_url"])}">Instructions</a> · '
+        '<a href="check.json">Command and decision in JSON</a> under <code>related_check</code></p>'
+        f'{setup}<pre><code>{command}</code></pre><p>{escape(check["decision"])}</p></aside>'
+    )
+
+
 def guides(preview, routes, base):
     """Require fresh evidence before reusing the sample results with another ZIP."""
     if preview["archive_sha256"] != EXAMPLE_DIGEST or set(preview["profiles"]) != set(CASES):
@@ -119,6 +206,8 @@ def guides(preview, routes, base):
             raise ValueError(f"Unexpected executable or operation for {domain}")
         url = f"{base}source/{domain}/"
         check = {}
+        if diagnostic := related_check(domain):
+            check["related_check"] = diagnostic
         if domain in {"archives", "genealogy", "photo"}:
             check["capability_check"] = {
                 "argv": [prefix[0], "capabilities"],
@@ -188,4 +277,4 @@ In <code>{escape(item['source_directory'])}</code>, run <code>{setup}</code>.</p
 <p>{escape(item['limits'])}</p>
 <p><a href="../../#source-checks">Compare all source checks</a> ·
 <a href="../../libraries.json">Find the earlier package releases</a></p>
-</article>"""
+</article>""" + render_related(item)

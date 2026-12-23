@@ -55,7 +55,30 @@ In <code>adp-source/packages/garment</code>, run <code>pnpm install --frozen-loc
 <p>Sandy geometry only. Optical calibration and visibility of printed text require separate checks.</p>
 <p><a href="../../#source-checks">Compare all source checks</a> ·
 <a href="../../libraries.json">Find the earlier package releases</a></p>
-</article>
+</article><aside id="related-check"><h2>Does one pattern piece exceed the projector area, or is the layout clipped?</h2><p>Use a fresh checkout at the linked commit and Node.js 24. In packages/garment run pnpm install --frozen-lockfile. The earlier preview ZIP lacks cut_fit.</p><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/95f114aca3f6bc7a51cc708fdcfbe822031019d4/packages/garment/README.md#check-whether-an-export-fits-a-projection-area-at-11">Instructions</a> · <a href="check.json">Command and decision in JSON</a> under <code>related_check</code></p><p>In the fresh checkout, run these two argument lists in order. Stop if either fails.</p><pre><code>[
+  [
+    &quot;node&quot;,
+    &quot;./bin/adp-garment.mjs&quot;,
+    &quot;init&quot;,
+    &quot;--state&quot;,
+    &quot;project.json&quot;,
+    &quot;--input&quot;,
+    &quot;examples/sandy.json&quot;,
+    &quot;--operation-id&quot;,
+    &quot;sample-init&quot;
+  ],
+  [
+    &quot;node&quot;,
+    &quot;./bin/adp-garment.mjs&quot;,
+    &quot;export&quot;,
+    &quot;--state&quot;,
+    &quot;project.json&quot;,
+    &quot;--out&quot;,
+    &quot;plot&quot;,
+    &quot;--operation-id&quot;,
+    &quot;sample-export&quot;
+  ]
+]</code></pre><p>Save the following as <code>area.json</code>.</p><pre><code>{&quot;unit&quot;: &quot;mm&quot;, &quot;width_mm&quot;: 900, &quot;height_mm&quot;: 800, &quot;margin_mm&quot;: 10, &quot;origin_mm&quot;: [10, 10]}</code></pre><pre><code>[&quot;node&quot;, &quot;./bin/adp-garment.mjs&quot;, &quot;check-projection&quot;, &quot;--state&quot;, &quot;project.json&quot;, &quot;--svg&quot;, &quot;plot/pattern.svg&quot;, &quot;--area&quot;, &quot;area.json&quot;]</code></pre><p>With this sample, both pieces fit individually but the layout clips. Only result.status=pass confirms the stated placement. When cut_fit is present, inspect each piece&#x27;s excess_mm for a size problem. A missing or null cut_fit leaves individual fit unknown. Keep orientation fixed. No optical check.</p></aside>
 </main>
 <footer class="shell">
   <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>

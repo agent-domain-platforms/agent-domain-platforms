@@ -731,6 +731,8 @@ def write_home(entries, extras, guides):
 arguments, expected exit codes and JSON results in <a href="libraries.json">libraries.json</a>
 under <code>repository_examples</code>.</p>
 {repository_examples.links(REPOSITORY_EXAMPLES)}
+<h2>Investigate an unexpected result</h2>
+{preview_guides.related_links(guides)}
 <h2 id="source-checks">Source checks by input</h2>
 <p><a href="validation-checks.json">Nine validation checks across eight domains (JSON)</a>
 list prerequisites, command arguments and result checks for
@@ -1030,6 +1032,11 @@ def write_indexes(index, entries, integrations, preview_link, guides, validation
           f"Sample exit {row['expected_exit']}. {row['sample_result']}"
           for row in REPOSITORY_EXAMPLES.values()),
         "",
+        "## Investigate an unexpected result",
+        *(f"- [{check['title']}]({item['url']}#related-check) · "
+          f"[JSON]({item['json_url']}) under related_check · {check['channel']}"
+          for item in guides if (check := item.get("related_check"))),
+        "",
         "## Source-only checks with preparation steps and expected results",
         *(f"- [{item['title']}]({item['url']}) · [JSON]({item['json_url']})" for item in guides),
         "",
@@ -1280,6 +1287,8 @@ def main():
                '<code>repository_examples</code>에서 파일 주소, SHA-256, 실행 인자, 예상 종료 코드와 '
                'JSON 결과를 확인하세요.</p>'
                + repository_examples.links(REPOSITORY_EXAMPLES, korean=True)
+               + '</section><section><h2>예상과 다른 결과가 나온 이유 확인하기</h2>'
+               + preview_guides.related_links(guides, korean=True)
                + '</section><section><h2>입력 자료로 고르는 소스 프리뷰</h2>'
                '<p><a href="../validation-checks.json">8개 분야 검증 항목 9개와 소스 ZIP 정보(JSON)</a>에서 '
                '각 검증에 필요한 파일과 실행 환경, 명령 인수와 판정 기준을 확인할 수 있습니다.</p>'
