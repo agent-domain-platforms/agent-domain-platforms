@@ -27,7 +27,7 @@ class ValidationChecks(unittest.TestCase):
         index = json.loads(rendered)
         self.assertTrue(index["source_only"])
         self.assertEqual(index["index_sha256"], hashlib.sha256(source).hexdigest())
-        self.assertEqual(len(index["checks"]), 9)
+        self.assertEqual(len(index["checks"]), 13)
         for dest in ("catalog.json", "libraries.json"):
             catalog = json.loads((site / dest).read_bytes())
             ref = catalog["validation_checks"]
@@ -40,7 +40,17 @@ class ValidationChecks(unittest.TestCase):
             self.assertIn(escape(row["guide_url"]), task.read_text(encoding="utf-8"))
             self.assertTrue(row["guide_url"].endswith("/" + index["commit"] + "/" + row["guide"]))
         examples = {(r["domain"], r["look_for"]): r["source_example"] for r in index["checks"]}
-        self.assertEqual(len(examples), 9)
+        self.assertEqual(len(examples), len(index["checks"]))
+        csv_check = examples["publishing", "matches_reference"]
+        self.assertEqual(set(csv_check["input_files"]), {"original.csv", "intermediate.csv"})
+        barcode = examples["packaging", "BARCODE_MISMATCH"]["expected_by_pointer"]
+        self.assertEqual(barcode["/cases/wrong_value/status"], "fail")
+        self.assertEqual(barcode["/cases/unreadable/status"], "unknown")
+        glass = examples["stained-glass", "fits"]["expected_by_pointer"]
+        self.assertTrue(glass["/projected_area/valid"])
+        self.assertFalse(glass["/amber_56x30/2/fits"])
+        width = examples["quilting", "shortfall"]
+        self.assertEqual(int(width["argv"][-1]), width["expected_by_pointer"]["/minimum_finished_width"])
         self.assertEqual(index["execution"]["cwd"], index["source_directory"])
         self.assertIn("--exact", examples["quilting", "check-trim --exact"]["argv"])
         self.assertEqual(examples["quilting", "compare-fabric-widths"]["argv"][-2:], ["408", "407"])
@@ -79,7 +89,7 @@ class ValidationChecks(unittest.TestCase):
                 self.assertTrue(set(example["input_files"]).issubset(args))
                 self.assertTrue(example["limit"])
         self.assertEqual(supplied, {"publishing", "weaving", "garment"})
-        self.assertEqual(extra, {"packaging", "stained-glass", "garment"})
+        self.assertEqual(extra, {"packaging", "stained-glass", "garment", "quilting"})
 
     def test_check_destinations(self):
         path = "docs/validation-checks.json"

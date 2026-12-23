@@ -5,10 +5,10 @@ from html import escape
 import json
 
 
-TAG = "preview-20261223.1"
-COMMIT = "253a0cd83d523d3c29883bf37ed77fd6234fb797"
-ZIP_SHA256 = "e77c33015d54d5fde73a1c0e4c0d2db4ebba30a98cc958016a26333026216814"
-INDEX_SHA256 = "4a2cb6ccac7a97691a09c3c0350a82bbebdd74c028b61e2ad3b81ec2c2975eae"
+TAG = "preview-20261224.1"
+COMMIT = "5a442dde38821e918aca442d5154a1f0212fe1bc"
+ZIP_SHA256 = "4e0036578474f657122001daddfa9ab3a9563da37c3e51f4a617e04e1ab402db"
+INDEX_SHA256 = "42721a480be49d50ecada259aa3736183d40e026cf2c9443ac41ecd8edc5a230"
 FILENAME = "validation-checks.json"
 
 
@@ -21,6 +21,58 @@ def source_examples():
     subs = cli + ["subtitles", "--state", "source-numbers.db"]
     cues = "packages/subtitles/examples/source-numbers/"
     return {
+        ("publishing", "matches_reference"): {
+            "runtime": "Python 3.12",
+            "argv": python + ["packages/publishing/examples/check-csv-literals.py", "intermediate.csv",
+                              "--reference", "original.csv"],
+            "input_files": {
+                "intermediate.csv": "Received UTF-8 CSV with the id,name,price,spec header.",
+                "original.csv": "A trusted independent copy before the handoff, with the same header.",
+            },
+            "inspect": ["/ok", "/decision", "/issues", "/differences"],
+            "limit": "Only exit 0 and matches_reference confirm the parsed values by exact ID. "
+                     "On exit 1, inspect the decision and stop. Quoting style and order may differ. "
+                     "Do not infer a missing leading zero without a reference.",
+        },
+        ("packaging", "BARCODE_MISMATCH"): {
+            "runtime": "Python 3.12",
+            "dependencies": ["agent-domain-packaging 0.1.0a5 with its pinned dependencies"],
+            "argv": ["python", "-B", "packages/packaging/examples/consumer/check_barcode_value.py",
+                     "--out", "label-ean-trial"],
+            "expected_by_pointer": {
+                "/cases/approved/status": "pass", "/cases/wrong_value/status": "fail",
+                "/cases/wrong_value/issues/0/code": "BARCODE_MISMATCH",
+                "/cases/unreadable/status": "unknown", "/cases/unreadable/issues/0/code": "BARCODE_UNREADABLE",
+                "/inputs_and_confirmed_pdf_preserved": True,
+            },
+            "limit": "Use a new directory. An unreadable barcode cannot confirm identity. "
+                     "The synthetic PDF check cannot grade a physical label.",
+        },
+        ("stained-glass", "fits"): {
+            "runtime": "Python 3.12",
+            "dependencies": ["agent-domain-stained-glass 0.1.0a6"],
+            "argv": ["python", "-B", "packages/stained-glass/examples/compare-stock-clearance.py",
+                     "glass-stock-example"],
+            "expected_by_pointer": {
+                "/projected_area/valid": True, "/amber_48x35/1/fits": True,
+                "/amber_56x30/2/fits": False, "/amber_56x30/2/axis_shortfall_mm": [0, 2],
+                "/head_unchanged": True, "/export_retry_identical": True,
+            },
+            "limit": "Use a fresh project directory. Compare the two sheets at a 1 mm edge inset. "
+                     "This example tests fixed positions on rectangular sheets. It does not optimize cuts.",
+        },
+        ("quilting", "shortfall"): {
+            "runtime": "Python 3.12",
+            "dependencies": ["Install the quilting package from packages/quilting in this checkout."],
+            "argv": ["python", "-B", "packages/quilting/examples/check-symmetric-width.py",
+                     "packages/quilting/examples/valid-original.json", "small", "384"],
+            "expected_by_pointer": {
+                "/status": "within_cap", "/minimum_finished_width": 384,
+                "/shortfall": 0, "/minimum_wider_grid/columns": 6,
+            },
+            "limit": "The maximum width is in eighths of an inch. Changing 384 to 383 returns "
+                     "exit 1 and shortfall 1. Keep the panel fixed. No resize is saved.",
+        },
         ("publishing", "plan-table-edits"): {
             "runtime": "Python 3.12",
             "argv": python + ["packages/publishing/examples/check-approved-prices.py",

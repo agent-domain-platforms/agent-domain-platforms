@@ -734,7 +734,7 @@ under <code>repository_examples</code>.</p>
 <h2>Investigate an unexpected result</h2>
 {preview_guides.related_links(guides)}
 <h2 id="source-checks">Source checks by input</h2>
-<p><a href="validation-checks.json">Nine validation checks across eight domains (JSON)</a>
+<p><a href="validation-checks.json">13 validation checks across eight domains (JSON)</a>
 list prerequisites, command arguments and result checks for
 <a href="{REPO}/releases/tag/{validation_index.TAG}">{validation_index.TAG}</a>.</p>
 <p>These commands require the separate source preview. Each page lists prerequisites,
@@ -1022,7 +1022,7 @@ def write_indexes(index, entries, integrations, preview_link, guides, validation
         "",
         "> Task guides for open-source experimental alpha command-line tools.",
         f"[All libraries, inputs, limits and installation commands]({BASE}libraries.json)",
-        f"[Nine source checks with requirements and command arguments, from fabric fit to DMX conflicts]({BASE}validation-checks.json)",
+        f"[13 source checks with commands for CSV handoffs, EAN-13, glass and fabric fit, DMX conflicts and more]({BASE}validation-checks.json)",
         f"[Source preview with eleven new file workflows and CLI arguments]({BASE}insight-workflows.json)",
         "",
         "## Run a check from the repository",
@@ -1290,7 +1290,7 @@ def main():
                + '</section><section><h2>예상과 다른 결과가 나온 이유 확인하기</h2>'
                + preview_guides.related_links(guides, korean=True)
                + '</section><section><h2>입력 자료로 고르는 소스 프리뷰</h2>'
-               '<p><a href="../validation-checks.json">8개 분야 검증 항목 9개와 소스 ZIP 정보(JSON)</a>에서 '
+               '<p><a href="../validation-checks.json">8개 분야 검증 항목 13개와 소스 ZIP 정보(JSON)</a>에서 '
                '각 검증에 필요한 파일과 실행 환경, 명령 인수와 판정 기준을 확인할 수 있습니다.</p>'
                '<p>아래 11개 명령은 별도 소스 설치가 필요합니다. 영문 안내에서 입력 조건과 '
                '실행 예를 확인할 수 있습니다. <a href="../libraries.json">전체 목록과 배포판 구분 (JSON)</a></p>'
