@@ -52,7 +52,7 @@ In <code>adp-source/packages/subtitles</code>, run <code>python -m pip install .
 <p>One UTF-8 SRT track. Touching endpoints are allowed. Original text and timings stay unchanged.</p>
 <p><a href="../../#source-checks">Compare all source checks</a> ·
 <a href="../../libraries.json">Find the earlier package releases</a></p>
-</article>
+</article><aside id="related-check"><h2>Find short SRT cues before retiming, even when nothing overlaps</h2><p>Use Python 3.11 or later at the root of the linked source checkout. The preview archive lacks this duration option. Choose a threshold for your project.</p><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e39c32244fcbbb5cb530e6cf5a1aaa542cba7366/packages/subtitles/README.md#find-short-cues-on-the-original-timeline">Instructions</a> · <a href="check.json">Command and decision in JSON</a> under <code>related_check</code></p><pre><code>[&quot;python&quot;, &quot;-I&quot;, &quot;-S&quot;, &quot;-B&quot;, &quot;tools/source_cli.py&quot;, &quot;subtitles&quot;, &quot;preflight-srt&quot;, &quot;--srt&quot;, &quot;packages/subtitles/examples/overlap-preflight.srt&quot;, &quot;--track&quot;, &quot;en&quot;, &quot;--min-duration-ms&quot;, &quot;501&quot;]</code></pre><p>Review result.short_cues separately from result.overlaps. Cue 31 lasts 500 ms, so the sample flags it at 501 ms and excludes it at 500 ms. An absent short_cues field gives no duration verdict. Invalid SRT input needs review before retrying. This check leaves the original timing unchanged.</p></aside>
 </main>
 <footer class="shell">
   <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>

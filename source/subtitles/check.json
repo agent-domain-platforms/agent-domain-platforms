@@ -28,6 +28,37 @@
     "--track",
     "en"
   ],
+  "related_check": {
+    "title": "Find short SRT cues before retiming, even when nothing overlaps",
+    "title_ko": "편집 전에 다른 대사와 겹치지 않는 짧은 자막까지 찾기",
+    "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e39c32244fcbbb5cb530e6cf5a1aaa542cba7366/packages/subtitles/README.md#find-short-cues-on-the-original-timeline",
+    "channel": "source-checkout",
+    "required_commit": "e39c32244fcbbb5cb530e6cf5a1aaa542cba7366",
+    "cwd": ".",
+    "requires": "Use Python 3.11 or later at the root of the linked source checkout. The preview archive lacks this duration option. Choose a threshold for your project.",
+    "argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "tools/source_cli.py",
+      "subtitles",
+      "preflight-srt",
+      "--srt",
+      "packages/subtitles/examples/overlap-preflight.srt",
+      "--track",
+      "en",
+      "--min-duration-ms",
+      "501"
+    ],
+    "sample_exit": 0,
+    "sample_by_pointer": {
+      "/result/min_duration_ms": 501,
+      "/result/short_cues/0/cue_number": 31,
+      "/result/short_cues/0/duration_ms": 500
+    },
+    "decision": "Review result.short_cues separately from result.overlaps. Cue 31 lasts 500 ms, so the sample flags it at 501 ms and excludes it at 500 ms. An absent short_cues field gives no duration verdict. Invalid SRT input needs review before retrying. This check leaves the original timing unchanged."
+  },
   "inspect": "Return original cue numbers and the intersections in milliseconds. Four pairs overlap in this sample. Only one has a trim suggestion.",
   "limits": "One UTF-8 SRT track. Touching endpoints are allowed. Original text and timings stay unchanged.",
   "synthetic_observation": "The six cues contain four overlapping pairs. Only one pair has a trim_candidate. The report leaves the SRT unchanged."

@@ -15,6 +15,8 @@ Separate from preview ZIPs. Use repository_examples in [libraries.json](https://
 
 ## Investigate an unexpected result
 - [Does one pattern piece exceed the projector area, or is the layout clipped?](https://agent-domain-platforms.github.io/agent-domain-platforms/source/garment/#related-check) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/garment/check.json) under related_check · source-checkout
+- [Does a delivered label PDF still match the approved file for this SKU?](https://agent-domain-platforms.github.io/agent-domain-platforms/source/packaging/#related-check) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/packaging/check.json) under related_check · source-checkout
+- [Find short SRT cues before retiming, even when nothing overlaps](https://agent-domain-platforms.github.io/agent-domain-platforms/source/subtitles/#related-check) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/subtitles/check.json) under related_check · source-checkout
 - [Why does a GEDCOM photo appear missing when the filename looks right?](https://agent-domain-platforms.github.io/agent-domain-platforms/source/genealogy/#related-check) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/genealogy/check.json) under related_check · installed-release
 
 ## Source-only checks with preparation steps and expected results
