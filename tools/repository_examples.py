@@ -3,9 +3,17 @@
 
 from html import escape
 
-REVISION = "c7c7d4186ce2293b91e596517d1d682d16d4516d"
-ADDITIONAL_REVISION = "3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9"
+REVISIONS = {
+    "publishing": "3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9",
+    "archives": "3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9",
+    "quilting": "c7c7d4186ce2293b91e596517d1d682d16d4516d",
+    "genealogy": "c7c7d4186ce2293b91e596517d1d682d16d4516d",
+    "photo": "9272367d5bfa1552adfb99363a8581589f9df911",
+}
 FILES = {
+    "photo": {
+        "check-delivery-copies.py": "4e5e576afee300fcff3ceb67d7c10250dea60b4af82dc556c9aa7aeff792ff4b",
+    },
     "publishing": {
         "check-page-groups.py": "f2c090ad00c27f5a52083aa24f153f60383efd80096e44714ca47125c35042ff",
         "page-groups.json": "8852465ae9be6578f8b048535c7672e1d33b372d17026d6e896b85c115a8bd15"
@@ -96,9 +104,32 @@ def build(owner_repo):
                         "Keep source labels separate and review missing hashes before trusting a baseline.",
             "limit": "Synthetic inventory example. No user tree import, person matching or GEDCOM merge.",
         },
+        "photo": {
+            "task": "Check two delivered photo files against the approved render",
+            "anchor": "check-two-rendered-delivery-copies-from-source",
+            "requires": "Python 3.12+. The demo creates and removes two synthetic files.",
+            "argv": ["python", "-I", "-S", "-B", "check-delivery-copies.py", "--demo"],
+            "expected_exit": 1,
+            "expected_by_pointer": {
+                "/ok": False, "/status": "both_same_wrong", "/equal_to_each_other": True,
+                "/copies/first": "hash_mismatch", "/copies/second": "hash_mismatch",
+            },
+            "sample_result": "Both copies agree with each other, but neither matches the approved render.",
+            "input_argv": ["python", "-I", "-S", "-B", "check-delivery-copies.py",
+                           "--approved-sha256", "{approved_sha256}", "--first", "{first}", "--second", "{second}"],
+            "input_bindings": {
+                "approved_sha256": "64 hex digits from an independent record of the approved render.",
+                "first": "Absolute path to the first completed delivery file.",
+                "second": "Absolute path to a distinct second file. Its filename can match the first.",
+            },
+            "decision": "For local files resolve input_bindings and use input_argv without a shell. "
+                        "Proceed only on exit 0 with status both_match. On exit 1 inspect copies and retry "
+                        "with the original approved digest. On exit 2 check arguments and file identity.",
+            "limit": "Checks bytes only. No rendering, visual comparison, delivery tracking or proof of backup independence.",
+        },
     }
     for domain, entry in records.items():
-        revision = ADDITIONAL_REVISION if domain in ("publishing", "archives") else REVISION
+        revision = REVISIONS[domain]
         folder = f"packages/{domain}"
         base = f"https://raw.githubusercontent.com/{owner_repo}/{revision}/{folder}/examples"
         guide = f"https://github.com/{owner_repo}/blob/{revision}/{folder}/README.md"
@@ -118,6 +149,7 @@ def build(owner_repo):
 def links(examples, *, korean=False):
     """Show the decision as well as the file count for each example."""
     labels = {
+        "photo": ("사진 납품 파일 두 개를 승인본과 대조", "두 사본이 서로 일치해도 둘 다 승인본과 다르면 중단합니다."),
         "publishing": ("상품 목록의 분류 제목 점검", "첫 페이지에 다른 분류가 섞여 있어 011번 행에서 멈춥니다."),
         "archives": ("스캔 대장과 입고 CSV 대조", "비교가 끝나도 p10이 p2보다 먼저 나온 이유를 검토해야 합니다."),
         "quilting": ("퀼트 테두리 완성 폭 계산", "Python만으로 각 변에 더할 폭을 계산합니다."),
@@ -126,7 +158,8 @@ def links(examples, *, korean=False):
     items = []
     for domain, row in examples.items():
         label, result = labels[domain] if korean else (row["task"], row["sample_result"])
-        count = f"파일 {len(row['files'])}개" if korean else f"{len(row['files'])} files"
+        n = len(row["files"])
+        count = f"파일 {n}개" if korean else ("1 file" if n == 1 else f"{n} files")
         items.append(f'<li><a href="{escape(row["guide_url"])}">{escape(label)}</a> '
                      f'({count}) · {escape(result)}</li>')
     return "<ul>" + "".join(items) + "</ul>"

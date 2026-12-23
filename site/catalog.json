@@ -264,6 +264,58 @@
         }
       ],
       "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
+    },
+    "photo": {
+      "task": "Check two delivered photo files against the approved render",
+      "requires": "Python 3.12+. The demo creates and removes two synthetic files.",
+      "argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "check-delivery-copies.py",
+        "--demo"
+      ],
+      "expected_exit": 1,
+      "expected_by_pointer": {
+        "/ok": false,
+        "/status": "both_same_wrong",
+        "/equal_to_each_other": true,
+        "/copies/first": "hash_mismatch",
+        "/copies/second": "hash_mismatch"
+      },
+      "sample_result": "Both copies agree with each other, but neither matches the approved render.",
+      "input_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "check-delivery-copies.py",
+        "--approved-sha256",
+        "{approved_sha256}",
+        "--first",
+        "{first}",
+        "--second",
+        "{second}"
+      ],
+      "input_bindings": {
+        "approved_sha256": "64 hex digits from an independent record of the approved render.",
+        "first": "Absolute path to the first completed delivery file.",
+        "second": "Absolute path to a distinct second file. Its filename can match the first."
+      },
+      "decision": "For local files resolve input_bindings and use input_argv without a shell. Proceed only on exit 0 with status both_match. On exit 1 inspect copies and retry with the original approved digest. On exit 2 check arguments and file identity.",
+      "limit": "Checks bytes only. No rendering, visual comparison, delivery tracking or proof of backup independence.",
+      "source_only": true,
+      "commit": "9272367d5bfa1552adfb99363a8581589f9df911",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/9272367d5bfa1552adfb99363a8581589f9df911/packages/photo/README.md#check-two-rendered-delivery-copies-from-source",
+      "files": [
+        {
+          "name": "check-delivery-copies.py",
+          "sha256": "4e5e576afee300fcff3ceb67d7c10250dea60b4af82dc556c9aa7aeff792ff4b",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/9272367d5bfa1552adfb99363a8581589f9df911/packages/photo/examples/check-delivery-copies.py"
+        }
+      ],
+      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
     }
   },
   "independent_releases": [
