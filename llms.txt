@@ -5,6 +5,11 @@
 [Nine source checks with requirements and command arguments, from fabric fit to DMX conflicts](https://agent-domain-platforms.github.io/agent-domain-platforms/validation-checks.json)
 [Source preview with eleven new file workflows and CLI arguments](https://agent-domain-platforms.github.io/agent-domain-platforms/insight-workflows.json)
 
+## Two-file examples from the repository
+Separate from preview ZIPs. Use repository_examples in [libraries.json](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json) for pinned files, SHA-256, arguments and expected results.
+- [Calculate equal finished borders around a quilt top](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/quilting/README.md#check-equal-finished-borders-around-an-existing-top) · Python 3.11+ and finished dimensions in integer eighths of an inch.
+- [Record separate GEDCOM 7 media inventories before a merge](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/genealogy/README.md#inventory-separate-trees-before-a-merge) · Python 3.12+, the installed adp-genealogy CLI (tested with 0.1.0a1) and an unused demo directory. Keep make_demo.py next to the example.
+
 ## Source-only checks with preparation steps and expected results
 - [Check row order and page count in a Typst A4 catalog table](https://agent-domain-platforms.github.io/agent-domain-platforms/source/publishing/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/publishing/check.json)
 - [Check simultaneous treadles and floats in a direct-tie WIF draft](https://agent-domain-platforms.github.io/agent-domain-platforms/source/weaving/) · [JSON](https://agent-domain-platforms.github.io/agent-domain-platforms/source/weaving/check.json)
