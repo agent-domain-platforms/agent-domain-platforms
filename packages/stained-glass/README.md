@@ -208,6 +208,25 @@ python examples/compare-seam-options.py glass-options-example
 
 The suggested x=62 mm is inside the inclusive nominal interval [60.4, 62] mm. The example also stops on two separate responses. A null `nominal_range_mm` means the caps have no feasible nominal position. A nonempty interval with a null `suggestion` means the probes found no tested position. Read `suggestion.x_mm` only when the suggestion exists. The example validates each draft against the same original caps and leaves the original revision current. Commit a passing draft only after approval.
 
+### Check why equal stock area can give different results
+
+Run the [synthetic clearance comparison](examples/compare-stock-clearance.py) with an installed Alpha 10 CLI or a compatible source environment. Supply a fresh store path.
+
+```sh
+python examples/compare-stock-clearance.py glass-stock-example
+```
+
+The projected-area check passes for both stock choices. The 40 × 30 mm amber piece uses 1,200 mm² and each amber sheet has 1,680 mm². The example rereads the piece from the design SVG, centers its declared orientation on each sheet and checks the same placement against a symmetric inset on all four edges. It leaves the blue control at a 1 mm inset.
+
+| Amber sheet | Usable dimensions at a 1 mm inset | Fixed-placement result |
+| --- | --- | --- |
+| 48 × 35 mm | 46 × 33 mm | Fits |
+| 56 × 30 mm | 54 × 28 mm | 2 mm short on the 30 mm axis |
+
+Both placements fit at zero inset. The 56 × 30 mm sheet already falls short by 0.02 mm at a 0.01 mm inset. On the 48 × 35 mm sheet the piece fits at 2.49 and 2.50 mm, with exact edge contact allowed, and falls short by 0.02 mm at 2.51 mm.
+
+Use `projected_area.valid` for the CLI design check and the per-sheet `fits` values for this separate planar example. The package CLI accepts area caps and has no stock sheet or outer-edge inset input. Its seam-gap guide offsets facing pattern edges. The example uses one centered piece per rectangular sheet with no rotation. Physical cutting, stock defects and process clearances require separate checks.
+
 ## Export a shared-seam cut guide
 
 Use version `0.1.0a4` or an installation whose `capabilities` lists `export-cut-guide`. Earlier `0.1.0a3` archives predate the command. Start with a current committed two-rectangle revision and provide a finite decimal total gap `G` in mm. The guide deducts `G/2` from each facing edge. With panel width `W` and seam at `s`, the valid range is `0 ≤ G < 2 × min(s, W−s)`. The gap is required. Explicit zero produces a separate guide and its two outlines coincide along the original seam. An input whose requested offset or remaining width vanishes at binary64 coordinate precision returns `CUT_GUIDE_PRECISION`. Use `INVALID_CUT_GAP` details to identify a geometric range error.

@@ -204,6 +204,13 @@ Invalid arguments or references return JSON with `ok: false`. The command
 does not create a revision or operation receipt. Repeating the same query
 against the same reference returns the same answer.
 
+Before reusing a suggestion on a changed patch, query the **new** patch
+revision or its fresh validation. Use the old candidate's first slot as
+`--start` and its inclusive length as `--width`. Check that the response
+echoes the new reference and returns exactly the old range. A later range
+is a different suggestion. If the candidate is null, inspect `reason` and
+stop before reusing the old range. A slot result does not approve the patch.
+
 The capability card lists required and mutually exclusive arguments,
 including the valid universe range of 1–63999 and slot or width range of
 1–512. A null candidate is a completed search with exit code 0. For

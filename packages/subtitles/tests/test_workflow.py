@@ -485,6 +485,68 @@ def test_adjacent_cuts_and_cue_spanning_multiple_cuts(cli, tmp_path):
     assert second["classification"] == "deleted"
 
 
+def test_adjacent_cuts_preserve_equal_start_order_and_pending(cli, tmp_path):
+    ko = tmp_path / "ko.srt"
+    en = tmp_path / "en.srt"
+    ko.write_text("9\n00:00:00,900 --> 00:00:01,400\nFirst Korean cue\n\n"
+                  "2\n00:00:00,900 --> 00:00:03,200\nSecond Korean cue\n", encoding="utf-8")
+    en.write_text("4\n00:00:02,000 --> 00:00:02,500\nDeleted cue\n\n"
+                  "5\n00:00:03,000 --> 00:00:03,500\nMoved cue\n", encoding="utf-8")
+    cuts = tmp_path / "adjacent.json"
+    cuts.write_text('[{"start_ms":1000,"end_ms":2000},{"start_ms":2000,"end_ms":3000}]', encoding="utf-8")
+    merged = tmp_path / "merged.json"
+    merged.write_text('[{"start_ms":1000,"end_ms":3000}]', encoding="utf-8")
+    originals = {path: path.read_bytes() for path in (ko, en, cuts, merged)}
+
+    plan = propose(cli, ko=ko, en=en, cuts=cuts)
+    same = propose(cli, "merged", ko=ko, en=en, cuts=merged)
+    assert plan["rows"] == same["rows"]
+    assert plan["pending"] == same["pending"] == ["ko:9", "ko:2"]
+    assert [(r["cue_id"], r["classification"], r["proposed_time_ms"]) for r in plan["rows"]] == [
+        ("ko:9", "boundary", [900, 1000]), ("ko:2", "boundary", [900, 1200]),
+        ("en:4", "deleted", None), ("en:5", "moved", [1000, 1500]),
+    ]
+    candidate = plan["candidate_id"]
+    view = cli("review", "--candidate", candidate)
+    assert [g["boundary_ids"] for g in view["cut_groups"]] == [["ko:9", "ko:2"], ["ko:2"]]
+    assert cli("review", "--candidate", same["candidate_id"])["cut_groups"] == [
+        {"cut_ms": [1000, 3000], "boundary_ids": ["ko:9", "ko:2"]},
+    ]
+
+    decisions = tmp_path / "decisions.json"
+    decisions.write_text('{"ko:9":"keep","ko:2":"keep"}', encoding="utf-8")
+    resolved = resolve(cli, candidate, decisions=decisions)["candidate_id"]
+    checked = validate(cli, resolved)
+    committed = commit(cli, resolved, checked["validation_id"])
+    revision = committed["revision_id"]
+    bundle = tmp_path / "adjacent.zip"
+    exported = cli("export", "--request-id", "archive", "--revision", revision, "--out", bundle)
+    zip_bytes = bundle.read_bytes()
+    with zipfile.ZipFile(bundle) as archive:
+        assert archive.read("ko.srt").decode("utf-8") == (
+            "1\n00:00:00,900 --> 00:00:01,000\nFirst Korean cue\n\n"
+            "2\n00:00:00,900 --> 00:00:01,200\nSecond Korean cue\n"
+        )
+        assert archive.read("en.srt").decode("utf-8") == "1\n00:00:01,000 --> 00:00:01,500\nMoved cue\n"
+
+    later = propose(cli, "later", "--base-revision", revision, ko=ko, en=en, cuts=cuts)
+    assert propose(cli, "later", "--base-revision", revision, ko=ko, en=en, cuts=cuts) == later
+    pending = validate(cli, later["candidate_id"], "pending")
+    assert pending["valid"] is False and pending["pending"] == plan["pending"]
+    partial = tmp_path / "partial.json"
+    partial.write_text('{"ko:9":"keep"}', encoding="utf-8")
+    state = tmp_path / "review.db"
+    before = state.read_bytes()
+    resolve(cli, later["candidate_id"], "retry", decisions=partial, error="INVALID_DECISIONS")
+    commit(cli, later["candidate_id"], pending["validation_id"], "blocked", error="UNRESOLVED_BOUNDARIES")
+    assert cli("review", "--candidate", later["candidate_id"])["pending"] == plan["pending"]
+    assert cli("status")["current_revision"] == revision and state.read_bytes() == before
+    assert resolve(cli, later["candidate_id"], "retry", decisions=decisions)["pending"] == []
+    assert bundle.read_bytes() == zip_bytes
+    assert cli("verify", "--artifact", exported["artifact_id"], "--bundle", bundle)["verified"]
+    assert {path: path.read_bytes() for path in originals} == originals
+
+
 def test_single_cut_can_delete_both_tracks(cli, tmp_path):
     cuts = tmp_path / "cuts.json"
     cuts.write_text('[{"start_ms":0,"end_ms":10000}]', encoding="utf-8")

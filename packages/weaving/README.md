@@ -238,9 +238,9 @@ if ($comparison.exported_sha256 -cne $exportReceipt.sha256) {
 $comparison | Select-Object matches, original_sha256, exported_sha256
 ```
 
-List each required final assignment once. In `THREADING`, the one-based `index` is the warp end and `value` is its shaft. In `TREADLING`, they are the pick and treadle. `[]` requires byte identity. An assignment that already has the approved value retains its original numeric spelling.
+List each required final assignment once. Repeating an index within one section returns `DUPLICATE_EDIT`, including when the final values disagree. In `THREADING`, the one-based `index` is the warp end and `value` is its shaft. In `TREADLING`, they are the pick and treadle. `[]` requires byte identity. An assignment that already has the approved value retains its original numeric spelling.
 
-The example returns `matches: true`. The original digest starts with `b7796096` and the export digest with `7a7b828d`. A completed CLI comparison returns `ok: true` even on a mismatch. `first_mismatch` uses a zero-based byte offset and a one-based line and byte column in the expected export. Invalid originals or rules and file I/O errors return `ok: false`.
+The example returns `matches: true`. The original digest starts with `b7796096` and the export digest with `7a7b828d`. If you change the same title byte in both WIFs, the comparison can still report a match while both digests differ from the approval records. Leave approval pending and retry with the retained original and its recorded export. A completed CLI comparison returns `ok: true` even on a mismatch. `first_mismatch` uses a zero-based byte offset and a one-based line and byte column in the expected export. Invalid originals or rules and file I/O errors return `ok: false`.
 
 `compare-edits` reads both files without opening the workspace or changing either input. Both files are limited to 1 MiB. Use `verify` separately to check floats. If a third-party editor has re-saved the WIF, retain that file for separate review. A matching drawdown after re-save can coexist with changed comments, production metadata or line endings. Use the retained native export for the byte-preservation check.
 

@@ -111,6 +111,18 @@ python -B examples/consumer/check_missing_glyph.py --out label-glyph-trial
 
 Both PDFs use 4.4 mm Helvetica against a 4.25 mm minimum. Dropping the `F` from `REFILL` leaves 22 measured glyphs instead of 23, and the font-size check still passes. The approval still requires `REFILL`, so the PDF copy check fails. The EAN-13 and its detected position stay the same. The failed candidate cannot replace the confirmed PDF. The example also runs a controlled PDF-only comparison against the complete SVG using the internal inspector. The public `validate` command requires a PDF artifact bound to its own revision. The example runs with the Alpha 10 wheel or the source checkout. The added capability guidance is part of the source checkout.
 
+## Check a readable EAN-13 against its approval
+
+After `validate`, read `result.status` and `result.pdf.observations.barcode_decoding.decoded[]`. Check the format, the decoded `text` and its `bbox_mm` against the approval. A valid decode of the wrong value reports `BARCODE_MISMATCH` with `expected`, `observed`, and a detected bounding box. If there is no valid decode, `BARCODE_UNREADABLE` leaves the barcode decision `unknown`. Only a passing validation can confirm the current revision. Repeating its operation ID retrieves the recorded result. Use a new operation ID for fresh validation.
+
+From the package source directory with the installed Alpha 10 environment or the checkout's package on `PYTHONPATH`, run the [synthetic comparison](examples/consumer/check_barcode_value.py) into a fresh directory:
+
+```sh
+python -B examples/consumer/check_barcode_value.py --out label-ean-trial
+```
+
+Use `report.json` to compare the three cases under one ApprovalSpec. The approved EAN-13 `2345678901234` passes. The valid `2345678901241` decodes at the same position within one 600 dpi pixel, but fails the approval. A solid mark in the same envelope gives no valid decode. Both negative cases block confirmation and leave the approved control intact. The checker reads this job's exported PDF. Use a separate reader to assess an independently supplied PDF and a separate test to assess physical printing.
+
 ## Audit two approvals
 
 The Alpha 10 wheel includes `audit-sku-ean13`. Check that `describe` lists the command. Each input must be a complete ApprovalSpec v1 JSON file with a distinct `sku.id`, its matching approved copy field, and a valid 13-digit `barcode.expected` string under `EAN-13`. The command preserves leading zeroes. The Alpha 9 wheel predates this command.

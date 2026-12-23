@@ -81,6 +81,42 @@
       "look_for": "explain-overlaps",
       "decision": "Read declared and added slot ranges separately. Retain unverified modes for review. This command requires the updated source.",
       "example": "packages/lighting/examples/make_overlap_explanation_fixture.py"
+    },
+    {
+      "domain": "publishing",
+      "task": "Find lost leading zeros and changed text in a CSV handoff",
+      "inputs": "An intermediate CSV and a separately retained original with id, name, price and spec columns",
+      "guide": "packages/publishing/README.md#trace-literal-changes-between-csv-snapshots",
+      "look_for": "matches_reference",
+      "decision": "Join exact IDs only. A missing reference cannot establish the original spelling. Review missing or unmatched IDs before proposing an edit.",
+      "example": "packages/publishing/examples/check-csv-literals.py"
+    },
+    {
+      "domain": "packaging",
+      "task": "Distinguish a readable but incorrect EAN-13 from an unreadable barcode",
+      "inputs": "Synthetic SVG and independent approval in the consumer example, plus a fresh output directory",
+      "guide": "packages/packaging/README.md#check-a-readable-ean-13-against-its-approval",
+      "look_for": "BARCODE_MISMATCH",
+      "decision": "Compare the decoded text to the approval. A mismatch fails. An unreadable result remains unknown. Neither allows confirmation.",
+      "example": "packages/packaging/examples/consumer/check_barcode_value.py"
+    },
+    {
+      "domain": "stained-glass",
+      "task": "Check whether the same glass area fits two sheets with different edge clearances",
+      "inputs": "Included rectangular pieces on fixed sheets and a fresh project directory",
+      "guide": "packages/stained-glass/README.md#check-why-equal-stock-area-can-give-different-results",
+      "look_for": "fits",
+      "decision": "Inspect both axes at the chosen inset. Sufficient area alone cannot establish fit for the fixed placement.",
+      "example": "packages/stained-glass/examples/compare-stock-clearance.py"
+    },
+    {
+      "domain": "quilting",
+      "task": "Find the smallest symmetric grid expansion that keeps the center panel fixed",
+      "inputs": "Audited quilt JSON, size ID and a maximum finished width in eighths of an inch",
+      "guide": "packages/quilting/README.md#check-a-maximum-finished-width-before-widening-the-grid",
+      "look_for": "shortfall",
+      "decision": "If the cap is too low, report the missing width. Keep the center panel fixed. Validate any later resize separately.",
+      "example": "packages/quilting/examples/check-symmetric-width.py"
     }
   ]
 }

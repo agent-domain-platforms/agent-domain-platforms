@@ -59,8 +59,11 @@ test('Sandy SVG scale diagnosis measures exported and altered files without chan
     const duplicate = altered('ambiguous', source.replace(tagged, tagged + tagged.replace(/\bid="[^"]+"/, 'id="second-metric-box"')));
     const aspect = altered('aspect-ratio', source.replace(viewBox, `${x} ${y} ${2 * width} ${height}`));
     const transform = altered('transform', source.replace(tagged, tagged.replace('<path', '<path transform="scale(2)"')));
+    const nested = marker => `<g transform="scale(2)"><g transform="scale(0.5)">${marker}</g></g>`;
+    const inverse = altered('inverse-scale', source.replace(tagged, nested(tagged)));
+    const inverseMissing = altered('inverse-scale-missing', source.replace(tagged, nested('')));
     const malformed = altered('malformed', source.replace(/<\/svg>\s*$/, '</g>'));
-    const files = { original, half, mixedUnit, missing, duplicate, aspect, transform, malformed };
+    const files = { original, half, mixedUnit, missing, duplicate, aspect, transform, inverse, inverseMissing, malformed };
     const inputHashes = Object.fromEntries(Object.entries(files).map(([name, file]) => [name, sha(file)]));
 
     const measure = (label, svg, flags, status, size, ratios, reason = null) => {
@@ -92,6 +95,12 @@ test('Sandy SVG scale diagnosis measures exported and altered files without chan
     measure('duplicate', duplicate, {}, 'indeterminate', null, [1, 1], 'metric_box_ambiguous');
     measure('aspect', aspect, {}, 'indeterminate', null, null, 'unsupported_aspect_ratio');
     measure('transform', transform, {}, 'indeterminate', null, [1, 1], 'unsupported_transform_or_style');
+    const cancelled = measure('inverse', inverse, reference, 'indeterminate', null, [1, 1], 'unsupported_transform_or_style');
+    const absent = measure('inverseMissing', inverseMissing, reference, 'indeterminate', null, [1, 1], 'metric_box_missing');
+    for (const result of [cancelled, absent]) {
+      assert.equal(result.metric_box_user_units, null);
+      assert.deepEqual(result.reference, { ...normal.reference, matches_export: false });
+    }
     call('diagnose-scale', { svg: malformed }, 'INVALID_SVG');
     call('diagnose-scale', { svg: original, revision: initial.revision_id }, 'INVALID_ARGUMENT');
     call('diagnose-scale', { svg: original, state, revision: 'revision_unknown' }, 'REVISION_NOT_FOUND');

@@ -773,6 +773,22 @@ class PackagingCLIWorkflows(unittest.TestCase):
         self.assertTrue(result["confirmed_artifact_preserved"])
         self.assertEqual({item["origin"] for item in bad["issues"] if item["code"] == "COPY_MISMATCH"}, {"pdf"})
 
+    def test_fixed_barcode_position_does_not_hide_changed_value_or_unreadable_output(self):
+        example = EXAMPLES / "consumer" / "check_barcode_value.py"
+        out = self.work / "barcode-proof"
+        process = subprocess.run([sys.executable, "-B", str(example), "--out", str(out)], cwd=PACKAGE,
+                                 env=self.env, capture_output=True, encoding="utf-8", timeout=120)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        result = json.loads(process.stdout)
+        self.assertEqual(result, json.loads((out / "report.json").read_bytes()))
+        normal, wrong, unreadable = (result["cases"][k] for k in ("approved", "wrong_value", "unreadable"))
+        self.assertEqual([case["status"] for case in (normal, wrong, unreadable)], ["pass", "fail", "unknown"])
+        self.assertEqual(normal["decoded"][0]["text"], "2345678901234")
+        self.assertEqual((wrong["issues"][0]["expected"], wrong["issues"][0]["observed"]), ("2345678901234", "2345678901241"))
+        self.assertEqual(unreadable["decoded"], [])
+        self.assertEqual(unreadable["issues"][0]["code"], "BARCODE_UNREADABLE")
+        self.assertTrue(result["inputs_and_confirmed_pdf_preserved"])
+
     def test_unknown_spec_version_and_keys_are_rejected(self):
         variants = (
             ("schema-version", lambda spec: spec.update(schema_version="2")),

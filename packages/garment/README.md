@@ -129,6 +129,8 @@ Read `result.status` even when `ok` is `true`. The command expects the Sandy exp
 
 `reference.matches_export` is a byte-hash comparison with the selected committed SVG. An edited file may still pass the scale check. Command errors such as an unreadable file, invalid XML, or an invalid committed reference use the regular nonzero error envelope. The diagnostic never writes the SVG or state and accepts no operation ID. A repeated call reads the current bytes again.
 
+For a short comparison, wrap only the metric path in a copy of a Sandy export with `<g transform="scale(2)"><g transform="scale(0.5)">…</g></g>`, where the ellipsis is the original path. Run `diagnose-scale --svg` on that copy. The reported `units_per_mm` may still be `[1, 1]`, while the result is `indeterminate` with `unsupported_transform_or_style` and `measured_mm: null`. Remove the path and leave both groups in place to get `metric_box_missing`. Use the unmodified export to recover a supported metric path and, with its saved state, verify the committed byte match. A viewport ratio or apparently cancelling transforms alone cannot establish the scale of an unknown file.
+
 #### Reproduce a mixed-unit viewport
 
 In the package source directory, use PowerShell 7 and unused output paths. The stock synthetic export has a width of `1538.02mm` and a height of `741.22mm`.

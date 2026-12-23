@@ -644,6 +644,47 @@ class WeavingCliTests(unittest.TestCase):
         self.assertEqual(output.read_bytes(), expected + b"\r\n")
         self.assertFalse(self.state.exists())
 
+    def test_compare_edits_distinguishes_a_matching_pair_bound_to_a_different_source(self):
+        source = self.source.replace(b"\r\n", b"\n")
+        self.source_path.write_bytes(source)
+        approved = source.replace(b"[TREADLING]\n1=1\n2=2", b"[TREADLING]\n1=1\n2=4")
+        self.assertNotEqual(approved, source)
+        title = b"Title=Repeat boundary synthetic draft"
+        other_title = b"Title=Repeat boundary synthetic drafT"
+        self.assertEqual(source.count(title), 1)
+        files = {
+            self.sandbox / "approved.wif": approved,
+            self.sandbox / "other-source.wif": source.replace(title, other_title),
+            self.sandbox / "other-export.wif": approved.replace(title, other_title),
+        }
+        for path, raw in files.items():
+            path.write_bytes(raw)
+        output, other, other_output = files
+        edit = {"section": "TREADLING", "index": 2, "value": 4}
+        allowed = json.dumps([edit])
+        control = self.cli("compare-edits", "--original", self.source_path, "--exported", output,
+                           "--allowed-edits", allowed)["result"]
+        self.assertTrue(control["matches"])
+        substituted = self.cli("compare-edits", "--original", other, "--exported", other_output,
+                               "--allowed-edits", allowed)["result"]
+        self.assertTrue(substituted["matches"])
+        self.assertEqual(substituted["original_sha256"], hashlib.sha256(files[other]).hexdigest())
+        self.assertEqual(substituted["exported_sha256"], hashlib.sha256(files[other_output]).hexdigest())
+        for key in ("original_sha256", "exported_sha256"):
+            self.assertNotEqual(substituted[key], control[key])
+
+        conflicting = json.dumps([edit, {**edit, "value": 1}])
+        rejected = self.cli("compare-edits", "--original", self.source_path, "--exported", output,
+                            "--allowed-edits", conflicting, error="DUPLICATE_EDIT")
+        self.assertEqual(rejected["error"]["details"],
+                         {"kind": "invalid", "section": "TREADLING", "index": 2})
+        self.assertEqual(self.cli("compare-edits", "--original", self.source_path, "--exported", output,
+                                  "--allowed-edits", allowed)["result"], control)
+        self.assertEqual(self.source_path.read_bytes(), source)
+        for path, raw in files.items():
+            self.assertEqual(path.read_bytes(), raw)
+        self.assertFalse(self.state.exists())
+
     def test_noop_keeps_original_bytes_and_unsupported_input_is_rejected(self):
         original = self.import_source()
         candidate = self.operation("patch", "noop", "--ref", original["ref"], "--edits", '{"4":1}')["result"]

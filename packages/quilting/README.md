@@ -125,6 +125,18 @@ The export contains the committed pattern and per-size assembly, cut, strip and 
 
 The same operations are available in Python through `from adp_quilting import audit, QuiltStore, review_pdf, verify_export`. Call `QuiltStore(path).run("init", "operation-id", pattern=pattern)` and pass the named references to later commands.
 
+## Check a maximum finished width before widening the grid
+
+From a source checkout that includes this example, use an environment with the quilting package installed, then run from the package directory:
+
+```sh
+python -B examples/check-symmetric-width.py examples/valid-original.json small 383
+```
+
+The final argument is an upper limit on **finished quilt width**, in integer eighth-inches. Starting with an audited 4 × 4 grid, the smallest wider symmetric grid keeps the panel and rows fixed and adds one block column to each side. It needs 384 ticks (48 inches). A cap of 383 ticks returns `over_cap`, exit 1 and `shortfall: 1`. A cap of 384 returns `within_cap` and exit 0. Invalid input exits 2.
+
+This example only reads the pattern. `minimum_wider_grid` describes the geometric threshold. It does not save a proposal, change the center panel, calculate new fabric purchases, or approve a resize. A subsequent resize still requires its own validation.
+
 ## Check equal finished borders around an existing top
 
 In a source checkout that contains this standalone example, run from the package directory with Python 3.11 or newer:

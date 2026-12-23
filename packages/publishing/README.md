@@ -159,6 +159,18 @@ Exit 0 and `decision: "ready_to_stage"` make the returned `edits` and typed `ref
 
 Use trusted CLI responses and an independently approved list. This comparison does not establish who approved a price or recover digits already lost during spreadsheet export.
 
+### Trace literal changes between CSV snapshots
+
+Run the standard-library source example with the intermediate file and an independently retained reference of the same records:
+
+```sh
+python -I -S -B examples/check-csv-literals.py intermediate.csv --reference original.csv
+```
+
+Both files use the `id,name,price,spec` header and UTF-8. The example joins literal IDs and reports logical record numbers and changed fields without returning their values. Record 1 is the header. CSV quote delimiters may change without altering a field. A deleted literal quotation mark changes the field. If `007` becomes `7`, the report shows a missing ID and an unmatched ID without pairing them.
+
+Exit 0 with `matches_reference` means the parsed fields match by ID. Record order and file bytes may differ. Exit 1 means a difference, format error, or missing reference needs review. Without `--reference`, the example can flag a price outside the 1–12 ASCII digit format, such as `7.90E2`. It cannot tell whether `790` lost leading zeros or which tool changed it. The check is read-only. Continue with the CSV converter and normal catalog validation after reviewing the authoritative inputs.
+
 ## Compare approved card alternatives
 
 From the same source distribution or tagged package directory, run the second example with the installed Alpha 10 CLI on PATH. It probes two descriptions and two placements with a budget of three rendering attempts. The preferred text overflows in both placements, the fallback passes in the original placement, and the last combination remains unexecuted. The example selects the passing option, validates that exact candidate and exports the committed PDF.

@@ -4,7 +4,7 @@ Open-source libraries for quilt pattern audits, multilingual subtitle retiming, 
 
 [Find all 11 libraries by input and task](site/libraries.json) · [Download the JSON index](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json)
 
-Choose a [validation check by input and decision](docs/validation-checks.json) across eight domains. Each entry links to the package instructions and tells an agent when to stop for review. The new DMX overlap report and exact fabric measurements require a checkout with `explain-overlaps` and `check-trim --exact`, respectively.
+Choose a [validation check by input and decision](docs/validation-checks.json) across eight domains. For example, trace a CSV field change to a saved original, compare an EAN-13 to its approval, or check a glass sheet or quilt width before cutting. Each entry links to the package instructions and tells an agent when to stop for review. Check the available operations in your build before using `explain-overlaps` or `check-trim --exact`.
 
 [Try eleven source workflows](docs/insight-workflows.md) · [Find the command for your input (JSON)](docs/insight-workflows.json) · [Earlier validation changes](docs/validation-preview.md). The tagged installers below retain their published behavior.
 
