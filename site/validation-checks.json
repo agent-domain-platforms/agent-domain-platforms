@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_only": true,
-  "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/preview-20261224.1",
-  "commit": "5a442dde38821e918aca442d5154a1f0212fe1bc",
-  "tag": "preview-20261224.1",
-  "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261224.1/adp-preview-20261224.1-source.zip",
-  "archive_sha256": "4e0036578474f657122001daddfa9ab3a9563da37c3e51f4a617e04e1ab402db",
+  "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/preview-20261224.2",
+  "commit": "a80a4c336dcd2709fee617dc6d61408a3a210fc8",
+  "tag": "preview-20261224.2",
+  "archive_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/preview-20261224.2/adp-preview-20261224.2-source.zip",
+  "archive_sha256": "7c6f663e03cccc8f75199deba3d99fbcf89f4b8f989c1c910e5cbce5d7d19668",
   "index_path": "docs/validation-checks.json",
   "index_sha256": "42721a480be49d50ecada259aa3736183d40e026cf2c9443ac41ecd8edc5a230",
   "source_directory": "adp-source",
@@ -55,8 +55,8 @@
         ],
         "limit": "Require exit 0, ok=true and ready_to_stage. Keep price and ID strings unchanged. Stop on missing or stale approval. This helper cannot approve or apply an edit."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/publishing/README.md#check-a-price-plan-against-an-approved-batch",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/publishing/examples/check-approved-prices.py"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/publishing/README.md#check-a-price-plan-against-an-approved-batch",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/publishing/examples/check-approved-prices.py"
     },
     {
       "domain": "weaving",
@@ -93,7 +93,7 @@
         ],
         "limit": "Supply the independent approval and successful export receipt. Match both digests to those records. The two edits here apply only to the sample."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/weaving/README.md#compare-an-export-with-approved-edits"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/weaving/README.md#compare-an-export-with-approved-edits"
     },
     {
       "domain": "garment",
@@ -128,7 +128,7 @@
         },
         "limit": "Use matching state and SVG paths. Stop if the viewport cannot be measured. The diagnostic does not evaluate available fabric width."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/garment/README.md#reproduce-a-mixed-unit-viewport"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/garment/README.md#reproduce-a-mixed-unit-viewport"
     },
     {
       "domain": "packaging",
@@ -160,8 +160,8 @@
         },
         "limit": "Use an unused output path. The intentionally missing glyph invalidates the copy even though the remaining glyphs meet the minimum size."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/packaging/README.md#verify-complete-copy-and-size-separately",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/packaging/examples/consumer/check_missing_glyph.py"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/packaging/README.md#verify-complete-copy-and-size-separately",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/packaging/examples/consumer/check_missing_glyph.py"
     },
     {
       "domain": "stained-glass",
@@ -193,8 +193,8 @@
         },
         "limit": "Use an unused project store. Stop if the nominal interval or tested suggestion is null. Comparing alternatives leaves the original revision unchanged."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/stained-glass/README.md#compare-options-before-approving-a-move",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/stained-glass/examples/compare-seam-options.py"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/stained-glass/README.md#compare-options-before-approving-a-move",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/stained-glass/examples/compare-seam-options.py"
     },
     {
       "domain": "quilting",
@@ -244,8 +244,8 @@
         },
         "limit": "Enter usable widths in eighths of an inch, excluding selvages. Only read lengths for scenarios where feasible is true."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/quilting/README.md#use-measured-width-for-the-same-cutting-list",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/quilting/examples/valid-original.json"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/quilting/README.md#use-measured-width-for-the-same-cutting-list",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/quilting/examples/valid-original.json"
     },
     {
       "domain": "quilting",
@@ -293,8 +293,8 @@
         ],
         "limit": "Use the intended orientation. No automatic rotation or cutting approval."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/quilting/README.md#check-measured-block-dimensions",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/quilting/examples/trim-exact.json"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/quilting/README.md#check-measured-block-dimensions",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/quilting/examples/trim-exact.json"
     },
     {
       "domain": "subtitles",
@@ -361,8 +361,8 @@
         },
         "limit": "This example ends at review. Keep each source number with its language. Resolve pending cues explicitly before validation and export."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/subtitles/README.md#trace-original-cue-numbers-through-an-export",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/subtitles/examples/source-numbers/cuts.json"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/subtitles/README.md#trace-original-cue-numbers-through-an-export",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/subtitles/examples/source-numbers/cuts.json"
     },
     {
       "domain": "lighting",
@@ -492,8 +492,8 @@
         },
         "limit": "The example intentionally fails validation. Never commit this patch."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/lighting/README.md#explain-declared-and-gdtf-overlap-ranges",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/lighting/examples/make_overlap_explanation_fixture.py"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/lighting/README.md#explain-declared-and-gdtf-overlap-ranges",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/lighting/examples/make_overlap_explanation_fixture.py"
     },
     {
       "domain": "publishing",
@@ -528,8 +528,8 @@
         ],
         "limit": "Only exit 0 and matches_reference confirm the parsed values by exact ID. On exit 1, inspect the decision and stop. Quoting style and order may differ. Do not infer a missing leading zero without a reference."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/publishing/README.md#trace-literal-changes-between-csv-snapshots",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/publishing/examples/check-csv-literals.py"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/publishing/README.md#trace-literal-changes-between-csv-snapshots",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/publishing/examples/check-csv-literals.py"
     },
     {
       "domain": "packaging",
@@ -542,7 +542,7 @@
       "source_example": {
         "runtime": "Python 3.12",
         "dependencies": [
-          "agent-domain-packaging 0.1.0a5 with its pinned dependencies"
+          "Install packages/packaging from this archive in a fresh environment. The Alpha 10 wheel predates the 600 dpi recheck."
         ],
         "input_files": {},
         "argv": [
@@ -560,10 +560,10 @@
           "/cases/unreadable/issues/0/code": "BARCODE_UNREADABLE",
           "/inputs_and_confirmed_pdf_preserved": true
         },
-        "limit": "Use a new directory. An unreadable barcode cannot confirm identity. The synthetic PDF check cannot grade a physical label."
+        "limit": "Use a new directory. For a lower-resolution pass, also inspect the 600 dpi recheck. Stop on ambiguity or conflicting values. A single decode cannot prove that the PDF contains only one symbol or grade a printed label."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/packaging/README.md#check-a-readable-ean-13-against-its-approval",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/packaging/examples/consumer/check_barcode_value.py"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/packaging/README.md#check-a-readable-ean-13-against-its-approval",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/packaging/examples/consumer/check_barcode_value.py"
     },
     {
       "domain": "stained-glass",
@@ -598,8 +598,8 @@
         },
         "limit": "Use a fresh project directory. Compare the two sheets at a 1 mm edge inset. This example tests fixed positions on rectangular sheets. It does not optimize cuts."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/stained-glass/README.md#check-why-equal-stock-area-can-give-different-results",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/stained-glass/examples/compare-stock-clearance.py"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/stained-glass/README.md#check-why-equal-stock-area-can-give-different-results",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/stained-glass/examples/compare-stock-clearance.py"
     },
     {
       "domain": "quilting",
@@ -631,8 +631,8 @@
         },
         "limit": "The maximum width is in eighths of an inch. Changing 384 to 383 returns exit 1 and shortfall 1. Keep the panel fixed. No resize is saved."
       },
-      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/quilting/README.md#check-a-maximum-finished-width-before-widening-the-grid",
-      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/5a442dde38821e918aca442d5154a1f0212fe1bc/packages/quilting/examples/check-symmetric-width.py"
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/quilting/README.md#check-a-maximum-finished-width-before-widening-the-grid",
+      "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a80a4c336dcd2709fee617dc6d61408a3a210fc8/packages/quilting/examples/check-symmetric-width.py"
     }
   ]
 }

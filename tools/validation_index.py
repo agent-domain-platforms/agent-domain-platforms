@@ -5,9 +5,9 @@ from html import escape
 import json
 
 
-TAG = "preview-20261224.1"
-COMMIT = "5a442dde38821e918aca442d5154a1f0212fe1bc"
-ZIP_SHA256 = "4e0036578474f657122001daddfa9ab3a9563da37c3e51f4a617e04e1ab402db"
+TAG = "preview-20261224.2"
+COMMIT = "a80a4c336dcd2709fee617dc6d61408a3a210fc8"
+ZIP_SHA256 = "7c6f663e03cccc8f75199deba3d99fbcf89f4b8f989c1c910e5cbce5d7d19668"
 INDEX_SHA256 = "42721a480be49d50ecada259aa3736183d40e026cf2c9443ac41ecd8edc5a230"
 FILENAME = "validation-checks.json"
 
@@ -36,7 +36,8 @@ def source_examples():
         },
         ("packaging", "BARCODE_MISMATCH"): {
             "runtime": "Python 3.12",
-            "dependencies": ["agent-domain-packaging 0.1.0a5 with its pinned dependencies"],
+            "dependencies": ["Install packages/packaging from this archive in a fresh environment. "
+                             "The Alpha 10 wheel predates the 600 dpi recheck."],
             "argv": ["python", "-B", "packages/packaging/examples/consumer/check_barcode_value.py",
                      "--out", "label-ean-trial"],
             "expected_by_pointer": {
@@ -45,8 +46,9 @@ def source_examples():
                 "/cases/unreadable/status": "unknown", "/cases/unreadable/issues/0/code": "BARCODE_UNREADABLE",
                 "/inputs_and_confirmed_pdf_preserved": True,
             },
-            "limit": "Use a new directory. An unreadable barcode cannot confirm identity. "
-                     "The synthetic PDF check cannot grade a physical label.",
+            "limit": "Use a new directory. For a lower-resolution pass, also inspect the 600 dpi "
+                     "recheck. Stop on ambiguity or conflicting values. A single decode cannot "
+                     "prove that the PDF contains only one symbol or grade a printed label.",
         },
         ("stained-glass", "fits"): {
             "runtime": "Python 3.12",
