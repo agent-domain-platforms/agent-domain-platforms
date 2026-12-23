@@ -64,6 +64,12 @@
       "evidence": "The output directory contains a comparison receipt and PDFs only for passing rows. Their hashes and the base source and spec hashes are reported. commit_eligible is false.",
       "replay": "The same request and completed output directory return the saved result after checking the SHA-256 of the saved request and result and each retained PDF. The local checksum detects accidental edits and can be replaced by anyone with write access."
     },
+    "barcode_recheck": {
+      "activation": "A PDF with no issues and one matching EAN-13 record at a render_dpi below 600",
+      "evidence": "validate: pdf.observations.barcode_decoding.recheck reports a second scan of the same PDF region at 600 dpi.",
+      "outcomes": "BARCODE_AMBIGUOUS or BARCODE_RECHECK_UNREADABLE yields unknown. BARCODE_RECHECK_MISMATCH yields fail for a single different value.",
+      "limits": "One returned record cannot establish physical symbol count. Quiet-zone measurements retain the requested resolution."
+    },
     "quiet_zone": {
       "contract": "ean13-pdf-quiet-zone-v1",
       "activation": "ApprovalSpec v1 barcode.quiet_zone with integer left_modules (11..64) and right_modules (7..64)",

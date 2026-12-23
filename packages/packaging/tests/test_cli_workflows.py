@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import subprocess
 import sys
@@ -788,6 +789,85 @@ class PackagingCLIWorkflows(unittest.TestCase):
         self.assertEqual(unreadable["decoded"], [])
         self.assertEqual(unreadable["issues"][0]["code"], "BARCODE_UNREADABLE")
         self.assertTrue(result["inputs_and_confirmed_pdf_preserved"])
+
+    def test_lower_resolution_barcode_pass_requires_a_consistent_600_dpi_read(self):
+        consumer = EXAMPLES / "consumer"
+        spec = json.loads((consumer / "approval.json").read_bytes())
+        approved = spec["barcode"]["expected"]
+        different = "2345678901241"
+        encode = runpy.run_path(str(consumer / "regenerate_input.py"))["barcode_path"]
+        ns = "{http://www.w3.org/2000/svg}"
+
+        def bars_at(value, top, module_mm):
+            def point(match):
+                x, y = map(float, match.groups())
+                return f"{60 + (x - 60) * module_mm / .5:g} {top + (y - 55) * .5:g}"
+
+            return re.sub(r"(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)", point, encode(value))
+
+        cases = (
+            ("single-low", 96, approved, None, [approved], [approved], "pass", None),
+            ("single-max", 600, approved, None, [approved], None, "pass", None),
+            ("wrong-low", 96, different, None, [different], None, "fail", "BARCODE_MISMATCH"),
+            ("two-wide", 96, approved, (different, .5), [approved, different], None, "unknown", "BARCODE_AMBIGUOUS"),
+            ("thin-low", 96, approved, (different, .19), [approved], [approved, different], "unknown", "BARCODE_AMBIGUOUS"),
+            ("thin-max", 600, approved, (different, .19), [approved, different], None, "unknown", "BARCODE_AMBIGUOUS"),
+            ("duplicate-low", 96, approved, (approved, .5), [approved], [approved], "pass", None),
+        )
+        thin_pdfs = []
+        for name, dpi, upper, lower, primary, recheck, status, issue in cases:
+            with self.subTest(name=name):
+                tree = ET.parse(consumer / "input-label.svg")
+                nodes = {node.get("id"): node for node in tree.iter()}
+                nodes["product"].text = spec["copy"][0]["expected"]
+                nodes["product"].set("font-size", "4.4")
+                group = nodes["barcode"]
+                group.remove(nodes["barcode_bars"])
+                group.remove(nodes["barcode_hri"])
+                ET.SubElement(group, f"{ns}path", {"d": bars_at(upper, 54, .5)})
+                if lower:
+                    value, width = lower
+                    ET.SubElement(group, f"{ns}path", {"d": bars_at(value, 72, width)})
+                source = self.work / f"{name}.svg"
+                tree.write(source, encoding="utf-8")
+                self.spec_path = self.work / f"{name}.json"
+                self.spec_path.write_text(json.dumps({**spec, "render_dpi": dpi}), encoding="utf-8")
+                self.state = self.work / name
+                base = self.init(source)
+                candidate = self.patch(base, "quantity", "--x", 21)
+                artifact, report = self.export_validate(candidate)
+                pdf = Path(artifact["path"])
+                original = pdf.read_bytes()
+                if name.startswith("thin-"):
+                    thin_pdfs.append(original)
+                scan = report["pdf"]["observations"]["barcode_decoding"]
+                self.assertEqual(report["status"], status, report["issues"])
+                self.assertEqual([i["code"] for i in report["issues"]], [issue] if issue else [])
+                self.assertEqual(scan["dpi"], dpi)
+                self.assertEqual([d["text"] for d in scan["decoded"] if d["valid"]], primary)
+                if recheck is None:
+                    self.assertNotIn("recheck", scan)
+                else:
+                    self.assertEqual(scan["recheck"]["dpi"], 600)
+                    self.assertEqual([d["text"] for d in scan["recheck"]["decoded"] if d["valid"]], recheck)
+                if name == "thin-low":
+                    retry = ("validate", "--revision", candidate, "--artifact", artifact["artifact"],
+                             "--operation-id", "same-validation")
+                    fresh = self.success(*retry)
+                    self.assertEqual(self.success(*retry), fresh)
+                    self.assertEqual(fresh["validation"], report["validation"])
+                    before = self.success("status")
+                    confirm = ("commit", "--revision", candidate, "--validation", report["validation"],
+                               "--operation-id", "blocked")
+                    rejection = self.reject("VALIDATION_FAILED", *confirm)
+                    self.assertEqual(self.reject("VALIDATION_FAILED", *confirm), rejection)
+                    self.assertEqual(self.success("status"), before)
+                    self.assertEqual(before["committed_revision"], base)
+                    self.assertEqual(pdf.read_bytes(), original)
+                if name == "single-low":
+                    self.assertEqual(self.commit(candidate, report["validation"])["confirmation"], "validated")
+        self.assertEqual(len(thin_pdfs), 2)
+        self.assertEqual(*thin_pdfs)
 
     def test_unknown_spec_version_and_keys_are_rejected(self):
         variants = (
