@@ -158,6 +158,40 @@ CLI operations within a workspace. Interruption recovery covers process
 failure and ordinary retries. Power-loss durability, external editor and
 gallery interoperability, and customer photographs have not been verified.
 
+## Check two rendered delivery copies from source
+
+Run the standalone `examples/check-delivery-copies.py` example from this
+source checkout with Python 3.12 or newer. It needs only the standard
+library. The published `adp-photo v0.1.0a1` CLI verifies its RAW/XMP handoff
+against a revision. This separate example checks two explicit local files
+against a SHA-256 obtained independently from the approved render.
+
+```sh
+python -I -S -B examples/check-delivery-copies.py --approved-sha256 "$APPROVED_SHA256" --first first/delivery.jpg --second second/delivery.jpg
+python -I -S -B examples/check-delivery-copies.py --demo
+```
+
+Provide two distinct regular files. Identical filenames in separate folders
+are fine. The check reads both files and prints JSON with the labels `first`
+and `second`. It exits 0 only when both match the approved digest, 1 on a
+missing, unreadable, non-regular, or mismatched delivery, and 2 for malformed
+arguments, an invalid digest, or two paths to the same file. Exit 2 also
+signals a setup error in the synthetic demo.
+
+The demo creates and cleans up two identical synthetic files with the wrong
+bytes. Its expected exit is 1 with this result:
+
+```json
+{"copies":{"first":"hash_mismatch","second":"hash_mismatch"},"equal_to_each_other":true,"ok":false,"status":"both_same_wrong"}
+```
+
+Retry with the same approved digest and paths. The check leaves delivery
+files in place and compares bytes. It cannot establish when a delivery
+arrived, who approved the render, whether different bytes look identical,
+or whether the two files are physically independent backups. Use settled
+files. This example has no rendering, copying, folder watching, or Lightroom
+integration.
+
 ## Development checks
 
 From `packages/photo`, run the tests with Python 3.12 and the package on the
