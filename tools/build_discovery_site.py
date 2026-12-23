@@ -725,7 +725,7 @@ def write_home(entries, extras, guides):
 </ul>
 <h2 id="source-checks">Source checks by input</h2>
 <p><a href="validation-checks.json">Nine validation checks across eight domains (JSON)</a>
-include exact fabric measurements and DMX overlap explanations in
+list prerequisites, command arguments and result checks for
 <a href="{REPO}/releases/tag/{validation_index.TAG}">{validation_index.TAG}</a>.</p>
 <p>These commands require the separate source preview. Each page lists prerequisites,
 sample observations and limits.</p>
@@ -1011,7 +1011,7 @@ def write_indexes(index, entries, integrations, preview_link, guides, validation
         "",
         "> Task guides for open-source experimental alpha command-line tools.",
         f"[All libraries, inputs, limits and installation commands]({BASE}libraries.json)",
-        f"[Exact fabric fit, DMX overlap ranges and seven other source checks]({BASE}validation-checks.json)",
+        f"[Nine source checks with requirements and command arguments, from fabric fit to DMX conflicts]({BASE}validation-checks.json)",
         f"[Source preview with eleven new file workflows and CLI arguments]({BASE}insight-workflows.json)",
         "",
         "## Source-only checks with preparation steps and expected results",
@@ -1258,7 +1258,7 @@ def main():
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
     ko_body = ('<section><h2>입력 자료로 고르는 소스 프리뷰</h2>'
                '<p><a href="../validation-checks.json">8개 분야 검증 항목 9개와 소스 ZIP 정보(JSON)</a>에서 '
-               '원단 실측 일치와 조명 주소 충돌 검증에 필요한 입력과 판정 기준을 확인할 수 있습니다.</p>'
+               '각 검증에 필요한 파일과 실행 환경, 명령 인수와 판정 기준을 확인할 수 있습니다.</p>'
                '<p>아래 11개 명령은 별도 소스 설치가 필요합니다. 영문 안내에서 입력 조건과 '
                '실행 예를 확인할 수 있습니다. <a href="../libraries.json">전체 목록과 배포판 구분 (JSON)</a></p>'
                + preview_guides.links(guides, korean=True) + '</section>' + ko_body)

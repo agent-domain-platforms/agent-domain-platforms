@@ -2,7 +2,7 @@
 
 > Task guides for open-source experimental alpha command-line tools.
 [All libraries, inputs, limits and installation commands](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json)
-[Exact fabric fit, DMX overlap ranges and seven other source checks](https://agent-domain-platforms.github.io/agent-domain-platforms/validation-checks.json)
+[Nine source checks with requirements and command arguments, from fabric fit to DMX conflicts](https://agent-domain-platforms.github.io/agent-domain-platforms/validation-checks.json)
 [Source preview with eleven new file workflows and CLI arguments](https://agent-domain-platforms.github.io/agent-domain-platforms/insight-workflows.json)
 
 ## Source-only checks with preparation steps and expected results

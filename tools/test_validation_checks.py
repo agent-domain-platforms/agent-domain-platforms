@@ -39,13 +39,47 @@ class ValidationChecks(unittest.TestCase):
             task = site / "tasks" / row["domain"] / "index.html"
             self.assertIn(escape(row["guide_url"]), task.read_text(encoding="utf-8"))
             self.assertTrue(row["guide_url"].endswith("/" + index["commit"] + "/" + row["guide"]))
-        examples = {r["domain"]: r["source_example"] for r in index["checks"] if "source_example" in r}
-        self.assertEqual(set(examples), {"quilting", "lighting"})
-        self.assertIn("--exact", examples["quilting"]["argv"])
-        steps = examples["lighting"]["steps"]
+        examples = {(r["domain"], r["look_for"]): r["source_example"] for r in index["checks"]}
+        self.assertEqual(len(examples), 9)
+        self.assertEqual(index["execution"]["cwd"], index["source_directory"])
+        self.assertIn("--exact", examples["quilting", "check-trim --exact"]["argv"])
+        self.assertEqual(examples["quilting", "compare-fabric-widths"]["argv"][-2:], ["408", "407"])
+        steps = examples["lighting", "explain-overlaps"]["steps"]
         self.assertIn("--with-gdtf", steps[0]["argv"])
         self.assertEqual(steps[-1]["argv"][-3:], ["explain-overlaps", "--validation", "{check.validation}"])
-        self.assertFalse(examples["lighting"]["expected"]["valid"])
+        self.assertFalse(examples["lighting", "explain-overlaps"]["expected"]["valid"])
+
+    def test_input_dependencies_and_argument_references(self):
+        index = json.loads((ROOT / "site" / validation_index.FILENAME).read_bytes())
+        supplied, extra = set(), set()
+        for row in index["checks"]:
+            example = row["source_example"]
+            domain = row["domain"]
+            with self.subTest(domain=domain, task=row["look_for"]):
+                self.assertTrue(example["runtime"])
+                if example["input_files"]:
+                    supplied.add(domain)
+                if example["dependencies"]:
+                    extra.add(domain)
+                self.assertNotEqual("argv" in example, "steps" in example)
+                self.assertEqual("capability_argv" in example, "requires_pointer" in example)
+                seen, args = set(), []
+                groups = example.get("steps", [{"id": "single", "argv": example.get("argv")}])
+                for item in groups:
+                    self.assertNotIn(item["id"], seen)
+                    self.assertIn(item["argv"][0], {"python", "node"})
+                    for token in item["argv"]:
+                        if token.startswith("{"):
+                            self.assertTrue(token.endswith("}"))
+                            self.assertIn(token[1:-1].split(".")[0], seen)
+                        if token.startswith(("tools/", "packages/")):
+                            self.assertTrue((ROOT / token).is_file(), token)
+                    args.extend(item["argv"])
+                    seen.add(item["id"])
+                self.assertTrue(set(example["input_files"]).issubset(args))
+                self.assertTrue(example["limit"])
+        self.assertEqual(supplied, {"publishing", "weaving", "garment"})
+        self.assertEqual(extra, {"packaging", "stained-glass", "garment"})
 
     def test_check_destinations(self):
         path = "docs/validation-checks.json"

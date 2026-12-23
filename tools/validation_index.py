@@ -13,12 +13,115 @@ FILENAME = "validation-checks.json"
 
 
 def source_examples():
-    """Argument vectors for the two checks added in this preview."""
+    """Commands run from adp-source. Dependencies and caller-supplied files are explicit."""
     python = ["python", "-I", "-S", "-B"]
     cli = python + ["tools/source_cli.py"]
     quilt = cli + ["quilting"]
     lighting = cli + ["lighting", "--store", "rig.sqlite"]
+    subs = cli + ["subtitles", "--state", "source-numbers.db"]
+    cues = "packages/subtitles/examples/source-numbers/"
     return {
+        ("publishing", "plan-table-edits"): {
+            "runtime": "Python 3.12",
+            "argv": python + ["packages/publishing/examples/check-approved-prices.py",
+                              "--plan", "price-plan.json", "--approval", "approved-prices.json",
+                              "--head", "head.json"],
+            "input_files": {
+                "price-plan.json": "Saved plan-table-edits response from the trusted workspace.",
+                "approved-prices.json": "Independent approval with base_revision_id and ordered prices.",
+                "head.json": "Fresh bare inspect response from the same workspace.",
+            },
+            "inspect": ["/decision", "/reference", "/edits", "/error/code"],
+            "limit": "Require exit 0, ok=true and ready_to_stage. Keep price and ID strings unchanged. "
+                     "Stop on missing or stale approval. This helper cannot approve or apply an edit.",
+        },
+        ("quilting", "compare-fabric-widths"): {
+            "capability_argv": quilt + ["capabilities"],
+            "requires_pointer": "/commands/compare-fabric-widths",
+            "argv": quilt + ["compare-fabric-widths", "packages/quilting/examples/valid-original.json",
+                             "small", "blocks", "408", "407"],
+            "expected_by_pointer": {
+                "/scenarios/0/width_ticks": 408, "/scenarios/0/feasible": True,
+                "/scenarios/0/consumed_ticks": 104, "/scenarios/0/purchase_ticks": 108,
+                "/scenarios/1/width_ticks": 407, "/scenarios/1/feasible": True,
+                "/scenarios/1/consumed_ticks": 156, "/scenarios/1/purchase_ticks": 180,
+            },
+            "limit": "Enter usable widths in eighths of an inch, excluding selvages. "
+                     "Only read lengths for scenarios where feasible is true.",
+        },
+        ("subtitles", "cue_id"): {
+            "steps": [
+                {"id": "plan", "argv": subs + ["propose", "--request-id", "plan-1",
+                 "--video-version", "demo-v1", "--ko", cues + "ko.srt", "--en", cues + "en.srt",
+                 "--cuts", cues + "cuts.json"]},
+                {"id": "review", "argv": subs + ["review", "--candidate", "{plan.result.candidate_id}"]},
+            ],
+            "bindings": "Use a new source-numbers.db. Read the candidate ID from /result/candidate_id "
+                        "of the successful proposal. Review before deciding any boundary.",
+            "expected_by_pointer": {
+                "/result/pending": ["ko:7", "en:105"],
+                "/result/rows/0/cue_id": "ko:42", "/result/rows/3/cue_id": "en:42",
+            },
+            "limit": "This example ends at review. Keep each source number with its language. "
+                     "Resolve pending cues explicitly before validation and export.",
+        },
+        ("weaving", "compare-edits"): {
+            "argv": cli + ["weaving", "compare-edits", "--original",
+                           "packages/weaving/examples/repeat-boundary.wif",
+                           "--exported", "weaving-check/selected.wif", "--allowed-edits",
+                           json.dumps([{"section": "THREADING", "index": 3, "value": 1},
+                                       {"section": "TREADLING", "index": 2, "value": 4}],
+                                      separators=(",", ":"))],
+            "input_files": {
+                "weaving-check/selected.wif": "Native export from the guide's approved two edits.",
+            },
+            "inspect": ["/result/original_sha256", "/result/exported_sha256", "/result/matches"],
+            "limit": "Supply the independent approval and successful export receipt. "
+                     "Match both digests to those records. The two edits here apply only to the sample.",
+        },
+        ("garment", "diagnose-scale"): {
+            "runtime": "Node.js 22+",
+            "dependencies": ["Use packages/garment/pnpm-lock.yaml. The setup guide uses Node.js 22.13+ "
+                             "and pnpm 11.25.0 with registry access or a populated cache."],
+            "argv": ["node", "packages/garment/bin/adp-garment.mjs", "diagnose-scale",
+                     "--svg", "scale-mixed.svg", "--state", "scale-mm-state.json"],
+            "input_files": {
+                "scale-mixed.svg": "Mixed-unit copy of the exported Sandy SVG from the guide.",
+                "scale-mm-state.json": "Saved state for the original export.",
+            },
+            "expected_by_pointer": {
+                "/result/status": "indeterminate", "/result/reason": "missing_mm_viewport",
+                "/result/measured_mm": None, "/result/reference/matches_export": False,
+            },
+            "limit": "Use matching state and SVG paths. Stop if the viewport cannot be measured. "
+                     "The diagnostic does not evaluate available fabric width.",
+        },
+        ("packaging", "validate"): {
+            "runtime": "Python 3.12",
+            "dependencies": ["agent-domain-packaging 0.1.0a5 with its pinned dependencies"],
+            "argv": ["python", "-B", "packages/packaging/examples/consumer/check_missing_glyph.py",
+                     "--out", "label-glyph-trial"],
+            "expected_by_pointer": {
+                "/complete/status": "pass", "/pdf_only_omission/status": "fail",
+                "/pdf_only_omission/issues/0/code": "COPY_MISMATCH",
+                "/candidate_commit_rejected": "VALIDATION_FAILED", "/confirmed_artifact_preserved": True,
+            },
+            "limit": "Use an unused output path. The intentionally missing glyph invalidates the copy "
+                     "even though the remaining glyphs meet the minimum size.",
+        },
+        ("stained-glass", "nominal_range_mm"): {
+            "runtime": "Python 3.12",
+            "dependencies": ["agent-domain-stained-glass 0.1.0a6 with seam-range support"],
+            "argv": ["python", "-B", "packages/stained-glass/examples/compare-seam-options.py",
+                     "glass-options-example"],
+            "expected_by_pointer": {
+                "/fixed_position/valid": False, "/fixed_position_all_blue/valid": False,
+                "/keeping_materials/x_mm": 62, "/keeping_materials/valid": True,
+                "/head_unchanged": True, "/committed": False,
+            },
+            "limit": "Use an unused project store. Stop if the nominal interval or tested suggestion "
+                     "is null. Comparing alternatives leaves the original revision unchanged.",
+        },
         ("quilting", "check-trim --exact"): {
             "capability_argv": quilt + ["capabilities"],
             "requires_pointer": "/commands/check-trim/exact_option",
@@ -63,8 +166,14 @@ def build(source, repository):
     examples = source_examples()
     for row in rows:
         example = examples.pop((row["domain"], row["look_for"]), None)
-        if example:
-            row["source_example"] = example
+        if not example:
+            raise ValueError(f"Missing execution details for {row['look_for']}")
+        row["source_example"] = {
+            "runtime": "Python 3.11+",
+            "dependencies": [],
+            "input_files": {},
+            **example,
+        }
         row["guide_url"] = f"{repository}/blob/{COMMIT}/{row['guide']}"
         if "example" in row:
             row["example_url"] = f"{repository}/blob/{COMMIT}/{row['example']}"
@@ -81,6 +190,18 @@ def build(source, repository):
         "index_path": f"docs/{FILENAME}",
         "index_sha256": INDEX_SHA256,
         "source_directory": "adp-source",
+        "execution": {
+            "cwd": "adp-source",
+            "preflight": "Check runtime, dependencies and input_files before running. "
+                         "An empty input_files object means no additional files are needed.",
+            "order": "Run capability_argv when present and check requires_pointer. "
+                     "Then run prepare_argv if present, followed by argv or the ordered steps.",
+            "arguments": "Pass argv directly without a shell. Replace each {step.field.path} "
+                         "with the value at that path in the earlier step's JSON response. "
+                         "Stop on an unresolved argument, nonzero exit or ok=false.",
+            "results": "expected_by_pointer uses JSON Pointers into the last command's output "
+                       "for the documented sample. A completed command may report an invalid result.",
+        },
         "usage": (
             "Verify the ZIP and extract it into a fresh directory. Resolve guide and example paths "
             "from adp-source. Follow each package guide for dependencies and preparation. "
@@ -99,6 +220,6 @@ def links(domain, checks):
         return ""
     return (
         '<aside><h2>Validation checks in source</h2><ul>' + "".join(items)
-        + f'</ul><p><a href="../../{FILENAME}">Inputs, decisions and archive digest (JSON)</a>'
+        + f'</ul><p><a href="../../{FILENAME}">Requirements, commands and expected results (JSON)</a>'
         + f' · <a href="{escape(checks["release_url"])}">{TAG}</a></p></aside>'
     )

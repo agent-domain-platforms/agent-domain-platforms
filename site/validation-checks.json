@@ -9,6 +9,13 @@
   "index_path": "docs/validation-checks.json",
   "index_sha256": "4a2cb6ccac7a97691a09c3c0350a82bbebdd74c028b61e2ad3b81ec2c2975eae",
   "source_directory": "adp-source",
+  "execution": {
+    "cwd": "adp-source",
+    "preflight": "Check runtime, dependencies and input_files before running. An empty input_files object means no additional files are needed.",
+    "order": "Run capability_argv when present and check requires_pointer. Then run prepare_argv if present, followed by argv or the ordered steps.",
+    "arguments": "Pass argv directly without a shell. Replace each {step.field.path} with the value at that path in the earlier step's JSON response. Stop on an unresolved argument, nonzero exit or ok=false.",
+    "results": "expected_by_pointer uses JSON Pointers into the last command's output for the documented sample. A completed command may report an invalid result."
+  },
   "usage": "Verify the ZIP and extract it into a fresh directory. Resolve guide and example paths from adp-source. Follow each package guide for dependencies and preparation. Check installed capabilities separately before using a packaged release.",
   "checks": [
     {
@@ -19,6 +26,35 @@
       "look_for": "plan-table-edits",
       "decision": "Stage only the exact ordered edits approved for this revision. Preserve leading zeros. A successful plan by itself grants no approval.",
       "example": "packages/publishing/examples/check-approved-prices.py",
+      "source_example": {
+        "runtime": "Python 3.12",
+        "dependencies": [],
+        "input_files": {
+          "price-plan.json": "Saved plan-table-edits response from the trusted workspace.",
+          "approved-prices.json": "Independent approval with base_revision_id and ordered prices.",
+          "head.json": "Fresh bare inspect response from the same workspace."
+        },
+        "argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "packages/publishing/examples/check-approved-prices.py",
+          "--plan",
+          "price-plan.json",
+          "--approval",
+          "approved-prices.json",
+          "--head",
+          "head.json"
+        ],
+        "inspect": [
+          "/decision",
+          "/reference",
+          "/edits",
+          "/error/code"
+        ],
+        "limit": "Require exit 0, ok=true and ready_to_stage. Keep price and ID strings unchanged. Stop on missing or stale approval. This helper cannot approve or apply an edit."
+      },
       "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/publishing/README.md#check-a-price-plan-against-an-approved-batch",
       "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/publishing/examples/check-approved-prices.py"
     },
@@ -29,6 +65,34 @@
       "guide": "packages/weaving/README.md#compare-an-export-with-approved-edits",
       "look_for": "compare-edits",
       "decision": "Verify the original and exported SHA-256 values as well as the match result. Check floats separately.",
+      "source_example": {
+        "runtime": "Python 3.11+",
+        "dependencies": [],
+        "input_files": {
+          "weaving-check/selected.wif": "Native export from the guide's approved two edits."
+        },
+        "argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "tools/source_cli.py",
+          "weaving",
+          "compare-edits",
+          "--original",
+          "packages/weaving/examples/repeat-boundary.wif",
+          "--exported",
+          "weaving-check/selected.wif",
+          "--allowed-edits",
+          "[{\"section\":\"THREADING\",\"index\":3,\"value\":1},{\"section\":\"TREADLING\",\"index\":2,\"value\":4}]"
+        ],
+        "inspect": [
+          "/result/original_sha256",
+          "/result/exported_sha256",
+          "/result/matches"
+        ],
+        "limit": "Supply the independent approval and successful export receipt. Match both digests to those records. The two edits here apply only to the sample."
+      },
       "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/weaving/README.md#compare-an-export-with-approved-edits"
     },
     {
@@ -38,6 +102,32 @@
       "guide": "packages/garment/README.md#reproduce-a-mixed-unit-viewport",
       "look_for": "diagnose-scale",
       "decision": "An indeterminate measurement with missing_mm_viewport requires review. Supply a viewport in mm before evaluating scale.",
+      "source_example": {
+        "runtime": "Node.js 22+",
+        "dependencies": [
+          "Use packages/garment/pnpm-lock.yaml. The setup guide uses Node.js 22.13+ and pnpm 11.25.0 with registry access or a populated cache."
+        ],
+        "input_files": {
+          "scale-mixed.svg": "Mixed-unit copy of the exported Sandy SVG from the guide.",
+          "scale-mm-state.json": "Saved state for the original export."
+        },
+        "argv": [
+          "node",
+          "packages/garment/bin/adp-garment.mjs",
+          "diagnose-scale",
+          "--svg",
+          "scale-mixed.svg",
+          "--state",
+          "scale-mm-state.json"
+        ],
+        "expected_by_pointer": {
+          "/result/status": "indeterminate",
+          "/result/reason": "missing_mm_viewport",
+          "/result/measured_mm": null,
+          "/result/reference/matches_export": false
+        },
+        "limit": "Use matching state and SVG paths. Stop if the viewport cannot be measured. The diagnostic does not evaluate available fabric width."
+      },
       "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/garment/README.md#reproduce-a-mixed-unit-viewport"
     },
     {
@@ -48,6 +138,28 @@
       "look_for": "validate",
       "decision": "Check the exact extracted text and size separately. Inspect the decoded barcode value and position before confirmation.",
       "example": "packages/packaging/examples/consumer/check_missing_glyph.py",
+      "source_example": {
+        "runtime": "Python 3.12",
+        "dependencies": [
+          "agent-domain-packaging 0.1.0a5 with its pinned dependencies"
+        ],
+        "input_files": {},
+        "argv": [
+          "python",
+          "-B",
+          "packages/packaging/examples/consumer/check_missing_glyph.py",
+          "--out",
+          "label-glyph-trial"
+        ],
+        "expected_by_pointer": {
+          "/complete/status": "pass",
+          "/pdf_only_omission/status": "fail",
+          "/pdf_only_omission/issues/0/code": "COPY_MISMATCH",
+          "/candidate_commit_rejected": "VALIDATION_FAILED",
+          "/confirmed_artifact_preserved": true
+        },
+        "limit": "Use an unused output path. The intentionally missing glyph invalidates the copy even though the remaining glyphs meet the minimum size."
+      },
       "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/packaging/README.md#verify-complete-copy-and-size-separately",
       "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/packaging/examples/consumer/check_missing_glyph.py"
     },
@@ -59,6 +171,28 @@
       "look_for": "nominal_range_mm",
       "decision": "Require a tested suggestion before reading the proposed position. Validate each draft under the original limits.",
       "example": "packages/stained-glass/examples/compare-seam-options.py",
+      "source_example": {
+        "runtime": "Python 3.12",
+        "dependencies": [
+          "agent-domain-stained-glass 0.1.0a6 with seam-range support"
+        ],
+        "input_files": {},
+        "argv": [
+          "python",
+          "-B",
+          "packages/stained-glass/examples/compare-seam-options.py",
+          "glass-options-example"
+        ],
+        "expected_by_pointer": {
+          "/fixed_position/valid": false,
+          "/fixed_position_all_blue/valid": false,
+          "/keeping_materials/x_mm": 62,
+          "/keeping_materials/valid": true,
+          "/head_unchanged": true,
+          "/committed": false
+        },
+        "limit": "Use an unused project store. Stop if the nominal interval or tested suggestion is null. Comparing alternatives leaves the original revision unchanged."
+      },
       "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/stained-glass/README.md#compare-options-before-approving-a-move",
       "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/stained-glass/examples/compare-seam-options.py"
     },
@@ -70,6 +204,46 @@
       "look_for": "compare-fabric-widths",
       "decision": "Use cut dimensions and usable fabric width. Distinguish length consumed from length rounded to the purchase increment.",
       "example": "packages/quilting/examples/valid-original.json",
+      "source_example": {
+        "runtime": "Python 3.11+",
+        "dependencies": [],
+        "input_files": {},
+        "capability_argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "tools/source_cli.py",
+          "quilting",
+          "capabilities"
+        ],
+        "requires_pointer": "/commands/compare-fabric-widths",
+        "argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "tools/source_cli.py",
+          "quilting",
+          "compare-fabric-widths",
+          "packages/quilting/examples/valid-original.json",
+          "small",
+          "blocks",
+          "408",
+          "407"
+        ],
+        "expected_by_pointer": {
+          "/scenarios/0/width_ticks": 408,
+          "/scenarios/0/feasible": true,
+          "/scenarios/0/consumed_ticks": 104,
+          "/scenarios/0/purchase_ticks": 108,
+          "/scenarios/1/width_ticks": 407,
+          "/scenarios/1/feasible": true,
+          "/scenarios/1/consumed_ticks": 156,
+          "/scenarios/1/purchase_ticks": 180
+        },
+        "limit": "Enter usable widths in eighths of an inch, excluding selvages. Only read lengths for scenarios where feasible is true."
+      },
       "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/quilting/README.md#use-measured-width-for-the-same-cutting-list",
       "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/quilting/examples/valid-original.json"
     },
@@ -82,6 +256,9 @@
       "decision": "Require exact_match on both axes for a dimensional match. Zero shortfall alone can hide excess. Leave unmeasured panels undecided.",
       "example": "packages/quilting/examples/trim-exact.json",
       "source_example": {
+        "runtime": "Python 3.11+",
+        "dependencies": [],
+        "input_files": {},
         "capability_argv": [
           "python",
           "-I",
@@ -127,6 +304,63 @@
       "look_for": "cue_id",
       "decision": "Identify a cue by track and source number. After review, use output order within the same track and exclude dropped cues.",
       "example": "packages/subtitles/examples/source-numbers/cuts.json",
+      "source_example": {
+        "runtime": "Python 3.11+",
+        "dependencies": [],
+        "input_files": {},
+        "steps": [
+          {
+            "id": "plan",
+            "argv": [
+              "python",
+              "-I",
+              "-S",
+              "-B",
+              "tools/source_cli.py",
+              "subtitles",
+              "--state",
+              "source-numbers.db",
+              "propose",
+              "--request-id",
+              "plan-1",
+              "--video-version",
+              "demo-v1",
+              "--ko",
+              "packages/subtitles/examples/source-numbers/ko.srt",
+              "--en",
+              "packages/subtitles/examples/source-numbers/en.srt",
+              "--cuts",
+              "packages/subtitles/examples/source-numbers/cuts.json"
+            ]
+          },
+          {
+            "id": "review",
+            "argv": [
+              "python",
+              "-I",
+              "-S",
+              "-B",
+              "tools/source_cli.py",
+              "subtitles",
+              "--state",
+              "source-numbers.db",
+              "review",
+              "--candidate",
+              "{plan.result.candidate_id}"
+            ]
+          }
+        ],
+        "bindings": "Use a new source-numbers.db. Read the candidate ID from /result/candidate_id of the successful proposal. Review before deciding any boundary.",
+        "expected_by_pointer": {
+          "/result/pending": [
+            "ko:7",
+            "en:105"
+          ],
+          "/result/rows/0/cue_id": "ko:42",
+          "/result/rows/3/cue_id": "en:42"
+        },
+        "limit": "This example ends at review. Keep each source number with its language. Resolve pending cues explicitly before validation and export."
+      },
       "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/subtitles/README.md#trace-original-cue-numbers-through-an-export",
       "example_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/253a0cd83d523d3c29883bf37ed77fd6234fb797/packages/subtitles/examples/source-numbers/cuts.json"
     },
@@ -139,6 +373,9 @@
       "decision": "Read declared and added slot ranges separately. Retain unverified modes for review. This command requires the updated source.",
       "example": "packages/lighting/examples/make_overlap_explanation_fixture.py",
       "source_example": {
+        "runtime": "Python 3.11+",
+        "dependencies": [],
+        "input_files": {},
         "prepare_argv": [
           "python",
           "-I",
