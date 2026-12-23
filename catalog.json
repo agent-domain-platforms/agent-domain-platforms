@@ -85,9 +85,9 @@
   },
   "validation_checks": {
     "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/validation-checks.json",
-    "sha256": "3a13300fea73833754cbc1aef2f6dc3663171c1330105f061facd0f864b7ff26",
+    "sha256": "1c2e6659a31b3ce2022dcd642b3c28a8a665ec98206e53dd67d4b0ab284d3b4a",
     "source_only": true,
-    "tag": "preview-20261223.1"
+    "tag": "preview-20261224.1"
   },
   "repository_examples": {
     "publishing": {
