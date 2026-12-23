@@ -50,7 +50,7 @@ In <code>adp-source/packages/packaging</code>, run <code>python -m pip install .
 <p>Axis-aligned grids only. Printer calibration, PDF imposition and barcode checks are separate.</p>
 <p><a href="../../#source-checks">Compare all source checks</a> ·
 <a href="../../libraries.json">Find the earlier package releases</a></p>
-</article>
+</article><aside id="related-check"><h2>Does a delivered label PDF still match the approved file for this SKU?</h2><p>Use Python 3.12 or 3.13 in packages/packaging at the linked commit. This standalone example is separate from the installed package. Replace APPROVED_SHA256 with the digest retained after successful validation of the intended SKU and revision. Set the delivery path to the received file.</p><p><a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e39c32244fcbbb5cb530e6cf5a1aaa542cba7366/packages/packaging/README.md#compare-a-delivered-pdf-with-the-approved-bytes">Instructions</a> · <a href="check.json">Command and decision in JSON</a> under <code>related_check</code></p><pre><code>[&quot;python&quot;, &quot;-I&quot;, &quot;-S&quot;, &quot;-B&quot;, &quot;examples/check_delivery_pdf.py&quot;, &quot;--approved-sha256&quot;, &quot;APPROVED_SHA256&quot;, &quot;--delivery&quot;, &quot;delivery/print.pdf&quot;]</code></pre><p>Only exit 0 with status match confirms identical bytes against that approval. Hold a mismatch, invalid reference or unreadable delivery. Repeat the check on a restored copy. Replaying validation can return an old receipt. The comparison cannot verify the printed label or the authenticity of the reference.</p></aside>
 </main>
 <footer class="shell">
   <a href="https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/LICENSE">Apache-2.0</a>

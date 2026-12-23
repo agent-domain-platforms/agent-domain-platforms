@@ -44,7 +44,18 @@ class InputGuideTests(unittest.TestCase):
 
     def test_related_checks_distinguish_the_required_build_and_outcome(self):
         checks = {item["domain"]: item["related_check"] for item in self.guides if "related_check" in item}
-        self.assertEqual(set(checks), {"garment", "genealogy"})
+        self.assertEqual(set(checks), {"garment", "genealogy", "subtitles", "packaging"})
+        subtitles, packaging = checks["subtitles"], checks["packaging"]
+        for check in (subtitles, packaging):
+            self.assertEqual(check["channel"], "source-checkout")
+            self.assertNotEqual(check["required_commit"], self.preview["commit"])
+            self.assertIn("/blob/" + check["required_commit"] + "/", check["guide_url"])
+            self.assertTrue((site.ROOT / check["cwd"] / check["argv"][4]).is_file())
+        self.assertEqual(subtitles["argv"][-2:], ["--min-duration-ms", "501"])
+        self.assertEqual(subtitles["sample_by_pointer"]["/result/short_cues/0/cue_number"], 31)
+        self.assertEqual(packaging["argv"][-4:], ["--approved-sha256", "APPROVED_SHA256",
+                                                "--delivery", "delivery/print.pdf"])
+        self.assertNotIn("sample_exit", packaging)
         garment, genealogy = checks["garment"], checks["genealogy"]
         self.assertEqual(garment["channel"], "source-checkout")
         self.assertNotEqual(garment["required_commit"], self.preview["commit"])

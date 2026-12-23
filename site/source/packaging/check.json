@@ -26,6 +26,27 @@
     "--spec",
     "examples/sheet-layout.json"
   ],
+  "related_check": {
+    "title": "Does a delivered label PDF still match the approved file for this SKU?",
+    "title_ko": "납품받은 라벨 PDF가 해당 품목의 승인 파일과 일치하는지 확인하기",
+    "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/e39c32244fcbbb5cb530e6cf5a1aaa542cba7366/packages/packaging/README.md#compare-a-delivered-pdf-with-the-approved-bytes",
+    "channel": "source-checkout",
+    "required_commit": "e39c32244fcbbb5cb530e6cf5a1aaa542cba7366",
+    "cwd": "packages/packaging",
+    "requires": "Use Python 3.12 or 3.13 in packages/packaging at the linked commit. This standalone example is separate from the installed package. Replace APPROVED_SHA256 with the digest retained after successful validation of the intended SKU and revision. Set the delivery path to the received file.",
+    "argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "examples/check_delivery_pdf.py",
+      "--approved-sha256",
+      "APPROVED_SHA256",
+      "--delivery",
+      "delivery/print.pdf"
+    ],
+    "decision": "Only exit 0 with status match confirms identical bytes against that approval. Hold a mismatch, invalid reference or unreadable delivery. Repeat the check on a restored copy. Replaying validation can return an old receipt. The comparison cannot verify the printed label or the authenticity of the reference."
+  },
   "inspect": "Report clipped slots, overlapping artwork and the closest feasible translation. The sample calls for a 4 mm shift to the left.",
   "limits": "Axis-aligned grids only. Printer calibration, PDF imposition and barcode checks are separate.",
   "synthetic_observation": "Two slots are clipped. result.correction.nearest_delta_mm is [-4, 0]. The check succeeded but the layout failed. Verify the shift on the printer separately."

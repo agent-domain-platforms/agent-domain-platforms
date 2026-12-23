@@ -106,9 +106,51 @@ CASES = {
 # build and expected outcome with each alternative to the preview command.
 GUIDE_COMMIT = "95f114aca3f6bc7a51cc708fdcfbe822031019d4"
 GUIDE_ROOT = f"https://github.com/agent-domain-platforms/agent-domain-platforms/blob/{GUIDE_COMMIT}/packages"
+PREFLIGHT_COMMIT = "e39c32244fcbbb5cb530e6cf5a1aaa542cba7366"
+PREFLIGHT_ROOT = f"https://github.com/agent-domain-platforms/agent-domain-platforms/blob/{PREFLIGHT_COMMIT}/packages"
 
 
 def related_check(domain):
+    if domain == "subtitles":
+        return {
+            "title": "Find short SRT cues before retiming, even when nothing overlaps",
+            "title_ko": "편집 전에 다른 대사와 겹치지 않는 짧은 자막까지 찾기",
+            "guide_url": f"{PREFLIGHT_ROOT}/subtitles/README.md#find-short-cues-on-the-original-timeline",
+            "channel": "source-checkout",
+            "required_commit": PREFLIGHT_COMMIT,
+            "cwd": ".",
+            "requires": "Use Python 3.11 or later at the root of the linked source checkout. "
+                        "The preview archive lacks this duration option. Choose a threshold for your project.",
+            "argv": ["python", "-I", "-S", "-B", "tools/source_cli.py", "subtitles", "preflight-srt",
+                     "--srt", "packages/subtitles/examples/overlap-preflight.srt", "--track", "en",
+                     "--min-duration-ms", "501"],
+            "sample_exit": 0,
+            "sample_by_pointer": {"/result/min_duration_ms": 501, "/result/short_cues/0/cue_number": 31,
+                                  "/result/short_cues/0/duration_ms": 500},
+            "decision": "Review result.short_cues separately from result.overlaps. Cue 31 lasts 500 ms, "
+                        "so the sample flags it at 501 ms and excludes it at 500 ms. An absent short_cues "
+                        "field gives no duration verdict. Invalid SRT input needs review before retrying. "
+                        "This check leaves the original timing unchanged.",
+        }
+    if domain == "packaging":
+        return {
+            "title": "Does a delivered label PDF still match the approved file for this SKU?",
+            "title_ko": "납품받은 라벨 PDF가 해당 품목의 승인 파일과 일치하는지 확인하기",
+            "guide_url": f"{PREFLIGHT_ROOT}/packaging/README.md#compare-a-delivered-pdf-with-the-approved-bytes",
+            "channel": "source-checkout",
+            "required_commit": PREFLIGHT_COMMIT,
+            "cwd": "packages/packaging",
+            "requires": "Use Python 3.12 or 3.13 in packages/packaging at the linked commit. "
+                        "This standalone example is separate from the installed package. Replace APPROVED_SHA256 "
+                        "with the digest retained after successful validation of the intended SKU and revision. "
+                        "Set the delivery path to the received file.",
+            "argv": ["python", "-I", "-S", "-B", "examples/check_delivery_pdf.py",
+                     "--approved-sha256", "APPROVED_SHA256", "--delivery", "delivery/print.pdf"],
+            "decision": "Only exit 0 with status match confirms identical bytes against that approval. "
+                        "Hold a mismatch, invalid reference or unreadable delivery. Repeat the check on a "
+                        "restored copy. Replaying validation can return an old receipt. The comparison "
+                        "cannot verify the printed label or the authenticity of the reference.",
+        }
     if domain == "garment":
         return {
             "title": "Does one pattern piece exceed the projector area, or is the layout clipped?",
