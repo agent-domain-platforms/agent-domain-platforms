@@ -2,6 +2,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from agent_domain_subtitles.cli import main
 
 
@@ -73,3 +75,43 @@ def test_preflight_clean_and_rejects_invalid_file_or_state(capsys, tmp_path):
     path.write_bytes(valid)
     code, reply = invoke(capsys, *args)
     assert code == 0 and reply["result"]["overlaps"] == []
+
+
+def test_preflight_short_cues_are_independent_of_overlap(capsys, tmp_path):
+    path = tmp_path / "source.srt"
+    raw = (b"42\n00:00:00,000 --> 00:00:00,001\nOne millisecond\n\n"
+           b"7\n00:00:00,001 --> 00:00:00,501\nAt the threshold\n\n"
+           b"19\n00:00:00,300 --> 00:00:00,799\nOverlapping\n\n"
+           b"5\n00:00:00,799 --> 00:00:00,802\nTouching\n")
+    path.write_bytes(raw)
+    args = ("preflight-srt", "--srt", path)
+    code, reply = invoke(capsys, *args)
+    assert code == 0 and reply["ok"]
+    baseline = reply["result"]
+    assert set(baseline) == {"profile", "track", "source_sha256", "cue_count", "overlaps"}
+    assert [[pair["first_cue_number"], pair["second_cue_number"]] for pair in baseline["overlaps"]] == [[7, 19]]
+    cues = [(42, 0, 1, 1), (7, 1, 501, 500), (19, 300, 799, 499), (5, 799, 802, 3)]
+    for threshold, numbers in ((0, []), (1, []), (2, [42]), (500, [42, 19, 5]), (501, [42, 7, 19, 5])):
+        code, reply = invoke(capsys, *args, "--min-duration-ms", threshold)
+        assert code == 0 and reply["ok"]
+        assert reply["result"] == {**baseline, "min_duration_ms": threshold, "short_cues": [
+            {"cue_number": number, "start_ms": start, "end_ms": end, "duration_ms": duration}
+            for number, start, end, duration in cues if number in numbers
+        ]}
+    for invalid in ("-1", "1.5"):
+        code, reply = invoke(capsys, *args, "--min-duration-ms", invalid)
+        assert code == 2 and reply["error"]["code"] == "INVALID_ARGUMENT"
+        assert "result" not in reply
+    assert path.read_bytes() == raw
+    assert set(tmp_path.iterdir()) == {path}
+
+
+@pytest.mark.parametrize(("start", "end"), [("001", "001"), ("002", "001")])
+def test_preflight_threshold_preserves_rejection_of_nonpositive_duration(capsys, tmp_path, start, end):
+    path = tmp_path / "invalid.srt"
+    raw = f"9\n00:00:00,{start} --> 00:00:00,{end}\nInvalid\n".encode()
+    path.write_bytes(raw)
+    code, reply = invoke(capsys, "preflight-srt", "--srt", path, "--track", "ko", "--min-duration-ms", "500")
+    assert code == 2 and reply["error"]["code"] == "INVALID_SRT"
+    assert reply["error"]["details"] == {"language": "ko", "block": 1}
+    assert "result" not in reply and path.read_bytes() == raw

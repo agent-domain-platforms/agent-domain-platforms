@@ -281,6 +281,26 @@ applying it in an editor. The check writes no files or workspace records,
 changes no text or timestamps, and does not assess drift, audio, or ASS
 conversion. A reported overlap can be intentional.
 
+### Find short cues on the original timeline
+
+From the repository root, use Python 3.11+ and the source CLI.
+
+```sh
+python -I -S -B tools/source_cli.py subtitles preflight-srt \
+  --srt packages/subtitles/examples/overlap-preflight.srt --track en --min-duration-ms 501
+```
+
+`result.short_cues` lists original cue numbers, start and end times, and
+durations in milliseconds. The synthetic cue 31 is 500 ms long. It appears at
+501 ms and is excluded at 500 ms. A threshold of zero returns an empty list.
+Without the option, both `min_duration_ms` and `short_cues` are omitted.
+The findings are independent of overlaps. Zero or negative cue durations
+still return `INVALID_SRT` with the track and block position.
+
+Use this before editing to inspect all valid original cues. For a resolved
+candidate or revision, `review --min-duration-ms` reports retained cues
+shortened by the edit. Neither check changes timestamps or approves edits.
+
 ## Supported input
 
 - One or more ordered, non-overlapping deletion intervals in original video

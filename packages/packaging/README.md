@@ -126,6 +126,20 @@ Exit 0 means the audit completed. Read `result.status` for `pass` when the decla
 
 Repeat the same command to obtain the same result from unchanged inputs. The audit reads local JSON and returns JSON to stdout. It writes no files and creates no label state. Review a shared number against the authorized product records. The audit covers the two submitted declarations. It does not inspect artwork or physical labels, confirm ownership, issue codes, or approve production.
 
+## Compare a delivered PDF with the approved bytes
+
+After `validate` reports `result.status: "pass"`, retain its `result.artifact_sha256` with the SKU, `revision`, `validation` and authorization record outside the delivery folder. Select the digest for the intended SKU and revision. The check needs that independently retained value and the received file path.
+
+Once transfer completes, run the [standalone example](examples/check_delivery_pdf.py) from the package source directory with the Python 3.12 or 3.13 standard library. Replace `APPROVED_SHA256` with the exact 64-digit digest.
+
+```sh
+python -I -S -B examples/check_delivery_pdf.py --approved-sha256 APPROVED_SHA256 --delivery "delivery/print.pdf"
+```
+
+Read the JSON `status`, `expected_sha256` and `actual_sha256`. Exit codes are `0` for `match`, `1` for `mismatch`, `2` for `invalid_hash` or `invalid_arguments`, `3` for `missing`, and `4` for `read_error`. A same-name SKU swap fails the comparison. Repeat with the approved copy to check a restoration. The example reads the delivery file and writes only JSON to stdout. Replaying an old package validation operation ID retrieves its recorded result. Use the received path for a new byte comparison.
+
+The digest can come from the public Alpha 10 command. Run this example from the source checkout as a separate operation. A match establishes byte equality against the retained digest. Use separate checks for visual equivalence, signatures, PDF compliance, and physical printing.
+
 ## Check sheet registration before a proof
 
 `check-sheet-layout` is available in this development checkout. Check for it in `describe`. Use measured sheet and slot dimensions, pitch, margins, the printer's printable rectangle, and the signed translation measured on a proof. For artwork from a single-label job, use its geometry only if the dimensions match the intended slot on the sheet. Supply the actual planned ink extents, including any mark that needs to fit inside the label. The command reads a separate JSON file and leaves artwork, barcodes, ApprovalSpecs and job state untouched.

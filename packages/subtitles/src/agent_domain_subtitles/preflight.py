@@ -1,11 +1,13 @@
-"""Inspect overlaps on one original SRT timeline without editing it."""
+"""Inspect overlaps and short cues in an original SRT without editing it."""
 
 from collections import Counter
 
-from .recut import parse_srt, sha256
+from .recut import ReviewError, parse_srt, sha256
 
 
-def preflight_srt(text, track):
+def preflight_srt(text, track, *, min_duration_ms=None):
+    if min_duration_ms is not None and (type(min_duration_ms) is not int or min_duration_ms < 0):
+        raise ReviewError("INVALID_ARGUMENT", "Minimum duration must be a nonnegative integer in milliseconds")
     cues = parse_srt(text, track)
     active = []
     pairs = []
@@ -34,10 +36,20 @@ def preflight_srt(text, track):
             "overlap_ms": [start, end],
             "trim_candidate": trim,
         })
-    return {
+    result = {
         "profile": "srt-overlap-preflight-v1",
         "track": track,
         "source_sha256": sha256(text.encode("utf-8")),
         "cue_count": len(cues),
         "overlaps": overlaps,
     }
+    if min_duration_ms is not None:
+        short_cues = []
+        for cue in cues:
+            start, end = cue["start_ms"], cue["end_ms"]
+            if end - start < min_duration_ms:
+                short_cues.append({"cue_number": cue["number"], "start_ms": start,
+                                   "end_ms": end, "duration_ms": end - start})
+        result["min_duration_ms"] = min_duration_ms
+        result["short_cues"] = short_cues
+    return result

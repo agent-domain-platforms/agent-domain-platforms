@@ -44,9 +44,11 @@ def _parser():
     timing.add_argument("--anchors", type=Path, required=True, help="JSON list of paired inclusive cue ranges")
     timing.add_argument("--tolerance-ms", type=int, default=40, help="Allowed residual in milliseconds (default 40)")
 
-    preflight = commands.add_parser("preflight-srt", help="Report overlapping cue intervals in one SRT")
+    preflight = commands.add_parser("preflight-srt", help="Inspect overlaps and optionally short cues in one SRT")
     preflight.add_argument("--srt", type=Path, required=True, help="UTF-8 SRT to inspect")
     preflight.add_argument("--track", default="input", help="Track label for the report (default input)")
+    preflight.add_argument("--min-duration-ms", type=int,
+                           help="Report original cues strictly shorter than this many milliseconds")
 
     propose = commands.add_parser("propose", help="Classify source cues against one or more cuts")
     propose.add_argument("--video-version", required=True)
@@ -150,7 +152,8 @@ def _run(args):
         return diagnose_timing(**parameters)
     if action == "preflight-srt":
         track = parameters["track"]
-        return preflight_srt(_read_srt(parameters["srt"], track), track)
+        return preflight_srt(_read_srt(parameters["srt"], track), track,
+                             min_duration_ms=parameters["min_duration_ms"])
     if state is None:
         raise ReviewError("INVALID_ARGUMENT", "--state is required for this command")
 
