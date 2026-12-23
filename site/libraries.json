@@ -640,5 +640,85 @@
     "sha256": "3a13300fea73833754cbc1aef2f6dc3663171c1330105f061facd0f864b7ff26",
     "source_only": true,
     "tag": "preview-20261223.1"
+  },
+  "repository_examples": {
+    "quilting": {
+      "task": "Calculate equal finished borders around a quilt top",
+      "requires": "Python 3.11+ and finished dimensions in integer eighths of an inch.",
+      "argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "check-finished-border.py",
+        "finished-border.json"
+      ],
+      "expected_by_pointer": {
+        "/status": "calculated",
+        "/per_side/left": 64,
+        "/per_side/right": 64,
+        "/per_side/top": 68,
+        "/per_side/bottom": 68
+      },
+      "decision": "For other dimensions keep the units, finished basis and orientation fixed. Stop on review_required or a nonzero exit. Zero added width is possible.",
+      "limit": "Finished widths only. No seam allowance, cutting plan or fabric estimate.",
+      "source_only": true,
+      "commit": "c7c7d4186ce2293b91e596517d1d682d16d4516d",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/quilting/README.md#check-equal-finished-borders-around-an-existing-top",
+      "files": [
+        {
+          "name": "check-finished-border.py",
+          "sha256": "d433ed506897703147f37e1bc15d204877156ead87038fa67db12a94fc74a8dc",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/quilting/examples/check-finished-border.py"
+        },
+        {
+          "name": "finished-border.json",
+          "sha256": "d3f3319bff07f8c655d4bdbd9d6272ea198da4dfc6498afee15ff112e4ce759a",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/quilting/examples/finished-border.json"
+        }
+      ],
+      "setup": "Use a fresh directory for each example. Save both files there under the listed names, verify both SHA-256 digests and use that directory as the working directory. Resolve bindings before passing argv without a shell. Check the exit code first."
+    },
+    "genealogy": {
+      "task": "Record separate GEDCOM 7 media inventories before a merge",
+      "requires": "Python 3.12+, the installed adp-genealogy CLI (tested with 0.1.0a1) and an unused demo directory. Keep make_demo.py next to the example.",
+      "argv": [
+        "python",
+        "-E",
+        "-s",
+        "-B",
+        "capture_premerge_baselines.py",
+        "demo",
+        "--cli",
+        "{cli_path}"
+      ],
+      "bindings": {
+        "cli_path": "Absolute path to the trusted installed adp-genealogy executable."
+      },
+      "expected_by_pointer": {
+        "/status": "complete",
+        "/scope": "independent_media_baselines",
+        "/sources/0/status": "captured",
+        "/sources/1/status": "captured"
+      },
+      "decision": "Use the two generated trees only. Stop on incomplete or a nonzero exit. Keep source labels separate and review missing hashes before trusting a baseline.",
+      "limit": "Synthetic inventory example. No user tree import, person matching or GEDCOM merge.",
+      "source_only": true,
+      "commit": "c7c7d4186ce2293b91e596517d1d682d16d4516d",
+      "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/genealogy/README.md#inventory-separate-trees-before-a-merge",
+      "files": [
+        {
+          "name": "capture_premerge_baselines.py",
+          "sha256": "143334fee371671922d635a5de824fdc19837719cbc8f555579bb12367b7c8e3",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/genealogy/examples/capture_premerge_baselines.py"
+        },
+        {
+          "name": "make_demo.py",
+          "sha256": "4555f81069d51dedde417c51a119db599b56d38b9090140d5a756bda9db9ad29",
+          "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/genealogy/examples/make_demo.py"
+        }
+      ],
+      "setup": "Use a fresh directory for each example. Save both files there under the listed names, verify both SHA-256 digests and use that directory as the working directory. Resolve bindings before passing argv without a shell. Check the exit code first."
+    }
   }
 }
