@@ -263,7 +263,67 @@
           "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/genealogy/examples/make_demo.py"
         }
       ],
-      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
+      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions.",
+      "archive_audit": {
+        "task": "Find missing or duplicate GEDCOM media in a separate local archive",
+        "source_only": true,
+        "commit": "dbaa745718d47d8c91bbb7536c4319f036e4a28b",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/dbaa745718d47d8c91bbb7536c4319f036e4a28b/packages/genealogy/README.md#compare-referenced-media-with-an-offline-archive",
+        "requires": "Install agent-domain-genealogy 0.1.0a1 under Python 3.12 or later.",
+        "files": [
+          {
+            "name": "audit_media_archive.py",
+            "sha256": "4c18bb2863ca8d1ae852ff3d0a8579084ea34a9c04db8ebd534ba1d762b667e9",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/dbaa745718d47d8c91bbb7536c4319f036e4a28b/packages/genealogy/examples/audit_media_archive.py"
+          },
+          {
+            "name": "make_demo.py",
+            "sha256": "4555f81069d51dedde417c51a119db599b56d38b9090140d5a756bda9db9ad29",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/dbaa745718d47d8c91bbb7536c4319f036e4a28b/packages/genealogy/examples/make_demo.py"
+          }
+        ],
+        "bindings": {
+          "python_path": "Absolute interpreter path in the installed environment.",
+          "cli_path": "Absolute adp-genealogy executable path in the same environment."
+        },
+        "setup": "Verify both file hashes in a fresh directory. Resolve bindings and run setup_argv there without a shell. On exit 0, run argv in the same directory.",
+        "setup_argv": [
+          "{python_path}",
+          "-E",
+          "-s",
+          "-B",
+          "audit_media_archive.py",
+          "demo",
+          "demo"
+        ],
+        "argv": [
+          "{python_path}",
+          "-E",
+          "-s",
+          "-B",
+          "audit_media_archive.py",
+          "compare",
+          "--ged",
+          "demo/tree.ged",
+          "--media-root",
+          "demo/source",
+          "--archive-root",
+          "demo/archive",
+          "--cli",
+          "{cli_path}"
+        ],
+        "expected_exit": 1,
+        "expected_by_pointer": {
+          "/status": "findings",
+          "/counts/multiple_copies": 1,
+          "/counts/one_copy": 1,
+          "/counts/not_found_in_scanned_files": 1,
+          "/counts/no_source_digest": 1
+        },
+        "sample_result": "One source has two matching copies. One file is missing and one lacks a source digest.",
+        "decision": "Review each reference and same-name conflict on exit 1. Stop on exit 2. Exit 0 requires one verified copy per slot and no conflicts or exclusions.",
+        "limit": "Local GEDCOM 7 and readable files only. No remote access, repair or deduplication."
+      }
     },
     "photo": {
       "task": "Check two delivered photo files against the approved render",
