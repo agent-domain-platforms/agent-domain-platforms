@@ -14,6 +14,42 @@ python -m pip install .
 adp-genealogy capabilities
 ```
 
+## Compare referenced media with an offline archive
+
+Run this source example with the Python environment that contains the
+published `v0.1.0a1` package. It calls the installed `baseline` command on
+one standalone GEDCOM 7 tree and uses the package's local inventory reader
+for a separate archive. The published wheel supplies the CLI and inventory
+reader. The example script is supplied by this source checkout.
+
+```sh
+python examples/audit_media_archive.py demo archive-demo
+python examples/audit_media_archive.py compare --ged archive-demo/tree.ged --media-root archive-demo/source --archive-root archive-demo/archive
+```
+
+For a local audit, replace the three paths with the approved GEDCOM, its own
+media base and a separate offline archive directory. Pass `--cli` if the
+installed executable is outside PATH. `compare` writes JSON to stdout and
+leaves both trees of files untouched.
+
+Read `slots` for the GEDCOM attachment contexts, other slots sharing the source
+path, and the archive paths with matching SHA-256. An exact basename with
+different bytes is reported separately and never counts as a match. One
+source file can have several GEDCOM attachments or several copies in the
+archive. A slot without source bytes has no digest for comparison.
+
+Exit 0 means every captured slot has one byte-matched copy and the scan
+reported no exclusions or conflicting names. Exit 1 returns findings or an
+inconclusive report, including missing copies, multiple copies, or missing
+source digests. The synthetic comparison returns exit 1 by design. Exit 2
+indicates a rejected input or unreadable inventory. Linked and excluded
+entries are outside the scan coverage. Overlapping roots, linked roots and
+ambiguous portable path aliases stop the comparison. Use stable, controlled
+local folders during each run.
+
+This workflow reports file evidence for review. It performs no media repair,
+deletion, person matching, database reconciliation or cloud access.
+
 ## Inventory separate trees before a merge
 
 For a request involving several GEDCOM files, capture one baseline per trusted
