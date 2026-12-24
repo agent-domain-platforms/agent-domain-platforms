@@ -16,6 +16,12 @@ ORG = "agent-domain-platforms"
 ROOT = f"https://{ORG}.github.io/"
 SOURCE = f"https://github.com/{ORG}/"
 PORTAL = f"{ROOT}{ORG}/"
+TABLEBRANCH = f"{ROOT}tablebranch/"
+CAMPAIGN_TASKS = (
+    ("prepare-session", "Prepare a session for an absent player"),
+    ("rehearse-branch", "Rehearse a branch without recording it"),
+    ("exchange-data", "Exchange Foundry v13 journal text and compare a delivery CSV"),
+)
 DISCOVERY = ".well-known/agent-skills"
 SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
 DOMAINS = (
@@ -115,6 +121,18 @@ def package_source(item, domain, repo):
     return expected
 
 
+def campaign_lines():
+    """Keep the standalone campaign project separate from the library skill index."""
+    return [
+        "## Tablebranch for tabletop RPG campaigns", "",
+        f"[Tablebranch]({TABLEBRANCH}) is a separate local tool for game masters and agents. "
+        "Keep campaign records private and check player-specific exports before sharing.", "",
+        *(f"- [{label}]({TABLEBRANCH}#{anchor})" for anchor, label in CAMPAIGN_TASKS),
+        "", f"[Agent workflows (JSON)]({TABLEBRANCH}agent.json) · "
+        f"[한국어]({TABLEBRANCH}ko/) · [日本語]({TABLEBRANCH}ja/)", "",
+    ]
+
+
 def profile(tasks, independent):
     """Render the GitHub organization profile from the same catalog as the site."""
     tags = {item["first_check"]["release_tag"] for item in tasks.values()}
@@ -164,7 +182,7 @@ def profile(tasks, independent):
     if available != {"weaving", "quilting", "subtitles", "lighting"}:
         raise ValueError("Review the offline instructions for the current source set")
     output += [
-        "", "## Try a subtitle recut offline", "",
+        "", *campaign_lines(), "## Try a subtitle recut offline", "",
         f"[Follow a cut list across Korean and English SRT tracks]"
         f"({SOURCE}{ORG}/blob/main/examples/decisions/subtitles/README.md). "
         "See why one cue shifts by one second and another needs a decision.", "",
@@ -206,6 +224,7 @@ def build_files():
         f"- [Compare the eight bundle profiles, limits and checked examples]({PORTAL}selection.json)",
         f"- [CLI versions, supported inputs, commands and checked examples]({PORTAL}catalog.json)",
         f"- [Task guides and existing-tool examples]({PORTAL}llms.txt)", "",
+        *campaign_lines(),
         "## Independent releases", "",
         *(f"- [{row['title']}]({row['skill_url']}) · [{row['name']} {row['version']}]({row['release_url']}) "
           f"· `{json.dumps(row['capability_argv'])}` · {row['intent']} {row['limit']}" for row in independent),
@@ -231,13 +250,17 @@ def build_files():
     </li>"""
         for row in independent
     )
+    campaign_links = "\n".join(
+        f'      <li><a href="{TABLEBRANCH}#{anchor}">{escape(label)}</a></li>'
+        for anchor, label in CAMPAIGN_TASKS
+    )
     html = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agent Domain Platforms | Organization</title>
-  <meta name="description" content="Source code and task guides for eleven open-source domain libraries.">
+  <meta name="description" content="Guides for eleven open-source file libraries and Tablebranch, a local tabletop RPG campaign tool.">
   <link rel="canonical" href="{ROOT}">
   <link rel="alternate" type="application/json" href="{index_url}" title="Agent Skills Discovery">
   <style>
@@ -258,6 +281,15 @@ def build_files():
   <p>Eleven open-source libraries for agents that edit, validate, and export files in specific domains.</p>
   <p>Each experimental alpha has a checked example with synthetic inputs. See the result, check the input limits and review the commands before installing.</p>
   <p><a href="{index_url}">Skill index (JSON)</a> · <a href="{PORTAL}libraries.json">All 11 packages (JSON)</a> · <a href="{PORTAL}selection.json">Compare 8 bundle profiles (JSON)</a> · <a href="{PORTAL}catalog.json">Task catalog (JSON)</a> · <a href="/llms.txt">Agent reading list</a></p>
+  <section>
+    <h2><a href="{TABLEBRANCH}">Tablebranch for tabletop RPG campaigns</a></h2>
+    <p>This independent project helps game masters check campaign records and player handouts offline.</p>
+    <ul>
+{campaign_links}
+    </ul>
+    <p><a href="{TABLEBRANCH}agent.json">Agent workflows (JSON)</a> · <a hreflang="ko" lang="ko" href="{TABLEBRANCH}ko/">한국어</a> · <a hreflang="ja" lang="ja" href="{TABLEBRANCH}ja/">日本語</a></p>
+  </section>
+  <h2>File libraries</h2>
   <ul>
 {entries}
   </ul>
@@ -273,6 +305,7 @@ def build_files():
         "index.html": html.encode("utf-8"),
         "robots.txt": (
             f"User-agent: *\nAllow: /\n\nSitemap: {ROOT}sitemap.xml\nSitemap: {PORTAL}sitemap.xml\n"
+            f"Sitemap: {TABLEBRANCH}sitemap.xml\n"
         ).encode("utf-8"),
         "sitemap.xml": (
             '<?xml version="1.0" encoding="UTF-8"?>\n'

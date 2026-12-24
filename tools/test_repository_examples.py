@@ -20,6 +20,20 @@ class RepositoryExampleTests(unittest.TestCase):
         self.assertEqual(self.examples["genealogy"]["argv"][-2:], ["--cli", "{cli_path}"])
         self.assertIn("cli_path", self.examples["genealogy"]["bindings"])
 
+    def test_archive_audit_has_independent_setup_and_a_review_exit(self):
+        audit = self.examples["genealogy"]["archive_audit"]
+        self.assertTrue(audit["source_only"])
+        self.assertEqual({f["name"] for f in audit["files"]}, {"audit_media_archive.py", "make_demo.py"})
+        for item in audit["files"]:
+            self.assertIn(f'/{audit["commit"]}/packages/genealogy/examples/{item["name"]}', item["url"])
+            self.assertRegex(item["sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(audit["setup_argv"][-2:], ["demo", "demo"])
+        self.assertEqual(audit["argv"][-2:], ["--cli", "{cli_path}"])
+        self.assertEqual(audit["expected_exit"], 1)
+        self.assertEqual(audit["expected_by_pointer"]["/status"], "findings")
+        for page in ["index.html", "ko/index.html", "llms.txt"]:
+            self.assertIn(audit["guide_url"], (site.SITE / page).read_text(encoding="utf-8"))
+
     def test_expected_exit_does_not_clear_review(self):
         publishing = self.examples["publishing"]
         self.assertEqual(publishing["expected_exit"], 1)

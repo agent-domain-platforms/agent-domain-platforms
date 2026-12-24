@@ -8,6 +8,16 @@
 - [CLI versions, supported inputs, commands and checked examples](https://agent-domain-platforms.github.io/agent-domain-platforms/catalog.json)
 - [Task guides and existing-tool examples](https://agent-domain-platforms.github.io/agent-domain-platforms/llms.txt)
 
+## Tablebranch for tabletop RPG campaigns
+
+[Tablebranch](https://agent-domain-platforms.github.io/tablebranch/) is a separate local tool for game masters and agents. Keep campaign records private and check player-specific exports before sharing.
+
+- [Prepare a session for an absent player](https://agent-domain-platforms.github.io/tablebranch/#prepare-session)
+- [Rehearse a branch without recording it](https://agent-domain-platforms.github.io/tablebranch/#rehearse-branch)
+- [Exchange Foundry v13 journal text and compare a delivery CSV](https://agent-domain-platforms.github.io/tablebranch/#exchange-data)
+
+[Agent workflows (JSON)](https://agent-domain-platforms.github.io/tablebranch/agent.json) · [한국어](https://agent-domain-platforms.github.io/tablebranch/ko/) · [日本語](https://agent-domain-platforms.github.io/tablebranch/ja/)
+
 ## Independent releases
 
 - [Archival scans](https://agent-domain-platforms.github.io/.well-known/agent-skills/check-scan-sequence/SKILL.md) · [agent-domain-archives 0.1.0a1](https://github.com/agent-domain-platforms/archive-scans/releases/tag/v0.1.0a1) · `["adp-archives", "capabilities"]` · Reconcile a scan intake against an operator-trusted page register, approve explicit scan replacements, and identify OCR tied to obsolete image bytes. The page register must be trusted. This tool does not generate OCR or measure recognition accuracy.

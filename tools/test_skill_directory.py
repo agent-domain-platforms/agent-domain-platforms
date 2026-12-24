@@ -12,6 +12,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SkillDirectory(unittest.TestCase):
+    def test_campaign_routes_stay_separate_from_installable_skills(self):
+        catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
+        guides = organization.independent_guides(catalog["independent_releases"])
+        profile = organization.profile({t["domain"]: t for t in catalog["tasks"]}, guides)
+        files = organization.build_files()
+        base = b"https://agent-domain-platforms.github.io/tablebranch/"
+        for page in (profile, files["index.html"], files["llms.txt"]):
+            for target in (b"#prepare-session", b"#rehearse-branch", b"#exchange-data",
+                           b"agent.json", b"ko/", b"ja/"):
+                self.assertEqual(page.count(base + target), 1, target)
+        self.assertEqual(files["robots.txt"].splitlines().count(b"Sitemap: " + base + b"sitemap.xml"), 1)
+        index = files[".well-known/agent-skills/index.json"]
+        self.assertNotIn(b"tablebranch", index.lower())
+        self.assertEqual(len(json.loads(index)["skills"]), 11)
+
     def test_each_selection_has_one_matching_skill_and_task(self):
         index = (ROOT / "skills/README.md").read_text(encoding="utf-8")
         profiles = json.loads((ROOT / "site/selection.json").read_bytes())["profiles"]

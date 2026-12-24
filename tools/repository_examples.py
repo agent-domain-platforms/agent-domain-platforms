@@ -143,6 +143,40 @@ def build(owner_repo):
                   "names, verify every SHA-256 digest and use that directory as the working directory. "
                   "Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions.",
         )
+    # Keep the two-tree inventory's pinned release and invocation intact.
+    revision = "dbaa745718d47d8c91bbb7536c4319f036e4a28b"
+    folder = f"{revision}/packages/genealogy"
+    script = "audit_media_archive.py"
+    command = ["{python_path}", "-E", "-s", "-B", script]
+    files = {
+        script: "4c18bb2863ca8d1ae852ff3d0a8579084ea34a9c04db8ebd534ba1d762b667e9",
+        "make_demo.py": "4555f81069d51dedde417c51a119db599b56d38b9090140d5a756bda9db9ad29",
+    }
+    records["genealogy"]["archive_audit"] = {
+        "task": "Find missing or duplicate GEDCOM media in a separate local archive",
+        "source_only": True, "commit": revision,
+        "guide_url": f"https://github.com/{owner_repo}/blob/{folder}/README.md"
+                     "#compare-referenced-media-with-an-offline-archive",
+        "requires": "Install agent-domain-genealogy 0.1.0a1 under Python 3.12 or later.",
+        "files": [{"name": filename, "sha256": digest,
+                   "url": f"https://raw.githubusercontent.com/{owner_repo}/{folder}/examples/{filename}"}
+                  for filename, digest in files.items()],
+        "bindings": {"python_path": "Absolute interpreter path in the installed environment.",
+                     "cli_path": "Absolute adp-genealogy executable path in the same environment."},
+        "setup": "Verify both file hashes in a fresh directory. Resolve bindings and run setup_argv "
+                 "there without a shell. On exit 0, run argv in the same directory.",
+        "setup_argv": command + ["demo", "demo"],
+        "argv": command + ["compare", "--ged", "demo/tree.ged", "--media-root", "demo/source",
+                           "--archive-root", "demo/archive", "--cli", "{cli_path}"],
+        "expected_exit": 1,
+        "expected_by_pointer": {"/status": "findings", "/counts/multiple_copies": 1,
+                                "/counts/one_copy": 1, "/counts/not_found_in_scanned_files": 1,
+                                "/counts/no_source_digest": 1},
+        "sample_result": "One source has two matching copies. One file is missing and one lacks a source digest.",
+        "decision": "Review each reference and same-name conflict on exit 1. Stop on exit 2. "
+                    "Exit 0 requires one verified copy per slot and no conflicts or exclusions.",
+        "limit": "Local GEDCOM 7 and readable files only. No remote access, repair or deduplication.",
+    }
     return records
 
 
@@ -162,6 +196,12 @@ def links(examples, *, korean=False):
         count = f"파일 {n}개" if korean else ("1 file" if n == 1 else f"{n} files")
         items.append(f'<li><a href="{escape(row["guide_url"])}">{escape(label)}</a> '
                      f'({count}) · {escape(result)}</li>')
+        if audit := row.get("archive_audit"):
+            title = "가계도 미디어와 별도 보관소 대조" if korean else audit["task"]
+            note = ("동일 사본, 누락, 원본을 확인할 수 없는 항목을 구분합니다."
+                    if korean else audit["sample_result"])
+            items.append(f'<li><a href="{escape(audit["guide_url"])}">{escape(title)}</a> '
+                         f'({"파일 2개" if korean else "2 files"}) · {escape(note)}</li>')
     return "<ul>" + "".join(items) + "</ul>"
 
 
@@ -169,11 +209,16 @@ def related(domain, examples, index_url):
     if domain not in examples:
         return ""
     row = examples[domain]
+    alternate = ""
+    if audit := row.get("archive_audit"):
+        alternate = (f'<p><a href="{escape(audit["guide_url"])}">{escape(audit["task"])}</a>. '
+                     f'{escape(audit["sample_result"])} See <code>repository_examples.{escape(domain)}.'
+                     'archive_audit</code> in the same index.</p>')
     return (
         '<aside><h2>Separate repository example</h2>'
         f'<p><a href="{escape(row["guide_url"])}">{escape(row["task"])}</a>. '
         f'{escape(row["requires"])} {escape(row["limit"])}</p>'
         f'<p>Sample exit {row["expected_exit"]}. {escape(row["sample_result"])}</p>'
         f'<p><a href="{escape(index_url)}">Files, SHA-256 and arguments (JSON)</a> '
-        f'under <code>repository_examples.{escape(domain)}</code>.</p></aside>'
+        f'under <code>repository_examples.{escape(domain)}</code>.</p>{alternate}</aside>'
     )

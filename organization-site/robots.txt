@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://agent-domain-platforms.github.io/sitemap.xml
 Sitemap: https://agent-domain-platforms.github.io/agent-domain-platforms/sitemap.xml
+Sitemap: https://agent-domain-platforms.github.io/tablebranch/sitemap.xml
