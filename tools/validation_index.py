@@ -5,9 +5,9 @@ from html import escape
 import json
 
 
-TAG = "preview-20261224.2"
-COMMIT = "a80a4c336dcd2709fee617dc6d61408a3a210fc8"
-ZIP_SHA256 = "7c6f663e03cccc8f75199deba3d99fbcf89f4b8f989c1c910e5cbce5d7d19668"
+TAG = "preview-20261224.3"
+COMMIT = "b89cd0bd62775e02b7ea02227027a44322542029"
+ZIP_SHA256 = "284da535cd1b24ee1c9c4a26714f061a9a1a83f386c355e8f2ca3cab02e3bcf6"
 INDEX_SHA256 = "42721a480be49d50ecada259aa3736183d40e026cf2c9443ac41ecd8edc5a230"
 FILENAME = "validation-checks.json"
 
