@@ -20,6 +20,7 @@ TOKEN = re.compile(r"[MLZmlz]|" + NUMBER)
 GUIDE_POINT = rf"({NUMBER}),({NUMBER})"
 GUIDE_PATH = re.compile(rf"M {GUIDE_POINT} L {GUIDE_POINT} L {GUIDE_POINT} L {GUIDE_POINT} Z", re.ASCII)
 GUIDE_NUMBER = re.compile(NUMBER, re.ASCII)
+DXF_INTEGER = re.compile(r"[+-]?[0-9]+")
 SVG = "{http://www.w3.org/2000/svg}"
 
 def _near(a,b):
@@ -347,13 +348,20 @@ def _dxf_pairs(path):
     text=Path(path).read_text(encoding='utf-8-sig')
     lines=text.splitlines()
     if len(lines)%2: raise ValueError('DXF has an odd number of group-code/value lines')
-    return [(int(lines[i].strip()),lines[i+1].strip()) for i in range(0,len(lines),2)]
+    pairs = []
+    for i in range(0, len(lines), 2):
+        tag = lines[i].strip()
+        if not DXF_INTEGER.fullmatch(tag):
+            raise ValueError('DXF group code must be an integer')
+        pairs.append((int(tag), lines[i+1].strip()))
+    return pairs
 
 def verify_dxf(path,expected_model):
     errors=[]; metrics={}
     try:
         expected=_expected(expected_model); pairs=_dxf_pairs(path)
         section=None; entities=[]; current=None; insunits=None
+        unit_declarations = []
         i=0
         while i<len(pairs):
             code,value=pairs[i]
@@ -364,14 +372,25 @@ def verify_dxf(path,expected_model):
                 if current is not None: entities.append(current); current=None
                 section=None; i+=1; continue
             if section=='HEADER' and code==9 and value=='$INSUNITS':
-                if i+1<len(pairs) and pairs[i+1][0]==70: insunits=int(pairs[i+1][1])
+                unit_declarations.append(pairs[i+1] if i+1<len(pairs) else None)
             if section=='ENTITIES':
                 if code==0:
                     if current is not None: entities.append(current)
                     current={'type':value,'pairs':[]}
                 elif current is not None: current['pairs'].append((code,value))
             i+=1
-        if insunits!=4: errors.append('DXF $INSUNITS is not explicitly millimeters (4)')
+        if len(unit_declarations) != 1:
+            errors.append('expected exactly one DXF HEADER $INSUNITS declaration')
+        else:
+            pair = unit_declarations[0]
+            if pair is None or pair[0] != 70:
+                errors.append('DXF $INSUNITS must use group code 70')
+            elif not DXF_INTEGER.fullmatch(pair[1]):
+                errors.append('DXF $INSUNITS value must be an integer')
+            else:
+                insunits = int(pair[1])
+                if insunits != 4:
+                    errors.append('DXF $INSUNITS is not explicitly millimeters (4)')
         actual=[]; panel_count=0; void_rows=[]; seam_ids=[]
         for entity in entities:
             if entity['type']!='LWPOLYLINE':

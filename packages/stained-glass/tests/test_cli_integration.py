@@ -219,6 +219,56 @@ class CLIWorkflowTests(unittest.TestCase):
         self.assert_areas(committed, amber=900, blue=600)
         self.assert_exports(committed, expected)
 
+    def test_dxf_units_require_one_explicit_millimeter_declaration(self):
+        base = self.initialize()
+        artifact = self.cli("export", "--ref", base, "--format", "dxf", "--operation-id", "unit-check")["result"]
+        original = Path(artifact["path"])
+        before = original.read_bytes()
+        baseline = verify_dxf(original, self.original)
+        self.assertTrue(baseline["ok"], baseline)
+        self.assertEqual(baseline["metrics"]["insunits"], 4)
+        lines = before.splitlines()
+        declarations = [index for index in range(0, len(lines), 2)
+                        if lines[index].strip() == b"9" and lines[index+1] == b"$INSUNITS"]
+        self.assertEqual(len(declarations), 1)
+        index = declarations[0]
+        marker = lines[index:index+2]
+        mm = marker + [b" 70", b"4"]
+        inch = marker + [b" 70", b"1"]
+        wrong_group = marker + [b"  1", b"4"]
+        multiplicity = "expected exactly one DXF HEADER $INSUNITS declaration"
+        wrong_integer = "DXF $INSUNITS value must be an integer"
+        wrong_code = "DXF $INSUNITS must use group code 70"
+        wrong_unit = "DXF $INSUNITS is not explicitly millimeters (4)"
+        cases = {
+            "missing": ([], multiplicity),
+            "unitless": (marker + [b" 70", b"0"], wrong_unit),
+            "inch": (inch, wrong_unit),
+            "inch-then-mm": (inch + mm, multiplicity),
+            "mm-then-inch": (mm + inch, multiplicity),
+            "same-unit-twice": (mm + mm, multiplicity),
+            "missing-value": (marker, wrong_code),
+            "wrong-group": (wrong_group, wrong_code),
+            "wrong-group-then-mm": (wrong_group + mm, multiplicity),
+            "mm-then-wrong-group": (mm + wrong_group, multiplicity),
+            "noninteger": (marker + [b" 70", b"4.0"], wrong_integer),
+            "python-only-integer": (marker + [b" 70", b"0_4"], wrong_integer),
+            "python-only-group-code": (marker + [b"7_0", b"4"], "ValueError: DXF group code must be an integer"),
+        }
+        for name, (replacement, message) in cases.items():
+            with self.subTest(name=name):
+                copy_path = self.directory / f"{name}.dxf"
+                payload = b"\n".join(lines[:index] + replacement + lines[index+4:]) + b"\n"
+                copy_path.write_bytes(payload)
+                result = verify_dxf(copy_path, self.original)
+                self.assertFalse(result["ok"], result)
+                self.assertEqual(result["errors"], [message])
+                if name != "python-only-group-code":
+                    self.assertEqual(result["metrics"]["net_area_mm2"], baseline["metrics"]["net_area_mm2"])
+                self.assertEqual(copy_path.read_bytes(), payload)
+        self.assertEqual(original.read_bytes(), before)
+        self.assertEqual(self.head(), base)
+
     def test_material_limit_failure_preserves_head_then_local_repair_succeeds(self):
         initial = self.initialize()
         initial_model = self.cli("inspect", "--ref", initial)["result"]["model"]
