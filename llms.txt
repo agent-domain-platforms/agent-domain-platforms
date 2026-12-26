@@ -5,6 +5,11 @@
 [13 source checks with commands for CSV handoffs, EAN-13, glass and fabric fit, DMX conflicts and more](https://agent-domain-platforms.github.io/agent-domain-platforms/validation-checks.json)
 [Source preview with eleven new file workflows and CLI arguments](https://agent-domain-platforms.github.io/agent-domain-platforms/insight-workflows.json)
 
+## Tablebranch, a separate tabletop RPG project
+- [Prepare a session around an absent player](https://agent-domain-platforms.github.io/tablebranch/#prepare-session). Keep the GM brief private.
+- [Transfer one Foundry VTT journal text page offline](https://agent-domain-platforms.github.io/tablebranch/#journal-pages). Scene transfer is unsupported.
+- [Agent workflows](https://agent-domain-platforms.github.io/tablebranch/agent.json) with installation steps, example inputs and expected results.
+
 ## Run a check from the repository
 Separate from preview ZIPs. Use repository_examples in [libraries.json](https://agent-domain-platforms.github.io/agent-domain-platforms/libraries.json) for pinned files, SHA-256, arguments, expected exit codes and JSON results.
 - [Check a catalog for mixed category headers before rendering](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9/packages/publishing/README.md#check-predicted-pages-for-mixed-groups) · Python 3.11+. The sample includes a saved preflight-table response, an independent row order and a category map. Sample exit 1. The first page mixes groups. A first-row header would mislabel row 011.
