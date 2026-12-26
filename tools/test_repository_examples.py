@@ -34,6 +34,32 @@ class RepositoryExampleTests(unittest.TestCase):
         for page in ["index.html", "ko/index.html", "llms.txt"]:
             self.assertIn(audit["guide_url"], (site.SITE / page).read_text(encoding="utf-8"))
 
+    def test_ocr_coverage_has_its_own_verified_inputs(self):
+        order = self.examples["archives"]
+        coverage = order["ocr_coverage"]
+        self.assertTrue(coverage["source_only"])
+        self.assertNotEqual(coverage["commit"], order["commit"])
+        self.assertNotIn("--ocr", order["argv"])
+        self.assertEqual(coverage["argv"], [
+            "python", "-I", "-S", "-B", "check-register-order.py",
+            "register-ocr-expected.csv", "register-ocr-intake.csv",
+            "--ocr", "register-order-ocr.csv",
+        ])
+        self.assertEqual([f["name"] for f in coverage["files"]],
+                         [a for a in coverage["argv"][4:] if a != "--ocr"])
+        for item in coverage["files"]:
+            self.assertRegex(item["sha256"], r"^[0-9a-f]{64}$")
+            self.assertTrue(item["url"].endswith(
+                f'/{coverage["commit"]}/packages/archives/examples/{item["name"]}'))
+        self.assertEqual(coverage["expected_exit"], 0)
+        checks = coverage["expected_by_pointer"]
+        self.assertIs(checks["/review_required"], True)
+        self.assertIs(checks["/order/differs"], False)
+        self.assertEqual(checks["/missing_page_ids"], [])
+        self.assertEqual(checks["/ocr/missing_page_ids"], ["p10"])
+        for page in ("index.html", "ko/index.html", "llms.txt", "source/archives/index.html"):
+            self.assertIn(coverage["guide_url"], (site.SITE / page).read_text(encoding="utf-8"))
+
     def test_expected_exit_does_not_clear_review(self):
         publishing = self.examples["publishing"]
         self.assertEqual(publishing["expected_exit"], 1)

@@ -1032,8 +1032,8 @@ def write_indexes(index, entries, integrations, preview_link, guides, validation
           f"Sample exit {row['expected_exit']}. {row['sample_result']}"
           for row in REPOSITORY_EXAMPLES.values()),
         *(f"- [{audit['task']}]({audit['guide_url']}) · {audit['sample_result']} "
-          f"See repository_examples.{domain}.archive_audit for setup and verification."
-          for domain, row in REPOSITORY_EXAMPLES.items() if (audit := row.get("archive_audit"))),
+          f"See repository_examples.{domain}.{key} for setup and verification."
+          for domain, row in REPOSITORY_EXAMPLES.items() for key, audit in repository_examples.extra_checks(row)),
         "",
         "## Investigate an unexpected result",
         *(f"- [{check['title']}]({item['url']}#related-check) · "

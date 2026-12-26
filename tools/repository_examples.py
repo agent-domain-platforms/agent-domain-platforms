@@ -177,7 +177,45 @@ def build(owner_repo):
                     "Exit 0 requires one verified copy per slot and no conflicts or exclusions.",
         "limit": "Local GEDCOM 7 and readable files only. No remote access, repair or deduplication.",
     }
+    # Keep the row-order fixture (where p10 is a foldout) on its original revision.
+    revision = "f67fcba106ec2390cf39857318ef895dcefa2e11"
+    folder = f"{revision}/packages/archives"
+    files = {
+        "check-register-order.py": "2428f72ff1a1c97fd494d55d3e50b85a4dcb4e0fabd5027b4dfa4d898c867c91",
+        "register-ocr-expected.csv": "79b3b8a505a0d1d1687155befe5d5938a37566f48a8688536e48677ed2ea47a2",
+        "register-ocr-intake.csv": "eeb5d06a5032bb91e27eb2365e721135b6df5eb76ce250db14e84ce83fbc2053",
+        "register-order-ocr.csv": "5130d06cffa769de1300555dc725fab71ded0d61a28b0c0d76f70c7e45919a03",
+    }
+    records["archives"]["ocr_coverage"] = {
+        "task": "Find missing OCR submissions after a blank page",
+        "source_only": True, "commit": revision,
+        "guide_url": f"https://github.com/{owner_repo}/blob/{folder}/README.md#check-required-ocr-submissions",
+        "requires": "Python 3.12+ and three UTF-8 CSVs for the register, scans and OCR submissions.",
+        "files": [{"name": name, "sha256": sha,
+                   "url": f"https://raw.githubusercontent.com/{owner_repo}/{folder}/examples/{name}"}
+                  for name, sha in files.items()],
+        "setup": "Save these four files in a new directory, verify each digest and run argv there without a shell.",
+        "argv": ["python", "-I", "-S", "-B", "check-register-order.py",
+                 "register-ocr-expected.csv", "register-ocr-intake.csv", "--ocr", "register-order-ocr.csv"],
+        "expected_exit": 0,
+        "expected_by_pointer": {
+            "/ok": True, "/review_required": True, "/order/differs": False, "/missing_page_ids": [],
+            "/ocr/required_page_ids": ["p1", "p10"], "/ocr/submitted_page_ids": ["p1"],
+            "/ocr/missing_page_ids": ["p10"],
+        },
+        "sample_result": "All three scans are present and in order. Page p10 has no OCR submission.",
+        "decision": "On exit 0, pause if review_required is true. Check missing_page_ids for missing scans "
+                    "and ocr.missing_page_ids for missing transcripts. On exit 2 correct the input and retry.",
+        "limit": "CSV rows only. Every ordinary page requires a submission in this check. Blanks and foldouts "
+                 "still require scans. Use the installed audit to verify image bindings.",
+    }
     return records
+
+
+def extra_checks(row):
+    for key in ("archive_audit", "ocr_coverage"):
+        if key in row:
+            yield key, row[key]
 
 
 def links(examples, *, korean=False):
@@ -196,12 +234,15 @@ def links(examples, *, korean=False):
         count = f"파일 {n}개" if korean else ("1 file" if n == 1 else f"{n} files")
         items.append(f'<li><a href="{escape(row["guide_url"])}">{escape(label)}</a> '
                      f'({count}) · {escape(result)}</li>')
-        if audit := row.get("archive_audit"):
-            title = "가계도 미디어와 별도 보관소 대조" if korean else audit["task"]
-            note = ("동일 사본, 누락, 원본을 확인할 수 없는 항목을 구분합니다."
-                    if korean else audit["sample_result"])
+        for key, audit in extra_checks(row):
+            title, note = audit["task"], audit["sample_result"]
+            if korean and key == "archive_audit":
+                title, note = "가계도 미디어와 별도 보관소 대조", "동일 사본, 누락, 원본을 확인할 수 없는 항목을 구분합니다."
+            elif korean:
+                title, note = "빈 쪽 뒤의 OCR 제출 누락 확인", "스캔은 세 쪽 모두 있지만 p10의 OCR 제출 기록이 없습니다."
+            count = len(audit["files"])
             items.append(f'<li><a href="{escape(audit["guide_url"])}">{escape(title)}</a> '
-                         f'({"파일 2개" if korean else "2 files"}) · {escape(note)}</li>')
+                         f'({f"파일 {count}개" if korean else f"{count} files"}) · {escape(note)}</li>')
     return "<ul>" + "".join(items) + "</ul>"
 
 
@@ -210,10 +251,10 @@ def related(domain, examples, index_url):
         return ""
     row = examples[domain]
     alternate = ""
-    if audit := row.get("archive_audit"):
-        alternate = (f'<p><a href="{escape(audit["guide_url"])}">{escape(audit["task"])}</a>. '
-                     f'{escape(audit["sample_result"])} See <code>repository_examples.{escape(domain)}.'
-                     'archive_audit</code> in the same index.</p>')
+    for key, audit in extra_checks(row):
+        alternate += (f'<p><a href="{escape(audit["guide_url"])}">{escape(audit["task"])}</a>. '
+                      f'{escape(audit["sample_result"])} See <code>repository_examples.{escape(domain)}.'
+                      f'{key}</code> in the same index.</p>')
     return (
         '<aside><h2>Separate repository example</h2>'
         f'<p><a href="{escape(row["guide_url"])}">{escape(row["task"])}</a>. '
