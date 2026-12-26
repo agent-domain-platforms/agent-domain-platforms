@@ -13,6 +13,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SkillDirectory(unittest.TestCase):
+    def test_campaign_tasks_are_reachable_without_changing_library_selection(self):
+        base = organization.TABLEBRANCH
+        for name in ("README.md", "site/index.html", "site/ko/index.html", "site/llms.txt"):
+            with self.subTest(name=name):
+                text = (ROOT / name).read_text(encoding="utf-8")
+                if name.endswith(".html"):
+                    links = re.findall(r'href="([^"]+)"', text)
+                else:
+                    links = re.findall(r"\]\((https://[^)]+)\)", text)
+                prefix = base + ("ko/" if name == "site/ko/index.html" else "")
+                for target in (prefix + "#prepare-session", prefix + "#journal-pages", base + "agent.json"):
+                    self.assertEqual(links.count(target), 1, target)
+        for name in ("catalog.json", "libraries.json", "workflows.json", "selection.json", "feed.json"):
+            self.assertNotIn("tablebranch", (ROOT / "site" / name).read_text(encoding="utf-8").lower())
+
     def test_campaign_guide_is_discoverable_outside_the_library_catalog(self):
         catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
         guides = organization.independent_guides(catalog["independent_releases"])

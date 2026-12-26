@@ -15,6 +15,7 @@ from xml.etree import ElementTree
 from markdown import Markdown
 from markdown.treeprocessors import Treeprocessor
 
+from build_organization_site import TABLEBRANCH
 import check_commands
 import check_skill
 import first_checks
@@ -726,6 +727,13 @@ def write_home(entries, extras, guides):
 <ul class="tasks">
 {items}
 </ul>
+<aside>
+<h2>Tabletop RPG session prep</h2>
+<p>Tablebranch is a separate project for game masters.
+<a href="{TABLEBRANCH}#prepare-session">Prepare around an absent player</a> or
+<a href="{TABLEBRANCH}#journal-pages">transfer one Foundry VTT journal text page offline</a>.
+Keep the GM brief private. <a href="{TABLEBRANCH}agent.json">Agent workflows and checks (JSON)</a></p>
+</aside>
 <h2>Run a check from the repository</h2>
 <p>These examples are separate from the preview ZIPs. Find the files, SHA-256 digests,
 arguments, expected exit codes and JSON results in <a href="libraries.json">libraries.json</a>
@@ -1025,6 +1033,11 @@ def write_indexes(index, entries, integrations, preview_link, guides, validation
         f"[13 source checks with commands for CSV handoffs, EAN-13, glass and fabric fit, DMX conflicts and more]({BASE}validation-checks.json)",
         f"[Source preview with eleven new file workflows and CLI arguments]({BASE}insight-workflows.json)",
         "",
+        "## Tablebranch, a separate tabletop RPG project",
+        f"- [Prepare a session around an absent player]({TABLEBRANCH}#prepare-session). Keep the GM brief private.",
+        f"- [Transfer one Foundry VTT journal text page offline]({TABLEBRANCH}#journal-pages). Scene transfer is unsupported.",
+        f"- [Agent workflows]({TABLEBRANCH}agent.json) with installation steps, example inputs and expected results.",
+        "",
         "## Run a check from the repository",
         f"Separate from preview ZIPs. Use repository_examples in [libraries.json]({BASE}libraries.json) "
         "for pinned files, SHA-256, arguments, expected exit codes and JSON results.",
@@ -1285,7 +1298,13 @@ def main():
     write("insight-workflows.json", json_text(preview) + "\n")
     write_home(entries, index["independent_releases"], guides)
     ko_title, ko_body = render_guide(Path("docs/start.ko.md"))
-    ko_body = ('<section><h2>저장소에서 골라 실행하는 예제</h2>'
+    ko_body = ('<aside><h2>TRPG 세션 준비</h2>'
+               '<p>Tablebranch는 게임 마스터를 위한 독립 프로젝트입니다. '
+               f'<a href="{TABLEBRANCH}ko/#prepare-session">참가자가 결석했을 때 진행 경로 확인하기</a>와 '
+               f'<a href="{TABLEBRANCH}ko/#journal-pages">Foundry VTT 저널의 텍스트 한 쪽을 오프라인으로 옮기기</a>를 지원합니다. '
+               'GM용 요약은 비공개로 유지하세요. '
+               f'<a href="{TABLEBRANCH}agent.json">에이전트용 실행 절차와 검증 기준(JSON)</a></p></aside>'
+               '<section><h2>저장소에서 골라 실행하는 예제</h2>'
                '<p>프리뷰 ZIP과 별도로 제공합니다. <a href="../libraries.json">전체 목록</a>의 '
                '<code>repository_examples</code>에서 파일 주소, SHA-256, 실행 인자, 예상 종료 코드와 '
                'JSON 결과를 확인하세요.</p>'

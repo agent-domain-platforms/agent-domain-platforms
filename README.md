@@ -16,6 +16,8 @@ Three tools ship separately. Each entry in the index has its own version, input 
 | [Genealogy media](packages/genealogy/) | GEDCOM 7 media links against a trusted inventory made before moving files | [v0.1.0a1](https://github.com/agent-domain-platforms/genealogy-media/releases/tag/v0.1.0a1) |
 | [Photo handoff](packages/photo/) | Changes between two selection CSVs, ambiguous matches and accompanying XMP files | [v0.1.0a1](https://github.com/agent-domain-platforms/photo-handoff/releases/tag/v0.1.0a1) |
 
+**Tabletop RPGs.** Tablebranch is a separate project for game masters. [Prepare a session around an absent player](https://agent-domain-platforms.github.io/tablebranch/#prepare-session) or [transfer one Foundry VTT journal text page offline](https://agent-domain-platforms.github.io/tablebranch/#journal-pages). Its [agent workflow index](https://agent-domain-platforms.github.io/tablebranch/agent.json) includes installation steps, example inputs and checks. Keep the GM brief private.
+
 [Find a workflow by task](https://agent-domain-platforms.github.io/agent-domain-platforms/workflows.json) · [Compare supported inputs and stop conditions](site/selection.json) · [Raw JSON](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/main/site/selection.json)
 
 [Check an installer digest or find a missing Skill](docs/discovery.md#check-a-skill-from-a-directory) · [Check which commands ship together](site/commands.json) · [Compare an installed CLI with its release](docs/discovery.md#check-commands-before-chaining-edits)
