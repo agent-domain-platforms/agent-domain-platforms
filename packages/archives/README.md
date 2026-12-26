@@ -69,6 +69,37 @@ again with the same inputs. It checks CSV data only and opens no image or OCR
 files. This example runs from source. The installed CLI and earlier preview
 archives have their own command sets.
 
+### Check required OCR submissions
+
+When your handoff requires an OCR row for every ordinary `page`, run this
+source-only check from `examples/`:
+
+```sh
+python -I -S -B check-register-order.py register-ocr-expected.csv register-ocr-intake.csv --ocr register-order-ocr.csv
+```
+
+All three scans are present in register order. The OCR CSV lists only p1.
+The comparison exits 0 with `order.differs: false`, `missing_page_ids: []`,
+`ocr.missing_page_ids: ["p10"]` and `review_required: true`. The earlier
+row-order example uses a foldout for p10, so its OCR is optional.
+The register determines the required pages, even if a scan is missing or
+misclassified. Every blank still needs a scan. A missing blank scan appears in
+the top-level `missing_page_ids`.
+
+Under `ocr`, compare `required_page_ids` with `submitted_page_ids` in register
+order. Blank and foldout submissions appear in `optional_submitted_page_ids`.
+Missing required rows, unregistered IDs (in submission order), or repeated
+filenames set `review_required` alongside the existing scan and order findings.
+An OCR CSV with just the header reports all required pages missing. A missing
+file, duplicate page ID, invalid lowercase SHA-256 or invalid text filename
+returns exit 2. Correct the CSV copy and retry.
+
+Omit `--ocr` to skip the submission check. The synthetic digest illustrates
+the format. The example reads only CSVs and cannot determine recognition
+quality or create text. Use the full batch CLI to check image bytes and
+`current` or `stale` OCR bindings. An empty rework list alone cannot establish
+complete submission.
+
 ## Compose a repair
 
 Run `python examples/make_fixture.py case` to create a new local example case.
