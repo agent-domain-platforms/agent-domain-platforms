@@ -733,7 +733,68 @@
           "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/3d5dd6c5c16d3e883f6d5f5921ef59da1d2e05e9/packages/archives/examples/register-order-intake.csv"
         }
       ],
-      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
+      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions.",
+      "ocr_coverage": {
+        "task": "Find missing OCR submissions after a blank page",
+        "source_only": true,
+        "commit": "f67fcba106ec2390cf39857318ef895dcefa2e11",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/f67fcba106ec2390cf39857318ef895dcefa2e11/packages/archives/README.md#check-required-ocr-submissions",
+        "requires": "Python 3.12+ and three UTF-8 CSVs for the register, scans and OCR submissions.",
+        "files": [
+          {
+            "name": "check-register-order.py",
+            "sha256": "2428f72ff1a1c97fd494d55d3e50b85a4dcb4e0fabd5027b4dfa4d898c867c91",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/f67fcba106ec2390cf39857318ef895dcefa2e11/packages/archives/examples/check-register-order.py"
+          },
+          {
+            "name": "register-ocr-expected.csv",
+            "sha256": "79b3b8a505a0d1d1687155befe5d5938a37566f48a8688536e48677ed2ea47a2",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/f67fcba106ec2390cf39857318ef895dcefa2e11/packages/archives/examples/register-ocr-expected.csv"
+          },
+          {
+            "name": "register-ocr-intake.csv",
+            "sha256": "eeb5d06a5032bb91e27eb2365e721135b6df5eb76ce250db14e84ce83fbc2053",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/f67fcba106ec2390cf39857318ef895dcefa2e11/packages/archives/examples/register-ocr-intake.csv"
+          },
+          {
+            "name": "register-order-ocr.csv",
+            "sha256": "5130d06cffa769de1300555dc725fab71ded0d61a28b0c0d76f70c7e45919a03",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/f67fcba106ec2390cf39857318ef895dcefa2e11/packages/archives/examples/register-order-ocr.csv"
+          }
+        ],
+        "setup": "Save these four files in a new directory, verify each digest and run argv there without a shell.",
+        "argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "check-register-order.py",
+          "register-ocr-expected.csv",
+          "register-ocr-intake.csv",
+          "--ocr",
+          "register-order-ocr.csv"
+        ],
+        "expected_exit": 0,
+        "expected_by_pointer": {
+          "/ok": true,
+          "/review_required": true,
+          "/order/differs": false,
+          "/missing_page_ids": [],
+          "/ocr/required_page_ids": [
+            "p1",
+            "p10"
+          ],
+          "/ocr/submitted_page_ids": [
+            "p1"
+          ],
+          "/ocr/missing_page_ids": [
+            "p10"
+          ]
+        },
+        "sample_result": "All three scans are present and in order. Page p10 has no OCR submission.",
+        "decision": "On exit 0, pause if review_required is true. Check missing_page_ids for missing scans and ocr.missing_page_ids for missing transcripts. On exit 2 correct the input and retry.",
+        "limit": "CSV rows only. Every ordinary page requires a submission in this check. Blanks and foldouts still require scans. Use the installed audit to verify image bindings."
+      }
     },
     "quilting": {
       "expected_exit": 0,
