@@ -77,6 +77,13 @@
       "type": "skill-md",
       "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/verify-photo-handoff/SKILL.md",
       "digest": "sha256:1fc6027fe4c66abbb6e711a9ee4e8f4fcedd77b0452039993e9d58b21d6fe34a"
+    },
+    {
+      "name": "trpg-session-prep",
+      "description": "Prepare for an absent tabletop RPG player without changing the other party, rehearse a branch, compare delivery and correction records from a CSV, or transfer one Foundry journal text page offline.",
+      "type": "skill-md",
+      "url": "https://agent-domain-platforms.github.io/.well-known/agent-skills/trpg-session-prep/SKILL.md",
+      "digest": "sha256:c1ebe998efbd27b2a025c1ffda2dd659832cf13e8e051f00e878a509c0e76329"
     }
   ]
 }

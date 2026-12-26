@@ -58,7 +58,9 @@ Deploy the contents of `organization-site/` as the organization Pages repository
 
 ## Listing skills from the organization domain
 
-The [organization index](https://agent-domain-platforms.github.io/.well-known/agent-skills/index.json) follows the single-file format in the [Agent Skills Discovery draft](https://github.com/cloudflare/agent-skills-discovery-rfc). It lists the eight optional guides with HTTPS locations and SHA-256 digests. The [root reading list](https://agent-domain-platforms.github.io/llms.txt) links to input limits, version checks and example results.
+The [organization index](https://agent-domain-platforms.github.io/.well-known/agent-skills/index.json) follows the single-file format in the [Agent Skills Discovery draft](https://github.com/cloudflare/agent-skills-discovery-rfc). It lists eight bundle guides, three guides for independent file libraries and one guide for the standalone Tablebranch project. Each entry includes an HTTPS location and SHA-256 digest. The [root reading list](https://agent-domain-platforms.github.io/llms.txt) links to input limits, version checks and example results.
+
+The [Tablebranch guide](../skills/trpg-session-prep/SKILL.md) includes its MIT license. To refresh it, compare the [pinned original](https://github.com/agent-domain-platforms/tablebranch/blob/5992a787c357f56175a33dc736e752efeca636f2/skills/trpg-session-prep/SKILL.md) with the release and the project's [workflow index](https://agent-domain-platforms.github.io/tablebranch/agent.json). Update the guide, its source links and `CAMPAIGN_DIGEST` together. The eleven library profiles and their release history stay separate.
 
 With the [skills CLI](https://github.com/vercel-labs/skills) available, list the guides from the organization domain without installing them.
 

@@ -151,6 +151,7 @@ class FirstChecks(unittest.TestCase):
                 self.assertEqual(served.pop(name), "sha256:" + item["guide_digest"])
                 self.assertIn(item["wheel"]["sha256"].encode(), source)
                 self.assertIn(item["released_capability_url"].encode(), source)
+        self.assertEqual(served.pop("trpg-session-prep"), "sha256:" + organization.CAMPAIGN_DIGEST)
         self.assertFalse(served)
 
     def test_skill_checker_reports_only_reference_data(self):

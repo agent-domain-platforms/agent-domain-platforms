@@ -15,8 +15,9 @@
 - [Prepare a session for an absent player](https://agent-domain-platforms.github.io/tablebranch/#prepare-session)
 - [Rehearse a branch without recording it](https://agent-domain-platforms.github.io/tablebranch/#rehearse-branch)
 - [Exchange Foundry v13 journal text and compare a delivery CSV](https://agent-domain-platforms.github.io/tablebranch/#exchange-data)
+- [Transfer one journal page after GM review](https://agent-domain-platforms.github.io/tablebranch/#journal-pages)
 
-[Agent workflows (JSON)](https://agent-domain-platforms.github.io/tablebranch/agent.json) · [한국어](https://agent-domain-platforms.github.io/tablebranch/ko/) · [日本語](https://agent-domain-platforms.github.io/tablebranch/ja/)
+[Session prep skill (MIT)](https://agent-domain-platforms.github.io/.well-known/agent-skills/trpg-session-prep/SKILL.md) · [Agent workflows (JSON)](https://agent-domain-platforms.github.io/tablebranch/agent.json) · [한국어](https://agent-domain-platforms.github.io/tablebranch/ko/) · [日本語](https://agent-domain-platforms.github.io/tablebranch/ja/)
 
 ## Independent releases
 

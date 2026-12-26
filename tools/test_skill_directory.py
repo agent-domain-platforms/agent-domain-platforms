@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import unittest
+from unittest.mock import patch
 
 import build_organization_site as organization
 
@@ -12,20 +13,40 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SkillDirectory(unittest.TestCase):
-    def test_campaign_routes_stay_separate_from_installable_skills(self):
+    def test_campaign_guide_is_discoverable_outside_the_library_catalog(self):
         catalog = json.loads((ROOT / "site/catalog.json").read_bytes())
         guides = organization.independent_guides(catalog["independent_releases"])
         profile = organization.profile({t["domain"]: t for t in catalog["tasks"]}, guides)
         files = organization.build_files()
         base = b"https://agent-domain-platforms.github.io/tablebranch/"
         for page in (profile, files["index.html"], files["llms.txt"]):
-            for target in (b"#prepare-session", b"#rehearse-branch", b"#exchange-data",
+            for target in (b"#prepare-session", b"#rehearse-branch", b"#exchange-data", b"#journal-pages",
                            b"agent.json", b"ko/", b"ja/"):
                 self.assertEqual(page.count(base + target), 1, target)
         self.assertEqual(files["robots.txt"].splitlines().count(b"Sitemap: " + base + b"sitemap.xml"), 1)
-        index = files[".well-known/agent-skills/index.json"]
-        self.assertNotIn(b"tablebranch", index.lower())
-        self.assertEqual(len(json.loads(index)["skills"]), 11)
+        index = json.loads(files[".well-known/agent-skills/index.json"])["skills"]
+        library_names = [row["optional_agent_skill"]["name"] for row in catalog["tasks"] + guides]
+        self.assertEqual(len(library_names), 11)
+        name = "trpg-session-prep"
+        self.assertNotIn(name, library_names)
+        self.assertEqual([row["name"] for row in index], library_names + [name])
+        path = f"{organization.DISCOVERY}/{name}/SKILL.md"
+        guide = files[path]
+        self.assertEqual(guide, (ROOT / "skills" / name / "SKILL.md").read_bytes().replace(b"\r\n", b"\n"))
+        self.assertIn(b"\nlicense: MIT\n", guide)
+        self.assertIn(b"Copyright (c) 2026 Tablebranch contributors", guide)
+        self.assertIn(b"/tablebranch/releases/download/v0.2.0a1/", guide)
+        self.assertIn(b"journal-import.json", guide)
+        self.assertEqual(index[-1]["url"], organization.ROOT + path)
+        self.assertEqual(index[-1]["digest"], "sha256:" + hashlib.sha256(guide).hexdigest())
+        self.assertEqual(index[-1]["type"], "skill-md")
+        for page in (profile, files["index.html"], files["llms.txt"]):
+            self.assertEqual(page.count(index[-1]["url"].encode()), 1)
+
+    def test_campaign_guide_rejects_unreviewed_edits(self):
+        with patch.object(organization, "CAMPAIGN_DIGEST", "0" * 64):
+            with self.assertRaisesRegex(ValueError, "campaign guide"):
+                organization.build_files()
 
     def test_each_selection_has_one_matching_skill_and_task(self):
         index = (ROOT / "skills/README.md").read_text(encoding="utf-8")
@@ -49,7 +70,7 @@ class SkillDirectory(unittest.TestCase):
 
     def test_independent_skill_links_match_their_release_repositories(self):
         index = (ROOT / "skills/README.md").read_text(encoding="utf-8")
-        independent, _ = index.split("## Alpha 10\n")
+        independent = index.split("## Independent releases\n")[1].split("## Alpha 10\n")[0]
         rows = [line for line in independent.splitlines() if "/SKILL.md)" in line]
         releases = json.loads((ROOT / "site/catalog.json").read_bytes())["independent_releases"]
         self.assertEqual(len(rows), len(releases))
@@ -68,7 +89,7 @@ class SkillDirectory(unittest.TestCase):
         tasks = catalog["tasks"]
         index = json.loads(files[organization.DISCOVERY + "/index.json"])["skills"]
         names = {s["name"]: s for s in index}
-        self.assertEqual(len(index), len(tasks) + len(extra))
+        self.assertEqual(len(index), len(tasks) + len(extra) + 1)
         self.assertEqual(len(index), len(names))
         profile = organization.profile({t["domain"]: t for t in tasks}, extra)
         for item in tasks + extra:

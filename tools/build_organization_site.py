@@ -17,12 +17,17 @@ ROOT = f"https://{ORG}.github.io/"
 SOURCE = f"https://github.com/{ORG}/"
 PORTAL = f"{ROOT}{ORG}/"
 TABLEBRANCH = f"{ROOT}tablebranch/"
+# The campaign guide has an independent MIT release. It is never a catalog task.
+CAMPAIGN_SKILL = "trpg-session-prep"
+CAMPAIGN_DIGEST = "c1ebe998efbd27b2a025c1ffda2dd659832cf13e8e051f00e878a509c0e76329"
 CAMPAIGN_TASKS = (
     ("prepare-session", "Prepare a session for an absent player"),
     ("rehearse-branch", "Rehearse a branch without recording it"),
     ("exchange-data", "Exchange Foundry v13 journal text and compare a delivery CSV"),
+    ("journal-pages", "Transfer one journal page after GM review"),
 )
 DISCOVERY = ".well-known/agent-skills"
+CAMPAIGN_GUIDE = f"{ROOT}{DISCOVERY}/{CAMPAIGN_SKILL}/SKILL.md"
 SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
 DOMAINS = (
     ("publishing", "publishing-pdf", "PDF catalogs", "Reflow product rows or check two A4 product cards in Typst."),
@@ -81,10 +86,14 @@ def skill_files(tasks):
             raise ValueError(f"Expected a single-file skill for {name}")
         content = path.read_bytes().replace(b"\r\n", b"\n")
         # This repository uses unquoted single-line metadata for each field.
-        header = re.match(r"---\nname: ([^\n]+)\ndescription: ([^\n]+)\nlicense: Apache-2.0\n---\n",
+        header = re.match(r"---\nname: ([^\n]+)\ndescription: ([^\n]+)\nlicense: ([^\n]+)\n---\n",
                           content.decode("utf-8"))
-        if not header or header[1] != name or not 1 <= len(header[2].strip()) <= 1024:
+        license_id = "MIT" if name == CAMPAIGN_SKILL else "Apache-2.0"
+        if (not header or header[1] != name or header[3] != license_id
+                or not 1 <= len(header[2].strip()) <= 1024):
             raise ValueError(f"Unexpected skill header for {name}")
+        if name == CAMPAIGN_SKILL and hashlib.sha256(content).hexdigest() != CAMPAIGN_DIGEST:
+            raise ValueError("Review the campaign guide against its pinned Tablebranch source")
         if "guide_digest" in item:
             wheel = item["wheel"]
             bindings = (wheel["url"], wheel["sha256"], item["checksums_url"],
@@ -122,13 +131,14 @@ def package_source(item, domain, repo):
 
 
 def campaign_lines():
-    """Keep the standalone campaign project separate from the library skill index."""
+    """Link the standalone project's guide outside the library release tables."""
     return [
         "## Tablebranch for tabletop RPG campaigns", "",
         f"[Tablebranch]({TABLEBRANCH}) is a separate local tool for game masters and agents. "
         "Keep campaign records private and check player-specific exports before sharing.", "",
         *(f"- [{label}]({TABLEBRANCH}#{anchor})" for anchor, label in CAMPAIGN_TASKS),
-        "", f"[Agent workflows (JSON)]({TABLEBRANCH}agent.json) · "
+        "", f"[Session prep skill (MIT)]({CAMPAIGN_GUIDE}) · "
+        f"[Agent workflows (JSON)]({TABLEBRANCH}agent.json) · "
         f"[한국어]({TABLEBRANCH}ko/) · [日本語]({TABLEBRANCH}ja/)", "",
     ]
 
@@ -150,7 +160,7 @@ def profile(tasks, independent):
         "compare your input with the supported profile, then choose the CLI or its optional agent guide.",
         "",
         f"[Task guides]({PORTAL}) · [한국어 실행 가이드]({PORTAL}ko/) · "
-        f"[Task catalog]({PORTAL}catalog.json) · [Eleven agent skills]({ROOT}{DISCOVERY}/index.json)",
+        f"[Task catalog]({PORTAL}catalog.json) · [Agent skills]({ROOT}{DISCOVERY}/index.json)",
         "",
         "## What can I check?",
         "",
@@ -214,7 +224,8 @@ def build_files():
     domains = {t["domain"]: t for t in tasks}
     if len(tasks) != len(DOMAINS) or set(domains) != {row[0] for row in DOMAINS}:
         raise ValueError("The task portal and organization domain list must agree")
-    guides = skill_files(tasks + independent)
+    campaign = {"optional_agent_skill": {"name": CAMPAIGN_SKILL}}
+    guides = skill_files([*tasks, *independent, campaign])
     index_url = f"{ROOT}{DISCOVERY}/index.json"
     lines = [
         "# Agent Domain Platforms", "",
@@ -287,7 +298,7 @@ def build_files():
     <ul>
 {campaign_links}
     </ul>
-    <p><a href="{TABLEBRANCH}agent.json">Agent workflows (JSON)</a> · <a hreflang="ko" lang="ko" href="{TABLEBRANCH}ko/">한국어</a> · <a hreflang="ja" lang="ja" href="{TABLEBRANCH}ja/">日本語</a></p>
+    <p><a href="{CAMPAIGN_GUIDE}">Session prep skill (MIT)</a> · <a href="{TABLEBRANCH}agent.json">Agent workflows (JSON)</a> · <a hreflang="ko" lang="ko" href="{TABLEBRANCH}ko/">한국어</a> · <a hreflang="ja" lang="ja" href="{TABLEBRANCH}ja/">日本語</a></p>
   </section>
   <h2>File libraries</h2>
   <ul>

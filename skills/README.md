@@ -2,6 +2,12 @@
 
 Choose the input you have before installing a tool. Each Skill describes one CLI and identifies the release it supports.
 
+## Tabletop RPG campaigns
+
+Use the [Tablebranch session guide](trpg-session-prep/SKILL.md) to plan for an absent player, rehearse a branch, check delivery records or move one Foundry journal text page after GM approval. Keep the campaign database and working files private. The guide covers offline text exchange only.
+
+This [MIT-licensed guide](https://github.com/agent-domain-platforms/tablebranch/blob/5992a787c357f56175a33dc736e752efeca636f2/skills/trpg-session-prep/SKILL.md) targets [Tablebranch v0.2.0a1](https://github.com/agent-domain-platforms/tablebranch/releases/tag/v0.2.0a1). The independent project maintains its own [commands and sample inputs](https://agent-domain-platforms.github.io/tablebranch/agent.json).
+
 ## Independent releases
 
 These three guides use the individual repositories’ `v0.1.0a1` wheels. Check the wheel digest and installed commands in each guide. The [source preview](../site/insight-workflows.json) has additional commands that require a separate installation.
