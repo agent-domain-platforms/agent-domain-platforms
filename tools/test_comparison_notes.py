@@ -131,6 +131,15 @@ class ComparisonTests(unittest.TestCase):
             with self.subTest(idx=idx), self.assertRaises(ValueError):
                 notes.slot_ranges(doc)
 
+    def test_sandy_scale_explains_the_css_and_marker_limits(self):
+        explanation = notes.scale(sample("garment-scale"))
+        guide = (SITE / "tasks/garment/scale/index.html").read_text(encoding="utf-8")
+        for text in (explanation, guide):
+            for word in ("scalebox metric", "scale(0.5)", "CSS", "<code>pass</code>"):
+                self.assertIn(word, text)
+        self.assertIn("metric_box_missing", explanation)
+        self.assertIn("result.reference.matches_export", explanation)
+
     def test_unsupported_transform_cannot_acquire_an_inferred_size(self):
         doc = sample("garment-scale")
         doc["cases"][-1]["measured_mm"] = [50, 25]

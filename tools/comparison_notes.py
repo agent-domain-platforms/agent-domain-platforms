@@ -197,9 +197,14 @@ def scale(doc):
         + '<p>Divide each path span by its units per millimetre. Both edits give 50 × 25 mm. '
         'Compare <code>result.units_per_mm</code> with <code>result.metric_box_user_units</code> '
         'to see which quantity changed. The final dimensions alone cannot identify the edit.</p>'
-        '<p>Read <code>result.status</code> even when <code>ok</code> is true. For '
-        '<code>indeterminate</code>, stop and inspect the transform or style. '
-        'This check does not measure projector or printer output.</p>'
+        '<p>Read <code>result.status</code> even when <code>ok</code> is true. '
+        'The check needs a Sandy path marked <code>scalebox metric</code>. '
+        'Replacing that path with a rectangle of the same size returned '
+        '<code>indeterminate</code> with <code>metric_box_missing</code>. Stop and inspect the SVG.</p>'
+        '<p>A separate CSS rule applying <code>scale(0.5)</code> to the path left the stored '
+        'geometry at 100 × 50 mm and returned <code>pass</code>. When a saved export is available, '
+        'check <code>result.reference.matches_export</code> to detect changed bytes. '
+        'Inspect the rendered SVG separately before printing or projecting it.</p>'
     )
 
 

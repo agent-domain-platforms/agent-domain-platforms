@@ -78,6 +78,10 @@ def scale_diagram(data):
 <div class="scale"><div><div class="box"></div>100 × 50 mm</div>
 <div><div class="box half"></div>50 × 25 mm</div></div>
 <p>The second viewBox spans twice as many units in each direction. The boxes show the ratio only. Measure the projected reference on the cutting surface.</p>
+<p>Use this check for a FreeSewing Sandy SVG with a <code>scalebox metric</code> path.
+If the path measures 100 × 50 mm but looks half size, inspect the stylesheet in an SVG editor.
+A separate CSS rule can apply <code>scale(0.5)</code> while the geometry check still returns
+<code>pass</code>. A generic rectangle cannot substitute for the marked path.</p>
 </figure>"""
 
 
