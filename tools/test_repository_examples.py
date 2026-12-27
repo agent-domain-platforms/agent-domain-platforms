@@ -34,6 +34,25 @@ class RepositoryExampleTests(unittest.TestCase):
         for page in ["index.html", "ko/index.html", "llms.txt"]:
             self.assertIn(audit["guide_url"], (site.SITE / page).read_text(encoding="utf-8"))
 
+    def test_remote_links_compare_two_distinct_baselines_before_import(self):
+        row = self.examples["genealogy"]["remote_references"]
+        self.assertTrue(row["source_only"])
+        script, = row["files"]
+        self.assertTrue(script["url"].endswith(
+            f'/{row["commit"]}/packages/genealogy/examples/{script["name"]}'))
+        self.assertRegex(script["sha256"], r"^[0-9a-f]{64}$")
+        first, second = row["setup_steps"]
+        self.assertNotEqual(first["stdout_file"], second["stdout_file"])
+        self.assertEqual(row["argv"][-4:], [script["name"], first["stdout_file"],
+                                            second["stdout_file"], "received.ged"])
+        before, after = (row["sample_inputs"][s["argv"][3]] for s in row["setup_steps"])
+        self.assertNotEqual(before, after)
+        self.assertEqual(before.replace("?page=1", "?page=2"), after)
+        self.assertEqual(row["expected_exit"], 1)
+        self.assertEqual(row["expected_by_pointer"]["/counts/changed"], 1)
+        for page in ("index.html", "ko/index.html", "llms.txt", "source/genealogy/index.html"):
+            self.assertIn(row["guide_url"], (site.SITE / page).read_text(encoding="utf-8"))
+
     def test_ocr_coverage_has_its_own_verified_inputs(self):
         order = self.examples["archives"]
         coverage = order["ocr_coverage"]

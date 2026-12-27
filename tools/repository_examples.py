@@ -177,6 +177,35 @@ def build(owner_repo):
                     "Exit 0 requires one verified copy per slot and no conflicts or exclusions.",
         "limit": "Local GEDCOM 7 and readable files only. No remote access, repair or deduplication.",
     }
+    revision = "e6b2389d30fa9761f53ca3247edb9aa312d3e9d2"
+    folder = f"{revision}/packages/genealogy"
+    script = "compare_remote_references.py"
+    ged = ("0 HEAD\n1 GEDC\n2 VERS 7.0\n0 @I1@ INDI\n1 OBJE @M1@\n0 @M1@ OBJE\n"
+           "1 FILE https://example.invalid/photo?page={page}\n2 FORM image/png\n0 TRLR\n")
+    records["genealogy"]["remote_references"] = {
+        "task": "Check whether a GEDCOM media URL changed before import",
+        "source_only": True, "commit": revision,
+        "guide_url": f"https://github.com/{owner_repo}/blob/{folder}/README.md#compare-remote-references-before-import",
+        "requires": "Python 3.12+ with agent-domain-genealogy 0.1.0a1 installed.",
+        "files": [{"name": script, "sha256": "aac7f0e70ab36cbd3317ce6a8796d631bf37d8eec279cb56c0c8c8d4c5f87126",
+                   "url": f"https://raw.githubusercontent.com/{owner_repo}/{folder}/examples/{script}"}],
+        "bindings": records["genealogy"]["archive_audit"]["bindings"].copy(),
+        "setup": "Verify the script hash in a fresh private directory. Write sample_inputs there as UTF-8. "
+                 "Resolve bindings. Run each setup step without a shell, save stdout to its named file "
+                 "and stop on any nonzero exit. Then run argv in that directory.",
+        "sample_inputs": {"before.ged": ged.format(page=1), "received.ged": ged.format(page=2)},
+        "setup_steps": [
+            {"argv": ["{cli_path}", "baseline", "--ged", f"{name}.ged", "--media-root", "."],
+             "stdout_file": f"{name}.json"} for name in ("before", "received")
+        ],
+        "argv": ["{python_path}", "-I", "-B", script, "before.json", "received.json", "received.ged"],
+        "expected_exit": 1,
+        "expected_by_pointer": {"/status": "review_required", "/counts/changed": 1},
+        "sample_result": "A changed page number in one link requires review before import.",
+        "decision": "Exit 0 confirms matching remote text only. On exit 1 review the slots or check for "
+                    "absent remote references. On exit 2 stop and check the input pair.",
+        "limit": "Keep both baselines private. No remote fetch, local media verification or repair.",
+    }
     # Keep the row-order fixture (where p10 is a foldout) on its original revision.
     revision = "f67fcba106ec2390cf39857318ef895dcefa2e11"
     folder = f"{revision}/packages/archives"
@@ -213,7 +242,7 @@ def build(owner_repo):
 
 
 def extra_checks(row):
-    for key in ("archive_audit", "ocr_coverage"):
+    for key in ("archive_audit", "remote_references", "ocr_coverage"):
         if key in row:
             yield key, row[key]
 
@@ -238,11 +267,14 @@ def links(examples, *, korean=False):
             title, note = audit["task"], audit["sample_result"]
             if korean and key == "archive_audit":
                 title, note = "가계도 미디어와 별도 보관소 대조", "동일 사본, 누락, 원본을 확인할 수 없는 항목을 구분합니다."
+            elif korean and key == "remote_references":
+                title, note = "가계도 이관 전 미디어 URL 대조", "링크 하나에서 쪽 번호가 바뀌어 가져오기 전에 검토해야 합니다."
             elif korean:
                 title, note = "빈 쪽 뒤의 OCR 제출 누락 확인", "스캔은 세 쪽 모두 있지만 p10의 OCR 제출 기록이 없습니다."
             count = len(audit["files"])
+            size = f"파일 {count}개" if korean else ("1 file" if count == 1 else f"{count} files")
             items.append(f'<li><a href="{escape(audit["guide_url"])}">{escape(title)}</a> '
-                         f'({f"파일 {count}개" if korean else f"{count} files"}) · {escape(note)}</li>')
+                         f'({size}) · {escape(note)}</li>')
     return "<ul>" + "".join(items) + "</ul>"
 
 
