@@ -77,6 +77,41 @@ inputs as unattempted. The supplied trees and media are read-only during capture
 This workflow prepares independent media evidence. GEDCOM merging, duplicate
 person identification, and validation of a merged tree are outside its scope.
 
+## Compare remote references before import
+
+A verified export can preserve a URL that changed before import. To detect
+that change, use a trusted baseline captured by the custodian before the move.
+Capture a second baseline from the received tree immediately before import.
+Keep both documents private because they contain verbatim paths and queries.
+Run this source example with the Python environment containing the package.
+It reuses the `v0.1.0a1` parser and baseline validator.
+
+```sh
+adp-genealogy baseline --ged received/family.ged --media-root received > received.json
+python examples/compare_remote_references.py trusted.json received.json received/family.ged
+```
+
+Use UTF-8 JSON redirection and trusted local inputs. The example checks both
+baseline IDs, the non-media structure, slot keys and attachment contexts
+against the received GEDCOM. It also checks the received document digest
+and each received payload. A baseline ID alone cannot establish its provenance.
+
+Read the exit code and JSON together. Each `slots` entry identifies a one-based
+media slot and GEDCOM line number. Only positions, statuses and counts are
+printed. The example reads local inputs without fetching media or editing files.
+
+- **0** — `remote_text_matches`. All supported remote `FILE` and `TRAN`
+  payloads match exactly. Local-only moves do not affect this result.
+- **1** — Review `changed`, `remote_to_local`, `local_to_remote` or
+  `unsupported_path` slots before continuing. `no_remote_slots` means
+  there was no remote text to compare.
+- **2** — Invalid arguments, unreadable evidence or incomparable inputs.
+  Stop and check the snapshots before pairing any slots.
+
+An exact text match says nothing about remote availability, remote bytes,
+local file completeness or how another application handles the reference.
+Use a separate local inventory check for missing media.
+
 ## Restore known links after a move
 
 Run this from the package directory. The example generator creates a new directory
