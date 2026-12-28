@@ -60,6 +60,40 @@ image or identify a screenshot without a filename. The command only reads
 directory entries and CSVs. RAW decoding, media hashing and file copying
 are outside this command.
 
+## Review a renamed JPEG list using the export log
+
+From the source checkout in `packages/photo`, run this standalone Python
+3.12+ example when a gallery renamed the proof JPEGs. Supply the original
+export log with an explicit exported filename for each correspondence.
+The example reads two regular local UTF-8 CSVs with exact headers:
+
+| File | Header |
+| --- | --- |
+| Client list | `session_id,filename` |
+| Export log | `session_id,filename,selection_id,asset_id,jpeg,raw` |
+
+For example, `A,Portrait-07.jpg` can refer to the log row
+`A,Portrait-07.jpg,proof7,asset42,A/proofs/DSC_0042.jpg,A/raw/DSC_0042.nef`.
+Keep camera sessions separate. Match the exported JPEG basename including
+its extension, ignoring ASCII case, within the exact session. Use the portable
+identifiers and source-relative media paths described below.
+
+```sh
+python -I -S -B examples/review-renamed-exports.py --demo
+python -I -S -B examples/review-renamed-exports.py --selections names.csv --ledger ledger.csv
+```
+
+The demo exits 1 with two unique rows, one ambiguous row and one without
+evidence. Inspect `rows[].candidates`. Any ambiguous, absent or repeated asset
+claim blocks the whole list (`review_mapping: null`, exit 1). Malformed or
+contradictory evidence exits 2. On exit 0, review the proposed
+`review_mapping` rows against the actual photos before using the mapping
+header below. Use the log's selection IDs for the selection CSVs.
+
+This read-only example checks log entries only. It never opens referenced
+media or infers missing links from a similar name. It cannot establish file
+existence, visual identity, metadata, or the accuracy of the supplied log.
+
 ## Inputs
 
 Supply four UTF-8 CSV files (an initial BOM is accepted), using the exact

@@ -149,6 +149,12 @@ The example grows a 60 × 72 inch top to 76 × 89 inches. In the same fixed orie
 
 A smaller target, an odd increase in ticks, or missing or ambiguous measurements require review and exit with code 2. This source example needs no installed package or store. It checks only finished dimensions and leaves the input untouched. The quilt CLI's grid resize changes a structured grid. Use this example to keep an existing rectangular top in place. It gives no cut dimensions, seam allowances, fabric purchase quantities, or construction approval.
 
+## Check a directional scrap against one measured QST template
+
+From the package directory in a checkout containing this standalone example, run `python -I -S -B examples/check-qst-template.py --demo`. Save the returned `input` object as `measurements.json` and run `python -I -S -B examples/check-qst-template.py measurements.json` with your measurements.
+
+The synthetic Ohio Star has a 9-inch finished block and three equal cells per axis (72 and 24 eighth-inch ticks). Measure the paper template's enclosing rectangle with seams and extra margins already included. Measure the usable scrap in the same fixed print direction. The demo uses a 32 × 28 tick template. A 28 × 32 tick scrap gives `quarter_turn_only: true` and exits 2 for review. A fit in the original orientation gives `dimensional_candidate` only. This check does not draft triangles, derive seam allowances, match motifs, or guarantee cutting or sewing results.
+
 ## Review cuts from a text PDF
 
 ```sh
