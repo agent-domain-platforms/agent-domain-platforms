@@ -281,7 +281,40 @@
           "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c7c7d4186ce2293b91e596517d1d682d16d4516d/packages/quilting/examples/finished-border.json"
         }
       ],
-      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
+      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions.",
+      "qst_template": {
+        "source_only": true,
+        "commit": "c33ecb80e733ff16ccb445fe4cf8ef0f899284b9",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/c33ecb80e733ff16ccb445fe4cf8ef0f899284b9/packages/quilting/README.md#check-a-directional-scrap-against-one-measured-qst-template",
+        "requires": "Python 3.12+ with the standard library. The demo uses synthetic data.",
+        "files": [
+          {
+            "name": "check-qst-template.py",
+            "sha256": "75cc665a4f6d2e099220268072181eed2f64204fc4bd56d43de18f364eb85d58",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c33ecb80e733ff16ccb445fe4cf8ef0f899284b9/packages/quilting/examples/check-qst-template.py"
+          }
+        ],
+        "setup": "Save the script in a new directory, verify its SHA-256 and run argv there without a shell.",
+        "argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "check-qst-template.py",
+          "--demo"
+        ],
+        "task": "Check a directional fabric scrap against a measured quarter-square triangle template",
+        "expected_exit": 0,
+        "expected_by_pointer": {
+          "/status": "dimensional_candidate",
+          "/fits_as_measured": true,
+          "/quarter_turn_only": false,
+          "/input/finished_cell_side": 24
+        },
+        "sample_result": "The measured 4 × 3½ inch template fits in the fixed direction. Swapping scrap sides needs review.",
+        "decision": "Save the input object with your measurements in eighths of an inch. Pass that JSON file in place of --demo. On exit 2 stop and check the dimensions, margins and direction.",
+        "limit": "One measured rectangle including margins in a 3 × 3 layout. No triangle drafting or cutting approval."
+      }
     },
     "genealogy": {
       "expected_exit": 0,
@@ -500,7 +533,41 @@
           "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/9272367d5bfa1552adfb99363a8581589f9df911/packages/photo/examples/check-delivery-copies.py"
         }
       ],
-      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions."
+      "setup": "Use a fresh directory for each example. Save all files there under the listed names, verify every SHA-256 digest and use that directory as the working directory. Resolve bindings before passing argv without a shell. Compare the sample exit code and all JSON pointers. Respect review or stop decisions.",
+      "renamed_exports": {
+        "source_only": true,
+        "commit": "c33ecb80e733ff16ccb445fe4cf8ef0f899284b9",
+        "guide_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/c33ecb80e733ff16ccb445fe4cf8ef0f899284b9/packages/photo/README.md#review-a-renamed-jpeg-list-using-the-export-log",
+        "requires": "Python 3.12+ with the standard library. The demo uses synthetic data.",
+        "files": [
+          {
+            "name": "review-renamed-exports.py",
+            "sha256": "fc84b7fcfd04fb89dd6bf27daa46d20a4217934dc510d0c23054676f567210ab",
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/c33ecb80e733ff16ccb445fe4cf8ef0f899284b9/packages/photo/examples/review-renamed-exports.py"
+          }
+        ],
+        "setup": "Save the script in a new directory, verify its SHA-256 and run argv there without a shell.",
+        "argv": [
+          "python",
+          "-I",
+          "-S",
+          "-B",
+          "review-renamed-exports.py",
+          "--demo"
+        ],
+        "task": "Match renamed client JPEG selections to RAW references using an export log",
+        "expected_exit": 1,
+        "expected_by_pointer": {
+          "/ok": false,
+          "/counts/unique": 2,
+          "/counts/ambiguous": 1,
+          "/counts/no_evidence": 1,
+          "/review_mapping": null
+        },
+        "sample_result": "Two matches, one ambiguous JPEG and one missing log entry. The whole mapping is withheld.",
+        "decision": "Use --selections names.csv --ledger ledger.csv in place of --demo. On exit 1 review rows and candidates. On exit 2 correct the input. On exit 0 verify the proposed mapping against the actual media before using it.",
+        "limit": "Requires explicit session and export records. It cannot verify image identity or file existence."
+      }
     }
   },
   "independent_releases": [
