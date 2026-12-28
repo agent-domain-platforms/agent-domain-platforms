@@ -121,6 +121,24 @@ class RepositoryExampleTests(unittest.TestCase):
                     ))
                     self.assertTrue(item["name"] in row["argv"] or item["name"] in row["requires"])
 
+    def test_standalone_examples_keep_different_review_outcomes(self):
+        for domain, key, name, code, pointer, value in (
+            ("photo", "renamed_exports", "review-renamed-exports.py", 1, "/review_mapping", None),
+            ("quilting", "qst_template", "check-qst-template.py", 0, "/fits_as_measured", True),
+        ):
+            with self.subTest(domain=domain):
+                row = dict(repository_examples.extra_checks(self.examples[domain]))[key]
+                self.assertTrue(row["source_only"])
+                self.assertEqual(row["argv"], ["python", "-I", "-S", "-B", name, "--demo"])
+                item, = row["files"]
+                self.assertEqual(item["name"], name)
+                self.assertRegex(item["sha256"], r"^[0-9a-f]{64}$")
+                self.assertTrue(item["url"].endswith(f'/{row["commit"]}/packages/{domain}/examples/{name}'))
+                self.assertEqual(row["expected_exit"], code)
+                self.assertIs(row["expected_by_pointer"][pointer], value)
+                for page in ("index.html", "ko/index.html", "llms.txt", f"source/{domain}/index.html"):
+                    self.assertIn(row["guide_url"], (site.SITE / page).read_text(encoding="utf-8"))
+
     def test_task_links(self):
         for domain, row in self.examples.items():
             routes = ["index.html", "ko/index.html", "llms.txt", f"source/{domain}/index.html"]

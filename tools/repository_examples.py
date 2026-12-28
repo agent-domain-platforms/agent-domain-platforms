@@ -238,11 +238,56 @@ def build(owner_repo):
         "limit": "CSV rows only. Every ordinary page requires a submission in this check. Blanks and foldouts "
                  "still require scans. Use the installed audit to verify image bindings.",
     }
+    revision = "c33ecb80e733ff16ccb445fe4cf8ef0f899284b9"
+
+    def standalone(domain, filename, digest, anchor):
+        folder = f"{revision}/packages/{domain}"
+        return {
+            "source_only": True, "commit": revision,
+            "guide_url": f"https://github.com/{owner_repo}/blob/{folder}/README.md#{anchor}",
+            "requires": "Python 3.12+ with the standard library. The demo uses synthetic data.",
+            "files": [{"name": filename, "sha256": digest,
+                       "url": f"https://raw.githubusercontent.com/{owner_repo}/{folder}/examples/{filename}"}],
+            "setup": "Save the script in a new directory, verify its SHA-256 and run argv there without a shell.",
+            "argv": ["python", "-I", "-S", "-B", filename, "--demo"],
+        }
+
+    records["photo"]["renamed_exports"] = {
+        **standalone("photo", "review-renamed-exports.py",
+                     "fc84b7fcfd04fb89dd6bf27daa46d20a4217934dc510d0c23054676f567210ab",
+                     "review-a-renamed-jpeg-list-using-the-export-log"),
+        "task": "Match renamed client JPEG selections to RAW references using an export log",
+        "expected_exit": 1,
+        "expected_by_pointer": {
+            "/ok": False, "/counts/unique": 2, "/counts/ambiguous": 1, "/counts/no_evidence": 1,
+            "/review_mapping": None,
+        },
+        "sample_result": "Two matches, one ambiguous JPEG and one missing log entry. The whole mapping is withheld.",
+        "decision": "Use --selections names.csv --ledger ledger.csv in place of --demo. On exit 1 review "
+                    "rows and candidates. On exit 2 correct the input. On exit 0 verify the proposed mapping "
+                    "against the actual media before using it.",
+        "limit": "Requires explicit session and export records. It cannot verify image identity or file existence.",
+    }
+    records["quilting"]["qst_template"] = {
+        **standalone("quilting", "check-qst-template.py",
+                     "75cc665a4f6d2e099220268072181eed2f64204fc4bd56d43de18f364eb85d58",
+                     "check-a-directional-scrap-against-one-measured-qst-template"),
+        "task": "Check a directional fabric scrap against a measured quarter-square triangle template",
+        "expected_exit": 0,
+        "expected_by_pointer": {
+            "/status": "dimensional_candidate", "/fits_as_measured": True, "/quarter_turn_only": False,
+            "/input/finished_cell_side": 24,
+        },
+        "sample_result": "The measured 4 × 3½ inch template fits in the fixed direction. Swapping scrap sides needs review.",
+        "decision": "Save the input object with your measurements in eighths of an inch. Pass that JSON file "
+                    "in place of --demo. On exit 2 stop and check the dimensions, margins and direction.",
+        "limit": "One measured rectangle including margins in a 3 × 3 layout. No triangle drafting or cutting approval.",
+    }
     return records
 
 
 def extra_checks(row):
-    for key in ("archive_audit", "remote_references", "ocr_coverage"):
+    for key in ("archive_audit", "remote_references", "ocr_coverage", "renamed_exports", "qst_template"):
         if key in row:
             yield key, row[key]
 
@@ -269,6 +314,10 @@ def links(examples, *, korean=False):
                 title, note = "가계도 미디어와 별도 보관소 대조", "동일 사본, 누락, 원본을 확인할 수 없는 항목을 구분합니다."
             elif korean and key == "remote_references":
                 title, note = "가계도 이관 전 미디어 URL 대조", "링크 하나에서 쪽 번호가 바뀌어 가져오기 전에 검토해야 합니다."
+            elif korean and key == "renamed_exports":
+                title, note = "이름이 바뀐 고객 JPEG와 RAW 대조", "내보내기 기록에서 한 건은 후보가 여럿이고 한 건은 누락돼 대응표를 보류합니다."
+            elif korean and key == "qst_template":
+                title, note = "QST 종이 템플릿과 방향이 정해진 자투리 대조", "가로와 세로를 바꿔야 들어가면 재단 전에 멈춥니다."
             elif korean:
                 title, note = "빈 쪽 뒤의 OCR 제출 누락 확인", "스캔은 세 쪽 모두 있지만 p10의 OCR 제출 기록이 없습니다."
             count = len(audit["files"])
