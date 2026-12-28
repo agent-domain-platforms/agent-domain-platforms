@@ -214,8 +214,10 @@ REPLAYS = {
         "The scale check reported a mismatch. A missing reference gave an indeterminate result."
     ),
     ("packaging", "label-fit"): (
-        "Only the 4.25 mm candidate passed. The 5 mm line overflowed and 4 mm fell below the "
-        "approved minimum. The rendered barcode kept its value and position across the three PDFs."
+        "This replay tested three sizes. The 5 mm line overflowed, 4.25 mm passed and 4 mm "
+        "fell below the approved minimum. The rendered barcode kept its value and position "
+        "across the three PDFs. The four-size comparison above also tested 4.4 mm, which passed "
+        "alongside 4.25 mm. The caller chose the largest passing size in each list."
     ),
     ("subtitles", "cut-list"): (
         "Six cues required review. The first commit failed with unresolved boundaries. "
@@ -242,6 +244,15 @@ def validate_replay(record, domain, original):
         raise ValueError(f"Check the {domain} replay and its original measurements")
 
 
+def validate_label_replay(values):
+    """The replay and the decision table use different sets of requested sizes."""
+    cases = [(c["size_mm"], c["validation"], c["issues"]) for c in values["candidates"]]
+    expected = [(5, "fail", ["TEXT_UNSAFE"]), (4.25, "pass", []), (4, "fail", ["FONT_TOO_SMALL"])]
+    if (cases != expected or values["confirmed_size_mm"] != 4.25
+            or values["barcode_position_and_region_pixels_match_original_and_all_candidates"] is not True):
+        raise ValueError("Check the three-size label replay before comparing it with the four-size run")
+
+
 def replay_for(platform, slug, original, base, write):
     domain = platform["domain"]
     summary = REPLAYS.get((domain, slug))
@@ -251,6 +262,8 @@ def replay_for(platform, slug, original, base, write):
     raw = src.read_text(encoding="utf-8").encode("utf-8")
     doc = json.loads(raw)
     validate_replay(doc, domain, original)
+    if (domain, slug) == ("packaging", "label-fit"):
+        validate_label_replay(doc["observations"])
     path = f"tasks/{domain}/{slug}/replay.json"
     write(path, raw)
     replay = {"evidence_url": base + path, "sha256": hashlib.sha256(raw).hexdigest()}

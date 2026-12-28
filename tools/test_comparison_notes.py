@@ -146,6 +146,20 @@ class ComparisonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             notes.scale(doc)
 
+    def test_label_replay_keeps_the_two_candidate_sets_distinct(self):
+        replay = json.loads((SITE / "tasks/packaging/label-fit/replay.json").read_bytes())
+        values = replay["observations"]
+        site.observed_checks.validate_label_replay(values)
+        summary = site.observed_checks.REPLAYS["packaging", "label-fit"]
+        self.assertIn("four-size comparison above also tested 4.4 mm", summary)
+        sizes = values["candidates"]
+        extra = dict(sizes[1], size_mm=4.4)
+        for change in ({"candidates": [*sizes[:2], extra, sizes[2]]},
+                       {"confirmed_size_mm": 4.4},
+                       {"barcode_position_and_region_pixels_match_original_and_all_candidates": False}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                site.observed_checks.validate_label_replay({**values, **change})
+
     def test_cannot_claim_a_failed_size_or_a_shifted_barcode(self):
         doc = sample("packaging-label-fit")
         doc["comparisons"][-1]["chosen_mm"] = 4
